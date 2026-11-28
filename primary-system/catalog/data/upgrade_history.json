@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "e2c9a9f09748c090a9b73eab69406d64be04abbb",
+      "date": "2026-11-29",
+      "title": "新增世界文化遗产专题"
+    },
+    {
       "revision": "f3883ce8279a78bd21ddc6671f09538b3d263db5",
       "date": "2026-11-29",
       "title": "重整英语语法专题并完善不规则复数"
