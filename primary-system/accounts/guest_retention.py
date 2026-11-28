@@ -12,6 +12,7 @@ from django.utils import timezone
 # 处理顺序无关：这些模型彼此无交叉外键，删除游客行不触发相对依赖。
 from chain.models import GameRound
 from hanzi.models import PolyphoneAnswer
+from heritages.models import HeritageAnswer
 from idioms.models import PlayRecord
 from phrases.models import PhraseAnswer
 from poetry.models import FeihualingRound
@@ -21,7 +22,7 @@ from words.models import WordProgress
 from writing.models import WritingDraft
 
 GUEST_MODELS = (GameRound, WordProgress, WritingDraft, PlayRecord, FeihualingRound, PolyphoneAnswer,
-                AnswerRecord, PluralAnswer, PhraseAnswer)
+                AnswerRecord, PluralAnswer, PhraseAnswer, HeritageAnswer)
 
 
 def _expired(model, cutoff):

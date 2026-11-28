@@ -1,0 +1,76 @@
+{% extends 'base.html' %}{% load static %}{% block title %}世界文化遗产 · 乐学堂{% endblock %}
+{% block content %}<link rel="stylesheet" href="{% static 'heritages/heritages.css' %}?v=1">
+
+<section class="heritage-hero">
+  <p class="heritage-hero-eyebrow"><span aria-hidden="true">🌐</span> 跨学科 · 历史 × 地理 × 语文</p>
+  <h1>世界文化遗产</h1>
+  <p class="heritage-hero-lead">《世界遗产名录》是全人类的约定：把地球上最珍贵的遗产一起保护下来。
+    中国现有 <b>61</b> 处世界遗产——42 处文化遗产、15 处自然遗产、4 处双重遗产；
+    这里还有 12 处世界精选。先在名录里逛，再到地球仪上找一找。</p>
+  <div class="heritage-hero-actions">
+    <a class="heritage-cta" href="{% url 'heritages-globe' %}"><span aria-hidden="true">🧭</span> 转地球，找遗产 →</a>
+    <a class="heritage-cta heritage-cta-ghost" href="{% url 'heritages-quiz' %}"><span aria-hidden="true">🔍</span> 猜一猜这是哪处遗产 →</a>
+  </div>
+</section>
+
+<section class="heritage-about" aria-labelledby="heritage-about-title">
+  <h2 id="heritage-about-title">关于名录</h2>
+  <div class="heritage-about-grid">
+    {% for card in about %}
+    <article class="heritage-about-card"><p class="heritage-about-emoji" aria-hidden="true">{{ card.emoji }}</p>
+      <h3>{{ card.title }}</h3><p>{{ card.text }}</p></article>
+    {% endfor %}
+  </div>
+</section>
+
+<nav class="heritage-filters" aria-label="名录筛选">
+  <div class="heritage-filter-row">
+    <span class="heritage-filter-label">按类型</span>
+    <a class="heritage-chip {% if not kind %}on{% endif %}" href="?{% if area %}area={{ area }}{% endif %}">全部 <i>{{ counts.all }}</i></a>
+    <a class="heritage-chip {% if kind == 'culture' %}on{% endif %}" href="?kind=culture{% if area %}&amp;area={{ area }}{% endif %}">文化 <i>{{ counts.culture }}</i></a>
+    <a class="heritage-chip {% if kind == 'nature' %}on{% endif %}" href="?kind=nature{% if area %}&amp;area={{ area }}{% endif %}">自然 <i>{{ counts.nature }}</i></a>
+    <a class="heritage-chip {% if kind == 'mixed' %}on{% endif %}" href="?kind=mixed{% if area %}&amp;area={{ area }}{% endif %}">双重 <i>{{ counts.mixed }}</i></a>
+  </div>
+  <div class="heritage-filter-row">
+    <span class="heritage-filter-label">按地区</span>
+    <a class="heritage-chip {% if not area %}on{% endif %}" href="?{% if kind %}kind={{ kind }}{% endif %}">全部 <i>{{ counts.all }}</i></a>
+    <a class="heritage-chip {% if area == 'china' %}on{% endif %}" href="?{% if kind %}kind={{ kind }}&amp;{% endif %}area=china">中国 <i>{{ counts.china }}</i></a>
+    <a class="heritage-chip {% if area == 'world' %}on{% endif %}" href="?{% if kind %}kind={{ kind }}&amp;{% endif %}area=world">世界精选 <i>{{ counts.world }}</i></a>
+  </div>
+</nav>
+
+{% if featured %}
+<section class="heritage-featured" aria-labelledby="heritage-featured-title">
+  <h2 id="heritage-featured-title">深读卡 · {{ featured|length }} 处</h2>
+  <div class="heritage-featured-grid">
+    {% for site in featured %}
+    <a class="heritage-card heritage-card-{{ site.kind }}" href="{% url 'heritages-site' site.id %}">
+      <p class="heritage-card-emoji" aria-hidden="true">{{ site.emoji }}</p>
+      <p class="heritage-card-kind heritage-kind-{{ site.kind }}">{{ site.kind_label }}<span aria-hidden="true"> · </span>{{ site.country }}</p>
+      <h3>{{ site.name }}</h3>
+      <p class="heritage-card-blurb">{{ site.blurb }}</p>
+      <p class="heritage-card-meta">{{ site.years|join:'、' }} 年入选{% if site.province %} · {{ site.province }}{% endif %}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if brief %}
+<section class="heritage-brief" aria-labelledby="heritage-brief-title">
+  <h2 id="heritage-brief-title">名录一览 · {{ brief|length }} 处</h2>
+  <ul class="heritage-brief-list">
+    {% for site in brief %}
+    <li><a href="{% url 'heritages-site' site.id %}">
+      <span class="heritage-brief-emoji" aria-hidden="true">{{ site.emoji }}{% if not site.emoji %}{{ site.kind_label }}{% endif %}</span>
+      <b>{{ site.name }}</b>
+      <span class="heritage-brief-kind heritage-kind-{{ site.kind }}">{{ site.kind_label }}</span>
+      <span class="heritage-brief-meta">{{ site.years|join:'、' }} · {{ site.province|default:site.country }}</span>
+    </a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<p class="heritage-footnote">名录信息以 UNESCO《世界遗产名录》为准（截至 2026 年）。详情页的档案链接打开 UNESCO 官网（需联网 ↗）。</p>
+{% endblock %}

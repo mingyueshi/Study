@@ -1,0 +1,30 @@
+{% extends 'base.html' %}{% load static %}{% block title %}世界遗产地球仪 · 世界文化遗产 · 乐学堂{% endblock %}
+{% block content %}<link rel="stylesheet" href="{% static 'heritages/heritages.css' %}?v=1">
+<script src="{{ three_map_url }}" defer></script>
+<script src="{{ world_geo_url }}" defer></script>
+<script src="{{ geometry_url }}" defer></script>
+<script src="{% static 'heritages/heritages-globe.js' %}?v=1" defer></script>
+
+<section class="heritage-hero heritage-hero-compact">
+  <p class="heritage-hero-eyebrow"><span aria-hidden="true">🧭</span> 世界文化遗产</p>
+  <h1>世界遗产地球仪</h1>
+  <p class="heritage-hero-lead">转动地球找一找：琥珀色圆点是文化遗产，绿色是自然遗产，蓝色是双重遗产。
+    点圆点看简介，再进名录读全文。全站 {{ total }} 处遗产里，深读卡 {{ featured }} 处。</p>
+</section>
+
+<div class="heritage-globe-layout" data-heritage-globe>
+  <div class="heritage-globe-stage">
+    <canvas class="heritage-globe-canvas" aria-label="可旋转的世界遗产地球仪"></canvas>
+    <div class="heritage-globe-tools">
+      <button type="button" class="heritage-globe-btn" data-globe-spin aria-pressed="false">◐ 自动转</button>
+      <button type="button" class="heritage-globe-btn" data-globe-layer aria-pressed="true">🌍 国家界</button>
+      <a class="heritage-globe-btn" href="{% url 'heritages' %}">回名录 →</a>
+    </div>
+    <p class="heritage-globe-hint">拖动旋转 · 滚轮缩放 · 点圆点看遗产</p>
+  </div>
+  <aside class="heritage-globe-panel" data-globe-panel aria-live="polite">
+    <p class="heritage-globe-panel-empty">点一个圆点，这里会亮出遗产档案。</p>
+  </aside>
+</div>
+{{ sites|json_script:"heritage-globe-data" }}
+{% endblock %}

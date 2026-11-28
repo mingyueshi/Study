@@ -23,6 +23,7 @@ EVENT_RULES = {
     'polyphone_correct':    {'points': 1,  'daily_cap': 10, 'label': '多音字答对', 'cat': 'polyphone'},
     'plural_correct':       {'points': 1,  'daily_cap': 10, 'label': '不规则复数答对', 'cat': 'plural'},
     'phrase_correct':       {'points': 1,  'daily_cap': 10, 'label': '日常用语答对', 'cat': 'phrase'},
+    'heritage_correct':     {'points': 1,  'daily_cap': 10, 'label': '猜遗产答对', 'cat': 'heritage'},
     'questionbank_correct': {'points': 2,  'daily_cap': 20, 'label': '挑战题库答对', 'cat': 'questionbank'},
     'writing_draft':        {'points': 8,  'daily_cap': 16, 'label': '作文坊保存新一篇', 'cat': 'writing'},
     'redeem':               {'points': 0,  'daily_cap': 0,  'label': '兑换奖励', 'cat': 'redeem', 'manual': True},
@@ -31,12 +32,13 @@ EVENT_RULES = {
 
 # 玩法家族（redeem 不算玩法）：全科探索勋章按孩子出现过的家族数点亮。
 FAMILY_CATS = ('textbook', 'words', 'idiom', 'chain', 'feihualing',
-               'polyphone', 'plural', 'phrase', 'questionbank', 'writing')
+               'polyphone', 'plural', 'phrase', 'questionbank', 'writing', 'heritage')
 
 FAMILY_LABELS = {
     'textbook': '读课文', 'words': '记单词', 'idiom': '玩成语', 'chain': '接龙',
     'feihualing': '飞花令', 'polyphone': '多音字', 'plural': '不规则复数',
     'phrase': '日常用语', 'questionbank': '挑战题库', 'writing': '作文坊',
+    'heritage': '猜遗产',
 }
 
 # ---------------------------------------------------------------------------
@@ -94,6 +96,7 @@ BADGES = [
     _badge('poly_30', '正音小师', '📢', 'bronze', 'polyphone_correct', 30, ('polyphone',), '多音字答对 30 题'),
     _badge('plural_30', '词形小专家', '🔤', 'bronze', 'plural_correct', 30, ('plural',), '不规则复数答对 30 题'),
     _badge('phrase_50', '开口小达人', '💬', 'bronze', 'phrase_correct', 50, ('phrase',), '日常用语答对 50 题'),
+    _badge('heritage_30', '遗产小向导', '🏛️', 'bronze', 'heritage_correct', 30, ('heritage',), '猜遗产答对 30 题'),
     _badge('qb_100', '解题小将', '🧠', 'silver', 'questionbank_correct', 100, ('questionbank',), '挑战题库答对 100 题'),
     _badge('qb_500', '解题大师', '🚀', 'gold', 'questionbank_correct', 500, ('questionbank',), '挑战题库答对 500 题'),
     # 作文坊

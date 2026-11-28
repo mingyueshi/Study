@@ -12,6 +12,7 @@ from django.utils import timezone
 
 from chain.models import GameRound
 from hanzi.models import PolyphoneAnswer
+from heritages.models import HeritageAnswer
 from idioms.models import PlayRecord
 from learning.models import Progress
 from mathbook.models import BookProgress
@@ -71,12 +72,13 @@ class DigestDataTests(PlatformFixture):
         PluralAnswer.objects.create(user=cls.user, singular='man', chosen='men', answer='men', correct=True)
         PhraseAnswer.objects.create(user=cls.user, phrase='ph-digest', chosen='Good job!', answer='Good job!',
                                     correct=True)
+        HeritageAnswer.objects.create(user=cls.user, site='great-wall', chosen='great-wall', correct=True)
 
-    def test_areas_cover_eleven_domains_with_own_metrics(self):
+    def test_areas_cover_twelve_domains_with_own_metrics(self):
         digest = learning_digest(self.user)
         self.assertEqual([card['key'] for card in digest['areas']],
                          ['textbook', 'mathbook', 'words', 'chain', 'writing', 'idioms', 'feihualing', 'polyphones',
-                          'questionbank', 'plurals', 'phrases'])
+                          'questionbank', 'plurals', 'phrases', 'heritages'])
         by_key = {card['key']: card for card in digest['areas']}
         self.assertEqual(by_key['textbook']['headlines'], [(2, '开始学习'), (1, '已经掌握'), (0, '我的收藏')])
         self.assertIn('数学 1', by_key['textbook']['footnote'])

@@ -78,6 +78,7 @@ urlpatterns = [
     path('english-shop/', shop.index, name='english-shop'),
     path('plurals/', include('plurals.urls')),
     path('phrases/', include('phrases.urls')),
+    path('heritages/', include('heritages.urls')),
     path('mathbook/', include('mathbook.urls')),
     path('chinesebook/', include('chinesebook.urls')),
     path('mathformulas/', include('mathformulas.urls')),

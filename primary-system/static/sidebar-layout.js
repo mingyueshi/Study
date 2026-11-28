@@ -11,6 +11,7 @@
     ['.dictionary-reader-layout', '.dictionary-aside', 'clamp(300px, 23vw, 400px)', 900],
     ['.phrase-workspace', '.phrase-side', 'clamp(320px, 26vw, 380px)', 900, '.phrase-side-tools'],
     ['.plural-workspace', '.plural-side', 'clamp(320px, 26vw, 380px)', 900, '.plural-side-tools'],
+    ['.heritage-workspace', '.heritage-side', 'clamp(300px, 26vw, 380px)', 900, '.heritage-side-block:not(nav)'],
     ['.mform-workspace', '.mform-side', 'clamp(300px, 26vw, 380px)', 900, '.mform-side-tools'],
     ['.map-shell', '.map-side', 'clamp(300px, 26vw, 360px)', 900, '.map-search, .map-provinces'],
     ['.theme-workspace', '.theme-side, .theme-nav', 'clamp(280px, 23vw, 320px)', 900],

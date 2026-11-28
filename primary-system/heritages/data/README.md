@@ -1,0 +1,48 @@
+# 世界文化遗产数据源 · sites.json
+
+本目录是「世界文化遗产」专题的唯一内容源（`heritages/heritage.py::load_data` 加载，
+加载期 `validate()` 校验，坏数据 `ImproperlyConfigured` 拒绝上线）。模板、地球仪与竞猜
+共用这一份数据，没有第二副本。
+
+## 收录口径
+
+- 名录信息以 UNESCO《世界遗产名录》官方页面为准（whc.unesco.org/en/statesparties/cn，
+  查证于 2026-11-29）：中国 61 处 = 42 文化 + 15 自然 + 4 双重，含 2025 西夏陵（编号
+  1736）与 2026 景德镇手工瓷业遗址（编号 1765）；另收世界精选 12 处，共 73 处。
+- `unesco_ref` 是 UNESCO 名录编号，详情页据此生成档案页链接（需联网 ↗）。
+- **坐标口径**：UNESCO 序列/跨国遗产只提供一个代表坐标，本数据取该遗产最具代表性
+  的组成点（如故宫=北京故宫 39.9169/116.3906、明清皇家陵寝=明十三陵），仅供地球仪
+  定位展示；非序列遗产用 UNESCO 官方坐标。重新核对坐标时以 UNESCO 名录页为准。
+- `depth: featured` 是深读卡（看点 ≥3、保护、竞猜线索、emoji 视觉），`brief` 是名录
+  轻卡（名称/类型/年份/坐标/一句话）。竞猜题池只从 featured 里抽。
+
+## 字段
+
+| 字段 | 说明 |
+|---|---|
+| `id` | 稳定 slug，已发布后不得改动（深链接与记录依赖） |
+| `name` / `country` / `province` | 展示名与地区；`province` 仅中国遗产填写 |
+| `kind` | `culture` 文化 / `nature` 自然 / `mixed` 双重 |
+| `depth` | `featured` 深读卡 / `brief` 名录轻卡 |
+| `lat` / `lng` | 地球仪坐标，中国遗产须落在 15–55°N、70–140°E |
+| `years` | 入选年份列表（扩展批次数组，如苏州 [1997, 2000]） |
+| `emoji` / `blurb` | 视觉主体与一句话简介；featured 必填 emoji |
+| `points` / `protect` / `clue` | 仅 featured：看点、保护要点、竞猜线索（线索不得出现名字） |
+| `civ` | 可选：文明巡礼 civ id（详见 content_sources/history-timeline/civilizations-data.js） |
+| `poetry_place` | 可选：诗词地图地点 id（加载期对照 poetry/map_data/places.json 校验） |
+| `unesco_ref` | 可选：UNESCO 名录编号 |
+
+## 修改流程
+
+1. 改 `sites.json`（新增字段先在 `heritages/heritage.py::validate` 与
+   `heritages/tests.py` 补结构校验，再动数据）；
+2. `.venv/bin/python manage.py test heritages`；
+3. 打开 `/heritages/`、`/heritages/sites/<id>/`、`/heritages/globe/`、`/heritages/quiz/`
+   目检；
+4. 文本里不得出现英文双引号、裸换行或 HTML 标签形态（validate 会拦）。
+
+## 版本与缓存
+
+- 本专题静态资源（css/js）引用带手工 `?v=N`，改文件后手动递增。
+- 地球仪引用的 geo-map 共享文件（three-map.js、world-geo.js）的 `?v=` 由视图按内容
+  sha256 前 8 位现算；geo-map 再生成这两个文件时无需改本专题，但需目检地球仪页。

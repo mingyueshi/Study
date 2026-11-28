@@ -1,0 +1,131 @@
+/* 世界文化遗产专题：名录 / 详情 / 地球仪 / 竞猜。
+   沿用 platform.css 的主题变量（浅色/暖色/深色由 data-reading-theme 切换）。 */
+.heritage-hero { padding: 34px 36px; margin: 20px auto 28px; max-width: 1180px;
+  border: 1px solid var(--line); border-radius: 24px; background: var(--white); }
+.heritage-hero-compact { margin-bottom: 18px; padding: 26px 36px 22px; }
+.heritage-hero-eyebrow { margin: 0 0 8px; font-weight: 700; color: var(--green-dark); font-size: .85rem; letter-spacing: .04em; }
+.heritage-hero h1 { margin: 0 0 10px; font-size: 1.9rem; line-height: 1.25; }
+.heritage-hero-lead { margin: 0; max-width: 62ch; color: var(--ink); line-height: 1.7; text-wrap: pretty; }
+.heritage-hero-lead b { color: var(--green-dark); }
+.heritage-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.heritage-cta { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
+  border: 1px solid var(--green); background: var(--green-dark); color: #fff; font-weight: 700; text-decoration: none; }
+.heritage-cta:hover { background: var(--green); }
+.heritage-cta-ghost { border-color: var(--line); background: var(--paper); color: var(--ink); }
+.heritage-cta-ghost:hover { border-color: var(--green); color: var(--green-dark); background: var(--soft); }
+
+.heritage-about, .heritage-featured, .heritage-brief { max-width: 1180px; margin: 0 auto 30px; padding: 0 4px; }
+.heritage-about h2, .heritage-featured h2, .heritage-brief h2 { margin: 0 0 14px; font-size: 1.2rem; }
+.heritage-about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.heritage-about-card { padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+.heritage-about-card h3 { margin: 6px 0 6px; font-size: 1rem; }
+.heritage-about-card p { margin: 0; font-size: .9rem; line-height: 1.65; color: var(--ink); }
+.heritage-about-emoji { margin: 0; font-size: 1.5rem; line-height: 1; }
+
+.heritage-filters { max-width: 1180px; margin: 0 auto 24px; padding: 0 4px;
+  display: flex; flex-direction: column; gap: 8px; }
+.heritage-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.heritage-filter-label { min-width: 3.5em; font-weight: 700; color: var(--green-dark); font-size: .85rem; }
+.heritage-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--white); color: var(--ink); font-weight: 650; text-decoration: none; }
+.heritage-chip:hover { border-color: var(--green); }
+.heritage-chip.on { background: var(--green-dark); border-color: var(--green-dark); color: #fff; }
+.heritage-chip i { font-style: normal; font-size: .82em; opacity: .8; }
+
+.heritage-featured-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.heritage-card { display: block; padding: 16px 18px 14px; border: 1px solid var(--card-line); border-left: 5px solid var(--card-accent);
+  border-radius: 16px; background: var(--white); color: var(--ink); text-decoration: none; }
+.heritage-card:hover { border-color: var(--green); box-shadow: 0 4px 14px rgba(35, 62, 55, .08); }
+.heritage-card-kind { margin: 0 0 4px; font-size: .78rem; font-weight: 700; letter-spacing: .03em; }
+.heritage-kind-culture { color: var(--card-accent); }
+.heritage-kind-nature { color: #3c7d4e; }
+.heritage-kind-mixed { color: #2d6f9e; }
+.heritage-card h3 { margin: 2px 0 6px; font-size: 1.02rem; line-height: 1.4; }
+.heritage-card-blurb { margin: 0 0 8px; font-size: .88rem; line-height: 1.6; }
+.heritage-card-meta { margin: 0; font-size: .8rem; color: #5f6f66; }
+.heritage-card-emoji { margin: 0 0 6px; font-size: 1.7rem; line-height: 1; }
+
+.heritage-brief-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 8px; }
+.heritage-brief-list a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 10px 14px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--white); color: var(--ink); text-decoration: none; }
+.heritage-brief-list a:hover { border-color: var(--green); background: var(--soft); }
+.heritage-brief-emoji { font-size: 1.05rem; }
+.heritage-brief-list b { font-weight: 700; }
+.heritage-brief-kind { font-size: .76rem; font-weight: 700; }
+.heritage-brief-meta { font-size: .78rem; color: #5f6f66; }
+.heritage-footnote { max-width: 1180px; margin: 0 auto 40px; padding: 0 4px; font-size: .82rem; color: #5f6f66; }
+
+/* 详情页：正文 + 右侧栏（sidebar-layout 注册 .heritage-workspace）。 */
+.heritage-workspace { max-width: 1180px; margin: 0 auto; padding: 0 4px; display: grid;
+  grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
+.heritage-detail-hero { padding: 24px 28px; margin-bottom: 18px; }
+.heritage-detail-hero h1 { margin: 4px 0 8px; font-size: 1.6rem; line-height: 1.3; }
+.heritage-detail-emoji { margin: 0 0 4px; font-size: 2.2rem; line-height: 1; }
+.heritage-section { padding: 20px 24px; margin-bottom: 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
+.heritage-section h2 { margin: 0 0 10px; font-size: 1.12rem; }
+.heritage-points { margin: 0; padding-left: 1.2em; display: grid; gap: 10px; line-height: 1.7; text-wrap: pretty; }
+.heritage-protect { border-left: 5px solid var(--card-accent); }
+.heritage-protect p { margin: 0; line-height: 1.7; }
+.heritage-links { background: var(--soft); border-color: var(--green); }
+.heritage-link-list { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.heritage-pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 36px; }
+.heritage-pager a { padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--white);
+  color: var(--ink); font-weight: 650; text-decoration: none; }
+.heritage-pager a:hover { border-color: var(--green); color: var(--green-dark); }
+.heritage-side { display: grid; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
+.heritage-side-title { margin: 0 0 8px; font-weight: 700; color: var(--green-dark); }
+.heritage-facts { margin: 0; display: grid; gap: 8px; }
+.heritage-facts div { display: grid; grid-template-columns: 5.5em 1fr; gap: 8px; }
+.heritage-facts dt { color: #5f6f66; }
+.heritage-facts dd { margin: 0; }
+.heritage-side-link { display: block; padding: 7px 0; color: var(--ink); font-weight: 650; text-decoration: none; }
+.heritage-side-link:hover { color: var(--green-dark); }
+
+/* 地球仪页。 */
+.heritage-globe-layout { max-width: 1180px; margin: 0 auto 40px; padding: 0 4px; display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(280px, 28vw, 380px); gap: 16px; align-items: stretch; }
+.heritage-globe-stage { position: relative; min-height: 460px; border: 1px solid var(--line); border-radius: 20px;
+  background: radial-gradient(circle at 50% 40%, #10231d, #0a1712 70%); overflow: hidden; }
+.heritage-globe-canvas { display: block; width: 100%; height: 100%; min-height: 460px; cursor: grab; touch-action: none; }
+.heritage-globe-canvas:active { cursor: grabbing; }
+.heritage-globe-tools { position: absolute; top: 12px; left: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.heritage-globe-btn { padding: 7px 13px; border: 1px solid rgba(255, 255, 255, .25); border-radius: 999px;
+  background: rgba(10, 23, 18, .6); color: #eef5ec; font-weight: 650; font-size: .85rem; text-decoration: none; cursor: pointer; }
+.heritage-globe-btn:hover, .heritage-globe-btn[aria-pressed="true"] { background: rgba(64, 120, 96, .75); }
+.heritage-globe-hint { position: absolute; bottom: 10px; left: 0; right: 0; margin: 0; text-align: center;
+  color: rgba(238, 245, 236, .65); font-size: .8rem; pointer-events: none; }
+.heritage-globe-panel { padding: 18px 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--white); min-height: 460px; }
+.heritage-globe-panel-empty { margin: 0; color: #5f6f66; }
+.heritage-globe-card-emoji { margin: 0 0 4px; font-size: 2rem; line-height: 1; }
+.heritage-globe-card h3 { margin: 4px 0 8px; font-size: 1.15rem; line-height: 1.35; }
+.heritage-globe-card p { margin: 0 0 8px; line-height: 1.65; }
+.heritage-globe-link { display: inline-block; margin-top: 4px; font-weight: 700; color: var(--green-dark); text-decoration: none; }
+.heritage-globe-link:hover { text-decoration: underline; }
+
+/* 竞猜页。 */
+.heritage-quiz-stage { padding: 22px 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
+.heritage-quiz-counter { margin: 0 0 6px; color: #5f6f66; font-size: .85rem; }
+.heritage-quiz-emoji { margin: 4px 0 10px; font-size: 2.6rem; line-height: 1; }
+.heritage-quiz-clue { margin: 0 0 16px; font-size: 1.05rem; line-height: 1.7; max-width: 46ch; }
+.heritage-quiz-options { display: grid; gap: 9px; }
+.heritage-quiz-option { display: flex; align-items: center; gap: 10px; padding: 11px 16px; text-align: left;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink);
+  font: inherit; font-weight: 650; cursor: pointer; }
+.heritage-quiz-option:hover { border-color: var(--green); background: var(--soft); }
+.heritage-quiz-option[disabled] { cursor: default; opacity: .85; }
+.heritage-quiz-option[data-state="right"] { border-color: #3c7d4e; background: #e2f2e5; }
+.heritage-quiz-option[data-state="wrong"] { border-color: var(--card-accent); background: var(--card-tint); opacity: .9; }
+.heritage-quiz-option-key { display: inline-flex; width: 1.6em; height: 1.6em; align-items: center; justify-content: center;
+  border-radius: 999px; background: var(--soft); font-size: .8rem; font-style: normal; }
+.heritage-quiz-feedback { min-height: 1.4em; margin: 12px 0 0; font-weight: 650; color: var(--green-dark); }
+.heritage-quiz-feedback[data-state="wrong"] { color: var(--card-accent); }
+.heritage-quiz-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.heritage-quiz-score { margin: 0 0 6px; font-size: 1.05rem; }
+.heritage-quiz-note { margin: 0; font-size: .85rem; line-height: 1.6; color: #5f6f66; }
+
+@media (max-width: 900px) {
+  .heritage-hero, .heritage-about, .heritage-featured, .heritage-brief, .heritage-filters { padding-left: 12px; padding-right: 12px; }
+  .heritage-hero { padding: 24px 20px; }
+  .heritage-globe-layout { grid-template-columns: minmax(0, 1fr); }
+  .heritage-globe-panel { min-height: 0; }
+}

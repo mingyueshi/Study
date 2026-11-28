@@ -261,6 +261,7 @@ window.HISTORY_CIVILIZATIONS = {
   "civilizations": [
     {
       "id": "egypt",
+      "heritage_link": "/heritages/sites/giza-pyramids/",
       "name": "古埃及",
       "subtitle": "沿尼罗河读懂石头、文字与王权",
       "region": "非洲东北部 · 尼罗河流域",
@@ -414,6 +415,7 @@ window.HISTORY_CIVILIZATIONS = {
     },
     {
       "id": "mesopotamia",
+      "heritage_link": "/heritages/sites/babylon/",
       "name": "两河流域",
       "subtitle": "从泥板账本到城市与法律",
       "region": "西亚 · 底格里斯河与幼发拉底河流域",
@@ -566,6 +568,7 @@ window.HISTORY_CIVILIZATIONS = {
     },
     {
       "id": "greece",
+      "heritage_link": "/heritages/sites/acropolis-athens/",
       "name": "古希腊",
       "subtitle": "城邦、字母与公共讨论",
       "region": "地中海 · 爱琴海及周边希腊语世界",
@@ -724,6 +727,7 @@ window.HISTORY_CIVILIZATIONS = {
     },
     {
       "id": "rome",
+      "heritage_link": "/heritages/sites/rome-historic-centre/",
       "name": "古罗马",
       "subtitle": "从共和国到帝国：法律与城市网络",
       "region": "地中海 · 从意大利扩展到跨区域帝国",
@@ -887,6 +891,7 @@ window.HISTORY_CIVILIZATIONS = {
     },
     {
       "id": "maya",
+      "heritage_link": "/heritages/sites/tikal/",
       "name": "玛雅",
       "subtitle": "城市、文字与多种历法",
       "region": "美洲 · 今墨西哥南部和中美洲部分地区",
@@ -1040,6 +1045,7 @@ window.HISTORY_CIVILIZATIONS = {
     },
     {
       "id": "persia",
+      "heritage_link": "/heritages/sites/persepolis/",
       "name": "波斯",
       "subtitle": "多语言帝国怎样联系远方",
       "region": "西亚 · 以伊朗高原为中心的阿契美尼德帝国",
@@ -1204,6 +1210,7 @@ window.HISTORY_CIVILIZATIONS = {
     },
     {
       "id": "arab-islamic",
+      "heritage_link": "/heritages/sites/cordoba-historic-centre/",
       "name": "阿拉伯—伊斯兰世界",
       "subtitle": "多族群、多语言的城市与知识交流",
       "region": "跨区域 · 西亚、北非至伊比利亚半岛等地",
@@ -1379,6 +1386,7 @@ window.HISTORY_CIVILIZATIONS = {
     },
     {
       "id": "india",
+      "heritage_link": "/heritages/sites/taj-mahal/",
       "name": "古印度",
       "subtitle": "从印度河城市到佛塔与诏令",
       "region": "南亚 · 包含今巴基斯坦、印度等地",

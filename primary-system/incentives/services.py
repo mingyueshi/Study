@@ -156,6 +156,7 @@ def stats_for(user):
     """勋章判定与展示的口径集合：全部取源数据表计数，各项含义各自明确。"""
     from chain.models import GameRound
     from hanzi.models import PolyphoneAnswer
+    from heritages.models import HeritageAnswer
     from idioms.models import PlayRecord
     from learning.models import Progress
     from phrases.models import PhraseAnswer
@@ -188,6 +189,7 @@ def stats_for(user):
         'polyphone_correct': PolyphoneAnswer.objects.filter(user=user, correct=True).count(),
         'plural_correct': PluralAnswer.objects.filter(user=user, correct=True).count(),
         'phrase_correct': PhraseAnswer.objects.filter(user=user, correct=True).count(),
+        'heritage_correct': HeritageAnswer.objects.filter(user=user, correct=True).count(),
         'questionbank_correct': AnswerRecord.objects.filter(user=user, correct=True).count(),
         'writing_drafts': WritingDraft.objects.filter(user=user).count(),
         'families': len(event_cats(codes) & set(FAMILY_CATS)),

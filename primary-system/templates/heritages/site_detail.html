@@ -1,0 +1,64 @@
+{% extends 'base.html' %}{% load static %}{% block title %}{{ site.name }} · 世界文化遗产 · 乐学堂{% endblock %}
+{% block content %}<link rel="stylesheet" href="{% static 'heritages/heritages.css' %}?v=1">
+
+<div class="heritage-workspace">
+  <main class="heritage-main">
+    <header class="heritage-detail-hero heritage-card-{{ site.kind }}">
+      <p class="heritage-detail-emoji" aria-hidden="true">{{ site.emoji }}</p>
+      <p class="heritage-card-kind heritage-kind-{{ site.kind }}">{{ site.kind_label }}<span aria-hidden="true"> · </span>{{ site.country }}</p>
+      <h1>{{ site.name }}</h1>
+      <p class="heritage-card-blurb">{{ site.blurb }}</p>
+      <p class="heritage-card-meta">{{ site.years|join:'、' }} 年入选{% if site.province %} · {{ site.province }}{% endif %}</p>
+    </header>
+
+    {% if site.points %}
+    <section class="heritage-section" aria-labelledby="heritage-points-title">
+      <h2 id="heritage-points-title">看点</h2>
+      <ul class="heritage-points">
+        {% for point in site.points %}<li>{{ point }}</li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if site.protect %}
+    <section class="heritage-section heritage-protect" aria-labelledby="heritage-protect-title">
+      <h2 id="heritage-protect-title">保护这一处</h2>
+      <p>{{ site.protect }}</p>
+    </section>
+    {% endif %}
+
+    {% if links %}
+    <section class="heritage-section heritage-links" aria-labelledby="heritage-links-title">
+      <h2 id="heritage-links-title">继续逛</h2>
+      <ul class="heritage-link-list">
+        {% for link in links %}<li><a href="{{ link.href }}">{{ link.label }}</a></li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    <nav class="heritage-pager" aria-label="上一处与下一处">
+      <a href="{% url 'heritages-site' prev.id %}">← {{ prev.name }}</a>
+      <a href="{% url 'heritages' %}">回名录</a>
+      <a href="{% url 'heritages-site' next.id %}">{{ next.name }} →</a>
+    </nav>
+  </main>
+
+  <aside class="heritage-side">
+    <div class="heritage-side-block">
+      <p class="heritage-side-title">名录档案</p>
+      <dl class="heritage-facts">
+        <div><dt>类型</dt><dd>{{ site.kind_label }}</dd></div>
+        <div><dt>入选年份</dt><dd>{{ site.years|join:'、' }}</dd></div>
+        <div><dt>位置</dt><dd>{{ site.province|default:site.country }}</dd></div>
+        {% if site.unesco_url %}<div><dt>UNESCO 档案</dt><dd><a href="{{ site.unesco_url }}" rel="noopener" target="_blank">名录编号 {{ site.unesco_ref }}（需联网 ↗）</a></dd></div>{% endif %}
+      </dl>
+    </div>
+    <nav class="heritage-side-block" aria-label="名录导航">
+      <p class="heritage-side-title">名录导航</p>
+      <a class="heritage-side-link" href="{% url 'heritages' %}">世界文化遗产名录 →</a>
+      <a class="heritage-side-link" href="{% url 'heritages-globe' %}">世界遗产地球仪 →</a>
+      <a class="heritage-side-link" href="{% url 'heritages-quiz' %}">猜遗产竞猜 →</a>
+    </nav>
+  </aside>
+</div>
+{% endblock %}

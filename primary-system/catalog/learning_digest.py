@@ -193,14 +193,30 @@ def _phrases_card(user, _overview):
     }
 
 
+def _heritages_card(user, _overview):
+    from heritages.records import learning_summary, recent
+
+    summary = learning_summary(user)
+    return {
+        'key': 'heritages', 'name': '猜遗产', 'icon': 'heritages', 'color': 'history',
+        'url': reverse('heritages-quiz'),
+        'url_label': '去继续猜 →' if summary['asked'] else '去猜一处 →',
+        'headlines': [(summary['asked'], '竞猜题数'), (summary['correct'], '答对')],
+        'week': _week_text(summary['week'], '猜了 '),
+        'footnote': '',
+        'latest': _latest(recent(user, 1)),
+    }
+
+
 AREA_CARDS = (_textbook_card, _mathbook_card, _words_card, _chain_card, _writing_card,
               _idioms_card, _feihualing_card, _polyphone_card, _questionbank_card,
-              _plurals_card, _phrases_card)
+              _plurals_card, _phrases_card, _heritages_card)
 
 
 def merged_recent(user, limit=10, *, mathbook_rows=None):
     """各领域「最近学习行」按时间合并：家长看孩子最近在学什么。"""
     from hanzi.records import recent as hanzi_recent
+    from heritages.records import recent as heritages_recent
     from idioms.records import recent as idioms_recent
     from learning.services import textbook_recent
     from phrases.records import recent as phrases_recent
@@ -215,6 +231,7 @@ def merged_recent(user, limit=10, *, mathbook_rows=None):
     rows.extend(mathbook_rows)
     rows += idioms_recent(user, limit) + poetry_recent(user, limit) + hanzi_recent(user, limit)
     rows += questionbank_recent(user, limit) + plurals_recent(user, limit) + phrases_recent(user, limit)
+    rows += heritages_recent(user, limit)
     rows.sort(key=lambda row: row['when'], reverse=True)
     return rows[:limit]
 

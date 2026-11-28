@@ -1,0 +1,42 @@
+{% extends 'base.html' %}{% load static %}{% block title %}猜遗产 · 世界文化遗产 · 乐学堂{% endblock %}
+{% block content %}<link rel="stylesheet" href="{% static 'heritages/heritages.css' %}?v=1">
+<script src="{% static 'heritages/heritages-quiz.js' %}?v=1" defer></script>
+
+<section class="heritage-hero heritage-hero-compact">
+  <p class="heritage-hero-eyebrow"><span aria-hidden="true">🔍</span> 世界文化遗产</p>
+  <h1>猜遗产</h1>
+  <p class="heritage-hero-lead">读 emoji 和线索，四选一猜出遗产的名字。题库里一共 {{ pool_size }} 处遗产——答错也长知识，答对快去名录里读它的全文。</p>
+</section>
+
+<div class="heritage-workspace heritage-quiz-workspace" data-heritage-quiz
+     data-report-url="{% url 'heritages-report' %}"
+     data-asked="{{ asked }}" data-correct="{{ correct }}">
+  <main class="heritage-main">
+    <section class="heritage-quiz-stage" data-quiz-stage aria-live="polite">
+      <p class="heritage-quiz-counter">题库 {{ pool_size }} 处遗产 · 每题随机抽</p>
+      <p class="heritage-quiz-emoji" data-quiz-emoji aria-hidden="true"></p>
+      <p class="heritage-quiz-clue" data-quiz-clue></p>
+      <div class="heritage-quiz-options" data-quiz-options></div>
+      <p class="heritage-quiz-feedback" data-quiz-feedback role="status"></p>
+      <div class="heritage-quiz-actions">
+        <a class="button small ghost" href="{% url 'heritages-quiz' %}">刷新换题 ↻</a>
+        <a class="button small ghost" data-quiz-detail hidden>读这处遗产的全文 →</a>
+      </div>
+    </section>
+  </main>
+
+  <aside class="heritage-side">
+    <div class="heritage-side-block heritage-side-tools">
+      <p class="heritage-side-title">我的战绩</p>
+      <p class="heritage-quiz-score">累计 <b data-quiz-asked>{{ asked }}</b> 题 · 答对 <b data-quiz-correct>{{ correct }}</b> 题</p>
+      <p class="heritage-quiz-note">题目由页面从深读卡里抽，判分结果会上报记录；登录后计入「我的学习」。</p>
+    </div>
+    <nav class="heritage-side-block" aria-label="名录导航">
+      <p class="heritage-side-title">名录导航</p>
+      <a class="heritage-side-link" href="{% url 'heritages' %}">世界文化遗产名录 →</a>
+      <a class="heritage-side-link" href="{% url 'heritages-globe' %}">世界遗产地球仪 →</a>
+    </nav>
+  </aside>
+</div>
+{{ pool|json_script:"heritage-quiz-data" }}
+{% endblock %}
