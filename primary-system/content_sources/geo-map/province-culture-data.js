@@ -444,6 +444,12 @@ window.GM_PROVINCE_CULTURE = {
   "provinces": [
     {
       "adcode": "110000",
+      "photo": {
+        "file": "assets/province/110000.jpg",
+        "alt": "北京故宫太和殿广场全景，游客沿中轴线行进",
+        "credit": "Marcin Białek（CC BY-SA 4.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3AHall%20of%20Supreme%20Harmony%202010.jpg"
+      },
       "shortNames": [
         "京"
       ],
@@ -482,7 +488,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "从中轴线和层层院落，观察明清宫殿的布局。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/110000.jpg",
+            "alt": "北京故宫太和殿广场全景，游客沿中轴线行进",
+            "credit": "Marcin Białek（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AHall%20of%20Supreme%20Harmony%202010.jpg"
+          }
         },
         {
           "name": "八达岭长城",
@@ -490,7 +502,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "城墙沿山脊延伸，适合对照山势看防御建筑。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/110000-2.jpg",
+            "alt": "八达岭长城沿山脊起伏，敌楼相连",
+            "credit": "CEphoto, Uwe Aranas（CC BY-SA 3.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3ABadaling%20China%20Great-Wall-of-China-01.jpg"
+          }
         }
       ],
       "question": "为什么故宫要连着一层又一层院落？",
@@ -498,6 +516,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "120000",
+      "photo": {
+        "file": "assets/province/120000.jpg",
+        "alt": "天津古文化街的街市、牌楼与旗幌",
+        "credit": "Ermell（CC BY-SA 4.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3ATianjin%20Guwenhua%20Jie-20150522-RM-121846.jpg"
+      },
       "shortNames": [
         "津"
       ],
@@ -536,7 +560,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "从天后宫、手工艺店和街巷观察河海城市的文化。",
           "sources": [
             "tj"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/120000.jpg",
+            "alt": "天津古文化街的街市、牌楼与旗幌",
+            "credit": "Ermell（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3ATianjin%20Guwenhua%20Jie-20150522-RM-121846.jpg"
+          }
         },
         {
           "name": "盘山",
@@ -544,7 +574,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "从城区向北进入山地，对照天津的平原与山地景观。",
           "sources": [
             "tj"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/120000-2.jpg",
+            "alt": "天津蓟州盘山：山径、古塔与定山石",
+            "credit": "rheins（CC BY 3.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3A%E7%9B%98%E5%B1%B1%E9%A1%B6%E5%B3%B0%20-%20Summit%20of%20Mount%20Panshan%20-%202015.10%20-%20panoramio.jpg"
+          }
         }
       ],
       "question": "年画和泥人都能讲故事，它们靠什么表达？",
@@ -552,6 +588,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "130000",
+      "photo": {
+        "file": "assets/province/130000.jpg",
+        "alt": "承德避暑山庄湖区的烟雨楼与荷塘",
+        "credit": "takwing.kwong（CC BY-SA 2.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3AChengde%20Mountain%20Resort%201.jpg"
+      },
       "shortNames": [
         "冀"
       ],
@@ -590,7 +632,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "湖泊、园林和周围寺庙体现不同建筑传统的交流。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/130000.jpg",
+            "alt": "承德避暑山庄湖区的烟雨楼与荷塘",
+            "credit": "takwing.kwong（CC BY-SA 2.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AChengde%20Mountain%20Resort%201.jpg"
+          }
         },
         {
           "name": "山海关",
@@ -598,7 +646,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "山地、城关与海岸相邻，可以观察交通通道与地形的关系。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/130000-2.jpg",
+            "alt": "山海关瓮城的拱形城门洞",
+            "credit": "PQ77wd（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AShanhai%20Pass%20parking%20area.jpg"
+          }
         }
       ],
       "question": "同在河北，梨园、山地和海岸为什么会出现在不同地方？",
@@ -606,6 +660,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "140000",
+      "photo": {
+        "file": "assets/province/140000.jpg",
+        "alt": "平遥古城航拍：城墙圈住整片灰瓦民居",
+        "credit": "Chensiyuan（CC BY-SA 4.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3A1%20pingyao%20ancient%20city%20aerial%20pano%202019.jpg"
+      },
       "shortNames": [
         "晋"
       ],
@@ -644,7 +704,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "从城墙、街道和商号看传统城市与晋商生活。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/140000.jpg",
+            "alt": "平遥古城航拍：城墙圈住整片灰瓦民居",
+            "credit": "Chensiyuan（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3A1%20pingyao%20ancient%20city%20aerial%20pano%202019.jpg"
+          }
         },
         {
           "name": "云冈石窟",
@@ -652,7 +718,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "在石窟造像中观察古代雕刻与文化交流。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/140000-2.jpg",
+            "alt": "云冈石窟第 20 窟大佛与胁侍造像",
+            "credit": "Marcin Białek（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AYungang11%202010.JPG"
+          }
         }
       ],
       "question": "为什么看古城时，除了建筑还要看街道和商号？",
@@ -660,6 +732,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "150000",
+      "photo": {
+        "file": "assets/province/150000.jpg",
+        "alt": "元上都遗址的碑铭石与草原通道",
+        "credit": "xiquinhosilva（CC BY 2.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3AXanadu%20%2854565368321%29.jpg"
+      },
       "shortNames": [
         "内蒙古"
       ],
@@ -699,7 +777,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "在草原上观察古代都城遗迹与周边环境。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/150000.jpg",
+            "alt": "元上都遗址的碑铭石与草原通道",
+            "credit": "xiquinhosilva（CC BY 2.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AXanadu%20%2854565368321%29.jpg"
+          }
         },
         {
           "name": "呼伦贝尔草原",
@@ -707,7 +791,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "观察草原、河流、湿地与畜牧生产的联系。",
           "sources": [
             "nm-tourism"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/150000-2.jpg",
+            "alt": "呼伦贝尔草原上的马群在河边吃草",
+            "credit": "Sergio Tittarini（CC BY 2.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AHulunbuir%20Grasslands%2C%20Inner%20Mongolia.jpg"
+          }
         }
       ],
       "question": "奶豆腐为什么叫豆腐，却不一定用大豆？",
@@ -715,6 +805,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "210000",
+      "photo": {
+        "file": "assets/province/210000.jpg",
+        "alt": "沈阳故宫的宫殿建筑群航拍",
+        "credit": "Techyan（CC BY-SA 4.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3AMukden%20Palace%20drone%20view%206.jpg"
+      },
       "shortNames": [
         "辽"
       ],
@@ -753,7 +849,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "对照北京故宫，观察不同历史阶段的宫殿布局。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/210000.jpg",
+            "alt": "沈阳故宫的宫殿建筑群航拍",
+            "credit": "Techyan（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AMukden%20Palace%20drone%20view%206.jpg"
+          }
         },
         {
           "name": "本溪水洞",
@@ -761,7 +863,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "地下河穿过石灰岩洞穴，可联系流水作用认识溶洞。",
           "sources": [
             "travel-210000"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/210000-2.jpg",
+            "alt": "本溪水洞内乘船游览的地下暗河",
+            "credit": "Yoshi Canopus（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3ABenxi%20Water%20Caves%20-%20By%20boat.jpg"
+          }
         }
       ],
       "question": "海参和玉雕为什么不能只用「都来自辽宁」来解释？",
@@ -769,6 +877,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "220000",
+      "photo": {
+        "file": "assets/province/220000.jpg",
+        "alt": "长白山天池：火山口湖面未化冰，四周是雪峰",
+        "credit": "lienyuan lee（CC BY 3.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3A%E9%95%B7%E7%99%BD%E5%B1%B1%E5%A4%A9%E6%B1%A0%20Heavenly%20Lake%20on%20Changbai%20Mountain%20-%20panoramio.jpg"
+      },
       "shortNames": [
         "吉"
       ],
@@ -807,7 +921,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "高处的火山口湖可用来认识火山地貌。",
           "sources": [
             "travel-220000"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/220000.jpg",
+            "alt": "长白山天池：火山口湖面未化冰，四周是雪峰",
+            "credit": "lienyuan lee（CC BY 3.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3A%E9%95%B7%E7%99%BD%E5%B1%B1%E5%A4%A9%E6%B1%A0%20Heavenly%20Lake%20on%20Changbai%20Mountain%20-%20panoramio.jpg"
+          }
         },
         {
           "name": "集安高句丽遗迹",
@@ -815,7 +935,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "从古城与墓葬遗存观察东北地区的历史文化。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/220000-2.jpg",
+            "alt": "集安将军坟的石砌阶坛与盖石",
+            "credit": "Rolfmueller（CC BY-SA 3.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AGenerals%20tomb%20small%20tomb%202011%2007%2004.jpg"
+          }
         }
       ],
       "question": "为什么东北也能种水稻？",
@@ -823,6 +949,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "230000",
+      "photo": {
+        "file": "assets/province/230000.jpg",
+        "alt": "五大连池的火山熔岩台地与远处的湖泊",
+        "credit": "颜邯（CC BY-SA 4.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3AHornito%20in%20Wudalianchi%201%2C%20Aug%202019.jpg"
+      },
       "shortNames": [
         "黑"
       ],
@@ -861,7 +993,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "火山与熔岩地貌适合比较岩石和湖泊的形成。",
           "sources": [
             "travel-230000"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/230000.jpg",
+            "alt": "五大连池的火山熔岩台地与远处的湖泊",
+            "credit": "颜邯（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AHornito%20in%20Wudalianchi%201%2C%20Aug%202019.jpg"
+          }
         },
         {
           "name": "哈尔滨中央大街",
@@ -869,7 +1007,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "从不同风格的建筑观察城市交流与商业历史。",
           "sources": [
             "hl-street"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/230000-2.jpg",
+            "alt": "哈尔滨中央大街的石头路面与两侧欧式建筑",
+            "credit": "Jonashtand（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3A201906%20Harbin%20Central%20Street%20at%20night%2008.jpg"
+          }
         }
       ],
       "question": "鱼皮为什么能成为工艺材料？",
@@ -877,6 +1021,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "310000",
+      "photo": {
+        "file": "assets/province/310000.jpg",
+        "alt": "从外滩看陆家嘴天际线：东方明珠与上海中心",
+        "credit": "pxfuel（CC0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3AShanghai%20skyline%20from%20the%20bund.jpg"
+      },
       "shortNames": [
         "沪",
         "申"
@@ -916,7 +1066,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "沿江建筑与港口历史，适合观察近代城市的发展。",
           "sources": [
             "sh-bund"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/310000.jpg",
+            "alt": "从外滩看陆家嘴天际线：东方明珠与上海中心",
+            "credit": "pxfuel（CC0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AShanghai%20skyline%20from%20the%20bund.jpg"
+          }
         },
         {
           "name": "豫园",
@@ -924,7 +1080,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "在池水、假山与亭台之间，观察江南园林的空间安排。",
           "sources": [
             "sh-garden"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/310000-2.jpg",
+            "alt": "豫园漏窗里的孔雀雕花剪影",
+            "credit": "pxfuel（CC0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AYuyuan%20Gardens%20-%20concrete%20bird%20design.JPG"
+          }
         }
       ],
       "question": "上海的江边街区和传统园林，分别适合观察什么？",
@@ -932,6 +1094,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "320000",
+      "photo": {
+        "file": "assets/province/320000.jpg",
+        "alt": "苏州拙政园的秋景水池与借景北寺塔",
+        "credit": "King of Hearts（CC BY-SA 4.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3AHumble%20Administrator%27s%20Garden%20Suzhou%20November%202017%20005.jpg"
+      },
       "shortNames": [
         "苏"
       ],
@@ -970,7 +1138,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "借景、叠山与水面组织空间，可比较真实山水和人工营造。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/320000.jpg",
+            "alt": "苏州拙政园的秋景水池与借景北寺塔",
+            "credit": "King of Hearts（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AHumble%20Administrator%27s%20Garden%20Suzhou%20November%202017%20005.jpg"
+          }
         },
         {
           "name": "明孝陵",
@@ -978,7 +1152,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "从陵寝建筑与周围山林观察明代遗存。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/320000-2.jpg",
+            "alt": "明孝陵文武方门的拱门与门钉",
+            "credit": "Chainwit（CC BY 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AChina-Nanjing%20%282024%29%20Ming%20Xiaoling%20%E6%98%8E%E5%AD%9D%E9%99%B5%20-%20img%2014.jpg"
+          }
         }
       ],
       "question": "碧螺春的「洞庭」与洞庭湖是同一个地方吗？",
@@ -986,6 +1166,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "330000",
+      "photo": {
+        "file": "assets/province/330000.jpg",
+        "alt": "杭州西湖湖面游船与远处城市天际线",
+        "credit": "Windmemories（CC BY-SA 4.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3A20260424%20West%20Lake%20and%20Hangzhou%20Skyline.jpg"
+      },
       "shortNames": [
         "浙"
       ],
@@ -1024,7 +1210,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "湖面、堤岸与人文景点共同构成文化景观。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/330000.jpg",
+            "alt": "杭州西湖湖面游船与远处城市天际线",
+            "credit": "Windmemories（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3A20260424%20West%20Lake%20and%20Hangzhou%20Skyline.jpg"
+          }
         },
         {
           "name": "良渚古城遗址",
@@ -1032,7 +1224,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "观察史前城市遗存与水利系统，联系早期社会发展。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/330000-2.jpg",
+            "alt": "良渚古城遗址公园里的考古发掘展示棚",
+            "credit": "Siyuwj（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3ALiangzhu%20Archaeological%20Site%2C%202021-10-07%2007.jpg"
+          }
         }
       ],
       "question": "一块丝绸从哪里开始？",
@@ -1040,6 +1238,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "340000",
+      "photo": {
+        "file": "assets/province/340000.jpg",
+        "alt": "黄山的花岗岩群峰与松林",
+        "credit": "Miaulian（CC BY-SA 3.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3AAnhui%20Huangshan.jpg"
+      },
       "shortNames": [
         "皖"
       ],
@@ -1078,7 +1282,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "观察花岗岩山峰、松树与云雾的组合。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/340000.jpg",
+            "alt": "黄山的花岗岩群峰与松林",
+            "credit": "Miaulian（CC BY-SA 3.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AAnhui%20Huangshan.jpg"
+          }
         },
         {
           "name": "西递与宏村",
@@ -1086,7 +1296,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "白墙黛瓦、街巷和水系体现徽州村落的组织方式。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/340000-2.jpg",
+            "alt": "宏村南湖畔的徽派民居倒影",
+            "credit": "Giovanni Boccardi（CC BY-SA 3.0 igo）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AAncient%20Villages%20in%20Southern%20Anhui%20%E2%80%93%20Xidi%20and%20Hongcun-114147.jpg"
+          }
         }
       ],
       "question": "古村落里的水沟和池塘只是为了好看吗？",
@@ -1094,6 +1310,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "350000",
+      "photo": {
+        "file": "assets/province/350000.jpg",
+        "alt": "福建圆楼内院：木构廊楼挂满灯笼",
+        "credit": "HGShg（CC BY-SA 4.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3ATulou%20from%20Fujian%20-%20Aug%202022.jpg"
+      },
       "shortNames": [
         "闽"
       ],
@@ -1132,7 +1354,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "大型围合式民居可以联系聚落、防御与共同生活。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/350000.jpg",
+            "alt": "福建圆楼内院：木构廊楼挂满灯笼",
+            "credit": "HGShg（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3ATulou%20from%20Fujian%20-%20Aug%202022.jpg"
+          }
         },
         {
           "name": "武夷山",
@@ -1140,7 +1368,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "山地、水系与茶文化相联系，武夷山并非只在一个省内。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/350000-2.jpg",
+            "alt": "武夷山九曲溪的竹筏与玉女峰",
+            "credit": "Msrasnw（CC BY-SA 3.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AJin%20Jun%20Mei%20tea.jpg"
+          }
         }
       ],
       "question": "土楼为什么能让很多人共同生活？",
@@ -1148,6 +1382,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "360000",
+      "photo": {
+        "file": "assets/province/360000.jpg",
+        "alt": "庐山云雾中的悬崖与松林",
+        "credit": "Pauloleong2002（CC BY-SA 4.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3AMount%20Lu.jpg"
+      },
       "shortNames": [
         "赣"
       ],
@@ -1186,7 +1426,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "在山地中观察气候、建筑与人文活动的关系。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/360000.jpg",
+            "alt": "庐山云雾中的悬崖与松林",
+            "credit": "Pauloleong2002（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AMount%20Lu.jpg"
+          }
         },
         {
           "name": "三清山",
@@ -1194,7 +1440,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "花岗岩峰柱是地质景观，可与石灰岩山地作比较。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/360000-2.jpg",
+            "alt": "三清山三清宫一带的林间道观",
+            "credit": "Tyler from Shanghai, China（CC BY 2.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3ASanqing%20Shan%2032.jpg"
+          }
         }
       ],
       "question": "瓷器为什么不能只由「画得好看」来决定成败？",
@@ -1202,6 +1454,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "370000",
+      "photo": {
+        "file": "assets/province/370000.jpg",
+        "alt": "泰山玉皇顶的建筑群",
+        "credit": "╬ಠ益ಠ)（CC0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3AJade%20Emperor%20Peak%20of%20Mount%20Tai%20%E6%B3%B0%E5%B1%B1%E7%8E%89%E7%9A%87%E9%A1%B6%202007%20075.jpg"
+      },
       "shortNames": [
         "鲁"
       ],
@@ -1240,7 +1498,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "从登山路线、碑刻与庙宇认识山岳文化。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/370000.jpg",
+            "alt": "泰山玉皇顶的建筑群",
+            "credit": "╬ಠ益ಠ)（CC0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AJade%20Emperor%20Peak%20of%20Mount%20Tai%20%E6%B3%B0%E5%B1%B1%E7%8E%89%E7%9A%87%E9%A1%B6%202007%20075.jpg"
+          }
         },
         {
           "name": "曲阜三孔",
@@ -1248,7 +1512,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "孔庙、孔府、孔林可联系儒学与历史建筑。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/370000-2.jpg",
+            "alt": "曲阜孔庙前的「万仞宫墙」",
+            "credit": "brett Vachon from Montreal, canada（CC BY 2.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3ATemple%20of%20Confucius%2C%20Qufu%2C%20China%20%2829942258465%29.jpg"
+          }
         }
       ],
       "question": "风筝既是工艺品，也是什么研究对象？",
@@ -1256,6 +1526,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "410000",
+      "photo": {
+        "file": "assets/province/410000.jpg",
+        "alt": "龙门石窟奉先寺的大佛与胁侍造像",
+        "credit": "Rialfver（CC BY-SA 3.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3ALongmen%20Grottoes%203.jpg"
+      },
       "shortNames": [
         "豫"
       ],
@@ -1294,7 +1570,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "沿河崖壁上的石窟造像，可联系雕刻、信仰与交通。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/410000.jpg",
+            "alt": "龙门石窟奉先寺的大佛与胁侍造像",
+            "credit": "Rialfver（CC BY-SA 3.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3ALongmen%20Grottoes%203.jpg"
+          }
         },
         {
           "name": "登封天地之中历史建筑群",
@@ -1302,7 +1584,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "包括不同类型的古建筑，适合对照天文、宗教与教育遗存。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/410000-2.jpg",
+            "alt": "少林寺内的石碑与碑亭",
+            "credit": "Windmemories（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3A20241103%20Steles%20in%20Shaolin%20Temple%2002.jpg"
+          }
         }
       ],
       "question": "为什么河南南部有茶，而有些地方主要种小麦？",
@@ -1310,6 +1598,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "420000",
+      "photo": {
+        "file": "assets/province/420000.jpg",
+        "alt": "武当山云雾缭绕的山峰与宫观",
+        "credit": "维基共享资源（公有领域）",
+        "page": "https://commons.wikimedia.org/wiki/File%3AWudangshan%202003%2010.jpg"
+      },
       "shortNames": [
         "鄂"
       ],
@@ -1348,7 +1642,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "依山而建的宫观可用来观察建筑与地形的关系。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/420000.jpg",
+            "alt": "武当山云雾缭绕的山峰与宫观",
+            "credit": "维基共享资源（公有领域）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AWudangshan%202003%2010.jpg"
+          }
         },
         {
           "name": "神农架",
@@ -1356,7 +1656,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "山地海拔变化带来不同植被与生境。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/420000-2.jpg",
+            "alt": "神农架山脊上的针叶林与草甸",
+            "credit": "维基共享资源（公有领域）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AShennongjia%20Forest%20%2820250119%20~%20Image%201%29.jpg"
+          }
         }
       ],
       "question": "同一种节日在各地会完全一样吗？",
@@ -1364,6 +1670,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "430000",
+      "photo": {
+        "file": "assets/province/430000.jpg",
+        "alt": "张家界石英砂岩峰林",
+        "credit": "Kuruman from Tokyo, Japan（CC BY 2.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3AZhangjiajie%20National%20Forest%20Park.jpg"
+      },
       "shortNames": [
         "湘"
       ],
@@ -1402,7 +1714,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "石英砂岩峰林适合观察岩层与侵蚀地貌。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/430000.jpg",
+            "alt": "张家界石英砂岩峰林",
+            "credit": "Kuruman from Tokyo, Japan（CC BY 2.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AZhangjiajie%20National%20Forest%20Park.jpg"
+          }
         },
         {
           "name": "南岳衡山",
@@ -1410,7 +1728,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "山岳景观与登山、建筑和地方文化相联系。",
           "sources": [
             "travel-430000"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/430000-2.jpg",
+            "alt": "南岳衡山索道上望群峦叠翠",
+            "credit": "Dcpeets（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AHunan%20Hengshan%20summit%20ridge%20banner.jpg"
+          }
         }
       ],
       "question": "织锦和刺绣有什么不同？",
@@ -1418,6 +1742,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "440000",
+      "photo": {
+        "file": "assets/province/440000.jpg",
+        "alt": "开平自力村的碉楼群与稻田",
+        "credit": "Stefan Fussan（CC BY-SA 3.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3AZili%20Village%20Yunhuan%20Lou%200005.jpg"
+      },
       "shortNames": [
         "粤"
       ],
@@ -1456,7 +1786,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "建筑形式体现侨乡生活与中外交流。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/440000.jpg",
+            "alt": "开平自力村的碉楼群与稻田",
+            "credit": "Stefan Fussan（CC BY-SA 3.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AZili%20Village%20Yunhuan%20Lou%200005.jpg"
+          }
         },
         {
           "name": "丹霞山",
@@ -1464,7 +1800,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "红色岩层形成丹霞地貌，可与广西喀斯特比较。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/440000-2.jpg",
+            "alt": "丹霞山的赤壁丹崖与群峰",
+            "credit": "Ethan Lee（CC BY-SA 3.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3ARenhua%2C%20Shaoguan%2C%20Guangdong%2C%20China%20-%20panoramio%20%28469%29.jpg"
+          }
         }
       ],
       "question": "红色山崖和白灰色石灰岩山峰，形成过程一样吗？",
@@ -1472,6 +1814,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "450000",
+      "photo": {
+        "file": "assets/province/450000.jpg",
+        "alt": "漓江阳朔段的喀斯特峰林与江湾",
+        "credit": "chensiyuan（CC BY-SA 4.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3A1%20li%20jiang%20guilin%20yangshuo%202011.jpg"
+      },
       "shortNames": [
         "桂"
       ],
@@ -1510,7 +1858,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "石灰岩峰林与河流构成喀斯特景观。",
           "sources": [
             "travel-450000"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/450000.jpg",
+            "alt": "漓江阳朔段的喀斯特峰林与江湾",
+            "credit": "chensiyuan（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3A1%20li%20jiang%20guilin%20yangshuo%202011.jpg"
+          }
         },
         {
           "name": "左江花山岩画",
@@ -1518,7 +1872,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "临江崖壁上的岩画，可讨论古人留下的图像证据。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/450000-2.jpg",
+            "alt": "左江花山岩画的赭红人形图案",
+            "credit": "xiquinhosilva（CC BY 2.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AZuojiang%20Huashan%20Rock%20Art%20%2853565290489%29.jpg"
+          }
         }
       ],
       "question": "只看岩画，能知道古人的所有想法吗？",
@@ -1526,6 +1886,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "460000",
+      "photo": {
+        "file": "assets/province/460000.jpg",
+        "alt": "海南鹦哥岭一带的热带山地雨林",
+        "credit": "MODIS Land Rapid Response Team, NASA GSFC（Public domain）",
+        "page": "https://commons.wikimedia.org/wiki/File%3AHainan%2C%20China%20%28MODIS%202021-02-16%29.jpg"
+      },
       "shortNames": [
         "琼"
       ],
@@ -1564,7 +1930,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "观察热带森林的层次与生物生境。",
           "sources": [
             "hi-forest"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/460000.jpg",
+            "alt": "海南鹦哥岭一带的热带山地雨林",
+            "credit": "MODIS Land Rapid Response Team, NASA GSFC（Public domain）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AHainan%2C%20China%20%28MODIS%202021-02-16%29.jpg"
+          }
         },
         {
           "name": "天涯海角海岸",
@@ -1572,7 +1944,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "从海岸岩石、沙滩与植被认识热带滨海环境。",
           "sources": [
             "travel-460000"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/460000-2.jpg",
+            "alt": "三亚天涯海角的巨石、沙滩与椰林",
+            "credit": "Anna Frodesiak（CC0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3ATianya%20Haijiao%20-%2001.jpg"
+          }
         }
       ],
       "question": "海南只有沙滩吗？",
@@ -1580,6 +1958,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "500000",
+      "photo": {
+        "file": "assets/province/500000.jpg",
+        "alt": "大足石刻宝顶山的摩崖造像群",
+        "credit": "Truthven（CC BY-SA 3.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3ADazu%20rock%20carvings%201.JPG"
+      },
       "shortNames": [
         "渝"
       ],
@@ -1618,7 +2002,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "从石刻内容与细节观察宋代等时期的雕刻艺术。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/500000.jpg",
+            "alt": "大足石刻宝顶山的摩崖造像群",
+            "credit": "Truthven（CC BY-SA 3.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3ADazu%20rock%20carvings%201.JPG"
+          }
         },
         {
           "name": "瞿塘峡",
@@ -1626,7 +2016,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "长江穿过山地，峡谷与航运共同塑造地方生活。",
           "sources": [
             "travel-500000"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/500000-2.jpg",
+            "alt": "瞿塘峡口云雾中的山与江面",
+            "credit": "Hugh Llewelyn from Keynsham, UK（CC BY-SA 2.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AQutang%20Gorge%20%2843588474294%29.jpg"
+          }
         }
       ],
       "question": "榨菜里的「榨」和夏布里的「夏」给了你什么线索？",
@@ -1634,6 +2030,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "510000",
+      "photo": {
+        "file": "assets/province/510000.jpg",
+        "alt": "从秦堰楼俯瞰都江堰：鱼嘴长堤把岷江分成两股",
+        "credit": "星星（CC BY-SA 4.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3ADujiang%20Weir.jpg"
+      },
       "shortNames": [
         "川",
         "蜀"
@@ -1673,7 +2075,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "分水、排沙等工程可联系河流与农业。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/510000.jpg",
+            "alt": "从秦堰楼俯瞰都江堰：鱼嘴长堤把岷江分成两股",
+            "credit": "星星（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3ADujiang%20Weir.jpg"
+          }
         },
         {
           "name": "九寨沟",
@@ -1681,7 +2089,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "高山湖泊、瀑布与森林呈现山地水景。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/510000-2.jpg",
+            "alt": "九寨沟芦苇海的碧水与芦苇丛",
+            "credit": "Suicasmo（CC0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AReed%20Lake%20%28Jiuzhaigou%20Valley%29%2020260511-1.jpg"
+          }
         }
       ],
       "question": "都江堰为什么适合把地理和工程放在一起学？",
@@ -1689,6 +2103,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "520000",
+      "photo": {
+        "file": "assets/province/520000.jpg",
+        "alt": "黄果树瀑布全景与下方水潭",
+        "credit": "Mrspaceman（公有领域）",
+        "page": "https://commons.wikimedia.org/wiki/File%3AHuangguoshu%20dapubu.jpg"
+      },
       "shortNames": [
         "黔",
         "贵"
@@ -1728,7 +2148,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "河流越过地形落差形成瀑布，可观察水流与岩层。",
           "sources": [
             "travel-520000"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/520000.jpg",
+            "alt": "黄果树瀑布全景与下方水潭",
+            "credit": "Mrspaceman（公有领域）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AHuangguoshu%20dapubu.jpg"
+          }
         },
         {
           "name": "梵净山",
@@ -1736,7 +2162,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "山地生态与独特峰体相联系，适合观察海拔变化。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/520000-2.jpg",
+            "alt": "梵净山蘑菇石在日出金光下",
+            "credit": "sizzhot0（CC0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AFanjingshan-new.jpg"
+          }
         }
       ],
       "question": "多人合唱怎样做到既有不同声音又能配合？",
@@ -1744,6 +2176,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "530000",
+      "photo": {
+        "file": "assets/province/530000.jpg",
+        "alt": "丽江古城的木构铺面与石板街",
+        "credit": "CEphoto, Uwe Aranas（CC BY-SA 3.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3ALijiang%20Yunnan%20Heritage-shops-in-old-town-01.jpg"
+      },
       "shortNames": [
         "滇",
         "云"
@@ -1783,7 +2221,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "街巷、水系与地方生活共同构成古城景观。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/530000.jpg",
+            "alt": "丽江古城的木构铺面与石板街",
+            "credit": "CEphoto, Uwe Aranas（CC BY-SA 3.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3ALijiang%20Yunnan%20Heritage-shops-in-old-town-01.jpg"
+          }
         },
         {
           "name": "哈尼梯田",
@@ -1791,7 +2235,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "森林、村寨、梯田与水系可作为相互联系的整体观察。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/530000-2.jpg",
+            "alt": "元阳哈尼梯田灌水期的彩色梯田",
+            "credit": "Jialiang Gao, www.peace-on-earth.org（CC BY-SA 3.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3ATerrace%20field%20yunnan%20china%20denoised.jpg"
+          }
         }
       ],
       "question": "梯田为什么不能只看一层层田面？",
@@ -1799,6 +2249,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "540000",
+      "photo": {
+        "file": "assets/province/540000.jpg",
+        "alt": "拉萨布达拉宫的白宫红宫建筑群",
+        "credit": "Jan Kranendonk（CC BY-SA 4.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3APotala%20Palace%20in%20Lhasa%2C%20Tibet.jpg"
+      },
       "shortNames": [
         "藏"
       ],
@@ -1837,7 +2293,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "依山而建的建筑群与城市环境相联系。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/540000.jpg",
+            "alt": "拉萨布达拉宫的白宫红宫建筑群",
+            "credit": "Jan Kranendonk（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3APotala%20Palace%20in%20Lhasa%2C%20Tibet.jpg"
+          }
         },
         {
           "name": "珠穆朗玛峰",
@@ -1845,7 +2307,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "高海拔山地有冰雪与垂直自然带，是中尼边境的山峰。",
           "sources": [
             "travel-540000"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/540000-2.jpg",
+            "alt": "珠穆朗玛峰北坡的雪山与冰川谷地",
+            "credit": "Luca Galuzzi (Lucag)（CC BY-SA 2.5）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AEverest%20North%20Face%20toward%20Base%20Camp%20Tibet%20Luca%20Galuzzi%202006.jpg"
+          }
         }
       ],
       "question": "认识高原生活时，为什么要同时看农业与手工业？",
@@ -1853,6 +2321,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "610000",
+      "photo": {
+        "file": "assets/province/610000.jpg",
+        "alt": "兵马俑一号坑里的陶俑军阵",
+        "credit": "Gary Lee Todd, Ph.D（CC0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3AQin%20Terracotta%20Army%2C%20Pit%201%2009.jpg"
+      },
       "shortNames": [
         "陕",
         "秦"
@@ -1892,7 +2366,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "从陶俑、兵器与排列认识考古证据和秦代历史。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/610000.jpg",
+            "alt": "兵马俑一号坑里的陶俑军阵",
+            "credit": "Gary Lee Todd, Ph.D（CC0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AQin%20Terracotta%20Army%2C%20Pit%201%2009.jpg"
+          }
         },
         {
           "name": "华山",
@@ -1900,7 +2380,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "陡峭花岗岩山地，适合联系山脉、岩石与地形。",
           "sources": [
             "travel-610000"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/610000-2.jpg",
+            "alt": "华山西峰绝壁与云海",
+            "credit": "Darren On The Road（CC BY 2.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AXi%27anviewmountain.jpg"
+          }
         }
       ],
       "question": "兵马俑能提供哪些历史证据？",
@@ -1908,6 +2394,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "620000",
+      "photo": {
+        "file": "assets/province/620000.jpg",
+        "alt": "敦煌莫高窟九层楼与崖面上的洞窟",
+        "credit": "Zhangzhugang（CC BY-SA 4.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3ADunhuang%20Mogao%20Ku%202013.12.31%2012-30-18.jpg"
+      },
       "shortNames": [
         "陇",
         "甘"
@@ -1947,7 +2439,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "壁画与彩塑留下丝绸之路文化交流的证据。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/620000.jpg",
+            "alt": "敦煌莫高窟九层楼与崖面上的洞窟",
+            "credit": "Zhangzhugang（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3ADunhuang%20Mogao%20Ku%202013.12.31%2012-30-18.jpg"
+          }
         },
         {
           "name": "张掖丹霞",
@@ -1955,7 +2453,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "观察彩色岩层与山地形态，不把颜色直接等同于形成年代。",
           "sources": [
             "travel-620000"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/620000-2.jpg",
+            "alt": "张掖七彩丹霞的丘陵与道路",
+            "credit": "YubYub41（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AZhangye%20Danxia.JPG"
+          }
         }
       ],
       "question": "干旱地区为什么也能出现果园？",
@@ -1963,6 +2467,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "630000",
+      "photo": {
+        "file": "assets/province/630000.jpg",
+        "alt": "青海湖湖岸草地与远山",
+        "credit": "Jonashtand（CC BY-SA 4.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3A202606%20Qinghai%20Lake%2016.jpg"
+      },
       "shortNames": [
         "青"
       ],
@@ -2001,7 +2511,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "内陆咸水湖与周边草原、湿地构成多种生境。",
           "sources": [
             "travel-630000"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/630000.jpg",
+            "alt": "青海湖湖岸草地与远山",
+            "credit": "Jonashtand（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3A202606%20Qinghai%20Lake%2016.jpg"
+          }
         },
         {
           "name": "可可西里",
@@ -2009,7 +2525,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "高海拔生态系统可联系野生动物栖息地。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/630000-2.jpg",
+            "alt": "可可西里的高原草甸、湖泊与远山",
+            "credit": "始见 (Archived)（CC BY 2.5 cn）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AHoh%20Xil.jpg"
+          }
         }
       ],
       "question": "湖泊、草原与牧业能分开理解吗？",
@@ -2017,6 +2539,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "640000",
+      "photo": {
+        "file": "assets/province/640000.jpg",
+        "alt": "沙坡头的黄河弯、吊桥与沙漠",
+        "credit": "sylvannus（CC BY-SA 3.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3A%E6%B2%99%E5%9D%A1%E5%A4%B4%2C%20Shapotou%2C%20Tengger%20Desert%20-%20panoramio%20%281%29.jpg"
+      },
       "shortNames": [
         "宁"
       ],
@@ -2055,7 +2583,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "黄河、沙漠与绿洲相邻，适合观察不同环境的边界。",
           "sources": [
             "travel-640000"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/640000.jpg",
+            "alt": "沙坡头的黄河弯、吊桥与沙漠",
+            "credit": "sylvannus（CC BY-SA 3.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3A%E6%B2%99%E5%9D%A1%E5%A4%B4%2C%20Shapotou%2C%20Tengger%20Desert%20-%20panoramio%20%281%29.jpg"
+          }
         },
         {
           "name": "西夏陵",
@@ -2063,7 +2597,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "地面遗存与考古材料帮助认识西夏历史。",
           "sources": [
             "travel-640000"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/640000-2.jpg",
+            "alt": "西夏陵的夯土陵塔",
+            "credit": "BabelStone（CC BY-SA 3.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AXiXia%20Tombs%201%20and%202%20A.jpg"
+          }
         }
       ],
       "question": "为什么在沙漠边缘也能看到绿洲农业？",
@@ -2071,6 +2611,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "650000",
+      "photo": {
+        "file": "assets/province/650000.jpg",
+        "alt": "天山天池的湖水、云杉与雪峰",
+        "credit": "Yaoleilei（CC BY-SA 3.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3ATianshan%20tianchi.jpg"
+      },
       "shortNames": [
         "新"
       ],
@@ -2109,7 +2655,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "高山、森林与湖泊反映山地环境差异。",
           "sources": [
             "travel-650000"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/650000.jpg",
+            "alt": "天山天池的湖水、云杉与雪峰",
+            "credit": "Yaoleilei（CC BY-SA 3.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3ATianshan%20tianchi.jpg"
+          }
         },
         {
           "name": "喀什古城",
@@ -2117,7 +2669,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "街巷、民居与商贸生活可联系绿洲城市历史。",
           "sources": [
             "travel-650000"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/650000-2.jpg",
+            "alt": "喀什古城东门前的游人",
+            "credit": "Yaoleilei（CC BY-SA 3.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AEast%20gate%20of%20the%20Ancient%20City%20of%20Kashi%20%2820230923104429%29.jpg"
+          }
         }
       ],
       "question": "新疆为什么同时有雪山、荒漠和果园？",
@@ -2125,6 +2683,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "710000",
+      "photo": {
+        "file": "assets/province/710000.jpg",
+        "alt": "日月潭水社码头与湖上青山",
+        "credit": "LowensteinYang（CC BY-SA 4.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3A%E6%97%A5%E6%9C%88%E6%BD%AD%E6%B0%B4%E7%A4%BE%E7%A2%BC%E9%A0%AD%20View%20of%20Shuishe%20Pier%20from%20Sun%20Moon%20Lake%2020151213.jpg"
+      },
       "shortNames": [
         "台"
       ],
@@ -2163,7 +2727,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "山地湖泊与周边聚落相联系，可对照地形观察。",
           "sources": [
             "tw-scenery"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/710000.jpg",
+            "alt": "日月潭水社码头与湖上青山",
+            "credit": "LowensteinYang（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3A%E6%97%A5%E6%9C%88%E6%BD%AD%E6%B0%B4%E7%A4%BE%E7%A2%BC%E9%A0%AD%20View%20of%20Shuishe%20Pier%20from%20Sun%20Moon%20Lake%2020151213.jpg"
+          }
         },
         {
           "name": "阿里山",
@@ -2171,7 +2741,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "从森林、山地交通与茶园观察不同海拔的环境。",
           "sources": [
             "tw-food"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/710000-2.jpg",
+            "alt": "阿里山森林铁路的小火车",
+            "credit": "Shoichi（CC BY-SA 3.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3ATrain%20of%20Ali%20Mountain%20in%20Taiwan.jpg"
+          }
         }
       ],
       "question": "岛屿上的海岸与高山，环境会一样吗？",
@@ -2179,6 +2755,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "810000",
+      "photo": {
+        "file": "assets/province/810000.jpg",
+        "alt": "从太平山俯瞰维多利亚港夜景",
+        "credit": "Benh LIEU SONG (Flickr)（CC BY-SA 4.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3AHong%20Kong%20Harbour%20Night%202019-06-11.jpg"
+      },
       "shortNames": [
         "港"
       ],
@@ -2217,7 +2799,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "港湾、航运与两岸城市空间相联系。",
           "sources": [
             "hk-scenery"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/810000.jpg",
+            "alt": "从太平山俯瞰维多利亚港夜景",
+            "credit": "Benh LIEU SONG (Flickr)（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AHong%20Kong%20Harbour%20Night%202019-06-11.jpg"
+          }
         },
         {
           "name": "香港联合国教科文组织世界地质公园",
@@ -2225,7 +2813,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "海岸、火山岩与沉积岩景观有不同形成过程。",
           "sources": [
             "hk-geo"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/810000-2.jpg",
+            "alt": "香港地质公园的六角形火山岩柱",
+            "credit": "Minghong（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AHexagonal%20volcanic%20tuffs%20at%20East%20Dam%20of%20High%20Island%20Reservoir%201.jpg"
+          }
         }
       ],
       "question": "香港只有高楼吗？",
@@ -2233,6 +2827,12 @@ window.GM_PROVINCE_CULTURE = {
     },
     {
       "adcode": "820000",
+      "photo": {
+        "file": "assets/province/820000.jpg",
+        "alt": "澳门大三巴牌坊的石雕立面",
+        "credit": "Ank Kumar（CC BY-SA 4.0）",
+        "page": "https://commons.wikimedia.org/wiki/File%3ARuins%20of%20Saint%20Paul%27s%2C%20Macau%20%28Ank%20Kumar%29%2010.jpg"
+      },
       "shortNames": [
         "澳"
       ],
@@ -2271,7 +2871,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "建筑遗存可联系宗教、城市与中外交流历史。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/820000.jpg",
+            "alt": "澳门大三巴牌坊的石雕立面",
+            "credit": "Ank Kumar（CC BY-SA 4.0）",
+            "page": "https://commons.wikimedia.org/wiki/File%3ARuins%20of%20Saint%20Paul%27s%2C%20Macau%20%28Ank%20Kumar%29%2010.jpg"
+          }
         },
         {
           "name": "妈阁庙",
@@ -2279,7 +2885,13 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "庙宇与海港生活相连，可与周边街道共同观察。",
           "sources": [
             "wh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/820000-2.jpg",
+            "alt": "妈阁庙的山门与庙宇",
+            "credit": "Abasaa（Public domain）",
+            "page": "https://commons.wikimedia.org/wiki/File%3AA-Ma%20Temple%20%28Macau%29%2001.JPG"
+          }
         }
       ],
       "question": "为什么比较两种舞龙时，要先看龙的结构？",
