@@ -159,9 +159,22 @@
 .heritage-quiz-score { margin: 0 0 6px; font-size: 1.05rem; }
 .heritage-quiz-note { margin: 0; font-size: .85rem; line-height: 1.6; color: #5f6f66; }
 
+/* 详情页图库：宽屏两列，窄屏单列；卡片复用 .heritage-media 的 16/9 裁切。 */
+.heritage-gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.heritage-gallery-grid .heritage-media { margin: 0; }
+
+/* 延伸资料：外部链接列表（维基百科词条、遗产官网等，需联网）。 */
+.heritage-resource-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.heritage-resource-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.heritage-resource-list a { font-weight: 650; color: var(--green-dark); }
+.heritage-resource-list a:hover { text-decoration: underline; }
+.heritage-resource-list .note { font-size: .82rem; color: #5f6f66; }
+.heritage-resources-note { margin: 10px 0 0; font-size: .8rem; color: #5f6f66; }
+
 @media (max-width: 900px) {
   .heritage-hero, .heritage-about, .heritage-featured, .heritage-brief, .heritage-filters { padding-left: 12px; padding-right: 12px; }
   .heritage-hero { padding: 24px 20px; }
   .heritage-globe-layout { grid-template-columns: minmax(0, 1fr); }
   .heritage-globe-panel { min-height: 0; }
+  .heritage-gallery-grid { grid-template-columns: minmax(0, 1fr); }
 }

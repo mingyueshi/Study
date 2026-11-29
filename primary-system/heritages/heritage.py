@@ -6,6 +6,7 @@ data/README.md。坏数据抛 ``ImproperlyConfigured`` 拒绝上线。
 """
 import json
 import re
+import urllib.parse
 from functools import lru_cache
 from pathlib import Path
 
@@ -19,6 +20,28 @@ DEPTHS = ('featured', 'brief')
 MIN_SITES = 60
 MIN_FEATURED = 24
 CIV_ID_RE = re.compile(r'^[a-z][a-z0-9-]*$')
+# 外部延伸资料允许的域名白名单：UNESCO 档案、维基百科词条、维基共享图库分类，
+# 以及逐一验证可达的遗产官方管理/博物馆网站（新增官方站先在此登记，再写进数据）。
+RESOURCE_HOSTS = frozenset({
+    'whc.unesco.org', 'zh.wikipedia.org', 'commons.wikimedia.org',
+    'www.dpm.org.cn', 'www.dha.ac.cn', 'www.bmy.com.cn', 'www.jiuzhai.com',
+    'www.potalapalace.cn', 'www.szgarden.com.cn', 'www.culturalheritage.mo',
+    'www.yinxubwg.cn', 'www.lzmuseum.cn',
+    'www.machupicchu.gob.pe', 'www.visitpetra.jo', 'www.tajmahal.gov.in',
+    'www.mezquita-catedraldecordoba.es',
+    'www.sypm.org.cn', 'www.summerpalace.net.cn', 'www.zkd.cn',
+    'bjaxiscloud.com.cn', 'www.bishushanzhuang.com.cn', 'www.jnkzwljt.com',
+    'www.mingshisanling.com', 'www.wtsykfwzx.com', 'www.yellowsea-wetland.cn',
+    'dttzn.com', 'westlake.hangzhou.gov.cn', 'www.chinaxidi.com.cn',
+    'www.huangshan.com.cn', 'www.grandcanalmuseum.cn', 'www.djy517.com',
+    'www.huanglong.com', 'www.ljgc517.com', 'tsgw.taian.gov.cn',
+    'www.wyschina.com', 'www.zhangjiajieforestpark.com', 'www.fanjingshan.cn',
+    'www.lmsk.cn',
+    'egymonuments.gov.eg', 'www.ysma.gr', 'ticketing.colosseo.it',
+    'www.persepolis.ir', 'boletos.culturaguate.gob.gt',
+    'www.rapanuinationalpark.com',
+})
+MAX_RESOURCES = 4
 
 
 @lru_cache(maxsize=1)
@@ -100,11 +123,25 @@ def validate(data):
                                                      for key in ("src", "caption", "page")):
                 raise ImproperlyConfigured(f"{site_id} 的图库条目字段不全。")
             if not item["src"].startswith(('https://whc.unesco.org/uploads/sites/site_',
+                                           'https://thumb.wikimedia.org/wikipedia/commons/thumb/',
                                            'https://upload.wikimedia.org/wikipedia/commons/')):
                 raise ImproperlyConfigured(f"{site_id} 的图库图片链接不合法：{item['src'][:60]}")
             if not item["page"].startswith(('https://whc.unesco.org/en/list/',
                                             'https://commons.wikimedia.org/wiki/')):
                 raise ImproperlyConfigured(f"{site_id} 的图库出处链接不合法。")
+            if '?' in item['src']:
+                raise ImproperlyConfigured(f"{site_id} 的图库图片链接不应带查询参数：{item['src'][:60]}")
+        resources = site.get("resources")
+        if resources is not None:
+            if not isinstance(resources, list) or not resources or len(resources) > MAX_RESOURCES:
+                raise ImproperlyConfigured(f"{site_id} 的外部资源数量不合法。")
+            for item in resources:
+                if not isinstance(item, dict) or not all(isinstance(item.get(key), str) and item[key].strip()
+                                                         for key in ("label", "url", "note")):
+                    raise ImproperlyConfigured(f"{site_id} 的外部资源条目字段不全。")
+                parts = urllib.parse.urlsplit(item["url"])
+                if parts.scheme != "https" or parts.hostname not in RESOURCE_HOSTS:
+                    raise ImproperlyConfigured(f"{site_id} 的外部资源链接不在白名单：{item['url'][:60]}")
         if site["depth"] == "featured":
             featured += 1
             emoji = site.get("emoji", "")

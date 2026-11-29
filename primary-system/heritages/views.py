@@ -34,11 +34,14 @@ def _coordinates(site):
 
 
 def _site_view(site):
-    """模板视图字段：类型中文名 + UNESCO 档案页链接（需联网）+ 坐标文案。"""
+    """模板视图字段：类型中文名 + UNESCO 档案页链接（需联网）+ 坐标文案 + 图库
+    （数据里首条通常与主图相同，展示时跳过重复，避免详情页出现两张一样的照片）。"""
     ref = site.get('unesco_ref')
+    image = site.get('image')
     return {**site, 'kind_label': KIND_LABELS[site['kind']],
             'unesco_url': f'https://whc.unesco.org/en/list/{ref}/' if ref else None,
-            'coordinates': _coordinates(site)}
+            'coordinates': _coordinates(site),
+            'gallery': [item for item in site.get('images', []) if item['src'] != image]}
 
 
 @ensure_csrf_cookie

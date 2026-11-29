@@ -99,6 +99,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/67054-The-Great-Wall%2C_Mutianyu.jpg/960px-67054-The-Great-Wall%2C_Mutianyu.jpg",
           "caption": "慕田峪敌台与垛口",
           "page": "https://commons.wikimedia.org/wiki/File:67054-The-Great-Wall,_Mutianyu.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/20090529_Great_Wall_8185.jpg/960px-20090529_Great_Wall_8185.jpg",
+          "caption": "长城敌楼群山之间",
+          "page": "https://commons.wikimedia.org/wiki/File:20090529_Great_Wall_8185.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/20090529_Great_Wall_8219.jpg/960px-20090529_Great_Wall_8219.jpg",
+          "caption": "长城墙体蜿蜒",
+          "page": "https://commons.wikimedia.org/wiki/File:20090529_Great_Wall_8219.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/GreatWall6.jpg/960px-GreatWall6.jpg",
+          "caption": "长城雄关远眺",
+          "page": "https://commons.wikimedia.org/wiki/File:GreatWall6.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：长城",
+          "url": "https://zh.wikipedia.org/wiki/%E9%95%BF%E5%9F%8E",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：长城",
+          "url": "https://commons.wikimedia.org/wiki/Category:Great_Wall_of_China",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -174,6 +201,43 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Meridian_Gate_%28Forbidden_City%29_2015_August.jpg/960px-Meridian_Gate_%28Forbidden_City%29_2015_August.jpg",
           "caption": "午门城楼近景",
           "page": "https://commons.wikimedia.org/wiki/File:Meridian_Gate_(Forbidden_City)_2015_August.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Sunset_of_the_Forbidden_City_2006.JPG/960px-Sunset_of_the_Forbidden_City_2006.JPG",
+          "caption": "故宫暮色",
+          "page": "https://commons.wikimedia.org/wiki/File:Sunset_of_the_Forbidden_City_2006.JPG"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/The_Forbidden_City_-_View_from_Coal_Hill.jpg/960px-The_Forbidden_City_-_View_from_Coal_Hill.jpg",
+          "caption": "从景山俯瞰故宫",
+          "page": "https://commons.wikimedia.org/wiki/File:The_Forbidden_City_-_View_from_Coal_Hill.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Bejing_Forbidden_City_Relief-20071018-RM-152135.jpg/960px-Bejing_Forbidden_City_Relief-20071018-RM-152135.jpg",
+          "caption": "宫殿石雕细节",
+          "page": "https://commons.wikimedia.org/wiki/File:Bejing_Forbidden_City_Relief-20071018-RM-152135.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：故宫",
+          "url": "https://zh.wikipedia.org/wiki/%E6%95%85%E5%AE%AB",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "故宫博物院",
+          "url": "https://www.dpm.org.cn/",
+          "note": "官方网站：开放与参观信息"
+        },
+        {
+          "label": "沈阳故宫博物院官网",
+          "url": "https://www.sypm.org.cn",
+          "note": "官方网站：开放时间与参观信息"
+        },
+        {
+          "label": "维基共享图库：北京故宫",
+          "url": "https://commons.wikimedia.org/wiki/Category:Forbidden_City",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -248,6 +312,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Mogao_Caves%2C_cave_159_musicians.jpg/960px-Mogao_Caves%2C_cave_159_musicians.jpg",
           "caption": "洞窟壁画中的乐伎形象",
           "page": "https://commons.wikimedia.org/wiki/File:Mogao_Caves,_cave_159_musicians.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Reproduced_Mural_of_220_cave%2C_Mogao_caves%2C_Dunhuang.jpg/960px-Reproduced_Mural_of_220_cave%2C_Mogao_caves%2C_Dunhuang.jpg",
+          "caption": "洞窟壁画复原",
+          "page": "https://commons.wikimedia.org/wiki/File:Reproduced_Mural_of_220_cave,_Mogao_caves,_Dunhuang.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Mogao_Cave_329.jpg/960px-Mogao_Cave_329.jpg",
+          "caption": "第329窟内景",
+          "page": "https://commons.wikimedia.org/wiki/File:Mogao_Cave_329.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Mural_-_Mogao_Caves%2C_Dunhuang.jpg/960px-Mural_-_Mogao_Caves%2C_Dunhuang.jpg",
+          "caption": "壁画局部",
+          "page": "https://commons.wikimedia.org/wiki/File:Mural_-_Mogao_Caves,_Dunhuang.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：莫高窟",
+          "url": "https://zh.wikipedia.org/wiki/%E8%8E%AB%E9%AB%98%E7%AA%9F",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "敦煌研究院",
+          "url": "https://www.dha.ac.cn/",
+          "note": "官方网站：开放与参观信息"
+        },
+        {
+          "label": "维基共享图库：莫高窟",
+          "url": "https://commons.wikimedia.org/wiki/Category:Mogao_Caves",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -322,6 +418,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Qin_Terracotta_Army%2C_Pit_1_06.jpg/960px-Qin_Terracotta_Army%2C_Pit_1_06.jpg",
           "caption": "一号坑军阵局部",
           "page": "https://commons.wikimedia.org/wiki/File:Qin_Terracotta_Army,_Pit_1_06.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/51714-Terracota-Army.jpg/960px-51714-Terracota-Army.jpg",
+          "caption": "一号坑军阵",
+          "page": "https://commons.wikimedia.org/wiki/File:51714-Terracota-Army.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Qin_Shihuang_Terracotta_Army%2C_Pit_1.jpg/960px-Qin_Shihuang_Terracotta_Army%2C_Pit_1.jpg",
+          "caption": "一号坑陶俑队列",
+          "page": "https://commons.wikimedia.org/wiki/File:Qin_Shihuang_Terracotta_Army,_Pit_1.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Terracotta_Army%2C_View_of_Pit_1.jpg/960px-Terracotta_Army%2C_View_of_Pit_1.jpg",
+          "caption": "一号坑全景",
+          "page": "https://commons.wikimedia.org/wiki/File:Terracotta_Army,_View_of_Pit_1.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：秦始皇陵",
+          "url": "https://zh.wikipedia.org/wiki/%E7%A7%A6%E5%A7%8B%E7%9A%87%E9%99%B5",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "秦始皇帝陵博物院",
+          "url": "https://www.bmy.com.cn/index.html",
+          "note": "官方网站：开放与参观信息"
+        },
+        {
+          "label": "维基共享图库：秦始皇陵及兵马俑坑",
+          "url": "https://commons.wikimedia.org/wiki/Category:Terracotta_Army",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -396,6 +524,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Peak_of_Mount_Tai_%E6%B3%B0%E5%B1%B1%E5%B1%B1%E9%A1%B6_Taishan_2007_070.jpg/960px-Peak_of_Mount_Tai_%E6%B3%B0%E5%B1%B1%E5%B1%B1%E9%A1%B6_Taishan_2007_070.jpg",
           "caption": "泰山山顶群峰",
           "page": "https://commons.wikimedia.org/wiki/File:Peak_of_Mount_Tai_%E6%B3%B0%E5%B1%B1%E5%B1%B1%E9%A1%B6_Taishan_2007_070.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Top_of_Mount_Tai_%28Taishan%29_%E6%B3%B0%E5%B1%B1%E6%9E%81%E9%A1%B6_2007_034.jpg/960px-Top_of_Mount_Tai_%28Taishan%29_%E6%B3%B0%E5%B1%B1%E6%9E%81%E9%A1%B6_2007_034.jpg",
+          "caption": "泰山极顶",
+          "page": "https://commons.wikimedia.org/wiki/File:Top_of_Mount_Tai_(Taishan)_%E6%B3%B0%E5%B1%B1%E6%9E%81%E9%A1%B6_2007_034.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/50549-Mount_Tai-Taishan_%E6%B3%B0%E5%B1%B1.jpg/960px-50549-Mount_Tai-Taishan_%E6%B3%B0%E5%B1%B1.jpg",
+          "caption": "泰山山景",
+          "page": "https://commons.wikimedia.org/wiki/File:50549-Mount_Tai-Taishan_%E6%B3%B0%E5%B1%B1.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Mount_tai_south_gate_to_heaven_2006_09_1.jpg/960px-Mount_tai_south_gate_to_heaven_2006_09_1.jpg",
+          "caption": "南天门",
+          "page": "https://commons.wikimedia.org/wiki/File:Mount_tai_south_gate_to_heaven_2006_09_1.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：泰山",
+          "url": "https://zh.wikipedia.org/wiki/%E6%B3%B0%E5%B1%B1",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "泰山风景名胜区管委会官网",
+          "url": "https://tsgw.taian.gov.cn",
+          "note": "官方网站：景区资讯与游览服务"
+        },
+        {
+          "label": "维基共享图库：泰山",
+          "url": "https://commons.wikimedia.org/wiki/Category:Mount_Tai",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -431,6 +591,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Zhoukoudian_65986-Peking-Man-Site_%2828682231176%29.jpg/960px-Zhoukoudian_65986-Peking-Man-Site_%2828682231176%29.jpg",
           "caption": "周口店遗址保护棚",
           "page": "https://commons.wikimedia.org/wiki/File:Zhoukoudian_65986-Peking-Man-Site_(28682231176).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Zhoukoudian_Entrance.JPG/960px-Zhoukoudian_Entrance.JPG",
+          "caption": "遗址洞口",
+          "page": "https://commons.wikimedia.org/wiki/File:Zhoukoudian_Entrance.JPG"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Zhoukoudian_Pachycrocuta.jpg/960px-Zhoukoudian_Pachycrocuta.jpg",
+          "caption": "出土鬣狗化石",
+          "page": "https://commons.wikimedia.org/wiki/File:Zhoukoudian_Pachycrocuta.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：周口店遗址",
+          "url": "https://zh.wikipedia.org/wiki/%E5%91%A8%E5%8F%A3%E5%BA%97%E9%81%97%E5%9D%80",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "周口店遗址博物馆官网",
+          "url": "https://www.zkd.cn",
+          "note": "官方网站：开放时间与参观信息"
+        },
+        {
+          "label": "维基共享图库：周口店遗址",
+          "url": "https://commons.wikimedia.org/wiki/Category:Zhoukoudian_Peking_Man_Site",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -461,6 +648,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Huangshan_Mountain_-_panoramio.jpg/960px-Huangshan_Mountain_-_panoramio.jpg",
           "caption": "黄山花岗岩峰林与奇松",
           "page": "https://commons.wikimedia.org/wiki/File:Huangshan_Mountain_-_panoramio.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Huangshan_mist_20141109.jpg/960px-Huangshan_mist_20141109.jpg",
+          "caption": "黄山云雾",
+          "page": "https://commons.wikimedia.org/wiki/File:Huangshan_mist_20141109.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Mount-huangshan_53319729912.jpg/960px-Mount-huangshan_53319729912.jpg",
+          "caption": "黄山奇峰",
+          "page": "https://commons.wikimedia.org/wiki/File:Mount-huangshan_53319729912.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Ying_Ke_Pine.JPG/960px-Ying_Ke_Pine.JPG",
+          "caption": "迎客松：侧枝平伸似迎客",
+          "page": "https://commons.wikimedia.org/wiki/File:Ying_Ke_Pine.JPG"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：黄山",
+          "url": "https://zh.wikipedia.org/wiki/%E9%BB%84%E5%B1%B1",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "黄山旅游官网",
+          "url": "https://www.huangshan.com.cn",
+          "note": "官方网站：景区门票与游览服务"
+        },
+        {
+          "label": "维基共享图库：黄山",
+          "url": "https://commons.wikimedia.org/wiki/Category:Huangshan",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -491,6 +710,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg/960px-1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg",
           "caption": "九寨沟五花海：湖水蓝绿分层",
           "page": "https://commons.wikimedia.org/wiki/File:1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Reed_Lake_%28Jiuzhaigou_Valley%29_20260511-1.jpg/960px-Reed_Lake_%28Jiuzhaigou_Valley%29_20260511-1.jpg",
+          "caption": "芦苇海风光",
+          "page": "https://commons.wikimedia.org/wiki/File:Reed_Lake_(Jiuzhaigou_Valley)_20260511-1.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Reed_Lake_%28Jiuzhaigou_Valley%29_20260511-4.jpg/960px-Reed_Lake_%28Jiuzhaigou_Valley%29_20260511-4.jpg",
+          "caption": "芦苇海碧水",
+          "page": "https://commons.wikimedia.org/wiki/File:Reed_Lake_(Jiuzhaigou_Valley)_20260511-4.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/1_nuorilang_jiuzhaigou_2023.jpg/960px-1_nuorilang_jiuzhaigou_2023.jpg",
+          "caption": "九寨沟诺日朗瀑布",
+          "page": "https://commons.wikimedia.org/wiki/File:1_nuorilang_jiuzhaigou_2023.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：九寨沟风景名胜区",
+          "url": "https://zh.wikipedia.org/wiki/%E4%B9%9D%E5%AF%A8%E6%B2%9F%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "九寨沟风景区",
+          "url": "https://www.jiuzhai.com/",
+          "note": "官方网站：开放与参观信息"
+        },
+        {
+          "label": "维基共享图库：九寨沟风景名胜区",
+          "url": "https://commons.wikimedia.org/wiki/Category:Jiuzhaigou_Valley",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -521,6 +772,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/HuanglongCalcitePool.jpg/960px-HuanglongCalcitePool.jpg",
           "caption": "黄龙钙华彩池层层铺开",
           "page": "https://commons.wikimedia.org/wiki/File:HuanglongCalcitePool.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/HuanglongCalcitePool3.jpg/960px-HuanglongCalcitePool3.jpg",
+          "caption": "钙华彩池群",
+          "page": "https://commons.wikimedia.org/wiki/File:HuanglongCalcitePool3.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/HuanglongCalcitePool2.jpg/960px-HuanglongCalcitePool2.jpg",
+          "caption": "钙华池碧水",
+          "page": "https://commons.wikimedia.org/wiki/File:HuanglongCalcitePool2.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Five-colored-Pond_and_Huanglong-temple_Huanglong_Sichuan_China.jpg/960px-Five-colored-Pond_and_Huanglong-temple_Huanglong_Sichuan_China.jpg",
+          "caption": "黄龙五彩池与黄龙古寺",
+          "page": "https://commons.wikimedia.org/wiki/File:Five-colored-Pond_and_Huanglong-temple_Huanglong_Sichuan_China.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：黄龙风景名胜区",
+          "url": "https://zh.wikipedia.org/wiki/%E9%BB%84%E9%BE%99%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "黄龙景区官网",
+          "url": "https://www.huanglong.com/",
+          "note": "官方网站：景区导览与票务信息"
+        },
+        {
+          "label": "维基共享图库：黄龙风景名胜区",
+          "url": "https://commons.wikimedia.org/wiki/Category:Huanglong",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -551,6 +834,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/1_zhangjiajie_huangshizhai_wulingyuan_panorama_2012.jpg/960px-1_zhangjiajie_huangshizhai_wulingyuan_panorama_2012.jpg",
           "caption": "张家界黄石寨望峰林全景",
           "page": "https://commons.wikimedia.org/wiki/File:1_zhangjiajie_huangshizhai_wulingyuan_panorama_2012.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/1_tianzishan_wulingyuan_zhangjiajie_2012.jpg/960px-1_tianzishan_wulingyuan_zhangjiajie_2012.jpg",
+          "caption": "天子山峰林",
+          "page": "https://commons.wikimedia.org/wiki/File:1_tianzishan_wulingyuan_zhangjiajie_2012.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Wulingyuan_bridge.jpg/960px-Wulingyuan_bridge.jpg",
+          "caption": "峰林栈桥",
+          "page": "https://commons.wikimedia.org/wiki/File:Wulingyuan_bridge.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Stunning_rock_formations_from_the_top_of_Bailong_%28%E7%99%BD%E9%BE%99%29%2C_in_the_Yuanjiajie_%EF%BC%88%E8%A2%81%E5%AE%B6%E7%95%8C%EF%BC%89scenic_area.jpg/960px-Stunning_rock_formations_from_the_top_of_Bailong_%28%E7%99%BD%E9%BE%99%29%2C_in_the_Yuanjiajie_%EF%BC%88%E8%A2%81%E5%AE%B6%E7%95%8C%EF%BC%89scenic_area.jpg",
+          "caption": "袁家界云雾中的砂岩峰林",
+          "page": "https://commons.wikimedia.org/wiki/File:Stunning_rock_formations_from_the_top_of_Bailong_%28%E7%99%BD%E9%BE%99%29%2C_in_the_Yuanjiajie_%EF%BC%88%E8%A2%81%E5%AE%B6%E7%95%8C%EF%BC%89scenic_area.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：武陵源风景名胜区",
+          "url": "https://zh.wikipedia.org/wiki/%E6%AD%A6%E9%99%B5%E6%BA%90%E9%A2%A8%E6%99%AF%E5%90%8D%E5%8B%9D%E5%8D%80",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：武陵源风景名胜区",
+          "url": "https://commons.wikimedia.org/wiki/Category:Wulingyuan",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -620,6 +930,43 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Chengde_Mountain_Resort%2C_Pagoda.jpg/960px-Chengde_Mountain_Resort%2C_Pagoda.jpg",
           "caption": "避暑山庄内永佑寺舍利塔",
           "page": "https://commons.wikimedia.org/wiki/File:Chengde_Mountain_Resort,_Pagoda.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Chengde_Mountain_Resort_22630-Chengde_%2842954495010%29.jpg/960px-Chengde_Mountain_Resort_22630-Chengde_%2842954495010%29.jpg",
+          "caption": "避暑山庄湖景",
+          "page": "https://commons.wikimedia.org/wiki/File:Chengde_Mountain_Resort_22630-Chengde_(42954495010).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Chengde_Mountain_Resort_22694-Chengde_%2844715492362%29.jpg/960px-Chengde_Mountain_Resort_22694-Chengde_%2844715492362%29.jpg",
+          "caption": "避暑山庄园林",
+          "page": "https://commons.wikimedia.org/wiki/File:Chengde_Mountain_Resort_22694-Chengde_(44715492362).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Chengde_Mountain_Resort_22674-Chengde_%2829827846817%29.jpg/960px-Chengde_Mountain_Resort_22674-Chengde_%2829827846817%29.jpg",
+          "caption": "避暑山庄建筑",
+          "page": "https://commons.wikimedia.org/wiki/File:Chengde_Mountain_Resort_22674-Chengde_(29827846817).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Putuo_Zongcheng_Temple.jpg/960px-Putuo_Zongcheng_Temple.jpg",
+          "caption": "普陀宗乘之庙大红台依山而建",
+          "page": "https://commons.wikimedia.org/wiki/File:Putuo_Zongcheng_Temple.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：承德避暑山庄",
+          "url": "https://zh.wikipedia.org/wiki/%E6%89%BF%E5%BE%B7%E9%81%BF%E6%9A%91%E5%B1%B1%E5%BA%84",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "避暑山庄及周围寺庙景区官网",
+          "url": "https://www.bishushanzhuang.com.cn",
+          "note": "官方网站：门票与开放时间信息"
+        },
+        {
+          "label": "维基共享图库：承德避暑山庄",
+          "url": "https://commons.wikimedia.org/wiki/Category:Chengde_Mountain_Resort",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -650,6 +997,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Kongzi_%28Confucius%29_Temple%2C_Qufu_%2813035100585%29.jpg/960px-Kongzi_%28Confucius%29_Temple%2C_Qufu_%2813035100585%29.jpg",
           "caption": "曲阜孔庙大成殿院落",
           "page": "https://commons.wikimedia.org/wiki/File:Kongzi_(Confucius)_Temple,_Qufu_(13035100585).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Temple_and_Cemetery_of_Confucius_and_the_Kong_Family_Mansion_in_Qufu_%286%29_%2816600804883%29.jpg/960px-Temple_and_Cemetery_of_Confucius_and_the_Kong_Family_Mansion_in_Qufu_%286%29_%2816600804883%29.jpg",
+          "caption": "孔庙院落",
+          "page": "https://commons.wikimedia.org/wiki/File:Temple_and_Cemetery_of_Confucius_and_the_Kong_Family_Mansion_in_Qufu_(6)_(16600804883).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Kongzi_%28Confucius%29_Temple%2C_Qufu_%2813036298844%29.jpg/960px-Kongzi_%28Confucius%29_Temple%2C_Qufu_%2813036298844%29.jpg",
+          "caption": "孔庙殿宇",
+          "page": "https://commons.wikimedia.org/wiki/File:Kongzi_(Confucius)_Temple,_Qufu_(13036298844).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Qufu_Confucian_Temple_49189-Qufu_%2849055643376%29.jpg/960px-Qufu_Confucian_Temple_49189-Qufu_%2849055643376%29.jpg",
+          "caption": "孔庙大成殿：重檐黄瓦与雕龙石柱",
+          "page": "https://commons.wikimedia.org/wiki/File:Qufu_Confucian_Temple_49189-Qufu_(49055643376).jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：曲阜孔庙",
+          "url": "https://zh.wikipedia.org/wiki/%E6%9B%B2%E9%98%9C%E5%AD%94%E5%BA%99",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "济宁孔子文旅集团官网",
+          "url": "https://www.jnkzwljt.com",
+          "note": "官方网站：三孔景区门票与开放信息"
+        },
+        {
+          "label": "维基共享图库：曲阜孔庙、孔林和孔府",
+          "url": "https://commons.wikimedia.org/wiki/Category:Qufu_Confucian_Temple",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -675,6 +1054,38 @@
           "src": "https://whc.unesco.org/uploads/sites/site_705.jpg",
           "caption": "武当山古建筑群：UNESCO 官方照片",
           "page": "https://whc.unesco.org/en/list/705/"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Wudangshan_2003_10.jpg/960px-Wudangshan_2003_10.jpg",
+          "caption": "武当山道观",
+          "page": "https://commons.wikimedia.org/wiki/File:Wudangshan_2003_10.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Zhenwu_Hall%2C_Wulong_Palace_%28Five_Dragon_Palace%29%2C_Wudang_Mountains%2C_Hubei%2C_China.jpg/960px-Zhenwu_Hall%2C_Wulong_Palace_%28Five_Dragon_Palace%29%2C_Wudang_Mountains%2C_Hubei%2C_China.jpg",
+          "caption": "五龙宫真武殿",
+          "page": "https://commons.wikimedia.org/wiki/File:Zhenwu_Hall,_Wulong_Palace_(Five_Dragon_Palace),_Wudang_Mountains,_Hubei,_China.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/%E7%B4%AB%E9%9C%84%E5%AE%AE.JPG/960px-%E7%B4%AB%E9%9C%84%E5%AE%AE.JPG",
+          "caption": "紫霄宫",
+          "page": "https://commons.wikimedia.org/wiki/File:%E7%B4%AB%E9%9C%84%E5%AE%AE.JPG"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/%E6%AD%A6%E5%BD%93%E5%B1%B1_%2814926654845%29.jpg/960px-%E6%AD%A6%E5%BD%93%E5%B1%B1_%2814926654845%29.jpg",
+          "caption": "武当山山巅建筑与叠嶂群峰",
+          "page": "https://commons.wikimedia.org/wiki/File:武当山_(14926654845).jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：武当山古建筑群",
+          "url": "https://zh.wikipedia.org/wiki/%E6%AD%A6%E5%BD%93%E5%B1%B1%E5%8F%A4%E5%BB%BA%E7%AD%91%E7%BE%A4",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：武当山古建筑群",
+          "url": "https://commons.wikimedia.org/wiki/Category:Wudang_Mountains",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -707,6 +1118,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Potala.jpg/960px-Potala.jpg",
           "caption": "拉萨红山上的布达拉宫全景",
           "page": "https://commons.wikimedia.org/wiki/File:Potala.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Inside_the_Potala_Palace_in_Lhasa%2C_Tibet.jpg/960px-Inside_the_Potala_Palace_in_Lhasa%2C_Tibet.jpg",
+          "caption": "布达拉宫内部",
+          "page": "https://commons.wikimedia.org/wiki/File:Inside_the_Potala_Palace_in_Lhasa,_Tibet.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Potala_Palace_in_Lhasa%2C_Tibet.jpg/960px-Potala_Palace_in_Lhasa%2C_Tibet.jpg",
+          "caption": "布达拉宫远眺",
+          "page": "https://commons.wikimedia.org/wiki/File:Potala_Palace_in_Lhasa,_Tibet.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Potala_Palace_and_reflection_in_Lhasa%2C_Tibet.jpg/960px-Potala_Palace_and_reflection_in_Lhasa%2C_Tibet.jpg",
+          "caption": "布达拉宫与湖面上的倒影",
+          "page": "https://commons.wikimedia.org/wiki/File:Potala_Palace_and_reflection_in_Lhasa,_Tibet.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：拉萨布达拉宫历史建筑群",
+          "url": "https://zh.wikipedia.org/wiki/%E6%8B%89%E8%90%A8%E5%B8%83%E8%BE%BE%E6%8B%89%E5%AE%AB%E5%8E%86%E5%8F%B2%E5%BB%BA%E7%AD%91%E7%BE%A4",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "布达拉宫管理处",
+          "url": "https://www.potalapalace.cn/",
+          "note": "官方网站：开放与参观信息"
+        },
+        {
+          "label": "维基共享图库：拉萨布达拉宫历史建筑群",
+          "url": "https://commons.wikimedia.org/wiki/Category:Potala_Palace",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -737,6 +1180,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Sandiequan_Waterfall%2C_Lushan.jpg/960px-Sandiequan_Waterfall%2C_Lushan.jpg",
           "caption": "庐山三叠泉瀑布",
           "page": "https://commons.wikimedia.org/wiki/File:Sandiequan_Waterfall,_Lushan.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Mount_Lu.jpg/960px-Mount_Lu.jpg",
+          "caption": "庐山山景",
+          "page": "https://commons.wikimedia.org/wiki/File:Mount_Lu.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Mount_Lu_16158-Lushan_%2849052568687%29.jpg/960px-Mount_Lu_16158-Lushan_%2849052568687%29.jpg",
+          "caption": "庐山群峰",
+          "page": "https://commons.wikimedia.org/wiki/File:Mount_Lu_16158-Lushan_(49052568687).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/%E5%BA%90%E5%B1%B1%E5%90%AB%E9%84%B1%E5%8F%A3%E7%9C%8B%E4%BA%94%E8%80%81%E5%B3%B0.jpg/960px-%E5%BA%90%E5%B1%B1%E5%90%AB%E9%84%B1%E5%8F%A3%E7%9C%8B%E4%BA%94%E8%80%81%E5%B3%B0.jpg",
+          "caption": "含鄱口观景台远眺五老峰",
+          "page": "https://commons.wikimedia.org/wiki/File:%E5%BA%90%E5%B1%B1%E5%90%AB%E9%84%B1%E5%8F%A3%E7%9C%8B%E4%BA%94%E8%80%81%E5%B3%B0.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：庐山",
+          "url": "https://zh.wikipedia.org/wiki/%E5%BA%90%E5%B1%B1",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：庐山国家公园",
+          "url": "https://commons.wikimedia.org/wiki/Category:Wulaofeng",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -767,6 +1237,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Leshan_Giant_Buddha%2C_20161102.jpg/960px-Leshan_Giant_Buddha%2C_20161102.jpg",
           "caption": "乐山大佛与三江汇流",
           "page": "https://commons.wikimedia.org/wiki/File:Leshan_Giant_Buddha,_20161102.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Leshan_Giant_Buddha_%281%29.jpg/960px-Leshan_Giant_Buddha_%281%29.jpg",
+          "caption": "乐山大佛近景",
+          "page": "https://commons.wikimedia.org/wiki/File:Leshan_Giant_Buddha_(1).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Leshan_Giant_Buddha_View_from_below.jpg/960px-Leshan_Giant_Buddha_View_from_below.jpg",
+          "caption": "仰视乐山大佛",
+          "page": "https://commons.wikimedia.org/wiki/File:Leshan_Giant_Buddha_View_from_below.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Golden_Summit_%28Jinding%29_%2817264931860%29.jpg/960px-Golden_Summit_%28Jinding%29_%2817264931860%29.jpg",
+          "caption": "峨眉山金顶：十方普贤金像",
+          "page": "https://commons.wikimedia.org/wiki/File:Golden_Summit_(Jinding)_(17264931860).jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：峨眉山",
+          "url": "https://zh.wikipedia.org/wiki/%E5%B3%A8%E7%9C%89%E5%B1%B1",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：峨眉山—乐山大佛",
+          "url": "https://commons.wikimedia.org/wiki/Category:Mount_Emei",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -797,6 +1294,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/PingYaoCityWall.jpg/960px-PingYaoCityWall.jpg",
           "caption": "平遥古城墙外侧",
           "page": "https://commons.wikimedia.org/wiki/File:PingYaoCityWall.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Pingyao_Yingxun_Gate.jpg/960px-Pingyao_Yingxun_Gate.jpg",
+          "caption": "迎薰门城楼",
+          "page": "https://commons.wikimedia.org/wiki/File:Pingyao_Yingxun_Gate.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Pingyao_2009_567.jpg/960px-Pingyao_2009_567.jpg",
+          "caption": "平遥街巷",
+          "page": "https://commons.wikimedia.org/wiki/File:Pingyao_2009_567.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Pingyao_Shilou_2013.08.25_07-01-33.jpg/960px-Pingyao_Shilou_2013.08.25_07-01-33.jpg",
+          "caption": "平遥市楼：南大街上的过街楼",
+          "page": "https://commons.wikimedia.org/wiki/File:Pingyao_Shilou_2013.08.25_07-01-33.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：平遥古城",
+          "url": "https://zh.wikipedia.org/wiki/%E5%B9%B3%E9%81%A5%E5%8F%A4%E5%9F%8E",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：平遥古城",
+          "url": "https://commons.wikimedia.org/wiki/Category:Pingyao",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -867,6 +1391,43 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Humble_Administrator%27s_Garden_Suzhou_November_2017_001.jpg/960px-Humble_Administrator%27s_Garden_Suzhou_November_2017_001.jpg",
           "caption": "拙政园：池水、亭台与曲桥",
           "page": "https://commons.wikimedia.org/wiki/File:Humble_Administrator%27s_Garden_Suzhou_November_2017_001.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Humble_Administrator%27s_Garden_Suzhou_November_2017_005.jpg/960px-Humble_Administrator%27s_Garden_Suzhou_November_2017_005.jpg",
+          "caption": "拙政园水榭",
+          "page": "https://commons.wikimedia.org/wiki/File:Humble_Administrator%27s_Garden_Suzhou_November_2017_005.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Humble_Administrator%27s_Garden_Suzhou_November_2017_006.jpg/960px-Humble_Administrator%27s_Garden_Suzhou_November_2017_006.jpg",
+          "caption": "拙政园曲桥",
+          "page": "https://commons.wikimedia.org/wiki/File:Humble_Administrator%27s_Garden_Suzhou_November_2017_006.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Humble_Administrator%27s_Garden_Suzhou_November_2017_010.jpg/960px-Humble_Administrator%27s_Garden_Suzhou_November_2017_010.jpg",
+          "caption": "拙政园亭台",
+          "page": "https://commons.wikimedia.org/wiki/File:Humble_Administrator%27s_Garden_Suzhou_November_2017_010.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Lingering_Garden%2C_Suzhou%2C_China_%282015%29_-_03.jpg/960px-Lingering_Garden%2C_Suzhou%2C_China_%282015%29_-_03.jpg",
+          "caption": "留园：庭院湖石与厅堂",
+          "page": "https://commons.wikimedia.org/wiki/File:Lingering_Garden,_Suzhou,_China_(2015)_-_03.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：苏州古典园林",
+          "url": "https://zh.wikipedia.org/wiki/%E8%8B%8F%E5%B7%9E%E5%8F%A4%E5%85%B8%E5%9B%AD%E6%9E%97",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "苏州市园林局",
+          "url": "https://www.szgarden.com.cn/",
+          "note": "官方网站：开放与参观信息"
+        },
+        {
+          "label": "维基共享图库：苏州古典园林",
+          "url": "https://commons.wikimedia.org/wiki/Category:Classical_Gardens_of_Suzhou",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -897,6 +1458,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Lijiang_Yunnan_China-Evening-atmosphere-in-old-town-Lijiang-01.jpg/960px-Lijiang_Yunnan_China-Evening-atmosphere-in-old-town-Lijiang-01.jpg",
           "caption": "丽江古城傍晚的街巷灯火",
           "page": "https://commons.wikimedia.org/wiki/File:Lijiang_Yunnan_China-Evening-atmosphere-in-old-town-Lijiang-01.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/1_lijiang_old_town_night.jpg/960px-1_lijiang_old_town_night.jpg",
+          "caption": "丽江古城夜色",
+          "page": "https://commons.wikimedia.org/wiki/File:1_lijiang_old_town_night.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Lijiang_Yunnan_Old-town-02.jpg/960px-Lijiang_Yunnan_Old-town-02.jpg",
+          "caption": "丽江古城街景",
+          "page": "https://commons.wikimedia.org/wiki/File:Lijiang_Yunnan_Old-town-02.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/BlackDragonPond_-_51358039395.jpg/960px-BlackDragonPond_-_51358039395.jpg",
+          "caption": "黑龙潭倒映玉龙雪山",
+          "page": "https://commons.wikimedia.org/wiki/File:BlackDragonPond_-_51358039395.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：丽江古城",
+          "url": "https://zh.wikipedia.org/wiki/%E4%B8%BD%E6%B1%9F%E5%8F%A4%E5%9F%8E",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "丽江古城官网",
+          "url": "https://www.ljgc517.com/",
+          "note": "官方网站：古城保护与游览信息"
+        },
+        {
+          "label": "维基共享图库：丽江古城",
+          "url": "https://commons.wikimedia.org/wiki/Category:Old_Town_of_Lijiang",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -971,6 +1564,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Longevity_Hill_of_the_Summer_Palace.jpg/960px-Longevity_Hill_of_the_Summer_Palace.jpg",
           "caption": "颐和园佛香阁与万寿山",
           "page": "https://commons.wikimedia.org/wiki/File:Longevity_Hill_of_the_Summer_Palace.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/20090530_Beijing_Summer_Palace_8467.jpg/960px-20090530_Beijing_Summer_Palace_8467.jpg",
+          "caption": "颐和园湖景",
+          "page": "https://commons.wikimedia.org/wiki/File:20090530_Beijing_Summer_Palace_8467.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Beijing_China_Summer-Palace-01.jpg/960px-Beijing_China_Summer-Palace-01.jpg",
+          "caption": "颐和园楼阁",
+          "page": "https://commons.wikimedia.org/wiki/File:Beijing_China_Summer-Palace-01.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Summer_Palace%2C_Beijing_P1000895_%2836447975%29.jpg/960px-Summer_Palace%2C_Beijing_P1000895_%2836447975%29.jpg",
+          "caption": "颐和园亭桥",
+          "page": "https://commons.wikimedia.org/wiki/File:Summer_Palace,_Beijing_P1000895_(36447975).jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：颐和园",
+          "url": "https://zh.wikipedia.org/wiki/%E9%A2%90%E5%92%8C%E5%9B%AD",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "颐和园官网",
+          "url": "https://www.summerpalace.net.cn",
+          "note": "官方网站：开放时间与参观信息"
+        },
+        {
+          "label": "维基共享图库：颐和园",
+          "url": "https://commons.wikimedia.org/wiki/Category:Summer_Palace,_Beijing",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1045,6 +1670,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Temple_of_Heaven_-_Hall_of_Prayer_for_Good_Harvests.jpg/960px-Temple_of_Heaven_-_Hall_of_Prayer_for_Good_Harvests.jpg",
           "caption": "祈年殿正面近景",
           "page": "https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_-_Hall_of_Prayer_for_Good_Harvests.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Temple_of_Heaven%2C_Beijing%2C_China_-_010_edit.jpg/960px-Temple_of_Heaven%2C_Beijing%2C_China_-_010_edit.jpg",
+          "caption": "祈年殿全景",
+          "page": "https://commons.wikimedia.org/wiki/File:Temple_of_Heaven,_Beijing,_China_-_010_edit.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Temple_of_Heaven%2C_Beijing_-_February_2024.jpg/960px-Temple_of_Heaven%2C_Beijing_-_February_2024.jpg",
+          "caption": "祈年殿正面",
+          "page": "https://commons.wikimedia.org/wiki/File:Temple_of_Heaven,_Beijing_-_February_2024.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Temple_of_Heaven_-_Beijing_-_June_2012.jpg/960px-Temple_of_Heaven_-_Beijing_-_June_2012.jpg",
+          "caption": "祈年殿冬景",
+          "page": "https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_-_Beijing_-_June_2012.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：天坛",
+          "url": "https://zh.wikipedia.org/wiki/%E5%A4%A9%E5%9D%9B",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：天坛",
+          "url": "https://commons.wikimedia.org/wiki/Category:Temple_of_Heaven",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1075,6 +1727,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Dazu_Rock_Carvings_%2854067326757%29.jpg/960px-Dazu_Rock_Carvings_%2854067326757%29.jpg",
           "caption": "大足石刻造像群",
           "page": "https://commons.wikimedia.org/wiki/File:Dazu_Rock_Carvings_(54067326757).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Dazu_rock_carvings_1.JPG/960px-Dazu_rock_carvings_1.JPG",
+          "caption": "摩崖造像",
+          "page": "https://commons.wikimedia.org/wiki/File:Dazu_rock_carvings_1.JPG"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Dazu_Rock_Carvings_%28China%29_%2833238216845%29.jpg/960px-Dazu_Rock_Carvings_%28China%29_%2833238216845%29.jpg",
+          "caption": "崖壁造像",
+          "page": "https://commons.wikimedia.org/wiki/File:Dazu_Rock_Carvings_(China)_(33238216845).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Thousand-Hand_Guanyin.DK.jpg/960px-Thousand-Hand_Guanyin.DK.jpg",
+          "caption": "宝顶山千手观音造像",
+          "page": "https://commons.wikimedia.org/wiki/File:Thousand-Hand_Guanyin.DK.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：大足石刻",
+          "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E8%B6%B3%E7%9F%B3%E5%88%BB",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：大足石刻",
+          "url": "https://commons.wikimedia.org/wiki/Category:Baodingshan",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1105,6 +1784,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Wuyi_Mountains_Sea_of_clouds.jpg/960px-Wuyi_Mountains_Sea_of_clouds.jpg",
           "caption": "武夷山云海与丹霞群峰",
           "page": "https://commons.wikimedia.org/wiki/File:Wuyi_Mountains_Sea_of_clouds.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Wuyi_Mountains_Sea_of_clouds_4.jpg/960px-Wuyi_Mountains_Sea_of_clouds_4.jpg",
+          "caption": "云海丹霞",
+          "page": "https://commons.wikimedia.org/wiki/File:Wuyi_Mountains_Sea_of_clouds_4.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/20121030_Mount_Wuyi_02.jpg/960px-20121030_Mount_Wuyi_02.jpg",
+          "caption": "武夷山景",
+          "page": "https://commons.wikimedia.org/wiki/File:20121030_Mount_Wuyi_02.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/%E5%A4%A9%E6%B8%B8%E5%B3%B0%E5%85%A8%E8%B2%8C_-_Tianyou_Peak_-_2015.07_-_panoramio.jpg/960px-%E5%A4%A9%E6%B8%B8%E5%B3%B0%E5%85%A8%E8%B2%8C_-_Tianyou_Peak_-_2015.07_-_panoramio.jpg",
+          "caption": "天游峰巨岩与崖壁小径",
+          "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E6%B8%B8%E5%B3%B0%E5%85%A8%E8%B2%8C_-_Tianyou_Peak_-_2015.07_-_panoramio.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：武夷山",
+          "url": "https://zh.wikipedia.org/wiki/%E6%AD%A6%E5%A4%B7%E5%B1%B1",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "武夷山景区官网",
+          "url": "https://www.wyschina.com",
+          "note": "官方网站：门票与九曲溪竹筏预约信息"
+        },
+        {
+          "label": "维基共享图库：武夷山",
+          "url": "https://commons.wikimedia.org/wiki/Category:Wuyi_Mountains",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1174,6 +1885,43 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Dujiangyan_Irrigation_System.jpg/960px-Dujiangyan_Irrigation_System.jpg",
           "caption": "都江堰水利工程全景",
           "page": "https://commons.wikimedia.org/wiki/File:Dujiangyan_Irrigation_System.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Dujiang_Weir.jpg/960px-Dujiang_Weir.jpg",
+          "caption": "都江堰渠首",
+          "page": "https://commons.wikimedia.org/wiki/File:Dujiang_Weir.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Dujiangyan_Irrigation_System_%2850619502968%29.jpg/960px-Dujiangyan_Irrigation_System_%2850619502968%29.jpg",
+          "caption": "都江堰水利景观",
+          "page": "https://commons.wikimedia.org/wiki/File:Dujiangyan_Irrigation_System_(50619502968).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Dujiangyan_Irrigation_System_%2850620354352%29.jpg/960px-Dujiangyan_Irrigation_System_%2850620354352%29.jpg",
+          "caption": "都江堰河道",
+          "page": "https://commons.wikimedia.org/wiki/File:Dujiangyan_Irrigation_System_(50620354352).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/%E9%9D%92%E5%9F%8E%E5%B1%B1_Mount_Qingcheng_2017.jpg/960px-%E9%9D%92%E5%9F%8E%E5%B1%B1_Mount_Qingcheng_2017.jpg",
+          "caption": "青城山幽谷亭阁与清泉",
+          "page": "https://commons.wikimedia.org/wiki/File:%E9%9D%92%E5%9F%8E%E5%B1%B1_Mount_Qingcheng_2017.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：都江堰",
+          "url": "https://zh.wikipedia.org/wiki/%E9%83%BD%E6%B1%9F%E5%A0%B0",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "都江堰景区官网",
+          "url": "https://www.djy517.com/",
+          "note": "官方网站：门票与游览信息"
+        },
+        {
+          "label": "维基共享图库：青城山—都江堰",
+          "url": "https://commons.wikimedia.org/wiki/Category:Dujiangyan",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1204,6 +1952,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Ancient_Villages_in_Southern_Anhui_%E2%80%93_Xidi_and_Hongcun-114145.jpg/960px-Ancient_Villages_in_Southern_Anhui_%E2%80%93_Xidi_and_Hongcun-114145.jpg",
           "caption": "皖南古村落：粉墙黛瓦与池塘",
           "page": "https://commons.wikimedia.org/wiki/File:Ancient_Villages_in_Southern_Anhui_%E2%80%93_Xidi_and_Hongcun-114145.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Ancient_Villages_in_Southern_Anhui_%E2%80%93_Xidi_and_Hongcun-114147.jpg/960px-Ancient_Villages_in_Southern_Anhui_%E2%80%93_Xidi_and_Hongcun-114147.jpg",
+          "caption": "徽派建筑群",
+          "page": "https://commons.wikimedia.org/wiki/File:Ancient_Villages_in_Southern_Anhui_%E2%80%93_Xidi_and_Hongcun-114147.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Ancient_Villages_in_Southern_Anhui_%E2%80%93_Xidi_and_Hongcun-114149.jpg/960px-Ancient_Villages_in_Southern_Anhui_%E2%80%93_Xidi_and_Hongcun-114149.jpg",
+          "caption": "村中水景",
+          "page": "https://commons.wikimedia.org/wiki/File:Ancient_Villages_in_Southern_Anhui_%E2%80%93_Xidi_and_Hongcun-114149.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Moon_Pond%2C_Hongcun.jpg/960px-Moon_Pond%2C_Hongcun.jpg",
+          "caption": "宏村月沼与徽派建筑倒影",
+          "page": "https://commons.wikimedia.org/wiki/File:Moon_Pond,_Hongcun.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：宏村",
+          "url": "https://zh.wikipedia.org/wiki/%E5%AE%8F%E6%9D%91",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "西递景区官网",
+          "url": "https://www.chinaxidi.com.cn/",
+          "note": "官方网站：门票政策与旅游指南"
+        },
+        {
+          "label": "维基共享图库：皖南古村落——西递、宏村",
+          "url": "https://commons.wikimedia.org/wiki/Category:Hongcun",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1278,6 +2058,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Ancient_Buddhist_Grottoes_at_Longmen-_Fengxian_Temple%2C_Celestial_Guardian.jpg/960px-Ancient_Buddhist_Grottoes_at_Longmen-_Fengxian_Temple%2C_Celestial_Guardian.jpg",
           "caption": "龙门石窟天王造像",
           "page": "https://commons.wikimedia.org/wiki/File:Ancient_Buddhist_Grottoes_at_Longmen-_Fengxian_Temple,_Celestial_Guardian.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Longmen_Grottoes_3.jpg/960px-Longmen_Grottoes_3.jpg",
+          "caption": "龙门崖面石窟",
+          "page": "https://commons.wikimedia.org/wiki/File:Longmen_Grottoes_3.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/27381-Luoyang%2C_Longmen_Grottoes.jpg/960px-27381-Luoyang%2C_Longmen_Grottoes.jpg",
+          "caption": "石窟造像群",
+          "page": "https://commons.wikimedia.org/wiki/File:27381-Luoyang,_Longmen_Grottoes.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/27407-Luoyang%2C_Longmen_Grottoes.jpg/960px-27407-Luoyang%2C_Longmen_Grottoes.jpg",
+          "caption": "伊水河畔石窟",
+          "page": "https://commons.wikimedia.org/wiki/File:27407-Luoyang,_Longmen_Grottoes.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：龙门石窟",
+          "url": "https://zh.wikipedia.org/wiki/%E9%BE%99%E9%97%A8%E7%9F%B3%E7%AA%9F",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "龙门石窟官网",
+          "url": "https://www.lmsk.cn",
+          "note": "官方网站：开放时间与参观信息"
+        },
+        {
+          "label": "维基共享图库：龙门石窟",
+          "url": "https://commons.wikimedia.org/wiki/Category:Longmen_Grottoes",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1310,6 +2122,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/China-Nanjing_%282024%29_Ming_Xiaoling_%E6%98%8E%E5%AD%9D%E9%99%B5_-_img_09.jpg/960px-China-Nanjing_%282024%29_Ming_Xiaoling_%E6%98%8E%E5%AD%9D%E9%99%B5_-_img_09.jpg",
           "caption": "明孝陵陵寝建筑",
           "page": "https://commons.wikimedia.org/wiki/File:China-Nanjing_(2024)_Ming_Xiaoling_%E6%98%8E%E5%AD%9D%E9%99%B5_-_img_09.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Ming_Tombs_Sacred_Way_%289863969363%29.jpg/960px-Ming_Tombs_Sacred_Way_%289863969363%29.jpg",
+          "caption": "神道石像生",
+          "page": "https://commons.wikimedia.org/wiki/File:Ming_Tombs_Sacred_Way_(9863969363).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Ming_Tombs_Sacred_Way_%289863867764%29.jpg/960px-Ming_Tombs_Sacred_Way_%289863867764%29.jpg",
+          "caption": "神道石雕",
+          "page": "https://commons.wikimedia.org/wiki/File:Ming_Tombs_Sacred_Way_(9863867764).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Zhao_Mausoleum_24809-Shenyang_%2843854099214%29.jpg/960px-Zhao_Mausoleum_24809-Shenyang_%2843854099214%29.jpg",
+          "caption": "清昭陵：黄瓦红柱殿宇",
+          "page": "https://commons.wikimedia.org/wiki/File:Zhao_Mausoleum_24809-Shenyang_(43854099214).jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：明清皇家陵寝",
+          "url": "https://zh.wikipedia.org/wiki/%E6%98%8E%E6%B8%85%E7%9A%87%E5%AE%B6%E9%99%B5%E5%AF%9D",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "明十三陵官网",
+          "url": "https://www.mingshisanling.com",
+          "note": "官方网站：开放时间与参观信息"
+        },
+        {
+          "label": "维基共享图库：明清皇家陵寝",
+          "url": "https://commons.wikimedia.org/wiki/Category:Ming_Xiaoling",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1340,6 +2184,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Yungang_Grottoes_03.2025._2.jpg/960px-Yungang_Grottoes_03.2025._2.jpg",
           "caption": "云冈石窟大佛近景",
           "page": "https://commons.wikimedia.org/wiki/File:Yungang_Grottoes_03.2025._2.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Yungang11_2010.JPG/960px-Yungang11_2010.JPG",
+          "caption": "云冈石窟造像",
+          "page": "https://commons.wikimedia.org/wiki/File:Yungang11_2010.JPG"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Yungag_entrance_2010.JPG/960px-Yungag_entrance_2010.JPG",
+          "caption": "云冈窟外景观",
+          "page": "https://commons.wikimedia.org/wiki/File:Yungag_entrance_2010.JPG"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Buddhas_in_collapsed_cave_Yungang.jpg/960px-Buddhas_in_collapsed_cave_Yungang.jpg",
+          "caption": "云冈石窟第20窟露天大佛",
+          "page": "https://commons.wikimedia.org/wiki/File:Buddhas_in_collapsed_cave_Yungang.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：云冈石窟",
+          "url": "https://zh.wikipedia.org/wiki/%E4%BA%91%E5%86%88%E7%9F%B3%E7%AA%9F",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：云冈石窟",
+          "url": "https://commons.wikimedia.org/wiki/Category:Yungang_Grottoes",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1370,6 +2241,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Yunnan_China_Tiger-Leaping-Gorge-02.jpg/960px-Yunnan_China_Tiger-Leaping-Gorge-02.jpg",
           "caption": "虎跳峡：金沙江切割深谷",
           "page": "https://commons.wikimedia.org/wiki/File:Yunnan_China_Tiger-Leaping-Gorge-02.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Yunnan_China_Tiger-Leaping-Gorge-06.jpg/960px-Yunnan_China_Tiger-Leaping-Gorge-06.jpg",
+          "caption": "虎跳峡激流",
+          "page": "https://commons.wikimedia.org/wiki/File:Yunnan_China_Tiger-Leaping-Gorge-06.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Yunnan_China_Tiger-Leaping-Gorge-05.jpg/960px-Yunnan_China_Tiger-Leaping-Gorge-05.jpg",
+          "caption": "虎跳峡峡谷",
+          "page": "https://commons.wikimedia.org/wiki/File:Yunnan_China_Tiger-Leaping-Gorge-05.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Kawagebo_%E5%8D%A1%E7%93%A6%E6%A0%BC%E5%8D%9A%2C_Meili_Snow_Mountains_%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1%2C_Yunnan%2C_2009.jpg/960px-Kawagebo_%E5%8D%A1%E7%93%A6%E6%A0%BC%E5%8D%9A%2C_Meili_Snow_Mountains_%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1%2C_Yunnan%2C_2009.jpg",
+          "caption": "梅里雪山卡瓦格博峰",
+          "page": "https://commons.wikimedia.org/wiki/File:Kawagebo_%E5%8D%A1%E7%93%A6%E6%A0%BC%E5%8D%9A,_Meili_Snow_Mountains_%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1,_Yunnan,_2009.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：三江并流",
+          "url": "https://zh.wikipedia.org/wiki/%E4%B8%89%E6%B1%9F%E5%B9%B6%E6%B5%81",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：云南三江并流保护区",
+          "url": "https://commons.wikimedia.org/wiki/Category:Baima_Snow_Mountain",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1400,6 +2298,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Tomb_of_King_Jangsu_11.jpg/960px-Tomb_of_King_Jangsu_11.jpg",
           "caption": "集安将军坟（长寿王陵）",
           "page": "https://commons.wikimedia.org/wiki/File:Tomb_of_King_Jangsu_11.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Tomb_of_King_Gwanggaeto_7.jpg/960px-Tomb_of_King_Gwanggaeto_7.jpg",
+          "caption": "好太王陵",
+          "page": "https://commons.wikimedia.org/wiki/File:Tomb_of_King_Gwanggaeto_7.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Tomb_of_King_Gwanggaeto_11.jpg/960px-Tomb_of_King_Gwanggaeto_11.jpg",
+          "caption": "高句丽王陵封土",
+          "page": "https://commons.wikimedia.org/wiki/File:Tomb_of_King_Gwanggaeto_11.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Gwanggaeto_Stele_9.jpg/960px-Gwanggaeto_Stele_9.jpg",
+          "caption": "集安好太王碑碑亭近景",
+          "page": "https://commons.wikimedia.org/wiki/File:Gwanggaeto_Stele_9.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：高句丽王城、王陵及贵族墓葬",
+          "url": "https://zh.wikipedia.org/wiki/%E9%AB%98%E5%8F%A5%E4%B8%BD%E7%8E%8B%E5%9F%8E%E3%80%81%E7%8E%8B%E9%99%B5%E5%8F%8A%E8%B4%B5%E6%97%8F%E5%A2%93%E8%91%AC",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：高句丽洞沟古墓群",
+          "url": "https://commons.wikimedia.org/wiki/Category:Ancient_Tombs_on_the_Donggou_River",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1430,6 +2355,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Cathedral_of_Saint_Paul_in_Macau%2C_2023_%2804%29.jpg/960px-Cathedral_of_Saint_Paul_in_Macau%2C_2023_%2804%29.jpg",
           "caption": "澳门大三巴牌坊",
           "page": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Saint_Paul_in_Macau,_2023_(04).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/The_Ruins_of_St._Paul%27s_in_Macau.jpg/960px-The_Ruins_of_St._Paul%27s_in_Macau.jpg",
+          "caption": "大三巴牌坊",
+          "page": "https://commons.wikimedia.org/wiki/File:The_Ruins_of_St._Paul%27s_in_Macau.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Ruins_Of_St_Paul%27s_Cathedral%2C_Macau.jpg/960px-Ruins_Of_St_Paul%27s_Cathedral%2C_Macau.jpg",
+          "caption": "牌坊遗构",
+          "page": "https://commons.wikimedia.org/wiki/File:Ruins_Of_St_Paul%27s_Cathedral,_Macau.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Dom_Pedro_V_Theatre_in_Macau.jpg/960px-Dom_Pedro_V_Theatre_in_Macau.jpg",
+          "caption": "岗顶剧院的新古典立面",
+          "page": "https://commons.wikimedia.org/wiki/File:Dom_Pedro_V_Theatre_in_Macau.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：澳门历史城区",
+          "url": "https://zh.wikipedia.org/wiki/%E6%BE%B3%E9%96%80%E6%AD%B7%E5%8F%B2%E5%9F%8E%E5%8D%80",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "澳门文化遗产网",
+          "url": "https://www.culturalheritage.mo/",
+          "note": "官方网站：开放与参观信息"
+        },
+        {
+          "label": "维基共享图库：澳门历史城区",
+          "url": "https://commons.wikimedia.org/wiki/Category:Historic_Centre_of_Macau",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1460,6 +2417,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Shang_Chariot_from_Yinxu_%28Anyang%29_01.jpg/960px-Shang_Chariot_from_Yinxu_%28Anyang%29_01.jpg",
           "caption": "殷墟出土的马车遗迹",
           "page": "https://commons.wikimedia.org/wiki/File:Shang_Chariot_from_Yinxu_(Anyang)_01.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Shang_Chariot_from_Yinxu_%28Anyang%29_03.jpg/960px-Shang_Chariot_from_Yinxu_%28Anyang%29_03.jpg",
+          "caption": "车马坑遗存",
+          "page": "https://commons.wikimedia.org/wiki/File:Shang_Chariot_from_Yinxu_(Anyang)_03.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Shang_Chariot_from_Yinxu_%28Anyang%29_06.jpg/960px-Shang_Chariot_from_Yinxu_%28Anyang%29_06.jpg",
+          "caption": "车马坑展陈",
+          "page": "https://commons.wikimedia.org/wiki/File:Shang_Chariot_from_Yinxu_(Anyang)_06.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Oracle_bones_pit.JPG/960px-Oracle_bones_pit.JPG",
+          "caption": "殷墟甲骨窖穴中堆积的甲骨",
+          "page": "https://commons.wikimedia.org/wiki/File:Oracle_bones_pit.JPG"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：殷墟",
+          "url": "https://zh.wikipedia.org/wiki/%E6%AE%B7%E5%A2%9F",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "殷墟官网",
+          "url": "https://www.yinxubwg.cn/yxgw/",
+          "note": "官方网站：开放与参观信息"
+        },
+        {
+          "label": "维基共享图库：殷墟",
+          "url": "https://commons.wikimedia.org/wiki/Category:Yinxu",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1490,6 +2479,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Pandas%21%21_%28GIANT_PANDA-WOLONG-SICHUAN-CHINA%29_%282150600169%29.jpg/960px-Pandas%21%21_%28GIANT_PANDA-WOLONG-SICHUAN-CHINA%29_%282150600169%29.jpg",
           "caption": "卧龙的大熊猫",
           "page": "https://commons.wikimedia.org/wiki/File:Pandas!!_(GIANT_PANDA-WOLONG-SICHUAN-CHINA)_(2150600169).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Chengdu_Sichuan_China_Panda-breeding-and-research-center-01.jpg/960px-Chengdu_Sichuan_China_Panda-breeding-and-research-center-01.jpg",
+          "caption": "大熊猫",
+          "page": "https://commons.wikimedia.org/wiki/File:Chengdu_Sichuan_China_Panda-breeding-and-research-center-01.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Chengdu-pandas-d10.jpg/960px-Chengdu-pandas-d10.jpg",
+          "caption": "熊猫基地里的大熊猫",
+          "page": "https://commons.wikimedia.org/wiki/File:Chengdu-pandas-d10.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Mount_Siguniang_-_4_Sisters.jpg/960px-Mount_Siguniang_-_4_Sisters.jpg",
+          "caption": "四姑娘山雪峰与森林",
+          "page": "https://commons.wikimedia.org/wiki/File:Mount_Siguniang_-_4_Sisters.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：四川大熊猫栖息地",
+          "url": "https://zh.wikipedia.org/wiki/%E5%9B%9B%E5%B7%9D%E5%A4%A7%E7%86%8A%E7%8C%AB%E6%A0%96%E6%81%AF%E5%9C%B0",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：四川大熊猫栖息地",
+          "url": "https://commons.wikimedia.org/wiki/Category:Wolong_National_Nature_Reserve",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1520,6 +2536,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/The_Southern_Diaolou_19017-Kaiping_%2849038368717%29.jpg/960px-The_Southern_Diaolou_19017-Kaiping_%2849038368717%29.jpg",
           "caption": "开平碉楼与村落",
           "page": "https://commons.wikimedia.org/wiki/File:The_Southern_Diaolou_19017-Kaiping_(49038368717).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Zili_Village_Yunhuan_Lou_0005.jpg/960px-Zili_Village_Yunhuan_Lou_0005.jpg",
+          "caption": "自力村云幻楼",
+          "page": "https://commons.wikimedia.org/wiki/File:Zili_Village_Yunhuan_Lou_0005.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Kaiping_Diaolou_%283548696583%29.jpg/960px-Kaiping_Diaolou_%283548696583%29.jpg",
+          "caption": "开平碉楼群",
+          "page": "https://commons.wikimedia.org/wiki/File:Kaiping_Diaolou_(3548696583).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Jinjiangli_SF0055.jpg/960px-Jinjiangli_SF0055.jpg",
+          "caption": "锦江里瑞石楼与村前民居",
+          "page": "https://commons.wikimedia.org/wiki/File:Jinjiangli_SF0055.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：开平碉楼与村落",
+          "url": "https://zh.wikipedia.org/wiki/%E5%BC%80%E5%B9%B3%E7%A2%89%E6%A5%BC%E4%B8%8E%E6%9D%91%E8%90%BD",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：开平碉楼与村落",
+          "url": "https://commons.wikimedia.org/wiki/Category:Zili_Village",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1551,6 +2594,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Shilin_Yunnan_China_Shilin-Stone-Forest-01.jpg/960px-Shilin_Yunnan_China_Shilin-Stone-Forest-01.jpg",
           "caption": "云南石林石柱群",
           "page": "https://commons.wikimedia.org/wiki/File:Shilin_Yunnan_China_Shilin-Stone-Forest-01.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Shilin_Yunnan_China_Shilin-Stone-Forest-03a.jpg/960px-Shilin_Yunnan_China_Shilin-Stone-Forest-03a.jpg",
+          "caption": "石林石峰",
+          "page": "https://commons.wikimedia.org/wiki/File:Shilin_Yunnan_China_Shilin-Stone-Forest-03a.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Shilin_Yunnan_China_Shilin-Stone-Forest-03.jpg/960px-Shilin_Yunnan_China_Shilin-Stone-Forest-03.jpg",
+          "caption": "石林岩峰",
+          "page": "https://commons.wikimedia.org/wiki/File:Shilin_Yunnan_China_Shilin-Stone-Forest-03.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Wulongtianshengsanqiao.JPG/960px-Wulongtianshengsanqiao.JPG",
+          "caption": "武隆天生三桥的巨大拱洞",
+          "page": "https://commons.wikimedia.org/wiki/File:Wulongtianshengsanqiao.JPG"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：中国南方喀斯特",
+          "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E5%8D%97%E6%96%B9%E5%96%80%E6%96%AF%E7%89%B9",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：中国南方喀斯特",
+          "url": "https://commons.wikimedia.org/wiki/Category:South_China_Karst",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1620,6 +2690,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/20121101_Tianluokeng_Tulou_01.jpg/960px-20121101_Tianluokeng_Tulou_01.jpg",
           "caption": "田螺坑土楼群「四菜一汤」俯瞰",
           "page": "https://commons.wikimedia.org/wiki/File:20121101_Tianluokeng_Tulou_01.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Tulou_from_Fujian_-_Aug_2022.jpg/960px-Tulou_from_Fujian_-_Aug_2022.jpg",
+          "caption": "土楼全景",
+          "page": "https://commons.wikimedia.org/wiki/File:Tulou_from_Fujian_-_Aug_2022.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Snail_pit_tulou.jpg/960px-Snail_pit_tulou.jpg",
+          "caption": "田螺坑土楼群",
+          "page": "https://commons.wikimedia.org/wiki/File:Snail_pit_tulou.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Zhenchenglou.JPG/960px-Zhenchenglou.JPG",
+          "caption": "振成楼",
+          "page": "https://commons.wikimedia.org/wiki/File:Zhenchenglou.JPG"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/2012_%E6%B0%B8%E5%AE%9A%E3%80%81%E5%8D%97%E9%9D%96_%E5%9C%9F%E6%A5%BC_%E6%89%BF%E5%90%AF%E6%A5%BC_-_panoramio.jpg/960px-2012_%E6%B0%B8%E5%AE%9A%E3%80%81%E5%8D%97%E9%9D%96_%E5%9C%9F%E6%A5%BC_%E6%89%BF%E5%90%AF%E6%A5%BC_-_panoramio.jpg",
+          "caption": "承启楼：环形土楼正门",
+          "page": "https://commons.wikimedia.org/wiki/File:2012_%E6%B0%B8%E5%AE%9A%E3%80%81%E5%8D%97%E9%9D%96_%E5%9C%9F%E6%A5%BC_%E6%89%BF%E5%90%AF%E6%A5%BC_-_panoramio.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：福建土楼",
+          "url": "https://zh.wikipedia.org/wiki/%E7%A6%8F%E5%BB%BA%E5%9C%9F%E6%A5%BC",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：福建土楼",
+          "url": "https://commons.wikimedia.org/wiki/Category:Fujian_Tulou",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1650,6 +2752,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Sanqingshan_1461.JPG/960px-Sanqingshan_1461.JPG",
           "caption": "三清山花岗岩峰林",
           "page": "https://commons.wikimedia.org/wiki/File:Sanqingshan_1461.JPG"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/19190-SanQingShan_%2845434925915%29.jpg/960px-19190-SanQingShan_%2845434925915%29.jpg",
+          "caption": "三清山峰林",
+          "page": "https://commons.wikimedia.org/wiki/File:19190-SanQingShan_(45434925915).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Cliffs_of_Sanqing_Mountain.jpg/960px-Cliffs_of_Sanqing_Mountain.jpg",
+          "caption": "三清山悬崖",
+          "page": "https://commons.wikimedia.org/wiki/File:Cliffs_of_Sanqing_Mountain.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Sanqing_Shan_2013.06.15_15-05-11.jpg/960px-Sanqing_Shan_2013.06.15_15-05-11.jpg",
+          "caption": "云雾中的巨蟒出山石柱",
+          "page": "https://commons.wikimedia.org/wiki/File:Sanqing_Shan_2013.06.15_15-05-11.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：三清山国家公园",
+          "url": "https://zh.wikipedia.org/wiki/%E4%B8%89%E6%B8%85%E5%B1%B1%E5%9B%BD%E5%AE%B6%E5%85%AC%E5%9B%AD",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：三清山国家公园",
+          "url": "https://commons.wikimedia.org/wiki/Category:Mount_Sanqing",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1680,6 +2809,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/%E4%B8%AD%E5%9C%8B%E5%B1%B1%E8%A5%BF%E4%BA%94%E5%8F%B0%E5%B1%B1%E4%B8%96%E7%95%8C%E9%81%BA%E7%94%A2578.jpg/960px-%E4%B8%AD%E5%9C%8B%E5%B1%B1%E8%A5%BF%E4%BA%94%E5%8F%B0%E5%B1%B1%E4%B8%96%E7%95%8C%E9%81%BA%E7%94%A2578.jpg",
           "caption": "五台山寺庙建筑群",
           "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9C%8B%E5%B1%B1%E8%A5%BF%E4%BA%94%E5%8F%B0%E5%B1%B1%E4%B8%96%E7%95%8C%E9%81%BA%E7%94%A2578.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Puhua_Temple_in_Mount_Wutai%2C_picture2.jpg/960px-Puhua_Temple_in_Mount_Wutai%2C_picture2.jpg",
+          "caption": "普化寺",
+          "page": "https://commons.wikimedia.org/wiki/File:Puhua_Temple_in_Mount_Wutai,_picture2.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Puhua_Temple_in_Mount_Wutai%2C_picture1.jpg/960px-Puhua_Temple_in_Mount_Wutai%2C_picture1.jpg",
+          "caption": "普化寺殿宇",
+          "page": "https://commons.wikimedia.org/wiki/File:Puhua_Temple_in_Mount_Wutai,_picture1.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/20250603_Qianbowenshu_Dian%2C_Xiantong_Si.jpg/960px-20250603_Qianbowenshu_Dian%2C_Xiantong_Si.jpg",
+          "caption": "显通寺千钵文殊殿外景",
+          "page": "https://commons.wikimedia.org/wiki/File:20250603_Qianbowenshu_Dian,_Xiantong_Si.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：五台山",
+          "url": "https://zh.wikipedia.org/wiki/%E4%BA%94%E5%8F%B0%E5%B1%B1",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "五台山游客服务中心官网",
+          "url": "https://www.wtsykfwzx.com",
+          "note": "官方网站：门票预约与景区公告"
+        },
+        {
+          "label": "维基共享图库：五台山",
+          "url": "https://commons.wikimedia.org/wiki/Category:Mount_Wutai",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1710,6 +2871,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Danxia_Landform_%2847923838738%29.jpg/960px-Danxia_Landform_%2847923838738%29.jpg",
           "caption": "丹霞赤壁与峰林",
           "page": "https://commons.wikimedia.org/wiki/File:Danxia_Landform_(47923838738).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Danxia-landform-1562852.jpg/960px-Danxia-landform-1562852.jpg",
+          "caption": "丹霞地貌",
+          "page": "https://commons.wikimedia.org/wiki/File:Danxia-landform-1562852.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Zhangye_Danxia.JPG/960px-Zhangye_Danxia.JPG",
+          "caption": "张掖彩色丘陵",
+          "page": "https://commons.wikimedia.org/wiki/File:Zhangye_Danxia.JPG"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/20251102_Danxia_Shan_%28135702%29.jpg/960px-20251102_Danxia_Shan_%28135702%29.jpg",
+          "caption": "丹霞山锦江与赤色峰林",
+          "page": "https://commons.wikimedia.org/wiki/File:20251102_Danxia_Shan_(135702).jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：丹霞地貌",
+          "url": "https://zh.wikipedia.org/wiki/%E4%B8%B9%E9%9C%9E%E5%9C%B0%E8%B2%8C",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：中国丹霞",
+          "url": "https://commons.wikimedia.org/wiki/Category:Mount_Danxia",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1740,6 +2928,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/1276_AD_Yuan_Dynasty_Gaocheng_Astronomical_Observatory%2C_Dengfeng%2C_China_01.jpg/960px-1276_AD_Yuan_Dynasty_Gaocheng_Astronomical_Observatory%2C_Dengfeng%2C_China_01.jpg",
           "caption": "登封观星台（元代天文台）",
           "page": "https://commons.wikimedia.org/wiki/File:1276_AD_Yuan_Dynasty_Gaocheng_Astronomical_Observatory,_Dengfeng,_China_01.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/20241103_Pagoda_Forest_of_Shaolin_Temple_02.jpg/960px-20241103_Pagoda_Forest_of_Shaolin_Temple_02.jpg",
+          "caption": "少林寺塔林",
+          "page": "https://commons.wikimedia.org/wiki/File:20241103_Pagoda_Forest_of_Shaolin_Temple_02.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/20241103_Pagoda_Forest_of_Shaolin_Temple_01.jpg/960px-20241103_Pagoda_Forest_of_Shaolin_Temple_01.jpg",
+          "caption": "塔林墓塔",
+          "page": "https://commons.wikimedia.org/wiki/File:20241103_Pagoda_Forest_of_Shaolin_Temple_01.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Pagoda_of_Songyue_Temple%2C_2015-09-25_20.jpg/960px-Pagoda_of_Songyue_Temple%2C_2015-09-25_20.jpg",
+          "caption": "嵩岳寺塔：北魏密檐式砖塔",
+          "page": "https://commons.wikimedia.org/wiki/File:Pagoda_of_Songyue_Temple,_2015-09-25_20.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：登封“天地之中”历史建筑群",
+          "url": "https://zh.wikipedia.org/wiki/%E7%99%BB%E5%B0%81%E2%80%9C%E5%A4%A9%E5%9C%B0%E4%B9%8B%E4%B8%AD%E2%80%9D%E5%8E%86%E5%8F%B2%E5%BB%BA%E7%AD%91%E7%BE%A4",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：登封「天地之中」历史建筑群",
+          "url": "https://commons.wikimedia.org/wiki/Category:Shaolin_Monastery",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1809,6 +3024,43 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Hangzhou_China_West_Lake.jpg/960px-Hangzhou_China_West_Lake.jpg",
           "caption": "杭州西湖湖面与远山",
           "page": "https://commons.wikimedia.org/wiki/File:Hangzhou_China_West_Lake.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/20260424_West_Lake_and_Hangzhou_Skyline.jpg/960px-20260424_West_Lake_and_Hangzhou_Skyline.jpg",
+          "caption": "西湖与杭州天际线",
+          "page": "https://commons.wikimedia.org/wiki/File:20260424_West_Lake_and_Hangzhou_Skyline.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/West_Lake%2C_Hangzhou_%28Wanzi_Pavilion%29.jpg/960px-West_Lake%2C_Hangzhou_%28Wanzi_Pavilion%29.jpg",
+          "caption": "西湖亭榭",
+          "page": "https://commons.wikimedia.org/wiki/File:West_Lake,_Hangzhou_(Wanzi_Pavilion).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/West_Lake%2C_Hangzhou_%28Nine-turn_bridge%29.jpg/960px-West_Lake%2C_Hangzhou_%28Nine-turn_bridge%29.jpg",
+          "caption": "西湖九曲桥",
+          "page": "https://commons.wikimedia.org/wiki/File:West_Lake,_Hangzhou_(Nine-turn_bridge).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Leifeng_Pagoda_at_Dusk.jpg/960px-Leifeng_Pagoda_at_Dusk.jpg",
+          "caption": "暮色中亮灯的雷峰塔",
+          "page": "https://commons.wikimedia.org/wiki/File:Leifeng_Pagoda_at_Dusk.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：杭州西湖",
+          "url": "https://zh.wikipedia.org/wiki/%E6%9D%AD%E5%B7%9E%E8%A5%BF%E6%B9%96",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "杭州西湖风景名胜区管委会官网",
+          "url": "https://westlake.hangzhou.gov.cn",
+          "note": "官方网站：景区资讯与参观信息"
+        },
+        {
+          "label": "维基共享图库：杭州西湖文化景观",
+          "url": "https://commons.wikimedia.org/wiki/Category:West_Lake",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1839,6 +3091,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Heliomedusa_orienta%2C_Chengjiang_biota.jpg/960px-Heliomedusa_orienta%2C_Chengjiang_biota.jpg",
           "caption": "澄江生物群化石标本",
           "page": "https://commons.wikimedia.org/wiki/File:Heliomedusa_orienta,_Chengjiang_biota.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Maotianshan_shale_outcrop.JPG/960px-Maotianshan_shale_outcrop.JPG",
+          "caption": "帽天山页岩露头",
+          "page": "https://commons.wikimedia.org/wiki/File:Maotianshan_shale_outcrop.JPG"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E9%99%A2%E5%8D%97%E4%BA%AC%E5%9C%B0%E8%B4%A8%E5%8F%A4%E7%94%9F%E7%89%A9%E7%A0%94%E7%A9%B6%E6%89%80%E6%BE%84%E6%B1%9F%E5%8F%A4%E7%94%9F%E7%89%A9%E7%A0%94%E7%A9%B6%E7%AB%99_%2853696261053%29.jpg/960px-%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E9%99%A2%E5%8D%97%E4%BA%AC%E5%9C%B0%E8%B4%A8%E5%8F%A4%E7%94%9F%E7%89%A9%E7%A0%94%E7%A9%B6%E6%89%80%E6%BE%84%E6%B1%9F%E5%8F%A4%E7%94%9F%E7%89%A9%E7%A0%94%E7%A9%B6%E7%AB%99_%2853696261053%29.jpg",
+          "caption": "澄江古生物研究站",
+          "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E9%99%A2%E5%8D%97%E4%BA%AC%E5%9C%B0%E8%B4%A8%E5%8F%A4%E7%94%9F%E7%89%A9%E7%A0%94%E7%A9%B6%E6%89%80%E6%BE%84%E6%B1%9F%E5%8F%A4%E7%94%9F%E7%89%A9%E7%A0%94%E7%A9%B6%E7%AB%99_(53696261053).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Naraoia_spinosa%2C_Chengjiang_biota.jpg/960px-Naraoia_spinosa%2C_Chengjiang_biota.jpg",
+          "caption": "刺状娜罗虫化石标本",
+          "page": "https://commons.wikimedia.org/wiki/File:Naraoia_spinosa,_Chengjiang_biota.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：澄江化石地",
+          "url": "https://zh.wikipedia.org/wiki/%E6%BE%84%E6%B1%9F%E5%8C%96%E7%9F%B3%E5%9C%B0",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：澄江化石地",
+          "url": "https://commons.wikimedia.org/wiki/Category:Fossils_in_Chengjiang_Fossil_Site_World_Natural_Heritage_Museum",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1869,6 +3148,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Xanadu_%2854564485512%29.jpg/960px-Xanadu_%2854564485512%29.jpg",
           "caption": "元上都遗址草原上的城垣",
           "page": "https://commons.wikimedia.org/wiki/File:Xanadu_(54564485512).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Yuan_Shangdu.jpg/960px-Yuan_Shangdu.jpg",
+          "caption": "元上都遗存",
+          "page": "https://commons.wikimedia.org/wiki/File:Yuan_Shangdu.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Xanadu_%2854565368321%29.jpg/960px-Xanadu_%2854565368321%29.jpg",
+          "caption": "遗址与草原",
+          "page": "https://commons.wikimedia.org/wiki/File:Xanadu_(54565368321).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Xanadu_(54565358461).jpg/960px-Xanadu_(54565358461).jpg",
+          "caption": "元上都遗址标志碑与金莲川草原",
+          "page": "https://commons.wikimedia.org/wiki/File:Xanadu_(54565358461).jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：元上都",
+          "url": "https://zh.wikipedia.org/wiki/%E5%85%83%E4%B8%8A%E9%83%BD",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：元上都遗址",
+          "url": "https://commons.wikimedia.org/wiki/Category:Site_of_Xanadu",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1943,6 +3249,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Hani_Rice_Terraces_%2853696480740%29.jpg/960px-Hani_Rice_Terraces_%2853696480740%29.jpg",
           "caption": "哈尼梯田局部：田埂与水渠",
           "page": "https://commons.wikimedia.org/wiki/File:Hani_Rice_Terraces_(53696480740).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Terrace_field_yunnan_china_denoised.jpg/960px-Terrace_field_yunnan_china_denoised.jpg",
+          "caption": "哈尼梯田",
+          "page": "https://commons.wikimedia.org/wiki/File:Terrace_field_yunnan_china_denoised.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Yuanyang_Hani_Rice_Terraces_at_Sunrise.jpg/960px-Yuanyang_Hani_Rice_Terraces_at_Sunrise.jpg",
+          "caption": "梯田日出",
+          "page": "https://commons.wikimedia.org/wiki/File:Yuanyang_Hani_Rice_Terraces_at_Sunrise.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Hani_Rice_Terraces_%2853696043361%29.jpg/960px-Hani_Rice_Terraces_%2853696043361%29.jpg",
+          "caption": "梯田水镜",
+          "page": "https://commons.wikimedia.org/wiki/File:Hani_Rice_Terraces_(53696043361).jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：红河哈尼梯田",
+          "url": "https://zh.wikipedia.org/wiki/%E7%BA%A2%E6%B2%B3%E5%93%88%E5%B0%BC%E6%A2%AF%E7%94%B0",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：红河哈尼梯田文化景观",
+          "url": "https://commons.wikimedia.org/wiki/Category:Hani_Terraces",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -1973,6 +3306,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Tianshan_Tianchi.jpg/960px-Tianshan_Tianchi.jpg",
           "caption": "天山天池与雪峰",
           "page": "https://commons.wikimedia.org/wiki/File:Tianshan_Tianchi.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Tianchi_Lake.jpg/960px-Tianchi_Lake.jpg",
+          "caption": "天池雪峰",
+          "page": "https://commons.wikimedia.org/wiki/File:Tianchi_Lake.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/%D8%AA%DB%95%DA%AD%D8%B1%D9%89%D8%AA%D8%A7%D8%BA_Heaven_Lake_of_Tian_Shan_-_panoramio.jpg/960px-%D8%AA%DB%95%DA%AD%D8%B1%D9%89%D8%AA%D8%A7%D8%BA_Heaven_Lake_of_Tian_Shan_-_panoramio.jpg",
+          "caption": "天池碧水",
+          "page": "https://commons.wikimedia.org/wiki/File:%D8%AA%DB%95%DA%AD%D8%B1%D9%89%D8%AA%D8%A7%D8%BA_Heaven_Lake_of_Tian_Shan_-_panoramio.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Bayan-Bulak-Kaidu.jpg/960px-Bayan-Bulak-Kaidu.jpg",
+          "caption": "巴音布鲁克草原与开都河河曲",
+          "page": "https://commons.wikimedia.org/wiki/File:Bayan-Bulak-Kaidu.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：天山山脉",
+          "url": "https://zh.wikipedia.org/wiki/%E5%A4%A9%E5%B1%B1%E5%B1%B1%E8%84%89",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：新疆天山",
+          "url": "https://commons.wikimedia.org/wiki/Category:Xinjiang_Tianshan",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -2042,6 +3402,43 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Beijing-Hangzhou_Grand_Canal_Bridge.jpg/960px-Beijing-Hangzhou_Grand_Canal_Bridge.jpg",
           "caption": "京杭大运河上的现代桥梁",
           "page": "https://commons.wikimedia.org/wiki/File:Beijing-Hangzhou_Grand_Canal_Bridge.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Kaiserkanal_Grand_Canal_Hangzhou_China_%2845133988404%29.jpg/960px-Kaiserkanal_Grand_Canal_Hangzhou_China_%2845133988404%29.jpg",
+          "caption": "运河杭州段",
+          "page": "https://commons.wikimedia.org/wiki/File:Kaiserkanal_Grand_Canal_Hangzhou_China_(45133988404).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/%E9%95%87%E6%B1%9F%E4%BA%AC%E6%9D%AD%E5%A4%A7%E8%BF%90%E6%B2%B3_-_Beijing-Hangzhou_Grand_Canal_-_2015.04_-_panoramio.jpg/960px-%E9%95%87%E6%B1%9F%E4%BA%AC%E6%9D%AD%E5%A4%A7%E8%BF%90%E6%B2%B3_-_Beijing-Hangzhou_Grand_Canal_-_2015.04_-_panoramio.jpg",
+          "caption": "运河镇江段",
+          "page": "https://commons.wikimedia.org/wiki/File:%E9%95%87%E6%B1%9F%E4%BA%AC%E6%9D%AD%E5%A4%A7%E8%BF%90%E6%B2%B3_-_Beijing-Hangzhou_Grand_Canal_-_2015.04_-_panoramio.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/The_Grand_Canal_Hangzhou_Steelworks_Park_%284%29%2C_202507.jpg/960px-The_Grand_Canal_Hangzhou_Steelworks_Park_%284%29%2C_202507.jpg",
+          "caption": "运河杭州新景",
+          "page": "https://commons.wikimedia.org/wiki/File:The_Grand_Canal_Hangzhou_Steelworks_Park_(4),_202507.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/%E6%8B%B1%E5%AE%B8%E6%A1%A5_%E5%A4%A7%E8%BF%90%E6%B2%B3%E5%8D%97%E7%AB%AF%E6%A0%87%E5%BF%97.jpg/960px-%E6%8B%B1%E5%AE%B8%E6%A1%A5_%E5%A4%A7%E8%BF%90%E6%B2%B3%E5%8D%97%E7%AB%AF%E6%A0%87%E5%BF%97.jpg",
+          "caption": "杭州拱宸桥：大运河南端标志",
+          "page": "https://commons.wikimedia.org/wiki/File:%E6%8B%B1%E5%AE%B8%E6%A1%A5_%E5%A4%A7%E8%BF%90%E6%B2%B3%E5%8D%97%E7%AB%AF%E6%A0%87%E5%BF%97.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：大运河",
+          "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E8%BF%90%E6%B2%B3",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "中国大运河博物馆官网",
+          "url": "https://www.grandcanalmuseum.cn/",
+          "note": "官方网站：展览与参观指南"
+        },
+        {
+          "label": "维基共享图库：大运河",
+          "url": "https://commons.wikimedia.org/wiki/Category:Grand_Canal_of_China",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -2072,6 +3469,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Bactrian_camel_in_Kazakhstan.jpg/960px-Bactrian_camel_in_Kazakhstan.jpg",
           "caption": "丝绸之路上双峰驼商队的今景",
           "page": "https://commons.wikimedia.org/wiki/File:Bactrian_camel_in_Kazakhstan.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Giant_Wild_Goose_Pagoda_%2854075265570%29.jpg/960px-Giant_Wild_Goose_Pagoda_%2854075265570%29.jpg",
+          "caption": "大雁塔远景",
+          "page": "https://commons.wikimedia.org/wiki/File:Giant_Wild_Goose_Pagoda_(54075265570).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Giant_Wild_Goose_Pagoda_%2854075073723%29.jpg/960px-Giant_Wild_Goose_Pagoda_%2854075073723%29.jpg",
+          "caption": "大雁塔塔身",
+          "page": "https://commons.wikimedia.org/wiki/File:Giant_Wild_Goose_Pagoda_(54075073723).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/%E7%8E%89%E9%97%A8%E5%85%B3%E9%81%97%E5%9D%80%E5%B0%8F%E6%96%B9%E7%9B%98%E5%9F%8E2024.10.jpg/960px-%E7%8E%89%E9%97%A8%E5%85%B3%E9%81%97%E5%9D%80%E5%B0%8F%E6%96%B9%E7%9B%98%E5%9F%8E2024.10.jpg",
+          "caption": "玉门关遗址：戈壁中的小方盘城",
+          "page": "https://commons.wikimedia.org/wiki/File:玉门关遗址小方盘城2024.10.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：丝绸之路：长安—天山廊道的路网",
+          "url": "https://zh.wikipedia.org/wiki/%E4%B8%9D%E7%BB%B8%E4%B9%8B%E8%B7%AF%EF%BC%9A%E9%95%BF%E5%AE%89%E2%80%94%E5%A4%A9%E5%B1%B1%E5%BB%8A%E9%81%93%E7%9A%84%E8%B7%AF%E7%BD%91",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：丝绸之路：长安—天山廊道路网",
+          "url": "https://commons.wikimedia.org/wiki/Category:Jiaohe_ruins",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -2102,6 +3526,28 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Hailongtun_Tusi_Fortress_%2854393914287%29.jpg/960px-Hailongtun_Tusi_Fortress_%2854393914287%29.jpg",
           "caption": "海龙屯土司城堡遗址",
           "page": "https://commons.wikimedia.org/wiki/File:Hailongtun_Tusi_Fortress_(54393914287).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/%E6%B5%B7%E9%BE%99%E5%B1%AF_%E5%9F%8E%E5%A2%99.jpg/960px-%E6%B5%B7%E9%BE%99%E5%B1%AF_%E5%9F%8E%E5%A2%99.jpg",
+          "caption": "海龙屯城墙",
+          "page": "https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E9%BE%99%E5%B1%AF_%E5%9F%8E%E5%A2%99.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Hailongtun_Tusi_Fortress_%2854394793586%29.jpg/960px-Hailongtun_Tusi_Fortress_%2854394793586%29.jpg",
+          "caption": "海龙屯遗存",
+          "page": "https://commons.wikimedia.org/wiki/File:Hailongtun_Tusi_Fortress_(54394793586).jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：土司遗址",
+          "url": "https://zh.wikipedia.org/wiki/%E5%9C%9F%E5%8F%B8%E9%81%97%E5%9D%80",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：土司遗址",
+          "url": "https://commons.wikimedia.org/wiki/Category:Hailongtun",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -2132,6 +3578,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Zuojiang_Huashan_Rock_Art_%2853564116647%29.jpg/960px-Zuojiang_Huashan_Rock_Art_%2853564116647%29.jpg",
           "caption": "左江花山岩画崖壁",
           "page": "https://commons.wikimedia.org/wiki/File:Zuojiang_Huashan_Rock_Art_(53564116647).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Rock_painting_hua_mountain_1.jpg/960px-Rock_painting_hua_mountain_1.jpg",
+          "caption": "花山崖壁岩画",
+          "page": "https://commons.wikimedia.org/wiki/File:Rock_painting_hua_mountain_1.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Zuojiang_Huashan_Rock_Art_%2853565287759%29.jpg/960px-Zuojiang_Huashan_Rock_Art_%2853565287759%29.jpg",
+          "caption": "岩画近景",
+          "page": "https://commons.wikimedia.org/wiki/File:Zuojiang_Huashan_Rock_Art_(53565287759).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Rock_painting_hua_mountain_2.jpg/960px-Rock_painting_hua_mountain_2.jpg",
+          "caption": "崖壁上成排的赭红色人像",
+          "page": "https://commons.wikimedia.org/wiki/File:Rock_painting_hua_mountain_2.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：花山岩画",
+          "url": "https://zh.wikipedia.org/wiki/%E8%8A%B1%E5%B1%B1%E5%B2%A9%E7%94%BB",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：左江花山岩画文化景观",
+          "url": "https://commons.wikimedia.org/wiki/Category:Rock_Paintings_of_Hua_Mountain",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -2162,6 +3635,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Shennongjia_Forest_%2820250119_~_Image_1%29.jpg/960px-Shennongjia_Forest_%2820250119_~_Image_1%29.jpg",
           "caption": "神农架原始森林",
           "page": "https://commons.wikimedia.org/wiki/File:Shennongjia_Forest_(20250119_~_Image_1).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Shennongjia_Forest_%2820250119_~_Image_3%29.jpg/960px-Shennongjia_Forest_%2820250119_~_Image_3%29.jpg",
+          "caption": "神农架林海",
+          "page": "https://commons.wikimedia.org/wiki/File:Shennongjia_Forest_(20250119_~_Image_3).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Shennongjia_Forest_%2820250119_~_Image_2%29.jpg/960px-Shennongjia_Forest_%2820250119_~_Image_2%29.jpg",
+          "caption": "神农架山林",
+          "page": "https://commons.wikimedia.org/wiki/File:Shennongjia_Forest_(20250119_~_Image_2).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/20250524_%E7%A5%9E%E8%BE%B2%E9%A0%82_ShenNong_Ding_%E6%B5%B7%E6%8B%94_Altitude_3106.2_M.jpg/960px-20250524_%E7%A5%9E%E8%BE%B2%E9%A0%82_ShenNong_Ding_%E6%B5%B7%E6%8B%94_Altitude_3106.2_M.jpg",
+          "caption": "神农顶界碑与群山远景",
+          "page": "https://commons.wikimedia.org/wiki/File:20250524_神農頂_ShenNong_Ding_海拔_Altitude_3106.2_M.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：神农架林区",
+          "url": "https://zh.wikipedia.org/wiki/%E7%A5%9E%E5%86%9C%E6%9E%B6%E6%9E%97%E5%8C%BA",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：湖北神农架",
+          "url": "https://commons.wikimedia.org/wiki/Category:Shennongjia",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -2192,6 +3692,28 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Chiru_%28Pantholops_hodgsonii%29_01.jpg/960px-Chiru_%28Pantholops_hodgsonii%29_01.jpg",
           "caption": "可可西里的藏羚羊",
           "page": "https://commons.wikimedia.org/wiki/File:Chiru_(Pantholops_hodgsonii)_01.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Pantholops_hodgsonii_367800821.jpg/960px-Pantholops_hodgsonii_367800821.jpg",
+          "caption": "可可西里藏羚羊",
+          "page": "https://commons.wikimedia.org/wiki/File:Pantholops_hodgsonii_367800821.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Chiru_%28Pantholops_hodgsonii%29_02.jpg/960px-Chiru_%28Pantholops_hodgsonii%29_02.jpg",
+          "caption": "藏羚羊群",
+          "page": "https://commons.wikimedia.org/wiki/File:Chiru_(Pantholops_hodgsonii)_02.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Hoh_Xil.jpg/960px-Hoh_Xil.jpg",
+          "caption": "可可西里草原、湖泊与远山",
+          "page": "https://commons.wikimedia.org/wiki/File:Hoh_Xil.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：可可西里",
+          "url": "https://zh.wikipedia.org/wiki/%E5%8F%AF%E5%8F%AF%E8%A5%BF%E9%87%8C",
+          "note": "词条延伸阅读"
         }
       ]
     },
@@ -2222,6 +3744,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Gulangyu_Island_from_Zhongshan_Road%2C_Xiamen.jpg/960px-Gulangyu_Island_from_Zhongshan_Road%2C_Xiamen.jpg",
           "caption": "从市区望鼓浪屿",
           "page": "https://commons.wikimedia.org/wiki/File:Gulangyu_Island_from_Zhongshan_Road,_Xiamen.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Woman_crossing_a_bridge_on_Gulangyu_Island%2C_Xiamen%2C_China_-_%E9%BC%93%E6%B5%AA%E5%B1%BF%2C_%E5%8E%A6%E9%97%A8%EF%BC%8C%E4%B8%AD%E5%9B%BD_%2816114158191%29.jpg/960px-Woman_crossing_a_bridge_on_Gulangyu_Island%2C_Xiamen%2C_China_-_%E9%BC%93%E6%B5%AA%E5%B1%BF%2C_%E5%8E%A6%E9%97%A8%EF%BC%8C%E4%B8%AD%E5%9B%BD_%2816114158191%29.jpg",
+          "caption": "岛上小桥",
+          "page": "https://commons.wikimedia.org/wiki/File:Woman_crossing_a_bridge_on_Gulangyu_Island,_Xiamen,_China_-_%E9%BC%93%E6%B5%AA%E5%B1%BF,_%E5%8E%A6%E9%97%A8%EF%BC%8C%E4%B8%AD%E5%9B%BD_(16114158191).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Xiamen_China_Gulangyu_Island_statue_near_the_shore_by_Don_Ramey_Logan.jpg/960px-Xiamen_China_Gulangyu_Island_statue_near_the_shore_by_Don_Ramey_Logan.jpg",
+          "caption": "海滨雕像",
+          "page": "https://commons.wikimedia.org/wiki/File:Xiamen_China_Gulangyu_Island_statue_near_the_shore_by_Don_Ramey_Logan.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/%E6%97%A5%E5%85%89%E5%B2%A9%E9%A1%B6%E5%B3%B0%E5%92%8C%E5%B1%B1%E4%B8%8B%E7%9A%84%E9%BC%93%E6%B5%AA%E5%B1%BF%E4%B8%8E%E6%80%9D%E6%98%8E%E5%8C%BA.jpg/960px-%E6%97%A5%E5%85%89%E5%B2%A9%E9%A1%B6%E5%B3%B0%E5%92%8C%E5%B1%B1%E4%B8%8B%E7%9A%84%E9%BC%93%E6%B5%AA%E5%B1%BF%E4%B8%8E%E6%80%9D%E6%98%8E%E5%8C%BA.jpg",
+          "caption": "日光岩上俯瞰全岛红瓦建筑",
+          "page": "https://commons.wikimedia.org/wiki/File:%E6%97%A5%E5%85%89%E5%B2%A9%E9%A1%B6%E5%B3%B0%E5%92%8C%E5%B1%B1%E4%B8%8B%E7%9A%84%E9%BC%93%E6%B5%AA%E5%B1%BF%E4%B8%8E%E6%80%9D%E6%98%8E%E5%8C%BA.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：鼓浪嶼",
+          "url": "https://zh.wikipedia.org/wiki/%E9%BC%93%E6%B5%AA%E5%B6%BC",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：鼓浪屿：历史国际社区",
+          "url": "https://commons.wikimedia.org/wiki/Category:Gulangyu",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -2252,6 +3801,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Fanjingshan-new.jpg/960px-Fanjingshan-new.jpg",
           "caption": "梵净山红云金顶",
           "page": "https://commons.wikimedia.org/wiki/File:Fanjingshan-new.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Pool%2C_Mount_Fanjing%2C_31_March_2020B.jpg/960px-Pool%2C_Mount_Fanjing%2C_31_March_2020B.jpg",
+          "caption": "山间碧潭",
+          "page": "https://commons.wikimedia.org/wiki/File:Pool,_Mount_Fanjing,_31_March_2020B.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Stone_steps%2C_Mount_Fanjing%2C_Picture7.jpg/960px-Stone_steps%2C_Mount_Fanjing%2C_Picture7.jpg",
+          "caption": "登山石阶",
+          "page": "https://commons.wikimedia.org/wiki/File:Stone_steps,_Mount_Fanjing,_Picture7.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Mushroom_Rock%2C_Mount_Fanjing%2C_31_March_2020a.jpg/960px-Mushroom_Rock%2C_Mount_Fanjing%2C_31_March_2020a.jpg",
+          "caption": "梵净山山顶的蘑菇石奇观",
+          "page": "https://commons.wikimedia.org/wiki/File:Mushroom_Rock,_Mount_Fanjing,_31_March_2020a.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：梵净山",
+          "url": "https://zh.wikipedia.org/wiki/%E6%A2%B5%E5%87%80%E5%B1%B1",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "梵净山国家级自然保护区官网",
+          "url": "https://www.fanjingshan.cn",
+          "note": "官方网站：保护区生态与管理信息"
+        },
+        {
+          "label": "维基共享图库：梵净山",
+          "url": "https://commons.wikimedia.org/wiki/Category:Mount_Fanjing",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -2282,6 +3863,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Jade_cong_from_the_Liangzhu_culture%28Neolithic%29_in_Zhejiang_Museum%28Partial_view%29.JPG/960px-Jade_cong_from_the_Liangzhu_culture%28Neolithic%29_in_Zhejiang_Museum%28Partial_view%29.JPG",
           "caption": "良渚文化玉琮（博物馆藏）",
           "page": "https://commons.wikimedia.org/wiki/File:Jade_cong_from_the_Liangzhu_culture(Neolithic)_in_Zhejiang_Museum(Partial_view).JPG"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Archaeological_Ruins_of_Liangzhu_City_%2853697466109%29.jpg/960px-Archaeological_Ruins_of_Liangzhu_City_%2853697466109%29.jpg",
+          "caption": "遗址公园",
+          "page": "https://commons.wikimedia.org/wiki/File:Archaeological_Ruins_of_Liangzhu_City_(53697466109).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Archaeological_Ruins_of_Liangzhu_City_%2853697125491%29.jpg/960px-Archaeological_Ruins_of_Liangzhu_City_%2853697125491%29.jpg",
+          "caption": "遗址展示区",
+          "page": "https://commons.wikimedia.org/wiki/File:Archaeological_Ruins_of_Liangzhu_City_(53697125491).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/West_City_Wall_of_Liangzhu_Ancient_City.JPG/960px-West_City_Wall_of_Liangzhu_Ancient_City.JPG",
+          "caption": "良渚古城西城墙的考古剖面",
+          "page": "https://commons.wikimedia.org/wiki/File:West_City_Wall_of_Liangzhu_Ancient_City.JPG"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：良渚遗址",
+          "url": "https://zh.wikipedia.org/wiki/%E8%89%AF%E6%B8%9A%E9%81%97%E5%9D%80",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "良渚博物院",
+          "url": "https://www.lzmuseum.cn/",
+          "note": "官方网站：开放与参观信息"
+        },
+        {
+          "label": "维基共享图库：良渚古城遗址",
+          "url": "https://commons.wikimedia.org/wiki/Category:Liangzhu_Site",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -2313,6 +3926,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Spoon-billed_Sandpiper_in_Bakkhali_April_2026_by_Tisha_Mukherjee_05.jpg/960px-Spoon-billed_Sandpiper_in_Bakkhali_April_2026_by_Tisha_Mukherjee_05.jpg",
           "caption": "勺嘴鹬——黄海湿地标志性候鸟",
           "page": "https://commons.wikimedia.org/wiki/File:Spoon-billed_Sandpiper_in_Bakkhali_April_2026_by_Tisha_Mukherjee_05.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Gr%C3%BCnau_Manschurenkranich_Grus_japonensis-0835.jpg/960px-Gr%C3%BCnau_Manschurenkranich_Grus_japonensis-0835.jpg",
+          "caption": "丹顶鹤",
+          "page": "https://commons.wikimedia.org/wiki/File:Gr%C3%BCnau_Manschurenkranich_Grus_japonensis-0835.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Grue_du_Japon_DSCF1360.jpg/960px-Grue_du_Japon_DSCF1360.jpg",
+          "caption": "丹顶鹤展翅",
+          "page": "https://commons.wikimedia.org/wiki/File:Grue_du_Japon_DSCF1360.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/P%C3%A8re_David%27s_Deer_imported_from_iNaturalist_photo_162354434_on_24_January_2024.jpg/960px-P%C3%A8re_David%27s_Deer_imported_from_iNaturalist_photo_162354434_on_24_January_2024.jpg",
+          "caption": "黄海湿地草滩上的麋鹿群",
+          "page": "https://commons.wikimedia.org/wiki/File:Père_David's_Deer_imported_from_iNaturalist_photo_162354434_on_24_January_2024.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：中国黄（渤）海候鸟栖息地",
+          "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E9%BB%84%EF%BC%88%E6%B8%A4%EF%BC%89%E6%B5%B7%E5%80%99%E9%B8%9F%E6%A0%96%E6%81%AF%E5%9C%B0",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "盐城黄海湿地官网",
+          "url": "https://www.yellowsea-wetland.cn",
+          "note": "官方网站：遗产介绍与观鸟信息"
+        },
+        {
+          "label": "条子泥景区官网",
+          "url": "https://dttzn.com",
+          "note": "官方网站：条子泥湿地游览信息"
         }
       ]
     },
@@ -2343,6 +3988,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/20230130_Qingjing_Mosque_01.jpg/960px-20230130_Qingjing_Mosque_01.jpg",
           "caption": "泉州清净寺，中国现存最古的清真寺之一",
           "page": "https://commons.wikimedia.org/wiki/File:20230130_Qingjing_Mosque_01.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/The_courtyard_of_Quanzhou_Kaiyuan_Temple_20170727.jpg/960px-The_courtyard_of_Quanzhou_Kaiyuan_Temple_20170727.jpg",
+          "caption": "开元寺庭院",
+          "page": "https://commons.wikimedia.org/wiki/File:The_courtyard_of_Quanzhou_Kaiyuan_Temple_20170727.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Quanzhou_Kaiyuan_Temple_-_%E5%A4%A7%E9%9B%84%E5%AE%9D%E6%AE%BF_20170727.jpg/960px-Quanzhou_Kaiyuan_Temple_-_%E5%A4%A7%E9%9B%84%E5%AE%9D%E6%AE%BF_20170727.jpg",
+          "caption": "开元寺大雄宝殿",
+          "page": "https://commons.wikimedia.org/wiki/File:Quanzhou_Kaiyuan_Temple_-_%E5%A4%A7%E9%9B%84%E5%AE%9D%E6%AE%BF_20170727.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Luoyang_Bridge%2C_Quanzhou_%2820201001150149%29.jpg/960px-Luoyang_Bridge%2C_Quanzhou_%2820201001150149%29.jpg",
+          "caption": "洛阳桥的船形桥墩与石梁",
+          "page": "https://commons.wikimedia.org/wiki/File:Luoyang_Bridge,_Quanzhou_(20201001150149).jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：泉州市",
+          "url": "https://zh.wikipedia.org/wiki/%E6%B3%89%E5%B7%9E%E5%B8%82",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：泉州",
+          "url": "https://commons.wikimedia.org/wiki/Category:Quanzhou",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -2373,6 +4045,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Old_Tea_Forest_of_the_Jingmai_Mountain.jpg/960px-Old_Tea_Forest_of_the_Jingmai_Mountain.jpg",
           "caption": "景迈山古茶林",
           "page": "https://commons.wikimedia.org/wiki/File:Old_Tea_Forest_of_the_Jingmai_Mountain.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/%E6%99%AF%E8%BF%88%E5%B1%B1_2026-04-06_01.jpg/960px-%E6%99%AF%E8%BF%88%E5%B1%B1_2026-04-06_01.jpg",
+          "caption": "景迈古茶林",
+          "page": "https://commons.wikimedia.org/wiki/File:%E6%99%AF%E8%BF%88%E5%B1%B1_2026-04-06_01.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/%E6%99%AF%E8%BF%88%E5%B1%B1_2026-04-06_07.jpg/960px-%E6%99%AF%E8%BF%88%E5%B1%B1_2026-04-06_07.jpg",
+          "caption": "茶林山寨",
+          "page": "https://commons.wikimedia.org/wiki/File:%E6%99%AF%E8%BF%88%E5%B1%B1_2026-04-06_07.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/20251223_Wengji.jpg/960px-20251223_Wengji.jpg",
+          "caption": "景迈山翁基布朗族古寨",
+          "page": "https://commons.wikimedia.org/wiki/File:20251223_Wengji.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：景迈山",
+          "url": "https://zh.wikipedia.org/wiki/%E6%99%AF%E8%BF%88%E5%B1%B1",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：普洱景迈山古茶林文化景观",
+          "url": "https://commons.wikimedia.org/wiki/Category:Cultural_Landscape_of_Old_Tea_Forests_of_the_Jingmai_Mountain_in_Pu%E2%80%99er",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -2403,6 +4102,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Badain_Jaran_Temple.JPG/960px-Badain_Jaran_Temple.JPG",
           "caption": "巴丹吉林沙漠中的巴丹吉林庙",
           "page": "https://commons.wikimedia.org/wiki/File:Badain_Jaran_Temple.JPG"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Small_Dunes_of_Badain_Jaran_Desert.JPG/960px-Small_Dunes_of_Badain_Jaran_Desert.JPG",
+          "caption": "沙山连绵",
+          "page": "https://commons.wikimedia.org/wiki/File:Small_Dunes_of_Badain_Jaran_Desert.JPG"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Bilutu_Peak.JPG/960px-Bilutu_Peak.JPG",
+          "caption": "从必鲁图峰俯瞰沙山湖泊群",
+          "page": "https://commons.wikimedia.org/wiki/File:Bilutu_Peak.JPG"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Biluthu_Yinderitu.JPG/960px-Biluthu_Yinderitu.JPG",
+          "caption": "音德日图湖与高大沙山",
+          "page": "https://commons.wikimedia.org/wiki/File:Biluthu_Yinderitu.JPG"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：巴丹吉林沙漠",
+          "url": "https://zh.wikipedia.org/wiki/%E5%B7%B4%E4%B8%B9%E5%90%89%E6%9E%97%E6%B2%99%E6%BC%A0",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：巴丹吉林沙漠——沙山湖泊群",
+          "url": "https://commons.wikimedia.org/wiki/Category:Badain_Jaran_Desert",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -2472,6 +4198,43 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Beijing_Forbidden_City_Viewed_from_Jingshan_%2810553799214%29.jpg/960px-Beijing_Forbidden_City_Viewed_from_Jingshan_%2810553799214%29.jpg",
           "caption": "景山万春亭南望故宫——中轴线的用法",
           "page": "https://commons.wikimedia.org/wiki/File:Beijing_Forbidden_City_Viewed_from_Jingshan_(10553799214).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Beijing_Zhengyangmen_Chenglou.png/960px-Beijing_Zhengyangmen_Chenglou.png",
+          "caption": "正阳门城楼",
+          "page": "https://commons.wikimedia.org/wiki/File:Beijing_Zhengyangmen_Chenglou.png"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Zhengyangmen_gatehouse.jpg/960px-Zhengyangmen_gatehouse.jpg",
+          "caption": "正阳门箭楼",
+          "page": "https://commons.wikimedia.org/wiki/File:Zhengyangmen_gatehouse.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Yongdinggate.jpg/960px-Yongdinggate.jpg",
+          "caption": "永定门城楼，中轴线南端起点",
+          "page": "https://commons.wikimedia.org/wiki/File:Yongdinggate.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Beijing_Drum_Tower.jpg/960px-Beijing_Drum_Tower.jpg",
+          "caption": "自钟楼南望鼓楼与中轴大街",
+          "page": "https://commons.wikimedia.org/wiki/File:Beijing_Drum_Tower.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：北京中轴线",
+          "url": "https://zh.wikipedia.org/wiki/%E5%8C%97%E4%BA%AC%E4%B8%AD%E8%BD%B4%E7%BA%BF",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "北京中轴线官网",
+          "url": "https://bjaxiscloud.com.cn",
+          "note": "官方网站：遗产点介绍与全景展示"
+        },
+        {
+          "label": "维基共享图库：北京中轴线",
+          "url": "https://commons.wikimedia.org/wiki/Category:North-South_Central_Axis_of_Beijing_City",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -2502,6 +4265,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Xixia_Imperial_Tombs_approved_as_a_World_Heritage_on_11_July%2C_2025.jpg/960px-Xixia_Imperial_Tombs_approved_as_a_World_Heritage_on_11_July%2C_2025.jpg",
           "caption": "西夏陵陵塔与戈壁",
           "page": "https://commons.wikimedia.org/wiki/File:Xixia_Imperial_Tombs_approved_as_a_World_Heritage_on_11_July,_2025.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Western_Xia_mausoleums_29.jpg/960px-Western_Xia_mausoleums_29.jpg",
+          "caption": "夯土陵塔",
+          "page": "https://commons.wikimedia.org/wiki/File:Western_Xia_mausoleums_29.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Western_Xia_mausoleums_6.jpg/960px-Western_Xia_mausoleums_6.jpg",
+          "caption": "贺兰山下陵冢",
+          "page": "https://commons.wikimedia.org/wiki/File:Western_Xia_mausoleums_6.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Western_Xia_mausoleums_15.jpg/960px-Western_Xia_mausoleums_15.jpg",
+          "caption": "西夏陵黄土陵塔与远山",
+          "page": "https://commons.wikimedia.org/wiki/File:Western_Xia_mausoleums_15.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：西夏陵",
+          "url": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E5%A4%8F%E9%99%B5",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：西夏陵",
+          "url": "https://commons.wikimedia.org/wiki/Category:Western_Xia_tombs",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -2532,6 +4322,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Northern_Song_Porcelain_Pillow%2C_Jingdezhen_Kiln%2C_Jiangxi%2C_11th-12th_C._%289967157765%29.jpg/960px-Northern_Song_Porcelain_Pillow%2C_Jingdezhen_Kiln%2C_Jiangxi%2C_11th-12th_C._%289967157765%29.jpg",
           "caption": "景德镇窑北宋青白瓷枕",
           "page": "https://commons.wikimedia.org/wiki/File:Northern_Song_Porcelain_Pillow,_Jingdezhen_Kiln,_Jiangxi,_11th-12th_C._(9967157765).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Northern_Song_Porcelain_Pillow_47_-_Jingdezhen_Kiln%2C_Jiangxi%2C_11th-12th_C.jpg/960px-Northern_Song_Porcelain_Pillow_47_-_Jingdezhen_Kiln%2C_Jiangxi%2C_11th-12th_C.jpg",
+          "caption": "宋代瓷枕",
+          "page": "https://commons.wikimedia.org/wiki/File:Northern_Song_Porcelain_Pillow_47_-_Jingdezhen_Kiln,_Jiangxi,_11th-12th_C.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Jinde-kiln_Flower-branch-patterned_Porcelain_Tray_HZM.jpg/960px-Jinde-kiln_Flower-branch-patterned_Porcelain_Tray_HZM.jpg",
+          "caption": "折枝花纹瓷盘",
+          "page": "https://commons.wikimedia.org/wiki/File:Jinde-kiln_Flower-branch-patterned_Porcelain_Tray_HZM.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Jingdezhen_Yuyaochang_Yizhi_2017.12.30_14-37-00.jpg/960px-Jingdezhen_Yuyaochang_Yizhi_2017.12.30_14-37-00.jpg",
+          "caption": "御窑厂遗址的考古发掘区",
+          "page": "https://commons.wikimedia.org/wiki/File:Jingdezhen_Yuyaochang_Yizhi_2017.12.30_14-37-00.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：景德镇市",
+          "url": "https://zh.wikipedia.org/wiki/%E6%99%AF%E5%BE%B7%E9%95%87%E5%B8%82",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：景德镇手工瓷业遗址",
+          "url": "https://commons.wikimedia.org/wiki/Category:Imperial_Kiln_in_Jingdezhen",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -2605,6 +4422,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Giza_pyramid_complex_-_360.jpg/960px-Giza_pyramid_complex_-_360.jpg",
           "caption": "胡夫金字塔近景",
           "page": "https://commons.wikimedia.org/wiki/File:Giza_pyramid_complex_-_360.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Great_Sphinx_of_Giza_%28%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D9%84%29.jpg/960px-Great_Sphinx_of_Giza_%28%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D9%84%29.jpg",
+          "caption": "狮身人面像",
+          "page": "https://commons.wikimedia.org/wiki/File:Great_Sphinx_of_Giza_(%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D9%84).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Great_Sphinx_%28%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D9%84%29.jpg/960px-Great_Sphinx_%28%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D9%84%29.jpg",
+          "caption": "狮身人面像侧面",
+          "page": "https://commons.wikimedia.org/wiki/File:Great_Sphinx_(%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D9%84).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Great_Sphinx_of_Giza_and_Pyramid_of_Cheops.jpg/960px-Great_Sphinx_of_Giza_and_Pyramid_of_Cheops.jpg",
+          "caption": "狮身人面像与胡夫金字塔",
+          "page": "https://commons.wikimedia.org/wiki/File:Great_Sphinx_of_Giza_and_Pyramid_of_Cheops.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：吉薩金字塔群",
+          "url": "https://zh.wikipedia.org/wiki/%E5%90%89%E8%96%A9%E9%87%91%E5%AD%97%E5%A1%94%E7%BE%A4",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "埃及旅游和文物部官网",
+          "url": "https://egymonuments.gov.eg/",
+          "note": "官方网站：古迹与博物馆门票及参观信息"
+        },
+        {
+          "label": "维基共享图库：孟菲斯及其墓地——从吉萨到代赫舒尔的金字塔区",
+          "url": "https://commons.wikimedia.org/wiki/Category:Giza_pyramid_complex",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -2678,6 +4527,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Parthenon_-_facade_ouest.jpg/960px-Parthenon_-_facade_ouest.jpg",
           "caption": "帕特农神庙西立面",
           "page": "https://commons.wikimedia.org/wiki/File:Parthenon_-_facade_ouest.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg/960px-Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg",
+          "caption": "雅典卫城远眺",
+          "page": "https://commons.wikimedia.org/wiki/File:Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Restoration_work_Parthenon_facade_Acropolis_Athens_Greece.jpg/960px-Restoration_work_Parthenon_facade_Acropolis_Athens_Greece.jpg",
+          "caption": "帕特农神庙修复",
+          "page": "https://commons.wikimedia.org/wiki/File:Restoration_work_Parthenon_facade_Acropolis_Athens_Greece.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Colonnade_Parthenon_Acropolis%2C_Athens%2C_Greece.jpg/960px-Colonnade_Parthenon_Acropolis%2C_Athens%2C_Greece.jpg",
+          "caption": "帕特农柱廊",
+          "page": "https://commons.wikimedia.org/wiki/File:Colonnade_Parthenon_Acropolis,_Athens,_Greece.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：雅典卫城",
+          "url": "https://zh.wikipedia.org/wiki/%E9%9B%85%E5%85%B8%E5%8D%AB%E5%9F%8E",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "雅典卫城修复服务局官网",
+          "url": "https://www.ysma.gr/",
+          "note": "官方网站：卫城古迹保护与修复工作介绍"
+        },
+        {
+          "label": "维基共享图库：雅典卫城",
+          "url": "https://commons.wikimedia.org/wiki/Category:Acropolis_of_Athens",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -2752,6 +4633,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Colosseum_in_Rome%2C_Italy_-_April_2007.jpg/960px-Colosseum_in_Rome%2C_Italy_-_April_2007.jpg",
           "caption": "斗兽场外墙全景",
           "page": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome,_Italy_-_April_2007.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Colosseum_of_Rome_and_Roman_forum.jpg/960px-Colosseum_of_Rome_and_Roman_forum.jpg",
+          "caption": "斗兽场与古广场",
+          "page": "https://commons.wikimedia.org/wiki/File:Colosseum_of_Rome_and_Roman_forum.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Roman_Forum_from_the_Colosseum_3.jpg/960px-Roman_Forum_from_the_Colosseum_3.jpg",
+          "caption": "从斗兽场望广场",
+          "page": "https://commons.wikimedia.org/wiki/File:Roman_Forum_from_the_Colosseum_3.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Roman_Forum_and_the_Colosseum.jpg/960px-Roman_Forum_and_the_Colosseum.jpg",
+          "caption": "古罗马广场遗址",
+          "page": "https://commons.wikimedia.org/wiki/File:Roman_Forum_and_the_Colosseum.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：罗马",
+          "url": "https://zh.wikipedia.org/wiki/%E7%BD%97%E9%A9%AC",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "罗马斗兽场官方购票网站",
+          "url": "https://ticketing.colosseo.it/en",
+          "note": "官方网站：门票预订与参观信息"
+        },
+        {
+          "label": "维基共享图库：罗马历史中心",
+          "url": "https://commons.wikimedia.org/wiki/Category:Colosseum",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -2825,6 +4738,33 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/20171128_Angkor_Wat_5671_DxO.jpg/960px-20171128_Angkor_Wat_5671_DxO.jpg",
           "caption": "吴哥窟寺塔",
           "page": "https://commons.wikimedia.org/wiki/File:20171128_Angkor_Wat_5671_DxO.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Angkor_Thom_Bayon_relief_of_the_Battle_of_Tonl%C3%A9_Sap.jpg/960px-Angkor_Thom_Bayon_relief_of_the_Battle_of_Tonl%C3%A9_Sap.jpg",
+          "caption": "巴戎寺浮雕",
+          "page": "https://commons.wikimedia.org/wiki/File:Angkor_Thom_Bayon_relief_of_the_Battle_of_Tonl%C3%A9_Sap.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/The_Bayon_-_particolare.jpg/960px-The_Bayon_-_particolare.jpg",
+          "caption": "巴戎寺高塔",
+          "page": "https://commons.wikimedia.org/wiki/File:The_Bayon_-_particolare.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Angkor_Wat.-_Battle_of_Devas_and_Asuras_%284%29.jpg/960px-Angkor_Wat.-_Battle_of_Devas_and_Asuras_%284%29.jpg",
+          "caption": "搅拌乳海浮雕",
+          "page": "https://commons.wikimedia.org/wiki/File:Angkor_Wat.-_Battle_of_Devas_and_Asuras_(4).jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：吴哥古迹",
+          "url": "https://zh.wikipedia.org/wiki/%E5%90%B4%E5%93%A5%E5%8F%A4%E8%BF%B9",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：吴哥古迹",
+          "url": "https://commons.wikimedia.org/wiki/Category:Angkor",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -2898,6 +4838,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Machu_Picchu_%28172664497%29.jpeg/960px-Machu_Picchu_%28172664497%29.jpeg",
           "caption": "马丘比丘遗址梯田",
           "page": "https://commons.wikimedia.org/wiki/File:Machu_Picchu_(172664497).jpeg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/80_-_Machu_Picchu_-_Juin_2009_-_edit.jpg/960px-80_-_Machu_Picchu_-_Juin_2009_-_edit.jpg",
+          "caption": "马丘比丘全景",
+          "page": "https://commons.wikimedia.org/wiki/File:80_-_Machu_Picchu_-_Juin_2009_-_edit.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Machu_Picchu%2C_Per%C3%BA%2C_2015-07-30%2C_DD_47.JPG/960px-Machu_Picchu%2C_Per%C3%BA%2C_2015-07-30%2C_DD_47.JPG",
+          "caption": "马丘比丘遗址",
+          "page": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_47.JPG"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Machu_Picchu.png/960px-Machu_Picchu.png",
+          "caption": "马丘比丘山景",
+          "page": "https://commons.wikimedia.org/wiki/File:Machu_Picchu.png"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：比丘",
+          "url": "https://zh.wikipedia.org/wiki/%E6%AF%94%E4%B8%98",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "马丘比丘官方",
+          "url": "https://www.machupicchu.gob.pe/",
+          "note": "官方网站：开放与参观信息"
+        },
+        {
+          "label": "维基共享图库：马丘比丘历史圣地",
+          "url": "https://commons.wikimedia.org/wiki/Category:Machu_Picchu",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -2971,6 +4943,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/05a_Petra_Monastery_Trail_-_The_Siq_in_Petra_-_panoramio.jpg/960px-05a_Petra_Monastery_Trail_-_The_Siq_in_Petra_-_panoramio.jpg",
           "caption": "蛇道峡谷崖壁",
           "page": "https://commons.wikimedia.org/wiki/File:05a_Petra_Monastery_Trail_-_The_Siq_in_Petra_-_panoramio.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Treasury_from_Siq%2C_Petra%2C_Jordan_%2816044613195%29.jpg/960px-Treasury_from_Siq%2C_Petra%2C_Jordan_%2816044613195%29.jpg",
+          "caption": "从蛇道望神殿",
+          "page": "https://commons.wikimedia.org/wiki/File:Treasury_from_Siq,_Petra,_Jordan_(16044613195).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Nabatean_Treasury_in_Petra%2C_Jordan_%284053066453%29.jpg/960px-Nabatean_Treasury_in_Petra%2C_Jordan_%284053066453%29.jpg",
+          "caption": "卡兹尼神殿正面",
+          "page": "https://commons.wikimedia.org/wiki/File:Nabatean_Treasury_in_Petra,_Jordan_(4053066453).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/The_Treasury_%28Al_Khazneh%29_seen_from_the_Siq%2C_Petra_-_2258352669.jpg/960px-The_Treasury_%28Al_Khazneh%29_seen_from_the_Siq%2C_Petra_-_2258352669.jpg",
+          "caption": "蛇道尽头的神殿",
+          "page": "https://commons.wikimedia.org/wiki/File:The_Treasury_(Al_Khazneh)_seen_from_the_Siq,_Petra_-_2258352669.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：佩特拉",
+          "url": "https://zh.wikipedia.org/wiki/%E4%BD%A9%E7%89%B9%E6%8B%89",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "佩特拉官方",
+          "url": "https://www.visitpetra.jo/en",
+          "note": "官方网站：开放与参观信息"
+        },
+        {
+          "label": "维基共享图库：佩特拉",
+          "url": "https://commons.wikimedia.org/wiki/Category:Petra,_Jordan",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -3044,6 +5048,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Taj_Mahal%2C_Agra%2C_India_edit2.jpg/960px-Taj_Mahal%2C_Agra%2C_India_edit2.jpg",
           "caption": "泰姬陵与水面倒影",
           "page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_India_edit2.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Taj_Mahal_Sunset.jpg/960px-Taj_Mahal_Sunset.jpg",
+          "caption": "泰姬陵日落",
+          "page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_Sunset.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Taj_Mahal_in_March_2004.jpg/960px-Taj_Mahal_in_March_2004.jpg",
+          "caption": "泰姬陵正立面",
+          "page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_in_March_2004.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/El_Taj_Mahal-Agra_India0023.JPG/960px-El_Taj_Mahal-Agra_India0023.JPG",
+          "caption": "泰姬陵远景",
+          "page": "https://commons.wikimedia.org/wiki/File:El_Taj_Mahal-Agra_India0023.JPG"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：泰姬陵",
+          "url": "https://zh.wikipedia.org/wiki/%E6%B3%B0%E5%A7%AC%E9%99%B5",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "泰姬陵官方",
+          "url": "https://www.tajmahal.gov.in/",
+          "note": "官方网站：开放与参观信息"
+        },
+        {
+          "label": "维基共享图库：泰姬陵",
+          "url": "https://commons.wikimedia.org/wiki/Category:Taj_Mahal",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -3112,6 +5148,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Istanbul_Ancient_Orient_Museum_Ishtar_Gate_Lion_walking_left_in_2008_40.jpg/960px-Istanbul_Ancient_Orient_Museum_Ishtar_Gate_Lion_walking_left_in_2008_40.jpg",
           "caption": "伊什塔尔门的狮子琉璃浮雕（伊斯坦布尔博物馆藏）",
           "page": "https://commons.wikimedia.org/wiki/File:Istanbul_Ancient_Orient_Museum_Ishtar_Gate_Lion_walking_left_in_2008_40.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Ruins_of_the_ancient_city_of_Babylon%2C_Iraq%2C_6th_century_BC.jpg/960px-Ruins_of_the_ancient_city_of_Babylon%2C_Iraq%2C_6th_century_BC.jpg",
+          "caption": "巴比伦古城遗址",
+          "page": "https://commons.wikimedia.org/wiki/File:Ruins_of_the_ancient_city_of_Babylon,_Iraq,_6th_century_BC.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Ruins_of_Babylon%2C_Mesopotamia%2C_Iraq.jpg/960px-Ruins_of_Babylon%2C_Mesopotamia%2C_Iraq.jpg",
+          "caption": "巴比伦城墙遗存",
+          "page": "https://commons.wikimedia.org/wiki/File:Ruins_of_Babylon,_Mesopotamia,_Iraq.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Ruins_of_the_ancient_city_of_Babylon_in_Iraq%2C_reign_of_Nebuchadnezzar_II%2C_6th_century_BC%2C.jpg/960px-Ruins_of_the_ancient_city_of_Babylon_in_Iraq%2C_reign_of_Nebuchadnezzar_II%2C_6th_century_BC%2C.jpg",
+          "caption": "巴比伦宫墙遗存",
+          "page": "https://commons.wikimedia.org/wiki/File:Ruins_of_the_ancient_city_of_Babylon_in_Iraq,_reign_of_Nebuchadnezzar_II,_6th_century_BC,.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/The_Ishtar_Gate_of_Babylon_at_the_Pergamon_Museum%2C_Berlin%2C_Germany._From_Iraq%2C_6th_century_BCE.jpg/960px-The_Ishtar_Gate_of_Babylon_at_the_Pergamon_Museum%2C_Berlin%2C_Germany._From_Iraq%2C_6th_century_BCE.jpg",
+          "caption": "柏林佩加蒙博物馆复原的伊什塔尔门",
+          "page": "https://commons.wikimedia.org/wiki/File:The_Ishtar_Gate_of_Babylon_at_the_Pergamon_Museum,_Berlin,_Germany._From_Iraq,_6th_century_BCE.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：巴比伦",
+          "url": "https://zh.wikipedia.org/wiki/%E5%B7%B4%E6%AF%94%E4%BC%A6",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "维基共享图库：巴比伦",
+          "url": "https://commons.wikimedia.org/wiki/Category:Babylon",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -3186,6 +5254,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/C%C3%B3rdoba_-_Mezquita-Catedral_-_Interior_-_04.jpg/960px-C%C3%B3rdoba_-_Mezquita-Catedral_-_Interior_-_04.jpg",
           "caption": "柱廊红白拱门",
           "page": "https://commons.wikimedia.org/wiki/File:C%C3%B3rdoba_-_Mezquita-Catedral_-_Interior_-_04.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Mezquita-Catedral_de_C%C3%B3rdoba_-_Blending_of_Christian_and_Moorish_architecture.jpg/960px-Mezquita-Catedral_de_C%C3%B3rdoba_-_Blending_of_Christian_and_Moorish_architecture.jpg",
+          "caption": "拱券大厅",
+          "page": "https://commons.wikimedia.org/wiki/File:Mezquita-Catedral_de_C%C3%B3rdoba_-_Blending_of_Christian_and_Moorish_architecture.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Centro_Hist%C3%B3rico%2C_16.9_--_2023_--_C%C3%B3rdoba%2C_Espa%C3%B1a.jpg/960px-Centro_Hist%C3%B3rico%2C_16.9_--_2023_--_C%C3%B3rdoba%2C_Espa%C3%B1a.jpg",
+          "caption": "科尔多瓦老城街景",
+          "page": "https://commons.wikimedia.org/wiki/File:Centro_Hist%C3%B3rico,_16.9_--_2023_--_C%C3%B3rdoba,_Espa%C3%B1a.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/C%C3%B3rdoba_Spain_Mezquita-Catedral-de-C%C3%B3rdoba-01.jpg/960px-C%C3%B3rdoba_Spain_Mezquita-Catedral-de-C%C3%B3rdoba-01.jpg",
+          "caption": "清真寺主教座堂外观",
+          "page": "https://commons.wikimedia.org/wiki/File:C%C3%B3rdoba_Spain_Mezquita-Catedral-de-C%C3%B3rdoba-01.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：科尔多瓦 (西班牙)",
+          "url": "https://zh.wikipedia.org/wiki/%E7%A7%91%E7%88%BE%E5%A4%9A%E7%93%A6_%28%E8%A5%BF%E7%8F%AD%E7%89%99%29",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "科尔多瓦清真寺主教座堂",
+          "url": "https://www.mezquita-catedraldecordoba.es/",
+          "note": "官方网站：开放与参观信息"
+        },
+        {
+          "label": "维基共享图库：科尔多瓦历史中心",
+          "url": "https://commons.wikimedia.org/wiki/Category:Centro_hist%C3%B3rico_de_C%C3%B3rdoba",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -3259,6 +5359,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Pyramids_in_jungles.jpg/960px-Pyramids_in_jungles.jpg",
           "caption": "丛林中的蒂卡尔金字塔",
           "page": "https://commons.wikimedia.org/wiki/File:Pyramids_in_jungles.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Tikal_Temple_II.jpg/960px-Tikal_Temple_II.jpg",
+          "caption": "二号神庙",
+          "page": "https://commons.wikimedia.org/wiki/File:Tikal_Temple_II.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Tikal%2C_Guatemala_Laslovarga62.JPG/960px-Tikal%2C_Guatemala_Laslovarga62.JPG",
+          "caption": "丛林中的金字塔",
+          "page": "https://commons.wikimedia.org/wiki/File:Tikal,_Guatemala_Laslovarga62.JPG"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Tikal_1975_Temple_1_towards_2_3_and_4.jpg/960px-Tikal_1975_Temple_1_towards_2_3_and_4.jpg",
+          "caption": "一号神庙",
+          "page": "https://commons.wikimedia.org/wiki/File:Tikal_1975_Temple_1_towards_2_3_and_4.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：蒂卡尔",
+          "url": "https://zh.wikipedia.org/wiki/%E8%92%82%E5%8D%A1%E5%B0%94",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "蒂卡尔国家公园官网",
+          "url": "https://boletos.culturaguate.gob.gt/en",
+          "note": "官方网站：开放时间与官方购票信息（危地马拉文化体育部）"
+        },
+        {
+          "label": "维基共享图库：蒂卡尔国家公园",
+          "url": "https://commons.wikimedia.org/wiki/Category:Tikal",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -3332,6 +5464,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/%2816%29_-Apadana_Hall_Eastern_Stairway%2C_Persepolis%2C_Fars-_MET_DP203044.jpg/960px-%2816%29_-Apadana_Hall_Eastern_Stairway%2C_Persepolis%2C_Fars-_MET_DP203044.jpg",
           "caption": "阿帕达纳宫朝贡浮雕（大都会博物馆藏）",
           "page": "https://commons.wikimedia.org/wiki/File:(16)_-Apadana_Hall_Eastern_Stairway,_Persepolis,_Fars-_MET_DP203044.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Pers%C3%A9polis%2C_Ir%C3%A1n%2C_2016-09-24%2C_DD_53.jpg/960px-Pers%C3%A9polis%2C_Ir%C3%A1n%2C_2016-09-24%2C_DD_53.jpg",
+          "caption": "波斯波利斯柱廊",
+          "page": "https://commons.wikimedia.org/wiki/File:Pers%C3%A9polis,_Ir%C3%A1n,_2016-09-24,_DD_53.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Pers%C3%A9polis%2C_Ir%C3%A1n%2C_2016-09-24%2C_DD_56.jpg/960px-Pers%C3%A9polis%2C_Ir%C3%A1n%2C_2016-09-24%2C_DD_56.jpg",
+          "caption": "波斯波利斯遗址",
+          "page": "https://commons.wikimedia.org/wiki/File:Pers%C3%A9polis,_Ir%C3%A1n,_2016-09-24,_DD_56.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Pers%C3%A9polis%2C_Ir%C3%A1n%2C_2016-09-24%2C_DD_64-68_PAN.jpg/960px-Pers%C3%A9polis%2C_Ir%C3%A1n%2C_2016-09-24%2C_DD_64-68_PAN.jpg",
+          "caption": "波斯波利斯全景",
+          "page": "https://commons.wikimedia.org/wiki/File:Pers%C3%A9polis,_Ir%C3%A1n,_2016-09-24,_DD_64-68_PAN.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：波斯波利斯",
+          "url": "https://zh.wikipedia.org/wiki/%E6%B3%A2%E6%96%AF%E6%B3%A2%E5%88%A9%E6%96%AF",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "波斯波利斯官网",
+          "url": "https://www.persepolis.ir/",
+          "note": "官方网站：遗产介绍与参观信息（波斯语）"
+        },
+        {
+          "label": "维基共享图库：波斯波利斯",
+          "url": "https://commons.wikimedia.org/wiki/Category:Persepolis",
+          "note": "更多实景照片（需联网）"
         }
       ]
     },
@@ -3405,6 +5569,38 @@
           "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Ahu_Tongariki.jpg/960px-Ahu_Tongariki.jpg",
           "caption": "拉诺拉拉库火山采石场",
           "page": "https://commons.wikimedia.org/wiki/File:Ahu_Tongariki.jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Rapa_Nui%2C_Rano_Raraku.JPG/960px-Rapa_Nui%2C_Rano_Raraku.JPG",
+          "caption": "拉诺拉拉库采石场",
+          "page": "https://commons.wikimedia.org/wiki/File:Rapa_Nui,_Rano_Raraku.JPG"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Easter_Island%2C_Rano_Raraku%2C_moais_%286691031187%29.jpg/960px-Easter_Island%2C_Rano_Raraku%2C_moais_%286691031187%29.jpg",
+          "caption": "摩艾石像群",
+          "page": "https://commons.wikimedia.org/wiki/File:Easter_Island,_Rano_Raraku,_moais_(6691031187).jpg"
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Moai_Rano_Raraku.JPG/960px-Moai_Rano_Raraku.JPG",
+          "caption": "山坡上的摩艾",
+          "page": "https://commons.wikimedia.org/wiki/File:Moai_Rano_Raraku.JPG"
+        }
+      ],
+      "resources": [
+        {
+          "label": "维基百科：復活節島",
+          "url": "https://zh.wikipedia.org/wiki/%E5%BE%A9%E6%B4%BB%E7%AF%80%E5%B3%B6",
+          "note": "词条延伸阅读"
+        },
+        {
+          "label": "拉帕努伊国家公园官网",
+          "url": "https://www.rapanuinationalpark.com/",
+          "note": "官方网站：门票预约与入园须知（马乌埃努瓦社区管理）"
+        },
+        {
+          "label": "维基共享图库：拉帕努伊国家公园",
+          "url": "https://commons.wikimedia.org/wiki/Category:Moai",
+          "note": "更多实景照片（需联网）"
         }
       ]
     }

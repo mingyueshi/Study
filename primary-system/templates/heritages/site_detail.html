@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% load static %}{% block title %}{{ site.name }} · 世界文化遗产 · 乐学堂{% endblock %}
-{% block content %}<link rel="stylesheet" href="{% static 'heritages/heritages.css' %}?v=2"><script src="{% static 'heritages/heritage.js' %}?v=1" defer></script>
+{% block content %}<link rel="stylesheet" href="{% static 'heritages/heritages.css' %}?v=3"><script src="{% static 'heritages/heritage.js' %}?v=1" defer></script>
 
 <div class="heritage-workspace">
   <main class="heritage-main">
@@ -14,6 +14,20 @@
       <p class="heritage-card-blurb">{{ site.blurb }}</p>
       <p class="heritage-card-meta">{{ site.years|join:'、' }} 年入选{% if site.province %} · {{ site.province }}{% endif %}</p>
     </header>
+
+    {% if site.gallery %}
+    <section class="heritage-section heritage-gallery" aria-labelledby="heritage-gallery-title">
+      <h2 id="heritage-gallery-title">更多影像</h2>
+      <div class="heritage-gallery-grid">
+        {% for item in site.gallery %}
+        <figure class="heritage-media">
+          <img src="{{ item.src }}" alt="{{ site.name }}：{{ item.caption }}" loading="lazy">
+          <figcaption class="heritage-credit">{{ item.caption }}<span aria-hidden="true"> · </span><a href="{{ item.page }}" rel="noopener" target="_blank">图片来源 ↗</a></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
 
     {% if site.story %}
     <section class="heritage-section heritage-story" aria-labelledby="heritage-story-title">
@@ -61,6 +75,16 @@
     <section class="heritage-section heritage-protect" aria-labelledby="heritage-protect-title">
       <h2 id="heritage-protect-title">保护这一处</h2>
       <p>{{ site.protect }}</p>
+    </section>
+    {% endif %}
+
+    {% if site.resources %}
+    <section class="heritage-section heritage-resources" aria-labelledby="heritage-resources-title">
+      <h2 id="heritage-resources-title">延伸资料</h2>
+      <ul class="heritage-resource-list">
+        {% for item in site.resources %}<li><a href="{{ item.url }}" rel="noopener" target="_blank">{{ item.label }}</a><span class="note">{{ item.note }}</span></li>{% endfor %}
+      </ul>
+      <p class="heritage-resources-note">以上为外部链接，需联网。</p>
     </section>
     {% endif %}
 

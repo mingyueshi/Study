@@ -79,6 +79,35 @@ class HeritageDataTests(TestCase):
         with self.assertRaises(Exception):
             heritage.validate(data)
 
+    def test_validate_rejects_unknown_resource_host(self):
+        data = json.loads(json.dumps(heritage.load_data(), ensure_ascii=False))
+        data['sites'][0]['resources'] = [{'label': '某站', 'url': 'https://example.com/x', 'note': '外部'}]
+        with self.assertRaises(Exception):
+            heritage.validate(data)
+
+    def test_resources_contract(self):
+        """每处遗产都有延伸资料：首条为维基百科词条，其余逐条在白名单内。"""
+        for site in heritage.load_data()['sites']:
+            resources = site.get('resources')
+            self.assertTrue(resources and 1 <= len(resources) <= heritage.MAX_RESOURCES, site['id'])
+            self.assertIn('zh.wikipedia.org', resources[0]['url'], site['id'])
+            for item in resources:
+                self.assertTrue(item['label'] and item['note'], site['id'])
+
+    def test_featured_resources_two_or_more(self):
+        """深读卡至少两条延伸资料：维基词条之外还有官网或图库分类。"""
+        for site in heritage.load_data()['sites']:
+            if site['depth'] == 'featured':
+                self.assertGreaterEqual(len(site.get('resources', [])), 2, site['id'])
+
+    def test_gallery_scale_and_unique_srcs(self):
+        """图库规模：featured ≥6 张、brief ≥4 张（组合遗产难凑图的下限），图源不重复。"""
+        for site in heritage.load_data()['sites']:
+            srcs = [item['src'] for item in site['images']]
+            self.assertEqual(len(srcs), len(set(srcs)), site['id'])
+            floor = 6 if site['depth'] == 'featured' else 4
+            self.assertGreaterEqual(len(srcs), floor, site['id'])
+
     def test_featured_have_images_and_stories(self):
         for site in heritage.load_data()['sites']:
             self.assertTrue(site.get('image', '').startswith('https://whc.unesco.org/uploads/sites/'), site['id'])
@@ -137,6 +166,13 @@ class HeritagePageTests(TestCase):
         self.assertContains(response, '北纬 40.4')
         self.assertContains(response, 'whc.unesco.org/uploads/sites/site_438.jpg')
         self.assertContains(response, '需联网')
+        # 图库跳过与主图重复的首条，多影像以「更多影像」区块呈现
+        self.assertContains(response, '更多影像')
+        gallery = [item for item in heritage.site_index()['great-wall']['images']
+                   if item['src'] != heritage.site_index()['great-wall']['image']]
+        for item in gallery:
+            self.assertContains(response, item['src'])
+        self.assertContains(response, '延伸资料')
         self.assertEqual(self.client.get(reverse('heritages-site', args=['no-such-site'])).status_code, 404)
 
     def test_index_never_creates_session(self):

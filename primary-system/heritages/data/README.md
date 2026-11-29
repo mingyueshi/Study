@@ -12,8 +12,12 @@
 - `unesco_ref` 是 UNESCO 名录编号，详情页据此生成档案页链接（需联网 ↗）。
 - **图片口径（经用户确认，2026-11-29）**：本站为个人自用，`image` 直接外链 UNESCO 官方
   图床的实景照（`whc.unesco.org/uploads/sites/site_<编号>.jpg`，已逐一验证 73 张可达），
-  页面标注「需联网 ↗」并链接遗产档案页作为出处。zh.wikipedia 与 upload.wikimedia.org
-  在本机网络不可直连，故不用维基图源。
+  页面标注「需联网 ↗」并链接遗产档案页作为出处。图库扩图用维基共享资源 960px 缩略图
+  （`thumb.wikimedia.org/wikipedia/commons/thumb/…/960px-…`），2026-11-29 实测本机网络
+  对 thumb.wikimedia.org、upload.wikimedia.org、zh.wikipedia.org、commons.wikimedia.org
+  均可直连（早前「不可直连」的记录已过时）；详情页图库由 heritage.js 在加载失败时静默
+  隐藏、降级到 emoji 与文字。扩图一律先下载小图目验内容再写图注，960px 源逐一 curl 验证
+  200 后入库。
 - **坐标口径**：UNESCO 序列/跨国遗产只提供一个代表坐标，本数据取该遗产最具代表性
   的组成点（如故宫=北京故宫 39.9169/116.3906、明清皇家陵寝=明十三陵），仅供地球仪
   定位展示；非序列遗产用 UNESCO 官方坐标。重新核对坐标时以 UNESCO 名录页为准。
@@ -32,6 +36,8 @@
 | `years` | 入选年份列表（扩展批次数组，如苏州 [1997, 2000]） |
 | `emoji` / `blurb` | 视觉主体与简介；featured 必填 emoji，brief blurb 须两句话左右 |
 | `image` | UNESCO 官方实景照 URL（`https://whc.unesco.org/uploads/sites/site_<编号>.jpg`，外链需联网），全部遗产必填；加载失败由 heritage.js 静默隐藏、降级到 emoji |
+| `images` | 影像图库（`{src, caption, page}` 列表）：首条通常与 `image` 相同，详情页展示时跳过重复；`src` 限 UNESCO 图床与维基共享缩略图，`page` 指向出处页；全部遗产必填。规模口径：featured ≥6 张、brief ≥5 张，确实凑不到合格图的组合遗产下限 4 张（2026-11 现状：仅土司遗址 4 张，Commons 候选均带作者水印） |
+| `resources` | 可选：延伸资料（`{label, url, note}` 列表，≤4 条）。组成口径：首条 zh.wikipedia 词条，第二、三条依次为遗产官网（能验证 https+200 才收，宁缺毋滥，不收 OTA/攻略站）与维基共享图库分类（更多图片入口，成员 ≥10 且对题）；有官网无分类的收两条，都没找到的仅一条（2026-11 现状：仅可可西里）。域名白名单见 `heritage.py::RESOURCE_HOSTS`（UNESCO / 维基系 / 遗产官网，均已逐一验证可达），新增先登记白名单再写数据 |
 | `points` / `protect` / `clue` | 仅 featured：看点、保护要点、竞猜线索（线索不得出现名字） |
 | `story` | 仅 featured：2–3 段成段讲解（历史/建造/发现与保护），每段 ≥40 字 |
 | `facts` | 仅 featured：3–4 条硬核数字与事实，详情页「数字与事实」网格展示 |
@@ -48,7 +54,9 @@
 2. `.venv/bin/python manage.py test heritages`；
 3. 打开 `/heritages/`、`/heritages/sites/<id>/`、`/heritages/globe/`、`/heritages/quiz/`
    目检；
-4. 文本里不得出现英文双引号、裸换行或 HTML 标签形态（validate 会拦）。
+4. 文本里不得出现英文双引号、裸换行或 HTML 标签形态（validate 会拦）；
+5. 新增外链图片：加入前逐一验证可达（HTTP 200），优先 UNESCO 图床与维基共享
+   960px 缩略图；新增官网链接先 curl 验证 200 且 https，再登记 RESOURCE_HOSTS。
 
 ## 版本与缓存
 
