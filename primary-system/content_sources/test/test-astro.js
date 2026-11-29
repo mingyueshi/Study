@@ -4,8 +4,12 @@
    验证九大太空基地结构、字段完整、图示注册、内容安全。
    ============================================================ */
 'use strict';
+const fs = require('fs');
+const path = require('path');
 const ASTRO = require('../astro-data.js');
 const FIGS = require('../astro-figures.js');
+global.window = global.window || {};
+const PHOTOS = require('../astro-photos.js');
 
 let fails = 0;
 let checked = 0;
@@ -107,7 +111,21 @@ console.log('— 天文图示库 —');
 check(FIGS.FIG_IDS.length >= 14, '图示库应有 14 个以上图示，实际 ' + FIGS.FIG_IDS.length);
 check(FIGS.has('demo-astro-planets') && FIGS.has('demo-astro-moonphases'), '缺少互动演示图示');
 
+/* ---------- 实景照片库：引用完整、文件随包存在 ---------- */
+console.log('— 实景照片库 —');
+const IMG_ROOT = path.join(__dirname, '..');
+const hasFile = name => Boolean(name) && fs.existsSync(path.join(IMG_ROOT, name));
+const missingIds = [];
+ASTRO.units.forEach(u => u.points.forEach(p => { if (!PHOTOS.hasPoint(p.id)) missingIds.push(p.id); }));
+check(missingIds.length === 0, '以下知识点缺少「宇宙真面目」照片：' + missingIds.join('、'));
+for (const id of PHOTOS.BANNER_IDS) check(hasFile(PHOTOS.banner(id)), '横幅照片缺文件：' + PHOTOS.banner(id));
+for (const pid of PHOTOS.POINT_IDS) {
+  const shot = PHOTOS.point(pid);
+  check(shot && isStr(shot.life), pid + ' 缺少「宇宙真面目」注解');
+  check(hasFile(shot.img), pid + ' 照片缺文件：' + shot.img);
+}
+
 console.log(fails === 0
-  ? '\n✅ 全部通过（共断言 ' + checked + ' 项：9 基地 46 知识点 + 速查 + 小诊所 + 图示库）'
+  ? '\n✅ 全部通过（共断言 ' + checked + ' 项：9 基地 46 知识点 + 速查 + 小诊所 + 图示库 + 照片库）'
   : '\n❌ 共 ' + fails + ' / ' + checked + ' 项失败');
 process.exit(fails === 0 ? 0 : 1);

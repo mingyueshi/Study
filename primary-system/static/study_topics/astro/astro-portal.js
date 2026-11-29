@@ -27,8 +27,11 @@
       const points = item.points.filter(point => all || [point.title, point.overview, ...point.items].join(' ').toLowerCase().includes(term));
       if (!points.length) return '';
       matches += points.length;
+      const photo = window.ASTRO_PHOTOS && ASTRO_PHOTOS.hasBanner(item.id)
+        ? '<span class="astro-topic-media"><img src="' + ASTRO_PHOTOS.banner(item.id) + '" alt="' + esc(item.name) + '实景照片" loading="lazy"></span>'
+        : '';
       return '<article class="astro-topic" style="--topic-color:' + item.color + '">' +
-        '<a class="astro-topic-link" href="?view=' + item.id + '"><span class="astro-topic-icon" aria-hidden="true">' + item.emoji + '</span><h2>' + esc(item.name) + '</h2><p>' + esc(item.intro) + '</p><span class="astro-topic-enter">进入主题 →</span></a>' +
+        '<a class="astro-topic-link" href="?view=' + item.id + '">' + photo + '<h2>' + esc(item.name) + '</h2><p>' + esc(item.intro) + '</p><span class="astro-topic-enter">进入主题 →</span></a>' +
         '<details' + (term ? ' open' : '') + '><summary>' + points.length + ' 个探索问题</summary><ul>' + points.map(point =>
           '<li><a href="?view=' + item.id + '#lesson-' + point.id + '">' + esc(point.title) + '</a></li>').join('') + '</ul></details></article>';
     }).join('');

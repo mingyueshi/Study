@@ -58,7 +58,7 @@
 {% endif %}
 <script src="{% static topic|add:'-figures.js' %}{% if course_slug == 'sci' %}?v=3691cdb576af{% elif course_slug == 'astro' %}?v=30b29a3d6258{% elif course_slug == 'matter' %}?v=20261122b{% elif course_slug == 'microbes' %}?v=20261122{% elif course_slug == 'probability' %}?v=20261123{% elif course_slug == 'computing' %}?v=20261122c{% elif course_slug == 'food' %}?v=20261123b{% endif %}" defer></script>
 {% if course_slug == 'astro' %}
-<script src="{% static 'study_topics/astro/astro-photos.js' %}" defer></script>
+<script src="{% static 'study_topics/astro/astro-photos.js' %}?v=20261129" defer></script>
 <script src="{% static 'study_topics/astro/astro-discovery-data.js' %}?v=20261116" defer></script>
 <script src="{% static 'study_topics/astro/astro-discovery.js' %}?v=20261118" defer></script>
 <script src="{% static 'study_topics/astro/astro-media-data.js' %}?v=20261117" defer></script>

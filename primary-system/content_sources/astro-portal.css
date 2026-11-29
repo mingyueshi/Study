@@ -17,7 +17,9 @@ body:has(.astro-portal) { --page-width: 100%; }
 .astro-topic { overflow: hidden; border: 1px solid var(--line); border-top: 4px solid var(--topic-color); border-radius: 18px; background: var(--white); }
 .astro-topic-link { display: block; padding: 22px 24px 18px; color: inherit; }
 .astro-topic-link:hover { background: var(--soft); }
-.astro-topic-icon { font-size: 32px; }
+/* 主题卡实景照片：贴满卡顶（抵消链接内边距），本地图片随包发布。 */
+.astro-topic-media { display: block; aspect-ratio: 16 / 9; margin: -22px -24px 16px; overflow: hidden; background: #101528; }
+.astro-topic-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .astro-topic h2 { margin-block: 6px 8px; font-size: 25px; line-height: 1.5; }
 .astro-topic-link p { color: var(--muted); font-size: 17px; line-height: 1.8; }
 .astro-topic-enter { display: block; margin-top: 14px; color: var(--green); font-size: 16px; font-weight: 750; }
@@ -35,5 +37,5 @@ body:has(.astro-portal) { --page-width: 100%; }
 .astro-tool h3 { font-size: 20px; }
 .astro-tool p { margin-top: 4px; color: var(--muted); font-size: 16px; }
 .astro-portal-empty { padding: 30px; border: 1px dashed var(--line); border-radius: 14px; background: var(--soft); }
-@media(max-width:500px) { .astro-portal-orbit { display: none; } .astro-portal-hero p { font-size: 18px; } .astro-topic-link { padding: 18px; } .astro-topic details { padding-inline: 18px; } }
+@media(max-width:500px) { .astro-portal-orbit { display: none; } .astro-portal-hero p { font-size: 18px; } .astro-topic-link { padding: 18px; } .astro-topic-media { margin: -18px -18px 14px; } .astro-topic details { padding-inline: 18px; } }
 @media print { .astro-portal-search, .astro-portal-orbit { display: none; } .astro-topic { break-inside: avoid; } }

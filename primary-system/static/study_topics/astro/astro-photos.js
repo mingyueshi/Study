@@ -20,6 +20,7 @@ window.ASTRO_PHOTOS = (function () {
     au6: 'banner-au6.jpg',
     au7: 'banner-au7.jpg',
     au8: 'banner-au8.jpg',
+    au9: 'banner-au9.jpg',
     facts: 'banner-facts.jpg',
     clinic: 'banner-clinic.jpg',
   };
@@ -67,6 +68,11 @@ window.ASTRO_PHOTOS = (function () {
     'au8-3': { img: 'p-au8-3.jpg', life: '火星的水手号峡谷：干涸的痕迹说明远古火星有河有湖。' },
     'au8-4': { img: 'p-au8-4.jpg', life: '工程师正在安装旅行者号金唱片——一张寄给外星文明的「地球名片」。' },
     'au8-5': { img: 'p-au8-5.jpg', life: '空间站上拍到的极光：美丽的极光，常被误认成「不明飞行物」。' },
+    'au9-1': { img: 'p-au9-1.jpg', life: '韦布望远镜拍到的子弹星系团：背景星系的光被看不见的暗物质拉成弧线，引力透镜把「看不见」照了出来。' },
+    'au9-2': { img: 'p-au9-2.jpg', life: '哈勃望远镜拍到 NGC 4526 星系里的超新星（左下亮星）：正是这类「标准烛光」量出了宇宙在加速膨胀。' },
+    'au9-3': { img: 'p-au9-3.jpg', life: '事件视界望远镜合作组织拍到的 M87 星系中心黑洞：橙色光环是被加热的气体，中间的暗影就是黑洞的剪影。' },
+    'au9-4': { img: 'p-au9-4.jpg', life: '哈勃等望远镜拍到的螺旋星云：一颗类太阳恒星燃尽后抛出的外壳——「热寂」设想里，宇宙的灯光将这样一盏盏熄灭。' },
+    'au9-5': { img: 'p-au9-5.jpg', life: '阿波罗 11 号宇航员留在月面的脚印：过去的事不会被「倒放」回来——时间只有一个方向，这就是它留下的样子。' },
   };
 
   const url = n => DIR + n;
