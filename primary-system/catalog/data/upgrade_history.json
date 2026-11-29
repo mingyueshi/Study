@@ -2,6 +2,16 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "33ada597b6c654876f38c9771b3b08b7b0d948d3",
+      "date": "2026-11-29",
+      "title": "世界文化遗产专题扩图库与延伸资料"
+    },
+    {
+      "revision": "bedd0807c6972ceefd625f632433d0a1674a7609",
+      "date": "2026-11-29",
+      "title": "世界文化遗产专题补充细节"
+    },
+    {
       "revision": "db4454cd0d5a5406790e33a54274ce89746bea04",
       "date": "2026-11-29",
       "title": "遗产详情页补事实、时间线、想一想与附近遗产"
