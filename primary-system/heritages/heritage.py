@@ -92,6 +92,19 @@ def validate(data):
         if not isinstance(image, str) \
                 or not image.startswith('https://whc.unesco.org/uploads/sites/site_'):
             raise ImproperlyConfigured(f"{site_id} 缺少 UNESCO 官方实景照或链接不合法。")
+        images = site.get("images")
+        if not isinstance(images, list) or not images:
+            raise ImproperlyConfigured(f"{site_id} 的图库缺失。")
+        for item in images:
+            if not isinstance(item, dict) or not all(isinstance(item.get(key), str) and item[key].strip()
+                                                     for key in ("src", "caption", "page")):
+                raise ImproperlyConfigured(f"{site_id} 的图库条目字段不全。")
+            if not item["src"].startswith(('https://whc.unesco.org/uploads/sites/site_',
+                                           'https://upload.wikimedia.org/wikipedia/commons/')):
+                raise ImproperlyConfigured(f"{site_id} 的图库图片链接不合法：{item['src'][:60]}")
+            if not item["page"].startswith(('https://whc.unesco.org/en/list/',
+                                            'https://commons.wikimedia.org/wiki/')):
+                raise ImproperlyConfigured(f"{site_id} 的图库出处链接不合法。")
         if site["depth"] == "featured":
             featured += 1
             emoji = site.get("emoji", "")
