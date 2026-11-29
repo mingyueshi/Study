@@ -8,13 +8,17 @@ function text(value) {
   assert.ok(value.trim().length);
 }
 
-assert.equal(course.schema_version, 1);
+assert.equal(course.schema_version, 2);
 text(course.title);
 text(course.intro);
 const drawings = fs.readFileSync(path.join(__dirname, '../../static/study_topics/great-works.svg'), 'utf8');
 assert.deepEqual(course.works.map(work => work.id), [
   'great-wall', 'grand-canal', 'dujiangyan', 'zhaozhou-bridge', 'forbidden-city', 'hzmb',
 ]);
+const IMAGE_PREFIXES = [
+  'https://thumb.wikimedia.org/wikipedia/commons/thumb/',
+  'https://upload.wikimedia.org/wikipedia/commons/',
+];
 for (const work of course.works) {
   for (const key of ['name', 'place', 'period', 'question', 'setting', 'solution', 'tradeoff', 'caption', 'task', 'answer']) text(work[key]);
   assert.ok(drawings.includes('<symbol id="' + work.id + '"'));
@@ -30,4 +34,25 @@ for (const work of course.works) {
   text(work.related.label);
   assert.match(work.related.route, /^[a-z-]+$/);
   assert.match(work.related.suffix, /^[?#][a-z0-9=-]+$/);
+  // 实景照片与图库：维基共享 960px 缩略图，出处指向文件页，入库前逐一验证可达。
+  text(work.image);
+  assert.ok(IMAGE_PREFIXES.some(prefix => work.image.startsWith(prefix)));
+  assert.doesNotMatch(work.image, /\?/);
+  assert.ok(work.gallery.length >= 3 && work.gallery.length <= 5);
+  for (const item of work.gallery) {
+    for (const key of ['src', 'caption', 'page']) text(item[key]);
+    assert.ok(IMAGE_PREFIXES.some(prefix => item.src.startsWith(prefix)));
+    assert.doesNotMatch(item.src, /\?/);
+    assert.equal(new URL(item.page).hostname, 'commons.wikimedia.org');
+    assert.match(item.page, /^https:\/\/commons\.wikimedia\.org\/wiki\//);
+  }
+  // 数字与事实：3-4 条单行短句。
+  assert.ok(work.facts.length >= 3 && work.facts.length <= 4);
+  for (const fact of work.facts) { text(fact); assert.doesNotMatch(fact, /[\r\n"]/); }
+  // 延伸资料：1-4 条外部链接（域名白名单由视图运行时校验）。
+  assert.ok(work.resources.length >= 1 && work.resources.length <= 4);
+  for (const item of work.resources) {
+    for (const key of ['label', 'url', 'note']) text(item[key]);
+    assert.equal(new URL(item.url).protocol, 'https:');
+  }
 }

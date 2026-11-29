@@ -126,9 +126,17 @@ class StudyTopicPageTests(SimpleTestCase):
             with self.subTest(work=work['id']):
                 url = reverse('great-work-detail', args=[work['id']])
                 self.assertContains(directory, f'href="{url}"')
+                self.assertContains(directory, work['image'])
                 page = self.client.get(url)
                 self.assertContains(page, f'<h1>{work["name"]}</h1>', html=True)
                 self.assertContains(page, f'great-works.svg#{work["id"]}')
+                self.assertContains(page, work['image'])
+                self.assertContains(page, work['gallery'][0]['caption'])
+                for item in work['gallery'][1:]:
+                    self.assertContains(page, item['src'])
+                self.assertContains(page, work['facts'][0])
+                for resource in work['resources']:
+                    self.assertContains(page, resource['url'])
                 self.assertContains(page, work['answer'])
                 related = work['related']
                 self.assertContains(page, f'href="{reverse(related["route"])}{related["suffix"]}"')
@@ -136,7 +144,8 @@ class StudyTopicPageTests(SimpleTestCase):
                     self.assertContains(page, f'href="#clue-{number}"')
                     self.assertContains(page, f'id="clue-{number}"')
         self.assertEqual(self.client.get(reverse('great-work-detail', args=['unknown'])).status_code, 404)
-        for asset in ('icons/great-works.svg', 'study_topics/great-works.svg', 'study_topics/great-works.css'):
+        for asset in ('icons/great-works.svg', 'study_topics/great-works.svg', 'study_topics/great-works.css',
+                      'study_topics/great-works.js'):
             self.assertTrue(finders.find(asset), asset)
 
     def test_great_works_compares_only_two_distinct_known_works(self):

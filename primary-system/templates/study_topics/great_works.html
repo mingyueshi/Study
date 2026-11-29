@@ -4,7 +4,8 @@
 {% block content %}
 {% include 'study_topics/tool_layout_css.html' %}
 {% static 'study_topics/great-works.svg' as diagrams %}
-<link rel="stylesheet" href="{% static 'study_topics/great-works.css' %}">
+<link rel="stylesheet" href="{% static 'study_topics/great-works.css' %}?v=2">
+<script src="{% static 'study_topics/great-works.js' %}?v=1" defer></script>
 <article class="works-page topic-tool-page">
   {% if not work %}
   <header class="works-hero">
@@ -17,7 +18,7 @@
   <h2 id="directory">选择一处工程</h2>
   <div class="works-grid">
     {% for item in course.works %}<a class="works-card" href="{% url 'great-work-detail' item.id %}">
-      <svg class="works-art" viewBox="0 0 360 160" aria-hidden="true"><use href="{{ diagrams }}#{{ item.id }}"/></svg>
+      <span class="works-media"><img src="{{ item.image }}" alt="{{ item.name }}实景照片（需联网）" loading="lazy"></span>
       <div><small>档案 0{{ forloop.counter }}　/　{{ item.place }}</small>
         <h3>{{ item.name }} <span aria-hidden="true">→</span></h3><p>{{ item.question }}</p></div>
     </a>{% endfor %}
@@ -51,6 +52,10 @@
 <div class="study-reading-main">
   <section aria-labelledby="design-question">
     <h2 id="design-question">{{ work.question }}</h2><p class="works-lead">{{ work.setting }}</p>
+    <figure class="works-photo works-media">
+      <img src="{{ work.image }}" alt="{{ work.name }}实景照片（需联网）">
+      <figcaption>{% if work.gallery %}{{ work.gallery.0.caption }}　<a href="{{ work.gallery.0.page }}" target="_blank" rel="noopener noreferrer">图源 ↗</a>{% endif %}</figcaption>
+    </figure>
     <figure class="works-figure">
       <svg class="works-art" viewBox="0 0 360 160" aria-labelledby="drawing-title">
         <title id="drawing-title">{{ work.name }}原理示意，选择编号可跳到读图线索</title>
@@ -67,12 +72,29 @@
     </li>{% endfor %}</ol>
     <h3>为什么这样设计？</h3><p class="works-lead">{{ work.solution }}</p><p class="works-lead">{{ work.tradeoff }}</p>
   </section>
+  <section class="works-panel" aria-labelledby="facts-title">
+    <p class="works-kicker">用数字校准印象</p><h2 id="facts-title">数字与事实</h2>
+    <ul class="works-facts">{% for fact in work.facts %}<li>{{ fact }}</li>{% endfor %}</ul>
+  </section>
+  <section aria-labelledby="gallery-title">
+    <h2 id="gallery-title">更多影像</h2>
+    <p class="works-gallery-note">以下照片来自维基共享资源（需联网），每张都附出处链接。</p>
+    <div class="works-gallery">{% for item in work.gallery %}{% if not forloop.first %}
+      <figure class="works-media">
+        <img src="{{ item.src }}" alt="{{ work.name }}：{{ item.caption }}（需联网）" loading="lazy">
+        <figcaption>{{ item.caption }}　<a href="{{ item.page }}" target="_blank" rel="noopener noreferrer">图源 ↗</a></figcaption>
+      </figure>
+    {% endif %}{% endfor %}</div>
+  </section>
   <section class="works-panel" aria-labelledby="challenge-title"><p class="works-kicker">把图上的线索用起来</p>
     <h2 id="challenge-title">现场推理</h2><p>{{ work.task }}</p>
     <details><summary>对照推理过程</summary><p>{{ work.answer }}</p></details>
   </section>
   <section class="works-references" aria-labelledby="more-title"><h2 id="more-title">继续查证</h2>
     <a href="{% url work.related.route %}{{ work.related.suffix }}">{{ work.related.label }} →</a>
+    {% if work.resources %}<ul class="works-resources">{% for item in work.resources %}
+      <li><a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.label }} ↗</a><span class="note">{{ item.note }}</span></li>
+    {% endfor %}</ul>{% endif %}
     <details><summary>图文依据（外部资料需联网）</summary><ul>{% for source in work.sources %}<li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.label }} ↗</a></li>{% endfor %}</ul></details>
   </section>
   </div>
