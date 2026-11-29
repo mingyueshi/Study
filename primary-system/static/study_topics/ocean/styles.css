@@ -189,6 +189,31 @@ body:has(.ocean-topic) { --page-width: 100%; }
   background: #152e40;
 }
 .ocean-photo a, .ocean-details a { color: inherit; text-underline-offset: 3px; }
+/* 总览/潮汐的实拍卡网格：图上卡下，与分站卡同栅格节奏。 */
+.ocean-gallery { align-items: stretch; }
+.ocean-photo-card {
+  display: grid;
+  align-content: start;
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  border: 1px solid var(--ocean-border);
+  border-radius: 13px;
+  background: var(--ocean-card);
+}
+.ocean-photo-card:hover { border-color: var(--ocean-blue); }
+.ocean-photo-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: #152e40;
+}
+.ocean-photo-card .ocean-photo-card-caption {
+  padding: 10px 14px 12px;
+  font-size: 15px;
+  color: color-mix(in srgb, var(--ink, #173a4b) 72%, transparent);
+}
 .ocean-details summary { font-size: 18px; font-weight: 750; cursor: pointer; }
 .ocean-details ul { padding-inline-start: 22px; }
 .ocean-details p, .ocean-details li + li { margin-top: 8px; }

@@ -32,12 +32,20 @@ for (const photo of data.media) {
   assert.equal(bytes.readUInt16BE(0), 0xffd8);
   assert.equal(createHash('sha256').update(bytes).digest('hex'), photo.sha256);
 }
-index(data.pages);
+const pages = index(data.pages);
 assert.deepEqual(data.pages.map(p => p.id), ['index','currents','tides','life','seafloor']);
 for (const page of data.pages) {
   assert.ok(page.title && page.intro && page.question && page.answer);
   assert.ok(page.cards.length >= 2 && page.cards.every(c => c.title && c.text));
   assert.ok(page.sources.length && page.sources.every(id => sources.has(id)));
+  assert.ok(!page.photo || media.has(page.photo));
+  if (page.gallery) {
+    assert.ok(page.gallery.length >= 2 && page.gallery.length <= 5);
+    for (const item of page.gallery) {
+      assert.ok(media.has(item.photo), page.id + ' 的图库照片不在 media：' + item.photo);
+      assert.ok(!item.page || pages.has(item.page), page.id + ' 的图库链接页不存在：' + item.page);
+    }
+  }
   assert.ok(fs.existsSync(path.join(dir, page.id + '.html')));
 }
 index(data.currents);

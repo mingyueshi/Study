@@ -57,6 +57,23 @@
     `<li><a href="${safe(item.url)}">${safe(item.title)} ↗</a><p>${safe(item.note)}</p></li>`
   ).join('');
 
+  // 页面级实拍图：photo 单张接在正文卡之后；gallery 网格接在总览分站卡（有则）之后。
+  if (page.photo) $('#ocean-knowledge').insertAdjacentHTML('afterend', photo(page.photo));
+  if (page.gallery?.length) {
+    const grid = document.createElement('div');
+    grid.className = 'ocean-grid ocean-gallery';
+    grid.setAttribute('aria-label', '实景照片');
+    grid.innerHTML = page.gallery.map(item => {
+      const record = data.media.find(entry => entry.id === item.photo);
+      const image = `<img src="${safe(new URL(record.file, mediaBase).href)}" alt="${safe(record.alt)}" loading="lazy" decoding="async">`;
+      const caption = `<span class="ocean-photo-card-caption">${safe(record.alt)} · ${safe(record.credit)}</span>`;
+      return item.page
+        ? `<a class="ocean-photo-card" href="${safe(item.page)}.html">${image}${caption}</a>`
+        : `<figure class="ocean-photo-card">${image}<figcaption>${caption}</figcaption></figure>`;
+    }).join('');
+    ($('#ocean-stations') || $('#ocean-knowledge')).after(grid);
+  }
+
   function drawing(canvas, draw) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return () => {};

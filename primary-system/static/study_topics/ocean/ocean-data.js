@@ -22,6 +22,10 @@
     {id:'margin',title:'NOAA · 大陆边缘与深海地貌',url:'https://osrefresh.oceanexplorer.noaa.gov/edu/curriculum/section4a.pdf',note:'大陆架、大陆坡及深海地形的教学资料。'},
     {id:'ridge',title:'NOAA · 洋中脊',url:'https://oceanexplorer.noaa.gov/ocean-fact/mid-ocean-ridge/',note:'全球洋中脊分布与洋底扩张。'},
     {id:'sonar',title:'NOAA · 测绘海底',url:'https://oceanexplorer.noaa.gov/explainers/mapping/',note:'多波束声呐与挑战者深渊的量测。'},
+    {id:'perpetual-ocean',title:'NASA SVS · Perpetual Ocean 洋流可视化',url:'https://svs.gsfc.nasa.gov/3827/',note:'基于卫星观测与数值模拟的海面洋流可视化（Greg Shirah / NASA）。'},
+    {id:'five-deeps',title:'挑战者深渊声呐测绘图 · Five Deeps Expedition',url:'https://commons.wikimedia.org/wiki/File:Challenger_Deep_EM124_Sonar_Map_and_Diving_History_101119.jpg',note:'DSSV Pressure Drop 船载 EM124 多波束声呐测绘（2019），标出三次载人深潜到访的深洼（CC BY-SA 4.0）。'},
+    {id:'fundy-in',title:'芬迪湾涨潮实拍 · Wikimedia Commons',url:'https://commons.wikimedia.org/wiki/File:Bay_of_Fundy_-_Tide_In.jpg',note:'同一码头涨潮时的高水位，摄影 Dylan Kereluk（CC BY 2.0）。'},
+    {id:'fundy-out',title:'芬迪湾退潮实拍 · Wikimedia Commons',url:'https://commons.wikimedia.org/wiki/File:Bay_of_Fundy_-_Tide_Out.jpg',note:'同一码头退潮时的低水位，摄影 Dylan Kereluk（CC BY 2.0）。'},
     {id:'land',title:'Natural Earth · 世界地图底图',url:'https://www.naturalearthdata.com/about/terms-of-use/',note:'复用地理图谱的本地简化大陆轮廓。'}
   ];
 
@@ -30,7 +34,11 @@
     {id:'squid',file:'assets/squid.jpg',alt:'深色背景中的草莓鱿，身上分布点状发光器',credit:'NOAA Fisheries',source:'wildlife',original:'https://www.fisheries.noaa.gov/s3/styles/media_750_x500/s3/dam-migration/strawberry-squid-deep-see.jpg?itok=tiYY1LWL',sha256:'78991ff31279e603d9dfbbcba2a7defb9856bce0bf81a5bf4733e82b9263e9b5'},
     {id:'cucumber',file:'assets/cucumber.jpg',alt:'库克群岛深海平原上正在取食的海参',credit:'NOAA Ocean Exploration · 2026 Cook Islands ROV Exploration',source:'abyss',original:'https://oceanexplorer.noaa.gov/wp-content/uploads/2026/07/ex2605-dive09-seacucumber.jpg',sha256:'43a24d0ae24edd635e088df6931490f48f42ad8c54bbd900c13d641b79161af8'},
     {id:'tubeworm',file:'assets/tubeworm.jpg',alt:'遥控潜水器拍到的热液区管虫',credit:'NOAA Ocean Exploration · MCR Expedition 2011',source:'worm',original:'https://oceanexplorer.noaa.gov/wp-content/uploads/2021/06/20210614-hires.jpg',sha256:'f76d8f16e321d8a67ca06b918e56849cd99d0ee6ba6563fc0492c0f030e19db7'},
-    {id:'ridge',file:'assets/ridge.jpg',alt:'全球海底地形图用红色标出新洋壳形成的洋中脊系统',credit:'Elliot Lim / CIRES / NOAA NCEI',source:'ridge',original:'https://oceanexplorer.noaa.gov/wp-content/uploads/2014/07/mid-ocean-ridge-800.jpg',sha256:'31dd12f6bfd18ed8d27679765b4b78d9273578deb3f3070e18b228dc03124ece'}
+    {id:'ridge',file:'assets/ridge.jpg',alt:'全球海底地形图用红色标出新洋壳形成的洋中脊系统',credit:'Elliot Lim / CIRES / NOAA NCEI',source:'ridge',original:'https://oceanexplorer.noaa.gov/wp-content/uploads/2014/07/mid-ocean-ridge-800.jpg',sha256:'31dd12f6bfd18ed8d27679765b4b78d9273578deb3f3070e18b228dc03124ece'},
+    {id:'gulfstream',file:'assets/gulfstream.jpg',alt:'海面洋流可视化：橙红色暖水沿北美东岸蜿蜒流向东北，大西洋上布满涡旋',credit:'Greg Shirah / NASA 科学可视化工作室',source:'perpetual-ocean',original:'https://upload.wikimedia.org/wikipedia/commons/9/99/Gulf_Stream_Sea_Surface_Currents_and_Temperatures_NASA_SVS.jpg',sha256:'ebd083d317c36a77f0230d17d7a381ba155ec354a0e7785284282846132b5940'},
+    {id:'fundy-in',file:'assets/fundy-in.jpg',alt:'芬迪湾码头涨潮：渔船浮在与码头几乎齐平的水面',credit:'Dylan Kereluk（CC BY 2.0）',source:'fundy-in',original:'https://upload.wikimedia.org/wikipedia/commons/e/e7/Bay_of_Fundy_-_Tide_In.jpg',sha256:'5d0492c57754529b325d743c172490238ad0c78a04d5d083e58b7bddcb342c73'},
+    {id:'fundy-out',file:'assets/fundy-out.jpg',alt:'同一座芬迪湾码头退潮：渔船搁在滩泥上，码头高出水面一大截',credit:'Dylan Kereluk（CC BY 2.0）',source:'fundy-out',original:'https://upload.wikimedia.org/wikipedia/commons/9/92/Bay_of_Fundy_-_Tide_Out.jpg',sha256:'f8c8c979f7b87fb04d69e2c1da5d1200127979ac20e31602015e4d5139bcde02'},
+    {id:'challenger-sonar',file:'assets/challenger-sonar.jpg',alt:'挑战者深渊声呐测绘图：三个深洼都接近 10900 米，并标出 1960 年以来载人深潜到访的位置',credit:'Five Deeps Expedition · 2019（CC BY-SA 4.0）',source:'five-deeps',original:'https://upload.wikimedia.org/wikipedia/commons/7/7d/Challenger_Deep_EM124_Sonar_Map_and_Diving_History_101119.jpg',sha256:'6dbfbcc01a2897ed664e1de60df8860c952b1ac55492db519022b670b4d2c500'}
   ];
 
   const pages = [
@@ -39,6 +47,10 @@
       cards:[
         {title:'一片连通的海洋',text:'地图上标出的五个大洋是便于定位的分区。水与热量会跨越分区输运，南大洋把太平洋、大西洋和印度洋连在一起。跨越 180° 经线时，地图的左右两边在地球上相接。'},
         {title:'海水怎样动？',text:'风浪是在表面传播的短周期波动，潮汐是更长周期的海面升降，洋流则描述海水的输运。三者可以同时发生，沿岸涨落还可带来往复的潮流。'}
+      ],
+      gallery:[
+        {photo:'turtle',page:'life'},{photo:'squid',page:'life'},
+        {photo:'cucumber',page:'life'},{photo:'tubeworm',page:'life'},{photo:'ridge',page:'seafloor'}
       ],
       question:'海底是不是一片平坦的地面？',answer:'海底也有高低起伏。大陆边缘的缓坡通向深海，洋中脊可抬高几千米，俯冲带还能形成狭长的海沟。',
       sources:['land','current','ridge','sonar']
@@ -51,7 +63,8 @@
         {title:'深层也在移动',text:'在其他条件接近时，降温或增盐通常让海水更密。某些海域的致密水会下沉，深水再经混合与上涌返回浅层。全球翻转环流有多条路径和多个时间尺度，并非一条速度均一的输送带。'}
       ],
       question:'为什么漂流物跨过地图右边还能接着走？',answer:'平面地图在 180° 经线展开，左右两边在球面上相接。看南极绕极流时，可以沿最右侧的箭头接到最左侧。',
-      sources:['current','gyres','pacific','enso','acc','overturn','land']
+      photo:'gulfstream',
+      sources:['current','gyres','pacific','enso','acc','overturn','perpetual-ocean','land']
     },
     {
       id:'tides',title:'潮汐',intro:'新月、满月和上下弦时，太阳与月球的相对位置有何不同？切换月相，再沿曲线读一个太阴日的海面高度。',
@@ -61,7 +74,8 @@
         {title:'月亮每天晚一点回到同一方向',text:'地球自转时，月球也在沿公转轨道前进。地球要多转一点，平均约 24 小时 50 分才让同一地点回到近似相同的月球方向。理想半日潮的相邻高潮约隔 12 小时 25 分。'}
       ],
       question:'大潮表示一天出现更多次高潮吗？',answer:'大潮说的是高潮与低潮的高度差较大。模型里的大潮和小潮都有同一个半日周期，只改变振幅。',
-      sources:['tidal-day','spring']
+      gallery:[{photo:'fundy-in'},{photo:'fundy-out'}],
+      sources:['tidal-day','spring','fundy-in','fundy-out']
     },
     {
       id:'life',title:'海洋生物',intro:'把观察舱从海面往下移。比较光线、压力与食物来源，再看这些条件怎样影响生物的生活方式。',
@@ -105,7 +119,7 @@
     {id:'sunlit',title:'透光带',from:0,example:30,light:'日光充足的上层',photo:'turtle',text:'上层水体可支持光合作用。照片里的绿海龟在浅海珊瑚礁的「清洁站」，附近的小鱼会取食它身上的藻类和小生物。'},
     {id:'twilight',title:'暮光带',from:200,example:600,light:'微弱日光',photo:'squid',text:'日光已难以支持光合作用。草莓鱿可在这一带活动，有些生物夜晚上浮取食，白天回到较深的水层。'},
     {id:'dark',title:'深海无光层',from:1000,example:4800,light:'基本没有来自海面的日光',photo:'cucumber',text:'许多动物依靠由浅处沉降的有机物。照片中的海参在深海平原取食，能从沉积物中取得营养。'},
-    {id:'hadal',title:'超深渊带',from:6000,example:8500,light:'没有来自海面的日光',text:'海沟中可见适应高压的端足类等动物。某些海沟还发现了深渊狮子鱼。不同物种的深度范围不同，连同一海沟的底部和坡面也并不一样。'}
+    {id:'hadal',title:'超深渊带',from:6000,example:8500,light:'没有来自海面的日光',photo:'challenger-sonar',text:'海沟中可见适应高压的端足类等动物，某些海沟还发现了深渊狮子鱼。图中是挑战者深渊的声呐测绘图：三个深洼的底部都接近 10900 米，超深渊带的动物就生活在这样的深度里。'}
   ];
 
   const profiles = [

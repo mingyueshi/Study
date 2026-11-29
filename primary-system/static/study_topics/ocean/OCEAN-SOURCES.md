@@ -16,3 +16,8 @@
 | cucumber.jpg | NOAA Ocean Exploration / 2026 Cook Islands ROV Exploration，[深海平原的海参](https://oceanexplorer.noaa.gov/ocean-fact/what-are-abyssal-plains/) |
 | tubeworm.jpg | NOAA Ocean Exploration / MCR Expedition 2011，[冯达姆热液区管虫](https://oceanexplorer.noaa.gov/multimedia/daily-image-media-20210614/) |
 | ridge.jpg | Elliot Lim / CIRES / NOAA NCEI，[全球洋中脊图](https://oceanexplorer.noaa.gov/ocean-fact/mid-ocean-ridge/) |
+| gulfstream.jpg | Greg Shirah / NASA 科学可视化工作室，[Perpetual Ocean 洋流可视化](https://svs.gsfc.nasa.gov/3827/) |
+| fundy-in.jpg | Dylan Kereluk（CC BY 2.0），[芬迪湾涨潮实拍](https://commons.wikimedia.org/wiki/File:Bay_of_Fundy_-_Tide_In.jpg) |
+| fundy-out.jpg | Dylan Kereluk（CC BY 2.0），[芬迪湾退潮实拍](https://commons.wikimedia.org/wiki/File:Bay_of_Fundy_-_Tide_Out.jpg) |
+| challenger-sonar.jpg | Five Deeps Expedition / Vlvescovo（CC BY-SA 4.0），[挑战者深渊声呐测绘图](https://commons.wikimedia.org/wiki/File:Challenger_Deep_EM124_Sonar_Map_and_Diving_History_101119.jpg) |
+
