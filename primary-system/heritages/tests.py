@@ -72,11 +72,21 @@ class HeritageDataTests(TestCase):
         with self.assertRaises(Exception):
             heritage.validate(data)
 
+    def test_validate_rejects_bad_timeline_row(self):
+        data = json.loads(json.dumps(heritage.load_data(), ensure_ascii=False))
+        featured = next(site for site in data['sites'] if site['depth'] == 'featured')
+        featured['timeline'][0] = ['只有一格']
+        with self.assertRaises(Exception):
+            heritage.validate(data)
+
     def test_featured_have_images_and_stories(self):
         for site in heritage.load_data()['sites']:
             self.assertTrue(site.get('image', '').startswith('https://whc.unesco.org/uploads/sites/'), site['id'])
             if site['depth'] == 'featured':
                 self.assertGreaterEqual(len(site.get('story', [])), 2, site['id'])
+                self.assertGreaterEqual(len(site.get('facts', [])), 3, site['id'])
+                self.assertGreaterEqual(len(site.get('timeline', [])), 3, site['id'])
+                self.assertTrue(site.get('question') and site.get('answer'), site['id'])
 
     def test_civ_links_match_civilizations_data(self):
         civ_ids = extract_civ_ids()
@@ -119,6 +129,12 @@ class HeritagePageTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, '看点')
         self.assertContains(response, '讲解')
+        self.assertContains(response, '数字与事实')
+        self.assertContains(response, '时间线')
+        self.assertContains(response, '停下来想一想')
+        self.assertContains(response, '在地球仪上看它')
+        self.assertContains(response, '附近的遗产')
+        self.assertContains(response, '北纬 40.4')
         self.assertContains(response, 'whc.unesco.org/uploads/sites/site_438.jpg')
         self.assertContains(response, '需联网')
         self.assertEqual(self.client.get(reverse('heritages-site', args=['no-such-site'])).status_code, 404)

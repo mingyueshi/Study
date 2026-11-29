@@ -22,6 +22,32 @@
     </section>
     {% endif %}
 
+    {% if site.facts %}
+    <section class="heritage-section" aria-labelledby="heritage-facts-title">
+      <h2 id="heritage-facts-title">数字与事实</h2>
+      <ul class="heritage-facts-grid">
+        {% for fact in site.facts %}<li>{{ fact }}</li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if site.timeline %}
+    <section class="heritage-section" aria-labelledby="heritage-timeline-title">
+      <h2 id="heritage-timeline-title">时间线</h2>
+      <ol class="heritage-timeline">
+        {% for row in site.timeline %}<li><b>{{ row.0 }}</b><span>{{ row.1 }}</span></li>{% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+
+    {% if site.question %}
+    <section class="heritage-section heritage-think" aria-labelledby="heritage-think-title">
+      <h2 id="heritage-think-title">停下来想一想</h2>
+      <p class="heritage-think-q">{{ site.question }}</p>
+      <details class="heritage-think-a"><summary>展开我们的思路</summary><p>{{ site.answer }}</p></details>
+    </section>
+    {% endif %}
+
     {% if site.points %}
     <section class="heritage-section" aria-labelledby="heritage-points-title">
       <h2 id="heritage-points-title">看点</h2>
@@ -61,15 +87,25 @@
         <div><dt>类型</dt><dd>{{ site.kind_label }}</dd></div>
         <div><dt>入选年份</dt><dd>{{ site.years|join:'、' }}</dd></div>
         <div><dt>位置</dt><dd>{{ site.province|default:site.country }}</dd></div>
+        <div><dt>坐标</dt><dd>{{ site.coordinates }}</dd></div>
         {% if site.unesco_url %}<div><dt>UNESCO 档案</dt><dd><a href="{{ site.unesco_url }}" rel="noopener" target="_blank">名录编号 {{ site.unesco_ref }}（需联网 ↗）</a></dd></div>{% endif %}
       </dl>
     </div>
     <nav class="heritage-side-block" aria-label="名录导航">
       <p class="heritage-side-title">名录导航</p>
+      <a class="heritage-side-link" href="{% url 'heritages-globe' %}?site={{ site.id }}">在地球仪上看它 →</a>
       <a class="heritage-side-link" href="{% url 'heritages' %}">世界文化遗产名录 →</a>
       <a class="heritage-side-link" href="{% url 'heritages-globe' %}">世界遗产地球仪 →</a>
       <a class="heritage-side-link" href="{% url 'heritages-quiz' %}">猜遗产竞猜 →</a>
     </nav>
+    {% if nearby %}
+    <nav class="heritage-side-block" aria-label="附近的遗产">
+      <p class="heritage-side-title">附近的遗产</p>
+      {% for other in nearby %}<a class="heritage-nearby" href="{% url 'heritages-site' other.id %}">
+        <span aria-hidden="true">{{ other.emoji }}</span><b>{{ other.name }}</b>
+        <i>{{ other.kind_label }} · {{ other.province|default:other.country }}</i></a>{% endfor %}
+    </nav>
+    {% endif %}
   </aside>
 </div>
 {% endblock %}

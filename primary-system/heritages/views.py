@@ -25,11 +25,20 @@ STUDY_CONTEXT = {
 }
 
 
+def _coordinates(site):
+    """经纬度中文文案，如「北纬 40.4° · 东经 116.1°」。"""
+    lat, lng = site['lat'], site['lng']
+    lat_text = f"{'北' if lat >= 0 else '南'}纬 {abs(lat):.1f}°"
+    lng_text = f"{'东' if lng >= 0 else '西'}经 {abs(lng):.1f}°"
+    return f'{lat_text} · {lng_text}'
+
+
 def _site_view(site):
-    """模板视图字段：类型中文名 + UNESCO 档案页链接（需联网）。"""
+    """模板视图字段：类型中文名 + UNESCO 档案页链接（需联网）+ 坐标文案。"""
     ref = site.get('unesco_ref')
     return {**site, 'kind_label': KIND_LABELS[site['kind']],
-            'unesco_url': f'https://whc.unesco.org/en/list/{ref}/' if ref else None}
+            'unesco_url': f'https://whc.unesco.org/en/list/{ref}/' if ref else None,
+            'coordinates': _coordinates(site)}
 
 
 @ensure_csrf_cookie
@@ -77,11 +86,17 @@ def site_detail(request, site_id):
     if site.get('poetry_place'):
         links.append({'href': f'/poetry/map/?place={site["poetry_place"]}',
                       'label': '到诗词地图看这里的诗 →'})
+    nearby = [other for other in heritage.ordered_sites()
+              if other['id'] != site_id and other['country'] == site['country']][:4]
+    if len(nearby) < 2:
+        nearby = [other for other in heritage.ordered_sites()
+                  if other['id'] != site_id and other['kind'] == site['kind']][:4]
     return render(request, 'heritages/site_detail.html', {
         **STUDY_CONTEXT,
         'site': _site_view(site),
         'prev': index_by_id[prev_id], 'next': index_by_id[next_id],
         'links': links,
+        'nearby': [_site_view(other) for other in nearby],
     })
 
 

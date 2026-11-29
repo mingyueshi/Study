@@ -110,6 +110,18 @@ def validate(data):
             if not isinstance(story, list) or len(story) < 2 \
                     or not all(isinstance(paragraph, str) and len(paragraph) >= 40 for paragraph in story):
                 raise ImproperlyConfigured(f"{site_id} 的讲解不足两段或过短。")
+            facts = site.get("facts")
+            if not isinstance(facts, list) or len(facts) < 3 \
+                    or not all(isinstance(fact, str) and len(fact) >= 8 for fact in facts):
+                raise ImproperlyConfigured(f"{site_id} 的数字与事实不足三条或过短。")
+            timeline = site.get("timeline")
+            if not isinstance(timeline, list) or len(timeline) < 3 or not all(
+                    isinstance(row, list) and len(row) == 2
+                    and all(isinstance(cell, str) and cell.strip() for cell in row) for row in timeline):
+                raise ImproperlyConfigured(f"{site_id} 的时间线须为 [年代, 事件] 且不少于三行。")
+            for key in ("question", "answer"):
+                if not isinstance(site.get(key), str) or len(site[key]) < 8:
+                    raise ImproperlyConfigured(f"{site_id} 的想一想问答缺失或过短。")
         for text in _walk_strings(site):
             if '"' in text or "\n" in text or "\r" in text:
                 raise ImproperlyConfigured(f"{site_id} 的文本出现英文双引号或裸换行。")

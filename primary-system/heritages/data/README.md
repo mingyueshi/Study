@@ -34,6 +34,9 @@
 | `image` | UNESCO 官方实景照 URL（`https://whc.unesco.org/uploads/sites/site_<编号>.jpg`，外链需联网），全部遗产必填；加载失败由 heritage.js 静默隐藏、降级到 emoji |
 | `points` / `protect` / `clue` | 仅 featured：看点、保护要点、竞猜线索（线索不得出现名字） |
 | `story` | 仅 featured：2–3 段成段讲解（历史/建造/发现与保护），每段 ≥40 字 |
+| `facts` | 仅 featured：3–4 条硬核数字与事实，详情页「数字与事实」网格展示 |
+| `timeline` | 仅 featured：≥3 行 `[年代, 事件]`，详情页竖向时间线 |
+| `question` / `answer` | 仅 featured：「停下来想一想」问题与思路，answer 折叠展示 |
 | `civ` | 可选：文明巡礼 civ id（详见 content_sources/history-timeline/civilizations-data.js） |
 | `poetry_place` | 可选：诗词地图地点 id（加载期对照 poetry/map_data/places.json 校验） |
 | `unesco_ref` | 可选：UNESCO 名录编号 |
