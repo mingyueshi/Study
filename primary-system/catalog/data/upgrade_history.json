@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "db4454cd0d5a5406790e33a54274ce89746bea04",
+      "date": "2026-11-29",
+      "title": "遗产详情页补事实、时间线、想一想与附近遗产"
+    },
+    {
       "revision": "9ea2af75e9c45495c81cf9f90b373121f6bfa0f4",
       "date": "2026-11-29",
       "title": "遗产专题补实景照片与成段讲解"
