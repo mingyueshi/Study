@@ -10,6 +10,10 @@
   查证于 2026-11-29）：中国 61 处 = 42 文化 + 15 自然 + 4 双重，含 2025 西夏陵（编号
   1736）与 2026 景德镇手工瓷业遗址（编号 1765）；另收世界精选 12 处，共 73 处。
 - `unesco_ref` 是 UNESCO 名录编号，详情页据此生成档案页链接（需联网 ↗）。
+- **图片口径（经用户确认，2026-11-29）**：本站为个人自用，`image` 直接外链 UNESCO 官方
+  图床的实景照（`whc.unesco.org/uploads/sites/site_<编号>.jpg`，已逐一验证 73 张可达），
+  页面标注「需联网 ↗」并链接遗产档案页作为出处。zh.wikipedia 与 upload.wikimedia.org
+  在本机网络不可直连，故不用维基图源。
 - **坐标口径**：UNESCO 序列/跨国遗产只提供一个代表坐标，本数据取该遗产最具代表性
   的组成点（如故宫=北京故宫 39.9169/116.3906、明清皇家陵寝=明十三陵），仅供地球仪
   定位展示；非序列遗产用 UNESCO 官方坐标。重新核对坐标时以 UNESCO 名录页为准。
@@ -26,8 +30,10 @@
 | `depth` | `featured` 深读卡 / `brief` 名录轻卡 |
 | `lat` / `lng` | 地球仪坐标，中国遗产须落在 15–55°N、70–140°E |
 | `years` | 入选年份列表（扩展批次数组，如苏州 [1997, 2000]） |
-| `emoji` / `blurb` | 视觉主体与一句话简介；featured 必填 emoji |
+| `emoji` / `blurb` | 视觉主体与简介；featured 必填 emoji，brief blurb 须两句话左右 |
+| `image` | UNESCO 官方实景照 URL（`https://whc.unesco.org/uploads/sites/site_<编号>.jpg`，外链需联网），全部遗产必填；加载失败由 heritage.js 静默隐藏、降级到 emoji |
 | `points` / `protect` / `clue` | 仅 featured：看点、保护要点、竞猜线索（线索不得出现名字） |
+| `story` | 仅 featured：2–3 段成段讲解（历史/建造/发现与保护），每段 ≥40 字 |
 | `civ` | 可选：文明巡礼 civ id（详见 content_sources/history-timeline/civilizations-data.js） |
 | `poetry_place` | 可选：诗词地图地点 id（加载期对照 poetry/map_data/places.json 校验） |
 | `unesco_ref` | 可选：UNESCO 名录编号 |

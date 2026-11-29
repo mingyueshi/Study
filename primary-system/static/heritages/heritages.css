@@ -33,10 +33,25 @@
 .heritage-chip i { font-style: normal; font-size: .82em; opacity: .8; }
 
 .heritage-featured-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+/* 实景照片：外链 UNESCO 图床（需联网），加载失败时静默隐藏、保留 emoji 视觉。 */
+.heritage-media { margin: 0 0 8px; overflow: hidden; border-radius: 12px; background: var(--soft); }
+.heritage-media img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.heritage-media.is-off img { display: none; }
+.heritage-media.is-off { min-height: 0; }
+.heritage-card .heritage-media { margin: 0 0 10px; }
+.heritage-media-hero { margin: 0 0 14px; }
+.heritage-media-hero img { aspect-ratio: 21 / 9; }
+.heritage-credit { margin: 0; padding: 6px 10px; font-size: .76rem; color: #5f6f66; background: var(--soft); }
+.heritage-credit a { color: inherit; text-decoration: underline; }
+.heritage-detail-hero { padding: 18px 20px 22px; margin-bottom: 18px; }
+.heritage-story { border-left: 5px solid var(--green); }
+.heritage-story p { margin: 0 0 12px; line-height: 1.85; text-wrap: pretty; }
+.heritage-story p:last-child { margin-bottom: 0; }
+
 .heritage-card { display: block; padding: 16px 18px 14px; border: 1px solid var(--card-line); border-left: 5px solid var(--card-accent);
   border-radius: 16px; background: var(--white); color: var(--ink); text-decoration: none; }
 .heritage-card:hover { border-color: var(--green); box-shadow: 0 4px 14px rgba(35, 62, 55, .08); }
-.heritage-card-kind { margin: 0 0 4px; font-size: .78rem; font-weight: 700; letter-spacing: .03em; }
+.heritage-card-kind { margin: 4px 0; font-size: .78rem; font-weight: 700; letter-spacing: .03em; }
 .heritage-kind-culture { color: var(--card-accent); }
 .heritage-kind-nature { color: #3c7d4e; }
 .heritage-kind-mixed { color: #2d6f9e; }

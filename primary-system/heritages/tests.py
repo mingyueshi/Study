@@ -59,6 +59,25 @@ class HeritageDataTests(TestCase):
         with self.assertRaises(Exception):
             heritage.validate(data)
 
+    def test_validate_rejects_bad_image_url(self):
+        data = json.loads(json.dumps(heritage.load_data(), ensure_ascii=False))
+        data['sites'][0]['image'] = 'https://example.com/photo.jpg'
+        with self.assertRaises(Exception):
+            heritage.validate(data)
+
+    def test_validate_rejects_thin_story(self):
+        data = json.loads(json.dumps(heritage.load_data(), ensure_ascii=False))
+        featured = next(site for site in data['sites'] if site['depth'] == 'featured')
+        featured['story'] = featured['story'][:1]
+        with self.assertRaises(Exception):
+            heritage.validate(data)
+
+    def test_featured_have_images_and_stories(self):
+        for site in heritage.load_data()['sites']:
+            self.assertTrue(site.get('image', '').startswith('https://whc.unesco.org/uploads/sites/'), site['id'])
+            if site['depth'] == 'featured':
+                self.assertGreaterEqual(len(site.get('story', [])), 2, site['id'])
+
     def test_civ_links_match_civilizations_data(self):
         civ_ids = extract_civ_ids()
         self.assertTrue({'egypt', 'mesopotamia', 'arab-islamic'} <= civ_ids)
@@ -99,6 +118,8 @@ class HeritagePageTests(TestCase):
         response = self.client.get(reverse('heritages-site', args=['great-wall']))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, '看点')
+        self.assertContains(response, '讲解')
+        self.assertContains(response, 'whc.unesco.org/uploads/sites/site_438.jpg')
         self.assertContains(response, '需联网')
         self.assertEqual(self.client.get(reverse('heritages-site', args=['no-such-site'])).status_code, 404)
 

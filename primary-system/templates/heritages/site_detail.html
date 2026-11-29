@@ -1,15 +1,26 @@
 {% extends 'base.html' %}{% load static %}{% block title %}{{ site.name }} · 世界文化遗产 · 乐学堂{% endblock %}
-{% block content %}<link rel="stylesheet" href="{% static 'heritages/heritages.css' %}?v=1">
+{% block content %}<link rel="stylesheet" href="{% static 'heritages/heritages.css' %}?v=2"><script src="{% static 'heritages/heritage.js' %}?v=1" defer></script>
 
 <div class="heritage-workspace">
   <main class="heritage-main">
     <header class="heritage-detail-hero heritage-card-{{ site.kind }}">
+      <figure class="heritage-media heritage-media-hero">
+        <img src="{{ site.image }}" alt="{{ site.name }}实景照片">
+        <figcaption class="heritage-credit">实景照片：UNESCO 世界遗产官网（需联网 <a href="{{ site.unesco_url }}" rel="noopener" target="_blank">↗</a>）</figcaption>
+      </figure>
       <p class="heritage-detail-emoji" aria-hidden="true">{{ site.emoji }}</p>
       <p class="heritage-card-kind heritage-kind-{{ site.kind }}">{{ site.kind_label }}<span aria-hidden="true"> · </span>{{ site.country }}</p>
       <h1>{{ site.name }}</h1>
       <p class="heritage-card-blurb">{{ site.blurb }}</p>
       <p class="heritage-card-meta">{{ site.years|join:'、' }} 年入选{% if site.province %} · {{ site.province }}{% endif %}</p>
     </header>
+
+    {% if site.story %}
+    <section class="heritage-section heritage-story" aria-labelledby="heritage-story-title">
+      <h2 id="heritage-story-title">讲解</h2>
+      {% for paragraph in site.story %}<p>{{ paragraph }}</p>{% endfor %}
+    </section>
+    {% endif %}
 
     {% if site.points %}
     <section class="heritage-section" aria-labelledby="heritage-points-title">

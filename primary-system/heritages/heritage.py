@@ -88,6 +88,10 @@ def validate(data):
         blurb = site.get("blurb", "")
         if not isinstance(blurb, str) or len(blurb) < 6:
             raise ImproperlyConfigured(f"{site_id} 缺少一句话简介。")
+        image = site.get("image")
+        if not isinstance(image, str) \
+                or not image.startswith('https://whc.unesco.org/uploads/sites/site_'):
+            raise ImproperlyConfigured(f"{site_id} 缺少 UNESCO 官方实景照或链接不合法。")
         if site["depth"] == "featured":
             featured += 1
             emoji = site.get("emoji", "")
@@ -102,6 +106,10 @@ def validate(data):
                     raise ImproperlyConfigured(f"{site_id} 的 {key} 字段缺失或过短。")
             if site["name"] in site["clue"]:
                 raise ImproperlyConfigured(f"{site_id} 的竞猜线索泄露了名字。")
+            story = site.get("story")
+            if not isinstance(story, list) or len(story) < 2 \
+                    or not all(isinstance(paragraph, str) and len(paragraph) >= 40 for paragraph in story):
+                raise ImproperlyConfigured(f"{site_id} 的讲解不足两段或过短。")
         for text in _walk_strings(site):
             if '"' in text or "\n" in text or "\r" in text:
                 raise ImproperlyConfigured(f"{site_id} 的文本出现英文双引号或裸换行。")

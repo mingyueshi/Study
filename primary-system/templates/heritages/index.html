@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% load static %}{% block title %}世界文化遗产 · 乐学堂{% endblock %}
-{% block content %}<link rel="stylesheet" href="{% static 'heritages/heritages.css' %}?v=1">
+{% block content %}<link rel="stylesheet" href="{% static 'heritages/heritages.css' %}?v=2"><script src="{% static 'heritages/heritage.js' %}?v=1" defer></script>
 
 <section class="heritage-hero">
   <p class="heritage-hero-eyebrow"><span aria-hidden="true">🌐</span> 跨学科 · 历史 × 地理 × 语文</p>
@@ -46,6 +46,7 @@
     {% for site in featured %}
     <a class="heritage-card heritage-card-{{ site.kind }}" href="{% url 'heritages-site' site.id %}">
       <p class="heritage-card-emoji" aria-hidden="true">{{ site.emoji }}</p>
+      <figure class="heritage-media"><img src="{{ site.image }}" alt="{{ site.name }}实景照片" loading="lazy"></figure>
       <p class="heritage-card-kind heritage-kind-{{ site.kind }}">{{ site.kind_label }}<span aria-hidden="true"> · </span>{{ site.country }}</p>
       <h3>{{ site.name }}</h3>
       <p class="heritage-card-blurb">{{ site.blurb }}</p>
