@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "b09b7ade5a14d4a115a68f8bcd7ef5ecc0cc38b7",
+      "date": "2026-11-30",
+      "title": "完善图像演示编排与中文朗读规范"
+    },
+    {
       "revision": "a59d9e2b501c8b6cbd37b3266287cf3676a7299e",
       "date": "2026-11-30",
       "title": "自动清理过期部署备份与应用镜像"
