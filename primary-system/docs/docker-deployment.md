@@ -75,6 +75,9 @@ location / {
 | `PRIMARY_BIND` / `PRIMARY_PORT` | `127.0.0.1` / `8012`；容器内始终使用 8012 |
 | `PRIMARY_MEMORY_LIMIT` | `1g`；限制服务及一次性维护容器的内存与文件缓存，需要时可提高到 `2g` |
 | `PRIMARY_DB_MEMORY_LIMIT` | `1g`；PostgreSQL 容器内存上限 |
+| `DEPLOY_ROLLBACK_KEEP` | 当前应用镜像以外保留的不同历史成功镜像数。默认 `3`，允许 `0` |
+| `DEPLOY_AUTO_CLEANUP` | 默认 `1`。`0` 暂停镜像和部署备份的自动删除，继续登记成功版本、创建备份 |
+| `PRIMARY_DEPLOY_BACKUP_KEEP` | 完整部署的自动备份保留份数，默认为 `2`；设为 `1` 只留最近一份，须为正整数 |
 | `PRIMARY_HTTPS` | `1`：强制 HTTPS、Secure Cookie 和 HSTS；仅本地 HTTP 演练可改为 `0` |
 | `PRIMARY_TRUST_PROXY` | `1`：信任同机代理覆盖后的协议头 |
 
@@ -178,6 +181,25 @@ make rewards-import
 
 原有 `install`、`run`、`test`、`test-frontend`、`migrate`、`shell`、`superuser` 等继续面向**本地开发环境**。线上操作使用上表 Docker 命令，结构迁移由 `deploy/update` 或 `db-migrate` 备份后执行。
 
+## 发布镜像与回滚保留
+
+生产应用在容器的 `/app` 中运行 Gunicorn。模板和前端文件随 Django 镜像发布，构建时执行 `collectstatic`。应用 `app` 和临时运维容器 `ops` 共用 `<项目名>:local`；数据库使用独立的 PostgreSQL 镜像。项目没有独立的前端构建目录，镜像轮换只处理应用仓库中的成功标签。
+
+完整部署、`make update-app`、`make apply`、`make reload-config` 和 `make db-migrate` 在各自的检查全部通过后登记镜像。单独构建、服务重启和失败的发布均不登记。在项目锁内，脚本核对健康容器的 Compose 项目、服务、不可变镜像 ID 和当前 `:local` 标签，并为该镜像添加 `deploy-success-<完整ID>` 标签。重新发布同一 ID 只更新成功顺序。
+
+默认保留当前版和最近 3 个历史成功镜像，第 5 个不同版本成功后才检查最早的一版。在 `.env.production` 设置 `DEPLOY_ROLLBACK_KEEP=5` 可保留当前版加前 5 版。要暂停全部自动删除，设置 `DEPLOY_AUTO_CLEANUP=0`；改回 `1` 后，下次成功发布会重新检查镜像，部署备份则在下次成功的完整部署时检查。
+
+超过保留数的镜像，每次删除前都会再查线上版本、运行和已停止的容器、标签归属和仓库引用。只按本项目登记的标签移除，使用中的镜像、手动保留标签、其他仓库引用以及指向发生变化的标签都会跳过并记录原因。成功记录从启用这一版起积累；此前的镜像、悬空镜像和没有登记的历史标签留给运维人员单独盘点。构建缓存、源码、日志和数据卷均在此范围之外。
+
+以默认项目为例，先查看镜像 ID。需要为某个数据库恢复点长期保留配套镜像时，给已核实的镜像添加独立标签：
+
+```sh
+docker image ls --no-trunc --filter 'reference=primary-system:*'
+docker image tag primary-system:deploy-success-完整ID primary-system:keep-restore-20261130
+```
+
+将命令中的 `完整ID` 替换为成功标签中的 64 位值；自定义 Compose 项目使用自己的仓库名。成功 ID 按最近一次发布顺序记录在宿主机 `${XDG_STATE_HOME:-$HOME/.local/state}/lexuetang/<Docker引擎ID>/<项目名>/successful-images`。生产应使用同一运维账号执行发布。登记或清理失败会单独告警，已经通过验收的发布仍返回成功。
+
 ## 备份与恢复
 
 ```sh
@@ -186,7 +208,11 @@ make backups
 make backup-export BACKUP=primary-时间-标识.tar.gz DEST=/安全目录/primary-时间-标识.tar.gz
 ```
 
-备份通过 PostgreSQL 16 的 `pg_dump` 自定义格式取得数据库一致快照，再与私有资料、部署元数据和 SHA-256 校验清单打包，文件权限 0600。包含账号、学习记录及业务数据；不包含整个集群的角色、密钥或飞花令缓存。角色由首次初始化创建，缓存恢复时重建，因此需单独安全保存 `.env.production`。文件名采用 UTC 时间，恢复点不会自动覆盖或自动删除。备份卷仍在同一服务器，定期导出并复制到独立存储才能应对主机故障。
+备份通过 PostgreSQL 16 的 `pg_dump` 自定义格式取得数据库一致快照，再与私有资料、部署元数据和 SHA-256 校验清单打包，文件权限 0600。包含账号、学习记录及业务数据；不包含整个集群的角色、密钥或飞花令缓存。角色由首次初始化创建，缓存恢复时重建，因此需单独安全保存 `.env.production`。文件名采用 UTC 时间。备份卷仍在同一服务器，定期导出并复制到独立存储才能应对主机故障。
+
+`make deploy` 和完整的 `make update` 会在新备份写完且应用通过健康检查后清理部署备份，默认保留最近 **2 份**。只想留 1 份时，在 `.env.production` 写入 `PRIMARY_DEPLOY_BACKUP_KEEP=1`，下次完整部署生效。首次空库部署、备份失败或部署失败都会跳过清理。失败或中断的部署会保留其备份，单独管理，不占成功部署的保留份数。重试时，来自就绪站点的恢复点优先保留。
+
+**首次轮换会清空旧版备份。** 一旦备份卷中有新版从就绪站点生成的部署备份，成功部署会一次性删除卷内旧版的 `primary-*.tar.gz` 归档，包括旧版手动创建及导入的归档。新版的 `make backup`、`backup-import` 和其他维护命令创建的恢复点独立保留。清理范围限于备份卷，宿主机导出的副本由运维人员管理。每个删除的文件名都会显示在部署日志里，可用 `make backups` 查看剩余恢复点。
 
 恢复会用备份内容替换当前数据，备份之后新增的学习记录将不在恢复后的库中。先选择正确的恢复点与对应代码版本，再运行：
 
@@ -212,7 +238,7 @@ make restore BACKUP=primary-时间-标识.tar.gz
 
 迁移或健康检查失败时命令返回非零，服务保持停止，终端会列出备份文件名。先看 `make logs` 和命令输出，修复后可重跑 `make update PULL=0`。上述基础包摘要升级可使用新镜像恢复升级前的兼容备份。其他需要退回旧代码的场景，检出对应版本、`make build`，再用匹配恢复点执行 `make restore`。备份中的 `current/deployment.json` 记录代码提交与基础包摘要。
 
-并发部署用宿主机目录锁、卷内文件锁和 PostgreSQL advisory lock 拒绝。若宿主机异常退出遗留 `<配置文件>.deploy-lock`，确认没有运维命令和临时初始化容器仍在执行后，再删除该空锁目录。断电可能遗留 `primary_stage_*` 临时库或暂存资料；先核实数据库与资料的部署身份、保留恢复点，再处理残留，不批量删除。切换过程中的普通异常会回滚数据库和目录，强制中断后的未就绪状态会阻止应用启动。
+并发部署用宿主机配置锁、同名 Compose 项目的主机锁（`/tmp/lexuetang-<项目名>.deploy-lock`）、卷内文件锁和 PostgreSQL advisory lock 拒绝。若宿主机异常退出遗留项目锁或 `<配置文件>.deploy-lock`，确认没有运维命令和临时初始化容器仍在执行后，再删除该空锁目录。断电可能遗留 `primary_stage_*` 临时库或暂存资料；先核实数据库与资料的部署身份、保留恢复点，再处理残留，不批量删除。切换过程中的普通异常会回滚数据库和目录，强制中断后的未就绪状态会阻止应用启动。
 
 `make test-docker` 会实际构建镜像和 PostgreSQL 容器、导入全量基础数据，在独立测试库运行学习进度、单词状态及积分的并发测试，检查普通数据库账号、自增序列、首页、后台、资料页、静态资源、HTTPS 代理头、登录和 Cookie。它会验证快捷更新不备份且不重建数据库、重启不加载新环境、配置刷新生效、待迁移拦截、单独迁移及兑换／题库／权限／索引维护，再验证完整更新保留学习记录、pg_dump 导出、备份导入、pg_restore 恢复及删除容器后的数据持久性。结束时只清理该次随机项目的容器、卷与镜像，不接触日常开发库和服务。生产服务器的 DNS、证书及真实 Nginx 入口仍需上线时验证。
 

@@ -59,6 +59,14 @@ wait_app() {
     fi
 }
 wait_up() { ensure_db; wait_app; }
+capture_candidate() {
+    expected_image=$(docker image inspect --format '{{.Id}}' "$image_ref") || expected_image=
+}
+finish_release() {
+    if ! sh deploy/finish-release.sh "$PRIMARY_ENV_FILE" "$image_ref" "$expected_image" "${1:-}"; then
+        echo '发布已成功，回滚记录或自动清理未完成。请检查上方告警，下次成功发布会重新检查。' >&2
+    fi
+}
 
 if [ "$action" = env ]; then init_env; exit 0; fi
 if [ "$action" = deploy ]; then init_env; fi
@@ -73,16 +81,24 @@ case "$action" in deploy|update|restore|start|stop|restart|down|build|backup|bac
     trap 'rmdir "$lock"' EXIT
     trap 'exit 130' INT
     trap 'exit 143' TERM
+    # 同一宿主机上用不同 ENV_FILE 或检出目录操作同一项目，也须串行。
+    images=$(compose config --images)
+    image_ref=$(printf '%s\n' "$images" | awk '/^[a-z0-9][a-z0-9_-]*:local$/ && !seen[$0]++ { ref=$0; n++ }
+        END { if (n != 1) exit 1; print ref }') || { echo '无法唯一识别项目应用镜像。' >&2; exit 1; }
+    project_lock="/tmp/lexuetang-${image_ref%:local}.deploy-lock"
+    if ! mkdir -m 700 "$project_lock"; then echo "项目发布锁已占用：$project_lock" >&2; exit 1; fi
+    trap 'rmdir "$project_lock"; rmdir "$lock"' EXIT
 esac
 
 case "$action" in
     deploy|update)
         # 构建和配置校验均在停服前完成；update 使用当前检出的代码。
         build_app
+        capture_candidate
         ensure_db
         runtime preflight
         compose stop app
-        runtime backup
+        deploy_backup=$(runtime deploy-backup)
         if ! runtime prepare; then
             echo '更新中止，服务保持停止。请保留上方备份，修复后重跑 make update，或按部署文档恢复。' >&2
             exit 1
@@ -90,23 +106,28 @@ case "$action" in
         wait_up
         compose ps
         echo '部署完成，健康检查已通过。'
+        finish_release "$deploy_backup"
         ;;
     build) build_app;;
     update-app|apply|reload-config)
         if [ "$action" = update-app ]; then build_app; fi
         # 在替换应用之前检查配置、卷身份和迁移；不启动或重建数据库。
+        capture_candidate
         runtime check-app
         wait_app --force-recreate
         runtime mark-release
         echo '应用更新完成；未执行数据库迁移、内容导入或索引重建。'
+        finish_release
         ;;
     db-migrate)
+        capture_candidate
         runtime check-migrate
         compose stop app
         runtime backup
         runtime migrate
         wait_app --force-recreate
         echo '数据库迁移及应用启动完成。'
+        finish_release
         ;;
     rewards-preview|rewards-import|questions-import|permissions-sync|index-rebuild)
         runtime "$action"

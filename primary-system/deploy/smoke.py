@@ -35,8 +35,10 @@ def main():
     with tempfile.TemporaryDirectory(prefix='primary-docker-test-') as scratch:
         envfile = Path(scratch) / '.env.production'
 
+        release_env = {**os.environ, 'XDG_STATE_HOME': scratch}
+
         def make(target, *args, **kwargs):
-            return run('make', target, f'ENV_FILE={envfile}', *args, **kwargs)
+            return run('make', target, f'ENV_FILE={envfile}', *args, env=release_env, **kwargs)
 
         make('env', 'DOMAIN=study.test')
         envfile.write_text(envfile.read_text().replace('COMPOSE_PROJECT_NAME=primary-system',
@@ -258,7 +260,10 @@ assert state['ready'] and state['baseline_digest'] == {digest()!r}
         finally:
             # 只删除本次随机项目的卷和镜像；日常服务和其他 Docker 资源不受影响。
             compose('down', '--volumes', '--remove-orphans')
-            subprocess.run(['docker', 'image', 'rm', f'{project}:local'], cwd=ROOT, check=False)
+            tags = run('docker', 'image', 'ls', '--filter', f'reference={project}:deploy-success-*',
+                       '--format', '{{.Repository}}:{{.Tag}}', capture_output=True).stdout.splitlines()
+            for tag in [*tags, f'{project}:local']:
+                subprocess.run(['docker', 'image', 'rm', '--no-prune', tag], cwd=ROOT, check=False)
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):

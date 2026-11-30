@@ -19,7 +19,7 @@ help: ## 显示分组命令与常用示例（COLOR=auto/always/never）
 env: ## 创建生产配置和随机密钥：make env DOMAIN=study.example.com（已有配置不覆盖）
 	@DOMAIN="$(DOMAIN)" $(DEPLOY) env
 
-deploy: ## Docker 一键部署当前代码：构建、备份、初始化/迁移、启动、健康检查
+deploy: ## Docker 一键部署，健康检查通过后轮换部署备份（默认保留 2 份）
 	@DOMAIN="$(DOMAIN)" $(DEPLOY) deploy
 
 update: ## 快进拉取 Git 后部署；已同步代码或本地测试用 make update PULL=0

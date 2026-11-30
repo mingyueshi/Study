@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import shutil
+import stat
 import subprocess
 import sys
 import tarfile
@@ -225,11 +226,30 @@ def sha256(path):
         return hashlib.file_digest(source, 'sha256').hexdigest()
 
 
-def backup():
+def deploy_backup_keep():
+    value = os.environ.get('PRIMARY_DEPLOY_BACKUP_KEEP', '2')
+    if not value.isascii() or not value.isdecimal() or int(value) < 1:
+        raise RuntimeError('PRIMARY_DEPLOY_BACKUP_KEEP 必须为正整数。')
+    return int(value)
+
+
+def publish_backup(archive, destination, origin):
+    if destination.exists() or destination.is_symlink():
+        raise RuntimeError('同名备份已存在，拒绝覆盖。')
+    # 先原子发布来源标记，避免中断时已完成的新归档被误认作旧版备份。
+    marker = archive.parent / 'origin'
+    marker.write_text(origin)
+    marker.replace(destination.with_suffix('.gz.origin'))
+    archive.chmod(0o600)
+    archive.replace(destination)
+
+
+def backup(*, deployment=False):
+    log = sys.stderr if deployment else sys.stdout
     if not CURRENT.exists():
         if not pg.is_empty():
             raise RuntimeError('未知的非空数据库，拒绝跳过备份。')
-        print('首次部署，无现有数据库需要备份。', flush=True)
+        print('首次部署，无现有数据库需要备份。', file=log, flush=True)
         return
     state = read_state(compatible=False)
     check_identity(state)
@@ -248,9 +268,75 @@ def backup():
             archive.add(state_file, arcname='current/deployment.json')
             archive.add(checksums, arcname='current/backup.json')
             archive.add(CURRENT / 'reference-assets', arcname='current/reference-assets')
-        archive_path.chmod(0o600)
-        archive_path.replace(BACKUPS / name)
-    print('备份完成：' + name, flush=True)
+        origin = 'maintenance'
+        if deployment:
+            origin = 'pending-ready' if state.get('ready') else 'pending-incomplete'
+        publish_backup(archive_path, BACKUPS / name, origin)
+    print('备份完成：' + name, file=log, flush=True)
+    return name
+
+
+def finish_deploy_backup(name):
+    archive = backup_path(name)
+    marker = archive.with_suffix('.gz.origin')
+    if marker.is_symlink() or not marker.is_file():
+        raise RuntimeError('未找到本次部署的备份来源。')
+    origin = marker.read_text()
+    if origin in ('pending-ready', 'pending-incomplete'):
+        with tempfile.TemporaryDirectory(prefix='.finish-', dir=BACKUPS) as scratch:
+            completed = Path(scratch) / 'origin'
+            completed.write_text(origin.replace('pending-', 'deploy-', 1))
+            completed.replace(marker)
+    elif origin not in ('deploy-ready', 'deploy-incomplete'):
+        raise RuntimeError('当前归档不属于本次完整部署。')
+    enabled = os.environ.get('DEPLOY_AUTO_CLEANUP', '1')
+    if enabled == '0':
+        print('自动清理已暂停，保留全部部署备份。', flush=True)
+    elif enabled == '1':
+        prune_deploy_backups(name)
+    else:
+        raise RuntimeError('DEPLOY_AUTO_CLEANUP 应为 0 或 1，已跳过备份清理。')
+
+
+def prune_deploy_backups(new_name):
+    keep = deploy_backup_keep()
+    latest = backup_path(new_name)
+    legacy_cleaned = BACKUPS / '.legacy-backups-cleaned'
+    first_cleanup = not legacy_cleaned.exists()
+    legacy = []
+    candidates = {}
+    for archive in BACKUPS.glob('primary-*.tar.gz'):
+        if archive.is_symlink() or not archive.is_file():
+            continue
+        marker = archive.with_suffix('.gz.origin')
+        if marker.is_symlink():
+            continue
+        if not marker.exists():
+            if first_cleanup:
+                legacy.append(archive)
+            continue
+        if not marker.is_file():
+            continue
+        origin = marker.read_text()
+        if origin in ('deploy-ready', 'deploy-incomplete'):
+            candidates[archive] = origin
+    if latest not in candidates:
+        raise RuntimeError('找不到本次部署的备份标记，已跳过清理。')
+
+    def retention_order(archive):
+        # 恢复工具仅接受 ready 归档；重试时先保留这些恢复点。
+        return candidates[archive] == 'deploy-ready', archive == latest, archive.stat().st_mtime_ns, archive.name
+
+    expired = sorted(candidates, key=retention_order, reverse=True)[keep:]
+    clean_legacy = first_cleanup and 'deploy-ready' in candidates.values()
+    if clean_legacy:
+        expired.extend(legacy)
+    for archive in expired:
+        archive.unlink()
+        archive.with_suffix('.gz.origin').unlink(missing_ok=True)
+        print('已清理旧备份：' + archive.name, flush=True)
+    if clean_legacy:
+        legacy_cleaned.touch()
 
 
 def checked_name(name):
@@ -322,8 +408,7 @@ def import_backup(name):
             shutil.copyfileobj(sys.stdin.buffer, output)
         with validated_backup(archive):
             pass
-        archive.chmod(0o600)
-        archive.replace(destination)
+        publish_backup(archive, destination, 'import')
     print('已导入并验证 PostgreSQL 备份：' + name, flush=True)
 
 
@@ -346,7 +431,11 @@ def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
     maintenance_actions = ['rewards-preview', 'rewards-import', 'questions-import', 'permissions-sync', 'index-rebuild']
-    parser.add_argument('action', choices=['preflight', 'prepare', 'backup', 'backups', 'export', 'import', 'validate-backup', 'restore', 'serve', 'check-app', 'check-migrate', 'migrate', 'mark-release', *maintenance_actions])
+    parser.add_argument('action', choices=[
+        'preflight', 'prepare', 'backup', 'deploy-backup', 'finish-deploy-backup', 'backups',
+        'export', 'import', 'validate-backup', 'restore', 'serve', 'check-app', 'check-migrate',
+        'migrate', 'mark-release', *maintenance_actions,
+    ])
     parser.add_argument('name', nargs='?')
     args = parser.parse_args()
     if args.action == 'serve':
@@ -358,15 +447,26 @@ def main():
         os.execvp('gunicorn', ['gunicorn', '--config', 'deploy/gunicorn.conf.py', 'config.wsgi:application'])
     elif args.action == 'backups':
         for path in sorted(BACKUPS.glob('primary-*.tar.gz')):
-            print(f'{path.name}\t{path.stat().st_size // 1024 // 1024} MiB')
+            try:
+                entry = path.lstat()
+            except FileNotFoundError:  # 正在执行部署清理。
+                continue
+            if stat.S_ISREG(entry.st_mode):
+                print(f'{path.name}\t{entry.st_size // 1024 // 1024} MiB')
     elif args.action == 'export':
         with backup_path(args.name).open('rb') as source:
             shutil.copyfileobj(source, sys.stdout.buffer)
     else:
         with operation_lock():
-            if args.action == 'preflight': preflight(allow_baseline_upgrade=True)
+            if args.action == 'preflight':
+                preflight(allow_baseline_upgrade=True)
             elif args.action == 'prepare': prepare()
             elif args.action == 'backup': backup()
+            elif args.action == 'deploy-backup':
+                name = backup(deployment=True)
+                if name:
+                    print(name)
+            elif args.action == 'finish-deploy-backup': finish_deploy_backup(args.name)
             elif args.action == 'import': import_backup(args.name)
             elif args.action == 'check-app': check_existing()
             elif args.action == 'check-migrate': check_existing(allow_pending=True, require_ready=False)

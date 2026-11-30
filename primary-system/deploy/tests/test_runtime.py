@@ -1,6 +1,7 @@
 from contextlib import nullcontext
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import sys
@@ -137,6 +138,80 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(set(self.databases), {'live'})
         self.assertEqual((self.current / 'reference-assets/source.txt').read_text(), '固定来源')
         self.assertTrue(runtime.read_state()['ready'])
+
+    def test_deployment_retention_cleans_legacy_once_and_protects_manual_and_imported_backups(self):
+        manual = self.backup()
+        imported = self.backups / 'primary-import.tar.gz'
+        with patch.object(runtime.sys, 'stdin', SimpleNamespace(buffer=io.BytesIO(manual.read_bytes()))):
+            runtime.import_backup(imported.name)
+        legacy = self.backups / 'primary-old.tar.gz'
+        legacy.write_bytes(manual.read_bytes())
+        link = self.backups / 'primary-link.tar.gz'
+        link.symlink_to(manual)
+        directory = self.backups / 'primary-dir.tar.gz'
+        directory.mkdir()
+        partial = self.backups / '.backup-partial'
+        partial.touch()
+
+        deployments = []
+        for i in range(3):
+            name = runtime.backup(deployment=True)
+            deployments.append(self.backups / name)
+            os.utime(deployments[-1], (i + 1, i + 1))
+            runtime.finish_deploy_backup(name)
+            if i == 0:
+                self.assertFalse(legacy.exists())
+                legacy.touch()  # 首次清理后由运维人员另行放入的文件。
+        self.assertFalse(deployments[0].exists())
+        self.assertTrue(all(p.exists() for p in [*deployments[1:], manual, imported, legacy, link, directory, partial]))
+
+        with patch.dict(os.environ, PRIMARY_DEPLOY_BACKUP_KEEP='1'):
+            runtime.prune_deploy_backups(deployments[-1].name)
+        self.assertFalse(deployments[1].exists())
+        runtime.restore(deployments[-1].name)
+
+    def test_retry_from_unfinished_deployment_preserves_restorable_checkpoint(self):
+        self.backups.mkdir()
+        legacy = self.backups / 'primary-legacy.tar.gz'
+        legacy.touch()
+        runtime.write_state(self.current, ready=False)
+        incomplete = runtime.backup(deployment=True)
+        runtime.finish_deploy_backup(incomplete)
+        self.assertTrue(legacy.exists())
+        runtime.write_state(self.current, ready=True)
+        ready = runtime.backup(deployment=True)
+        runtime.finish_deploy_backup(ready)
+        runtime.write_state(self.current, ready=False)
+        retry = runtime.backup(deployment=True)
+        with patch.dict(os.environ, PRIMARY_DEPLOY_BACKUP_KEEP='1'):
+            runtime.finish_deploy_backup(retry)
+        self.assertEqual(list(self.backups.glob('*.tar.gz')), [self.backups / ready])
+        self.assertFalse(legacy.exists())
+        runtime.restore(ready)
+
+    def test_paused_cleanup_and_failed_release_protect_recovery_points(self):
+        failed = runtime.backup(deployment=True)
+        first = runtime.backup(deployment=True)
+        paused = runtime.backup(deployment=True)
+        with patch.dict(os.environ, PRIMARY_DEPLOY_BACKUP_KEEP='1', DEPLOY_AUTO_CLEANUP='0'):
+            runtime.finish_deploy_backup(first)
+            runtime.finish_deploy_backup(paused)
+        self.assertTrue((self.backups / first).is_file())
+        with patch.dict(os.environ, PRIMARY_DEPLOY_BACKUP_KEEP='1', DEPLOY_AUTO_CLEANUP='1'):
+            runtime.finish_deploy_backup(paused)
+        self.assertEqual({p.name for p in self.backups.glob('*.tar.gz')}, {failed, paused})
+
+    def test_invalid_retention_or_missing_deployment_marker_preserves_backups(self):
+        manual = self.backup()
+        ready = runtime.backup(deployment=True)
+        before = set(self.backups.iterdir())
+        for value in ('0', '-1', '', 'two', '1.5'):
+            with self.subTest(value=value), patch.dict(os.environ, PRIMARY_DEPLOY_BACKUP_KEEP=value):
+                with self.assertRaisesRegex(RuntimeError, '正整数'):
+                    runtime.prune_deploy_backups(ready)
+        with self.assertRaisesRegex(RuntimeError, '备份标记'):
+            runtime.prune_deploy_backups(manual.name)
+        self.assertEqual(set(self.backups.iterdir()), before)
 
     def test_existing_update_never_restores_baseline_or_replaces_records(self):
         runtime.prepare()

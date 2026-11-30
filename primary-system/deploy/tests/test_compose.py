@@ -16,10 +16,11 @@ class ComposeCommandsTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.config = self.root / 'production.env'
-        self.config.touch()
+        self.config.write_text('PRIMARY_DB_PASSWORD=test\nPRIMARY_PG_ADMIN_PASSWORD=test\n')
         self.trace = self.root / 'calls.jsonl'
         self.env = {**os.environ, 'PATH': str(self.root) + os.pathsep + os.environ['PATH'],
-                    'COMMAND_TRACE': str(self.trace)}
+                    'COMMAND_TRACE': str(self.trace), 'XDG_STATE_HOME': str(self.root),
+                    'TEST_REPO': 'test-' + self.root.name.lower()}
         program = f'#!{sys.executable}\n' + '''
 import json, os, sys
 from pathlib import Path
@@ -29,8 +30,37 @@ with open(os.environ['COMMAND_TRACE'], 'a') as output:
     output.write(json.dumps([tool, *args]) + '\\n')
 if os.environ.get('FAIL_ACTION') in args:
     sys.exit(1)
+image_id = 'sha256:' + 'a' * 64
+repo = os.environ['TEST_REPO']
+if args[-2:] == ['config', '--images']:
+    print(repo + ':local')
+known = json.loads(os.environ.get('TEST_TAGS', '{}'))
+if args[:2] == ['image', 'ls'] and args[-1] == '{{.Repository}}:{{.Tag}} {{.ID}}':
+    for tag, ident in known.items():
+        print(tag, ident)
+if args[:2] == ['image', 'inspect']:
+    ref = args[-1]
+    if ref == repo + ':local':
+        print(image_id)
+    elif '.RepoTags' in args[-2] and ref in known:
+        print(known[ref], ref + (' other:keep' if ref == os.environ.get('TEST_PINNED') else ''))
+    elif ref not in known:
+        sys.exit(1)
+if args[:2] == ['container', 'ls'] and args[-1] == 'ancestor=' + os.environ.get('TEST_STOPPED', '-'):
+    print('stopped-container')
+if args[-3:] == ['ps', '-q', 'app']:
+    print('test-app')
+if args[:2] == ['container', 'inspect']:
+    template = args[-2]
+    if 'auto-cleanup' in template: print(os.environ.get('TEST_CLEANUP', '1'))
+    elif 'rollback-keep' in template: print('3')
+    else: print(os.environ.get('TEST_LIVE_ID', image_id), repo + ':local true healthy', repo, 'app')
+if args[:1] == ['info']:
+    print('test-engine')
 if tool == 'git' and args == ['rev-parse', 'HEAD']:
     print('test-revision')
+if args[-1:] == ['deploy-backup']:
+    print(os.environ.get('TEST_DEPLOY_BACKUP', 'primary-test.tar.gz'))
 '''
         for tool in ['docker', 'git']:
             path = self.root / tool
@@ -46,6 +76,58 @@ if tool == 'git' and args == ['rev-parse', 'HEAD']:
     def docker_commands(self, calls):
         return [call[call.index('compose.yaml') + 1:] for call in calls if call[0] == 'docker' and 'compose.yaml' in call]
 
+    def test_deploy_and_update_prune_only_after_healthy_start(self):
+        for action in ('deploy', 'update'):
+            with self.subTest(action=action):
+                self.trace.unlink(missing_ok=True)
+                calls = self.docker_commands(self.run_make(action))
+                actions = [call[-1] for call in calls]
+                self.assertLess(actions.index('deploy-backup'), actions.index('prepare'))
+                start = next(i for i, call in enumerate(calls) if call[0] == 'up' and call[-1] == 'app' and '--wait' in call)
+                self.assertLess(actions.index('prepare'), start)
+                self.assertTrue(any(call[-2:] == ['finish-deploy-backup', 'primary-test.tar.gz'] for call in calls[start + 1:]))
+
+    def test_unsuccessful_deploy_or_empty_database_skips_cleanup(self):
+        for fail in ('deploy-backup', 'prepare', '--no-build', ''):
+            with self.subTest(fail=fail):
+                self.trace.unlink(missing_ok=True)
+                self.env['TEST_DEPLOY_BACKUP'] = 'primary-test.tar.gz' if fail else ''
+                calls = self.docker_commands(self.run_make('deploy', fail=fail, success=not fail))
+                self.assertFalse(any('finish-deploy-backup' in call for call in calls))
+
+    def test_image_rotation_uses_success_history_and_protects_other_references(self):
+        repo = self.env['TEST_REPO']
+        ids = ['sha256:' + ch * 64 for ch in 'abcdef012']
+        tags = [repo + ':deploy-success-' + value[7:] for value in ids]
+        history = self.root / 'lexuetang' / 'test-engine' / repo / 'successful-images'
+        history.parent.mkdir(parents=True)
+        history.write_text('\n'.join(ids[1:3] + ids[:1] + ids[3:-1]) + '\n')
+        known = dict(zip(tags, ids))
+        known[tags[6]] = ids[2]  # 过期标签已被改指。
+        self.env.update(TEST_TAGS=json.dumps(known), TEST_STOPPED=ids[4], TEST_PINNED=tags[5])
+        for enabled in ('0', '1'):
+            self.trace.unlink(missing_ok=True)
+            self.env['TEST_CLEANUP'] = enabled
+            calls = self.run_make('apply')
+            removed = [call[-1] for call in calls if call[0:3] == ['docker', 'image', 'rm']]
+            self.assertEqual(removed, [] if enabled == '0' else [tags[7]])
+            self.assertEqual(history.read_text().splitlines(), ids[:-1])
+
+    def test_changed_live_version_skips_registration_and_cleanup(self):
+        self.env['TEST_LIVE_ID'] = 'sha256:' + 'b' * 64
+        calls = self.run_make('deploy')
+        self.assertFalse(any('finish-deploy-backup' in call or call[:3] in
+                             (['docker', 'image', 'tag'], ['docker', 'image', 'rm']) for call in calls))
+
+    def test_cleanup_failure_warns_and_preserves_successful_deployment(self):
+        for fail in ('finish-deploy-backup', 'tag'):
+            with self.subTest(fail=fail):
+                result = subprocess.run(['make', 'deploy', f'ENV_FILE={self.config}'], cwd=ROOT,
+                                        env={**self.env, 'FAIL_ACTION': fail}, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn('部署完成', result.stdout)
+                self.assertIn('告警', result.stderr)
+
     def test_update_app_builds_then_checks_before_recreating_only_app(self):
         calls = self.docker_commands(self.run_make('update-app'))
         build = calls.index(['build', 'app'])
@@ -56,7 +138,8 @@ if tool == 'git' and args == ['rev-parse', 'HEAD']:
         self.assertIn('--no-deps', calls[start])
         self.assertIn('--no-build', calls[start])
         self.assertFalse(any('db' in call or call[-1] in ('prepare', 'backup', 'migrate') for call in calls))
-        self.assertEqual(calls[-1][-1], 'mark-release')
+        mark = next(i for i, call in enumerate(calls) if call[-1] == 'mark-release')
+        self.assertIn(['ps', '-q', 'app'], calls[mark + 1:])
 
     def test_invalid_candidate_does_not_stop_or_replace_existing_app(self):
         calls = self.docker_commands(self.run_make('apply', fail='check-app', success=False))
