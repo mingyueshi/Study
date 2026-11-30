@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% load static %}{% block title %}日常用语 · 乐学堂{% endblock %}
-{% block content %}<link rel="stylesheet" href="{% static 'phrases/phrases.css' %}?v=12"><script src="{% static 'speech.js' %}" defer></script><script src="{% static 'tts.js' %}" defer></script><script src="{% static 'phrases/phrases.js' %}?v=4" defer></script>
+{% block content %}<link rel="stylesheet" href="{% static 'phrases/phrases.css' %}?v=13"><script src="{% static 'speech.js' %}" defer></script><script src="{% static 'tts.js' %}" defer></script><script src="{% static 'phrases/phrases.js' %}?v=5" defer></script>
 <header class="phrase-hero">
   <div class="phrase-hero-copy">
     <p class="eyebrow">英语 · 开口说</p>
@@ -11,21 +11,23 @@
 <div class="phrase-workspace">
   <aside class="phrase-side" aria-label="筛选日常用语">
     <div class="phrase-side-tools">
-      <div class="phrase-views" data-phrases-views role="group" aria-label="浏览视图">
-        <button type="button" class="phrase-view on" data-phrases-view="pattern">按句式</button>
-        <button type="button" class="phrase-view" data-phrases-view="scenario">按话题</button>
-      </div>
       <input class="phrase-search" type="search" data-phrases-search placeholder="英文或中文，如 help" aria-label="筛选日常用语">
-      <span class="phrase-count"><b data-phrases-visible>0</b>／{{ total }} 条</span>
+      <span class="phrase-count" role="status"><b data-phrases-visible>{{ core_count }}</b>／{{ total }} 条</span>
     </div>
-    <div class="phrase-chip-row" data-chip-row="pattern">
-      <button type="button" class="phrase-chip on" data-chip="all">全部</button>
-      {% for pattern in patterns %}<button type="button" class="phrase-chip" data-chip="{{ pattern.code }}">{{ pattern.name }}<i>{{ pattern.count }}</i></button>{% endfor %}
-    </div>
-    <div class="phrase-chip-row" data-chip-row="scenario" hidden>
-      <button type="button" class="phrase-chip on" data-chip="all">全部</button>
-      {% for scenario in scenarios %}<button type="button" class="phrase-chip" data-chip="{{ scenario.code }}">{{ scenario.zh }}<i>{{ scenario.count }}</i></button>{% endfor %}
-    </div>
+    <section class="phrase-filters" data-chip-row="pattern" aria-labelledby="phrase-pattern-heading">
+      <h2 id="phrase-pattern-heading">按句式</h2>
+      <div class="phrase-chip-row">
+        <button type="button" class="phrase-chip" data-chip="all" aria-pressed="true">全部句式</button>
+        {% for pattern in patterns %}<button type="button" class="phrase-chip" data-chip="{{ pattern.code }}" aria-pressed="false">{{ pattern.name }}<i>{{ pattern.count }}</i></button>{% endfor %}
+      </div>
+    </section>
+    <section class="phrase-filters" data-chip-row="scenario" aria-labelledby="phrase-scenario-heading">
+      <h2 id="phrase-scenario-heading">按话题</h2>
+      <div class="phrase-chip-row">
+        <button type="button" class="phrase-chip" data-chip="all" aria-pressed="false">全部话题</button>
+        {% for scenario in scenarios %}<button type="button" class="phrase-chip" data-chip="{{ scenario.code }}" aria-pressed="false">{{ scenario.zh }}<i>{{ scenario.count }}</i></button>{% endfor %}
+      </div>
+    </section>
   </aside>
 
   <div class="phrase-main phrase-shell">
@@ -49,7 +51,7 @@
       </section>
     </details>
     <div id="phrase-groups" data-phrase-groups data-words-url="{% url 'scenario-words' %}"></div>
-    <p class="phrase-note-foot">短语来自教材词卡；「按话题」视图可去对应场景单词页学词。练习只考句子，不考搭配。</p>
+    <p class="phrase-note-foot">短语来自教材词卡。选择话题后，可以去对应的场景单词页学词。练习只考句子。</p>
   </div>
 </div>
 {% endblock %}

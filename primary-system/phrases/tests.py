@@ -84,12 +84,15 @@ class PhraseRoundTests(SimpleTestCase):
 
 
 class PhrasePageTests(TestCase):
-    def test_page_renders_practice_and_view_chips(self):
+    def test_page_renders_practice_and_both_filter_groups(self):
         response = self.client.get(reverse('phrases'))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, '日常用语')
         self.assertContains(response, 'data-phrases-option')
-        self.assertContains(response, 'data-phrases-view')
+        self.assertContains(response, '<h2 id="phrase-pattern-heading">按句式</h2>', html=True)
+        self.assertContains(response, '<h2 id="phrase-scenario-heading">按话题</h2>', html=True)
+        self.assertContains(response, 'data-chip="all" aria-pressed="true">全部句式')
+        self.assertContains(response, 'data-chip="all" aria-pressed="false">全部话题')
         self.assertEqual(response.context['total'], 597)
         self.assertEqual(response.context['core_count'], 141)
 

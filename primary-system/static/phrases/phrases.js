@@ -81,7 +81,7 @@
     /* 键盘：输入框里不抢按键；数字 1~4 作答，答完 Enter 换一题。 */
     document.addEventListener('keydown', (event) => {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
-      if (event.target.closest?.('input, textarea, select')) return;
+      if (event.target.closest?.('input, textarea, select, .phrase-side')) return;
       if (event.key === 'Enter') {
         if (answered && nextLink) {
           event.preventDefault();
@@ -105,8 +105,7 @@
   const scenarios = JSON.parse(document.getElementById('phrase-scenarios').textContent || '[]');
   const wordsUrl = groupsRoot.dataset.wordsUrl;
   const visibleNode = document.querySelector('[data-phrases-visible]');
-  let view = 'pattern';
-  let activeChip = null;
+  let activeChip = document.querySelector('[data-chip-row] [aria-pressed="true"]');
 
   const card = (item) => `<article class="phrase-card${item.tier === 'extended' ? ' collocation' : ''}">
     ${item.tier === 'extended' ? '<span class="phrase-tier">搭配</span>' : ''}
@@ -131,13 +130,12 @@
   };
 
   const applyFilter = () => {
-    /* 选中态 .on 在 chip 上，行属性 data-chip-row 在父级——分别取再组条件 */
-    const chip = document.querySelector(`[data-chip-row="${view}"] .phrase-chip.on`);
-    const active = chip ? chip.dataset.chip : null;
+    const view = activeChip.closest('[data-chip-row]').dataset.chipRow;
+    const active = activeChip.dataset.chip;
     const query = (document.querySelector('[data-phrases-search]')?.value || '').trim().toLowerCase();
     const pool = items.filter((item) => {
       if (view === 'pattern' && !item.pattern) return false;
-      if (active && active !== 'all' && item[view] !== active) return false;
+      if (active !== 'all' && item[view] !== active) return false;
       if (query && !item.en.toLowerCase().includes(query) && !item.zh.includes(query)) return false;
       return true;
     });
@@ -150,7 +148,7 @@
         return {
           title: view === 'pattern' ? definition.name : definition.zh,
           formula: view === 'pattern' ? definition.formula
-            : (view === 'scenario' ? '这个话题里的常用表达，点喇叭跟读。' : ''),
+            : '这个话题里的常用表达，点喇叭跟读。',
           code: definition.code,
           wordsUrl: view === 'scenario' && head
             ? `${wordsUrl}?word=${encodeURIComponent(head)}` : '',
@@ -162,23 +160,14 @@
     countVisible();
   };
 
-  document.querySelector('[data-phrases-views]').addEventListener('click', (event) => {
-    const button = event.target.closest('[data-phrases-view]');
-    if (!button) return;
-    view = button.dataset.phrasesView;
-    document.querySelectorAll('[data-phrases-view]').forEach((node) => node.classList.toggle('on', node === button));
-    document.querySelectorAll('[data-chip-row]').forEach((row) => { row.hidden = row.dataset.chipRow !== view; });
-    activeChip = null;
-    applyFilter();
-  });
-
   document.querySelectorAll('[data-chip-row]').forEach((row) => {
     row.addEventListener('click', (event) => {
       const chip = event.target.closest('[data-chip]');
       if (!chip) return;
-      const isOn = chip.classList.contains('on');
-      row.querySelectorAll('.phrase-chip').forEach((node) => node.classList.remove('on'));
-      if (!isOn) chip.classList.add('on');
+      const nextChip = chip === activeChip ? row.querySelector('[data-chip="all"]') : chip;
+      activeChip.setAttribute('aria-pressed', 'false');
+      activeChip = nextChip;
+      activeChip.setAttribute('aria-pressed', 'true');
       applyFilter();
     });
   });

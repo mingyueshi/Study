@@ -74,36 +74,19 @@
 .phrase-practice.done .phrase-actions .button { border-color: #2c7a4b; background: #2c7a4b; color: #fff; }
 .phrase-practice.done .phrase-actions .button:hover { background: #235f3b; border-color: #235f3b; color: #fff; }
 
-/* ── 侧栏：全部筛选（视图 + 搜索 + 计数 + 分组 chips） ────────────────── */
-.phrase-side-tools { display: grid; gap: 10px; padding: 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
-.phrase-side-tools .phrase-views { display: flex; }
-.phrase-side-tools .phrase-view { flex: 1; padding: 9px 12px; }
-.phrase-side-tools .phrase-search { width: 100%; }
-.phrase-side-tools .phrase-count { text-align: center; }
-/* 分组筛选收进侧栏：一行一个，名称左、数量右。 */
-.phrase-side .phrase-chip-row { display: flex; flex-direction: column; gap: 5px; padding: 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
-.phrase-side .phrase-chip { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 8px 12px; border: 1.5px solid transparent; border-radius: 10px; background: none; color: var(--ink); font-size: 14px; font-weight: 650; text-align: left; cursor: pointer; transition: background .14s ease, border-color .14s ease; }
-.phrase-side .phrase-chip i { color: var(--muted); font-style: normal; font-size: 12px; font-variant-numeric: tabular-nums; }
-.phrase-side .phrase-chip:hover { background: var(--soft); }
-.phrase-side .phrase-chip.on { border-color: var(--green); background: var(--green); color: #fff; font-weight: 750; }
-.phrase-side .phrase-chip.on i { color: #ffffffb0; }
-
-/* ── 浏览：视图切换 + chips + 分组 ────────────────────────────────────── */
-.phrase-shell { min-width: 0; }
-.phrase-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 14px; }
-.phrase-views { display: flex; gap: 6px; padding: 5px; border-radius: 999px; background: var(--soft); }
-.phrase-view { padding: 8px 20px; border: 0; border-radius: 999px; background: none; font-size: 16px; font-weight: 750; color: var(--muted); cursor: pointer; }
-.phrase-view.on { background: var(--white); color: var(--green); box-shadow: 0 2px 6px #233e3712; }
-.phrase-search { flex: 1 1 240px; max-width: 360px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
+/* ── 侧栏：搜索与计数固定，句式和话题目录共用滚动区域 ─────────────────── */
+.phrase-side-tools, .phrase-filters { padding: 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
+.phrase-side-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.phrase-search { flex: 1 1 145px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
 .phrase-count { color: var(--muted); font-size: 15px; }
 .phrase-count b { color: var(--green); font-size: 19px; }
-
-.phrase-chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-.phrase-chip-row[hidden] { display: none; }
-.phrase-chip { padding: 8px 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); font-size: 15px; font-weight: 700; cursor: pointer; }
-.phrase-chip i { margin-left: 6px; color: var(--muted); font-style: normal; font-variant-numeric: tabular-nums; }
-.phrase-chip.on { background: var(--green); border-color: var(--green); color: #fff; }
-.phrase-chip.on i { color: #ffffffb0; }
+.phrase-filters h2 { margin: 0 0 10px; font-size: 17px; }
+.phrase-chip-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: 6px; }
+.phrase-chip { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); color: var(--ink); font-size: 14px; font-weight: 650; text-align: left; cursor: pointer; }
+.phrase-chip i { color: var(--muted); font-style: normal; font-size: 12px; font-variant-numeric: tabular-nums; }
+.phrase-chip:hover { background: var(--soft); }
+.phrase-chip[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: #fff; }
+.phrase-chip[aria-pressed="true"] i { color: inherit; }
 
 .phrase-group { margin-bottom: 30px; }
 .phrase-words-link { color: #2c7a4b; font-weight: 750; font-size: 16px; white-space: nowrap; }
@@ -130,6 +113,6 @@
   .phrase-prompt { font-size: 24px; }
 }
 @media print {
-  .phrase-practice, .phrase-toolbar, .phrase-chip-row, .say-chip, .phrase-actions { display: none !important; }
+  .phrase-practice, .phrase-filters, .say-chip, .phrase-actions { display: none !important; }
   .phrase-card { break-inside: avoid; box-shadow: none; }
 }
