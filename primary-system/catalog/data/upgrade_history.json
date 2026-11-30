@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "9e63f625ffe376eaedddad5163c193d7ba1be934",
+      "date": "2026-12-01",
+      "title": "在日常用语侧栏同时展示句式和话题"
+    },
+    {
       "revision": "067bfee2c0856436496b247d533df7a3821994fe",
       "date": "2026-11-30",
       "title": "修复世界遗产基础包部署兼容性"
