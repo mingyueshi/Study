@@ -129,6 +129,8 @@
 
 后续 `make update` 快进拉取 Git 并在备份后升级；已同步代码用 `make update PULL=0`。生产使用独立的 **PostgreSQL 16 Docker 容器**，仅在容器内网连接；数据库、私有资料和备份分别保存在持久卷。`make status`、`make logs`、`make db-shell`、`make db-logs`、`make restart`、`make backup`、`make restore BACKUP=文件名` 提供日常维护，数据库小版本升级使用 `make db-update`。更新不重置账号或学习记录，新站点初始化使用发布基础包；本机仍默认 SQLite，个人数据不会自动上云。
 
+补记世界遗产作答迁移后的基础包支持已有 PostgreSQL 站点完整更新，兼容摘要及维护说明见 [一键更新](docs/docker-deployment.md#一键更新)。
+
 完整部署（`make deploy` 或 `make update`）通过健康检查后，自动备份默认保留最近 2 份。在 `.env.production` 设置 `PRIMARY_DEPLOY_BACKUP_KEEP=1` 可只留 1 份。首次轮换会清除备份卷中旧版创建或导入的归档。详见[备份与恢复](docs/docker-deployment.md#备份与恢复)。
 
 应用与运维容器共用一个镜像。发布验收通过后，默认保留当前镜像和最近 3 个不同的历史成功镜像。设置 `DEPLOY_AUTO_CLEANUP=0` 可暂停自动删除。镜像与数据库备份按各自的保留数轮换，详见[发布镜像与回滚保留](docs/docker-deployment.md#发布镜像与回滚保留)。

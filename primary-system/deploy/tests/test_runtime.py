@@ -16,6 +16,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import runtime
 
 
+class PublishedBaselineTests(unittest.TestCase):
+    def test_published_manifest_has_an_explicit_upgrade_policy(self):
+        self.assertIn(runtime.digest(), runtime.BASELINE_UPGRADE_SOURCES,
+                      '基础包清单已变更。核对数据与迁移后登记兼容来源；需要专用升级时登记空元组。')
+
+
 class RuntimeTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -61,8 +67,8 @@ class RuntimeTests(unittest.TestCase):
         runtime.backup()
         return next(self.backups.glob('*.tar.gz'))
 
-    def use_legacy_baseline(self, previous_digest=runtime.REWARD_CATEGORY_BASELINE,
-                            image_digest=runtime.ENGLISH_WORD_MARKS_BASELINE):
+    def use_legacy_baseline(self, previous_digest=runtime.ENGLISH_WORD_MARKS_BASELINE,
+                            image_digest=runtime.HERITAGE_ANSWERS_BASELINE):
         state = {**runtime.read_state(), 'baseline_digest': previous_digest}
         runtime.save_state(self.current, state)
         self.mock(runtime, 'digest', return_value=image_digest)
@@ -225,9 +231,16 @@ class RuntimeTests(unittest.TestCase):
         self.manage.assert_not_called()
         self.assertTrue(runtime.read_state()['ready'])
 
-    def test_initial_baseline_can_upgrade_to_either_supported_image(self):
+    def test_initial_baseline_can_upgrade_to_all_supported_images(self):
         old_state, _ = self.use_legacy_baseline(runtime.INITIAL_BASELINE, runtime.REWARD_CATEGORY_BASELINE)
-        for image_digest in (runtime.REWARD_CATEGORY_BASELINE, runtime.ENGLISH_WORD_MARKS_BASELINE):
+        for image_digest in (runtime.REWARD_CATEGORY_BASELINE, runtime.ENGLISH_WORD_MARKS_BASELINE,
+                             runtime.HERITAGE_ANSWERS_BASELINE):
+            with self.subTest(image_digest=image_digest), patch.object(runtime, 'digest', return_value=image_digest):
+                self.assertEqual(runtime.preflight(allow_baseline_upgrade=True), old_state)
+
+    def test_reward_category_baseline_can_upgrade_to_newer_images(self):
+        old_state, _ = self.use_legacy_baseline(runtime.REWARD_CATEGORY_BASELINE, runtime.ENGLISH_WORD_MARKS_BASELINE)
+        for image_digest in (runtime.ENGLISH_WORD_MARKS_BASELINE, runtime.HERITAGE_ANSWERS_BASELINE):
             with self.subTest(image_digest=image_digest), patch.object(runtime, 'digest', return_value=image_digest):
                 self.assertEqual(runtime.preflight(allow_baseline_upgrade=True), old_state)
 
@@ -294,8 +307,8 @@ class RuntimeTests(unittest.TestCase):
         def command(*args, database=None, **kwargs):
             if args[0] == 'migrate':
                 self.assertTrue(database.startswith(runtime.pg.STAGE_PREFIX))
-                self.databases[database]['word_marks_migration'] = True
-            if args == ('check_deployment_database',) and not self.databases[database].get('word_marks_migration'):
+                self.databases[database]['heritage_answers_migration'] = True
+            if args == ('check_deployment_database',) and not self.databases[database].get('heritage_answers_migration'):
                 raise RuntimeError('数据库有待执行迁移')
 
         self.manage.side_effect = command
@@ -308,7 +321,7 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(state['identity'], old_state['identity'])
         self.assertEqual(state['baseline_digest'], image_digest)
         self.assertEqual(self.databases['live']['note'], '学习记录')
-        self.assertTrue(self.databases['live']['word_marks_migration'])
+        self.assertTrue(self.databases['live']['heritage_answers_migration'])
         self.assertEqual(set(self.databases), {'live'})
 
     def test_failed_migration_of_compatible_backup_never_switches_current(self):

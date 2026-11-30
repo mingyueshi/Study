@@ -12,7 +12,7 @@ import urllib.request
 import urllib.parse
 from uuid import uuid4
 
-from runtime import BASELINE_UPGRADE_SOURCES, ENGLISH_WORD_MARKS_BASELINE, digest
+from runtime import BASELINE_UPGRADE_SOURCES, ENGLISH_WORD_MARKS_BASELINE, HERITAGE_ANSWERS_BASELINE, digest
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -28,6 +28,8 @@ def run(*args, **kwargs):
 
 
 def main():
+    image_digest = digest()
+    previous_digests = BASELINE_UPGRADE_SOURCES[image_digest]
     project = 'primary-smoke-' + uuid4().hex[:8]
     with socket.socket() as sock:
         sock.bind(('127.0.0.1', 0))
@@ -198,13 +200,15 @@ Progress.objects.create(user=user, item=ContentItem.objects.first(), status='mas
             shell("from learning.models import Progress; assert Progress.objects.get(user__username='deploy_learner').revision == 7")
             print('快捷场景通过：更新应用、启用镜像、配置生效、待迁移拦截及迁移、兑换/题库/权限/索引单项维护；数据库容器保持不变。', flush=True)
 
-            backup_digest = digest()
-            previous_digests = BASELINE_UPGRADE_SOURCES.get(backup_digest, ())
+            backup_digest = image_digest
             if previous_digests:
-                if backup_digest == ENGLISH_WORD_MARKS_BASELINE:
-                    # 只在独立演练库退回旧约束，备份含待执行迁移和真实学习记录。
-                    compose('exec', '-T', 'app', 'python', 'manage.py', 'migrate',
-                            'learning', '0002', '--noinput')
+                previous_schema = {
+                    ENGLISH_WORD_MARKS_BASELINE: ('learning', '0002'),
+                    HERITAGE_ANSWERS_BASELINE: ('heritages', 'zero'),
+                }.get(image_digest)
+                if previous_schema:
+                    # 只在独立演练库退回旧结构，备份含待执行迁移和真实学习记录。
+                    compose('exec', '-T', 'app', 'python', 'manage.py', 'migrate', *previous_schema, '--noinput')
                 backup_digest = previous_digests[0]
                 shell(f"""
 import json
@@ -242,7 +246,7 @@ assert (p.status, p.note, p.revision) == ('mastered', '部署更新保留学习�
 import json
 from pathlib import Path
 state = json.loads(Path('/data/current/deployment.json').read_text())
-assert state['ready'] and state['baseline_digest'] == {digest()!r}
+assert state['ready'] and state['baseline_digest'] == {image_digest!r}
 """)
             shell("from learning.models import Progress; Progress.objects.filter(user__username='deploy_learner').update(note='恢复前的修改')")
             make('restore', f'BACKUP={backup}')
