@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "a59d9e2b501c8b6cbd37b3266287cf3676a7299e",
+      "date": "2026-11-30",
+      "title": "自动清理过期部署备份与应用镜像"
+    },
+    {
       "revision": "0669b1e2c35dc976f532a2f68331b4c311aabbe4",
       "date": "2026-11-29",
       "title": "省份文化档案与景观条目补实拍照片"
