@@ -9,6 +9,7 @@ from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_POST
 
 from . import services
+from .directory import scene_directory, textbook_entries
 
 MAX_BODY = 2000
 
@@ -17,7 +18,10 @@ MAX_BODY = 2000
 @never_cache
 @require_GET
 def page(request):
-    return render(request, 'words/play.html', {'state': services.state_payload(services.owner_filter(request))})
+    state = services.state_payload(services.owner_filter(request))
+    books = textbook_entries()
+    state['textbook_words'] = list(books.values())
+    return render(request, 'words/play.html', {'state': state, 'topics': scene_directory(state, books)})
 
 
 @never_cache

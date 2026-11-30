@@ -3,13 +3,14 @@ import json
 
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
-from django.test import Client, TestCase
+from django.test import Client, SimpleTestCase, TestCase
 from django.utils.crypto import get_random_string
 
 from lexicon.importing import stage_manifest
 from lexicon.services import activate_release
 from lexicon.tests.helpers import row
 
+from .directory import TIME_ENTRIES, scene_directory
 from .models import LearningTarget, Scenario, ScenarioWord, WordProgress
 
 
@@ -18,6 +19,20 @@ def word_row(en, ipa, zh):
                pronunciation={'value': ipa, 'system': 'ipa', 'region': ''},
                raw={'en': en, 'ipa': ipa, 'zh': zh},
                field_paths={'headword': '/en', 'definition': '/zh', 'pronunciation': '/ipa'})
+
+
+class SceneDirectoryTests(SimpleTestCase):
+    def test_time_shortcuts_use_available_selected_content(self):
+        state = {'scenarios': [], 'words': [
+            {'target_id': TIME_ENTRIES['今天'], 'en': 'today', 'zh': '今天'},
+            {'target_id': TIME_ENTRIES['月'], 'en': 'month', 'zh': ''},
+            {'target_id': 'another-sense', 'en': 'month', 'zh': '另一个义项'},
+        ]}
+        books = {TIME_ENTRIES['年']: {'en': 'year'}, TIME_ENTRIES['明天']: {'en': 'tomorrow'}}
+        topic, = scene_directory(state, books)
+        self.assertEqual(topic['label'], '时间')
+        self.assertEqual([(link['label'], link['word']['en']) for link in topic['shortcuts']],
+                         [('年', 'year'), ('今天', 'today'), ('明天', 'tomorrow')])
 
 
 class ScenarioImportTests(TestCase):
@@ -219,6 +234,17 @@ class ScenarioPlayTests(TestCase):
         self.assertEqual(response.status_code, 404)
         response = self.client.post('/words/api/learn/', data='{"word_id": 3}', content_type='application/json')
         self.assertEqual(response.status_code, 409)
+
+    def test_directory_includes_each_scene_once_and_keeps_unclassified_scenes(self):
+        extra = Scenario.objects.create(code='custom', name='Custom', zh='自选场景')
+        response = self.client.get('/words/')
+        topics = response.context['topics']
+        self.assertEqual(
+            [(topic['label'], [scene['id'] for scene in topic['scenes']]) for topic in topics],
+            [('活动与爱好', [str(self.scenario.pk)]), ('其他场景', [str(extra.pk)])],
+        )
+        self.assertNotContains(response, 'data-shortcut=')
+        self.assertContains(response, 'data-unit=', count=2)
 
     def test_page_renders_state_and_csrf_path(self):
         from django.test import Client
