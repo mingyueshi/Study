@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "067bfee2c0856436496b247d533df7a3821994fe",
+      "date": "2026-11-30",
+      "title": "修复世界遗产基础包部署兼容性"
+    },
+    {
       "revision": "ef410fb454302eb66620b166dd6626d23ea8c480",
       "date": "2026-11-30",
       "title": "将场景单词整理为可折叠的二级目录"
