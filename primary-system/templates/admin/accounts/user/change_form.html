@@ -1,0 +1,15 @@
+{% extends "admin/auth/user/change_form.html" %}
+{% load nova_tags %}
+
+{% block form_top %}
+  {{ block.super }}
+  {% if nova_admin_active and has_permission and not is_popup %}
+    <template data-nova-form-tab-field="display_name">
+      {% nova_icon "heroicons:building-library" %}
+      <span class="nova-form-tab-copy">
+        <span class="nova-form-tab-title"></span>
+        <span class="nova-form-tab-description">显示名称与当前年级</span>
+      </span>
+    </template>
+  {% endif %}
+{% endblock %}
