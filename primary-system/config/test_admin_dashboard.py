@@ -3,12 +3,14 @@ from unittest.mock import patch
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
+from django.conf import settings
 from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Permission
 from django.db import connection
 from django.test import RequestFactory, override_settings
 from django.test.utils import CaptureQueriesContext
+from nova_admin.navigation import ICON_NAMES
 
 from catalog.models import ContentItem
 from catalog.tests import PlatformFixture
@@ -179,6 +181,17 @@ class AdminDashboardTests(PlatformFixture):
         self.assertEqual(badges(request, [])['incentives.redemption'], 1)
         request.user = self.editor
         self.assertNotIn('incentives.redemption', badges(request, []))
+
+    def test_sidebar_apps_and_models_have_supported_icons(self):
+        request = RequestFactory().get('/admin/')
+        request.user = self.manager
+        icons = settings.NOVA_ADMIN_NAV_ICONS
+        for app in admin.site.get_app_list(request):
+            app_label = app['app_label']
+            self.assertIn(icons.get(app_label), ICON_NAMES, app_label)
+            for model in app['models']:
+                key = f"{app_label}.{model['object_name'].lower()}"
+                self.assertIn(icons.get(key), ICON_NAMES, key)
 
     def test_workspace_login_displays_study_artwork_and_host_slider(self):
         response = self.client.get('/admin/login/')
