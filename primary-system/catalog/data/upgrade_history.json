@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "9a7db6ca313c97992800a8e06d4928c5684bc504",
+      "date": "2026-12-02",
+      "title": "统一后台编辑页的左右分组标签布局"
+    },
+    {
       "revision": "5a9608db7d92f5f22ef13eb6c7f7ea7b9c984351",
       "date": "2026-12-02",
       "title": "让后台侧栏按展开的菜单标题自动调整宽度"
