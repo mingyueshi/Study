@@ -47,7 +47,7 @@ MEDIA_RENDERERS = {
     ('geo-map', 'media.js'): 'img',
 }
 HISTORY_VERSIONED_ASSETS = {
-    'content.js', 'shared.js', 'timeline-data.js', 'timeline-app.js', 'timeline.css',
+    'content.js', 'shared.js', 'navigation.js', 'timeline-data.js', 'timeline-app.js', 'timeline.css',
     'influence-data.js', 'people-data.js', 'people-shared.js', 'people.css', 'dynasty-app.js', 'dynasty.css',
 }
 LESSON_HOOKS = (

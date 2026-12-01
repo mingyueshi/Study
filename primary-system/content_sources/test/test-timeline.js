@@ -42,6 +42,7 @@ const ERAS = W.TIMELINE_ERAS;
 const EVENTS = W.TIMELINE_EVENTS;
 const PAIRS = W.TIMELINE_PAIRS;
 const SPOTLIGHTS = W.TIMELINE_SPOTLIGHTS;
+const MAJOR_EVENTS = W.TIMELINE_MAJOR_EVENTS;
 const REGIONS = W.TIMELINE_REGIONS;
 const SOURCES = W.TIMELINE_SOURCES;
 const INFLUENCES = W.TIMELINE_INFLUENCES;
@@ -111,6 +112,11 @@ ERAS.forEach(e => {
 const chinaCount = EVENTS.filter(e => e.track === 'china').length;
 check(EVENTS.length >= 200, '双轨时间轴应收录至少 200 件大事');
 check(chinaCount >= 61, '保留原有中国轨的规模');
+check(Array.isArray(MAJOR_EVENTS) && MAJOR_EVENTS.length === 32 && new Set(MAJOR_EVENTS).size === MAJOR_EVENTS.length,
+  '重大事件层应由 32 个不同的事件编号组成');
+check(MAJOR_EVENTS.every(id => eventIds.has(id)), '重大事件层只引用已登记的事件');
+check(MAJOR_EVENTS.filter(id => id.startsWith('tc')).length === 16
+  && MAJOR_EVENTS.filter(id => id.startsWith('tw')).length === 16, '重大事件层中外各 16 件');
 for (const [id, label] of Object.entries(REGIONS)) {
   check(/^[a-z-]+$/.test(id) && isStr(label), '区域应有稳定标识和中文名称');
   const regional = EVENTS.filter(ev => ev.region === id);

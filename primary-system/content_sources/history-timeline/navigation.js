@@ -22,6 +22,26 @@ window.TLNavigation = (() => {
   const nearest = (events, year) => [...events].sort((a, b) =>
     Math.abs(ordinal(a.sort) - ordinal(year)) - Math.abs(ordinal(b.sort) - ordinal(year)) || a.sort - b.sort)[0] || null;
   const bandsAt = (bands, year) => bands.filter(band => year >= band.startYear && year <= band.endYear);
+  const bandInRange = (band, range) => !range || (band.startYear <= range[1] && band.endYear >= range[0]);
+  function overviewRows(bands, transitions, events, featured) {
+    const transitionByTarget = new Map(transitions.map(transition => [transition.to, transition]));
+    const featuredIds = new Set(featured);
+    const dynasties = bands.map((band, i) => ({
+      kind: 'dynasty', band, year: band.startYear, transition: transitionByTarget.get(band.id),
+      overlaps: bands.slice(0, i).filter(earlier => earlier.endYear > band.startYear),
+    }));
+    const milestones = events.filter(event => featuredIds.has(event.id)).map(event => ({kind: 'event', event, year: event.sort}));
+    // 同年先写王朝节点，再列这一年的事件。
+    return [...dynasties, ...milestones].sort((a, b) => a.year - b.year);
+  }
+  function timelineView(params, hash) {
+    const view = params.get('view');
+    if (['dynasties', 'all', 'china', 'world', 'pair'].includes(view)) return view;
+    if (hash.startsWith('#pair-')) return 'pair';
+    if (/^#(?:card-|era-|timeline-causes$)/.test(hash)
+        || ['year', 'zoom', 'dynasty', 'region', 'chain'].some(key => params.has(key))) return 'all';
+    return 'dynasties';
+  }
   function nextReading(event, events, links) {
     const link = links.find(item => item.from === event.id);
     const target = link && events.find(item => item.id === link.to && item.sort > event.sort);
@@ -30,5 +50,5 @@ window.TLNavigation = (() => {
     const next = later.find(item => item.track === event.track) || later[0];
     return next ? {event: next, reason: next.track === event.track ? '沿着这条历史线，接着读后面的年代。' : '再到另一条历史线，看看更晚发生的大事。', curated: false} : null;
   }
-  return {ordinal, calendar, formatYear, normalize, parseTarget, yearRange, inRange, pairInRange, nearest, bandsAt, nextReading};
+  return {ordinal, calendar, formatYear, normalize, parseTarget, yearRange, inRange, pairInRange, nearest, bandsAt, bandInRange, overviewRows, timelineView, nextReading};
 })();

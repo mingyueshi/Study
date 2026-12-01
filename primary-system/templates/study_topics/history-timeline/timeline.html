@@ -4,10 +4,10 @@
 {% block title %}历史双轨时间轴 · 乐学堂{% endblock %}
 {% block study_assets %}
 <link rel="stylesheet" href="{% static 'study_topics/history-timeline/styles.css' %}">
-<link rel="stylesheet" href="{% static 'study_topics/history-timeline/timeline.css' %}?v=d5ee8211c6f9">
+<link rel="stylesheet" href="{% static 'study_topics/history-timeline/timeline.css' %}?v=94b9d22dfe6f">
 <link rel="stylesheet" href="{% static 'study_topics/history-timeline/people.css' %}?v=c687dd1eaacb">
 <script src="{% static 'study_topics/history-timeline/content.js' %}?v=95d2ac558a21" defer></script>
-<script src="{% static 'study_topics/history-timeline/timeline-data.js' %}?v=54f6b914ca03" defer></script>
+<script src="{% static 'study_topics/history-timeline/timeline-data.js' %}?v=71f2b02f843f" defer></script>
 <script src="{% static 'study_topics/history-timeline/influence-data.js' %}?v=78fabe9c19de" defer></script>
 <script src="{% static 'study_topics/history-timeline/media-data.js' %}" defer></script>
 <script src="{% static 'study_topics/history-timeline/dynasty-data.js' %}" defer></script>
@@ -18,23 +18,21 @@
 <script src="{% static 'study_topics/history-timeline/people-shared.js' %}?v=07b25f5e40f6" defer></script>
 <script src="{% static 'study_topics/history-timeline/territory-links.js' %}?v=8580b4ae2dd4" defer></script>
 <script src="{% static 'study_topics/history-timeline/territory-render.js' %}?v=92a08cbcd582" defer></script>
-<script src="{% static 'study_topics/history-timeline/navigation.js' %}" defer></script>
-<script src="{% static 'study_topics/history-timeline/timeline-app.js' %}?v=b4fe89f52ea0" defer></script>
+<script src="{% static 'study_topics/history-timeline/navigation.js' %}?v=d609810dfe91" defer></script>
+<script src="{% static 'study_topics/history-timeline/timeline-app.js' %}?v=cbbed971ffb1" defer></script>
 {% endblock %}
 {% block study_content %}
 <div class="study-timeline">
 <div class="tl-shell tl-workspace-shell">
     <header class="timeline-heading" id="top">
-      <p class="tl-eyebrow">中国史 × 世界史</p>
       <h1>历史双轨时间轴</h1>
-      <p class="timeline-lead">沿同一条年代顺序读中外大事，看看同一时期，两边各发生了什么。</p>
-      <p class="timeline-totals"><b id="stat-eras">9</b> 个时代 · <b id="stat-events">213</b> 件大事</p>
+      <p class="timeline-lead">先看王朝怎样更替，再把同期的中国与世界大事放到同一条轴上。</p>
     </header>
     <div class="timeline-topic" data-sidebar-label="时间轴工具">
       <aside class="timeline-sidebar" id="timeline-tools" data-tl-anchor tabindex="-1" aria-label="时间轴导航与工具">
         <details class="timeline-local-tools" open>
           <summary>时间轴工具</summary>
-          <details class="timeline-tool-group" id="timeline-filters" open>
+          <details class="timeline-tool-group" id="timeline-filters" open hidden>
             <summary>事件筛选</summary>
             <div class="timeline-tool-body">
               <div class="tl-search">
@@ -55,13 +53,9 @@
               <a class="timeline-side-link" href="#timeline-results">查看结果 ↓</a>
             </div>
           </details>
-          <details class="timeline-tool-group" id="timeline-eras">
+          <details class="timeline-tool-group" id="timeline-eras" open>
             <summary>时代与年代</summary>
             <div class="timeline-tool-body">
-              <nav aria-label="跳到指定时代">
-                <h2 class="tl-sidebar-label">跳到时代</h2>
-                <div class="tl-era-nav" id="era-nav"></div>
-              </nav>
               <form class="timeline-jump" id="year-jump-form">
                 <label for="year-jump">跳到某年或朝代</label>
                 <div><input id="year-jump" type="text" placeholder="前 221 年、唐朝" autocomplete="off"><button type="submit">前往</button></div>
@@ -78,6 +72,14 @@
                 <output id="year-slider-label" for="year-slider"></output>
                 <input id="year-slider" type="range" step="1" aria-label="选择中心年代">
               </fieldset>
+              <nav id="timeline-dynasty-nav" aria-label="跳到指定朝代">
+                <h2 class="tl-sidebar-label">跳到朝代</h2>
+                <div class="timeline-dynasty-nav" id="dynasty-nav"></div>
+              </nav>
+              <nav id="timeline-era-nav" aria-label="跳到指定时代" hidden>
+                <h2 class="tl-sidebar-label">跳到时代</h2>
+                <div class="tl-era-nav" id="era-nav"></div>
+              </nav>
             </div>
           </details>
           <details class="timeline-tool-group">
@@ -100,24 +102,42 @@
       <section class="timeline-content" aria-labelledby="timeline-results">
         <header class="timeline-reading-head">
           <div>
-            <h2 id="timeline-results" data-tl-anchor tabindex="-1">沿时间读大事</h2>
+            <h2 id="timeline-results" data-tl-anchor tabindex="-1">王朝更替</h2>
             <p id="event-count" role="status"></p>
           </div>
           <nav class="timeline-reading-actions" aria-label="时间轴快捷入口">
-            <a class="timeline-side-link" href="#timeline-causes">追踪因果线 ↓</a>
-            <a class="timeline-side-link" href="#timeline-tools">筛选与定位 ↗</a>
+            <a class="timeline-side-link" id="timeline-causes-link" href="#timeline-causes" hidden>追踪因果线 ↓</a>
+            <a class="timeline-side-link" id="timeline-tools-link" href="#timeline-tools">按年代定位 ↗</a>
           </nav>
         </header>
 
-        <nav class="timeline-dynasty-ribbon" id="dynasty-ribbon" aria-label="朝代色带与年代定位">
+        <div class="timeline-view-bar">
+          <div class="timeline-view-buttons" role="group" aria-label="时间轴视图">
+            <button type="button" data-axis-view="dynasties" aria-pressed="true">王朝更替</button>
+            <button type="button" data-axis-view="all" aria-pressed="false">事件详览</button>
+          </div>
+          <div class="timeline-overlay-controls" id="timeline-overlay-controls">
+            <label class="timeline-overlay-switch"><input type="checkbox" id="timeline-overlay"> 叠加重大事件</label>
+            <select id="timeline-overlay-track" aria-label="选择叠加的事件范围" hidden>
+              <option value="all">中外大事</option><option value="china">中国大事</option><option value="world">世界大事</option>
+            </select>
+          </div>
+        </div>
+
+        <nav class="timeline-dynasty-ribbon" id="dynasty-ribbon" aria-label="朝代色带与年代定位" hidden>
           <div class="timeline-ribbon-head"><b id="dynasty-current">朝代刻度</b><a href="dynasties.html">更替故事与版图 →</a></div>
           <div class="tl-dynasty-strip" id="dynasty-strip"></div>
           <small>点朝代看疆域图。交接或并立时可同时高亮。</small>
         </nav>
         <div class="timeline-range-status"><p id="time-window-status" role="status"></p><button type="button" id="reset-time" hidden>查看全部年代</button></div>
 
+        <div id="timeline-overview">
+          <ol class="timeline-axis" id="timeline-axis" aria-label="王朝与大事按年代排列"></ol>
+          <p class="tl-notice" id="timeline-overview-empty" hidden>这个年代窗口没有要显示的条目。可以查看全部年代，或切换到事件详览。</p>
+        </div>
+
         <div class="timeline-extras">
-          <details class="timeline-extra" id="timeline-causes" data-tl-anchor tabindex="-1">
+          <details class="timeline-extra" id="timeline-causes" data-tl-anchor tabindex="-1" hidden>
             <summary>事件怎样互相影响 <span><b id="stat-influences"></b> 条线索</span></summary>
             <div class="timeline-causes-body">
               <label for="influence-select">选择线索</label>
@@ -127,7 +147,7 @@
             </div>
           </details>
 
-          <details class="timeline-extra">
+          <details class="timeline-extra" id="timeline-spotlights" hidden>
             <summary>同期对照精选 <span><b id="stat-pairs">38</b> 组对照</span></summary>
             <div class="tl-spotlights" id="spotlights"></div>
           </details>
@@ -143,12 +163,12 @@
           <p>没有找到符合条件的大事。试试少输入几个字，或切换查看视角。</p>
           <button class="tl-secondary-action" id="reset-filters" type="button">清空筛选</button>
         </div>
-        <div class="tl-flow" id="timeline-flow"></div>
+        <div class="tl-flow" id="timeline-flow" hidden></div>
         <section class="timeline-pair-view" id="timeline-pairs" aria-label="同一时期的中外并列对比" hidden>
           <p class="timeline-pair-guide">两边发生在同一时期，未必是同一年。看清各自年代，再比较相同与不同；筛选命中一侧时保留整组。</p>
           <div id="timeline-pair-groups"></div>
         </section>
-        <p class="tl-guide-note">上下间距只表示先后。「约」表示大致年代。标有「传说」的是流传下来的故事。长时段按其中的代表年代排序。</p>
+        <p class="tl-guide-note">上下间距只表示先后。「约」表示大致年代。长时段按代表年代排序。</p>
         <noscript><p class="tl-notice">请启用 JavaScript 查看时间轴；内容数据保存在本目录的 content.js 与 timeline-data.js 中。</p></noscript>
       </section>
     </div>

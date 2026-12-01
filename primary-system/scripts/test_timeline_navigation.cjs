@@ -49,6 +49,32 @@ test('dynasty ribbon highlights overlapping bands and leaves prehistory and mode
   assert.deepEqual(N.bandsAt(bands, 2022), []);
 });
 
+test('dynasty overview keeps its nodes, inserts only featured events and orders transitions before same-year events', () => {
+  const rows = N.overviewRows(bands, window.DYNASTY_TRANSITIONS, events, window.TIMELINE_MAJOR_EVENTS);
+  assert.equal(rows.filter(row => row.kind === 'dynasty').length, bands.length);
+  assert.equal(rows.filter(row => row.kind === 'event').length, window.TIMELINE_MAJOR_EVENTS.length);
+  assert.ok(rows.every((row, i) => !i || rows[i - 1].year <= row.year));
+  const qin = rows.findIndex(row => row.band?.id === 'qin');
+  assert.equal(rows[qin].year, -221);
+  assert.equal(rows[qin + 1].event.id, 'tc13');
+  assert.deepEqual(rows.find(row => row.band?.id === 'liangjin').overlaps.map(row => row.id), ['sanguo']);
+  assert.ok(N.bandInRange(bands.find(band => band.id === 'tang'), [700, 701]));
+  assert.ok(!N.bandInRange(bands.find(band => band.id === 'tang'), [990, 1000]));
+});
+
+test('legacy event, pair and dated bookmarks retain their views while the plain address opens dynasties', () => {
+  const view = (query = '', hash = '') => N.timelineView(new URLSearchParams(query), hash);
+  assert.equal(view(), 'dynasties');
+  assert.equal(view('overlay=world', '#dynasty-song'), 'dynasties');
+  assert.equal(view('view=dynasties&year=618'), 'dynasties');
+  for (const query of ['year=-221&zoom=100', 'dynasty=tang', 'region=americas', 'chain=paper']) {
+    assert.equal(view(query), 'all');
+  }
+  for (const anchor of ['#card-tc13', '#era-golden', '#timeline-causes']) assert.equal(view('', anchor), 'all');
+  assert.equal(view('', '#pair-p6'), 'pair');
+  assert.equal(view('view=world&region=americas'), 'world');
+});
+
 test('curated reading chains cross eras and tracks while all fallback steps move forward', () => {
   const next = id => N.nextReading(events.find(e => e.id === id), events, window.TIMELINE_READING_LINKS);
   assert.equal(next('tc11').event.id, 'tc13');

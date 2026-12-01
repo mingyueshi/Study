@@ -797,3 +797,11 @@ window.TIMELINE_PAIRS = [
 
 /* 首页速览精选的 3 组对照 id。 */
 window.TIMELINE_SPOTLIGHTS = ["p14", "p17", "p4"];
+
+/* 王朝时间轴的可选事件层。只引用已有事件编号，沿用原年代、标题和资料。 */
+window.TIMELINE_MAJOR_EVENTS = [
+  "tc2", "tc7", "tc9", "tc13", "tc14", "tc16", "tc21", "tc22",
+  "tc24", "tc27", "tc32", "tc34", "tc56", "tc57", "tc59", "tc60",
+  "tw2", "tw6", "tw9", "tw16", "tw20", "tw22", "tw23", "tw105",
+  "tw29", "tw30", "tw34", "tw36", "tw57", "tw58", "tw61", "tw63"
+];
