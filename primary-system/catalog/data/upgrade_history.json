@@ -2,6 +2,16 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "420f7089f348318384ca490f42898a189cd4166d",
+      "date": "2026-12-02",
+      "title": "为中国山河专题补充实景照片"
+    },
+    {
+      "revision": "22efb6bf31edf5d988203547285839a92095206b",
+      "date": "2026-12-02",
+      "title": "为中国省份文化补充实物与民俗照片"
+    },
+    {
       "revision": "a05d0ff83fe224c56f1304b3ab3eb1bbf56d1b06",
       "date": "2026-12-01",
       "title": "新增智人迁徙时间轴"
