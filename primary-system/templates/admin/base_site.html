@@ -1,0 +1,9 @@
+{% extends "admin/base_site.html" %}
+{% load static nova_tags %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  {% if nova_admin_active and nova_admin_navigation and has_permission and not is_popup %}
+    <link rel="stylesheet" href="{% static 'admin/study-navigation.css' %}" {% nova_nonce %}>
+  {% endif %}
+{% endblock %}

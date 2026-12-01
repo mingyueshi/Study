@@ -1,0 +1,49 @@
+#nav-sidebar.nova-navigation :is(.nova-nav-label, .nova-nav-model-label) {
+  white-space: nowrap;
+}
+
+/* Let the actions contribute their actual width to the table's intrinsic size. */
+body.nova-admin #nav-sidebar .nova-nav-group td {
+  width: 0;
+}
+
+@media (min-width: 1025px) {
+  body.nova-admin:has(#nav-sidebar.nova-navigation) #container:has(> .main.shifted) {
+    --nova-shell-nav-width: max-content;
+  }
+
+  body.nova-admin:has(#nav-sidebar.nova-navigation) #container:has(> .main.shifted) #header {
+    grid-template-columns: subgrid;
+  }
+
+  body.nova-admin #container > .main.shifted > #nav-sidebar.nova-navigation:not([data-nova-nav-rail]) {
+    inline-size: max-content;
+    min-inline-size: 242px;
+    max-inline-size: 40vw;
+    overflow-x: auto;
+  }
+
+  body.nova-admin #nav-sidebar[data-nova-nav-rail] > [data-nova-nav-flyout] > [data-nova-rail-title] {
+    inline-size: max-content;
+    min-inline-size: 18rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .main.shifted > #nav-sidebar.nova-navigation {
+    flex-basis: auto;
+    inline-size: max-content;
+    max-inline-size: 45vw;
+  }
+
+  .main.shifted > #nav-sidebar.nova-navigation + .content {
+    min-inline-size: 0;
+    max-inline-size: none;
+  }
+}
+
+@media (max-width: 767px) {
+  #nav-sidebar.nova-navigation .nova-nav-app-panel {
+    overflow-x: auto;
+  }
+}
