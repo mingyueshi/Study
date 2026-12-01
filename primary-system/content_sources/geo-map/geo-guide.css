@@ -83,6 +83,33 @@
 .geo-guide figure img { max-height: 440px; object-fit: cover; }
 .geo-guide figcaption { margin-top: 5px; color: var(--ink-soft); font-size: 15px; }
 
+.geo-guide-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.geo-guide-photos:empty { display: none; }
+.geo-guide-photo {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--atlas-border);
+  border-radius: 12px;
+  background: var(--atlas-tint);
+}
+.geo-guide-photo-link { display: block; border-radius: 9px; background: var(--card); cursor: zoom-in; }
+.geo-guide .geo-guide-photo img {
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  border-radius: inherit;
+}
+.geo-guide-photo figcaption { margin: 8px 2px 2px; line-height: 1.55; }
+.geo-guide-photo figcaption strong { display: block; color: var(--ink); font-size: 17px; }
+.geo-guide-photo figcaption span { display: block; margin: 4px 0; }
+.geo-guide-photo figcaption small { overflow-wrap: anywhere; font-size: 13px; }
+.geo-guide-photo figcaption a { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.geo-guide-steps .geo-guide-photo { margin-top: 10px; padding: 0; border: 0; background: none; }
+
 .geo-voyage-map {
   background: #dfedf2;
   overflow: hidden;
@@ -112,4 +139,8 @@
 @media (max-width: 900px) {
   .geo-guide:not([data-sl-ready]), .geo-guide-illustrated { grid-template-columns: minmax(0, 1fr); }
   .geo-guide:not([data-sl-ready]) > :is(.gm-sidebar, .gm-content) { grid-column: 1; grid-row: auto; }
+}
+
+@media (max-width: 620px) {
+  .geo-guide-photos { grid-template-columns: minmax(0, 1fr); }
 }

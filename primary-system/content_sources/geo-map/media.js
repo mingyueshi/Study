@@ -3,7 +3,7 @@ window.GMMedia = (() => {
   'use strict';
   const { esc } = window.GMShared;
   const A = window.GMAtlas;
-  const types = [['photo', '地面实拍'], ['orbit', '太空影像'], ['video', '影片']];
+  const types = [['photo', '实景照片'], ['orbit', '太空影像'], ['video', '影片']];
   const labels = new Map(types);
   const entries = window.GM_MEDIA;
   const forPlace = id => entries.filter(m => m.places.includes(id));

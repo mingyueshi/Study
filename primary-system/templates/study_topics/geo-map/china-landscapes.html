@@ -4,14 +4,15 @@
 {% block title %}中国山河 · 乐学堂{% endblock %}
 {% block study_assets %}
 <link rel="stylesheet" href="{% static 'study_topics/geo-map/styles.css' %}?v=5b8e2fb415da">
-<link rel="stylesheet" href="{% static 'study_topics/geo-map/geo-guide.css' %}?v=c056f3dc26d6">
+<link rel="stylesheet" href="{% static 'study_topics/geo-map/geo-guide.css' %}?v=19e6b7af837a">
 <script src="{% static 'study_topics/geo-map/content.js' %}?v=e86ddc18e05f" defer></script>
 <script src="{% static 'study_topics/geo-map/map-data.js' %}?v=27ebda785125" defer></script>
 <script src="{% static 'study_topics/geo-map/world-data.js' %}?v=9b7765ca7392" defer></script>
 <script src="{% static 'study_topics/geo-map/atlas-data.js' %}?v=041dec261237" defer></script>
 <script src="{% static 'study_topics/geo-map/atlas.js' %}?v=60e5f6a93f55" defer></script>
 <script src="{% static 'study_topics/geo-map/shared.js' %}?v=d2bebbfd2a0b" defer></script>
-<script src="{% static 'study_topics/geo-map/china-landscapes.js' %}?v=be2545db1d30" defer></script>
+<script src="{% static 'study_topics/geo-map/media-data.js' %}?v=7153d1f340dd" defer></script>
+<script src="{% static 'study_topics/geo-map/china-landscapes.js' %}?v=fa8c84169f97" defer></script>
 <script src="{% static 'study_topics/geo-map/routes-app.js' %}?v=5f7397391dbf" defer></script>
 {% endblock %}
 {% block study_content %}
@@ -42,7 +43,8 @@
       <section class="geo-guide-panel" id="terrain-steps" aria-labelledby="terrain-steps-title">
         <h2 id="terrain-steps-title">地势三级阶梯</h2>
         <p>地势看的是一大片地区的高低趋势。从西向东，中国地势总体降低，局部仍有高山、谷地和盆地。</p>
-        <ol class="geo-guide-grid geo-guide-steps" id="landscape-steps" aria-label="三级阶梯"></ol>
+        <ol class="geo-guide-grid geo-guide-steps" id="landscape-steps" aria-label="三级阶梯"
+            data-step-photos="tibetan-plateau-namtso loess-plateau north-china-plain"></ol>
         <p>打开剖面仪，点「西向东示范」，拖动海拔滑块。从 A 到 B，哪里降得最明显？再找一段局部重新升高的地方。</p>
         <div class="geo-guide-actions">
           <a href="{% url 'geography-china-terrain' %}#gm3-section">用剖面仪找高低 →</a>
@@ -50,20 +52,22 @@
         </div>
       </section>
 
-      <section class="geo-guide-panel geo-guide-illustrated" id="mountains-plateaus" aria-labelledby="mountains-plateaus-title">
-        <div>
-          <h2 id="mountains-plateaus-title">山脉、高原和山峰</h2>
-          <p>高原是一大片海拔较高的地面。山脉是一组连绵成带的山，山峰则是其中一处突出的高点。</p>
-          <p>先把青藏高原看成一片区域，再沿它南缘找喜马拉雅山脉，最后缩小到珠穆朗玛峰这个点。观察同一张影像里能不能同时认出山峰和山谷。</p>
-          <div class="geo-guide-actions">
-            <a href="{% url 'geography-china-terrain' %}?landform=f9">辨认青藏高原 →</a>
-            <a href="{% url 'geography-atlas-china' %}?place=f1#map">沿喜马拉雅山脉看 →</a>
-          </div>
+      <section class="geo-guide-panel" id="mountains-plateaus" aria-labelledby="mountains-plateaus-title">
+        <h2 id="mountains-plateaus-title">山脉、高原和山峰</h2>
+        <p>高原是一大片海拔较高的地面。山脉是一组连绵成带的山，山峰则是其中一处突出的高点。</p>
+        <p>先把青藏高原看成一片区域，再沿它南缘找喜马拉雅山脉，最后缩小到珠穆朗玛峰这个点。观察同一张影像里能不能同时认出山峰和山谷。</p>
+        <div class="geo-guide-actions">
+          <a href="{% url 'geography-china-terrain' %}?landform=f9">辨认青藏高原 →</a>
+          <a href="{% url 'geography-atlas-china' %}?place=f1#map">沿喜马拉雅山脉看 →</a>
         </div>
-        <figure>
-          <img src="{% static 'study_topics/geo-map/assets/himalayas-orbit.jpg' %}" alt="国际空间站斜拍的喜马拉雅，雪白山脊和深色山谷相间" loading="lazy">
-          <figcaption>喜马拉雅山脉的山脊与山谷。<a href="{% url 'geography-atlas-gallery' %}?place=f1">查看影像和 NASA 出处 ↗</a></figcaption>
-        </figure>
+        <div class="geo-guide-photos" data-landscape-photos="himalayas-orbit everest taihang-mountains tianshan-lake">
+          <noscript>
+            <figure>
+              <img src="{% static 'study_topics/geo-map/assets/himalayas-orbit.jpg' %}" alt="国际空间站斜拍的喜马拉雅，雪白山脊和深色山谷相间" loading="lazy">
+              <figcaption>喜马拉雅山脉的山脊与山谷。<a href="{% url 'geography-atlas-gallery' %}?place=f1">查看影像和 NASA 出处 ↗</a></figcaption>
+            </figure>
+          </noscript>
+        </div>
       </section>
 
       <section class="geo-guide-panel" id="river-basins" aria-labelledby="river-basins-title">
@@ -74,22 +78,25 @@
           <a href="{% url 'geography-china-terrain' %}?river=f20&amp;tour=yangtze&amp;stop=yibin">到宜宾看两江汇流 →</a>
           <a href="{% url 'geography-china-terrain' %}?river=f21">换黄河看流向 →</a>
         </div>
+        <div class="geo-guide-photos" data-landscape-photos="yibin-confluence qutang hukou-waterfall lanzhou-yellow-river"></div>
       </section>
 
-      <section class="geo-guide-panel geo-guide-illustrated" id="lakes-estuaries" aria-labelledby="lakes-estuaries-title">
-        <div>
-          <h2 id="lakes-estuaries-title">湖泊和河口</h2>
-          <p>湘江经洞庭湖汇入长江。湖泊能接纳来水，出湖水道又把水送回河网。沿长江继续向下游走，到河水与海水相遇的长江口。</p>
-          <p>看看卫星影像里浅棕色的水怎样向东海铺开。河口水色受泥沙、潮汐等影响，单张照片只能看到拍摄时的情形。</p>
-          <div class="geo-guide-actions">
-            <a href="{% url 'geography-china-terrain' %}?landform=f24">找洞庭湖 →</a>
-            <a href="{% url 'geography-china-terrain' %}?river=f20&amp;tour=yangtze&amp;stop=yangtze-mouth">沿长江走到入海区域 →</a>
-          </div>
+      <section class="geo-guide-panel" id="lakes-estuaries" aria-labelledby="lakes-estuaries-title">
+        <h2 id="lakes-estuaries-title">湖泊和河口</h2>
+        <p>湘江经洞庭湖汇入长江。湖泊能接纳来水，出湖水道又把水送回河网。沿长江继续向下游走，到河水与海水相遇的长江口。</p>
+        <p>看看卫星影像里浅棕色的水怎样向东海铺开。河口水色受泥沙、潮汐等影响，单张照片只能看到拍摄时的情形。</p>
+        <div class="geo-guide-actions">
+          <a href="{% url 'geography-china-terrain' %}?landform=f24">找洞庭湖 →</a>
+          <a href="{% url 'geography-china-terrain' %}?river=f20&amp;tour=yangtze&amp;stop=yangtze-mouth">沿长江走到入海区域 →</a>
         </div>
-        <figure>
-          <img src="{% static 'study_topics/geo-map/assets/yangtze-mouth.jpg' %}" alt="长江口外浅色泥沙在深色海水中铺开的卫星影像" loading="lazy">
-          <figcaption>长江口外的泥沙。<a href="{% url 'geography-atlas-gallery' %}?place=f27">查看影像和 NASA 出处 ↗</a></figcaption>
-        </figure>
+        <div class="geo-guide-photos" data-landscape-photos="dongting-lake poyang-lake qinghai-lake yangtze-mouth">
+          <noscript>
+            <figure>
+              <img src="{% static 'study_topics/geo-map/assets/yangtze-mouth.jpg' %}" alt="长江口外浅色泥沙在深色海水中铺开的卫星影像" loading="lazy">
+              <figcaption>长江口外的泥沙。<a href="{% url 'geography-atlas-gallery' %}?place=f27">查看影像和 NASA 出处 ↗</a></figcaption>
+            </figure>
+          </noscript>
+        </div>
       </section>
 
       <section class="geo-guide-panel" id="field-trails" aria-labelledby="field-trails-title">

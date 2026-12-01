@@ -46,7 +46,7 @@
 
 ## 中国山河与航海专题
 
-- `china-landscapes.html` 发布为 `/geography/china-landscapes/`。阶梯卡读取 `GM_STEPS`，山河路线使用 `atlas-data.js` 的 `mountains`、`rivers` 站点，不另存地点档案。原主题路线页继续展示全部路线；原站点链接由平面地图识别。实地操作通过既有 `river`、`tour`、`stop`、`landform` 参数和剖面仪锚点打开 3D 地形。两张影像的来源由实景图册维护。
+- `china-landscapes.html` 发布为 `/geography/china-landscapes/`。阶梯卡读取 `GM_STEPS`，山河路线使用 `atlas-data.js` 的 `mountains`、`rivers` 站点，不另存地点档案。原主题路线页继续展示全部路线；原站点链接由平面地图识别。实地操作通过既有 `river`、`tour`、`stop`、`landform` 参数和剖面仪锚点打开 3D 地形。四个章节的 15 张图通过 `data-step-photos` 和 `data-landscape-photos` 引用实景图册的稳定素材 ID，共享中文图注、地点、署名和许可。新增 11 张实景照片随 `assets/` 发布，可离线打开大图。
 - `voyages.html` 发布为 `/geography/voyages/`。平面示意图与站点读同一份 `world-expeditions-data.js`，轨迹复用原大圆弧采样并在图边接续。展开站点后可到地球仪对应站观察，时间轴档案沿用原事件 ID。原 `?voyage=&port=` 深链接、漫游和本机记录继续由地球仪管理。
 - 两个专题在学习广场和图谱「专题与资料」中有入口。修改后运行 `node content_sources/test/test-geo-map.js`、`node content_sources/test/test-world-expeditions.js` 与 `make study-topics-data`。
 

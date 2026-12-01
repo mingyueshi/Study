@@ -477,6 +477,17 @@ for (const route of routes) {
     check(media.some(m => m.kind !== 'video' && m.places.includes(step.place)), '路线站点应有离线素材：' + step.place);
   }
 }
+const landscapeGuide = fs.readFileSync(path.join(DIR, 'china-landscapes.html'), 'utf8');
+const guidePhotos = Array.from(landscapeGuide.matchAll(/data-(?:step|landscape)-photos="([^"]+)"/g),
+  ([, ids]) => ids.split(/\s+/));
+check(guidePhotos.length === 4 && guidePhotos[0].length === W.GM_STEPS.length &&
+  guidePhotos.slice(1).every(ids => ids.length >= 3), '四个山河章节要配图，每级阶梯各有实例');
+const featuredMedia = guidePhotos.flat();
+check(featuredMedia.length === new Set(featuredMedia).size, '山河章节不重复推荐同一张图');
+for (const id of featuredMedia) {
+  const item = media.find(m => m.id === id);
+  check(item?.images?.length === 1 && item.kind !== 'video', '山河章节应复用一张有效本地图：' + id);
+}
 
 /* ---------- 中国与世界动物地图 ---------- */
 console.log('— 中国与世界动物地图 —');
@@ -687,7 +698,7 @@ const PAGE_REFS = {
     'flat-map.css', 'province.html', 'world.html', 'index.html', 'life-maps.html', 'province-culture.html'],
   'life-maps.html': ['styles.css', 'animals.css', 'animals.html', 'plants.html', 'world-animals.html', 'world-plants.html',
     'assets/animals/giant-panda.jpg', 'assets/plants/ginkgo.jpg', 'assets/animals/emperor-penguin.jpg', 'assets/plants/antarctic-hair-grass.jpg'],
-  'china-landscapes.html': ['styles.css', 'geo-guide.css', 'routes-app.js', 'china-landscapes.js', 'china-3d.html',
+  'china-landscapes.html': ['styles.css', 'geo-guide.css', 'routes-app.js', 'china-landscapes.js', 'media-data.js', 'china-3d.html',
     'assets/himalayas-orbit.jpg', 'assets/yangtze-mouth.jpg'],
   'voyages.html': ['styles.css', 'geo-guide.css', 'world-geo.js', 'world-expeditions-data.js', 'world-3d-geometry.js',
     'world-voyages.js', 'voyages-guide.js', 'world-3d.html', '../history-timeline/event.html'],

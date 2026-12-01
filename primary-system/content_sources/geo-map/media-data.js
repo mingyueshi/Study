@@ -1,7 +1,7 @@
 /* 地点 ID 来自 GMAtlas。图片路径相对于本目录，影片仅链接原站。 */
 window.GM_MEDIA_GROUPS = [
-  { id: 'rivers', name: '河流与海岸' },
-  { id: 'mountains', name: '高原与雪山' },
+  { id: 'rivers', name: '河流、湖泊与海岸' },
+  { id: 'mountains', name: '山脉、高原与平原' },
   { id: 'neighbors', name: '草原与岛屿' }
 ];
 
@@ -144,5 +144,115 @@ window.GM_MEDIA = [
     images: [{ src: 'assets/fuji-orbit.jpg', alt: '从国际空间站斜看富士山，雪坡上可见一处凹下去的火山口' }],
     source: 'https://science.nasa.gov/earth/earth-observatory/mount-fuji-japan-39099/',
     credit: 'NASA Johnson Space Center · 国际空间站第 19 远征队'
+  },
+  {
+    id: "tibetan-plateau-namtso", group: "mountains", kind: 'photo', places: ["f9", "p540000"],
+    title: "青藏高原上的纳木错",
+    caption: "西藏纳木错的湖岸一带较为开阔，远处仍能看到雪山。",
+    observe: "从湖面、岸边和远山三处入手，找找同一片高原上有哪些不同地形。",
+    images: [{ src: "assets/tibetan-plateau-namtso.jpg", alt: "纳木错的湖面、开阔湖岸和远处雪山" }],
+    source: "https://commons.wikimedia.org/wiki/File:Namtso%2C_Tibet_1.jpg",
+    credit: "钉钉 · Wikimedia Commons · CC BY-SA 4.0 · 等比缩放",
+    license: "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    id: "loess-plateau", group: "mountains", kind: 'photo', places: ["f11", "p140000"],
+    title: "黄土高原的沟壑",
+    caption: "山西大同浑源一带，裸露的黄土坡被沟谷切开。",
+    observe: "沿着一条沟谷往低处找，猜猜雨水会向哪里流。",
+    images: [{ src: "assets/loess-plateau.jpg", alt: "山西浑源起伏的黄土坡和相间的沟谷" }],
+    source: "https://commons.wikimedia.org/wiki/File:Loess_landscape_china.jpg",
+    credit: "Till Niermann · Wikimedia Commons · CC BY-SA 3.0 · 等比缩放",
+    license: "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    id: "north-china-plain", group: "mountains", kind: 'photo', places: ["f14", "p130000"],
+    title: "俯瞰华北平原",
+    caption: "2019 年从飞机上俯瞰河北任丘一带，农田和聚落铺在开阔的平地上。",
+    observe: "顺着田块和道路看向远处，比较这里和黄土高原照片中的坡地。",
+    images: [{ src: "assets/north-china-plain.jpg", alt: "河北任丘一带的平原航拍，成片田块和聚落延伸到远方" }],
+    source: "https://commons.wikimedia.org/wiki/File:Aerial_View_South_of_Beijing%2C_2019_%2848197928127%29.jpg",
+    credit: "Gary Todd · Wikimedia Commons · 公有领域 · 等比缩放",
+    license: "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    id: "taihang-mountains", group: "mountains", kind: 'photo', places: ["f6", "p410000"],
+    title: "太行山的山脊和陡崖",
+    caption: "从河南辉县一带俯瞰太行山。前景崖壁陡立，背后是层层山脊。",
+    observe: "沿着一条山脊用手比划，看看它在哪里转弯。",
+    images: [{ src: "assets/taihang-mountains.jpg", alt: "河南辉县太行山的陡崖和重叠的山脊" }],
+    source: "https://commons.wikimedia.org/wiki/File:%E5%A4%AA%E8%A1%8C%E5%B1%B1%E9%B3%A5%E7%9E%B0_%28%E6%B2%B3%E5%8D%97%E8%BC%9D%E7%B8%A3%29.jpg",
+    credit: "Vitsuha · Wikimedia Commons · CC0 1.0 · 等比缩放",
+    license: "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    id: "tianshan-lake", group: "mountains", kind: 'photo', places: ["f3", "p650000"],
+    title: "天山群山中的天池",
+    caption: "新疆天山天池，湖面夹在两侧山坡之间。",
+    observe: "沿着湖岸看，哪一边的山坡更陡？",
+    images: [{ src: "assets/tianshan-lake.jpg", alt: "新疆天山天池，山坡沿着湖水向远方伸展" }],
+    source: "https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E5%B1%B1%E5%A4%A9%E6%B1%A0.jpg",
+    credit: "Mingyixun · Wikimedia Commons · CC BY-SA 4.0 · 等比缩放",
+    license: "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    id: "yibin-confluence", group: "rivers", kind: 'photo', places: ["f20", "p510000"],
+    title: "宜宾合江门的汇流地带",
+    caption: "从宜宾合江门望向江面。金沙江与岷江在合江门一带汇合，下游通常称为长江干流。",
+    observe: "先看岸边楼房，再到地图上找金沙江和岷江分别从哪个方向来。",
+    images: [{ src: "assets/yibin-confluence.jpg", alt: "从宜宾合江门沿江岸望向开阔水面，对岸可见山丘和城市建筑" }],
+    source: "https://commons.wikimedia.org/wiki/File:%E5%AE%9C%E5%AE%BE%E5%B8%82%E5%90%88%E6%B1%9F%E9%97%A8.jpg",
+    credit: "Lzylove · Wikimedia Commons · CC BY-SA 4.0 · 等比缩放",
+    license: "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    id: "lanzhou-yellow-river", group: "rivers", kind: 'photo', places: ["f21", "p620000"],
+    title: "黄河穿过兰州",
+    caption: "从兰州中山桥以东看黄河，江面两侧是城市街区。",
+    observe: "对照宜宾和瞿塘峡的照片，找找三个河段的河岸有什么不同。",
+    images: [{ src: "assets/lanzhou-yellow-river.jpg", alt: "兰州城区的黄河水面、两岸建筑和远处的桥" }],
+    source: "https://commons.wikimedia.org/wiki/File:%E5%85%B0%E5%B7%9E%E4%B8%AD%E5%B1%B1%E6%A1%A5%E4%B9%8B%E4%B8%9C%E7%9A%84%E9%BB%84%E6%B2%B3%E4%B8%8E%E5%9F%8E%E5%8C%BA_01.jpg",
+    credit: "Liuxingy · Wikimedia Commons · CC BY-SA 4.0 · 等比缩放",
+    license: "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    id: "dongting-lake", group: "rivers", kind: 'photo', places: ["f24", "p430000"],
+    title: "从岳阳望洞庭湖",
+    caption: "从湖南岳阳的慈氏塔一带望向洞庭湖，远处可见开阔湖面。",
+    observe: "从塔旁的街道向远处看，找找湖岸的位置。",
+    images: [{ src: "assets/dongting-lake.jpg", alt: "岳阳慈氏塔和沿湖街区后方的洞庭湖" }],
+    source: "https://commons.wikimedia.org/wiki/File:20240720-%E6%85%88%E6%B0%8F%E5%A1%94-%E6%9C%9B%E5%90%91%E6%B4%9E%E5%BA%AD%E6%B9%96.jpg",
+    credit: "Saigyouji-Noriko · Wikimedia Commons · CC BY-SA 4.0 · 等比缩放",
+    license: "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    id: "poyang-lake", group: "rivers", kind: 'photo', places: ["f23", "f20", "p360000"],
+    title: "从石钟山望鄱阳湖口",
+    caption: "江西湖口石钟山一带，鄱阳湖在这里经水道与长江相连。",
+    observe: "看看水面上的船只，再用地图找湖泊与长江相接的位置。",
+    images: [{ src: "assets/poyang-lake.jpg", alt: "从江西石钟山望向鄱阳湖口及长江，多艘船在开阔水面上" }],
+    source: "https://commons.wikimedia.org/wiki/File:Hukou_Shizhongshan_2019.04.27_09-10-44.jpg",
+    credit: "Zhangzhugang · Wikimedia Commons · CC BY-SA 4.0 · 等比缩放",
+    license: "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    id: "hukou-waterfall", group: "rivers", kind: 'photo', places: ["f21", "p140000", "p610000"],
+    title: "黄河壶口瀑布",
+    caption: "在山西与陕西交界的壶口，黄河水从岩坎上跌入较窄的河槽。",
+    observe: "沿水流找落差最大的位置，再对照兰州照片，看看两处河床有什么不同。",
+    images: [{ src: "assets/hukou-waterfall.jpg", alt: "土黄色的黄河水从壶口的岩坎跌入窄槽，激起大片水雾" }],
+    source: "https://commons.wikimedia.org/wiki/File:Hukou_Waterfall.jpg",
+    credit: "Leruswing · Wikimedia Commons · CC BY-SA 3.0 · 等比缩放",
+    license: "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    id: "qinghai-lake", group: "rivers", kind: 'photo', places: ["f22", "p630000"],
+    title: "青海湖的浅滩与湖面",
+    caption: "从青海湖岸边看出去，近处的浅水里露出石块，远处是开阔的水面。",
+    observe: "从近处石滩看到地平线，哪里最容易找到陆地和湖水的分界？",
+    images: [{ src: "assets/qinghai-lake.jpg", alt: "青海湖岸边露出水面的石块与开阔的湖面" }],
+    source: "https://commons.wikimedia.org/wiki/File:Qinghai_Lake%2C_China_%28Unsplash%29.jpg",
+    credit: "juniperphoton · Wikimedia Commons · CC0 1.0 · 等比缩放",
+    license: "https://creativecommons.org/publicdomain/zero/1.0/"
   }
 ];
