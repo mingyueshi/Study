@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "36786c477f8ddf3a3a80869a970b900c28e2abaf",
+      "date": "2026-12-02",
+      "title": "启用乐学堂新版后台登录页并配上山河立体书图"
+    },
+    {
       "revision": "6ec24e4aef118f4015086d6356d06c4a87156e6b",
       "date": "2026-12-02",
       "title": "升级乐学堂后台至已审核的 Nova 完整主题"
