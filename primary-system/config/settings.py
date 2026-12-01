@@ -108,12 +108,12 @@ NOVA_SLIDER_PURPOSES = ['login']
 NOVA_ADMIN_NAVIGATION = True
 NOVA_ADMIN_NAV_FAVORITES = True
 NOVA_ADMIN_NAV_GROUPS = [
-    {'key': 'catalog', 'label': '课程内容', 'apps': ['catalog']},
-    {'key': 'lexicon', 'label': '基础词库', 'apps': ['lexicon']},
-    {'key': 'chain', 'label': '游戏中心', 'apps': ['chain']},
-    {'key': 'learning', 'label': '学习记录', 'apps': ['learning', 'incentives']},
-    {'key': 'questionbank', 'label': '挑战题库', 'apps': ['questionbank']},
-    {'key': 'people', 'label': '账号与权限', 'apps': ['accounts', 'auth']},
+    {'key': 'catalog', 'label': '课程内容', 'icon': 'iconoir:presentation', 'apps': ['catalog']},
+    {'key': 'lexicon', 'label': '基础词库', 'icon': 'lucide:database', 'apps': ['lexicon']},
+    {'key': 'chain', 'label': '游戏中心', 'icon': 'lucide:link', 'apps': ['chain']},
+    {'key': 'learning', 'label': '学习记录', 'icon': 'lucide:chart-line', 'apps': ['learning', 'incentives']},
+    {'key': 'questionbank', 'label': '挑战题库', 'icon': 'lucide:clipboard-check', 'apps': ['questionbank']},
+    {'key': 'people', 'label': '账号与权限', 'icon': 'lucide:shield-check', 'apps': ['accounts', 'auth']},
 ]
 NOVA_ADMIN_NAV_COMMON_MODELS = ['catalog.contentitem', 'catalog.textbookbook', 'lexicon.lexicalentry', 'chain.chainword']
 NOVA_ADMIN_NAV_ICONS = {
