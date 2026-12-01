@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "121e46d119ea21af6104d2c70b799a5cb50f2964",
+      "date": "2026-12-02",
+      "title": "补齐后台二三级菜单图标并校验覆盖范围"
+    },
+    {
       "revision": "49689a49a9c5d7eca7e2ae3a12b1cc43e7f79043",
       "date": "2026-12-02",
       "title": "按用途区分后台侧栏一级分组图标"
