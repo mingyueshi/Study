@@ -97,7 +97,7 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 256 * 1024
 NOVA_ADMIN_ENABLED = True
 NOVA_ADMIN_DEFAULT_MODE = 'light'
 NOVA_ADMIN_BRANDING = {
-    'name': '乐学堂 · 学习管理',
+    'name': '乐学堂',
     'login_background': 'admin/study-login-atlas.webp',
 }
 NOVA_ADMIN_LOGIN_LAYOUT = 'workspace'

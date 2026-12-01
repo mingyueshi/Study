@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib import admin
 from django.contrib.auth import views as auth_views
 from django.urls import include, path
@@ -21,7 +22,7 @@ from lexicon import pages as dictionary
 from config.health import health
 from grammar import comparison, mnemonics, pronouns, sentence_lab, shop, timeline
 
-admin.site.site_header = '乐学堂 · 学习管理'
+admin.site.site_header = settings.NOVA_ADMIN_BRANDING['name']
 admin.site.site_title = '乐学堂后台'
 admin.site.index_title = '学习数据总览'
 admin.site.login_form = SliderCaptchaAdminAuthenticationForm
