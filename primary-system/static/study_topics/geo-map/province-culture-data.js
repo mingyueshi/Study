@@ -460,7 +460,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "鸭的烘烤与片制形成地方饮食技艺。",
           "sources": [
             "bj"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/110000-specialty-1.jpg",
+            "width": 1050,
+            "height": 788,
+            "alt": "炉中吊烤的北京烤鸭",
+            "credit": "ZhengZhou",
+            "license": {
+              "label": "CC BY-SA 4.0",
+              "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Beijing_Roast_Duck_in_oven.jpeg"
+          }
         },
         {
           "name": "景泰蓝",
@@ -468,7 +480,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "在金属胎上掐丝、填珐琅，制成色彩丰富的工艺品。",
           "sources": [
             "bj"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/110000-specialty-2.jpg",
+            "width": 1050,
+            "height": 1030,
+            "alt": "北京景泰蓝制作现场，盘面可见红色纹样",
+            "credit": "VeroMotiv",
+            "license": {
+              "label": "CC BY-SA 4.0",
+              "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Cloisonn%C3%A9_artwork_in_Beijing.jpg"
+          }
         }
       ],
       "customs": [
@@ -478,7 +502,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "春节期间，书画、旧书、手工艺与民间表演汇成热闹的文市。",
           "sources": [
             "bj-fair"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/110000-custom-1.jpg",
+            "width": 1050,
+            "height": 700,
+            "alt": "厂甸庙会期间的琉璃厂东街",
+            "credit": "N509FZ",
+            "license": {
+              "label": "CC BY-SA 4.0",
+              "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Liulichang_East_St_during_Changdian_Temple_Fair_%2820240210144753%29.jpg"
+          }
         }
       ],
       "landscapes": [
@@ -532,7 +568,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "面条状面坯拧成形，再经油炸制成酥脆点心。",
           "sources": [
             "tj"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/120000-specialty-1.jpg",
+            "width": 1050,
+            "height": 414,
+            "alt": "天津桂发祥展出的十八街大麻花",
+            "credit": "Trz1118",
+            "license": {
+              "label": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:%E5%8D%81%E5%85%AB%E8%A1%97%E5%A4%A7%E9%BA%BB%E8%8A%B1%E5%B1%95%E5%93%81.jpg"
+          }
         },
         {
           "name": "泥人张彩塑",
@@ -540,7 +588,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "以泥塑人物，再施彩绘，观察人物神态和服饰。",
           "sources": [
             "tj"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/120000-specialty-2.jpg",
+            "width": 591,
+            "height": 1050,
+            "alt": "天津博物馆藏泥人张彩塑《孙夫人试剑》",
+            "credit": "子燮",
+            "license": {
+              "label": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:%E5%AD%AB%E5%A4%AB%E4%BA%BA%E8%A9%A6%E5%8A%8D%E5%BD%A9%E5%A1%91.jpg"
+          }
         }
       ],
       "customs": [
@@ -550,7 +610,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "木版印出线条和部分色彩，再用手工彩绘完成，常有节庆与吉祥题材。",
           "sources": [
             "tj-print"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/120000-custom-1.jpg",
+            "width": 1050,
+            "height": 621,
+            "alt": "清代杨柳青年画，可观察线刻与色块",
+            "credit": "原图未署名",
+            "license": {
+              "label": "公有领域",
+              "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:%27Honourable_Offspring_after_Another%27._Yangliuqing_New_Year_Picture.jpg"
+          }
         }
       ],
       "landscapes": [
@@ -748,7 +820,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "名称里有豆腐，却主要以乳为原料，是传统乳制品。",
           "sources": [
             "milk"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/150000-specialty-1.jpg",
+            "width": 1050,
+            "height": 788,
+            "alt": "包装上标明锡林郭勒特产的奶豆腐",
+            "credit": "Wwbread",
+            "license": {
+              "label": "CC BY-SA 3.0",
+              "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Milk_tofu.JPG"
+          }
         },
         {
           "name": "羊绒制品",
@@ -983,7 +1067,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "把鱼皮加工成服饰、画作等，展现与江河渔猎生活相连的工艺传统。",
           "sources": [
             "hl-craft"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/230000-custom-1.jpg",
+            "width": 700,
+            "height": 1050,
+            "alt": "展柜里的赫哲族鱼皮长袍",
+            "credit": "Huanokinhejo",
+            "license": {
+              "label": "CC BY-SA 4.0",
+              "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:%E8%B5%AB%E5%93%B2%E6%97%8F%E9%B1%BC%E7%9A%AE%E9%95%BF%E8%A2%8D.jpg"
+          }
         }
       ],
       "landscapes": [
@@ -1038,7 +1134,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "地方糖食与老字号制作技艺相连，可从口味、包装与制作过程认识。",
           "sources": [
             "sh"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/310000-specialty-1.jpg",
+            "width": 1050,
+            "height": 788,
+            "alt": "上海梨膏糖实物",
+            "credit": "Mx. Granger",
+            "license": {
+              "label": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:%E6%A2%A8%E8%86%8F%E7%B3%96_2.jpg"
+          }
         },
         {
           "name": "嘉定竹刻",
@@ -1110,7 +1218,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "这是江苏太湖一带的茶，不是湖南洞庭湖的茶。",
           "sources": [
             "gi"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/320000-specialty-1.jpg",
+            "width": 1050,
+            "height": 701,
+            "alt": "苏州碧螺春干茶，可观察卷曲的外形",
+            "credit": "Qirille",
+            "license": {
+              "label": "CC BY-SA 4.0",
+              "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Suzhou_Biluochun_%E8%8B%8F%E5%B7%9E%E7%A2%A7%E8%9E%BA%E6%98%A5.jpg"
+          }
         },
         {
           "name": "宜兴紫砂",
@@ -1118,7 +1238,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "以紫砂泥料制陶，壶的形状与使用功能相互联系。",
           "sources": [
             "gi"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/320000-specialty-2.jpg",
+            "width": 1050,
+            "height": 700,
+            "alt": "李峰手制的宜兴方形紫砂壶",
+            "credit": "XUJIE HUAZANG",
+            "license": {
+              "label": "CC BY 4.0",
+              "url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Yixing_Zisha_Teapot_by_Li_Feng_-_XUJIE_HUAZANG_01.jpg"
+          }
         }
       ],
       "customs": [
@@ -1182,7 +1314,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "茶叶种植与炒制技艺相连，产区名称不能泛指所有龙井茶。",
           "sources": [
             "gi"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/330000-specialty-1.jpg",
+            "width": 1050,
+            "height": 700,
+            "alt": "龙井茶干叶，可观察扁平的叶形",
+            "credit": "Romain Guy from Lyon, France",
+            "license": {
+              "label": "CC BY-SA 2.0",
+              "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Dried_tea_leaves%2C_Longjin.jpg"
+          }
         },
         {
           "name": "湖州丝绸",
@@ -1200,7 +1344,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "泥料、釉色和烧制条件共同影响青瓷外观。",
           "sources": [
             "ich"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/330000-custom-1.jpg",
+            "width": 1050,
+            "height": 653,
+            "alt": "加拿大皇家安大略博物馆藏宋代龙泉青瓷碗",
+            "credit": "Daderot",
+            "license": {
+              "label": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Longquan_ware_bowl%2C_China%2C_Song_dynasty%2C_c._1135-1279%2C_glazed_stoneware_-_Royal_Ontario_Museum_-_DSC04230.JPG"
+          }
         }
       ],
       "landscapes": [
@@ -1262,7 +1418,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "以青檀皮、沙田稻草等原料制作，是书画用纸的重要品种。",
           "sources": [
             "ich"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/340000-specialty-2.jpg",
+            "width": 1050,
+            "height": 700,
+            "alt": "安徽博物院陈列的宣纸和纸上作品",
+            "credit": "Gary Todd from Xinzheng, China",
+            "license": {
+              "label": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Xuan_Paper_%289974330385%29.jpg"
+          }
         }
       ],
       "customs": [
@@ -1326,7 +1494,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "乌龙茶的一种，种植环境与制茶工艺都影响风味。",
           "sources": [
             "fj"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/350000-specialty-1.jpg",
+            "width": 1050,
+            "height": 788,
+            "alt": "铁观音茶干叶和茶汤",
+            "credit": "Quelcrime",
+            "license": {
+              "label": "公有领域",
+              "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Tieguanyin2.jpg"
+          }
         },
         {
           "name": "德化白瓷",
@@ -1334,7 +1514,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "以白瓷著名，器形、釉色和雕塑各有观察角度。",
           "sources": [
             "fj"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/350000-specialty-2.jpg",
+            "width": 1050,
+            "height": 700,
+            "alt": "维多利亚与阿尔伯特博物馆藏德化白瓷茶壶",
+            "credit": "Jenny O'Donnell",
+            "license": {
+              "label": "CC BY-SA 2.0",
+              "url": "https://creativecommons.org/licenses/by-sa/2.0/uk/deed.en/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:BLW_White_Teapot.jpg"
+          }
         }
       ],
       "customs": [
@@ -1398,7 +1590,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "制坯、施釉、绘饰与烧制等工序构成完整的制瓷传统。",
           "sources": [
             "jx"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/360000-specialty-1.jpg",
+            "width": 1050,
+            "height": 700,
+            "alt": "景德镇制作的清乾隆窑变釉瓶",
+            "credit": "Gary Todd from Xinzheng, China",
+            "license": {
+              "label": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Vase_with_Flambe_Glaze%2C_Jingdezhen%2C_Qing%2C_Qianlong_Reign_%289847242675%29.jpg"
+          }
         },
         {
           "name": "赣南脐橙",
@@ -1488,7 +1692,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "扎架、糊面、绘画等工序结合，放飞又与风和受力有关。",
           "sources": [
             "ich"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/370000-custom-1.jpg",
+            "width": 700,
+            "height": 1050,
+            "alt": "潍坊风筝博物馆展厅里的大型风筝",
+            "credit": "Rolfmueller",
+            "license": {
+              "label": "CC BY-SA 3.0",
+              "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Kite_museum_weifang_2010_06_06.jpg"
+          }
         }
       ],
       "landscapes": [
@@ -1550,7 +1766,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "釉在烧成中产生丰富颜色，体现陶瓷工艺与窑炉技术。",
           "sources": [
             "ich"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/410000-specialty-2.jpg",
+            "width": 1050,
+            "height": 855,
+            "alt": "河南禹县钧窑的内收口小碗",
+            "credit": "Daderot",
+            "license": {
+              "label": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Small_bowl_with_inward-curving_rim%2C_Jun_ware%2C_China%2C_Yuxian%2C_Henan%2C_Northern_Song_or_Jin_dynasty%2C_stoneware_with_glaze_-_Asian_Art_Museum_-_San_Francisco%2C_CA_-_DSC07188.jpg"
+          }
         }
       ],
       "customs": [
@@ -1560,7 +1788,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "与少林寺文化相连的传统武术，表演、训练和历史传承需要分开认识。",
           "sources": [
             "ich"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/410000-custom-1.jpg",
+            "width": 1050,
+            "height": 700,
+            "alt": "河南登封少林寺的武术表演",
+            "credit": "Windmemories",
+            "license": {
+              "label": "CC BY-SA 4.0",
+              "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:20241103_Shaolin_Martial_Art_Performance_01.jpg"
+          }
         }
       ],
       "landscapes": [
@@ -1704,7 +1944,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "常称西兰卡普，用织机形成几何与自然题材纹样，也在周边省市流传。",
           "sources": [
             "ich"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/430000-custom-1.jpg",
+            "width": 705,
+            "height": 1050,
+            "alt": "四川博物院藏土家族棉织锦，可观察凤凰与牡丹纹样",
+            "credit": "Daderot",
+            "license": {
+              "label": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Phoenix_in_Peony_Flowers%2C_Tujia_people%2C_China%2C_cotton_brocade_-_Sichuan_Provincial_Museum_-_Chengdu%2C_China_-_DSC04733.jpg"
+          }
         }
       ],
       "landscapes": [
@@ -1766,7 +2018,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "在瓷器上彩绘与烧制，纹饰可联系广州对外贸易历史。",
           "sources": [
             "ich"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/440000-specialty-2.jpg",
+            "width": 1050,
+            "height": 507,
+            "alt": "约 1770 年的广州外销彩瓷大碗",
+            "credit": "原图未署名",
+            "license": {
+              "label": "公有领域",
+              "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Punchkom_from_Canton%2C_ca._1770.jpg"
+          }
         }
       ],
       "customs": [
@@ -1776,7 +2040,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "舞狮结合鼓乐、武术与节庆表演，不同社区有不同传承方式。",
           "sources": [
             "ich"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/440000-custom-1.jpg",
+            "width": 1050,
+            "height": 710,
+            "alt": "佛山的醒狮演出，舞狮者站在高桩上",
+            "credit": "David Chen 东北虎(Manchurian Tiger) 15:54, 13 April 2008 (UTC)",
+            "license": {
+              "label": "CC BY 3.0",
+              "url": "https://creativecommons.org/licenses/by/3.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Lion_dance_in_Foshang.jpg"
+          }
         }
       ],
       "landscapes": [
@@ -1830,7 +2106,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "米制食物配卤水与配料，体现地方饮食加工。",
           "sources": [
             "ich"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/450000-specialty-1.jpg",
+            "width": 1050,
+            "height": 700,
+            "alt": "一碗桂林米粉",
+            "credit": "Popo le Chien",
+            "license": {
+              "label": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Guilin_mifan.jpg"
+          }
         },
         {
           "name": "坭兴陶",
@@ -1920,7 +2208,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "从纤维处理到染色和织绣，呈现多道协作工序。",
           "sources": [
             "ich"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/460000-custom-1.jpg",
+            "width": 1031,
+            "height": 1050,
+            "alt": "黎族传统织造示范，留意织机与经线",
+            "credit": "Zhou Guanhuai",
+            "license": {
+              "label": "CC BY-SA 4.0",
+              "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Traditional_weaveing_of_the_Li_Ethnic_Group.jpg"
+          }
         }
       ],
       "landscapes": [
@@ -1974,7 +2274,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "青菜头经过腌制、压榨等加工成为地方食品。",
           "sources": [
             "cq"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/500000-specialty-1.jpg",
+            "width": 1050,
+            "height": 788,
+            "alt": "装在盘里的涪陵榨菜丝",
+            "credit": "Walter Grassroot",
+            "license": {
+              "label": "CC BY-SA 3.0",
+              "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:%E4%B9%8C%E6%B1%9F_%E6%B6%AA%E9%99%B5%E6%A6%A8%E8%8F%9C.jpg"
+          }
         },
         {
           "name": "荣昌夏布",
@@ -2055,7 +2367,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "多彩丝线织成纹样，是四川有代表性的织锦工艺。",
           "sources": [
             "ich"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/510000-specialty-2.jpg",
+            "width": 1031,
+            "height": 889,
+            "alt": "带有动物与树木纹样的蜀锦实物",
+            "credit": "原图未署名",
+            "license": {
+              "label": "公有领域",
+              "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Sichuan_brocade%2C_animal_and_tree_patterns.jpg"
+          }
         }
       ],
       "customs": [
@@ -2065,7 +2389,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "唱腔、表演和锣鼓共同构成地方戏曲，变脸只是其中一种表演技法。",
           "sources": [
             "ich"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/510000-custom-1.jpg",
+            "width": 1050,
+            "height": 788,
+            "alt": "在成都上演的川剧，可观察演员的服饰和舞台动作",
+            "credit": "Bernt Rostad from Oslo, Norway",
+            "license": {
+              "label": "CC BY 2.0",
+              "url": "https://creativecommons.org/licenses/by/2.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Sichuan_opera_%283772221986%29.jpg"
+          }
         }
       ],
       "landscapes": [
@@ -2128,7 +2464,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "锻制、錾刻与装配形成服饰工艺，式样因社区和用途而异。",
           "sources": [
             "ich"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/520000-specialty-2.jpg",
+            "width": 1050,
+            "height": 700,
+            "alt": "加拿大纺织博物馆藏贵州苗族银饰头冠",
+            "credit": "Daderot",
+            "license": {
+              "label": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Woman%27s_headdress%2C_Miao_people%2C_Guizhou_province%2C_China%2C_mid_20th_century%2C_silver%2C_glass_beads%2C_wire_-_Textile_Museum_of_Canada_-_DSC00845.JPG"
+          }
         }
       ],
       "customs": [
@@ -2201,7 +2549,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "咖啡也是云南的地方农产，可联系山地农业。",
           "sources": [
             "yn"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/530000-specialty-2.jpg",
+            "width": 1049,
+            "height": 1050,
+            "alt": "标注云南产地的烘焙咖啡",
+            "credit": "Bex Walton from London, England",
+            "license": {
+              "label": "CC BY 2.0",
+              "url": "https://creativecommons.org/licenses/by/2.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Django_coffee_from_Yunnan%2C_China.jpg"
+          }
         }
       ],
       "customs": [
@@ -2265,7 +2625,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "青稞可加工成糌粑等食品，适合联系高原农业。",
           "sources": [
             "gi"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/540000-specialty-1.jpg",
+            "width": 1050,
+            "height": 788,
+            "alt": "一碗用炒青稞磨成的糌粑粉",
+            "credit": "Dman081",
+            "license": {
+              "label": "CC BY-SA 4.0",
+              "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:TsampaInABowl.JPG"
+          }
         },
         {
           "name": "藏毯",
@@ -2283,7 +2655,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "歌舞、唱腔、面具与叙事结合，是延续至今的表演传统。",
           "sources": [
             "ich"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/540000-custom-1.jpg",
+            "width": 1050,
+            "height": 703,
+            "alt": "藏戏演出中的两位演员，头饰和服装各有特征",
+            "credit": "Gunther Hagleitner",
+            "license": {
+              "label": "CC BY 2.0",
+              "url": "https://creativecommons.org/licenses/by/2.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Tibetan_Opera_%287285170172%29.jpg"
+          }
         }
       ],
       "landscapes": [
@@ -2346,7 +2730,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "青瓷刻花、印花体现泥料、釉与装饰工艺的配合。",
           "sources": [
             "ich"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/610000-specialty-2.jpg",
+            "width": 1050,
+            "height": 661,
+            "alt": "克利夫兰艺术博物馆藏耀州窑系青釉碗",
+            "credit": "克利夫兰艺术博物馆",
+            "license": {
+              "label": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:China%2C_Jin_dynasty_-_Bowl-_Northern_Celadon_Ware%2C_Yaozhou_type_-_1930.317_-_Cleveland_Museum_of_Art.jpg"
+          }
         }
       ],
       "customs": [
@@ -2501,7 +2897,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "绘画、雕塑、堆绣等形式与地方传习相连，不是单指一种画法。",
           "sources": [
             "ich"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/630000-custom-1.jpg",
+            "width": 1050,
+            "height": 1032,
+            "alt": "青海同仁的唐卡，可观察成幅作品的构图",
+            "credit": "Mario Biondi (writer)",
+            "license": {
+              "label": "CC BY-SA 2.5",
+              "url": "https://creativecommons.org/licenses/by-sa/2.5/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Thangkas.Tongren.JPG"
+          }
         }
       ],
       "landscapes": [
@@ -2555,7 +2963,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "果实可鲜食或干燥加工，是当地有代表性的农产品。",
           "sources": [
             "nx"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/640000-specialty-1.jpg",
+            "width": 1050,
+            "height": 1050,
+            "alt": "干制的宁夏枸杞",
+            "credit": "Fumikas Sagisavas",
+            "license": {
+              "label": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Ningxia_dried_wolfberry.jpg"
+          }
         },
         {
           "name": "盐池滩羊",
@@ -2627,7 +3047,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "葡萄种植与绿洲灌溉、加工贮藏共同构成地方产业。",
           "sources": [
             "gi"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/650000-specialty-1.jpg",
+            "width": 1050,
+            "height": 788,
+            "alt": "吐鲁番摊位上的葡萄干和其他干果",
+            "credit": "Radosław Botev",
+            "license": {
+              "label": "CC BY 3.0",
+              "url": "https://creativecommons.org/licenses/by/3.0/pl/deed.en/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Raisins_and_dried_fruits_sold_in_Turpan.jpg"
+          }
         },
         {
           "name": "和田玉",
@@ -2707,7 +3139,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "糕点把水果馅料与烘焙结合，不同地方和店家的配方有差异。",
           "sources": [
             "tw-food"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/710000-specialty-2.jpg",
+            "width": 1050,
+            "height": 697,
+            "alt": "切开的台湾凤梨酥",
+            "credit": "Ocdp",
+            "license": {
+              "label": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Taiwanese_Pineapple_Cake_001.jpg"
+          }
         }
       ],
       "customs": [
@@ -2717,7 +3161,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "地方元宵节庆以天灯表达祝愿，这里观察其文化含义与社区传承。",
           "sources": [
             "tw-fair"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/710000-custom-1.jpg",
+            "width": 1050,
+            "height": 700,
+            "alt": "台湾平溪天灯节放灯现场",
+            "credit": "Jirka Matousek",
+            "license": {
+              "label": "CC BY 2.0",
+              "url": "https://creativecommons.org/licenses/by/2.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Pingxi_Sky_Lantern_Festival_2014_in_Taiwan.jpg"
+          }
         }
       ],
       "landscapes": [
@@ -2779,7 +3235,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "茶与奶的调配形成地方饮食习惯，不是香港独有的全部饮茶方式。",
           "sources": [
             "hk-food"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/810000-specialty-2.jpg",
+            "width": 1050,
+            "height": 700,
+            "alt": "香港茶餐厅的一杯港式奶茶",
+            "credit": "City Foodsters",
+            "license": {
+              "label": "CC BY 2.0",
+              "url": "https://creativecommons.org/licenses/by/2.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Hong_Kong-style_milk_tea.jpg"
+          }
         }
       ],
       "customs": [
@@ -2789,7 +3257,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "中秋期间的舞火龙体现社区协作与地方节庆传统。",
           "sources": [
             "hk-fair"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/810000-custom-1.jpg",
+            "width": 1050,
+            "height": 1050,
+            "alt": "香港大坑舞火龙现场，可观察龙身点燃的线香",
+            "credit": "Gracetyy",
+            "license": {
+              "label": "CC BY-SA 4.0",
+              "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Tai_Hang_Fire_Dragon_Dance_during_the_Mid-Autumn_Festival_in_Hong_Kong%2C_Sep_2024.jpg"
+          }
         }
       ],
       "landscapes": [
@@ -2843,7 +3323,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "以模具压制并烘焙的地方饼食，配料并不只由名字决定。",
           "sources": [
             "mo-food"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/820000-specialty-1.jpg",
+            "width": 1050,
+            "height": 788,
+            "alt": "澳门饼家摆出的杏仁饼",
+            "credit": "Yumeto",
+            "license": {
+              "label": "CC BY-SA 4.0",
+              "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:20260806_Almond_biscuits_at_Pastelaria_St._Paulo.jpg"
+          }
         },
         {
           "name": "葡式蛋挞",
@@ -2851,7 +3343,19 @@ window.GM_PROVINCE_CULTURE = {
           "detail": "烘焙食品体现本地与葡萄牙饮食交流，也有持续发展的地方做法。",
           "sources": [
             "mo-food"
-          ]
+          ],
+          "photo": {
+            "file": "assets/province/culture/820000-specialty-2.jpg",
+            "width": 787,
+            "height": 1050,
+            "alt": "澳门葡式蛋挞",
+            "credit": "Pauloleong2002",
+            "license": {
+              "label": "CC BY-SA 4.0",
+              "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            "page": "https://commons.wikimedia.org/wiki/File:Portuguese_egg_tart_in_Macau.jpg"
+          }
         }
       ],
       "customs": [

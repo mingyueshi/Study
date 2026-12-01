@@ -58,15 +58,27 @@
     $('culture-center').innerHTML = `<circle cx="${x}" cy="${y}" r="7" fill="#a44020" stroke="white" stroke-width="2"/><text x="${x}" y="${y-15}" text-anchor="middle" class="culture-map-label">${esc(center(selected).name)}</text>`;
     $('culture-map-selected').textContent = display(selected) + ' · ' + cultures.get(selected.adcode).shortNames.join('／');
   }
+  function renderItemPhoto(photo) {
+    const href = esc(new URL(photo.file, assetBase).href);
+    const alt = esc(photo.alt);
+    const size = photo.width && photo.height ? ' width="' + esc(photo.width) + '" height="' + esc(photo.height) + '"' : '';
+    const license = photo.license
+      ? ' · <a target="_blank" rel="noopener noreferrer" href="' + esc(photo.license.url) + '">' + esc(photo.license.label) + '</a> · 缩放压缩'
+      : '';
+    return '<figure class="culture-item-figure">' +
+      '<a class="culture-item-image-link" target="_blank" rel="noopener" href="' + href + '" aria-label="在新标签打开大图：' + alt + '">' +
+      '<img class="culture-item-photo" src="' + href + '" alt="' + alt + '"' + size + ' loading="lazy" decoding="async"></a>' +
+      '<figcaption class="culture-photo-credit">' + (photo.license ? '<span>' + alt + '</span>' : '') +
+      esc(photo.credit) + license + ' · <a target="_blank" rel="noopener noreferrer" href="' + esc(photo.page) + '">图源 ↗</a></figcaption></figure>';
+  }
   function renderProfile() {
     const p = selected, c = cultures.get(p.adcode), cap = center(p);
     document.title = display(p) + ' · 中国省份文化 · 乐学堂';
     const referenceIds = [...new Set(['admin','short',...['specialties','customs','landscapes'].flatMap(k=>c[k].flatMap(item=>item.sources))])];
     const sections = [['specialties','物产与手艺','🌾'],['customs','民俗与传统技艺','🥁'],['landscapes','代表景观','🏞️']].map(([key,title,icon]) =>
       '<section class="culture-section culture-section--' + key + '"><h3><span aria-hidden="true">' + icon + '</span> ' + title + '</h3><div class="culture-item-grid">' + c[key].map(item => '<div class="culture-item">' +
-        (item.photo ? '<img class="culture-item-photo" src="' + esc(new URL(item.photo.file, assetBase).href) + '" alt="' + esc(item.photo.alt) + '" loading="lazy" decoding="async">' : '') +
-        '<h4>' + esc(item.name) + '</h4><p class="culture-place">' + esc(item.location) + '</p><p>' + esc(item.detail) + '</p>' +
-        (item.photo && key === 'landscapes' ? '<p class="culture-photo-credit">' + esc(item.photo.credit) + ' · <a target="_blank" rel="noopener noreferrer" href="' + esc(item.photo.page) + '">图源 ↗</a></p>' : '') + '</div>').join('') + '</div></section>').join('');
+        '<div class="culture-item-copy"><h4>' + esc(item.name) + '</h4><p class="culture-place">' + esc(item.location) + '</p><p>' + esc(item.detail) + '</p></div>' +
+        (item.photo ? renderItemPhoto(item.photo) : '') + '</div>').join('') + '</div></section>').join('');
     const photo = c.photo ? '<figure class="culture-photo"><img src="' + esc(new URL(c.photo.file, assetBase).href) + '" alt="' + esc(c.photo.alt) + '" loading="lazy" decoding="async"><figcaption>' + esc(c.photo.alt) + ' · ' + esc(c.photo.credit) + ' · <a target="_blank" rel="noopener noreferrer" href="' + esc(c.photo.page) + '">图源 ↗</a></figcaption></figure>' : '';
     $('culture-profile').innerHTML = '<header class="culture-profile-head"><p class="culture-kicker">' + esc(p.type) + ' · 文化档案</p><h2>' + esc(p.name) + '</h2><dl><div><dt>简称／常用别称</dt><dd>' + esc(c.shortNames.join('／')) + '</dd></div><div><dt>' + cap.label + '</dt><dd>' + esc(cap.name) + '</dd></div></dl>' +
       (['直辖市','特别行政区'].includes(p.type) ? '<p class="culture-center-note">' + esc(p.type) + '不设省会，这里用本身名称作行政区中心识记。</p>' : '') +

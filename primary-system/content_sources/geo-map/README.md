@@ -253,6 +253,8 @@ node --test scripts/test_world_3d.cjs
 
 `province-culture.js` 渲染与筛选，`province-culture.css` 控制界限、字号与宽屏布局。底图、南海小图复用 `china-geo.js` 与 `shared.js`，行政区中心参考点复用 `map-discovery-data.js`。省会／首府读原字段，直辖市和特别行政区不设省会，显示本身名称作为识记参考。`?adcode=` 指定档案，`q` 与 `type` 可组合筛选；无效省码提示后展示北京。换省份使用浏览器历史，过滤只更新当前历史项，刷新和前后退保留当前状态。无本机学习存档或数据库写入。原省域站仍为自然地理正文主出处。
 
+68 张景观照片存放在 `assets/province/`，首张同时用于省级档案封面。42 张物产、手艺与民俗照片覆盖 28 个省级行政区，存放在 `assets/province/culture/`。这些条目在原有 `photo` 中记录对应的实际画面、署名、图源文件页、许可及本地宽高。照片等比缩小和压缩为 JPEG，物产与民俗预览保留完整画幅。所有条目照片均可打开本地大图，来源和许可原文需联网。
+
 中国平面地图点选任一省级行政区时，从同一份文化数据读取简称、特产及一句民俗，并可打开该省的完整档案。
 
 新增字段先由 `node content_sources/test/test-province-culture.js` 校验 34 省码、简称兼容、五类资料、地图位置和来源引用，再运行 `node content_sources/test/test-geo-map.js`、`make study-topics-data`、`make test-frontend` 与 `.venv/bin/python manage.py test catalog.test_study_topics`。外部资料由读者主动打开，阅读正文和地图无需联网。
