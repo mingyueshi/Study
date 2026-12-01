@@ -1,0 +1,23 @@
+<section id="migration-timeline" class="origins-panel origins-migration-timeline" aria-labelledby="migration-timeline-heading">
+  <header class="origins-migration-heading">
+    <h2 id="migration-timeline-heading">智人何时到达各地？</h2>
+    <a class="origins-source-link" href="#migration-atlas">对照年代地图 ↓</a>
+  </header>
+  <p>从非洲的早期智人化石读到南美洲的脚印。每个年代对应一处代表证据或一次扩散时段。</p>
+  <ol class="origins-migration-steps" role="list">
+    {% for row in migration_timeline %}
+    <li class="origins-migration-step{% if not row.marker %} origins-migration-context{% endif %}">
+      <div class="origins-migration-date">{{ row.date }}</div>
+      <div class="origins-migration-evidence">
+        <h3>{{ row.title }}</h3>
+        <p>{{ row.evidence }}</p>
+        <div class="origins-migration-links">
+          <a class="origins-source-link" data-migration-jump href="?year={{ row.years_ago }}&amp;region={{ row.region }}{% if row.marker %}&amp;marker={{ row.marker }}{% endif %}#migration-atlas" aria-label="{% if row.marker %}在地图上看{{ row.title }}{% else %}在地图上看扩散示意{% endif %}">{% if row.marker %}在地图上看{% else %}看扩散示意{% endif %} ↓</a>
+          <a class="origins-source-link" href="#source-{{ row.source }}" aria-label="{{ row.title }}的证据出处">证据出处 ↓</a>
+        </div>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="origins-note origins-migration-note">遗址年代说明当时已经有智人活动，更早的到达时间还有待新发现。不同遗存可能来自不同批次，时间轴的间距只表示先后。</p>
+</section>

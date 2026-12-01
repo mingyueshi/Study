@@ -163,7 +163,7 @@ body:has(.origins) {
   background: var(--origins-cream); box-shadow: inset 3px 0 var(--origins-brown);
 }
 .origins-directory-link { width: fit-content; padding-inline: 2px; }
-.origins-directory-link + :is(.origins-panel, .origins-figure, .origins-atlas-entry) { margin-top: 6px; }
+.origins-directory-link + :is(.origins-panel, .origins-figure, .origins-migration-entries) { margin-top: 6px; }
 .origins-article :is(#atlas-era-heading, #origins-sites-heading, [id^="origins-"]) { scroll-margin-top: 20px; }
 
 .origins-article { min-width: 0; }
@@ -434,13 +434,69 @@ body:has(.origins) {
 }
 
 /* 迁徙地图与地区证据卡：地图和下方资料共同阅读，无独立导航侧栏。 */
-.origins-atlas-entry { display: flex; align-items: center; gap: 20px; margin-top: 22px; padding: 22px 28px; border: 2px solid #5e9c92; border-radius: 20px; background: #e7f6ed; color: #234e48; }
-.origins-atlas-entry > span:first-child { font-size: 42px; }
-.origins-atlas-entry > span:last-child { margin-left: auto; font-size: 30px; }
+.origins-migration-entries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.origins-atlas-entry { display: flex; align-items: center; gap: 16px; padding: 18px 22px; border: 1px solid #92bfb4; border-radius: 14px; background: #e7f6ed; color: #234e48; }
+.origins-atlas-entry:first-child { border-color: #caa979; background: var(--origins-cream); color: var(--origins-brown); }
+.origins-entry-arrow { margin-inline-start: auto; font-size: 25px; }
 .origins-atlas-entry strong, .origins-atlas-entry small { display: block; }
-.origins-atlas-entry strong { font-size: clamp(22px, 2vw, 30px); }
-.origins-atlas-entry small { margin-top: 5px; font-size: 17px; }
+.origins-atlas-entry strong { font-size: clamp(19px, 2vw, 25px); }
+.origins-atlas-entry small { margin-top: 4px; font-size: 16px; }
 .origins-atlas-entry:hover { background: #d7f0e2; }
+.origins-atlas-entry:first-child:hover { background: #faedce; }
+
+#migration-timeline, #migration-atlas, #atlas-map { scroll-margin-top: 20px; }
+.origins-migration-heading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+.origins-migration-heading h2 { margin-bottom: 0; }
+.origins-migration-timeline > p { line-height: 1.7; }
+.origins-migration-steps {
+  --migration-date-width: clamp(165px, 19vw, 230px);
+  --migration-rail: 25px;
+  margin: 24px 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.origins-migration-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--migration-date-width) minmax(0, 1fr);
+  gap: 0 var(--migration-rail);
+}
+.origins-migration-step::before {
+  position: absolute;
+  inset: 0 auto 0 var(--migration-date-width);
+  border-inline-start: 1px solid var(--origins-line);
+  content: "";
+}
+.origins-migration-step:first-child::before { top: 23px; }
+.origins-migration-step:last-child::before { bottom: auto; height: 23px; }
+.origins-migration-step::after {
+  position: absolute;
+  top: 18px;
+  left: calc(var(--migration-date-width) - 5px);
+  width: 11px;
+  height: 11px;
+  border: 2px solid #386d57;
+  border-radius: 50%;
+  background: #386d57;
+  content: "";
+}
+.origins-migration-context::after { border-color: var(--origins-brown); background: var(--origins-white); }
+.origins-migration-date {
+  padding: 10px 12px 12px 0;
+  color: var(--origins-brown);
+  font-size: clamp(17px, 1.55vw, 21px);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.origins-migration-evidence { padding: 9px 0 16px; border-bottom: 1px solid var(--origins-line); }
+.origins-migration-step:last-child .origins-migration-evidence { border-bottom: 0; }
+.origins-migration-evidence h3 { margin: 0; font-size: 21px; line-height: 1.45; }
+.origins-migration-evidence p { margin: 4px 0 7px; color: var(--origins-muted); font-size: 17px; line-height: 1.65; }
+.origins-migration-links { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 21px; }
+.origins-migration-links a { padding-block: 4px; }
+.origins-migration-timeline a[data-migration-jump] { color: #285f52; }
+.origins-migration-note { padding: 10px 14px; border-radius: 8px; background: var(--origins-cream); }
 .origins-atlas { scroll-margin-top: 26px; }
 .origins-atlas h2 { font-size: clamp(28px, 2.6vw, 38px); }
 .origins-atlas p, .origins-population p { max-width: 80em; line-height: 1.85; }
@@ -575,9 +631,13 @@ body:has(.origins) {
   #atlas-routes .origins-route-arriving { animation: none; }
 }
 @media (max-width: 630px) {
+  .origins-migration-entries { grid-template-columns: 1fr; }
   .origins-atlas-entry { padding: 18px; gap: 12px; }
-  .origins-atlas-entry > span:first-child { font-size: 30px; }
   .origins-atlas-entry small { font-size: 15px; }
+  .origins-migration-steps { --migration-date-width: 5px; --migration-rail: 18px; }
+  .origins-migration-step { grid-template-columns: minmax(0, 1fr); padding-inline-start: calc(var(--migration-date-width) + var(--migration-rail)); }
+  .origins-migration-date { padding: 11px 0 2px; }
+  .origins-migration-evidence { padding-top: 0; }
   .origins-region-record h3 span { display: block; margin: 5px 0 0; font-size: 20px; }
   .origins-population { padding: 16px; }
 }

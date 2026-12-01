@@ -19,9 +19,14 @@
 {% endblock %}
 {% block origins_content %}
 <a class="origins-directory-link" href="#origins-route-heading">查看考察路线 ↗</a>
-<a class="origins-atlas-entry" href="{% url 'human-origins-station' 'migration' %}#migration-atlas">
-    <span aria-hidden="true">🌍</span>
-    <span><strong>打开智人迁徙年代地图</strong><small>约 30 万年前 → 今天 · 8 个地区 · 看当地古人类何时出现、何时消失</small></span>
-    <span aria-hidden="true">→</span>
+<div class="origins-migration-entries">
+  <a class="origins-atlas-entry" href="{% url 'human-origins-station' 'migration' %}#migration-timeline">
+    <span><strong>智人迁徙时间轴</strong><small>按年代看智人何时到达各地</small></span>
+    <span class="origins-entry-arrow" aria-hidden="true">→</span>
   </a>
+  <a class="origins-atlas-entry" href="{% url 'human-origins-station' 'migration' %}#migration-atlas">
+    <span><strong>智人迁徙年代地图</strong><small>按年代播放地图，观察各地的古人类</small></span>
+    <span class="origins-entry-arrow" aria-hidden="true">→</span>
+  </a>
+</div>
 {% endblock %}

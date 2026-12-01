@@ -36,6 +36,7 @@ def detail(request, slug):
         china_pins = [{**pin, 'records': [site_lookup[key] for key in pin['sites']]}
                       for pin in station['map_pins']]
     atlas_groups = []
+    migration_timeline = []
     comparison_groups = []
     if station.get('comparison'):
         for index, card in enumerate(station['comparison']['cards']):
@@ -57,6 +58,25 @@ def detail(request, slug):
                 marker['site_anchor'] = site_anchors[marker['site']]
         for region in atlas['regions']:
             region['people'] = [groups[key] for key in region['groups']]
+        sapiens_markers = {
+            marker['region']: marker for marker in atlas['map_markers'] if marker['group'] == 'sapiens'
+        }
+        for region in atlas['regions']:
+            marker = sapiens_markers[region['id']]
+            migration_timeline.append({
+                'title': region['label'], 'date': region['date_short'],
+                'years_ago': region['years_ago'], 'region': region['id'],
+                'evidence': region['evidence'], 'source': marker['source'], 'marker': marker['id'],
+            })
+        for step in atlas['steps']:
+            if timeline_context := step.get('timeline_context'):
+                event = next(event for event in step['events'] if event['group'] == 'sapiens')
+                migration_timeline.append({
+                    'title': timeline_context['title'], 'date': timeline_context['date_short'],
+                    'years_ago': step['years_ago'], 'region': step['focus_region'],
+                    'evidence': event['text'], 'source': event['source'],
+                })
+        migration_timeline.sort(key=lambda row: row['years_ago'], reverse=True)
         for group in atlas['groups']:
             # 在共同的近 40 万年刻度上裁切更早的记录，不改变正文年代。
             start = (400000 - min(group['oldest'], 400000)) / 4000
@@ -69,6 +89,7 @@ def detail(request, slug):
         'previous': stations[position - 1] if position else None,
         'following': stations[position + 1] if position + 1 < len(stations) else None,
         'atlas_groups': atlas_groups,
+        'migration_timeline': migration_timeline,
         'comparison_groups': comparison_groups,
         'reading_clues': reading_clues,
         'china_pins': china_pins,

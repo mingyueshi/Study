@@ -368,6 +368,22 @@
     event.preventDefault();
     selectMarker(label.dataset.mapMarker);
   }));
+  document.getElementById('migration-timeline').addEventListener('click', event => {
+    const link = event.target.closest('[data-migration-jump]');
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    try {
+      window.history.pushState(null, '', link.href);
+    } catch {
+      return;
+    }
+    event.preventDefault();
+    pause();
+    readLocation();
+    render(false);
+    mapViewport.focus({preventScroll: true});
+    mapViewport.scrollIntoView({block: 'start', behavior: 'instant'});
+  });
   window.addEventListener('popstate', () => { pause(); readLocation(); render(false); });
   window.addEventListener('hashchange', () => {
     pause();

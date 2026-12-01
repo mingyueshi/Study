@@ -11,6 +11,7 @@
 {% block origins_content %}
 <a class="origins-directory-link" href="#origins-page-directory">查看本页目录 ↗</a>
       {% if station.atlas %}
+        {% include 'humanorigins/_migration_timeline.html' %}
         {% include 'humanorigins/_atlas.html' %}
         <details class="origins-panel origins-old-map">
           <summary>再比一比：更早的直立人迁徙</summary>

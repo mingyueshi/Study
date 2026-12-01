@@ -171,6 +171,7 @@ class OriginsContentTests(SimpleTestCase):
         self.assertEqual(len(regions), len(atlas['regions']))
         groups = {group['id']: group for group in atlas['groups']}
         self.assertEqual(len(groups), len(atlas['groups']))
+        context_steps = []
         for step in steps:
             self.assertIn(step['focus_region'], regions)
             self.assertGreaterEqual(len(step['events']), 1)
@@ -178,6 +179,11 @@ class OriginsContentTests(SimpleTestCase):
                 self.assert_text_fields(event, 'text')
                 self.assertIn(event['group'], groups)
                 self.assertIn(event['source'], range(1, len(station['sources']) + 1))
+            if 'timeline_context' in step:
+                context_steps.append(step)
+                self.assert_text_fields(step['timeline_context'], 'title', 'date_short')
+                self.assertEqual(sum(event['group'] == 'sapiens' for event in step['events']), 1)
+        self.assertEqual([step['years_ago'] for step in context_steps], [60000])
         playback = atlas['playback']
         for field in ('play', 'pause', 'resume', 'replay', 'ready', 'playing', 'paused', 'ended',
                       'before', 'known', 'last', 'unknown', 'extinct', 'living', 'note'):
@@ -231,11 +237,12 @@ class OriginsContentTests(SimpleTestCase):
             if marker['group'] == 'sapiens':
                 region = regions[marker['region']]
                 self.assertEqual(marker['oldest'], region['years_ago'])
+                self.assertIn(marker['source'], region['sources'])
                 self.assertEqual(marker['youngest'], 0)
                 self.assertEqual(marker['status'], 'living')
                 self.assertEqual((marker['x'], marker['y']), (region['x'], region['y']))
         self.assertEqual({marker['group'] for marker in markers}, set(groups))
-        self.assertEqual({marker['region'] for marker in markers if marker['group'] == 'sapiens'}, set(regions))
+        self.assertCountEqual([marker['region'] for marker in markers if marker['group'] == 'sapiens'], regions.keys())
         self.assert_text_fields(atlas['map_key'], 'note', 'known', 'last', 'unknown', 'extinct',
                                 'living', 'uncertain_heading', 'none_uncertain', 'unknown_today',
                                 'selected', 'back_to_map', 'minimum_age', 'site_link', 'family_link')
@@ -316,7 +323,24 @@ class OriginsPageTests(SimpleTestCase):
             self.assertContains(response, region['evidence'])
         for group in station['atlas']['groups']:
             self.assertContains(response, group['ending'])
-        self.assertContains(self.client.get(reverse('human-origins')), 'migration/#migration-atlas')
+        homepage = self.client.get(reverse('human-origins'))
+        self.assertContains(homepage, 'migration/#migration-atlas')
+        self.assertContains(homepage, 'migration/#migration-timeline')
+
+    def test_migration_timeline_orders_evidence_and_links_to_atlas(self):
+        response = self.client.get(reverse('human-origins-station', args=['migration']))
+        self.assertContains(response, 'id="migration-timeline"', count=1)
+        self.assertContains(response, 'data-migration-jump', count=9)
+        rows = response.context['migration_timeline']
+        self.assertEqual([row['years_ago'] for row in rows],
+                         [300000, 100000, 70000, 60000, 50000, 45000, 40000, 23000, 15000])
+        self.assertContains(response, '约 8.6 万至 6.8 万年前')
+        self.assertContains(response, '约 2.3 万至 2.1 万年前')
+        for row in rows:
+            link = f'?year={row["years_ago"]}&amp;region={row["region"]}'
+            if 'marker' in row:
+                link += f'&amp;marker={row["marker"]}'
+            self.assertContains(response, f'href="{link}#migration-atlas"')
 
     def test_comparison_photos_resources_and_map_feedback(self):
         family = self.client.get(reverse('human-origins-station', args=['family-tree']))
