@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "fc7cf3dd123129dceb81c97a095a6b330e85ec75",
+      "date": "2026-12-02",
+      "title": "将后台品牌名称简化为乐学堂"
+    },
+    {
       "revision": "36786c477f8ddf3a3a80869a970b900c28e2abaf",
       "date": "2026-12-02",
       "title": "启用乐学堂新版后台登录页并配上山河立体书图"
