@@ -31,6 +31,7 @@ def index(request):
         return render(request, 'grammar/index.html', {
             **context,
             'topic_directory': nav['directory'],
+            'word_classes': nav['word_classes'],
             'first_chapter': reference[0],
         })
 

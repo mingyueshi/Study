@@ -19,6 +19,8 @@
 .grammar-hub-heading p, .grammar-reference-heading p, .grammar-section-heading p { margin: 0; color: var(--muted); }
 .grammar-hub-heading p { font-size: 1.12em; }
 .grammar-topic-section h2, .grammar-section-heading h2 { margin: 0 0 .4rem; font-size: 1.32em; }
+.grammar-hub-links { display: flex; flex-wrap: wrap; gap: .4rem; }
+.grammar-hub-links .button { min-height: 44px; padding: .4rem .72rem; font-size: .92em; }
 
 .grammar-topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .68rem; }
 .grammar-topic-card {
@@ -125,6 +127,19 @@
 .grammar-table { width: 100%; border-collapse: collapse; font-size: .94em; }
 .grammar-table th, .grammar-table td { padding: .34rem .48rem; border: 1px solid var(--line); text-align: start; }
 .grammar-table th { background: var(--soft); }
+.grammar-word-classes { margin-top: 1.55rem; scroll-margin-top: 1rem; }
+.grammar-word-class-wrap { margin-top: .55rem; border: 1px solid var(--line); border-radius: .72rem; background: var(--white); }
+.grammar-word-class-table { table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+.grammar-word-class-table :is(th, td) { padding: .45rem .72rem; border: 0; vertical-align: top; }
+.grammar-word-class-table thead th:first-child { width: 46%; border-start-start-radius: .68rem; }
+.grammar-word-class-table thead th:last-child { width: 7.8em; border-start-end-radius: .68rem; }
+.grammar-word-class-table tbody th { background: transparent; }
+.grammar-word-class-table tbody :is(th, td) { border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.grammar-word-class-name { color: var(--muted); font-size: .9em; font-weight: 500; }
+.grammar-word-class-table small { display: block; margin-top: .08rem; color: var(--muted); font-size: .86em; font-weight: 400; line-height: 1.55; }
+.grammar-word-class-example { font-weight: 640; }
+.grammar-word-class-table abbr { display: inline-block; padding: .03rem .33rem; border-radius: .3rem; background: var(--soft); color: var(--green-dark); font-weight: 720; text-decoration: none; }
+.grammar-word-class-note { margin: .45rem 0 0; color: var(--muted); font-size: .88em; line-height: 1.65; }
 .grammar-example { margin-top: .47rem; padding: 0 .5rem; border: 1px solid var(--line); border-radius: .42rem; }
 .grammar-example > summary { padding-block: .34rem; font-weight: 650; }
 .grammar-example-body { padding-bottom: .52rem; }
@@ -160,8 +175,13 @@
   .grammar-topic-grid, .grammar-review-grid { grid-template-columns: minmax(0, 1fr); }
   .grammar-topic-preview { min-height: 3.25rem; }
   .grammar-topic-preview img { flex-basis: 38px; width: 38px; height: 38px; }
+  .grammar-word-class-table { font-size: .9em; }
+  .grammar-word-class-table :is(th, td) { padding: .4rem .36rem; }
+  .grammar-word-class-table thead th:last-child { width: 5em; }
+  .grammar-word-class-name { display: block; }
 }
 @media print {
   .grammar-reference-nav, .grammar-rule-body .say-chip, .grammar-reference-heading nav { display: none !important; }
   .grammar-topic-card, .grammar-rule, .grammar-review-item { break-inside: avoid; }
+  .grammar-word-class-table tr { break-inside: avoid; }
 }

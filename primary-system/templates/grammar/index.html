@@ -9,7 +9,10 @@
     <h1>英语语法</h1>
     <p>选一个主题，进专题和孩子一起听、说、动手练。</p>
   </div>
-  <a class="button small ghost" href="#grammar-reference-index">查规则或复习 <span aria-hidden="true">↓</span></a>
+  <div class="grammar-hub-links">
+    <a class="button small ghost" href="#grammar-word-classes">看词类速查 <span aria-hidden="true">↓</span></a>
+    <a class="button small ghost" href="#grammar-reference-index">查规则或复习 <span aria-hidden="true">↓</span></a>
+  </div>
 </header>
 
 <section class="grammar-topic-section" aria-labelledby="grammar-topic-heading">
@@ -29,6 +32,29 @@
       </a>
     {% endfor %}
   </div>
+</section>
+
+<section class="grammar-word-classes" id="grammar-word-classes" aria-labelledby="grammar-word-classes-heading">
+  <div class="grammar-section-heading">
+    <div><h2 id="grammar-word-classes-heading">英语词类速查</h2><p>看看每类词在句子里做什么，再认一认词典里的缩写。</p></div>
+  </div>
+  <div class="grammar-word-class-wrap">
+    <table class="grammar-table grammar-word-class-table" aria-labelledby="grammar-word-classes-heading">
+      <thead>
+        <tr><th scope="col">词类与作用</th><th scope="col">例子</th><th scope="col">常用标记</th></tr>
+      </thead>
+      <tbody>
+        {% for row in word_classes %}
+          <tr>
+            <th scope="row"><strong>{{ row.title }}</strong> <span class="grammar-word-class-name" lang="en">{{ row.english }}</span><small>{{ row.role }}</small></th>
+            <td><span class="grammar-word-class-example" lang="en">{{ row.example }}</span><small>{{ row.meaning }}</small></td>
+            <td><abbr title="{{ row.english }}" lang="en">{{ row.marker }}</abbr></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="grammar-word-class-note">不同词典可能写全称或省略缩写里的句点。同一个词也可以有不同词性。<span lang="en">some water</span> 里的 <span lang="en">water</span> 是名词（水），<span lang="en">water the flowers</span> 里的 <span lang="en">water</span> 是动词（浇水）。</p>
 </section>
 
 <section class="grammar-reference-index" id="grammar-reference-index" aria-labelledby="grammar-reference-heading">

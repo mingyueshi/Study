@@ -31,6 +31,19 @@
       "sample": "foot · feet"
     }
   ],
+  "word_classes": [
+    {"title": "名词", "english": "noun", "marker": "n.", "role": "给人、地点、事物或想法命名。", "example": "book · water · Beijing", "meaning": "书 · 水 · 北京"},
+    {"title": "动词", "english": "verb", "marker": "v.", "role": "表示动作或状态。", "example": "run · eat · know", "meaning": "跑 · 吃 · 知道"},
+    {"title": "形容词", "english": "adjective", "marker": "adj.", "role": "说明人或事物是什么样的。", "example": "red · tall · happy", "meaning": "红色的 · 高的 · 快乐的"},
+    {"title": "副词", "english": "adverb", "marker": "adv.", "role": "常说明动作怎么做，或表示程度、时间等。", "example": "quickly · very · often", "meaning": "迅速地 · 非常 · 经常"},
+    {"title": "代词", "english": "pronoun", "marker": "pron.", "role": "指代人或事物，常用来避免重复。", "example": "I · she · them", "meaning": "我 · 她 · 他们（宾格）"},
+    {"title": "限定词", "english": "determiner", "marker": "det.", "role": "放在名词前，说明指哪个、是谁的或有多少。", "example": "this · my · some", "meaning": "这个 · 我的 · 一些"},
+    {"title": "冠词", "english": "article", "marker": "art.", "role": "限定词的一种，说明是否指特定的人或事物。", "example": "a pen · an egg · the sun", "meaning": "一支笔 · 一个鸡蛋 · 太阳"},
+    {"title": "数词", "english": "numeral", "marker": "num.", "role": "基数词表示数量，序数词表示顺序。", "example": "two · ten · first", "meaning": "二 · 十 · 第一"},
+    {"title": "介词", "english": "preposition", "marker": "prep.", "role": "和后面的词一起表示位置、时间等关系。", "example": "in · under · after", "meaning": "在……里 · 在……下 · 在……后"},
+    {"title": "连词", "english": "conjunction", "marker": "conj.", "role": "连接词、短语或分句。", "example": "and · but · because", "meaning": "和 · 但是 · 因为"},
+    {"title": "感叹词", "english": "interjection", "marker": "interj.", "role": "表示惊讶、疼痛等当下的反应。", "example": "Wow! · Ouch!", "meaning": "哇！ · 哎哟！"}
+  ],
   "chapters": {
     "basics": {
       "topics": [],

@@ -12,6 +12,10 @@ class GrammarNavigationTests(TestCase):
         response = self.client.get(reverse('grammar'))
         self.assertContains(response, '专题学习')
         self.assertContains(response, '语法速查')
+        self.assertContains(response, 'id="grammar-word-classes"', count=1)
+        self.assertContains(response, 'href="#grammar-word-classes"', count=1)
+        for marker in ('n.', 'v.', 'adj.', 'adv.', 'pron.', 'det.', 'art.', 'num.', 'prep.', 'conj.', 'interj.'):
+            self.assertContains(response, f'lang="en">{marker}</abbr>', count=1)
         self.assertNotContains(response, 'class="grammar-rule"')
         self.assertNotContains(response, 'data-grammar-quiz')
         for topic in navigation.load_navigation()['directory']:
@@ -74,4 +78,18 @@ class GrammarNavigationTests(TestCase):
         data['chapters']['nouns']['topics'].pop()
         data['transferred_lessons']['unknown'] = []
         with self.assertRaisesMessage(ImproperlyConfigured, '知识点 ID 或内容无效'):
+            navigation.prepare_navigation(data, chapter_ids, lesson_ids)
+
+    def test_word_class_rows_require_examples_and_unique_markers(self):
+        grammar = catalog.load_grammar()
+        chapter_ids = {chapter['id'] for chapter in grammar['chapters']}
+        lesson_ids = {lesson['id'] for lesson in grammar['lessons']}
+        data = json.loads(navigation.LINKS_PATH.read_text(encoding='utf-8'))
+        rows = data['word_classes']
+        example = rows[0].pop('example')
+        with self.assertRaisesMessage(ImproperlyConfigured, '词类速查缺名称、标记、作用或例子'):
+            navigation.prepare_navigation(data, chapter_ids, lesson_ids)
+        rows[0]['example'] = example
+        rows[1]['marker'] = rows[0]['marker']
+        with self.assertRaisesMessage(ImproperlyConfigured, '词类标记重复'):
             navigation.prepare_navigation(data, chapter_ids, lesson_ids)

@@ -36,6 +36,8 @@ manage.py test grammar               # 契约测试
 
 `content_sources/grammar/topic-links.json` 维护语法首页的专题入口、每章的关联专题和速查说明。每个专题使用它的完整首页。已转到专题学习的知识点在 `transferred_lessons` 登记，可附上补充笔记，空数组表示只在本章巩固题中保留原锚点。其他知识点从课程生成物读取速查讲解。更新导航直接运行 `.venv/bin/python manage.py test grammar` 核对专题入口、章节和保留的练习。
 
+首页的 `word_classes` 也由 `topic-links.json` 直接读取，包含中文词类、英文全称、常用标记、作用和中英例子。加载时检查字段与标记唯一性。词类用法及缩写对照见 [Cambridge English Grammar Today](https://dictionary.cambridge.org/grammar/british-grammar/word-classes-and-phrase-classes)、[Collins English Dictionary](https://blog.collinsdictionary.com/guide-to-abbreviations-collins-english-dictionary/) 和 [Collins COBUILD](https://blog.collinsdictionary.com/guide-to-abbreviations-cobuild/)。
+
 ## 修订流程
 
 1. 改 `content_sources/grammar/knowledge-*.js`（或补新章节数据文件并在脚本里接入）

@@ -1,4 +1,4 @@
-"""语法总览、整章专题入口与速查笔记。"""
+"""语法总览、词类速查、整章专题入口与速查笔记。"""
 import json
 from functools import lru_cache
 from pathlib import Path
@@ -23,7 +23,7 @@ def _text(value):
 
 
 def prepare_navigation(data, chapter_ids, lesson_ids):
-    _require(isinstance(data, dict), '文件应包含专题、章节和补充笔记')
+    _require(isinstance(data, dict), '文件应包含专题、词类、章节和补充笔记')
     entries = {entry['route']: entry for entry in SPECIAL_ENTRIES if entry['area'] == 'english'}
     topics = data.get('topics')
     _require(isinstance(topics, list) and topics and all(
@@ -38,6 +38,13 @@ def prepare_navigation(data, chapter_ids, lesson_ids):
         directory[route] = {
             **topic, 'name': entry['name'], 'icon': entry['icon'], 'blurb': entry['blurb'], 'url': reverse(route),
         }
+
+    word_classes = data.get('word_classes')
+    fields = ('title', 'english', 'marker', 'role', 'example', 'meaning')
+    _require(isinstance(word_classes, list) and word_classes and all(
+        isinstance(row, dict) and all(_text(row.get(field)) for field in fields) for row in word_classes
+    ), '词类速查缺名称、标记、作用或例子')
+    _require(len({row['marker'] for row in word_classes}) == len(word_classes), '词类标记重复')
 
     chapters = data.get('chapters')
     _require(isinstance(chapters, dict) and set(chapters) == chapter_ids, '章节关联与课程目录不一致')
@@ -56,7 +63,8 @@ def prepare_navigation(data, chapter_ids, lesson_ids):
     _require(isinstance(notes, dict) and set(notes) <= lesson_ids and all(
         isinstance(group, list) and all(map(_text, group)) for group in notes.values()
     ), '补充笔记的知识点 ID 或内容无效')
-    return {'directory': list(directory.values()), 'by_chapter': by_chapter, 'notes': notes}
+    return {'directory': list(directory.values()), 'word_classes': word_classes,
+            'by_chapter': by_chapter, 'notes': notes}
 
 
 @lru_cache(maxsize=1)
