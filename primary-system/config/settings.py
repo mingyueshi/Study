@@ -96,8 +96,11 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 DATA_UPLOAD_MAX_MEMORY_SIZE = 256 * 1024
 NOVA_ADMIN_ENABLED = True
 NOVA_ADMIN_DEFAULT_MODE = 'light'
-NOVA_ADMIN_BRANDING = {'name': '乐学堂 · 学习管理'}
-NOVA_ADMIN_LOGIN_LAYOUT = 'default'
+NOVA_ADMIN_BRANDING = {
+    'name': '乐学堂 · 学习管理',
+    'login_background': 'admin/study-login-atlas.webp',
+}
+NOVA_ADMIN_LOGIN_LAYOUT = 'workspace'
 NOVA_ADMIN_PRINT = False
 NOVA_ADMIN_CAPTCHA_POLICY = 'always'
 NOVA_SLIDER_PURPOSES = ['login']

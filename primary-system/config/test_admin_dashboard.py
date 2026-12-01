@@ -180,12 +180,13 @@ class AdminDashboardTests(PlatformFixture):
         request.user = self.editor
         self.assertNotIn('incentives.redemption', badges(request, []))
 
-    def test_login_keeps_default_layout_and_host_slider(self):
+    def test_workspace_login_displays_study_artwork_and_host_slider(self):
         response = self.client.get('/admin/login/')
         self.assertTemplateUsed(response, 'nova_admin/slider_login.html')
         self.assertContains(response, 'endpoint="/admin/_slider/"')
         self.assertContains(response, 'nova_admin/login.css')
-        self.assertNotContains(response, 'nova_admin/workspace-login.css')
+        self.assertContains(response, 'nova_admin/workspace-login.css')
+        self.assertContains(response, 'src="/static/admin/study-login-atlas.webp"')
 
     def test_appearance_route_is_mounted_and_retains_print_setting(self):
         self.client.force_login(self.manager)
