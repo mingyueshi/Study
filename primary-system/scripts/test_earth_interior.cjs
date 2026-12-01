@@ -1,8 +1,12 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
 const model = require('../content_sources/earth/earth-model.js');
 const data = require('../content_sources/earth/earth-data.js');
+const {cutSurface, sectionGeometry} = require('../content_sources/earth/earth-cutaway.js');
 
 test('真实比例的圈层相接，放大地壳时明确保持其余边界', () => {
   for (const enlarged of [false, true]) {
@@ -14,6 +18,32 @@ test('真实比例的圈层相接，放大地壳时明确保持其余边界', ()
   }
   assert.ok(model.layerRadii(data.radiusKm, data.layers)[0].inner > .99);
   assert.equal(model.layerRadii(data.radiusKm, data.layers, true)[0].inner, .93);
+});
+test('球面切去四分之一，两侧剖面的每一层从切口均可点选', () => {
+  const context = vm.createContext({console, AbortController});
+  context.window = context;
+  for (const asset of ['assets/vendor/three-map.js', 'world-3d-geometry.js']) {
+    const source = path.join(__dirname, '../content_sources/geo-map', asset);
+    vm.runInContext(fs.readFileSync(source, 'utf8'), context);
+  }
+  const T = context.GMThree;
+  const globe = context.GMWorld3DGeometry.sphere(T, 128, 64);
+  const fullIndexCount = globe.index.count;
+  const surface = new T.Mesh(cutSurface(globe), new T.MeshBasicMaterial());
+  assert.equal(globe.index.count, fullIndexCount * .75);
+  for (const enlarged of [false, true]) {
+    for (const alongZ of [false, true]) {
+      const radii = model.layerRadii(data.radiusKm, data.layers, enlarged);
+      const meshes = radii.map(layer => new T.Mesh(sectionGeometry(T, layer, alongZ), new T.MeshBasicMaterial()));
+      radii.forEach(({inner, outer}, i) => {
+        const radius = (inner + outer) / 2;
+        const start = new T.Vector3(alongZ ? 2 : radius, 0, alongZ ? radius : 2);
+        const direction = new T.Vector3(alongZ ? -1 : 0, 0, alongZ ? 0 : -1);
+        const ray = new T.Raycaster(start, direction);
+        assert.equal(ray.intersectObjects([surface, ...meshes], false)[0].object, meshes[i]);
+      });
+    }
+  }
 });
 test('到时使用震源距离；P先于S，远站的到时差更大', () => {
   const near = model.arrivals(40), far = model.arrivals(200);

@@ -37,29 +37,77 @@
 
   function overview() {
     let selected = valid('layer', data.layers, 'mantle'), enlarged = params.get('scale') === 'enlarged';
+    let view = '3d';
     const picker = $('#layer-picker');
-    picker.innerHTML = data.layers.map(layer => `<button type="button" data-layer="${layer.id}" aria-pressed="false">${esc(layer.title)}</button>`).join('');
+    const scalePicker = $('#scale-picker'), viewPicker = $('#cutaway-view');
+    const flat = $('#earth-cutaway'), stage = $('#cutaway-3d'), status = $('#cutaway-status');
+    const canvas = $('#cutaway-canvas');
+    picker.innerHTML = data.layers.map(layer => `<button type="button" data-layer="${layer.id}" aria-pressed="false"><span class="earth-layer-swatch" style="--layer-color:${layer.color}" aria-hidden="true"></span>${esc(layer.title)}</button>`).join('');
+
+    function select(id) {
+      if (id === selected) return;
+      selected = id;
+      remember('layer', selected);
+      draw();
+    }
+
+    function showView(available) {
+      const show3D = available && view === '3d';
+      if (!available && (stage.contains(document.activeElement) || viewPicker.contains(document.activeElement))) {
+        picker.querySelector(`[data-layer="${selected}"]`).focus();
+      }
+      stage.hidden = !show3D;
+      flat.toggleAttribute('hidden', show3D);
+      viewPicker.hidden = !available;
+      status.hidden = available;
+      status.textContent = available ? '' : '当前无法显示 3D，已切换到平面剖面。';
+      pressed(viewPicker, 'data-view', view);
+      if (show3D) cutaway.resize();
+    }
+
+    const cutaway = window.EarthCutaway?.create({
+      canvas, viewport:$('#cutaway-viewport'), buttons:$('.earth-cutaway-camera'),
+      layers:data.layers, select, availability:showView,
+    });
+
     function draw() {
       pressed(picker, 'data-layer', selected);
-      pressed($('#scale-picker'), 'data-scale', enlarged ? 'enlarged' : 'real');
-      const layers = model.layerRadii(data.radiusKm, data.layers, enlarged), cx = 270, cy = 240, radius = 205;
+      pressed(scalePicker, 'data-scale', enlarged ? 'enlarged' : 'real');
+      const layers = model.layerRadii(data.radiusKm, data.layers, enlarged), cx = 186, cy = 190, radius = 158;
+      cutaway?.setLayers(layers, selected);
       const ring = (outer, inner) => {
         const ro = outer * radius, ri = inner * radius;
         return `M${cx-ro},${cy}a${ro},${ro} 0 1,0 ${ro*2},0a${ro},${ro} 0 1,0 ${-ro*2},0` + (ri ? `M${cx-ri},${cy}a${ri},${ri} 0 1,0 ${ri*2},0a${ri},${ri} 0 1,0 ${-ri*2},0` : '');
       };
-      $('#earth-cutaway').innerHTML = `<title>地壳、地幔、外核与内核的剖面</title>` + layers.map((layer, i) => {
-        const item = data.layers[i], y = 80 + i * 105, mid = (layer.outer + layer.inner) / 2 * radius;
-        return `<path d="${ring(layer.outer, layer.inner)}" fill="${item.color}" fill-rule="evenodd" stroke="${selected === item.id ? '#244f56' : '#704b37'}" stroke-width="${selected === item.id ? 3 : .8}" data-diagram-layer="${item.id}" style="cursor:pointer"/><path d="M${cx+mid},${cy}L500,${y}H525" fill="none" stroke="#6c6358" stroke-width="1.5"/><text x="540" y="${y+6}" font-weight="${selected === item.id ? 850 : 500}">${esc(item.title)}</text>`;
+      flat.innerHTML = layers.map((layer, i) => {
+        const item = data.layers[i];
+        return `<path d="${ring(layer.outer, layer.inner)}" fill="${item.color}" fill-rule="evenodd" stroke="${selected === item.id ? '#244f56' : '#704b37'}" stroke-width="${selected === item.id ? 2 : .65}" data-diagram-layer="${item.id}"/>`;
+      }).join('') + layers.map((layer, i) => {
+        const y = 64 + i * 80, mid = (layer.outer + layer.inner) / 2 * radius, item = data.layers[i];
+        return `<g data-diagram-layer="${item.id}"><path d="M${cx+mid},${cy}L362,${y}H382" fill="none" stroke="#6c6358" stroke-width="1.5" pointer-events="none"/><text x="397" y="${y+6}" font-weight="${selected === item.id ? 850 : 500}">${esc(item.title)}</text></g>`;
       }).join('');
       const layer = data.layers.find(l => l.id === selected);
-      $('#layer-detail').innerHTML = `<p class="earth-kicker">所选圈层</p><h3>${esc(layer.title)}</h3><dl><div><dt>物理状态</dt><dd>${esc(layer.state)}</dd></div><div><dt>距地表深度（示例）</dt><dd>${layer.top}—${layer.bottom} 千米</dd></div></dl><p><b>${esc(layer.material)}</b></p><p>${esc(layer.detail)}</p>`;
-      $('#earth-scale-note').textContent = enlarged ? '地壳厚度已夸大到半径的 7%，便于点选；其余边界保持半径比例。线条粗细不代表真实厚度。' : '球形截面按平均半径 6371 千米作图，地壳以 35 千米示例，因此只有极薄一圈；线条粗细不代表真实厚度。';
+      $('#layer-detail').innerHTML = `<h3>${esc(layer.title)}</h3><dl><div><dt>距地表深度（示例）</dt><dd>${layer.top}—${layer.bottom} 千米</dd></div><div><dt>物理状态</dt><dd>${esc(layer.state)}</dd></div></dl><p><b>${esc(layer.material)}</b></p><p>${esc(layer.detail)}</p>`;
+      $('#earth-scale-note').textContent = enlarged ? '地壳厚度放大到地球半径的 7%。地幔与地核的交界、内外核交界仍按比例绘制。' : `模型按平均半径 ${data.radiusKm} 千米绘制。以 ${data.layers[0].bottom} 千米厚的大陆地壳为例，地壳只有极薄一圈。`;
     }
-    picker.addEventListener('click', event => { const button = event.target.closest('[data-layer]'); if (button) { selected = button.dataset.layer; remember('layer', selected); draw(); } });
-    $('#earth-cutaway').addEventListener('click', event => { const shape = event.target.closest('[data-diagram-layer]'); if (shape) { selected = shape.dataset.diagramLayer; remember('layer', selected); draw(); } });
-    $('#scale-picker').addEventListener('click', event => { const button = event.target.closest('[data-scale]'); if (button) { enlarged = button.dataset.scale === 'enlarged'; remember('scale', button.dataset.scale); draw(); } });
+    picker.addEventListener('click', event => { const button = event.target.closest('[data-layer]'); if (button) select(button.dataset.layer); });
+    flat.addEventListener('click', event => { const shape = event.target.closest('[data-diagram-layer]'); if (shape) select(shape.dataset.diagramLayer); });
+    scalePicker.addEventListener('click', event => {
+      const button = event.target.closest('[data-scale]');
+      if (!button) return;
+      enlarged = button.dataset.scale === 'enlarged';
+      remember('scale', button.dataset.scale);
+      draw();
+    });
+    viewPicker.addEventListener('click', event => {
+      const button = event.target.closest('[data-view]');
+      if (!button) return;
+      view = button.dataset.view;
+      showView(true);
+    });
     $('#earth-journeys').innerHTML = data.pages.slice(1).map((entry, i) => `<a class="earth-card earth-launch" href="${entry.id}.html"><p class="earth-kicker">${String(i+1).padStart(2,'0')} / 04</p><strong>${esc(entry.title)}</strong><p>${esc(entry.intro)}</p><span>打开观察台 →</span></a>`).join('');
     draw();
+    showView(Boolean(cutaway));
   }
 
   function rocks() {

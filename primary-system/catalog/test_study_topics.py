@@ -240,6 +240,10 @@ class StudyTopicPageTests(SimpleTestCase):
                 self.assertLess(assets.index(player), assets.index(app))
 
     def test_earth_interior_routes_share_local_versioned_assets(self):
+        globe_assets = ('/static/study_topics/geo-map/assets/vendor/three-map.js',
+                        '/static/study_topics/geo-map/world-3d-geometry.js')
+        cutaway_assets = ('/static/study_topics/earth/assets/blue-marble.js',
+                          '/static/study_topics/earth/earth-cutaway.js')
         for suffix in ('', '-rocks', '-quakes', '-plates', '-age'):
             route = 'geography-earth' + suffix
             response = self.client.get(reverse(route))
@@ -250,12 +254,22 @@ class StudyTopicPageTests(SimpleTestCase):
             topic = response.content.decode().split('data-earth-page=', 1)[1].split('</noscript>', 1)[0]
             self.assertNotIn('<select', topic)
             assets = [url for url in TopicMarkup(response.content.decode()).assets
-                      if url.startswith(('/static/study_topics/earth/', '/static/study_topics/map-skills/experiment.'))]
-            self.assertEqual(len(assets), 7 if suffix == '-plates' else 5)
+                      if url.startswith(('/static/study_topics/earth/', '/static/study_topics/map-skills/experiment.',
+                                         *globe_assets))]
+            self.assertEqual(len(assets), {'': 9, '-plates': 7}.get(suffix, 5))
             for url in assets:
                 asset_path = url.removeprefix('/static/').split('?')[0]
                 digest = sha256(Path(finders.find(asset_path)).read_bytes()).hexdigest()[:12]
                 self.assertEqual(url.split('?', 1)[1:], [f'v={digest}'])
+            paths = [url.split('?')[0] for url in assets]
+            if suffix:
+                self.assertTrue(set((*globe_assets, *cutaway_assets)).isdisjoint(paths))
+            else:
+                self.assertContains(response, 'id="cutaway-canvas"')
+                self.assertContains(response, 'id="earth-cutaway"')
+                order = [paths.index(url) for url in (*globe_assets, *cutaway_assets,
+                         '/static/study_topics/earth/earth-app.js')]
+                self.assertEqual(order, sorted(order))
         self.assertContains(self.client.get(reverse('geography-earth-plates')),
                             f'href="{reverse("geography-globe")}?lab=plates"')
 

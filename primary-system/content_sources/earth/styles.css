@@ -14,3 +14,90 @@ body:has(.earth-topic) { --page-width:100%; }.study-topic-frame:has(.earth-topic
 @media(max-width:899px) { .earth-topic { display:block; }.earth-content { margin-top:16px; }.earth-sidebar { margin-bottom:16px; }.earth-hero-symbol { display:none; }.earth-hero { padding:24px; } }
 @media(max-width:500px) { .earth-topic { font-size:17px; }.earth-hero { padding:20px; }.earth-panel { padding:16px; }.earth-specimens { gap:8px; }.earth-specimens img { height:115px; }.earth-topic button { padding:8px 11px;font-size:16px; }.earth-inset,.earth-card { padding:18px; }.earth-readout { padding:14px; }.earth-diagram svg text { font-size:21px; } }
 @media print { .earth-sidebar,.earth-controls,.earth-player,.earth-actions,.study-topic-nav { display:none!important; }.earth-topic,.earth-content { display:block!important; }.earth-panel,.earth-card { margin-bottom:20px;break-inside:avoid; } }
+
+.earth-overview-hero { padding:4px 3px 0; }
+.earth-overview-hero h1 { margin-bottom:6px; font-size:clamp(34px,3.1vw,48px); line-height:1.25; }
+.earth-overview-hero p { line-height:1.65; }
+.earth-cutaway-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.earth-cutaway-head .earth-controls { margin:0; gap:6px; }
+.earth-cutaway-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1.75fr) minmax(260px,1fr);
+  gap:clamp(16px,2.3cqw,28px);
+  align-items:start;
+}
+.earth-cutaway-stage {
+  overflow:hidden;
+  border:1px solid #314454;
+  border-radius:16px;
+  background:radial-gradient(ellipse at 47% 40%,#315267 0%,#193447 57%,#0b1a27 100%);
+  color:#e4edf4;
+}
+.earth-cutaway-viewport { height:clamp(245px,48cqw,426px); }
+.earth-cutaway-viewport canvas { display:block; width:100%; height:100%; cursor:grab; }
+.earth-cutaway-viewport canvas:active { cursor:grabbing; }
+.earth-cutaway-viewport canvas:focus-visible { outline:3px solid #8dd9ed; outline-offset:-5px; }
+.earth-cutaway-toolbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 12px;
+  padding:10px 12px;
+  border-top:1px solid #344856;
+  background:#0d202e;
+  font-size:14px;
+  line-height:1.55;
+}
+.earth-cutaway-camera { display:flex; flex-wrap:wrap; gap:6px; }
+.earth-cutaway-camera button {
+  min-height:44px;
+  min-width:44px;
+  padding:6px 10px;
+  border-color:#506475;
+  background:#192e3e;
+  color:#f2f7fa;
+  font-size:15px;
+}
+.earth-cutaway-camera button:hover { border-color:#8dd9ed; }
+.earth-cutaway-camera button:focus-visible { outline-color:#8dd9ed; outline-offset:2px; }
+.earth-cutaway-info { display:grid; gap:14px; min-width:0; }
+.earth-cutaway-info .earth-controls { margin:0; }
+#layer-picker { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+#layer-picker button { display:flex; align-items:center; justify-content:center; gap:9px; }
+.earth-layer-swatch {
+  width:15px;
+  height:15px;
+  flex:none;
+  border-radius:50%;
+  border:1px solid #21180e60;
+  background:var(--layer-color);
+}
+#layer-picker [aria-pressed="true"] .earth-layer-swatch { border-color:#fff8; }
+#scale-picker { gap:8px; margin:12px 0 0; }
+#scale-picker button { padding-inline:12px; font-size:16px; }
+#layer-detail dl { gap:10px 22px; }
+#layer-detail p { font-size:17px; }
+#earth-cutaway { border:1px solid var(--earth-border); }
+#earth-cutaway text { fill:var(--ink,#30363c); font-size:22px; }
+#earth-cutaway [data-diagram-layer] { cursor:pointer; }
+#cutaway-status { margin-bottom:4px; font-weight:700; }
+
+@container(max-width:720px) {
+  .earth-cutaway-layout { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:500px) {
+  .earth-cutaway-toolbar { padding:8px 10px; }
+  #scale-picker button { flex:1 1 auto; }
+  #earth-cutaway text { font-size:26px; }
+}
+@media print {
+  #cutaway-3d, #cutaway-status { display:none!important; }
+  #earth-cutaway[hidden] { display:block!important; }
+}

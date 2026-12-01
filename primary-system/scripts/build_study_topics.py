@@ -187,6 +187,10 @@ def template(source, topic, page, theme, index_route):
             asset_path = 'history/' + Path(path).name
         if topic == 'ocean' and path in ('../geo-map/world-geo.js', '../earth/earth-motion.js'):
             asset_path = path.removeprefix('../')
+        if (topic, page) == ('earth', 'index') and path in (
+            '../geo-map/assets/vendor/three-map.js', '../geo-map/world-3d-geometry.js',
+        ):
+            asset_path = path.removeprefix('../')
         if topic == 'climate' and path == '../geo-map/china-geo.js':
             asset_path = 'geo-map/china-geo.js'
         shared_experiment = path in ('../map-skills/experiment.css', '../map-skills/experiment.js')

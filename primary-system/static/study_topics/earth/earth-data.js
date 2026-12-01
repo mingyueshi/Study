@@ -4,6 +4,7 @@
   const data = {
     version: 1, radiusKm: 6371, ageMa: 4540, halfLifeMa: 4470,
     sources: [
+      {id:'blue-marble',title:'NASA · Blue Marble 全球地表影像',url:'https://svs.gsfc.nasa.gov/2915/',scope:'地球外表复用 NASA Goddard Space Flight Center Scientific Visualization Studio 的卫星合成影像。',checked:'2026-12-01'},
       {id:'mantle-solid',title:'USGS · 板块浮在岩浆上吗？',url:'https://www.usgs.gov/faqs/are-tectonic-plates-floating-magma',scope:'地幔以固态为主，固体在地质时间尺度上的流动。',checked:'2026-11-17'},
       {id:'hardness',title:'NPS · 莫氏硬度',url:'https://www.nps.gov/articles/mohs-hardness-scale.htm',scope:'相对抗刻划能力，石英为 7、方解石为 3。',checked:'2026-11-17'},
       {id:'inside',title:'USGS · 地球内部',url:'https://pubs.usgs.gov/gip/dynamic/inside.html',scope:'地壳、地幔、地核的组成与分层；深度取教学约数。',checked:'2026-11-17'},
@@ -19,7 +20,7 @@
       {id:'human',title:'史密森学会 · 智人',url:'https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens',scope:'智人的化石记录可追溯至约 30 万年前。',checked:'2026-11-17'}
     ],
     pages: [
-      {id:'index',title:'地球内部',eyebrow:'从脚下的石头，走进深时间',intro:'山为什么会升高？火山从哪里来？一块石头能保存多久以前的故事？先打开地球剖面，再沿四条线索探索。',sources:['inside','seismic','mantle-solid'],question:'地幔能缓慢流动，说明它全部是液体吗？',answer:'不能。地幔大部分是固态岩石；在高温、高压和漫长时间下，固体也能缓慢变形、流动。局部地区才存在少量熔体。',cards:[
+      {id:'index',title:'地球内部',eyebrow:'从脚下的石头，走进深时间',intro:'山为什么会升高？火山从哪里来？一块石头能保存多久以前的故事？先打开地球剖面，再沿四条线索探索。',sources:['inside','seismic','mantle-solid','blue-marble'],question:'地幔能缓慢流动，说明它全部是液体吗？',answer:'不能。地幔大部分是固态岩石；在高温、高压和漫长时间下，固体也能缓慢变形、流动。局部地区才存在少量熔体。',cards:[
         {title:'用成分分层',body:'按主要组成，地球分为地壳、地幔和地核；地核又分液态外核与固态内核。图中四种颜色沿用这套分法。'},
         {title:'用力学性质分层',body:'岩石圈包含地壳和最上部的坚硬地幔；它下方较易变形的软流圈仍以固态为主。岩石圈、软流圈与地壳、地幔属于两套不同的分类。'},
         {title:'没有走到地心，怎样知道？',body:'地震波在内部传播时会改变速度、反射和折射。S 波不能穿过液态外核，这些记录结合高压实验、重力和陨石成分，帮助科学家建立可检验的内部模型。'}]},

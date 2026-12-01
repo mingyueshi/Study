@@ -6,6 +6,7 @@
 
 - 总览及四个分站共 5 页；正文、稳定 ID、模型参数和出处在 earth-data.js，计算在 earth-model.js，交互在 earth-app.js，有限播放在 earth-motion.js。
 - 服务入口为 /geography/earth/；分站使用 rocks.html、quakes.html、plates.html、age.html。支持 layer、scale、specimen、boundary、event 查询参数；未知值回到默认状态，不改变旧地理课程或观察记录。
+- 总览在 earth-cutaway.js 中构建切去四分之一的球面和两个剖面，复用地理图谱的本地 Three.js、球面网格，以及专题的半径计算。模型按需绘制，可拖动旋转、触摸捏合、用方向键调整，点击剖面或圈层按钮查看说明。可切换平面剖面。WebGL 不可用时自动显示平面剖面。
 - 使用平台阅读主题、动效偏好与侧栏位置偏好。浏览器不需要下载外部资料即可看正文、图片并操作全部模型；来源链接需要联网。
 
 ## 科学口径与模型边界
@@ -17,6 +18,10 @@
 - 板块台将三类基本边界中的汇聚型再分为海洋俯冲和大陆碰撞。形变、厚度、速度均夸大；转换边界为俯视，另外三种为剖面。地球仪原入口的六组简化分区不作为唯一板块划分。
 - 地球年龄采用约 45.4±0.5 亿年。半衰期模型取铀—238 为 44.7 亿年，忽略初始子体、系统开放与中间衰变时间，以大量原子的预期比例展示；实际测年需评估封闭历史并交叉检验。模型可超过地球年龄，用于演示重复减半。
 - 地球一天按 45.4 亿年换算成 86400 秒，地质事件采用明确注明的约数。寒武纪起始约 5.4 亿年；地质年代表的精确标定会更新，不把旧版 541 Ma 当作不变精确值。智人约 30 万年对应午夜前约 5.7 秒。
+
+## 3D 地表纹理
+
+- `assets/blue-marble.js` 来自 [NASA Blue Marble 全球影像](https://svs.gsfc.nasa.gov/2915/)，署名 NASA Goddard Space Flight Center Scientific Visualization Studio。将 [原始 2048 × 1024 PNG](https://svs.gsfc.nasa.gov/vis/a000000/a002900/a002915/bluemarble-2048.png) 缩到 1536 × 768，编码为 WebP（质量 80），以数据 URL 保存，供浏览器直接打开本地文件时使用。原始 PNG 的 SHA-256 为 `ae6214b078ed0864c96f74bcb10ae3021f6eb116f8059797efe0fa9ea8b89d35`。
 
 ## 核查资料
 
