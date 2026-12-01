@@ -2,6 +2,31 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "a05d0ff83fe224c56f1304b3ab3eb1bbf56d1b06",
+      "date": "2026-12-01",
+      "title": "新增智人迁徙时间轴"
+    },
+    {
+      "revision": "0bf0a679d96a73d8c09da85533652b87e9e589ba",
+      "date": "2026-12-01",
+      "title": "为王朝更替时间轴加入重大事件叠加"
+    },
+    {
+      "revision": "16d9b850ff402c544b23c0b43ed660ac68f5676d",
+      "date": "2026-12-01",
+      "title": "新增英语口诀专题"
+    },
+    {
+      "revision": "4e604922e9a421554ff3ad4dba42efc1efdeb7b4",
+      "date": "2026-12-01",
+      "title": "在英语语法首页加入词类速查表"
+    },
+    {
+      "revision": "ce5d3ac3eafef88bdfab699e74be34b6508af745",
+      "date": "2026-12-01",
+      "title": "为地球内部专题加入交互式三维剖面"
+    },
+    {
       "revision": "9e63f625ffe376eaedddad5163c193d7ba1be934",
       "date": "2026-12-01",
       "title": "在日常用语侧栏同时展示句式和话题"
