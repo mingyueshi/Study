@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "49689a49a9c5d7eca7e2ae3a12b1cc43e7f79043",
+      "date": "2026-12-02",
+      "title": "按用途区分后台侧栏一级分组图标"
+    },
+    {
       "revision": "fc7cf3dd123129dceb81c97a095a6b330e85ec75",
       "date": "2026-12-02",
       "title": "将后台品牌名称简化为乐学堂"
