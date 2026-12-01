@@ -8,7 +8,11 @@ RUN test "$(gpg --batch --show-keys --with-colons /tmp/postgresql.asc | awk -F: 
     && chmod 644 /tmp/postgresql.gpg
 WORKDIR /build
 COPY requirements.txt requirements-postgres.txt requirements-deploy.txt ./
-RUN python -m venv /opt/venv && /opt/venv/bin/pip install -r requirements-deploy.txt
+COPY scripts/check_nova_wheel.py scripts/
+# pip 校验下载摘要；再核对实际安装记录中的 wheel 地址和 SHA-256。
+RUN python -m venv /opt/venv && /opt/venv/bin/pip install -r requirements-deploy.txt \
+    && /opt/venv/bin/pip check \
+    && /opt/venv/bin/python scripts/check_nova_wheel.py
 
 FROM python:3.12-slim-bookworm
 # 使用 PostgreSQL 官方签名源，客户端与数据库固定在同一主版本。

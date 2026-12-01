@@ -59,6 +59,9 @@ def main():
 
     if not args.skip_install:
         run("-m", "pip", "install", "-r", "requirements.txt")
+        run("scripts/check_nova_wheel.py", "--repair")
+    else:
+        run("scripts/check_nova_wheel.py")
     existing = False
     if database.exists() and database.stat().st_size:
         with sqlite3.connect(database.as_uri() + "?mode=ro", uri=True) as connection:
