@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "6ec24e4aef118f4015086d6356d06c4a87156e6b",
+      "date": "2026-12-02",
+      "title": "升级乐学堂后台至已审核的 Nova 完整主题"
+    },
+    {
       "revision": "420f7089f348318384ca490f42898a189cd4166d",
       "date": "2026-12-02",
       "title": "为中国山河专题补充实景照片"
