@@ -1,0 +1,346 @@
+{
+  "sources": {
+    "articles": {"label": "British Council · a、an 和 the", "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2-grammar/articles-a-an-the"},
+    "quantity": {"label": "British Council · 可数、不可数与数量词", "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/nouns-countable-uncountable"},
+    "plurals": {"label": "British Council · 可数名词和复数形式", "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/count-nouns"},
+    "possessive": {"label": "Cambridge · 所有格", "url": "https://dictionary.cambridge.org/grammar/british-grammar/possessives"},
+    "personal-pronouns": {"label": "British Council · 人称代词", "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/personal-pronouns"},
+    "possessive-pronouns": {"label": "British Council · 物主代词", "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/possessives-pronouns"},
+    "be": {"label": "British Council · be 动词的一般现在时", "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple-be"},
+    "present": {"label": "British Council · 一般现在时", "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple"},
+    "questions": {"label": "British Council · 疑问句的构成", "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/question-forms"},
+    "there": {"label": "British Council · there is 和 there are", "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/using-there-there-are"},
+    "spelling": {"label": "Cambridge · 拼写及词形变化", "url": "https://dictionary.cambridge.org/grammar/british-grammar/spelling-and-verb-forms"},
+    "ed": {"label": "British Council · -ed 词尾听辨", "url": "https://africa.teachingenglish.org.uk/classroom/pronunciation/which-corner"},
+    "borrow": {"label": "Cambridge · lend 和 borrow", "url": "https://dictionary.cambridge.org/grammar/british-grammar/lend-or-borrow."},
+    "bring": {"label": "Cambridge · bring 和 take", "url": "https://dictionary.cambridge.org/grammar/british-grammar/bring-take-and-fetch"},
+    "time": {"label": "British Council · 时间介词 at、in 和 on", "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2-grammar/prepositions-of-time-at-in-on"},
+    "say": {"label": "Cambridge · say 和 tell", "url": "https://dictionary.cambridge.org/grammar/british-grammar/say-or-tell"},
+    "adjective": {"label": "British Council · -ed 和 -ing 结尾的形容词", "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/adjectives-ending-ed-ing"}
+  },
+  "groups": [
+    {
+      "id": "articles-quantity",
+      "title": "冠词与数量",
+      "links": [{"route": "english-shop", "label": "去英语小商店点单"}],
+      "cards": [
+        {
+          "id": "a-an",
+          "title": "a 还是 an？",
+          "rhyme": "开头先听音，辅音配 a，元音配 an。",
+          "scope": "用于 a 或 an 能修饰的单数可数名词。开头听紧跟冠词的那个词。如果中间有形容词，就先听形容词。",
+          "source": "articles",
+          "pairs": [
+            [{"before": "", "word": "a", "after": " kite", "zh": "一只风筝"}, {"before": "", "word": "an", "after": " egg", "zh": "一个鸡蛋"}],
+            [{"before": "", "word": "a", "after": " useful map", "zh": "一张有用的地图"}, {"before": "", "word": "an", "after": " empty box", "zh": "一个空盒子"}]
+          ],
+          "quiz": {"en": "We waited for ___ hour.", "clue": "我们等了一个小时。", "options": ["a", "an"], "answer": "an", "why": "hour 开头的 h 不发音，第一个音是元音，所以用 an。"}
+        },
+        {
+          "id": "a-or-the",
+          "title": "初次提到，还是已经说清？",
+          "rhyme": "介绍一个，用 a 或 an。知道是哪一个，就用 the。",
+          "scope": "比较单数可数名词。第一次提到也可以用 the，只要听者通过现场或上下文已经知道是谁、是什么。",
+          "source": "articles",
+          "pairs": [
+            [{"before": "I found ", "word": "a", "after": " key.", "zh": "我发现了一把钥匙。"}, {"before": "I put ", "word": "the", "after": " key on the desk.", "zh": "我把那把钥匙放到了桌上。"}],
+            [{"before": "Pick ", "word": "a", "after": " pencil.", "zh": "随便挑一支铅笔。"}, {"before": "Pick ", "word": "the", "after": " red pencil on my desk.", "zh": "挑我桌上那支红铅笔。"}]
+          ],
+          "quiz": {"en": "I saw a fox. ___ fox ran into the trees.", "clue": "我看到一只狐狸。那只狐狸跑进了树林。", "options": ["The", "A"], "answer": "The", "why": "第二句指的是刚提到的同一只狐狸，所以用 The。"}
+        },
+        {
+          "id": "the-or-none",
+          "title": "泛指一类，还是指眼前这些？",
+          "rhyme": "泛指一类，复数、不可数常省冠词。说清是哪一些，再加 the。",
+          "scope": "这里比较普通名词的泛指和特指。地名、固定表达等还有各自的用法。",
+          "source": "articles",
+          "pairs": [
+            [{"before": "", "word": "Bikes", "after": " are useful.", "zh": "自行车这种交通工具很实用。"}, {"before": "", "word": "The bikes", "after": " by the gate are mine.", "zh": "门边那些自行车是我的。"}],
+            [{"before": "I like ", "word": "milk", "after": ".", "zh": "我喜欢喝牛奶。"}, {"before": "", "word": "The milk", "after": " in this cup is cold.", "zh": "这个杯子里的牛奶是凉的。"}]
+          ],
+          "quiz": {"en": "I read every day because I like ___.", "clue": "我每天阅读，因为我喜欢书这种东西。", "options": ["the books", "books"], "answer": "books", "why": "说的是对书这一类事物的喜爱，复数 books 前可以省去冠词。"}
+        },
+        {
+          "id": "many-much",
+          "title": "问数量，用 many 还是 much？",
+          "rhyme": "几个跟 many，多少量跟 much。",
+          "scope": "many 后接可数名词复数，much 后接不可数名词。用 how many 或 how much 提问时，先看名词在句中的意思。",
+          "source": "quantity",
+          "pairs": [
+            [{"before": "How ", "word": "many", "after": " cups?", "zh": "多少个杯子？"}, {"before": "How ", "word": "much", "after": " juice?", "zh": "多少果汁？"}],
+            [{"before": "How ", "word": "many", "after": " sandwiches?", "zh": "多少个三明治？"}, {"before": "How ", "word": "much", "after": " bread?", "zh": "多少面包？"}]
+          ],
+          "quiz": {"en": "How ___ rice do you need?", "clue": "你需要多少米？", "options": ["much", "many"], "answer": "much", "why": "rice 在这里是不可数名词，问数量用 how much。"}
+        },
+        {
+          "id": "some-any",
+          "title": "some 和 any 怎么选？",
+          "rhyme": "肯定句常用 some，问有没有、说没有，常用 any。递上东西也可问 some。",
+          "scope": "这里是给不定数量的常用搭配。主动提供或请求东西时，问句里可以用 some。any 也可以在肯定句里表示「任意」。",
+          "source": "quantity",
+          "pairs": [
+            [{"before": "I have ", "word": "some", "after": " grapes.", "zh": "我有一些葡萄。"}, {"before": "I don’t have ", "word": "any", "after": " grapes.", "zh": "我没有葡萄。"}],
+            [{"before": "Is there ", "word": "any", "after": " tea?", "zh": "有茶吗？"}, {"before": "Would you like ", "word": "some", "after": " tea?", "zh": "你想喝点茶吗？"}]
+          ],
+          "quiz": {"en": "We don’t have ___ lemons.", "clue": "我们没有柠檬。", "options": ["some", "any"], "answer": "any", "why": "这里是否定句，表示一个柠檬也没有，通常用 any。"}
+        }
+      ]
+    },
+    {
+      "id": "nouns-pronouns",
+      "title": "名词与代词",
+      "links": [{"route": "plurals", "label": "复习不规则复数"}, {"route": "pronouns", "label": "继续学代词"}],
+      "cards": [
+        {
+          "id": "plural-endings",
+          "title": "普通复数是 -s 还是 -es？",
+          "rhyme": "一般添 s，遇到 s、sh、ch、x，常添 es。",
+          "scope": "口诀只覆盖常见的规则复数。以 ch 结尾但读 /k/ 的词有例外，如 stomachs。不规则复数另外记。",
+          "source": "plurals",
+          "pairs": [
+            [{"before": "one cup → two ", "word": "cups", "after": "", "zh": "一个杯子 → 两个杯子"}, {"before": "one box → two ", "word": "boxes", "after": "", "zh": "一个盒子 → 两个盒子"}],
+            [{"before": "one pen → three ", "word": "pens", "after": "", "zh": "一支笔 → 三支笔"}, {"before": "one dish → three ", "word": "dishes", "after": "", "zh": "一个盘子 → 三个盘子"}]
+          ],
+          "quiz": {"en": "I packed two ___ for lunch.", "clue": "我装了两个三明治当午餐。", "options": ["sandwiches", "sandwichs"], "answer": "sandwiches", "why": "sandwich 是可数名词，two 后用复数。这里 ch 结尾要加 -es。"}
+        },
+        {
+          "id": "irregular-plurals",
+          "title": "复数一定要添 -s 吗？",
+          "rhyme": "foot 到 feet 换里面，one sheep、two sheep 外形一样。",
+          "scope": "不规则复数适合按实际词形分组记忆。看到数量不止一个，先想这个单词属于哪一组。",
+          "source": "plurals",
+          "pairs": [
+            [{"before": "one foot → two ", "word": "feet", "after": "", "zh": "一只脚 → 两只脚"}, {"before": "one tooth → two ", "word": "teeth", "after": "", "zh": "一颗牙 → 两颗牙"}],
+            [{"before": "one sheep → two ", "word": "sheep", "after": "", "zh": "一只羊 → 两只羊"}, {"before": "one child → two ", "word": "children", "after": "", "zh": "一个孩子 → 两个孩子"}]
+          ],
+          "quiz": {"en": "She has twenty baby ___.", "clue": "她有二十只小绵羊。", "options": ["sheeps", "sheep"], "answer": "sheep", "why": "sheep 的单数和复数同形，twenty 后仍写 sheep。"}
+        },
+        {
+          "id": "possessive-s",
+          "title": "表示“谁的”，撇号放哪里？",
+          "rhyme": "单数添 ’s，复数已有 s，撇号留后面。",
+          "scope": "这里说的是所有格的拼写。不以 s 结尾的复数如 children 仍加 ’s。时间表达也可以用这种形式，如 today’s lunch。",
+          "source": "possessive",
+          "pairs": [
+            [{"before": "the ", "word": "girl’s", "after": " coat", "zh": "那个女孩的外套"}, {"before": "the ", "word": "girls’", "after": " coats", "zh": "那些女孩的外套"}],
+            [{"before": "the ", "word": "teachers’", "after": " room", "zh": "多位老师共用的办公室"}, {"before": "the ", "word": "children’s", "after": " room", "zh": "孩子们的房间"}]
+          ],
+          "quiz": {"en": "The two ___ bags are blue.", "clue": "那两名学生的书包是蓝色的。", "options": ["students’", "student’s"], "answer": "students’", "why": "是两名学生。先写复数 students，词尾已有 s，再在后面加撇号。"}
+        },
+        {
+          "id": "i-or-me",
+          "title": "说“我”，用 I 还是 me？",
+          "rhyme": "做主语用 I，当宾语用 me。",
+          "scope": "看代词在句中的作用。me 可以做动词的宾语，也可以跟在介词后面。",
+          "source": "personal-pronouns",
+          "pairs": [
+            [{"before": "", "word": "I", "after": " help Ben.", "zh": "我帮助本。"}, {"before": "Ben helps ", "word": "me", "after": ".", "zh": "本帮助我。"}],
+            [{"before": "", "word": "I", "after": " bring the ball.", "zh": "我带球来。"}, {"before": "Ben plays with ", "word": "me", "after": ".", "zh": "本和我一起玩。"}]
+          ],
+          "quiz": {"en": "Dad made a sandwich for ___.", "clue": "爸爸给我做了一个三明治。", "options": ["I", "me"], "answer": "me", "why": "for 是介词，放在 for 后面的「我」用宾格 me。"}
+        },
+        {
+          "id": "my-or-mine",
+          "title": "“我的”后面还有名词吗？",
+          "rhyme": "后面有名词，用 my。名词已说清，用 mine。",
+          "scope": "mine 可以代替 my 加名词的整个短语。your 和 yours、our 和 ours 的用法也可以这样对照。",
+          "source": "possessive-pronouns",
+          "pairs": [
+            [{"before": "This is ", "word": "my", "after": " coat.", "zh": "这是我的外套。"}, {"before": "This coat is ", "word": "mine", "after": ".", "zh": "这件外套是我的。"}],
+            [{"before": "Is this ", "word": "your", "after": " hat?", "zh": "这是你的帽子吗？"}, {"before": "Is this hat ", "word": "yours", "after": "?", "zh": "这顶帽子是你的吗？"}]
+          ],
+          "quiz": {"en": "This is my cup. That cup is ___.", "clue": "这是我的杯子。那个杯子是你的。", "options": ["yours", "your"], "answer": "yours", "why": "空格后没有名词。yours 在这里代替 your cup。"}
+        }
+      ]
+    },
+    {
+      "id": "verbs-questions",
+      "title": "动词与问句",
+      "links": [{"route": "english-sentence-lab", "label": "到造句实验室变句型"}, {"route": "english-timeline", "label": "用时间线观看时态"}],
+      "cards": [
+        {
+          "id": "am-is-are",
+          "title": "am、is、are 跟着谁？",
+          "rhyme": "I 配 am，you 配 are。he、she、it 配 is，we、they 配 are。",
+          "scope": "用于 be 的一般现在时。主语换成普通名词时，第三人称单数通常用 is，复数通常用 are。",
+          "source": "be",
+          "pairs": [
+            [{"before": "I ", "word": "am", "after": " hungry.", "zh": "我饿了。"}, {"before": "You ", "word": "are", "after": " hungry.", "zh": "你饿了。"}],
+            [{"before": "The dog ", "word": "is", "after": " small.", "zh": "那只狗很小。"}, {"before": "The dogs ", "word": "are", "after": " small.", "zh": "那些狗很小。"}]
+          ],
+          "quiz": {"en": "Lily and Sam ___ ready.", "clue": "莉莉和萨姆都准备好了。", "options": ["is", "are"], "answer": "are", "why": "Lily and Sam 是两个人，可以换成 they，搭配 are。"}
+        },
+        {
+          "id": "third-person",
+          "title": "一般现在时，动词何时添 -s？",
+          "rhyme": "现在说日常，肯定句里他她它，动词常添 s。",
+          "scope": "第三人称单数也包括 Tom、my dog 等单数主语。普通动词可能加 -s 或 -es，也有 have → has 等变化。",
+          "source": "present",
+          "pairs": [
+            [{"before": "I ", "word": "read", "after": " every day.", "zh": "我每天阅读。"}, {"before": "Lily ", "word": "reads", "after": " every day.", "zh": "莉莉每天阅读。"}],
+            [{"before": "They ", "word": "wash", "after": " the cups.", "zh": "他们洗杯子。"}, {"before": "Ben ", "word": "washes", "after": " the cups.", "zh": "本洗杯子。"}]
+          ],
+          "quiz": {"en": "My dog ___ in the garden every morning.", "clue": "我的狗每天早晨都在花园里跑。", "options": ["runs", "run"], "answer": "runs", "why": "描述日常习惯，my dog 是第三人称单数，肯定句用 runs。"}
+        },
+        {
+          "id": "do-does",
+          "title": "一般现在时怎么把陈述句变问句？",
+          "rhyme": "问句把 do 或 does 放在主语前，后面的动词换原形。",
+          "scope": "这里比较普通动词的一般疑问句。第三人称单数用 does。be 或 can 已经在句中时，一般直接把它提到主语前。",
+          "source": "questions",
+          "pairs": [
+            [{"before": "They ", "word": "play", "after": " chess.", "zh": "他们下国际象棋。"}, {"before": "", "word": "Do they play", "after": " chess?", "zh": "他们下国际象棋吗？"}],
+            [{"before": "Mia ", "word": "likes", "after": " apples.", "zh": "米娅喜欢苹果。"}, {"before": "", "word": "Does Mia like", "after": " apples?", "zh": "米娅喜欢苹果吗？"}]
+          ],
+          "quiz": {"en": "Does your brother ___ cartoons?", "clue": "你哥哥看动画片吗？", "options": ["watches", "watch"], "answer": "watch", "why": "does 已经随第三人称单数主语变化，后面的动词用原形 watch。"}
+        },
+        {
+          "id": "did-base",
+          "title": "过去的问题，动词还要变吗？",
+          "rhyme": "过去问句请出 did，后面动词用原形。",
+          "scope": "这里说的是普通动词的一般过去时疑问句与含 didn’t 的否定句。带 was 或 were 的句子用 be 自己变句型。",
+          "source": "questions",
+          "pairs": [
+            [{"before": "Jo ", "word": "went", "after": " home early.", "zh": "乔早早回家了。"}, {"before": "Did Jo ", "word": "go", "after": " home early?", "zh": "乔早早回家了吗？"}],
+            [{"before": "We ", "word": "saw", "after": " a fox.", "zh": "我们看到一只狐狸。"}, {"before": "We didn’t ", "word": "see", "after": " a fox.", "zh": "我们没有看到狐狸。"}]
+          ],
+          "quiz": {"en": "Did they ___ the cake yesterday?", "clue": "他们昨天吃了蛋糕吗？", "options": ["eat", "ate"], "answer": "eat", "why": "did 已表示过去，后面的动词用原形 eat。"}
+        },
+        {
+          "id": "there-is-are",
+          "title": "桌上有东西，用 there is 还是 there are？",
+          "rhyme": "说有一个或有一点，用 there is。说有好几个，用 there are。",
+          "scope": "用于介绍单一名词短语。单数可数名词和这里的不可数名词用 is，可数名词复数用 are。",
+          "source": "there",
+          "pairs": [
+            [{"before": "There ", "word": "is", "after": " a peach on the plate.", "zh": "盘子里有一个桃子。"}, {"before": "There ", "word": "are", "after": " two peaches on the plate.", "zh": "盘子里有两个桃子。"}],
+            [{"before": "There ", "word": "is", "after": " some juice in the cup.", "zh": "杯里有些果汁。"}, {"before": "There ", "word": "are", "after": " three cups on the table.", "zh": "桌上有三个杯子。"}]
+          ],
+          "quiz": {"en": "There ___ some bread in the bag.", "clue": "袋子里有一些面包。", "options": ["are", "is"], "answer": "is", "why": "bread 在这里是不可数名词，所以用 there is。"}
+        }
+      ]
+    },
+    {
+      "id": "spelling-sounds",
+      "title": "拼写与发音",
+      "links": [{"route": "phonetics", "label": "到英语音标做听辨"}],
+      "cards": [
+        {
+          "id": "y-to-ies",
+          "title": "加复数或三单词尾时，y 留不留？",
+          "rhyme": "辅音字母加 y，变 y 为 i 再加 es。元音字母加 y，留 y 加 s。",
+          "scope": "口诀适用于常见规则复数和普通动词的三单拼写。判断时看 y 左边紧挨着的那个字母。",
+          "source": "spelling",
+          "pairs": [
+            [{"before": "baby → ", "word": "babies", "after": "", "zh": "婴儿，单数 → 复数"}, {"before": "toy → ", "word": "toys", "after": "", "zh": "玩具，单数 → 复数"}],
+            [{"before": "study → ", "word": "studies", "after": "", "zh": "学习，动词原形 → 三单"}, {"before": "play → ", "word": "plays", "after": "", "zh": "玩，动词原形 → 三单"}]
+          ],
+          "quiz": {"en": "Two ___ flew past the window.", "clue": "两只蝴蝶飞过窗前。", "options": ["butterflys", "butterflies"], "answer": "butterflies", "why": "butterfly 的 y 前是辅音字母 l，把 y 改成 i 再加 -es。"}
+        },
+        {
+          "id": "drop-e",
+          "title": "变 -ing，哪种 e 常去掉？",
+          "rhyme": "词尾单个静音 e，常去掉再加 ing。ee 一起响，两个都留下。",
+          "scope": "先看词尾 e 是否不发音。常见的 make、write 去 e，see、agree 保留 ee。lie 变 lying，属于 -ie 的另一条规则。",
+          "source": "spelling",
+          "pairs": [
+            [{"before": "make → ", "word": "making", "after": "", "zh": "做，原形 → -ing 形式"}, {"before": "see → ", "word": "seeing", "after": "", "zh": "看见，原形 → -ing 形式"}],
+            [{"before": "write → ", "word": "writing", "after": "", "zh": "写，原形 → -ing 形式"}, {"before": "agree → ", "word": "agreeing", "after": "", "zh": "同意，原形 → -ing 形式"}]
+          ],
+          "quiz": {"en": "She is ___ a bike.", "clue": "她正在骑自行车。", "options": ["riding", "rideing"], "answer": "riding", "why": "ride 末尾是不发音的单个 e，去掉它后加 -ing。"}
+        },
+        {
+          "id": "double-consonant",
+          "title": "变 -ing 时，什么时候双写？",
+          "rhyme": "末音节要重读，一元音字母接一辅音，末字母常双写。",
+          "scope": "这是 stop 一类词的常见条件。末尾 w、x、y 通常不双写，词尾已有两个辅音字母通常也不双写。",
+          "source": "spelling",
+          "pairs": [
+            [{"before": "hop → ", "word": "hopping", "after": "", "zh": "跳，原形 → -ing 形式"}, {"before": "hope → ", "word": "hoping", "after": "", "zh": "希望，原形 → -ing 形式"}],
+            [{"before": "begin → ", "word": "beginning", "after": "", "zh": "开始，末音节重读"}, {"before": "open → ", "word": "opening", "after": "", "zh": "打开，重音在前一音节"}]
+          ],
+          "quiz": {"en": "The bus is ___ at the gate.", "clue": "公交车正在门口停车。", "options": ["stoping", "stopping"], "answer": "stopping", "why": "stop 重读，最后是元音字母 o 接单个辅音 p。双写 p 再加 -ing。"}
+        },
+        {
+          "id": "ed-sounds",
+          "title": "-ed 写法一样，读音会变吗？",
+          "rhyme": "先听原词最后一个音。/t/、/d/ 后读 /ɪd/，其余清音后读 /t/，浊音后读 /d/。",
+          "scope": "用于规则动词的过去式词尾。元音也是浊音，所以 play 的 -ed 读 /d/。判断听声音，不能只看最后一个字母。",
+          "source": "ed",
+          "pairs": [
+            [{"before": "watch", "word": "ed", "after": "", "zh": "看了，词尾读 /t/"}, {"before": "play", "word": "ed", "after": "", "zh": "玩了，词尾读 /d/"}],
+            [{"before": "want", "word": "ed", "after": "", "zh": "想要，词尾读 /ɪd/"}, {"before": "ask", "word": "ed", "after": "", "zh": "问了，词尾读 /t/"}]
+          ],
+          "quiz": {"en": "jumped", "clue": "听听 jumped，词尾 -ed 读什么？", "options": ["/d/", "/t/", "/ɪd/"], "answer": "/t/", "why": "jump 的最后一个音 /p/ 是清辅音，而且不是 /t/，所以 -ed 读 /t/。"}
+        }
+      ]
+    },
+    {
+      "id": "confusing-usage",
+      "title": "易混词与搭配",
+      "links": [{"route": "phrases", "label": "到日常用语找更多场景"}],
+      "cards": [
+        {
+          "id": "borrow-lend",
+          "title": "中文都说“借”，borrow 和 lend 怎么分？",
+          "rhyme": "从别人那儿借来，用 borrow。把东西借给别人，用 lend。",
+          "scope": "用物品移动的方向判断。借入常说 borrow something from someone，借出可说 lend something to someone。",
+          "source": "borrow",
+          "pairs": [
+            [{"before": "May I ", "word": "borrow", "after": " your ruler?", "zh": "我可以借用你的尺子吗？"}, {"before": "I can ", "word": "lend", "after": " you my ruler.", "zh": "我可以把我的尺子借给你。"}],
+            [{"before": "I ", "word": "borrowed", "after": " a book from Bo.", "zh": "我从博那里借了一本书。"}, {"before": "Bo ", "word": "lent", "after": " a book to me.", "zh": "博借给我一本书。"}]
+          ],
+          "quiz": {"en": "Could you ___ me a pencil?", "clue": "你能借给我一支铅笔吗？", "options": ["lend", "borrow"], "answer": "lend", "why": "句子的主语 you 把铅笔借给我，方向是借出，要用 lend。"}
+        },
+        {
+          "id": "bring-take",
+          "title": "bring 是带来，take 是带走？",
+          "rhyme": "朝说话时约定的地点带来，用 bring。从那里往别处带去，用 take。",
+          "scope": "先找对话把哪个地方当作参照点。说话人或听话人将到达的地点也可以是参照点。",
+          "source": "bring",
+          "pairs": [
+            [{"before": "Please ", "word": "bring", "after": " the book here.", "zh": "请把书带到这里来。"}, {"before": "Please ", "word": "take", "after": " the book upstairs.", "zh": "请把书带到楼上去。"}],
+            [{"before": "Can you ", "word": "bring", "after": " a game to my party?", "zh": "你能带个游戏来参加我的派对吗？"}, {"before": "", "word": "Take", "after": " this box home with you.", "zh": "把这个盒子带回你家去。"}]
+          ],
+          "quiz": {"en": "I’m in the kitchen. Please ___ the cups here.", "clue": "我在厨房。请把杯子带到这里来。", "options": ["take", "bring"], "answer": "bring", "why": "杯子朝说话人所在的厨房移动，here 告诉我们用 bring。"}
+        },
+        {
+          "id": "time-prepositions",
+          "title": "时间前选 at、on 还是 in？",
+          "rhyme": "几点找 at，哪天找 on。月、年、季节，常用 in。",
+          "scope": "这是常用搭配。一般说 in the morning，具体到周一早晨说 on Monday morning。at night 常作固定搭配。",
+          "source": "time",
+          "pairs": [
+            [{"before": "", "word": "at", "after": " seven", "zh": "在七点"}, {"before": "", "word": "on", "after": " Monday", "zh": "在周一"}],
+            [{"before": "", "word": "in", "after": " July", "zh": "在七月"}, {"before": "", "word": "on", "after": " Monday morning", "zh": "在周一早晨"}]
+          ],
+          "quiz": {"en": "The concert is ___ Friday evening.", "clue": "音乐会在周五晚上。", "options": ["in", "at", "on"], "answer": "on", "why": "Friday evening 是具体某一天的晚上，因此用 on。"}
+        },
+        {
+          "id": "say-tell",
+          "title": "告诉某人，用 say 还是 tell？",
+          "rhyme": "说了什么先想到 say。告诉谁，常用 tell 加人。",
+          "scope": "这里比较转述说话内容。say 后要加听话人时，常用 say something to someone。tell 也有 tell a story 这类固定搭配。",
+          "source": "say",
+          "pairs": [
+            [{"before": "Dad ", "word": "said", "after": " hello.", "zh": "爸爸打了声招呼。"}, {"before": "Dad ", "word": "told", "after": " me to wait.", "zh": "爸爸叫我等一等。"}],
+            [{"before": "Nina ", "word": "said", "after": " sorry to Bo.", "zh": "妮娜向博道了歉。"}, {"before": "Nina ", "word": "told", "after": " Bo the news.", "zh": "妮娜把消息告诉了博。"}]
+          ],
+          "quiz": {"en": "Please ___ me your name.", "clue": "请告诉我你的名字。", "options": ["tell", "say"], "answer": "tell", "why": "me 是直接放在动词后的听话人，这里用 tell me。"}
+        },
+        {
+          "id": "bored-boring",
+          "title": "-ed 和 -ing 形容词，谁感到无聊？",
+          "rhyme": "谁感到无聊，用 bored。谁让人觉得无聊，用 boring。",
+          "scope": "用于 bored/boring、excited/exciting 等表示感受的成对形容词。人也可以让别人觉得无聊，所以应看意思。",
+          "source": "adjective",
+          "pairs": [
+            [{"before": "I feel ", "word": "bored", "after": ".", "zh": "我觉得无聊。"}, {"before": "The film is ", "word": "boring", "after": ".", "zh": "这部电影让人觉得无聊。"}],
+            [{"before": "The fans are ", "word": "excited", "after": ".", "zh": "球迷很兴奋。"}, {"before": "The match is ", "word": "exciting", "after": ".", "zh": "这场比赛很刺激。"}]
+          ],
+          "quiz": {"en": "I felt ___ when the game ended.", "clue": "比赛结束时，我觉得自己很兴奋。", "options": ["exciting", "excited"], "answer": "excited", "why": "句子说的是我自己的感受，所以用 excited。"}
+        }
+      ]
+    }
+  ]
+}

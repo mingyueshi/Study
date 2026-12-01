@@ -1,6 +1,11 @@
 {
   "topics": [
     {
+      "route": "english-mnemonics",
+      "focus": "易混规则速记",
+      "sample": "a kite · an egg"
+    },
+    {
       "route": "english-shop",
       "focus": "名词与冠词",
       "sample": "an apple · some milk"

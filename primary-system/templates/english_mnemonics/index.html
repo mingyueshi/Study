@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}英语口诀 · 乐学堂{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'english_mnemonics/mnemonics.css' %}?v=2">
+<script src="{% static 'speech.js' %}" defer></script>
+<script src="{% static 'english_mnemonics/mnemonics.js' %}?v=1" defer></script>
+<div class="mnemonics" data-mnemonics>
+  {% include 'grammar/_topic_hero.html' with title='英语口诀' intro='适合小学高年级到初中起步。先用一句口诀记住区别，再换个例子试一试。' only %}
+  <div class="mnemonic-workspace" data-sidebar-layout=".mnemonic-sidebar" data-sidebar-width="258px" data-sidebar-breakpoint="900" data-sidebar-label="口诀目录" data-sidebar-fixed=".mnemonic-sidebar-heading">
+    <div class="mnemonic-reading">
+      <noscript><p>可展开每条口诀看例子和答案。启用 JavaScript 后可以点读并即时作答。</p></noscript>
+      {% for group in groups %}
+        <section class="mnemonic-group" id="{{ group.id }}" aria-labelledby="{{ group.id }}-title">
+          <h2 id="{{ group.id }}-title">{{ group.title }}</h2>
+          <div class="mnemonic-list">
+          {% for card in group.cards %}
+            <details class="mnemonic-card" id="{{ card.id }}"{% if forloop.parentloop.first and forloop.first %} open{% endif %}>
+              <summary>
+                <span class="mnemonic-summary-copy">
+                  <span class="mnemonic-card-title">{{ card.title }}</span>
+                  <strong class="mnemonic-rhyme">{{ card.rhyme }}</strong>
+                </span>
+              </summary>
+              <div class="mnemonic-card-body">
+                <p class="mnemonic-scope">{{ card.scope }}</p>
+                <div class="mnemonic-pairs" role="group" aria-label="两组例子对照">
+                  {% for pair in card.pairs %}
+                    <ul class="mnemonic-pair" aria-label="第 {{ forloop.counter }} 组对照">
+                      {% for example in pair %}
+                        <li>
+                          <div>
+                            <p lang="en">{{ example.before }}<strong>{{ example.word }}</strong>{{ example.after }}</p>
+                            <p class="mnemonic-translation">{{ example.zh }}</p>
+                          </div>
+                          <button type="button" class="mnemonic-listen" data-mnemonic-say="{{ example.en }}" aria-label="听示例 {{ example.en }}">听</button>
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  {% endfor %}
+                </div>
+                <p class="mnemonic-audio-status" data-mnemonic-audio role="status"></p>
+                <fieldset class="mnemonic-practice" data-mnemonic-question data-answer="{{ card.quiz.answer }}">
+                  <legend>换例练习</legend>
+                  <div class="mnemonic-prompt">
+                    <p lang="en">{{ card.quiz.en }}</p>
+                    {% if card.quiz.listen %}<button type="button" class="mnemonic-listen" data-mnemonic-say="{{ card.quiz.en }}" aria-label="听题 {{ card.quiz.en }}">听题</button>{% endif %}
+                  </div>
+                  <p class="mnemonic-translation">{{ card.quiz.clue }}</p>
+                  <div class="mnemonic-options">
+                    {% for option in card.quiz.options %}
+                      <button type="button" data-mnemonic-option="{{ option }}" aria-pressed="false" lang="en">{{ option }}</button>
+                    {% endfor %}
+                  </div>
+                  <p class="mnemonic-feedback" data-mnemonic-feedback role="status"></p>
+                  <div class="mnemonic-answer" data-mnemonic-answer hidden>
+                    <p><strong lang="en">{% if card.quiz.listen %}{{ card.quiz.answer }}{% else %}{{ card.quiz.sentence }}{% endif %}</strong></p>
+                    <p>{{ card.quiz.why }}</p>
+                    <div class="mnemonic-answer-actions">
+                      <button type="button" class="mnemonic-listen" data-mnemonic-say="{{ card.quiz.sentence }}">{% if card.quiz.listen %}再听一遍{% else %}听完整句{% endif %}</button>
+                      <button type="button" class="mnemonic-listen" data-mnemonic-retry>再练一次</button>
+                    </div>
+                  </div>
+                  <noscript><p><strong>答案</strong> <span lang="en">{{ card.quiz.answer }}</span>。{{ card.quiz.why }}</p></noscript>
+                </fieldset>
+                <p class="mnemonic-source">规则出处（需联网） <a href="{{ card.source.url }}" target="_blank" rel="noopener noreferrer">{{ card.source.label }} <span aria-hidden="true">↗</span></a></p>
+              </div>
+            </details>
+          {% endfor %}
+          </div>
+          {% if group.links %}
+            <nav class="mnemonic-more" aria-label="{{ group.title }}的延伸练习">
+              {% for link in group.links %}<a href="{{ link.url }}">{{ link.label }} <span aria-hidden="true">→</span></a>{% endfor %}
+            </nav>
+          {% endif %}
+        </section>
+      {% endfor %}
+    </div>
+    <aside class="mnemonic-sidebar">
+      <div class="mnemonic-sidebar-heading">
+        <h2>口诀目录</h2>
+        <p>{{ groups|length }} 组 · {{ card_total }} 条</p>
+      </div>
+      <nav aria-label="口诀分组">
+        {% for group in groups %}
+          <a href="#{{ group.id }}"{% if forloop.first %} aria-current="location"{% endif %}><span>{{ group.title }}</span><span class="mnemonic-count">{{ group.cards|length }} 条</span></a>
+        {% endfor %}
+      </nav>
+    </aside>
+  </div>
+</div>
+{% endblock %}
