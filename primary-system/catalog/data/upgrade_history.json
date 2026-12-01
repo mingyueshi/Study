@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "5a9608db7d92f5f22ef13eb6c7f7ea7b9c984351",
+      "date": "2026-12-02",
+      "title": "让后台侧栏按展开的菜单标题自动调整宽度"
+    },
+    {
       "revision": "121e46d119ea21af6104d2c70b799a5cb50f2964",
       "date": "2026-12-02",
       "title": "补齐后台二三级菜单图标并校验覆盖范围"
