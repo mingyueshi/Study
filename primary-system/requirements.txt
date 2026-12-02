@@ -1,7 +1,7 @@
 Django==6.1.4
 asgiref==3.13.0
 sqlparse==0.6.0
-nova-django-admin-theme @ file:vendor/nova_django_admin_theme-0.6.3-py3-none-any.whl#sha256=bed866e06b6d5432fc7ae720fc8d5def260ee902ee3b0ad38a02695324d1347b
+nova-django-admin-theme @ file:vendor/nova_django_admin_theme-0.6.7-py3-none-any.whl#sha256=7e04c3a1ac2c0c771a35034fa66be332b612e8dea0adb5c2fce2d6d87733a32c
 nova-slider-captcha @ git+https://github.com/mingyueshi/django-nova-slider-captcha.git@730d8cc6134e8cefda539bd0b825677b6040d9a2
 Pillow==12.2.0
 opencc-python-reimplemented==0.1.7
