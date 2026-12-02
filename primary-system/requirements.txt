@@ -1,4 +1,4 @@
-Django==6.1.3
+Django==6.1.4
 asgiref==3.13.0
 sqlparse==0.6.0
 nova-django-admin-theme @ file:vendor/nova_django_admin_theme-0.6.3-py3-none-any.whl#sha256=bed866e06b6d5432fc7ae720fc8d5def260ee902ee3b0ad38a02695324d1347b
