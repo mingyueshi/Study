@@ -1,14 +1,5 @@
-/* 把 content_sources/english-data.js 的 ENGLISH_PHRASES（挂在教材词卡上的常见短语与
-   短句）确定性转换为日常用语专题数据 phrases/data/phrases.json。
-
-   组织方式（一份数据两个视图）：
-   - scenario：短语 → 词头所属教材单元 → 情景码（只取 words 应用既有的 u-* 码，
-     保证与场景单词互链可达）；
-   - pattern：句首功能正则切组（Can you…? / Let's… / I like… 等），配覆盖表校准；
-     句子形态（以 .?! 结尾）有句式分组并进练习池（tier core），纯搭配类
-     （无标点结尾，如 play volleyball）pattern 为空、只浏览（tier extended）。
-
-   en/zh 文本以教材语料为单一数据源，本脚本不改写内容；重跑无 diff。 */
+/* 从教材词卡和自编情境口语确定性生成日常用语。教材句式自动归类，
+   情境对话按编排顺序与指定句式展示，两个来源共用浏览和练习数据。 */
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -17,6 +8,8 @@ const crypto = require('crypto');
 const TARGET = process.argv[2] || path.resolve(__dirname, '../phrases/data/phrases.json');
 
 const ENGLISH = require('../content_sources/english-data.js');
+const CONVERSATIONS = require('../content_sources/english-daily-phrases.json');
+const { WORD_UNITS } = require('../content_sources/words-data.js');
 
 const md5 = (text) => crypto.createHash('md5').update(text).digest('hex');
 
@@ -49,6 +42,8 @@ const SCENARIOS = [
   { code: 'u-plants', zh: '植物' },
   { code: 'u-school', zh: '学校生活' },
   { code: 'u-clothes', zh: '服装' },
+  { code: 'u-classroom', zh: '借物' },
+  { code: 'u-shopping', zh: '购物' },
 ];
 
 /* ── 句式分组：正则按序首中即停；formula 给孩子一句中文口诀 ───────────────── */
@@ -57,7 +52,7 @@ const PATTERNS = [
   { code: 'would', name: 'Will/Would… 询问与将来', formula: 'Will you come? / Would you like…? = 你会来吗？你想要……吗？', re: /^(will|would)\b/i },
   { code: 'going-to', name: 'be going to 计划', formula: "I'm going to… = 我打算……", re: /^i'?m going to\b/i },
   { code: 'can', name: 'can/may 会、能与许可', formula: 'Can you…? / May I…? / I can… = 你会……吗？我可以……吗？我会……', re: /^(can|could|can't|may)\b|\b(i|you) (can|may)\b/i },
-  { code: 'how-many', name: 'How many/much 多少', formula: 'How many + 可数 / How much + 不可数', re: /^how (many|much|old|long|often)\b/i },
+  { code: 'how-many', name: 'How many/much 多少', formula: 'How many 问数量，How much 问多少或价钱', re: /^how (many|much|old|long|often)\b/i },
   { code: 'how', name: 'How 怎么样', formula: 'How…? = ……怎么样/怎么……', re: /^how\b/i },
   { code: 'what', name: 'What 什么', formula: 'What…? = 什么/什么样的……', re: /^what\b/i },
   { code: 'where', name: 'Where 哪里', formula: 'Where is/are…? = ……在哪里', re: /^where\b/i },
@@ -128,7 +123,27 @@ function build() {
       }
     }
   }
-  return [...items.values()];
+  const dialogueItems = [];
+  const seen = new Set(items.keys());
+  for (const { scenario, head, lines } of CONVERSATIONS) {
+    const unit = WORD_UNITS.find((unit) => unit.id === scenario);
+    if (!unit?.words.some((word) => word.en === head)) {
+      throw new Error(`情境口语找不到场景单词：${scenario} / ${head}`);
+    }
+    if (!Array.isArray(lines) || !lines.length) throw new Error(`情境口语缺少对话：${scenario}`);
+    for (const { en, zh, pattern } of lines) {
+      if (!en?.trim() || !zh?.trim() || !isSentence(en) || !PATTERNS.some((p) => p.code === pattern)) {
+        throw new Error(`情境口语需有完整双语句子与句式：${scenario} / ${en}`);
+      }
+      if (seen.has(en)) throw new Error(`情境口语重复：${en}`);
+      seen.add(en);
+      dialogueItems.push({
+        id: 'ph-' + md5(en).slice(0, 10), en, zh, head, heads: [head],
+        unit_id: null, scenario, pattern, tier: 'core',
+      });
+    }
+  }
+  return [...dialogueItems, ...items.values()];
 }
 
 /* 审计：内容契约——中文标点（zh/note 不允许英文双引号与裸换行）、情景码合法、
@@ -163,8 +178,8 @@ const payload = {
   schema_version: 1,
   source: {
     name: 'primary-english-phrases',
-    references: '外研版《英语（新标准）》四年级上/下册词卡短语（content_sources/english-data.js ENGLISH_PHRASES）',
-    method: 'en/zh 原文转换；情景由词头单元映射；句式由句首功能正则切组 + 覆盖表校准；句子形态进练习池',
+    references: '外研版《英语（新标准）》四年级上/下册词卡短语（english-data.js）与专题自编情境口语（english-daily-phrases.json）',
+    method: '保留两份内容源的中英文。教材短语按单元映射话题并判定句式，自编口语按对话顺序与指定句式编排，完整句子进入练习池。',
   },
   patterns: PATTERNS.map(({ code, name, formula }) => ({ code, name, formula })),
   scenarios: SCENARIOS,

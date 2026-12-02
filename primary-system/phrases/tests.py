@@ -93,8 +93,25 @@ class PhrasePageTests(TestCase):
         self.assertContains(response, '<h2 id="phrase-scenario-heading">按话题</h2>', html=True)
         self.assertContains(response, 'data-chip="all" aria-pressed="true">全部句式')
         self.assertContains(response, 'data-chip="all" aria-pressed="false">全部话题')
-        self.assertEqual(response.context['total'], 597)
-        self.assertEqual(response.context['core_count'], 141)
+        self.assertEqual(response.context['total'], 627)
+        self.assertEqual(response.context['core_count'], 171)
+
+    def test_everyday_conversations_in_topics_and_practice(self):
+        response = self.client.get(reverse('phrases'))
+        topics = {s['code']: s['zh'] for s in response.context['scenarios']}
+        for code, label, opening in (
+            ('u-classroom', '借物', 'Can I borrow your pencil?'),
+            ('u-shopping', '购物', 'Can I help you find anything?'),
+            ('u-directions', '问路与方位', 'Excuse me, how do I get to the library?'),
+        ):
+            with self.subTest(topic=label):
+                self.assertEqual(topics[code], label)
+                items = [item for item in response.context['items'] if item['scenario'] == code]
+                self.assertEqual(items[0]['en'], opening)
+                dialogue = [item for item in items if item['unit'] is None]
+                self.assertEqual(len(dialogue), 10)
+                for line in dialogue:
+                    self.assertIn(line['id'], phrases.practice_pool())
 
     def test_seeded_page_is_reproducible(self):
         first = self.client.get(reverse('phrases'), {'q_seed': 'abc'}).context['round']

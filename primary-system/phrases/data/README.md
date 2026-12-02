@@ -1,9 +1,9 @@
 # 日常用语数据说明
 
-`phrases.json` 是**生成物**：由 `scripts/build_phrases.cjs` 从
-`content_sources/english-data.js` 的 `ENGLISH_PHRASES`（挂在教材词卡上的常见短语与
-短句，外研版四上/四下口径）确定性转换而来，重跑无 diff。**en/zh 文本以教材
-语料为单一数据源**——改句子去教材数据改，重跑本脚本自动同步。
+`phrases.json` 由 `scripts/build_phrases.cjs` 确定性生成。
+`content_sources/english-data.js` 的 `ENGLISH_PHRASES` 提供 597 条教材词卡表达。
+`content_sources/english-daily-phrases.json` 提供借物、购物和问路各 10 条自编口语。
+每组指定场景码、关联词头和有序的双语台词，每句指定句式。
 
 ```sh
 node scripts/build_phrases.cjs        # 重新生成（输出分布统计）
@@ -17,9 +17,9 @@ manage.py test phrases                # 契约测试
 - pattern：`{code, name, formula}`——句式组（Let's… / Can… / There be /
   日常套语…），formula 是给孩子的一句中文口诀
 - scenario：`{code, zh}`——情景码**只取 words 应用既有的 46 个 `u-*` 子集**
-  （11 个话题），保证「去场景单词学词」互链可达
+  （13 个话题）。自编口语的场景码和关联词头由生成器对照场景单词源文件校验
 - item：`{id(ph-+md5 前 10 位), en, zh, head, heads[], unit_id, scenario,
-  pattern, tier}`——`tier: core` 为句子形态（141 句，进「看中文选英文」
+  pattern, tier}`——自编口语的 `unit_id` 为 null。`tier: core` 为句子形态（171 句，进「看中文选英文」
   练习池，必有句式分组）；`tier: extended` 为搭配类（456 条，如 play
   volleyball，pattern 为空、只浏览）
 
@@ -27,10 +27,9 @@ manage.py test phrases                # 契约测试
 
 - **句式视图**：core 句子按 pattern 分组，组头带 formula
 - **话题视图**：全部条目按 scenario 分组，组头挂「去场景单词学词 →」
-- scenario 由短语 → 词头所属教材单元 → `UNIT_SCENARIO` 映射表推导；
-  pattern 由句首功能正则切组（句首感叹词/时间副词先剥离），个别落空项在
-  脚本 `PATTERN_OVERRIDES` 覆盖表精确指派。规模基线：**597 条**
-  （core 141 + extended 456），契约测试断言下限。
+- 教材表达按词头所属单元由 `UNIT_SCENARIO` 映射话题，句式按句首功能与
+  `PATTERN_OVERRIDES` 覆盖表归类。自编口语在对应话题中优先展示，保留对话顺序。
+  规模基线为 **627 条**（core 171 + extended 456）。
 
 ## 练习的干扰项
 
@@ -40,7 +39,7 @@ manage.py test phrases                # 契约测试
 
 ## 修订流程
 
-1. 改 `content_sources/english-data.js` 的 ENGLISH_PHRASES（或单元/词卡）
-2. 重跑生成脚本，核对输出统计（597 / core 141 / misc=0）
+1. 在对应内容源修改教材词卡或自编口语
+2. 重跑生成脚本，核对输出统计（627 / core 171 / misc=0）
 3. `manage.py test phrases` + 打开 `/phrases/` 目检双视图与练习
 4. 学习记录、总览卡与游客清理不依赖本文件内容，无需额外操作

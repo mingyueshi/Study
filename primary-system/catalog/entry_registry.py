@@ -288,7 +288,7 @@ SPECIAL_ENTRIES = (
      'blurb': '拨 8 个比特开关摆出目标数，看二分猜数砍半、排序走步比次数，亲手调分界线训练一个分类器，再把查证四招用到网上消息。'},
     {'route': 'phrases', 'subject': '英语', 'area': 'english', 'icon': 'phrases', 'color': 'english',
      'name': '日常用语', 'tag': '开口说 →',
-     'blurb': '教材里的 597 条常用短语和短句：按句式记一个开头整句就出来，按话题找场景想说哪句点哪句。'},
+     'blurb': '怎样借一支铅笔、问一本笔记本的价钱，或打听去图书馆的路？按话题跟读，也可以看中文选英文。'},
     {'route': 'plurals', 'subject': '英语', 'area': 'english', 'icon': 'plurals', 'color': 'english',
      'name': '不规则复数', 'tag': '认一认 →',
      'blurb': 'man 变 men、foot 变 feet、knife 变 knives——不按规矩变的复数一张表看全，再来几道「给单数选复数」。'},

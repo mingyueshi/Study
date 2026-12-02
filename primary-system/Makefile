@@ -217,7 +217,7 @@ questionbank-data: ## 从教材源重新生成题库批次 JSON（需 node）
 grammar-data: ## 从 content_sources/grammar/ 重新生成语法课程与题库批次（需 node）
 	node scripts/build_grammar.cjs
 
-phrases-data: ## 从英语教材源重新生成日常用语数据（需 node）
+phrases-data: ## 从英语教材词卡与情境口语源重新生成日常用语数据（需 node）
 	node scripts/build_phrases.cjs
 
 mathbook-data: ## 从数学教材源生成数据与图示资产（需 node）

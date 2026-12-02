@@ -11,7 +11,7 @@
 | 数学 · 数学家的故事 | `mathematicians.json`（中外人物生平、问题、解法、动手题、出处与联读路线）；七桥实验的地点与桥也在对应人物条目中 | Django 直接读取。保留人物 `id` 和分组 `id` 以维持详情与目录深链接。运行 `node content_sources/test/test-mathematicians.js` 和 `.venv/bin/python manage.py test catalog.test_study_topics.StudyTopicPageTests.test_mathematicians_directory_and_stable_person_pages` |
 | 数学、语文教材 | `math-data.js`、`knowledge-data.js`、图示与 `images/` | `make mathbook-data chinesebook-data` |
 | 图形运动实验室 | `geometry-lab.json`（图形顶点、实验手记和挑战目标，生成时校验） | `make study-topics-data` |
-| 英语教材、日常用语 | `english-data.js`、`english-word-links.json` | 关联词由 Django 直接读取，教材快照导出也使用同一编排。运行 `node content_sources/test/test-english.js` 校验。日常用语用 `make phrases-data` |
+| 英语教材、日常用语 | `english-data.js`、`english-word-links.json`、`english-daily-phrases.json` | 教材关联词由 Django 直接读取，教材快照导出也使用同一编排。运行 `node content_sources/test/test-english.js` 校验。日常用语将教材词卡与借物、购物、问路自编口语合并，修改后运行 `make phrases-data` 和 `.venv/bin/python manage.py test phrases` |
 | 英语语法 | `grammar/`（原始知识点和巩固题），`grammar/topic-links.json`（专题总览、整章专题入口和速查笔记） | 原始知识点改后运行 `make grammar-data`。导航由 Django 读取，修改后运行 `.venv/bin/python manage.py test grammar`，保留知识点 ID 和题库关联 |
 | 英语代词 | `english-pronouns.json`（8 课词形、音标、双语例句、亲子活动与填空） | Django 直接读取并校验。保留各课 `id`，每个例句写一次目标词，音标字段不含斜线。改后运行 `.venv/bin/python manage.py test grammar.tests.PronounTopicTests` |
 | 英语时间线 | `english-timeline.json`（时间提示、动作搭配、动词词形、美式音标、中文与题目） | Django 直接读取并校验。时间切换、对照和练习共用例句。保留动作及时间 ID，对应 `action`、`moment` 深链接。音标字段不含斜线，可用 `speech` 指定同音拼写（read 原形用 reed，过去式用 red）。修改后运行 `.venv/bin/python manage.py test grammar.test_timeline` |

@@ -2,8 +2,8 @@
  "schema_version": 1,
  "source": {
   "name": "primary-english-phrases",
-  "references": "外研版《英语（新标准）》四年级上/下册词卡短语（content_sources/english-data.js ENGLISH_PHRASES）",
-  "method": "en/zh 原文转换；情景由词头单元映射；句式由句首功能正则切组 + 覆盖表校准；句子形态进练习池"
+  "references": "外研版《英语（新标准）》四年级上/下册词卡短语（english-data.js）与专题自编情境口语（english-daily-phrases.json）",
+  "method": "保留两份内容源的中英文。教材短语按单元映射话题并判定句式，自编口语按对话顺序与指定句式编排，完整句子进入练习池。"
  },
  "patterns": [
   {
@@ -29,7 +29,7 @@
   {
    "code": "how-many",
    "name": "How many/much 多少",
-   "formula": "How many + 可数 / How much + 不可数"
+   "formula": "How many 问数量，How much 问多少或价钱"
   },
   {
    "code": "how",
@@ -146,9 +146,407 @@
   {
    "code": "u-clothes",
    "zh": "服装"
+  },
+  {
+   "code": "u-classroom",
+   "zh": "借物"
+  },
+  {
+   "code": "u-shopping",
+   "zh": "购物"
   }
  ],
  "items": [
+  {
+   "id": "ph-4947dcbe6b",
+   "en": "Can I borrow your pencil?",
+   "zh": "我可以借用你的铅笔吗？",
+   "head": "pencil",
+   "heads": [
+    "pencil"
+   ],
+   "unit_id": null,
+   "scenario": "u-classroom",
+   "pattern": "can",
+   "tier": "core"
+  },
+  {
+   "id": "ph-69dc162611",
+   "en": "Sure, here you are.",
+   "zh": "当然可以，给你。",
+   "head": "pencil",
+   "heads": [
+    "pencil"
+   ],
+   "unit_id": null,
+   "scenario": "u-classroom",
+   "pattern": "daily",
+   "tier": "core"
+  },
+  {
+   "id": "ph-0e312a4f74",
+   "en": "When do you need it back?",
+   "zh": "你什么时候需要我把它还给你？",
+   "head": "pencil",
+   "heads": [
+    "pencil"
+   ],
+   "unit_id": null,
+   "scenario": "u-classroom",
+   "pattern": "question-word",
+   "tier": "core"
+  },
+  {
+   "id": "ph-726c5f808d",
+   "en": "Please give it back after class.",
+   "zh": "请下课后还给我。",
+   "head": "pencil",
+   "heads": [
+    "pencil"
+   ],
+   "unit_id": null,
+   "scenario": "u-classroom",
+   "pattern": "imperative",
+   "tier": "core"
+  },
+  {
+   "id": "ph-7cdf467150",
+   "en": "Here's your pencil back.",
+   "zh": "你的铅笔，还给你。",
+   "head": "pencil",
+   "heads": [
+    "pencil"
+   ],
+   "unit_id": null,
+   "scenario": "u-classroom",
+   "pattern": "daily",
+   "tier": "core"
+  },
+  {
+   "id": "ph-166f86174e",
+   "en": "Thanks for lending it to me.",
+   "zh": "谢谢你把它借给我。",
+   "head": "pencil",
+   "heads": [
+    "pencil"
+   ],
+   "unit_id": null,
+   "scenario": "u-classroom",
+   "pattern": "daily",
+   "tier": "core"
+  },
+  {
+   "id": "ph-d0dc37242e",
+   "en": "Could you lend me your ruler?",
+   "zh": "你能把尺子借给我吗？",
+   "head": "pencil",
+   "heads": [
+    "pencil"
+   ],
+   "unit_id": null,
+   "scenario": "u-classroom",
+   "pattern": "can",
+   "tier": "core"
+  },
+  {
+   "id": "ph-d694737dce",
+   "en": "Sorry, I'm using it right now.",
+   "zh": "不好意思，我现在正用着呢。",
+   "head": "pencil",
+   "heads": [
+    "pencil"
+   ],
+   "unit_id": null,
+   "scenario": "u-classroom",
+   "pattern": "daily",
+   "tier": "core"
+  },
+  {
+   "id": "ph-720d757e23",
+   "en": "Can I use it when you're done?",
+   "zh": "等你用完了，我可以用一下吗？",
+   "head": "pencil",
+   "heads": [
+    "pencil"
+   ],
+   "unit_id": null,
+   "scenario": "u-classroom",
+   "pattern": "can",
+   "tier": "core"
+  },
+  {
+   "id": "ph-3c560b6ed8",
+   "en": "Of course. I'll give it to you in a minute.",
+   "zh": "当然可以，我一会儿就给你。",
+   "head": "pencil",
+   "heads": [
+    "pencil"
+   ],
+   "unit_id": null,
+   "scenario": "u-classroom",
+   "pattern": "daily",
+   "tier": "core"
+  },
+  {
+   "id": "ph-c8fcc71280",
+   "en": "Can I help you find anything?",
+   "zh": "需要我帮你找什么吗？",
+   "head": "price",
+   "heads": [
+    "price"
+   ],
+   "unit_id": null,
+   "scenario": "u-shopping",
+   "pattern": "can",
+   "tier": "core"
+  },
+  {
+   "id": "ph-17c8f73c1f",
+   "en": "I'm looking for a notebook.",
+   "zh": "我想找一本笔记本。",
+   "head": "price",
+   "heads": [
+    "price"
+   ],
+   "unit_id": null,
+   "scenario": "u-shopping",
+   "pattern": "be",
+   "tier": "core"
+  },
+  {
+   "id": "ph-bf19b176ea",
+   "en": "What colour would you like?",
+   "zh": "你想要什么颜色的？",
+   "head": "price",
+   "heads": [
+    "price"
+   ],
+   "unit_id": null,
+   "scenario": "u-shopping",
+   "pattern": "what",
+   "tier": "core"
+  },
+  {
+   "id": "ph-6fe1fe2d1b",
+   "en": "I'd like the blue one, please.",
+   "zh": "我想要蓝色的那本，谢谢。",
+   "head": "price",
+   "heads": [
+    "price"
+   ],
+   "unit_id": null,
+   "scenario": "u-shopping",
+   "pattern": "i-statement",
+   "tier": "core"
+  },
+  {
+   "id": "ph-3df895211b",
+   "en": "How much is this notebook?",
+   "zh": "这本笔记本多少钱？",
+   "head": "price",
+   "heads": [
+    "price"
+   ],
+   "unit_id": null,
+   "scenario": "u-shopping",
+   "pattern": "how-many",
+   "tier": "core"
+  },
+  {
+   "id": "ph-5ba301afff",
+   "en": "It's six yuan.",
+   "zh": "六元。",
+   "head": "price",
+   "heads": [
+    "price"
+   ],
+   "unit_id": null,
+   "scenario": "u-shopping",
+   "pattern": "be",
+   "tier": "core"
+  },
+  {
+   "id": "ph-76f427f252",
+   "en": "I'll take it.",
+   "zh": "我就买这本。",
+   "head": "price",
+   "heads": [
+    "price"
+   ],
+   "unit_id": null,
+   "scenario": "u-shopping",
+   "pattern": "i-statement",
+   "tier": "core"
+  },
+  {
+   "id": "ph-01b903f7ff",
+   "en": "Here's ten yuan.",
+   "zh": "给你十元。",
+   "head": "price",
+   "heads": [
+    "price"
+   ],
+   "unit_id": null,
+   "scenario": "u-shopping",
+   "pattern": "daily",
+   "tier": "core"
+  },
+  {
+   "id": "ph-f94a5a3f37",
+   "en": "Here's your change. Four yuan.",
+   "zh": "这是找给你的四元。",
+   "head": "price",
+   "heads": [
+    "price"
+   ],
+   "unit_id": null,
+   "scenario": "u-shopping",
+   "pattern": "daily",
+   "tier": "core"
+  },
+  {
+   "id": "ph-6dfd348279",
+   "en": "Could I have a receipt, please?",
+   "zh": "请给我一张小票，好吗？",
+   "head": "price",
+   "heads": [
+    "price"
+   ],
+   "unit_id": null,
+   "scenario": "u-shopping",
+   "pattern": "can",
+   "tier": "core"
+  },
+  {
+   "id": "ph-70ca474a58",
+   "en": "Excuse me, how do I get to the library?",
+   "zh": "打扰一下，去图书馆怎么走？",
+   "head": "map",
+   "heads": [
+    "map"
+   ],
+   "unit_id": null,
+   "scenario": "u-directions",
+   "pattern": "how",
+   "tier": "core"
+  },
+  {
+   "id": "ph-b78640267c",
+   "en": "Go straight along this street.",
+   "zh": "沿着这条街一直往前走。",
+   "head": "map",
+   "heads": [
+    "map"
+   ],
+   "unit_id": null,
+   "scenario": "u-directions",
+   "pattern": "imperative",
+   "tier": "core"
+  },
+  {
+   "id": "ph-e8ee32a7e4",
+   "en": "Where do I turn?",
+   "zh": "我在哪里拐弯？",
+   "head": "map",
+   "heads": [
+    "map"
+   ],
+   "unit_id": null,
+   "scenario": "u-directions",
+   "pattern": "where",
+   "tier": "core"
+  },
+  {
+   "id": "ph-5f42b8f2c7",
+   "en": "Turn left at the traffic lights.",
+   "zh": "在红绿灯处向左转。",
+   "head": "map",
+   "heads": [
+    "map"
+   ],
+   "unit_id": null,
+   "scenario": "u-directions",
+   "pattern": "imperative",
+   "tier": "core"
+  },
+  {
+   "id": "ph-f75382d3f1",
+   "en": "Is the library on the right?",
+   "zh": "图书馆在右边吗？",
+   "head": "map",
+   "heads": [
+    "map"
+   ],
+   "unit_id": null,
+   "scenario": "u-directions",
+   "pattern": "be-q",
+   "tier": "core"
+  },
+  {
+   "id": "ph-1ba681f8fa",
+   "en": "Yes, it's next to the post office.",
+   "zh": "是的，就在邮局旁边。",
+   "head": "map",
+   "heads": [
+    "map"
+   ],
+   "unit_id": null,
+   "scenario": "u-directions",
+   "pattern": "be",
+   "tier": "core"
+  },
+  {
+   "id": "ph-3061b56eba",
+   "en": "Is it far from here?",
+   "zh": "离这儿远吗？",
+   "head": "map",
+   "heads": [
+    "map"
+   ],
+   "unit_id": null,
+   "scenario": "u-directions",
+   "pattern": "be-q",
+   "tier": "core"
+  },
+  {
+   "id": "ph-e813f4a2d5",
+   "en": "It's about a five-minute walk.",
+   "zh": "走过去大约五分钟。",
+   "head": "map",
+   "heads": [
+    "map"
+   ],
+   "unit_id": null,
+   "scenario": "u-directions",
+   "pattern": "be",
+   "tier": "core"
+  },
+  {
+   "id": "ph-1fbba95afd",
+   "en": "Could you show me on the map?",
+   "zh": "你能在地图上指给我看吗？",
+   "head": "map",
+   "heads": [
+    "map"
+   ],
+   "unit_id": null,
+   "scenario": "u-directions",
+   "pattern": "can",
+   "tier": "core"
+  },
+  {
+   "id": "ph-47a73693fe",
+   "en": "The library is right here.",
+   "zh": "图书馆就在这儿。",
+   "head": "map",
+   "heads": [
+    "map"
+   ],
+   "unit_id": null,
+   "scenario": "u-directions",
+   "pattern": "statement",
+   "tier": "core"
+  },
   {
    "id": "ph-221270403c",
    "en": "play sports",
