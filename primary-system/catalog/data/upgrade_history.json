@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "c2b7395f5631598ec5a117ea75e1ecee88596463",
+      "date": "2026-12-03",
+      "title": "扩充英语日常用语的借物、购物和问路话题"
+    },
+    {
       "revision": "37b6349161e121cbdce1f33a75603d4034841b00",
       "date": "2026-12-02",
       "title": "升级 Django 至 6.1.4"
