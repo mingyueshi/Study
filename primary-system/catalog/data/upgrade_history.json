@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "37b6349161e121cbdce1f33a75603d4034841b00",
+      "date": "2026-12-02",
+      "title": "升级 Django 至 6.1.4"
+    },
+    {
       "revision": "2a8dfc052419240859f53e34dddaa0b387b14747",
       "date": "2026-12-02",
       "title": "同步 Nova 后台主题至 0.6.3"
