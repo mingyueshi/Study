@@ -2,7 +2,7 @@
 
 ## Nova 主题
 
-主题由 [requirements.txt](../../../requirements.txt) 固定。上游提交 `2e5dae463ca483bde08f938a79799e7ec889d5ef` 下的 [0.6.1 wheel 与校验清单](https://github.com/mingyueshi/django-nova-admin/tree/2e5dae463ca483bde08f938a79799e7ec889d5ef/releases/django-theme/8bdad88) 对应 SHA-256 `7d64db5986d0c4c50425c0ce66319ab72b550c8b54ff082123b0b40409e15f9d`。在系统目录执行 `.venv/bin/python scripts/check_nova_wheel.py` 可核对安装记录中的地址和摘要。原环境若仍是其他 0.6.1 构建，加 `--repair` 只重装锁定的主题 wheel。
+主题由 [requirements.txt](../../../requirements.txt) 固定到仓库内的 [Nova 0.6.2 wheel](../../../vendor/nova_django_admin_theme-0.6.2-py3-none-any.whl)。源码提交为 `576da675ade105dd72b94e64a202408abe6d5d38`，制品提交为 `1a6f27ee9ad915fb3e9fc547163c6a9e4ac591cf`，SHA-256 为 `05894d5fc6704c330cb7a8f850c9f371482921e261d7affbdc25d9a78caed76e`。在系统目录执行 `.venv/bin/python scripts/check_nova_wheel.py` 可核对归档与安装摘要，加 `--repair` 从本地固定文件重装主题。
 
 ## 首页图表
 

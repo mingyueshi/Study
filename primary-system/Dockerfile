@@ -9,7 +9,8 @@ RUN test "$(gpg --batch --show-keys --with-colons /tmp/postgresql.asc | awk -F: 
 WORKDIR /build
 COPY requirements.txt requirements-postgres.txt requirements-deploy.txt ./
 COPY scripts/check_nova_wheel.py scripts/
-# pip 校验下载摘要；再核对实际安装记录中的 wheel 地址和 SHA-256。
+COPY vendor/ vendor/
+# pip 校验本地主题包的摘要，再核对安装记录。
 RUN python -m venv /opt/venv && /opt/venv/bin/pip install -r requirements-deploy.txt \
     && /opt/venv/bin/pip check \
     && /opt/venv/bin/python scripts/check_nova_wheel.py

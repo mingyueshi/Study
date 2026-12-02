@@ -43,6 +43,27 @@ async function verifySidebar(page) {
   assert.equal(await page.locator('#timeline-tools').isVisible(), false);
 }
 
+async function verifyAdminShortcutOnMobile(page) {
+  await page.setViewportSize({width: 320, height: 820});
+  await page.goto(new URL('/admin/login/', base).href);
+  await page.setContent(`<body class="nova-admin"><nav id="nav-sidebar" class="nova-navigation">
+    <ul class="nova-nav-shortcut-list"><li><a href="#">
+      <span class="nova-nav-model-label">${'跨区域学习内容审核记录'.repeat(12)}</span>
+      <span class="nova-nav-badge">12</span>
+    </a></li></ul>
+  </nav></body>`);
+  for (const css of ['nova_admin/theme.css', 'admin/study-navigation.css']) {
+    await page.addStyleTag({url: new URL('/static/' + css, base).href});
+  }
+
+  const label = page.locator('.nova-nav-model-label');
+  assert.ok(await label.evaluate(el => el.scrollWidth > el.clientWidth));
+  assert.equal(await label.evaluate(el => getComputedStyle(el).textOverflow), 'ellipsis');
+  const badge = await page.locator('.nova-nav-badge').boundingBox();
+  assert.ok(badge && badge.x + badge.width <= 320);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+}
+
 async function verifySharedPreference(context) {
   const atlas = await context.newPage();
   await atlas.goto(new URL('/geography/atlas/china.html?place=f20#map', base).href);
@@ -93,6 +114,7 @@ async function verifyWidePageAlignment(page) {
     await verifySidebar(page);
     await verifySharedPreference(context);
     await verifyWidePageAlignment(page);
+    await verifyAdminShortcutOnMobile(page);
     console.log(`${engine}：侧栏焦点、书签、折叠与位置偏好和宽屏页边距检查通过。`);
   } finally {
     await browser.close();
