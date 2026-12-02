@@ -2,7 +2,9 @@
 
 ## Nova 主题
 
-主题由 [requirements.txt](../../../requirements.txt) 固定到仓库内的 [Nova 0.6.2 wheel](../../../vendor/nova_django_admin_theme-0.6.2-py3-none-any.whl)。源码提交为 `576da675ade105dd72b94e64a202408abe6d5d38`，制品提交为 `1a6f27ee9ad915fb3e9fc547163c6a9e4ac591cf`，SHA-256 为 `05894d5fc6704c330cb7a8f850c9f371482921e261d7affbdc25d9a78caed76e`。在系统目录执行 `.venv/bin/python scripts/check_nova_wheel.py` 可核对归档与安装摘要，加 `--repair` 从本地固定文件重装主题。
+主题由 [requirements.txt](../../../requirements.txt) 固定到仓库内的 [Nova 0.6.3 wheel](../../../vendor/nova_django_admin_theme-0.6.3-py3-none-any.whl)。源码提交为 `a3de37edcb635fb8bb760fee4ff92ef75faf9831`，制品提交为 `b05e46812b61b7211d8e62a3cd1203d3680a28a9`，SHA-256 为 `bed866e06b6d5432fc7ae720fc8d5def260ee902ee3b0ad38a02695324d1347b`。在系统目录执行 `.venv/bin/python scripts/check_nova_wheel.py` 可核对归档与安装摘要，加 `--repair` 从本地固定文件重装主题。
+
+0.6.3 沿用 0.6.2 的主题布局，主要更新上游 Demo 与分发校验；wheel 不含 Demo，主题无新增数据库迁移。部署时沿用宿主的 `collectstatic --noinput` 与静态缓存更新流程，无需导入演示数据。
 
 ## 首页图表
 
