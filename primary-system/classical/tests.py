@@ -3,6 +3,7 @@ import hashlib
 import json
 import re
 from unittest.mock import patch
+from urllib.parse import urlsplit
 
 from django.contrib.staticfiles import finders
 from django.test import SimpleTestCase, TestCase
@@ -18,11 +19,11 @@ class ClassicalContentTests(SimpleTestCase):
 
     def test_curated_library_and_complete_twenty_book_collection(self):
         articles = validate_library(self.catalog, self.articles)
-        self.assertEqual(len(articles), 112)
-        self.assertEqual(sum(len(article['sentences']) for article in articles), 1054)
-        self.assertEqual(sum(len(article['questions']) for article in articles), 367)
+        self.assertEqual(len(articles), 113)
+        self.assertEqual(sum(len(article['sentences']) for article in articles), 1058)
+        self.assertEqual(sum(len(article['questions']) for article in articles), 371)
         self.assertEqual([article['title'] for article in articles if article['curriculum']], ['精卫填海', '王戎不取道旁李'])
-        self.assertEqual(sum(bool(article.get('source_ref')) for article in articles), 108)
+        self.assertEqual(sum(bool(article.get('source_ref')) for article in articles), 109)
         self.assertNotIn('lunyu', [article['id'] for article in articles])
 
     def test_tengwanggexu_covers_pinned_prose_and_separates_the_poem(self):
@@ -284,9 +285,43 @@ class ClassicalPageTests(SimpleTestCase):
         response = self.client.get(reverse('classical'), {'level': 'challenge', 'skill': 'referent', 'q': '弈秋'})
         self.assertEqual([row['id'] for row in response.context['articles']], ['xueyi'])
         response = self.client.get(reverse('classical'), {'level': '<script>', 'genre': 'unknown', 'skill': 'x'})
-        self.assertEqual(len(response.context['articles']), 11)
+        self.assertEqual(len(response.context['articles']), 12)
         self.assertNotContains(response, '<script>')
         self.assertContains(self.client.get(reverse('classical'), {'q': '没有这篇文章'}), '这次还没有找到')
+
+    def test_catalog_categories_scope_browsing_and_search(self):
+        index = reverse('classical')
+        poem = 'huanghelou-song-menghaoran'
+        response = self.client.get(index)
+        self.assertContains(response, 'aria-label="古文体裁"')
+        self.assertContains(response, reverse('classical-detail', args=[poem]))
+        self.assertContains(response, reverse('classical-book', args=['lunyu']))
+        response = self.client.get(index, {'category': 'prose', 'genre': 'myth'})
+        self.assertEqual([row['id'] for row in response.context['articles']], ['jingwei'])
+        response = self.client.get(index, {'category': 'poetry', 'q': '孤帆'})
+        self.assertEqual([row['id'] for row in response.context['articles']], [poem])
+        self.assertContains(response, f'/classical/{poem}/?line=s3#line-s3')
+        self.assertNotContains(response, '王戎不取道旁李')
+        response = self.client.get(index, {'category': 'books'})
+        self.assertContains(response, '论语二十篇')
+        self.assertContains(response, '道德经八十一章')
+        self.assertNotContains(response, '黄鹤楼送孟浩然之广陵')
+        response = self.client.get(index, {'category': 'books', 'q': '上善若水'})
+        self.assertContains(response, '/classical/daodejing-08/?line=s1#line-s1')
+
+    def test_poem_uses_the_teaching_text_in_the_overview_and_print(self):
+        slug = 'huanghelou-song-menghaoran'
+        response = self.client.get(reverse('classical-detail', args=[slug]))
+        self.assertContains(response, '先读全诗')
+        self.assertContains(response, '<a class="cw-button" href="/classical/?category=poetry">← 返回古诗词目录</a>', html=True)
+        self.assertContains(response, '<p>孤帆远影碧空尽，</p>', html=True)
+        self.assertContains(response, '本机《全唐诗》资料库所收版本作「碧山尽」')
+        photo = response.context['article']['photo']
+        self.assertTrue(finders.find(photo['image']))
+        self.assertContains(response, photo['alt'])
+        self.assertIsNone(response.context['previous'])
+        printed = self.client.get(reverse('classical-print', args=[slug]), {'view': 'original'})
+        self.assertContains(printed, '孤帆远影碧空尽，')
 
     def test_search_controls_and_chapter_links_stay_in_the_sidebar(self):
         for route, args in (('classical', []), ('classical-book', ['lunyu']), ('classical-detail', ['lunyu-weizheng'])):
@@ -377,6 +412,7 @@ class ClassicalPageTests(SimpleTestCase):
 
     def test_no_script_reading_keeps_answers_and_local_sources_optional(self):
         response = self.client.get(reverse('classical-detail', args=['xueyi']))
+        self.assertContains(response, '<a class="cw-button" href="/classical/">← 返回精读目录</a>', html=True)
         self.assertContains(response, '<details class="cw-translation">', html=False)
         self.assertContains(response, '查看参考答案与解析')
         self.assertContains(response, reverse('classical-source', args=['xueyi']))
@@ -396,6 +432,7 @@ class ClassicalPageTests(SimpleTestCase):
         response = self.client.get(url, {'q': '千里远行'})
         self.assertEqual([(match['article']['id'], match['unit']['id']) for match in response.context['matches']], [('daodejing-64', 's3')])
         response = self.client.get(reverse('classical-detail', args=['daodejing-11']), {'line': 's3'})
+        self.assertContains(response, '<a class="cw-button" href="/classical/books/daodejing/">← 返回全书目录</a>', html=True)
         self.assertEqual(len(response.context['articles']), 81)
         self.assertContains(response, 'data-initial-line="s3"')
         self.assertContains(response, '打印这一句')
@@ -421,7 +458,9 @@ class ClassicalIntegrationTests(TestCase):
         url = reverse('classical-source', args=['daodejing-08'])
         with patch.object(Dataset.objects, 'filter') as datasets:
             datasets.return_value.values_list.return_value = ['poetry', 'ancient-classics']
-            self.assertRedirects(self.client.get(url, {'line': 's2'}), reverse('poetry-detail', args=[original.pk]), fetch_redirect_response=False)
+            response = self.client.get(url, {'line': 's2'})
+            self.assertEqual(response.status_code, 302)
+            self.assertEqual(urlsplit(response.url).path, reverse('poetry-detail', args=[original.pk]))
             document.sha256 = '0' * 64
             document.save(update_fields=['sha256'])
             self.assertContains(self.client.get(url), '本机原典暂未就绪')
@@ -447,7 +486,9 @@ class ClassicalIntegrationTests(TestCase):
         self.assertContains(self.client.get(url), '本机原典暂未就绪')
         with patch('classical.views.library', return_value=load_library()), patch.object(Dataset.objects, 'filter') as datasets:
             datasets.return_value.values_list.return_value = ['poetry', 'ancient-classics']
-            self.assertRedirects(self.client.get(url), reverse('poetry-detail', args=[row.pk]), fetch_redirect_response=False)
+            response = self.client.get(url)
+            self.assertEqual(response.status_code, 302)
+            self.assertEqual(urlsplit(response.url).path, reverse('poetry-detail', args=[row.pk]))
             row.body = '正文发生变化'
             row.save(update_fields=['body'])
             self.assertContains(self.client.get(url), '本机原典暂未就绪')
@@ -467,12 +508,21 @@ class ClassicalIntegrationTests(TestCase):
         document = PoetryDocument.objects.create(version=pin['version'], path=pin['path'], sha256=pin['sha256'], layer='simplified', collection='儒家经典', original_data={})
         row = PoetryText.objects.create(document=document, locator=pin['locator'], title='述而篇', body=pin['anchor_text'])
         url = reverse('classical-source', args=['lunyu-shuer'])
-        with patch.object(Dataset.objects, 'filter') as datasets:
-            datasets.return_value.values_list.return_value = ['poetry', 'ancient-classics']
-            self.assertRedirects(self.client.get(url, {'line': 's22'}), reverse('poetry-detail', args=[row.pk]), fetch_redirect_response=False)
-            self.assertContains(self.client.get(url, {'line': 's2'}), '本机原典暂未就绪')
-            self.assertEqual(self.client.get(url, {'line': 's99'}).status_code, 404)
-            self.assertContains(self.client.get(url), '本机原典暂未就绪')
-            document.sha256 = '0' * 64
-            document.save(update_fields=['sha256'])
-            self.assertContains(self.client.get(url, {'line': 's22'}), '本机原典暂未就绪')
+        Dataset.objects.create(code='poetry', state='ready')
+        Dataset.objects.create(code='ancient-classics', state='ready')
+        original_url = reverse('poetry-detail', args=[row.pk])
+        response = self.client.get(url, {'line': 's22'}, follow=True)
+        self.assertEqual(len(response.redirect_chain), 1)
+        location, status = response.redirect_chain[0]
+        self.assertEqual(status, 302)
+        self.assertEqual(urlsplit(location).path, original_url)
+        self.assertContains(response, 'href="/classical/lunyu-shuer/?line=s22#line-s22">← 返回精读</a>')
+        self.assertNotContains(self.client.get(original_url), '返回精读')
+        fallback = self.client.get(url, {'line': 's2'})
+        self.assertContains(fallback, '本机原典暂未就绪')
+        self.assertContains(fallback, 'href="/classical/lunyu-shuer/?line=s2#line-s2">返回精读</a>')
+        self.assertEqual(self.client.get(url, {'line': 's99'}).status_code, 404)
+        self.assertContains(self.client.get(url), '本机原典暂未就绪')
+        document.sha256 = '0' * 64
+        document.save(update_fields=['sha256'])
+        self.assertContains(self.client.get(url, {'line': 's22'}), '本机原典暂未就绪')

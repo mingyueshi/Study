@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "古文精读馆",
-  "intro": "读顺古人的一句话，弄懂几个词，再把整篇的故事与心意讲给别人听。",
+  "intro": "从古文、古诗词和经典全书里选一篇，逐句读懂古人写下的故事与心意。",
   "levels": [
     {
       "id": "starter",
@@ -36,6 +36,11 @@
     {
       "id": "prose",
       "label": "写景抒情"
+    },
+    {
+      "id": "farewell",
+      "label": "送别诗",
+      "category": "poetry"
     }
   ],
   "skills": [
@@ -76,6 +81,7 @@
     "xueyi",
     "liangxiaoer",
     "tengwanggexu",
+    "huanghelou-song-menghaoran",
     "lunyu-xueer",
     "lunyu-weizheng",
     "lunyu-bayi",

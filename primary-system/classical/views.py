@@ -3,12 +3,16 @@ from urllib.parse import urlencode
 
 from django.core.exceptions import ImproperlyConfigured
 from django.core.paginator import Paginator
+from django.core.signing import Signer
 from django.http import Http404
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_safe
 
-from .content import InvalidContent, load_library, prepare_article
+from .content import FEATURED_CATEGORIES, InvalidContent, load_library, prepare_article
+
+
+CATEGORIES = {'all': '全部', **FEATURED_CATEGORIES, 'books': '经典全书'}
 
 
 def library():
@@ -22,9 +26,17 @@ def article_context(slug, catalog, articles):
     selected = next((article for article in articles if article['id'] == slug), None)
     if selected is None:
         raise Http404('还没有这篇古文。')
-    collection = next((group for group in catalog.get('collections', []) if slug in {part['id'] for part in group['parts']}), None)
-    book_ids = {part['id'] for group in catalog.get('collections', []) for part in group['parts']}
-    siblings = [row for row in articles if row['id'] in {part['id'] for part in collection['parts']}] if collection else [row for row in articles if row['id'] not in book_ids]
+    collections_by_part = {
+        part['id']: group for group in catalog.get('collections', []) for part in group['parts']
+    }
+    collection = collections_by_part.get(slug)
+    if collection:
+        siblings = [row for row in articles if collections_by_part.get(row['id']) == collection]
+    else:
+        siblings = [
+            row for row in articles
+            if row['id'] not in collections_by_part and row['category'] == selected['category']
+        ]
     position = siblings.index(selected)
     return {
         'study_area': 'chinese', 'catalog': catalog, 'articles': siblings, 'collection': collection,
@@ -90,15 +102,27 @@ def book(request, slug):
 def index(request):
     catalog, articles = library()
     q = request.GET.get('q', '').strip()[:80]
+    category = request.GET.get('category', 'all')
+    if category not in CATEGORIES:
+        category = 'all'
     filters = {}
     for field, group in (('level', 'levels'), ('genre', 'genres'), ('skill', 'skills')):
         value = request.GET.get(field, '')
         filters[field] = value if value in {row['id'] for row in catalog[group]} else ''
     curriculum = request.GET.get('curriculum') == '4a'
+    has_filters = bool(q or curriculum or any(filters.values()))
     book_ids = {part['id'] for group in catalog.get('collections', []) for part in group['parts']}
     featured = [article for article in articles if article['id'] not in book_ids]
+    if category == 'books':
+        featured = []
+        candidates = [article for article in articles if article['id'] in book_ids] if has_filters else []
+    elif category in FEATURED_CATEGORIES:
+        featured = [article for article in featured if article['category'] == category]
+        candidates = featured
+    else:
+        candidates = articles if q else featured
     shown = []
-    for article in articles if q else featured:
+    for article in candidates:
         if filters['level'] and article['level'] != filters['level']:
             continue
         if filters['genre'] and article['genre'] != filters['genre']:
@@ -111,10 +135,21 @@ def index(request):
         if q and not match and q not in ' '.join([article['title'], article['attribution'], article['intro']]):
             continue
         shown.append({**article, 'matching_unit': match['unit']} if match else article)
+    browse_all = category == 'all' and not has_filters
+    featured_groups = [
+        {'id': key, 'label': CATEGORIES[key], 'articles': [row for row in featured if row['category'] == key]}
+        for key in ('poetry', 'prose')
+    ] if browse_all else []
+    prose_genres = [row for row in catalog['genres'] if row['category'] == 'prose']
+    genre_choices = prose_genres if category == 'books' else [
+        row for row in catalog['genres'] if category in ('all', row['category'])
+    ]
     return render(request, 'classical/index.html', {
         'study_area': 'chinese', 'catalog': catalog, 'articles': shown,
-        'featured': featured, 'total': len(featured), 'q': q, 'filters': filters, 'curriculum': curriculum,
-        'question_count': sum(len(article['questions']) for article in articles),
+        'featured': featured, 'q': q, 'filters': filters, 'curriculum': curriculum,
+        'categories': CATEGORIES, 'category': category, 'category_label': CATEGORIES[category],
+        'featured_groups': featured_groups, 'prose_genres': prose_genres, 'genre_choices': genre_choices,
+        'show_books': not has_filters and category in ('all', 'books'),
     })
 
 
@@ -123,6 +158,15 @@ def detail(request, slug):
     context, response = page_context(request, slug, 'detail')
     if response is not None:
         return response
+    if context['collection']:
+        context['directory_url'] = reverse('classical-book', args=[context['collection']['id']])
+        context['directory_label'] = '全书目录'
+    elif context['article']['category'] == 'poetry':
+        context['directory_url'] = reverse('classical', query={'category': 'poetry'})
+        context['directory_label'] = '古诗词目录'
+    else:
+        context['directory_url'] = reverse('classical')
+        context['directory_label'] = '精读目录'
     modes = ('read', 'recite', 'practice')
     context['initial_mode'] = request.GET.get('mode') if request.GET.get('mode') in modes else 'read'
     context['initial_line'] = next((row['id'] for row in context['article']['sentences'] if row['id'] == request.GET.get('line')), '')
@@ -171,6 +215,10 @@ def print_article(request, slug):
     return render(request, 'classical/print.html', context)
 
 
+def source_return_signer(poetry_id):
+    return Signer(salt=f'classical.source-return.{poetry_id}')
+
+
 @require_safe
 def source(request, slug):
     from poetry.models import PoetryText
@@ -179,14 +227,20 @@ def source(request, slug):
     context, response = page_context(request, slug, 'source')
     if response is not None:
         return response
+    line = request.GET.get('line')
     pin = context['article'].get('source_ref')
     reference = None
-    if 'line' in request.GET:
-        sentence = next((row for row in context['article']['sentences'] if row['id'] == request.GET.get('line')), None)
+    if line is not None:
+        sentence = next((row for row in context['article']['sentences'] if row['id'] == line), None)
         if sentence is None:
             raise Http404('没有找到这则原文。')
         reference = sentence.get('reference')
         pin = reference.get('source_ref') if reference else None
+    return_url = reverse(
+        'classical-detail', args=[context['article']['id']],
+        query={'line': line} if line else None, fragment=f'line-{line}' if line else None,
+    )
+    context['return_url'] = return_url
     context['source_url'] = reference['url'] if reference else context['article']['source']['url']
     ready = set(Dataset.objects.filter(code__in=('poetry', 'ancient-classics'), state='ready').values_list('code', flat=True)) if pin else set()
     if pin and ready == {'poetry', 'ancient-classics'}:
@@ -195,5 +249,6 @@ def source(request, slug):
             document__sha256=pin['sha256'], locator=pin['locator'],
         ).only('id', 'body').first()
         if row and pin['anchor_text'] in row.body:
-            return redirect('poetry-detail', pk=row.pk)
+            token = source_return_signer(row.pk).sign(return_url)
+            return redirect(reverse('poetry-detail', args=[row.pk], query={'study_return': token}))
     return render(request, 'classical/source.html', context)

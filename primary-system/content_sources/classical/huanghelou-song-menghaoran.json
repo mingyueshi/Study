@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "id": "huanghelou-song-menghaoran",
+  "title": "黄鹤楼送孟浩然之广陵",
+  "attribution": "唐 · 李白",
+  "level": "starter",
+  "genre": "farewell",
+  "skills": ["meaning", "referent", "reason"],
+  "curriculum": null,
+  "intro": "帆影已经消失，为什么李白还望着长江？",
+  "background": "诗题里的「之」是「到、往」的意思。李白在黄鹤楼送别孟浩然。孟浩然要去广陵，也就是今天的扬州。",
+  "editorial_note": "这是一首七言绝句，每句七个字。试着按二、二、三停顿，听听「楼」「州」「流」的韵脚。",
+  "photo": {
+    "image": "classical/photos/yellow-crane-tower.jpg",
+    "alt": "武汉黄鹤楼的多层屋檐向上翘起，楼后能看见长江和长江大桥。",
+    "caption": "试着找找楼后的长江。图为武汉蛇山上 1985 年重建开放的黄鹤楼。",
+    "credit": "Gary Todd · CC0 1.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Yellow_Crane_Tower,_Wuhan_(10160098704).jpg"
+  },
+  "source": {
+    "work": "《全唐诗》",
+    "section": "卷一百七十四 · 李白",
+    "url": "https://zh.wikisource.org/w/index.php?title=黃鶴樓送孟浩然之廣陵&oldid=2648633",
+    "text_url": "https://c1.ykt.cbern.com.cn/%E5%90%88%E5%B9%B6%E7%94%B5%E5%AD%90%E6%95%99%E6%9D%90/0321/%E7%BB%9F%E7%BC%96%E7%89%88/%E5%B0%8F%E5%AD%A6/%E8%AF%AD%E6%96%87/%E4%BA%94%E5%B9%B4%E7%BA%A7/%E4%B9%89%E5%8A%A1%E6%95%99%E8%82%B2%E6%95%99%E7%A7%91%E4%B9%A6%C2%B7%E8%AF%AD%E6%96%87%C2%B7%E4%BA%94%E5%B9%B4%E7%BA%A7%E4%B8%8B%E5%86%8C.pdf#page=73",
+    "note": "本页原文据统编小学语文五年级下册第 68 页，第三句用「碧空尽」。本机《全唐诗》资料库所收版本作「碧山尽」。"
+  },
+  "source_ref": {
+    "version": "b8594f81a89752241442f2ce267d6f66f96704ee+t2s017",
+    "path": "poetry/simplified/全唐诗/poet.tang.8000.json",
+    "locator": "/416",
+    "sha256": "e051ba41ab0fde4e341591f55ca5eec7b9ed399a84935c2b4acd3125b321bea2",
+    "anchor_text": "孤帆远影碧山尽，唯见长江天际流。"
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "故人西辞黄鹤楼，",
+      "chunks": ["故人", "西辞", "黄鹤楼，"],
+      "hints": ["故人", "黄鹤楼"],
+      "translation": "老朋友孟浩然从西边的黄鹤楼辞别，踏上旅程。",
+      "explanation": "黄鹤楼在扬州的西边。「西辞」写他从西边的出发地告别。再读下一句，就知道船往哪里去。",
+      "notes": [
+        {"id": "old-friend", "quote": "故人", "kind": "referent", "meaning": "老朋友。", "refers_to": "孟浩然", "reason": "诗题交代了李白送别的是孟浩然。"},
+        {"id": "leave", "quote": "西辞", "kind": "word", "meaning": "辞别位于西边的地方。「辞」是辞别。"},
+        {"id": "tower", "quote": "黄鹤楼", "kind": "word", "meaning": "一座临近长江的楼阁，在今天的湖北武汉。"}
+      ]
+    },
+    {
+      "id": "s2",
+      "text": "烟花三月下扬州。",
+      "chunks": ["烟花", "三月", "下扬州。"],
+      "hints": ["烟花", "扬州"],
+      "translation": "农历三月，春日烟霭与繁花相映，孟浩然乘船顺江而下，前往扬州。",
+      "explanation": "「烟花三月」写送别时的春色，「下」点明船顺长江下行。从诗句可以连起两地，从黄鹤楼所在的武汉往东去扬州。",
+      "notes": [
+        {"id": "spring", "quote": "烟花", "kind": "word", "meaning": "这里形容烟霭与繁花相映的春景。"},
+        {"id": "month", "quote": "三月", "kind": "word", "meaning": "农历三月，此时已是暮春。"},
+        {"id": "downstream", "quote": "下", "kind": "word", "reading": "xià", "meaning": "顺着江水往下游走。"},
+        {"id": "yangzhou", "quote": "扬州", "kind": "word", "meaning": "就是诗题里的广陵，在今天的江苏。"}
+      ]
+    },
+    {
+      "id": "s3",
+      "text": "孤帆远影碧空尽，",
+      "chunks": ["孤帆", "远影", "碧空尽，"],
+      "hints": ["孤帆", "碧空"],
+      "translation": "朋友的船越行越远，只剩一点帆影，最后消失在蓝天尽头。",
+      "explanation": "「孤帆」「远影」「尽」让人跟着李白的目光，看朋友的帆船越变越小，直到看不见。",
+      "notes": [
+        {"id": "sail", "quote": "孤帆", "kind": "referent", "meaning": "一叶帆，这里用帆指船。", "refers_to": "孟浩然乘坐的船", "reason": "上句写孟浩然下扬州，这一句接着写他所乘的船远去。"},
+        {"id": "silhouette", "quote": "远影", "kind": "word", "meaning": "帆船远去后从岸上望见的模糊影子。"},
+        {"id": "blue-sky", "quote": "碧空", "kind": "word", "meaning": "青蓝色的天空。"},
+        {"id": "disappear", "quote": "尽", "kind": "word", "reading": "jìn", "meaning": "消失，从这里已经看不到帆影。"}
+      ]
+    },
+    {
+      "id": "s4",
+      "text": "唯见长江天际流。",
+      "chunks": ["唯见", "长江", "天际流。"],
+      "hints": ["长江", "天际"],
+      "translation": "只看见长江水向着天边流去。",
+      "explanation": "帆影消失之后，诗人眼前还留下流向天边的长江。「唯见」把目送的时间拉长了，让人读出他对朋友的留恋。",
+      "notes": [
+        {"id": "only", "quote": "唯见", "kind": "word", "reading": "wéi jiàn", "meaning": "只看见。「唯」是「只」的意思。"},
+        {"id": "horizon", "quote": "天际", "kind": "word", "reading": "tiān jì", "meaning": "天边，这里指远望时江水和天空仿佛相接的地方。"}
+      ]
+    }
+  ],
+  "overview": {
+    "sequence": [
+      "黄鹤楼送别。看看第一句，谁辞别了这座楼？",
+      "暮春顺江下扬州。用手比画孟浩然离开武汉、沿江向东的方向。",
+      "孤帆变成远影。想象眼前帆船的大小怎样变化。",
+      "帆影消失，只剩江流。读出李白的目光最后停在哪里。"
+    ],
+    "question": "帆影消失后，为什么还要写江水？",
+    "answer": "末句把读者留在送别人的视线里。帆影已经消失，他仍望着江水流向朋友所去的方向，显得依依不舍。",
+    "takeaway": "读送别诗时，可以找一找诗人一直在看什么，再想想他为什么舍不得移开目光。"
+  },
+  "questions": [
+    {
+      "id": "friend",
+      "type": "choice",
+      "skill": "referent",
+      "sentence": "s1",
+      "prompt": "「故人西辞黄鹤楼」里的「故人」是谁？",
+      "choices": ["黄鹤楼的主人", "孟浩然", "李白"],
+      "answer": 1,
+      "explanation": "回看诗题。李白是送行的人，孟浩然是他在黄鹤楼送别的老朋友。"
+    },
+    {
+      "id": "route",
+      "type": "choice",
+      "skill": "meaning",
+      "sentence": "s2",
+      "prompt": "「烟花三月下扬州」的「下」写出了怎样的行程？",
+      "choices": ["从黄鹤楼下楼走到城门", "坐船从扬州往武汉去", "从武汉顺着长江到扬州"],
+      "answer": 2,
+      "explanation": "「下」在这里是顺流而下。出发地是黄鹤楼所在的武汉，目的地是扬州。"
+    },
+    {
+      "id": "view",
+      "type": "choice",
+      "skill": "reason",
+      "sentence": "s4",
+      "prompt": "把后两句连起来读，李白最后还看见什么？",
+      "choices": ["流向天边的长江", "孟浩然还站在船上", "黄鹤楼上有一面船帆"],
+      "answer": 0,
+      "explanation": "第三句的「尽」写帆影消失，第四句的「唯见」告诉我们，此刻只剩江水流向天边。"
+    },
+    {
+      "id": "explain-farewell",
+      "type": "selfcheck",
+      "skill": "reason",
+      "sentence": "s4",
+      "prompt": "用「尽」和「唯见」说说，你从哪里读出了李白对朋友的留恋？",
+      "answer": "「尽」写帆影已消失，「唯见」写他仍看着江水流向远处。一直看到这个时候，可以体会出李白舍不得朋友离开。",
+      "explanation": "讲述时先说眼前景象怎样变，再说这样的目送让你读出怎样的心情。"
+    }
+  ]
+}

@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="{% static 'poetry/detail.css' %}">
 {% url 'poetry-index' as list_url %}
 {% include 'reference_library/breadcrumbs.html' with subject_title='古诗文' subject_url=list_url current_title=record.title %}
+{% if study_return_url %}<p><a class="button small" href="{{ study_return_url }}">← 返回精读</a></p>{% endif %}
 {% solar_journey request.GET.solar_term 'poetry' %}
 <article class="ref-poem" id="poem-top">
   <header class="ref-header ref-poem-head"><div><p class="ref-kicker">{{ record.document.collection }}{% if record.document.collection %} · {% endif %}<span class="ref-poem-layer">{{ layer_label }}</span>{% if pair %} · <a href="{% url 'poetry-detail' pair.pk %}{% reference_query %}">{% if current_layer == 'simplified' %}查看繁体原文{% else %}查看简体展示{% endif %}</a>{% endif %}</p>

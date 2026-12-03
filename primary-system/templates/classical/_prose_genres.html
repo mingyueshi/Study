@@ -1,0 +1,6 @@
+<nav class="cw-genres" aria-label="古文体裁">
+  <a class="cw-button" href="{% url 'classical' %}{% querystring category='prose' genre=None %}"{% if category == 'prose' and not filters.genre %} aria-current="page"{% endif %}>全部古文</a>
+  {% for item in prose_genres %}
+    <a class="cw-button" href="{% url 'classical' %}{% querystring category='prose' genre=item.id %}"{% if filters.genre == item.id %} aria-current="page"{% endif %}>{{ item.label }}</a>
+  {% endfor %}
+</nav>

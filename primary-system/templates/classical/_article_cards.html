@@ -1,0 +1,29 @@
+{% load static %}
+<div class="cw-card-grid">
+  {% for item in items %}
+    {% url 'classical-detail' item.id as detail_url %}
+    <article class="cw-card" data-article-card="{{ item.id }}" data-revision="{{ item.revision }}">
+      <div class="cw-card-content">
+        <div class="cw-card-copy">
+          <div class="cw-card-top"><span class="cw-badge">{{ item.level_label }}</span><span>{{ item.genre_label }}</span></div>
+          <h3><a href="{{ detail_url }}">{{ item.title }}</a></h3>
+          <p class="cw-byline">{{ item.attribution }} · {{ item.character_count }} 字</p>
+          <p>{% if item.matching_unit %}{{ item.matching_unit.text|truncatechars:120 }}{% else %}{{ item.intro }}{% endif %}</p>
+          <div class="cw-tags">{% for label in item.skill_labels %}<span>{{ label }}</span>{% endfor %}</div>
+        </div>
+        {% if item.photo %}<img class="cw-card-photo" src="{% static item.photo.image %}" alt="{{ item.photo.alt }}" loading="lazy" decoding="async">{% endif %}
+      </div>
+      <footer>
+        {% if item.curriculum %}<span class="cw-curriculum">{{ item.curriculum.label }}</span>{% else %}<span class="cw-byline">选读</span>{% endif %}
+        <span class="cw-read-mark" data-card-mark></span>
+        {% if item.matching_unit %}
+          <a class="cw-card-link" href="{{ detail_url }}?line={{ item.matching_unit.id }}#line-{{ item.matching_unit.id }}">定位到匹配{{ item.unit_label }} →</a>
+        {% else %}
+          <a class="cw-card-link" href="{{ detail_url }}">进入精读 →</a>
+        {% endif %}
+      </footer>
+    </article>
+  {% empty %}
+    <div class="cw-empty"><h3>这次还没有找到</h3><p>试试少选一个条件，或换一个原文里的词。</p><a class="cw-button" href="{% url 'classical' %}">看看全部篇目</a></div>
+  {% endfor %}
+</div>

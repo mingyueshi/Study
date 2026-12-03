@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 
 SOURCE_DIR = Path(__file__).resolve().parent.parent / 'content_sources' / 'classical'
 ID_RE = re.compile(r'^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$')
+FEATURED_CATEGORIES = {'prose': '古文', 'poetry': '古诗词'}
 
 
 class InvalidContent(ValueError):
@@ -82,6 +83,15 @@ def validate_article(article, catalog):
     require(isinstance(source, dict), '缺少出处。')
     for key in ('work', 'section', 'url', 'note'):
         text(source.get(key))
+    if 'text_url' in source:
+        validate_source_url(source['text_url'])
+    if 'photo' in article:
+        photo = article['photo']
+        require(isinstance(photo, dict), '实拍图格式有误。')
+        for key in ('image', 'alt', 'caption', 'credit'):
+            text(photo.get(key))
+        require(bool(re.fullmatch(r'classical/photos/[a-z0-9-]+\.(?:jpg|webp)', photo['image'])), '实拍图须使用本馆的本地静态图片。')
+        validate_source_url(photo.get('url'))
     validate_source_url(source['url'])
     pin = article.get('source_ref')
     if pin is not None:
@@ -219,6 +229,8 @@ def validate_library(catalog, articles):
         unique_ids(catalog.get(group))
         for row in catalog[group]:
             text(row.get('label'))
+    for genre in catalog['genres']:
+        require(genre.get('category', 'prose') in tuple(FEATURED_CATEGORIES), '体裁分类有误。')
     ids = catalog['articles']
     require([article.get('id') for article in articles] == registered_ids(catalog), '目录与篇目文件不一致。')
     require(len({article.get('title') for article in articles}) == len(articles), '篇名重复。')
@@ -288,11 +300,16 @@ def load_library(source_dir=SOURCE_DIR):
         articles = published
     except (OSError, json.JSONDecodeError, KeyError, TypeError, AttributeError) as error:
         raise InvalidContent('古文精读馆：课程文件缺失或结构损坏。') from error
+    genres = {row['id']: row for row in catalog['genres']}
+    for genre in genres.values():
+        genre.setdefault('category', 'prose')
     for article in articles:
         article['revision'] = hashlib.sha256(json.dumps(article, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
         article.setdefault('unit_label', '句')
         article['level_label'] = next(row['label'] for row in catalog['levels'] if row['id'] == article['level'])
-        article['genre_label'] = next(row['label'] for row in catalog['genres'] if row['id'] == article['genre'])
+        genre = genres[article['genre']]
+        article['genre_label'] = genre['label']
+        article['category'] = genre['category']
         article['skill_labels'] = [row['label'] for row in catalog['skills'] if row['id'] in article['skills']]
         article['character_count'] = sum(len(re.findall(r'[\u3400-\u9fff]', row['text'])) for row in article['sentences'])
     for collection in catalog.get('collections', []):

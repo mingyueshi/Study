@@ -231,7 +231,7 @@ SPECIAL_ENTRIES = (
      'blurb': '8 个阅读主题。从诗歌、四大名著到名家名篇，边读边练习找线索。'},
     {'route': 'classical', 'subject': '语文', 'area': 'chinese', 'icon': 'classical', 'color': 'chinese',
      'name': '古文精读馆', 'tag': '一句一句读懂 →',
-     'blurb': '精选 11 篇古文，含《滕王阁序》分段精读，另设《论语》《道德经》两部全书。逐句查词、听读背诵，配 367 道练习和打印复习纸。'},
+     'blurb': '按体裁选古文，逐句精读《黄鹤楼送孟浩然之广陵》，查阅《论语》《道德经》全书。配词句译解、背诵和自测。'},
     {'route': 'couplets', 'subject': '语文', 'area': 'chinese', 'icon': 'couplets', 'color': 'chinese',
      'name': '对联工坊', 'tag': '来对一对 →',
      'blurb': '数数有几个字，听听句尾的声音，给上联找搭档。再写一副自己的对联，看看贴上门的样子。'},

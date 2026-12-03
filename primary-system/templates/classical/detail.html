@@ -19,6 +19,7 @@
 <details class="study-reading-group" id="cw-contents" open>
   <summary>本篇目录</summary>
   <nav class="study-reading-links" aria-label="本篇学习步骤">
+    {% if article.category == 'poetry' %}<a href="#poem">全诗原文 <span aria-hidden="true">↓</span></a>{% endif %}
     <a href="#read">逐{{ article.unit_label }}精读 <span aria-hidden="true">↓</span></a>
     <a href="#story">串起整篇 <span aria-hidden="true">↓</span></a>
     <a href="#recite">试着背诵 <span aria-hidden="true">↓</span></a>
@@ -58,10 +59,27 @@
 </details>
 {% endblock %}
 {% block classical_main %}
-<div class="study-reading-tools" data-js-only hidden>
-  <button type="button" data-cw-open aria-controls="cw-contents">打开本篇目录</button>
+<div class="study-reading-tools">
+  <a class="cw-button" href="{{ directory_url }}">← 返回{{ directory_label }}</a>
+  <button type="button" data-cw-open aria-controls="cw-contents" data-js-only hidden>打开本篇目录</button>
 </div>
 {% if q %}{% include 'classical/_matches.html' with unit_label=article.unit_label same_article=True %}{% endif %}
+{% if article.category == 'poetry' %}
+      <section id="poem" class="cw-section cw-poem" aria-labelledby="cw-poem-title">
+        <div>
+          <h2 id="cw-poem-title">先读全诗</h2>
+          <blockquote class="cw-original cw-poem-verses">
+            {% for sentence in article.sentences %}<p>{{ sentence.text }}</p>{% endfor %}
+          </blockquote>
+        </div>
+        {% if article.photo %}
+          <figure class="cw-poem-photo">
+            <img src="{% static article.photo.image %}" alt="{{ article.photo.alt }}">
+            <figcaption>{{ article.photo.caption }} <a href="{{ article.photo.url }}" target="_blank" rel="noopener noreferrer">{{ article.photo.credit }}（需联网）</a></figcaption>
+          </figure>
+        {% endif %}
+      </section>
+{% endif %}
       <section id="read" class="cw-section" aria-labelledby="cw-read-title">
         <div class="cw-section-heading"><div><p class="cw-eyebrow">01 · 先读顺，再读懂</p><h2 id="cw-read-title">一{{ article.unit_label }}一{{ article.unit_label }}，找线索</h2></div><span class="cw-badge">{{ article.sentences|length }} {{ article.unit_label }}</span></div>
         <p>{{ article.background }}</p><p class="cw-editorial">{{ article.editorial_note }}</p>
@@ -113,7 +131,16 @@
           <details class="cw-answer" data-answer="{{ question.id }}"><summary>{% if question.type == 'selfcheck' %}说完后，看看参考思路{% else %}查看参考答案与解析{% endif %}</summary><p><strong>{{ question.answer_text }}</strong></p><p>{{ question.explanation }}</p>{% if question.type == 'selfcheck' %}<label class="cw-selfcheck" data-js-only hidden><input type="checkbox" data-selfcheck="{{ question.id }}"> 我已对照思路检查过自己的讲述</label>{% endif %}</details><a class="cw-evidence-link" href="#line-{{ question.sentence }}" data-evidence="{{ question.sentence }}">回到对应原句 ↑</a>
         </article>{% endfor %}<button class="cw-button" type="button" data-reset-quiz data-js-only hidden>重新练习本篇</button>
       </section>
-      <section class="cw-section cw-sources" aria-labelledby="cw-source-title"><h2 id="cw-source-title">这一篇从哪里来？</h2><p><strong>{{ article.source.work }}</strong> · {{ article.source.section }}</p><p>{{ article.source.note }}</p>{% if article.source_ref %}<p><a href="{% url 'classical-source' article.id %}">查本机原典所在篇章 →</a></p><p class="cw-help">原典与教学选段可能有文字、节选和标点差别，学习时以本篇选用文本为准。</p>{% endif %}<a href="{{ article.source.url }}" target="_blank" rel="noopener noreferrer">查阅原典出处（需联网）↗</a>{% if article.edition %}<p><a href="{{ article.edition.url }}" target="_blank" rel="noopener noreferrer">{{ article.edition.label }}（需联网）↗</a></p><p>{{ article.edition.note }}</p>{% endif %}<p class="cw-help">正文、解释和练习随项目保存，阅读时无需访问外部网站。</p></section>
-      <nav class="cw-next" aria-label="前后篇目">{% if previous %}<a href="{% url 'classical-detail' previous.id %}">← {{ previous.title }}</a>{% endif %}{% if collection %}<a href="{% url 'classical-book' collection.id %}">回到全书目录</a>{% else %}<a href="{% url 'classical' %}">回到篇目目录</a>{% endif %}{% if following %}<a href="{% url 'classical-detail' following.id %}">{{ following.title }} →</a>{% endif %}</nav>
+      <section class="cw-section cw-sources" aria-labelledby="cw-source-title">
+        <h2 id="cw-source-title">这一篇从哪里来？</h2>
+        <p><strong>{{ article.source.work }}</strong> · {{ article.source.section }}</p>
+        <p>{{ article.source.note }}</p>
+        {% if article.source_ref %}<p><a href="{% url 'classical-source' article.id %}">查本机原典所在篇章 →</a></p><p class="cw-help">原典与教学选段可能有文字、节选和标点差别，学习时以本篇选用文本为准。</p>{% endif %}
+        <a href="{{ article.source.url }}" target="_blank" rel="noopener noreferrer">查阅原典出处（需联网）↗</a>
+        {% if article.source.text_url %}<p><a href="{{ article.source.text_url }}" target="_blank" rel="noopener noreferrer">查阅本篇选用的教材原文（需联网）↗</a></p>{% endif %}
+        {% if article.edition %}<p><a href="{{ article.edition.url }}" target="_blank" rel="noopener noreferrer">{{ article.edition.label }}（需联网）↗</a></p><p>{{ article.edition.note }}</p>{% endif %}
+        <p class="cw-help">正文、解释和练习随项目保存，阅读时无需访问外部网站。</p>
+      </section>
+      <nav class="cw-next" aria-label="前后篇目">{% if previous %}<a href="{% url 'classical-detail' previous.id %}">← {{ previous.title }}</a>{% endif %}<a href="{{ directory_url }}">返回{{ directory_label }}</a>{% if following %}<a href="{% url 'classical-detail' following.id %}">{{ following.title }} →</a>{% endif %}</nav>
   <noscript><p class="cw-editorial">当前未启用脚本，仍可阅读原文、展开讲解、查看练习答案与打开打印页。朗读、遮挡背诵和即时判题需要启用脚本。</p></noscript>
 {% endblock %}

@@ -1,8 +1,11 @@
 from django.core.paginator import Paginator
+from django.core.signing import BadSignature
 from django.db.models import Q
 from django.shortcuts import render, get_object_or_404
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
+
+from classical.views import source_return_signer
 from reference_library.models import Dataset
 from .models import PoetryDocument, PoetryText, PoetryExclusion
 
@@ -56,6 +59,13 @@ def detail(request, pk):
         PoetryText.objects.select_related("document").defer("document__original_data"),
         pk=pk,
     )
+    study_return_url = ""
+    token = request.GET.get("study_return")
+    if token:
+        try:
+            study_return_url = source_return_signer(row.pk).unsign(token)
+        except BadSignature:
+            pass
     # 同源双层：同 locator + collection 下的另一层文本（raw/derived ↔ simplified）。
     current_layer = row.document.layer
     if current_layer == "simplified":
@@ -126,6 +136,7 @@ def detail(request, pk):
         "poetry/detail.html",
         {
             "record": row,
+            "study_return_url": study_return_url,
             "pair": pair,
             "current_layer": current_layer,
             "layer_label": layer_label,
