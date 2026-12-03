@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "84e934028f6698bf4d4c766fc8d713251d74e378",
+      "date": "2026-12-03",
+      "title": "完善古文精读分类并新增《黄鹤楼送孟浩然之广陵》"
+    },
+    {
       "revision": "37492c15060ed888f1b7162b940338325ca4fa2c",
       "date": "2026-12-03",
       "title": "升级 Nova 后台主题至 0.6.7"
