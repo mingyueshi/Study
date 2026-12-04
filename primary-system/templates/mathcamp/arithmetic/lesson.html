@@ -1,0 +1,41 @@
+{% extends 'mathcamp/arithmetic/base.html' %}
+{% load static %}
+{% block arithmetic_content %}
+<header class="ac-heading">
+  <p class="ac-kicker">{{ lesson.group }}</p>
+  <h1>{{ lesson.title }}</h1><p>{{ lesson.lead }}</p>
+  <a class="ac-primary" href="{% url 'arithmetic-practice' lesson.id %}">做本课练习 →</a>
+</header>
+<div class="study-reading-layout" data-sidebar-layout=".ac-sidebar" data-sidebar-width="280px" data-sidebar-label="课程目录">
+  <div class="study-reading-main ac-methods">
+    {% for method in methods %}
+    <section class="ac-method" id="{{ method.id }}">
+      <h2>{{ method.title }}</h2>
+      <p>{{ method.rule }}</p>
+      {% if method.rectangle %}{% include 'mathcamp/arithmetic/rectangle.html' with model=method only %}{% endif %}
+      {% if method.pair_target %}
+      <div class="ac-pair" data-pair data-start="{{ method.addends.0 }}" data-target="{{ method.pair_target }}" hidden>
+        <p>点一个数，和 <b>{{ method.addends.0 }}</b> 凑成 <b>{{ method.pair_target }}</b>。</p>
+        <div class="ac-tokens">{% for number in method.addends|slice:"1:" %}<button type="button" data-addend="{{ number }}" aria-pressed="false">{{ number }}</button>{% endfor %}</div>
+        <p data-pair-result role="status"></p>
+      </div>
+      {% endif %}
+      {% if method.frames %}{% include 'mathcamp/arithmetic/demo.html' %}{% else %}
+      <div class="ac-worked">
+        <div class="ac-expression">{{ method.steps.0 }}</div>
+        <p>{{ method.hint }}</p>
+        <details><summary>展开变形过程</summary>{% include 'mathcamp/arithmetic/steps.html' with steps=method.steps only %}</details>
+      </div>
+      {% endif %}
+    </section>
+    {% endfor %}
+    <div class="ac-actions"><a class="ac-primary" href="{% url 'arithmetic-practice' lesson.id %}">做本课练习 →</a><a class="ac-link" href="{% url 'arithmetic' %}">回专题选课</a></div>
+  </div>
+  <aside class="ac-sidebar study-reading-sidebar" aria-label="课程目录">
+    <details class="study-reading-group" open><summary>本课方法</summary><nav class="study-reading-links">{% for method in lesson.methods %}<a href="#{{ method.id }}">{{ method.title }}</a>{% endfor %}</nav></details>
+    <details class="study-reading-group" open><summary>简便运算各课</summary><nav class="study-reading-links">{% for other in lessons %}<a href="{% url 'arithmetic-lesson' other.id %}"{% if other.id == lesson.id %} aria-current="page"{% endif %}>{{ other.title }}</a>{% endfor %}</nav></details>
+  </aside>
+</div>
+<script src="{% static 'mathcamp/arithmetic.js' %}" defer></script>
+<script src="{% static 'mathcamp/arithmetic-demo.js' %}" defer></script>
+{% endblock %}

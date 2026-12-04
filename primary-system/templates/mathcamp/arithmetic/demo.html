@@ -1,0 +1,23 @@
+<div class="ac-worked ac-demo" data-demo>
+  <div class="ac-demo-head">
+    <b>看算式变形</b>
+    <span class="ac-step-count" data-demo-count hidden>第 1 / {{ method.frames|length }} 步</span>
+  </div>
+  <div class="ac-key" aria-label="算式标记">{% for label in method.visual.groups %}<span><i data-ink="{{ forloop.counter }}" aria-hidden="true"></i>{{ label }}</span>{% endfor %}</div>
+  <div class="ac-stage" aria-live="polite" aria-atomic="true">
+    <div class="ac-stage-math">{% include 'mathcamp/arithmetic/colored_line.html' with frame=method.frames.0 only %}</div>
+    <p class="ac-stage-caption">{{ method.frames.0.caption }}</p>
+  </div>
+  <div class="ac-demo-controls" hidden>
+    <button type="button" data-demo-back disabled>上一步</button>
+    <button type="button" data-demo-next>下一步</button>
+  </div>
+  <details class="ac-demo-details">
+    <summary>展开变形过程</summary>
+    <ol class="ac-steps" aria-label="逐步计算">
+      {% for frame in method.frames %}
+      <li>{% if not forloop.first %}<span class="ac-equals">=</span>{% endif %}{% include 'mathcamp/arithmetic/colored_line.html' with frame=frame only %}<p class="ac-frame-caption">{{ frame.caption }}</p></li>
+      {% endfor %}
+    </ol>
+  </details>
+</div>

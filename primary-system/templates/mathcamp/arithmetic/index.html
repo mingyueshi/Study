@@ -1,0 +1,27 @@
+{% extends 'mathcamp/arithmetic/base.html' %}
+{% block arithmetic_content %}
+<header class="ac-hero">
+  <div>
+    <h1>简便运算</h1>
+    <p class="ac-lead">哪两个数先算，能让下一步更轻松？</p>
+    <p>从四年级的两张讲义出发，练习凑整、配对和乘法分配律，再试着把这些方法用到除法、小数和生活问题里。</p>
+    <div class="ac-actions"><a class="ac-primary" href="{% url 'arithmetic-lesson' lessons.0.id %}">从加减凑整开始 →</a><a class="ac-link" href="{% url 'arithmetic-mixed' %}">混合练习 · {{ lessons|length }} 题</a></div>
+  </div>
+  {% include 'mathcamp/arithmetic/rectangle.html' with model=featured only %}
+</header>
+{% for group, entries in groups.items %}
+<section class="ac-directory">
+  <h2>{{ group }}</h2>
+  <div class="ac-cards">
+    {% for entry in entries %}
+    <article class="ac-card">
+      <div class="ac-preview" aria-label="例题">{{ entry.methods.0.steps.0 }}</div>
+      <h3><a href="{% url 'arithmetic-lesson' entry.id %}">{{ entry.title }}</a></h3>
+      <p>{{ entry.lead }}</p>
+      <div class="ac-actions"><a class="ac-link" href="{% url 'arithmetic-lesson' entry.id %}">看 {{ entry.methods|length }} 个方法演示 →</a><a href="{% url 'arithmetic-practice' entry.id %}">练 {{ entry.count }} 题</a></div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

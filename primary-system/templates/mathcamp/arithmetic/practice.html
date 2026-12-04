@@ -1,0 +1,52 @@
+{% extends 'mathcamp/arithmetic/base.html' %}
+{% load static %}
+{% block title %}{{ lesson.title|default:'混合练习' }} · 简便运算练习 · 乐学堂{% endblock %}
+{% block arithmetic_content %}
+<header class="ac-heading">
+  <h1>{% if lesson %}{{ lesson.title }} · 练习{% else %}简便运算 · 混合练习{% endif %}</h1>
+  <p>{% if lesson %}共 {{ items|length }} 题。先在纸上写下最省力的第一步，再核对答案。{% else %}每课抽一道，共 {{ items|length }} 题。先判断适合用哪种方法，再动笔算。{% endif %}</p>
+</header>
+<div class="ac-practice" data-practice>
+  <div class="ac-toolbar" data-enhanced hidden>
+    <strong data-position></strong><span data-score role="status"></span>
+    <div class="ac-controls">
+      <button type="button" data-back>上一题</button><button type="button" data-forward>下一题</button>
+      <button type="button" data-revisit hidden>回到待订正题</button>
+    </div>
+  </div>
+  <noscript><p>在纸上作答后，可逐题展开提示和解法。</p></noscript>
+  {% for item in items %}
+  <section class="ac-question" data-question data-correct="{{ item.correct }}" aria-labelledby="q-{{ forloop.counter }}">
+    <h2 id="q-{{ forloop.counter }}" tabindex="-1">第 {{ forloop.counter }} 题 · {% if item.choices %}选出等值算式{% elif item.blank %}填出方框里的数{% elif item.prompt %}解决问题{% else %}怎样算更简便{% endif %}</h2>
+    {% if item.prompt %}<p class="ac-prompt">{{ item.prompt }}</p>{% endif %}
+    {% if item.blank %}<p class="ac-expression">{{ item.blank }}</p>{% elif not item.prompt or item.choices %}<p class="ac-expression">{{ item.steps.0 }}</p>{% endif %}
+    <form class="ac-response" data-enhanced hidden>
+      {% if item.choices %}
+      <fieldset><legend>哪个算式与原式的结果相同？</legend>{% for option in item.choices %}<label class="ac-choice"><input type="radio" name="answer" value="{{ forloop.counter0 }}">{{ option }}</label>{% endfor %}</fieldset>
+      {% else %}
+      <label>你的答案<input type="text" inputmode="decimal" name="answer" autocomplete="off" placeholder="输入数值"></label>
+      {% endif %}
+      <button class="ac-primary" type="submit">检查答案</button>
+    </form>
+    {% if item.choices %}<noscript><ul>{% for option in item.choices %}<li>{{ option }}</li>{% endfor %}</ul></noscript>{% endif %}
+    <p class="ac-feedback" role="status" data-feedback></p>
+    <div class="ac-help">
+      <details><summary>给我一点提示</summary><p>{{ item.hint }}</p></details>
+      <details data-solution><summary>看答案与解法</summary>
+        {% if item.choices %}<p>等值算式为 <b>{{ item.solution_choice }}</b>。</p>{% endif %}
+        <p>{{ item.hint }}</p>
+        {% include 'mathcamp/arithmetic/steps.html' with steps=item.steps only %}
+        <a class="ac-link" href="{% url 'arithmetic-lesson' item.lesson.id %}#{{ item.method.id }}">看「{{ item.method.title }}」分步演示</a>
+      </details>
+    </div>
+  </section>
+  {% endfor %}
+  <div class="ac-finish" data-finish hidden><strong>这组题全部答对了。</strong></div>
+  <nav class="ac-actions" aria-label="继续学习">
+    {% if lesson %}<a class="ac-link" href="{% url 'arithmetic-lesson' lesson.id %}">回本课看例题</a><a class="ac-link" href="{% url 'arithmetic-mixed' %}">试试混合练习 →</a>
+    {% else %}<a class="ac-link" href="{% url 'arithmetic-mixed' %}">再抽一组混合题 →</a>{% endif %}
+    <a href="{% url 'arithmetic' %}">回专题选课</a>
+  </nav>
+</div>
+<script src="{% static 'mathcamp/practice.js' %}" defer></script>
+{% endblock %}

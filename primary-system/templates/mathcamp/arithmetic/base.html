@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{% if lesson %}{{ lesson.title }} · {% endif %}简便运算 · 乐学堂{% endblock %}
+{% block content %}
+{% include 'study_topics/tool_layout_css.html' %}
+<link rel="stylesheet" href="{% static 'mathcamp/arithmetic.css' %}">
+<article class="arithmetic topic-tool-page">
+  <nav class="ac-crumb" aria-label="所在位置">
+    <a href="{% url 'home' %}?area=math#modules-title">数学广场</a>
+    {% if lesson or items %}<span aria-hidden="true">/</span><a href="{% url 'arithmetic' %}">简便运算</a>{% endif %}
+    {% if lesson and items %}<span aria-hidden="true">/</span><a href="{% url 'arithmetic-lesson' lesson.id %}">{{ lesson.title }}</a>{% endif %}
+  </nav>
+  {% block arithmetic_content %}{% endblock %}
+</article>
+{% endblock %}

@@ -1,0 +1,15 @@
+<figure class="ac-figure">
+  <figcaption>沿过道切一刀，两边各有多少个座位？</figcaption>
+  <div class="ac-seating" style="--left: {{ model.rectangle.1 }}fr; --right: {{ model.rectangle.2 }}fr">
+    <div class="ac-width"><span class="ac-whole">{{ model.rectangle.1|add:model.rectangle.2 }} 列</span><span class="ac-part">{{ model.rectangle.1 }} 列</span><span class="ac-part">{{ model.rectangle.2 }} 列</span></div>
+    <b class="ac-height">{{ model.rectangle.0 }} 排</b>
+    <div class="ac-blocks">
+      <b class="ac-whole">{{ model.rectangle.0 }} × {{ model.rectangle.1|add:model.rectangle.2 }}</b>
+      <b class="ac-part">{{ model.rectangle.0 }} × {{ model.rectangle.1 }}</b><b class="ac-part">{{ model.rectangle.0 }} × {{ model.rectangle.2 }}</b>
+    </div>
+  </div>
+  <details class="ac-cut">
+    <summary><span class="ac-closed-label">沿过道分开看</span><span class="ac-open-label">合起来看</span></summary>
+    <p>{{ model.steps.0 }} = {{ model.steps.1 }}</p>
+  </details>
+</figure>
