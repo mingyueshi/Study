@@ -2,6 +2,16 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "e27c8afdf7bbcc9a699a5f4fc4cd90f4372c9c4b",
+      "date": "2026-12-04",
+      "title": "新增三角形内角和亲子图解与专项训练"
+    },
+    {
+      "revision": "f58656fb2ef3aa9ceeb59ecb451ed299d31c7c9d",
+      "date": "2026-12-04",
+      "title": "新增简便运算专题、彩色演示与分层练习"
+    },
+    {
       "revision": "84e934028f6698bf4d4c766fc8d713251d74e378",
       "date": "2026-12-03",
       "title": "完善古文精读分类并新增《黄鹤楼送孟浩然之广陵》"
