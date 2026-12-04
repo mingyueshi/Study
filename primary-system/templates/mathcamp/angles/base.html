@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}{% if items %}专项训练 · {% endif %}{% if lesson %}{{ lesson.title }} · {% endif %}三角形内角和 · 乐学堂{% endblock %}
+{% block content %}
+{% include 'study_topics/tool_layout_css.html' %}
+<link rel="stylesheet" href="{% static 'mathcamp/arithmetic.css' %}">
+<link rel="stylesheet" href="{% static 'mathcamp/angles/course.css' %}">
+<article class="angle-course arithmetic topic-tool-page">
+  <nav class="ac-crumb" aria-label="当前位置"><a href="{% url 'home' %}?area=math#modules-title">数学广场</a>{% if lesson or items %}<span>/</span><a href="{% url 'triangle-angles' %}">三角形内角和</a>{% endif %}{% if items and lesson %}<span>/</span><a href="{% url 'triangle-angles-lesson' lesson.id %}">{{ lesson.title }}</a>{% endif %}</nav>
+  {% block angles %}{% endblock %}
+</article>
+{% endblock %}

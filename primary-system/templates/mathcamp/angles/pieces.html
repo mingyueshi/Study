@@ -1,0 +1,11 @@
+<svg class="ta-pieces" data-reading-preserve viewBox="0 0 480 275" role="img" aria-label="将 A、B、C 三个内角移到同一点，依次拼成 180 度的平角">
+  <polygon class="ta-outline" points="{{ model.outline }}"/>
+  <path class="ta-baseline" d="M141 243 H339"/>
+  {% for piece in model.parts %}
+  <path class="ta-trace tone-{{ forloop.counter }}" d="{{ piece.path }}"/>
+  <g class="ta-piece tone-{{ forloop.counter }}" style="--dx:{{ piece.dx|floatformat:'3u' }}px;--dy:{{ piece.dy|floatformat:'3u' }}px;--turn:{{ piece.rotation|floatformat:'3u' }}deg;transform-origin:{{ piece.x|floatformat:'3u' }}px {{ piece.y|floatformat:'3u' }}px">
+    <path d="{{ piece.path }}"/><text x="{{ piece.tx|floatformat:'2u' }}" y="{{ piece.ty|floatformat:'2u' }}">{{ piece.letter }}</text>
+  </g>
+  {% endfor %}
+</svg>
+<div class="ta-key">{% for piece in model.parts %}<span class="tone-{{ forloop.counter }}">∠{{ piece.letter }} {{ piece.value }}°</span>{% endfor %}</div>

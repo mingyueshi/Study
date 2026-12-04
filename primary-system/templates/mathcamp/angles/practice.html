@@ -1,0 +1,30 @@
+{% extends 'mathcamp/angles/base.html' %}{% load static %}
+{% block angles %}
+<header class="ac-heading"><h1>{% if lesson %}{{ lesson.title }} · 专项练习{% else %}三角形内角和 · 混合练习{% endif %}</h1>
+<p>共 {{ items|length }} 题。{% if not lesson %}每课各抽一道。{% endif %}先在图上指出用到的角，再作答。</p></header>
+<div class="ac-practice" data-practice>
+  <div class="ac-toolbar" data-enhanced hidden><strong data-position></strong><span data-score role="status"></span><div class="ac-controls"><button type="button" data-back>上一题</button><button type="button" data-forward>下一题</button><button type="button" data-revisit hidden>回到待订正题</button></div></div>
+  <noscript>可在纸上作答，逐题展开提示和解法。</noscript>
+  {% for item in items %}
+  <section class="ac-question" data-question data-correct="{{ item.correct }}" aria-labelledby="q-{{ item.id }}">
+    <h2 id="q-{{ item.id }}" tabindex="-1">第 {{ forloop.counter }} 题 · {{ item.title }}</h2>
+    <div class="ta-spread"><div class="ta-paper">{% include 'mathcamp/angles/diagram.html' %}</div>
+    <div><p class="ta-lead">{{ item.prompt }}</p>
+      <form class="ac-response" data-enhanced hidden>
+        {% if item.choices %}<fieldset><legend>选一个答案</legend>{% for option in item.choices %}<label class="ac-choice"><input type="radio" name="answer" value="{{ forloop.counter0 }}">{{ option }}</label>{% endfor %}</fieldset>
+        {% else %}<label>{% if item.target == 'pieces' %}三角形的个数{% else %}度数（°）{% endif %}<input name="answer" type="text" inputmode="numeric" autocomplete="off" placeholder="输入数值"></label>{% endif %}
+        <button type="submit" class="ac-primary">检查答案</button>
+      </form>
+      {% if item.choices %}<noscript><ul>{% for option in item.choices %}<li>{{ option }}</li>{% endfor %}</ul></noscript>{% endif %}
+      <p class="ac-feedback" data-feedback role="status"></p>
+    </div></div>
+    <div class="ac-help"><details><summary>给我一点提示</summary><p>{{ item.hint }}</p></details>
+    <details data-solution><summary>看答案与解法</summary><p><b>答案　{{ item.result }}{% if not item.choices %}{% if item.target == 'pieces' %} 个{% else %}°{% endif %}{% endif %}</b></p>
+      {% include 'mathcamp/angles/steps.html' %}<a class="ac-link" href="{% url 'triangle-angles-lesson' item.lesson_id %}">回本课看图解 →</a>
+    </details></div>
+  </section>
+  {% endfor %}
+  <p class="ac-finish" data-finish hidden>这组题全部答对了。</p>
+  <nav class="ac-actions">{% if lesson %}<a class="ac-link" href="{% url 'triangle-angles-lesson' lesson.id %}">回本课图解</a>{% endif %}<a class="ac-link" href="{% url 'triangle-angles-mixed' %}">{% if lesson %}试试混合练习{% else %}再抽一组{% endif %} →</a><a href="{% url 'triangle-angles' %}">回专题选课</a></nav>
+</div><script src="{% static 'mathcamp/practice.js' %}" defer></script>
+{% endblock %}

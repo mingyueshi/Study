@@ -1,0 +1,30 @@
+{% extends 'mathcamp/angles/base.html' %}{% load static %}
+{% block angles %}
+<header class="ac-heading"><p class="ac-kicker">三角形内角和 · 第 {{ number }} 课</p><h1>{{ lesson.title }}</h1><p>{{ lesson.goal }}</p><a class="ac-link" href="{% url 'triangle-angles-practice' lesson.id %}">直接练本课 {{ lesson.exercises|length }} 题 →</a></header>
+<div class="study-reading-layout" data-sidebar-layout=".ta-sidebar" data-sidebar-width="280px" data-sidebar-label="专题目录">
+  <div class="study-reading-main ta-reading">
+    {% if models %}<section class="ta-panel ta-lab" data-lab id="join"><h2>把三个角拼到同一个点</h2><p>先猜一猜三个角合起来有多大，再把它们移到下方的直线上。</p>
+      <div class="ta-model-buttons" hidden>{% for label, model in models %}<button type="button" data-model="{{ forloop.counter0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ label }}</button>{% endfor %}</div>
+      {% for label,model in models %}<div class="ta-model" {% if not forloop.first %}hidden{% endif %}>{% include 'mathcamp/angles/pieces.html' with model=model only %}</div>{% endfor %}
+      <button class="ta-toggle" type="button" data-join hidden>把三个角拼起来</button><span class="ta-join-result" role="status"></span>
+    </section>{% endif %}
+    {% for item in lesson.examples %}
+    <section class="ta-panel" id="{{ item.id }}" data-walk>
+      <h2>{{ item.title }}</h2><div class="ta-spread">
+        <div class="ta-paper">{% include 'mathcamp/angles/diagram.html' %}</div>
+        <div class="ta-prompt"><h3>看图说一说</h3><p>{{ item.prompt }}</p><p class="ta-hint">{{ item.hint }}</p>
+          <div class="ta-walk-status" role="status" aria-live="polite"></div>
+          <div class="ta-controls" hidden><button type="button" data-prev disabled>上一步</button><button class="ta-toggle" type="button" data-next>看第一步</button></div>
+        </div>
+      </div>
+      <details class="ta-details"><summary>展开完整讲解</summary>{% include 'mathcamp/angles/steps.html' %}</details>
+    </section>{% endfor %}
+    <section class="ta-activity"><h2>亲子动手做</h2><p>{{ lesson.activity }}</p></section>
+    <div class="ac-actions"><a class="ac-primary" href="{% url 'triangle-angles-practice' lesson.id %}">做本课练习 →</a>{% if next_lesson %}<a class="ac-link" href="{% url 'triangle-angles-lesson' next_lesson.id %}">下一课 · {{ next_lesson.title }} →</a>{% else %}<a class="ac-link" href="{% url 'triangle-angles-mixed' %}">进入混合练习 →</a>{% endif %}</div>
+  </div>
+  <aside class="ta-sidebar study-reading-sidebar" aria-label="专题目录">
+    <details open class="study-reading-group"><summary>本课图解</summary><nav class="study-reading-links">{% if models %}<a href="#join">三个角拼成平角</a>{% endif %}{% for item in lesson.examples %}<a href="#{{ item.id }}">{{ item.title }}</a>{% endfor %}</nav></details>
+    <details open class="study-reading-group"><summary>学习路线</summary><nav class="study-reading-links">{% for entry in lessons %}<a href="{% url 'triangle-angles-lesson' entry.id %}"{% if entry.id == lesson.id %} aria-current="page"{% endif %}>{{ forloop.counter }} · {{ entry.title }}</a>{% endfor %}</nav></details>
+  </aside>
+</div><script src="{% static 'mathcamp/angles/course.js' %}" defer></script>
+{% endblock %}

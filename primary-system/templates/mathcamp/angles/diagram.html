@@ -1,0 +1,12 @@
+<svg class="ta-figure" data-reading-preserve viewBox="0 0 480 275" role="img" aria-label="{{ item.title }}。{{ item.diagram.description }}">
+  {% for face in item.diagram.faces %}<polygon class="ta-face" points="{{ face }}"/>{% endfor %}
+  {% for line in item.diagram.lines %}<path class="{% if line.aux %}ta-aux{% else %}ta-side{% endif %}" d="{{ line.path }}" data-key="{{ line.name }}"/>{% endfor %}
+  {% for tick in item.diagram.ticks %}<path class="ta-tick" d="{{ tick }}"/>{% endfor %}
+  {% for mark in item.diagram.marks %}
+  <g class="ta-mark tone-{{ mark.tone }}{% if mark.compound %} ta-compound{% endif %}{% if mark.right %} ta-right{% endif %}{% if mark.target %} ta-target{% endif %}{% if not mark.known and not mark.target %} ta-later{% endif %}" data-reveal="{{ mark.after }}" data-key="{{ mark.code }}">
+    <path d="{{ mark.path }}"/>
+    {% if not mark.right %}<text x="{{ mark.tx|floatformat:'2u' }}" y="{{ mark.ty|floatformat:'2u' }}">{% if mark.target %}<tspan class="ta-unknown">?</tspan><tspan class="ta-answer">{{ mark.value }}°</tspan>{% else %}{{ mark.value }}°{% endif %}</text>{% endif %}
+  </g>
+  {% endfor %}
+  {% for vertex in item.diagram.vertices %}<circle data-key="{{ vertex.name }}" class="ta-dot" cx="{{ vertex.x|floatformat:'2u' }}" cy="{{ vertex.y|floatformat:'2u' }}" r="2.8"/><text class="ta-letter" x="{{ vertex.tx|floatformat:'2u' }}" y="{{ vertex.ty|floatformat:'2u' }}">{{ vertex.name }}</text>{% endfor %}
+</svg>

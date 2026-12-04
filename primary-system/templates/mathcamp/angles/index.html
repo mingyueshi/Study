@@ -1,0 +1,22 @@
+{% extends 'mathcamp/angles/base.html' %}
+{% load static %}
+{% block angles %}
+<header class="ta-hero">
+  <div><h1>三角形内角和</h1>
+    <p class="ta-lead">三个角换个位置，能不能拼成一条直线？</p>
+    <p>和孩子从一张三角形纸片出发，先指角、再拼角，最后用 180° 解开讲义里的问号。</p>
+    <div class="ac-actions"><a class="ac-primary" href="{% url 'triangle-angles-lesson' lessons.0.id %}">从认识三角形开始 →</a><a class="ac-link" href="{% url 'triangle-angles-mixed' %}">混合练习 · {{ lessons|length }} 题</a></div>
+  </div>
+  <div class="ta-lab" data-lab>
+    {% include 'mathcamp/angles/pieces.html' with model=preview only %}
+    <button class="ta-toggle" type="button" data-join hidden>把三个角拼起来</button>
+    <span class="ta-join-result" role="status"></span>
+  </div>
+</header>
+<section class="ta-route"><h2>跟着图形学</h2><div class="ta-cards">
+  {% for entry in lessons %}<article class="ta-card"><div class="ta-thumbnail" aria-hidden="true">{% include 'mathcamp/angles/diagram.html' with item=entry.examples.0 only %}</div>
+    <div><h3><a href="{% url 'triangle-angles-lesson' entry.id %}">{{ forloop.counter }} · {{ entry.title }}</a></h3><p>{{ entry.question }}</p><div class="ac-actions"><a class="ac-link" href="{% url 'triangle-angles-lesson' entry.id %}">一起学 →</a><a href="{% url 'triangle-angles-practice' entry.id %}">练 {{ entry.exercises|length }} 题</a></div></div>
+  </article>{% endfor %}
+</div></section>
+<script src="{% static 'mathcamp/angles/course.js' %}" defer></script>
+{% endblock %}

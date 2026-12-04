@@ -1,0 +1,2102 @@
+{
+  "lessons": [
+    {
+      "id": "meet",
+      "title": "先认边、顶点和内角",
+      "question": "沿着边走一圈，在哪三个地方需要转弯？",
+      "goal": "认识由三条线段首尾相接围成的三角形，能指认边、顶点和内角。",
+      "activity": "用三根小棒围成封闭图形。在三个接头贴上 A、B、C。大人念一个角名，让孩子用两根手指沿组成这个角的两条边比一比。",
+      "examples": [
+        {
+          "id": "angle-name",
+          "title": "角名中间的字母指哪里",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              65,
+              48
+            ],
+            "given": []
+          },
+          "target": "choice",
+          "prompt": "把手指放在 B，沿 BA 和 BC 张开。这个内角还可以怎样写？",
+          "hint": "念三个字母，把中间的那个读重一点。",
+          "steps": [
+            {
+              "why": "BA 和 BC 在 B 相接，B 是这个角的顶点。",
+              "focus": [
+                "B"
+              ]
+            },
+            {
+              "why": "用三个字母写角名时，顶点放中间。∠ABC 和 ∠CBA 都表示这里的内角。",
+              "focus": [
+                "AB",
+                "BC",
+                "B"
+              ]
+            }
+          ],
+          "choices": [
+            "∠BAC",
+            "∠ABC",
+            "∠ACB"
+          ],
+          "answer": "∠ABC"
+        },
+        {
+          "id": "recognize-right",
+          "title": "图上的小方角",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              52,
+              38
+            ],
+            "given": [
+              "ACB"
+            ]
+          },
+          "target": "choice",
+          "prompt": "C 处画了小方角。这个三角形可以叫什么？",
+          "hint": "先认标记，再说它代表的度数。",
+          "steps": [
+            {
+              "why": "小方角标出的是直角，大小为 90°。",
+              "focus": [
+                "ACB"
+              ]
+            },
+            {
+              "why": "有一个内角是直角，就叫直角三角形。三个角都小于 90° 的叫锐角三角形，有一个角大于 90° 的叫钝角三角形。"
+            }
+          ],
+          "choices": [
+            "锐角三角形",
+            "直角三角形",
+            "钝角三角形"
+          ],
+          "answer": "直角三角形"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "three-sides",
+          "title": "找三角形的边",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              42,
+              65
+            ],
+            "given": []
+          },
+          "target": "choice",
+          "prompt": "按 A → B → C → A 走一圈，经过哪些边？",
+          "hint": "边是相邻两个顶点之间的线段。",
+          "steps": [
+            {
+              "why": "从 A 出发，先走 AB，再走 BC。"
+            },
+            {
+              "why": "最后沿 CA 回到 A，三条线段围成封闭的图形。"
+            }
+          ],
+          "choices": [
+            "AB、BC、CA",
+            "A、B、C",
+            "∠A、∠B、∠C"
+          ],
+          "answer": "AB、BC、CA"
+        },
+        {
+          "id": "middle-letter",
+          "title": "指出顶点",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              72,
+              51
+            ],
+            "given": []
+          },
+          "target": "choice",
+          "prompt": "∠ACB 的顶点在哪里？",
+          "hint": "角名中哪个字母居中？",
+          "steps": [
+            {
+              "why": "角名的中间是 C。"
+            },
+            {
+              "why": "在 C 处沿 CA、CB 张开，两边夹着的就是 ∠ACB。"
+            }
+          ],
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ],
+          "answer": "C"
+        },
+        {
+          "id": "triangle-close",
+          "title": "三根小棒怎样摆",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              55,
+              67
+            ],
+            "given": []
+          },
+          "target": "choice",
+          "prompt": "照图摆小棒。怎样才围成一个三角形？",
+          "hint": "手指沿每根棒走一圈，能回到起点吗？",
+          "steps": [
+            {
+              "why": "每个接头要把两条边接起来。"
+            },
+            {
+              "why": "三个顶点不能在同一条直线上，围起来才有里面的区域。"
+            }
+          ],
+          "choices": [
+            "三根排成一条直线",
+            "三根首尾相接，围出一块面",
+            "留一个开口也可以"
+          ],
+          "answer": "三根首尾相接，围出一块面"
+        },
+        {
+          "id": "classify-obtuse",
+          "title": "找钝角",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              105,
+              32
+            ],
+            "given": [
+              "BAC"
+            ]
+          },
+          "target": "choice",
+          "prompt": "A 处的角比直角大。这个三角形属于哪一类？",
+          "hint": "看看 105° 和 90° 哪个大。",
+          "steps": [
+            {
+              "why": "105° 大于 90°，所以 ∠A 是钝角。"
+            },
+            {
+              "why": "有一个钝角的三角形叫钝角三角形。"
+            }
+          ],
+          "choices": [
+            "锐角三角形",
+            "直角三角形",
+            "钝角三角形"
+          ],
+          "answer": "钝角三角形"
+        },
+        {
+          "id": "inside-outside",
+          "title": "哪一个在图形里面",
+          "figure": {
+            "kind": "extended",
+            "angles": [
+              50,
+              60
+            ],
+            "given": []
+          },
+          "target": "choice",
+          "prompt": "AB 延长到 D。在 B 处，哪个角属于三角形 ABC 的内角？",
+          "hint": "用手指沿 BA 和 BC 比出夹在三角形里面的部分。",
+          "steps": [
+            {
+              "why": "B 处组成三角形的两条边是 BA 和 BC。"
+            },
+            {
+              "why": "∠ABC 在三角形里面，∠CBD 在延长线那一侧。"
+            }
+          ],
+          "choices": [
+            "∠CBD",
+            "∠ABC",
+            "∠BCD"
+          ],
+          "answer": "∠ABC"
+        }
+      ]
+    },
+    {
+      "id": "straight-angle",
+      "title": "把三个角拼成一个平角",
+      "question": "三角形变瘦、变斜，三个内角的和会变吗？",
+      "goal": "先用拼角观察，再用过顶点的平行线解释，得到平面三角形的内角和为 180°。",
+      "activity": "在纸上画一个和屏幕不同的三角形，用三种颜色涂三个角，撕下三个角，把顶点贴在同一点。试着拼到直尺的一条边上，再说说纸片之间有没有重叠或空隙。",
+      "examples": [
+        {
+          "id": "acute-sum",
+          "title": "三个角拼在一起",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              50,
+              60
+            ],
+            "given": [
+              "BAC",
+              "ABC",
+              "ACB"
+            ]
+          },
+          "target": "sum",
+          "prompt": "三个给定的内角加起来是多少度？",
+          "hint": "把角的顶点想象成同一个点，让角的边紧靠着排。",
+          "steps": [
+            {
+              "why": "先把底边两端的内角相加。",
+              "equation": "50° + 60° = 110°",
+              "focus": [
+                "BAC",
+                "ABC"
+              ]
+            },
+            {
+              "why": "再拼上顶角，外侧的两条射线朝相反方向，组成一个平角。",
+              "equation": "110° + 70° = 180°"
+            }
+          ]
+        },
+        {
+          "id": "parallel-reason",
+          "title": "为什么任意三角形都能这样拼",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              45,
+              65
+            ],
+            "given": [
+              "BAC",
+              "ABC",
+              "ACB"
+            ],
+            "parallel": true
+          },
+          "target": "choice",
+          "prompt": "虚线过 C 并与 AB 平行。沿 AC、BC 看，C 两边能找到哪两个同样大的角？",
+          "hint": "把 AC 看成一根穿过两条平行线的斜杆，再看看 BC。",
+          "steps": [
+            {
+              "why": "AC 穿过两条平行线，C 左侧的角和 ∠A 相等。同样，C 右侧的角和 ∠B 相等。",
+              "focus": [
+                "CA",
+                "BC"
+              ]
+            },
+            {
+              "why": "这两个角与原来的 ∠C 在虚线下方并排，正好组成一个平角。因此平面上每个三角形都有 ∠A + ∠B + ∠C = 180°。"
+            }
+          ],
+          "choices": [
+            "与 ∠A、∠B 分别相等的角",
+            "两个都是 90° 的角",
+            "两个都是 ∠C 的角"
+          ],
+          "answer": "与 ∠A、∠B 分别相等的角"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "right-sum",
+          "title": "换一个直角三角形",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              32,
+              58
+            ],
+            "given": [
+              "BAC",
+              "ABC",
+              "ACB"
+            ]
+          },
+          "target": "sum",
+          "prompt": "三个给定的内角加起来是多少度？",
+          "hint": "把角的顶点想象成同一个点，让角的边紧靠着排。",
+          "steps": [
+            {
+              "why": "先把底边两端的内角相加。",
+              "equation": "32° + 58° = 90°"
+            },
+            {
+              "why": "再拼上顶角，外侧的两条射线朝相反方向，组成一个平角。",
+              "equation": "90° + 90° = 180°"
+            }
+          ]
+        },
+        {
+          "id": "obtuse-sum",
+          "title": "换一个钝角三角形",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              102,
+              33
+            ],
+            "given": [
+              "BAC",
+              "ABC",
+              "ACB"
+            ]
+          },
+          "target": "sum",
+          "prompt": "三个给定的内角加起来是多少度？",
+          "hint": "把角的顶点想象成同一个点，让角的边紧靠着排。",
+          "steps": [
+            {
+              "why": "先把底边两端的内角相加。",
+              "equation": "102° + 33° = 135°"
+            },
+            {
+              "why": "再拼上顶角，外侧的两条射线朝相反方向，组成一个平角。",
+              "equation": "135° + 45° = 180°"
+            }
+          ]
+        },
+        {
+          "id": "turn-paper",
+          "title": "把纸转个方向",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              54,
+              71
+            ],
+            "given": []
+          },
+          "target": "choice",
+          "prompt": "把整个三角形转半圈，三个内角的和会怎样？",
+          "hint": "想象转动的是整张纸，纸没有折。",
+          "steps": [
+            {
+              "why": "转动只改变图形的朝向，每个角的张口都一样大。"
+            },
+            {
+              "why": "三个角仍能拼成一个平角。"
+            }
+          ],
+          "choices": [
+            "变成 90°",
+            "仍是 180°",
+            "变成 360°"
+          ],
+          "answer": "仍是 180°"
+        },
+        {
+          "id": "measurement",
+          "title": "量得 179° 怎么办",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              54,
+              71
+            ],
+            "given": []
+          },
+          "target": "choice",
+          "prompt": "小齐用量角器量完，三个读数加起来是 179°。怎样检查？",
+          "hint": "量角器中心、零刻度线和读数方向都要对准。",
+          "steps": [
+            {
+              "why": "纸上的线有宽度，对准和估读会有误差。"
+            },
+            {
+              "why": "理论内角和为 180°。逐个重新测量，检查有没有读错内圈、外圈刻度。"
+            }
+          ],
+          "choices": [
+            "所有三角形的内角和都是 179°",
+            "重新对准并量取三个角",
+            "只要图画得小，内角和就小"
+          ],
+          "answer": "重新对准并量取三个角"
+        },
+        {
+          "id": "scale-triangle",
+          "title": "把图放大",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              44,
+              58
+            ],
+            "given": []
+          },
+          "target": "choice",
+          "prompt": "把这个三角形按原样放大两倍，三个内角将怎样变化？",
+          "hint": "用两根手指比出 ∠A，沿两边延长看看张口。",
+          "steps": [
+            {
+              "why": "放大使边按比例变长，两边张开的方向与原来相同。"
+            },
+            {
+              "why": "三个角的大小各自保持，和仍是 180°。"
+            }
+          ],
+          "choices": [
+            "每个角都扩大两倍",
+            "每个角都保持原大小",
+            "只有顶角变大"
+          ],
+          "answer": "每个角都保持原大小"
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "title": "知道两个内角，求第三个",
+      "question": "看图读出两个数之后，180° 还要减去什么？",
+      "goal": "把三个内角放进同一个等式，检查所得的角是否与题设相容。",
+      "activity": "请孩子先估未知角是锐角还是钝角，再列式。算完让孩子把三个数加回去，自己检验是否正好为 180°。",
+      "examples": [
+        {
+          "id": "sheet-twenty-two",
+          "title": "讲义例题：78°、80° 和一个问号",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              78,
+              22
+            ],
+            "given": [
+              "BAC",
+              "ACB"
+            ]
+          },
+          "target": "ABC",
+          "prompt": "图中 ∠B 是多少度？",
+          "hint": "先在图上指一遍三个顶点，再找已经知道的两个内角。",
+          "steps": [
+            {
+              "why": "先把 ∠A 和 ∠C 合在一起。",
+              "equation": "78° + 80° = 158°"
+            },
+            {
+              "why": "一个三角形的三个内角共 180°，剩下的就是 ∠B。",
+              "equation": "180° − 158° = 22°",
+              "reveal": "ABC"
+            }
+          ]
+        },
+        {
+          "id": "sheet-obtuse",
+          "title": "未知角也可能大于直角",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              35,
+              115
+            ],
+            "given": [
+              "BAC",
+              "ACB"
+            ]
+          },
+          "target": "ABC",
+          "prompt": "图中 ∠B 是多少度？",
+          "hint": "先在图上指一遍三个顶点，再找已经知道的两个内角。",
+          "steps": [
+            {
+              "why": "先把 ∠A 和 ∠C 合在一起。",
+              "equation": "35° + 30° = 65°"
+            },
+            {
+              "why": "一个三角形的三个内角共 180°，剩下的就是 ∠B。",
+              "equation": "180° − 65° = 115°",
+              "reveal": "ABC"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "sheet-seventy-four",
+          "title": "35° 和 71°",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              35,
+              71
+            ],
+            "given": [
+              "BAC",
+              "ABC"
+            ]
+          },
+          "target": "ACB",
+          "prompt": "图中 ∠C 是多少度？",
+          "hint": "先在图上指一遍三个顶点，再找已经知道的两个内角。",
+          "steps": [
+            {
+              "why": "先把 ∠A 和 ∠B 合在一起。",
+              "equation": "35° + 71° = 106°"
+            },
+            {
+              "why": "一个三角形的三个内角共 180°，剩下的就是 ∠C。",
+              "equation": "180° − 106° = 74°",
+              "reveal": "ACB"
+            }
+          ]
+        },
+        {
+          "id": "third-top",
+          "title": "先把两个底角合起来",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              48,
+              57
+            ],
+            "given": [
+              "BAC",
+              "ABC"
+            ]
+          },
+          "target": "ACB",
+          "prompt": "图中 ∠C 是多少度？",
+          "hint": "先在图上指一遍三个顶点，再找已经知道的两个内角。",
+          "steps": [
+            {
+              "why": "先把 ∠A 和 ∠B 合在一起。",
+              "equation": "48° + 57° = 105°"
+            },
+            {
+              "why": "一个三角形的三个内角共 180°，剩下的就是 ∠C。",
+              "equation": "180° − 105° = 75°",
+              "reveal": "ACB"
+            }
+          ]
+        },
+        {
+          "id": "third-left",
+          "title": "问号在左边",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              61,
+              52
+            ],
+            "given": [
+              "ABC",
+              "ACB"
+            ]
+          },
+          "target": "BAC",
+          "prompt": "图中 ∠A 是多少度？",
+          "hint": "先在图上指一遍三个顶点，再找已经知道的两个内角。",
+          "steps": [
+            {
+              "why": "先把 ∠B 和 ∠C 合在一起。",
+              "equation": "52° + 67° = 119°"
+            },
+            {
+              "why": "一个三角形的三个内角共 180°，剩下的就是 ∠A。",
+              "equation": "180° − 119° = 61°",
+              "reveal": "BAC"
+            }
+          ]
+        },
+        {
+          "id": "third-right",
+          "title": "问号在另一端",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              62,
+              40
+            ],
+            "given": [
+              "BAC",
+              "ACB"
+            ]
+          },
+          "target": "ABC",
+          "prompt": "图中 ∠B 是多少度？",
+          "hint": "先在图上指一遍三个顶点，再找已经知道的两个内角。",
+          "steps": [
+            {
+              "why": "先把 ∠A 和 ∠C 合在一起。",
+              "equation": "62° + 78° = 140°"
+            },
+            {
+              "why": "一个三角形的三个内角共 180°，剩下的就是 ∠B。",
+              "equation": "180° − 140° = 40°",
+              "reveal": "ABC"
+            }
+          ]
+        },
+        {
+          "id": "obtuse-known",
+          "title": "已知一个钝角",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              112,
+              28
+            ],
+            "given": [
+              "BAC",
+              "ABC"
+            ]
+          },
+          "target": "ACB",
+          "prompt": "图中 ∠C 是多少度？",
+          "hint": "先在图上指一遍三个顶点，再找已经知道的两个内角。",
+          "steps": [
+            {
+              "why": "先把 ∠A 和 ∠B 合在一起。",
+              "equation": "112° + 28° = 140°"
+            },
+            {
+              "why": "一个三角形的三个内角共 180°，剩下的就是 ∠C。",
+              "equation": "180° − 140° = 40°",
+              "reveal": "ACB"
+            }
+          ]
+        },
+        {
+          "id": "impossible",
+          "title": "检查一个猜想",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              35,
+              115
+            ],
+            "given": [
+              "BAC",
+              "ACB"
+            ]
+          },
+          "target": "choice",
+          "prompt": "∠A 是 35°，∠C 是 30°。有人猜 ∠B 是 125°，该怎样判断？",
+          "hint": "把三个数加起来检验。",
+          "steps": [
+            {
+              "why": "35° + 30° + 125° = 190°，超过了一个平角。"
+            },
+            {
+              "why": "前两个已知角共 65°，所以 ∠B 应是 115°。"
+            }
+          ],
+          "choices": [
+            "可以，三个角都是正数",
+            "不可以，三角之和超过 180°",
+            "无法判断"
+          ],
+          "answer": "不可以，三角之和超过 180°"
+        }
+      ]
+    },
+    {
+      "id": "special",
+      "title": "直角、等腰和等边怎样帮忙",
+      "question": "图里只给一个度数，还能找到另一个条件吗？",
+      "goal": "读懂直角方框和等长短线。分清已知的是等腰三角形的顶角还是底角。",
+      "activity": "用两支等长的铅笔当两条腰。先指两腰相遇的顶角，再沿每条腰找它对面的底角。把纸三角形沿对称线折一折，看两个底角怎样重合。",
+      "examples": [
+        {
+          "id": "isosceles-top",
+          "title": "知道顶角，两个底角怎样分",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              68,
+              68
+            ],
+            "given": [
+              "ACB"
+            ],
+            "equal": [
+              "AC",
+              "BC"
+            ]
+          },
+          "target": "ABC",
+          "prompt": "带同样短线的边相等。求图中问号角。",
+          "hint": "先指一指两条相等边的对角。",
+          "steps": [
+            {
+              "why": "两条相等的腰在 C 相接。先去掉顶角，得到两个底角的和。",
+              "equation": "180° − 44° = 136°"
+            },
+            {
+              "why": "相等的两个底角各分一半。",
+              "equation": "136° ÷ 2 = 68°",
+              "reveal": "ABC"
+            }
+          ]
+        },
+        {
+          "id": "isosceles-base",
+          "title": "知道底角，要减去几次",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              50,
+              50
+            ],
+            "given": [
+              "BAC"
+            ],
+            "equal": [
+              "AC",
+              "BC"
+            ]
+          },
+          "target": "ACB",
+          "prompt": "带同样短线的边相等。求图中问号角。",
+          "hint": "先指一指两条相等边的对角。",
+          "steps": [
+            {
+              "why": "AC 和 BC 上的短线相同，两条腰相等，所以它们对面的两个底角相等。",
+              "equation": "50° + 50° = 100°"
+            },
+            {
+              "why": "从 180° 去掉两个底角，剩下顶角。",
+              "equation": "180° − 100° = 80°",
+              "reveal": "ACB"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "top-forty",
+          "title": "顶角是 40°",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              70,
+              70
+            ],
+            "given": [
+              "ACB"
+            ],
+            "equal": [
+              "AC",
+              "BC"
+            ]
+          },
+          "target": "ABC",
+          "prompt": "带同样短线的边相等。求图中问号角。",
+          "hint": "先指一指两条相等边的对角。",
+          "steps": [
+            {
+              "why": "两条相等的腰在 C 相接。先去掉顶角，得到两个底角的和。",
+              "equation": "180° − 40° = 140°"
+            },
+            {
+              "why": "相等的两个底角各分一半。",
+              "equation": "140° ÷ 2 = 70°",
+              "reveal": "ABC"
+            }
+          ]
+        },
+        {
+          "id": "base-thirty-five",
+          "title": "底角是 35°",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              35,
+              35
+            ],
+            "given": [
+              "BAC"
+            ],
+            "equal": [
+              "AC",
+              "BC"
+            ]
+          },
+          "target": "ACB",
+          "prompt": "带同样短线的边相等。求图中问号角。",
+          "hint": "先指一指两条相等边的对角。",
+          "steps": [
+            {
+              "why": "AC 和 BC 上的短线相同，两条腰相等，所以它们对面的两个底角相等。",
+              "equation": "35° + 35° = 70°"
+            },
+            {
+              "why": "从 180° 去掉两个底角，剩下顶角。",
+              "equation": "180° − 70° = 110°",
+              "reveal": "ACB"
+            }
+          ]
+        },
+        {
+          "id": "wide-top",
+          "title": "钝角也能是顶角",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              38,
+              38
+            ],
+            "given": [
+              "ACB"
+            ],
+            "equal": [
+              "AC",
+              "BC"
+            ]
+          },
+          "target": "ABC",
+          "prompt": "带同样短线的边相等。求图中问号角。",
+          "hint": "先指一指两条相等边的对角。",
+          "steps": [
+            {
+              "why": "两条相等的腰在 C 相接。先去掉顶角，得到两个底角的和。",
+              "equation": "180° − 104° = 76°"
+            },
+            {
+              "why": "相等的两个底角各分一半。",
+              "equation": "76° ÷ 2 = 38°",
+              "reveal": "ABC"
+            }
+          ]
+        },
+        {
+          "id": "right-complement",
+          "title": "直角三角形里的两个锐角",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              36,
+              54
+            ],
+            "given": [
+              "BAC",
+              "ACB"
+            ]
+          },
+          "target": "ABC",
+          "prompt": "图中 ∠B 是多少度？",
+          "hint": "先在图上指一遍三个顶点，再找已经知道的两个内角。",
+          "steps": [
+            {
+              "why": "先把 ∠A 和 ∠C 合在一起。",
+              "equation": "36° + 90° = 126°"
+            },
+            {
+              "why": "一个三角形的三个内角共 180°，剩下的就是 ∠B。",
+              "equation": "180° − 126° = 54°",
+              "reveal": "ABC"
+            }
+          ]
+        },
+        {
+          "id": "equilateral",
+          "title": "三条边上的记号都一样",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              60,
+              60
+            ],
+            "given": [],
+            "equal": [
+              "AB",
+              "BC",
+              "CA"
+            ]
+          },
+          "target": "ACB",
+          "prompt": "等边三角形的一个内角是多少度？",
+          "hint": "三边相等时，三个内角也相等。",
+          "steps": [
+            {
+              "why": "把一个平角平均分给三个相同大小的角。"
+            },
+            {
+              "why": "每个角都占三分之一。",
+              "equation": "180° ÷ 3 = 60°",
+              "reveal": "ACB"
+            }
+          ]
+        },
+        {
+          "id": "right-isosceles",
+          "title": "直角又等腰",
+          "figure": {
+            "kind": "triangle",
+            "angles": [
+              45,
+              45
+            ],
+            "given": [
+              "ACB"
+            ],
+            "equal": [
+              "AC",
+              "BC"
+            ]
+          },
+          "target": "ABC",
+          "prompt": "带同样短线的边相等。求图中问号角。",
+          "hint": "先指一指两条相等边的对角。",
+          "steps": [
+            {
+              "why": "两条相等的腰在 C 相接。先去掉顶角，得到两个底角的和。",
+              "equation": "180° − 90° = 90°"
+            },
+            {
+              "why": "相等的两个底角各分一半。",
+              "equation": "90° ÷ 2 = 45°",
+              "reveal": "ABC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exterior",
+      "title": "一条延长线，两个求角办法",
+      "question": "把一条边延长，三角形外的角和里面哪个角拼成 180°？",
+      "goal": "认出相邻的内外角互补，并用内角和推出外角等于两个不相邻内角的和。",
+      "activity": "把直尺顺着 AB 往右放，请孩子分别指 BA 和 BD。再问两个射线的方向有什么关系。把手遮住延长线，检查刚才哪个角在三角形外。",
+      "examples": [
+        {
+          "id": "sheet-exterior",
+          "title": "讲义例题：47° 和 30° 求外角",
+          "figure": {
+            "kind": "extended",
+            "angles": [
+              47,
+              103
+            ],
+            "given": [
+              "BAC",
+              "ACB"
+            ]
+          },
+          "target": "CBD",
+          "prompt": "AB 经过 B 延长到 D。求图中问号角。",
+          "hint": "先说出与外角共用一条边的内角，再找另外两个内角。",
+          "steps": [
+            {
+              "why": "先在三角形里求出紧挨着延长线的内角 ∠ABC。",
+              "equation": "180° − 47° − 30° = 103°",
+              "reveal": "ABC"
+            },
+            {
+              "why": "BA 与 BD 是相反的射线。内角与相邻外角合成 180°，也可直接把两个远端内角相加。",
+              "equation": "180° − 103° = 47° + 30° = 77°",
+              "reveal": "CBD"
+            }
+          ]
+        },
+        {
+          "id": "sheet-remote",
+          "title": "从 134° 的外角找回顶角",
+          "figure": {
+            "kind": "extended",
+            "angles": [
+              65,
+              46
+            ],
+            "given": [
+              "BAC",
+              "CBD"
+            ]
+          },
+          "target": "ACB",
+          "prompt": "AB 经过 B 延长到 D。求图中问号角。",
+          "hint": "先说出与外角共用一条边的内角，再找另外两个内角。",
+          "steps": [
+            {
+              "why": "沿直线 ABD，在 B 处先求外角旁边的内角。",
+              "equation": "180° − 134° = 46°",
+              "reveal": "ABC"
+            },
+            {
+              "why": "回到三角形求顶角。也可以从外角中减去另一个远端内角。",
+              "equation": "180° − 46° − 65° = 134° − 65° = 69°",
+              "reveal": "ACB"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "outside-seventy",
+          "title": "外角与两个远端角",
+          "figure": {
+            "kind": "extended",
+            "angles": [
+              31,
+              110
+            ],
+            "given": [
+              "BAC",
+              "ACB"
+            ]
+          },
+          "target": "CBD",
+          "prompt": "AB 经过 B 延长到 D。求图中问号角。",
+          "hint": "先说出与外角共用一条边的内角，再找另外两个内角。",
+          "steps": [
+            {
+              "why": "先在三角形里求出紧挨着延长线的内角 ∠ABC。",
+              "equation": "180° − 31° − 39° = 110°",
+              "reveal": "ABC"
+            },
+            {
+              "why": "BA 与 BD 是相反的射线。内角与相邻外角合成 180°，也可直接把两个远端内角相加。",
+              "equation": "180° − 110° = 31° + 39° = 70°",
+              "reveal": "CBD"
+            }
+          ]
+        },
+        {
+          "id": "remote-thirty",
+          "title": "从 55° 外角反推",
+          "figure": {
+            "kind": "extended",
+            "angles": [
+              25,
+              125
+            ],
+            "given": [
+              "BAC",
+              "CBD"
+            ]
+          },
+          "target": "ACB",
+          "prompt": "AB 经过 B 延长到 D。求图中问号角。",
+          "hint": "先说出与外角共用一条边的内角，再找另外两个内角。",
+          "steps": [
+            {
+              "why": "沿直线 ABD，在 B 处先求外角旁边的内角。",
+              "equation": "180° − 55° = 125°",
+              "reveal": "ABC"
+            },
+            {
+              "why": "回到三角形求顶角。也可以从外角中减去另一个远端内角。",
+              "equation": "180° − 125° − 25° = 55° − 25° = 30°",
+              "reveal": "ACB"
+            }
+          ]
+        },
+        {
+          "id": "two-paths",
+          "title": "两条路检验同一个外角",
+          "figure": {
+            "kind": "extended",
+            "angles": [
+              54,
+              69
+            ],
+            "given": [
+              "BAC",
+              "ACB"
+            ]
+          },
+          "target": "CBD",
+          "prompt": "AB 经过 B 延长到 D。求图中问号角。",
+          "hint": "先说出与外角共用一条边的内角，再找另外两个内角。",
+          "steps": [
+            {
+              "why": "先在三角形里求出紧挨着延长线的内角 ∠ABC。",
+              "equation": "180° − 54° − 57° = 69°",
+              "reveal": "ABC"
+            },
+            {
+              "why": "BA 与 BD 是相反的射线。内角与相邻外角合成 180°，也可直接把两个远端内角相加。",
+              "equation": "180° − 69° = 54° + 57° = 111°",
+              "reveal": "CBD"
+            }
+          ]
+        },
+        {
+          "id": "reverse-wide",
+          "title": "外角大于直角",
+          "figure": {
+            "kind": "extended",
+            "angles": [
+              48,
+              55
+            ],
+            "given": [
+              "BAC",
+              "CBD"
+            ]
+          },
+          "target": "ACB",
+          "prompt": "AB 经过 B 延长到 D。求图中问号角。",
+          "hint": "先说出与外角共用一条边的内角，再找另外两个内角。",
+          "steps": [
+            {
+              "why": "沿直线 ABD，在 B 处先求外角旁边的内角。",
+              "equation": "180° − 125° = 55°",
+              "reveal": "ABC"
+            },
+            {
+              "why": "回到三角形求顶角。也可以从外角中减去另一个远端内角。",
+              "equation": "180° − 55° − 48° = 125° − 48° = 77°",
+              "reveal": "ACB"
+            }
+          ]
+        },
+        {
+          "id": "wrong-pair",
+          "title": "外角等于哪两个角之和",
+          "figure": {
+            "kind": "extended",
+            "angles": [
+              63,
+              46
+            ],
+            "given": [
+              "BAC",
+              "ABC"
+            ]
+          },
+          "target": "choice",
+          "prompt": "∠CBD 等于哪两个内角的和？",
+          "hint": "在图中遮住 B，剩下两个顶点在哪里？",
+          "steps": [
+            {
+              "why": "∠CBD 与 ∠ABC 相邻，二者合成 180°。"
+            },
+            {
+              "why": "从 180° 减去 ∠ABC 恰好剩下 ∠A 和 ∠C 的和。"
+            }
+          ],
+          "choices": [
+            "∠A 与 ∠B",
+            "∠A 与 ∠C",
+            "∠B 与 ∠C"
+          ],
+          "answer": "∠A 与 ∠C"
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "title": "一张图里藏着两个三角形",
+      "question": "一道题有两个 180°，应当先用哪一个？",
+      "goal": "在共边图中圈出小三角形，借底边上的平角把条件传给另一块，再回到整张图。",
+      "activity": "用一张纸盖住右边的小三角形，让孩子只看左边。求出中间角再移开纸，问「这个角能直接搬过去吗？还是要先用直线换一个角？」",
+      "examples": [
+        {
+          "id": "sheet-shared",
+          "title": "讲义例题：沿直线把 66° 传到右边",
+          "figure": {
+            "kind": "split",
+            "angles": [
+              64,
+              41,
+              66
+            ],
+            "given": [
+              "ADC",
+              "DCB"
+            ]
+          },
+          "target": "ABC",
+          "prompt": "A、D、B 在一条直线上。求右边的 ∠ABC。",
+          "hint": "先指向问号所在的三角形，看看它还缺哪个条件。",
+          "steps": [
+            {
+              "why": "在 D 处，左边的角与右边的角拼成一个平角。",
+              "equation": "180° − 66° = 114°",
+              "reveal": "CDB"
+            },
+            {
+              "why": "只看三角形 DCB，用刚求出的角和右侧顶角求 ∠B。",
+              "equation": "180° − 114° − 25° = 41°",
+              "reveal": "ABC"
+            }
+          ]
+        },
+        {
+          "id": "whole-apex",
+          "title": "两个小顶角合成一个大角",
+          "figure": {
+            "kind": "split",
+            "angles": [
+              48,
+              52,
+              80
+            ],
+            "given": [
+              "BAC",
+              "ADC",
+              "DCB"
+            ]
+          },
+          "target": "ACB",
+          "prompt": "求整个三角形在 C 处的顶角 ∠ACB。",
+          "hint": "先指向问号所在的三角形，看看它还缺哪个条件。",
+          "steps": [
+            {
+              "why": "只看左边的小三角形 ACD，先求 C 左侧的角。",
+              "equation": "180° − 48° − 80° = 52°",
+              "reveal": "ACD"
+            },
+            {
+              "why": "沿 CD 把两块相邻的小角合回大顶角。",
+              "equation": "52° + 28° = 80°",
+              "reveal": "ACB"
+            }
+          ]
+        },
+        {
+          "id": "sheet-nested",
+          "title": "挑战：等腰三角形藏在大三角形里",
+          "figure": {
+            "kind": "split",
+            "angles": [
+              38,
+              68,
+              112
+            ],
+            "given": [
+              "ACD",
+              "DCB"
+            ],
+            "equal": [
+              "CD",
+              "CB"
+            ]
+          },
+          "target": "BAC",
+          "prompt": "D 在 AB 上，CD = CB。求大三角形左端的 ∠A。",
+          "hint": "先用右边等腰三角形算出 D 右侧的底角，再沿底边换到左侧。",
+          "steps": [
+            {
+              "why": "在等腰三角形 CDB 中，两个底角平分去掉顶角后的度数。",
+              "equation": "（180° − 44°） ÷ 2 = 68°",
+              "reveal": "CDB"
+            },
+            {
+              "why": "∠CDB 和左边的 ∠ADC 拼成平角。",
+              "equation": "180° − 68° = 112°",
+              "reveal": "ADC"
+            },
+            {
+              "why": "回到左边的小三角形 ACD，减去两个已知内角。",
+              "equation": "180° − 112° − 30° = 38°",
+              "reveal": "BAC"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "sheet-fifteen",
+          "title": "75° 与 60° 之间的桥",
+          "figure": {
+            "kind": "split",
+            "angles": [
+              78,
+              60,
+              75
+            ],
+            "given": [
+              "ADC",
+              "ABC"
+            ]
+          },
+          "target": "DCB",
+          "prompt": "线段 CD 把大三角形分成两块。求顶点 C 右侧的小角 ∠DCB。",
+          "hint": "先指向问号所在的三角形，看看它还缺哪个条件。",
+          "steps": [
+            {
+              "why": "先用直线 ADB 求 D 右边的角。",
+              "equation": "180° − 75° = 105°",
+              "reveal": "CDB"
+            },
+            {
+              "why": "∠B、∠CDB 和问号都在右边的小三角形内。",
+              "equation": "180° − 105° − 60° = 15°",
+              "reveal": "DCB"
+            }
+          ]
+        },
+        {
+          "id": "split-bottom",
+          "title": "问号在底边端点",
+          "figure": {
+            "kind": "split",
+            "angles": [
+              55,
+              42,
+              72
+            ],
+            "given": [
+              "ADC",
+              "DCB"
+            ]
+          },
+          "target": "ABC",
+          "prompt": "A、D、B 在一条直线上。求右边的 ∠ABC。",
+          "hint": "先指向问号所在的三角形，看看它还缺哪个条件。",
+          "steps": [
+            {
+              "why": "在 D 处，左边的角与右边的角拼成一个平角。",
+              "equation": "180° − 72° = 108°",
+              "reveal": "CDB"
+            },
+            {
+              "why": "只看三角形 DCB，用刚求出的角和右侧顶角求 ∠B。",
+              "equation": "180° − 108° − 30° = 42°",
+              "reveal": "ABC"
+            }
+          ]
+        },
+        {
+          "id": "split-whole",
+          "title": "找回完整的顶角",
+          "figure": {
+            "kind": "split",
+            "angles": [
+              58,
+              52,
+              76
+            ],
+            "given": [
+              "BAC",
+              "ADC",
+              "DCB"
+            ]
+          },
+          "target": "ACB",
+          "prompt": "求整个三角形在 C 处的顶角 ∠ACB。",
+          "hint": "先指向问号所在的三角形，看看它还缺哪个条件。",
+          "steps": [
+            {
+              "why": "只看左边的小三角形 ACD，先求 C 左侧的角。",
+              "equation": "180° − 58° − 76° = 46°",
+              "reveal": "ACD"
+            },
+            {
+              "why": "沿 CD 把两块相邻的小角合回大顶角。",
+              "equation": "46° + 24° = 70°",
+              "reveal": "ACB"
+            }
+          ]
+        },
+        {
+          "id": "split-right",
+          "title": "垂线分出的两个直角",
+          "figure": {
+            "kind": "split",
+            "angles": [
+              52,
+              35,
+              90
+            ],
+            "given": [
+              "ADC",
+              "ABC"
+            ]
+          },
+          "target": "DCB",
+          "prompt": "线段 CD 把大三角形分成两块。求顶点 C 右侧的小角 ∠DCB。",
+          "hint": "先指向问号所在的三角形，看看它还缺哪个条件。",
+          "steps": [
+            {
+              "why": "先用直线 ADB 求 D 右边的角。",
+              "equation": "180° − 90° = 90°",
+              "reveal": "CDB"
+            },
+            {
+              "why": "∠B、∠CDB 和问号都在右边的小三角形内。",
+              "equation": "180° − 90° − 35° = 55°",
+              "reveal": "DCB"
+            }
+          ]
+        },
+        {
+          "id": "nested-transfer",
+          "title": "先找相等的底角",
+          "figure": {
+            "kind": "split",
+            "angles": [
+              40,
+              64,
+              116
+            ],
+            "given": [
+              "ACD",
+              "DCB"
+            ],
+            "equal": [
+              "CD",
+              "CB"
+            ]
+          },
+          "target": "BAC",
+          "prompt": "D 在 AB 上，CD = CB。求大三角形左端的 ∠A。",
+          "hint": "先用右边等腰三角形算出 D 右侧的底角，再沿底边换到左侧。",
+          "steps": [
+            {
+              "why": "在等腰三角形 CDB 中，两个底角平分去掉顶角后的度数。",
+              "equation": "（180° − 52°） ÷ 2 = 64°",
+              "reveal": "CDB"
+            },
+            {
+              "why": "∠CDB 和左边的 ∠ADC 拼成平角。",
+              "equation": "180° − 64° = 116°",
+              "reveal": "ADC"
+            },
+            {
+              "why": "回到左边的小三角形 ACD，减去两个已知内角。",
+              "equation": "180° − 116° − 24° = 40°",
+              "reveal": "BAC"
+            }
+          ]
+        },
+        {
+          "id": "angle-bisector",
+          "title": "角平分线把什么平分",
+          "figure": {
+            "kind": "split",
+            "angles": [
+              50,
+              70,
+              100
+            ],
+            "given": [
+              "BAC",
+              "ACB"
+            ]
+          },
+          "target": "ADC",
+          "prompt": "CD 平分 ∠ACB。∠ADC 是多少度？",
+          "hint": "「平分」指把 C 处的角分成两个相等的小角。",
+          "steps": [
+            {
+              "why": "先取顶角 60° 的一半，得到左边的小顶角。",
+              "equation": "60° ÷ 2 = 30°",
+              "reveal": "ACD"
+            },
+            {
+              "why": "在三角形 ACD 里减去左端内角和小顶角。",
+              "equation": "180° − 50° − 30° = 100°",
+              "reveal": "ADC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crossing",
+      "title": "交叉线旁的两个三角形",
+      "question": "越过交点后，哪些角仍然一样大？",
+      "goal": "分清对顶角和邻补角，用一侧三角形的结果推理另一侧，最后学会比较两角。",
+      "activity": "用两根笔交叉搭在题图上，只转动其中一根。请孩子指出哪一对角会一起张开，再用手遮住一翼，按「左边、交点、右边」讲一次。",
+      "examples": [
+        {
+          "id": "across-centre",
+          "title": "先看左翼，再看右翼",
+          "figure": {
+            "kind": "cross",
+            "angles": [
+              54,
+              62,
+              48
+            ],
+            "given": [
+              "BAX",
+              "ABX",
+              "XCD"
+            ]
+          },
+          "target": "CDX",
+          "prompt": "AD、BC 交于 X。右边 D 处的内角是多少度？",
+          "hint": "交点处共用顶点、两边分别反向的两个角是对顶角。",
+          "steps": [
+            {
+              "why": "圈出左翼 ABX，先用两个已知角求交点 X 左侧的角。",
+              "equation": "180° − 62° − 64° = 54°",
+              "reveal": "AXB"
+            },
+            {
+              "why": "AXD 与 BXC 都是直线。交点右侧的角与左侧互为对顶角，大小相等。",
+              "equation": "54° = 54°",
+              "reveal": "CXD"
+            },
+            {
+              "why": "在右翼 CDX 求 D 处的内角。",
+              "equation": "180° − 54° − 48° = 78°",
+              "reveal": "CDX"
+            }
+          ]
+        },
+        {
+          "id": "compare-wings",
+          "title": "挑战：最后问的是两个角的差",
+          "figure": {
+            "kind": "cross",
+            "angles": [
+              30,
+              80,
+              50
+            ],
+            "given": [
+              "BAX",
+              "ABX",
+              "XCD"
+            ]
+          },
+          "target": "difference",
+          "prompt": "两条直线 AD、BC 交于 X。∠CDX 比 ∠ABX 大多少度？",
+          "hint": "交点处共用顶点、两边分别反向的两个角是对顶角。",
+          "steps": [
+            {
+              "why": "圈出左翼 ABX，先用两个已知角求交点 X 左侧的角。",
+              "equation": "180° − 80° − 70° = 30°",
+              "reveal": "AXB"
+            },
+            {
+              "why": "AXD 与 BXC 都是直线。交点右侧的角与左侧互为对顶角，大小相等。",
+              "equation": "30° = 30°",
+              "reveal": "CXD"
+            },
+            {
+              "why": "在右翼 CDX 求 D 处的内角。",
+              "equation": "180° − 30° − 50° = 100°",
+              "reveal": "CDX"
+            },
+            {
+              "why": "最后比较 D 处和 B 处的角。",
+              "equation": "100° − 70° = 30°"
+            }
+          ],
+          "compare": [
+            "CDX",
+            "ABX"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "cross-sixty",
+          "title": "左右两翼共用什么条件",
+          "figure": {
+            "kind": "cross",
+            "angles": [
+              60,
+              50,
+              45
+            ],
+            "given": [
+              "BAX",
+              "ABX",
+              "XCD"
+            ]
+          },
+          "target": "CDX",
+          "prompt": "AD、BC 交于 X。右边 D 处的内角是多少度？",
+          "hint": "交点处共用顶点、两边分别反向的两个角是对顶角。",
+          "steps": [
+            {
+              "why": "圈出左翼 ABX，先用两个已知角求交点 X 左侧的角。",
+              "equation": "180° − 50° − 70° = 60°",
+              "reveal": "AXB"
+            },
+            {
+              "why": "AXD 与 BXC 都是直线。交点右侧的角与左侧互为对顶角，大小相等。",
+              "equation": "60° = 60°",
+              "reveal": "CXD"
+            },
+            {
+              "why": "在右翼 CDX 求 D 处的内角。",
+              "equation": "180° − 60° − 45° = 75°",
+              "reveal": "CDX"
+            }
+          ]
+        },
+        {
+          "id": "cross-right",
+          "title": "交点正好是直角",
+          "figure": {
+            "kind": "cross",
+            "angles": [
+              90,
+              42,
+              38
+            ],
+            "given": [
+              "BAX",
+              "ABX",
+              "XCD"
+            ]
+          },
+          "target": "CDX",
+          "prompt": "AD、BC 交于 X。右边 D 处的内角是多少度？",
+          "hint": "交点处共用顶点、两边分别反向的两个角是对顶角。",
+          "steps": [
+            {
+              "why": "圈出左翼 ABX，先用两个已知角求交点 X 左侧的角。",
+              "equation": "180° − 42° − 48° = 90°",
+              "reveal": "AXB"
+            },
+            {
+              "why": "AXD 与 BXC 都是直线。交点右侧的角与左侧互为对顶角，大小相等。",
+              "equation": "90° = 90°",
+              "reveal": "CXD"
+            },
+            {
+              "why": "在右翼 CDX 求 D 处的内角。",
+              "equation": "180° − 90° − 38° = 52°",
+              "reveal": "CDX"
+            }
+          ]
+        },
+        {
+          "id": "cross-obtuse",
+          "title": "右翼有一个钝角",
+          "figure": {
+            "kind": "cross",
+            "angles": [
+              38,
+              64,
+              39
+            ],
+            "given": [
+              "BAX",
+              "ABX",
+              "XCD"
+            ]
+          },
+          "target": "CDX",
+          "prompt": "AD、BC 交于 X。右边 D 处的内角是多少度？",
+          "hint": "交点处共用顶点、两边分别反向的两个角是对顶角。",
+          "steps": [
+            {
+              "why": "圈出左翼 ABX，先用两个已知角求交点 X 左侧的角。",
+              "equation": "180° − 64° − 78° = 38°",
+              "reveal": "AXB"
+            },
+            {
+              "why": "AXD 与 BXC 都是直线。交点右侧的角与左侧互为对顶角，大小相等。",
+              "equation": "38° = 38°",
+              "reveal": "CXD"
+            },
+            {
+              "why": "在右翼 CDX 求 D 处的内角。",
+              "equation": "180° − 38° − 39° = 103°",
+              "reveal": "CDX"
+            }
+          ]
+        },
+        {
+          "id": "cross-compare",
+          "title": "求角之后还要比较",
+          "figure": {
+            "kind": "cross",
+            "angles": [
+              42,
+              74,
+              54
+            ],
+            "given": [
+              "BAX",
+              "ABX",
+              "XCD"
+            ]
+          },
+          "target": "difference",
+          "prompt": "两条直线 AD、BC 交于 X。∠CDX 比 ∠ABX 大多少度？",
+          "hint": "交点处共用顶点、两边分别反向的两个角是对顶角。",
+          "steps": [
+            {
+              "why": "圈出左翼 ABX，先用两个已知角求交点 X 左侧的角。",
+              "equation": "180° − 74° − 64° = 42°",
+              "reveal": "AXB"
+            },
+            {
+              "why": "AXD 与 BXC 都是直线。交点右侧的角与左侧互为对顶角，大小相等。",
+              "equation": "42° = 42°",
+              "reveal": "CXD"
+            },
+            {
+              "why": "在右翼 CDX 求 D 处的内角。",
+              "equation": "180° − 42° − 54° = 84°",
+              "reveal": "CDX"
+            },
+            {
+              "why": "最后比较 D 处和 B 处的角。",
+              "equation": "84° − 64° = 20°"
+            }
+          ],
+          "compare": [
+            "CDX",
+            "ABX"
+          ]
+        },
+        {
+          "id": "opposite-or-adjacent",
+          "title": "对顶角还是相邻角",
+          "figure": {
+            "kind": "cross",
+            "angles": [
+              60,
+              55,
+              48
+            ],
+            "given": []
+          },
+          "target": "choice",
+          "prompt": "图中的 ∠AXB 与哪一个角互为对顶角？",
+          "hint": "从 XA 反向走到 XD，从 XB 反向走到 XC。",
+          "steps": [
+            {
+              "why": "把左边角的两条边都反向延长，得到右翼的两条边。"
+            },
+            {
+              "why": "左右两个角都和上方的 ∠AXC 拼成 180°，所以它们相等。"
+            }
+          ],
+          "choices": [
+            "∠AXC",
+            "∠CXD",
+            "∠BXD"
+          ],
+          "answer": "∠CXD"
+        }
+      ]
+    },
+    {
+      "id": "polygons",
+      "title": "从三角形走到多边形",
+      "question": "只从一个顶点画对角线，会得到几个三角形？",
+      "goal": "用凸多边形的三角剖分推导内角和，再把 360°、540° 等用于求角。",
+      "activity": "剪一个没有凹角的四边形、一张五边形和一张六边形。固定一个顶点，只向不相邻的顶点连线。请孩子说出多一条边以后，三角形的块数与内角和各增加多少。",
+      "examples": [
+        {
+          "id": "fan-five",
+          "title": "把五边形分成三块",
+          "figure": {
+            "kind": "fan",
+            "given": [],
+            "sides": 5
+          },
+          "target": "sum",
+          "prompt": "沿虚线数一数，这个五边形的内角和是多少度？",
+          "hint": "从同一个顶点向不相邻的顶点连线，数一数有几块。",
+          "steps": [
+            {
+              "why": "从一个顶点把凸多边形分成三角形，块与块的内部没有重叠。",
+              "equation": "5 − 2 = 3"
+            },
+            {
+              "why": "每个三角形贡献一个 180°。拼回原图时，所有小角刚好组成原来的内角。",
+              "equation": "3 × 180° = 540°"
+            }
+          ]
+        },
+        {
+          "id": "quad-exterior",
+          "title": "讲义例题：四边形中还藏着一个外角",
+          "figure": {
+            "kind": "quad",
+            "angles": [
+              90,
+              55,
+              90
+            ],
+            "given": [
+              "DAB",
+              "BCD",
+              "CDA"
+            ],
+            "extended": true
+          },
+          "target": "CBE",
+          "prompt": "求图中问号角。",
+          "hint": "沿四边形的边走一圈，每个顶点各收集一个内角。",
+          "steps": [
+            {
+              "why": "先求 B 处属于四边形的内角。",
+              "equation": "360° − 90° − 125° − 90° = 55°",
+              "reveal": "ABC"
+            },
+            {
+              "why": "AB 向右延长到 E，外角与 B 处内角拼成平角。",
+              "equation": "180° − 55° = 125°",
+              "reveal": "CBE"
+            }
+          ]
+        },
+        {
+          "id": "diagonals-cross",
+          "title": "挑战：平行四边形里的交点",
+          "figure": {
+            "kind": "parallelogram",
+            "angles": [
+              30,
+              40
+            ],
+            "given": [
+              "AXD",
+              "ABX"
+            ]
+          },
+          "target": "XAB",
+          "prompt": "平行四边形的两条对角线交于 X。求 ∠XAB。",
+          "hint": "先沿直线 BXD 找到三角形 ABX 里面的角。",
+          "steps": [
+            {
+              "why": "XB 与 XD 是相反的射线。底部的 ∠AXB 与左侧的 70° 合成平角。",
+              "equation": "180° − 70° = 110°",
+              "reveal": "AXB"
+            },
+            {
+              "why": "现在只看下方的三角形 ABX。",
+              "equation": "180° − 110° − 40° = 30°",
+              "reveal": "XAB"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "fan-four",
+          "title": "四边形的内角和",
+          "figure": {
+            "kind": "fan",
+            "given": [],
+            "sides": 4
+          },
+          "target": "sum",
+          "prompt": "沿虚线把四边形拆开，内角和是多少度？",
+          "hint": "从同一个顶点向不相邻的顶点连线，数一数有几块。",
+          "steps": [
+            {
+              "why": "从一个顶点把凸多边形分成三角形，块与块的内部没有重叠。",
+              "equation": "4 − 2 = 2"
+            },
+            {
+              "why": "每个三角形贡献一个 180°。拼回原图时，所有小角刚好组成原来的内角。",
+              "equation": "2 × 180° = 360°"
+            }
+          ]
+        },
+        {
+          "id": "fan-six",
+          "title": "六边形的内角和",
+          "figure": {
+            "kind": "fan",
+            "given": [],
+            "sides": 6
+          },
+          "target": "sum",
+          "prompt": "六边形的内角和是多少度？",
+          "hint": "从同一个顶点向不相邻的顶点连线，数一数有几块。",
+          "steps": [
+            {
+              "why": "从一个顶点把凸多边形分成三角形，块与块的内部没有重叠。",
+              "equation": "6 − 2 = 4"
+            },
+            {
+              "why": "每个三角形贡献一个 180°。拼回原图时，所有小角刚好组成原来的内角。",
+              "equation": "4 × 180° = 720°"
+            }
+          ]
+        },
+        {
+          "id": "quad-interior",
+          "title": "从三个内角求第四个",
+          "figure": {
+            "kind": "quad",
+            "angles": [
+              85,
+              52,
+              103
+            ],
+            "given": [
+              "DAB",
+              "BCD",
+              "CDA"
+            ],
+            "diagonal": true
+          },
+          "target": "ABC",
+          "prompt": "求图中问号角。",
+          "hint": "沿四边形的边走一圈，每个顶点各收集一个内角。",
+          "steps": [
+            {
+              "why": "连接一条对角线，四边形分成两个三角形。",
+              "equation": "2 × 180° = 360°"
+            },
+            {
+              "why": "用四边形内角和减去另外三个内角。",
+              "equation": "360° − 85° − 120° − 103° = 52°",
+              "reveal": "ABC"
+            }
+          ]
+        },
+        {
+          "id": "quad-outer-given",
+          "title": "先换回内角",
+          "figure": {
+            "kind": "quad",
+            "angles": [
+              95,
+              50,
+              90
+            ],
+            "given": [
+              "DAB",
+              "CDA",
+              "CBE"
+            ],
+            "extended": true
+          },
+          "target": "BCD",
+          "prompt": "求图中问号角。",
+          "hint": "沿四边形的边走一圈，每个顶点各收集一个内角。",
+          "steps": [
+            {
+              "why": "E 在 AB 的延长线上，先把给出的 B 处外角换成内角。",
+              "equation": "180° − 130° = 50°",
+              "reveal": "ABC"
+            },
+            {
+              "why": "四边形共有四个内角，从 360° 中减去已知三个。",
+              "equation": "360° − 95° − 50° − 90° = 125°",
+              "reveal": "BCD"
+            }
+          ]
+        },
+        {
+          "id": "quad-outer-ask",
+          "title": "最后求的是外侧",
+          "figure": {
+            "kind": "quad",
+            "angles": [
+              85,
+              45,
+              100
+            ],
+            "given": [
+              "DAB",
+              "BCD",
+              "CDA"
+            ],
+            "extended": true
+          },
+          "target": "CBE",
+          "prompt": "求图中问号角。",
+          "hint": "沿四边形的边走一圈，每个顶点各收集一个内角。",
+          "steps": [
+            {
+              "why": "先求 B 处属于四边形的内角。",
+              "equation": "360° − 85° − 130° − 100° = 45°",
+              "reveal": "ABC"
+            },
+            {
+              "why": "AB 向右延长到 E，外角与 B 处内角拼成平角。",
+              "equation": "180° − 45° = 135°",
+              "reveal": "CBE"
+            }
+          ]
+        },
+        {
+          "id": "fan-seven",
+          "title": "七边形能分成几块",
+          "figure": {
+            "kind": "fan",
+            "given": [],
+            "sides": 7
+          },
+          "target": "pieces",
+          "prompt": "从 A 引出所有可画的对角线，七边形被分成几个三角形？",
+          "hint": "先数从 A 出发的虚线，再数三角形。",
+          "steps": [
+            {
+              "why": "除去 A 和它相邻的两个顶点，可以画 4 条对角线。"
+            },
+            {
+              "why": "4 条分割线把原图分成 5 块，也可以直接用边数减二。",
+              "equation": "7 − 2 = 5"
+            }
+          ]
+        },
+        {
+          "id": "rectangle-corner",
+          "title": "矩形里的对角线",
+          "figure": {
+            "kind": "quad",
+            "angles": [
+              90,
+              90,
+              90
+            ],
+            "diagonal": true,
+            "diagonal_angle": 30,
+            "given": [
+              "ABC",
+              "BAC"
+            ]
+          },
+          "target": "ACB",
+          "prompt": "矩形 ABCD 连出对角线 AC。在右侧三角形中，问号角是多少度？",
+          "hint": "矩形的四个内角都是直角，沿 AC 指出只用到哪一半。",
+          "steps": [
+            {
+              "why": "三角形 ABC 在 B 处有一个直角，另外两个角一共 90°。",
+              "equation": "180° − 90° = 90°"
+            },
+            {
+              "why": "用两个锐角的和减去已知的 30°。",
+              "equation": "90° − 30° = 60°",
+              "reveal": "ACB"
+            }
+          ]
+        },
+        {
+          "id": "pentagon-angle",
+          "title": "五边形里求一个内角",
+          "figure": {
+            "kind": "pentagon",
+            "angles": [
+              145,
+              145
+            ],
+            "given": [
+              "EAB",
+              "BCD",
+              "CDE",
+              "DEA"
+            ]
+          },
+          "target": "ABC",
+          "prompt": "五边形的四个内角已标出，求 ∠ABC。",
+          "hint": "五边形可以分成三个三角形。留意图中两处直角标记。",
+          "steps": [
+            {
+              "why": "先用五边形的边数求全部内角之和。",
+              "equation": "（5 − 2） × 180° = 540°"
+            },
+            {
+              "why": "减去两个直角、尖端的 70° 以及 D 处的 145°。",
+              "equation": "540° − 90° − 90° − 70° − 145° = 145°",
+              "reveal": "ABC"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
