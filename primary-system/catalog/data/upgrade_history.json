@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "7fb13e3de341eb5724f077f2769aa84a51bf4af0",
+      "date": "2026-12-07",
+      "title": "升级 Nova Admin 至 0.7.0，支持个性化侧栏"
+    },
+    {
       "revision": "e27c8afdf7bbcc9a699a5f4fc4cd90f4372c9c4b",
       "date": "2026-12-04",
       "title": "新增三角形内角和亲子图解与专项训练"
