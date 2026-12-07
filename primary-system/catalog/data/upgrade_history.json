@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "d52d97f687f222d2f6f4d79bc0669088d9b82477",
+      "date": "2026-12-07",
+      "title": "迁移个人学习课程到工作台并保留旧入口"
+    },
+    {
       "revision": "7fb13e3de341eb5724f077f2769aa84a51bf4af0",
       "date": "2026-12-07",
       "title": "升级 Nova Admin 至 0.7.0，支持个性化侧栏"
