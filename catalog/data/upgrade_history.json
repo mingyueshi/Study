@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "a5bc5ab958c72029e0db46620f7be1a3dd91e2ed",
+      "date": "2026-12-07",
+      "title": "将乐学堂迁至仓库根目录并移除个人学习旧入口"
+    },
+    {
       "revision": "d52d97f687f222d2f6f4d79bc0669088d9b82477",
       "date": "2026-12-07",
       "title": "迁移个人学习课程到工作台并保留旧入口"
