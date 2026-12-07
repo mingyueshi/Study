@@ -124,7 +124,7 @@
 
 图表复用 Nova 随附的本地 Chart.js，保留可展开的数据表，无脚本时可用 GET 切换时段并阅读数据表。异步接口 `/admin/_dashboard/data/` 仅限后台账号、按模型权限重新聚合且不缓存，刷新失败保留上次结果。后台通过 `/admin/_nova/` 接入外观偏好。原生外观或关闭 Nova 时恢复标准后台首页。后台采用 Nova 工作页登录布局，桌面左栏展示乐学堂的[山河立体书配图](static/admin/study-login-atlas.webp)，手机竖屏收为顶部横幅。每次登录均需完成滑块验证。
 
-`requirements.txt` 通过本地文件和 SHA-256 固定仓库随附的 Nova 0.6.7 wheel，列表筛选统一放在桌面右侧，作文草稿沿用更新时间筛选。导航图标按本项目注册的应用与模型配置在 `config/settings.py`。滑块验证码 0.3.0 固定在源码修订 `730d8cc6134e8cefda539bd0b825677b6040d9a2`。本地初始化和 Docker 构建都会核对实际安装来源，详见[后台依赖与本地资源清单](static/admin/vendor/README.md)。可运行 `.venv/bin/python manage.py test config.test_admin_dashboard accounts.tests.AccountTests lexicon.tests.test_admin writing.tests` 验证后台统计、账号、词库及作文草稿管理。
+`requirements.txt` 通过本地文件和 SHA-256 固定仓库随附的 Nova 0.7.0 wheel，列表筛选统一放在桌面右侧，作文草稿沿用更新时间筛选。导航图标按本项目注册的应用与模型配置在 `config/settings.py`。滑块验证码 0.3.0 固定在源码修订 `730d8cc6134e8cefda539bd0b825677b6040d9a2`。本地初始化和 Docker 构建都会核对实际安装来源，详见[后台依赖与本地资源清单](static/admin/vendor/README.md)。可运行 `.venv/bin/python manage.py test config.test_admin_dashboard accounts.tests.AccountTests lexicon.tests.test_admin writing.tests` 验证后台统计、账号、词库及作文草稿管理。
 
 以上内容规模是当前资料范围，不表示所有内容均已完成教学审校。场景词已支持多场景／多义项引用；新的学科教学玩法尚待实现，见设计基线的后续顺序。
 
