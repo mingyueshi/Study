@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "26f4dd40730c8b5c21779faa03fb024afbc8552d",
+      "date": "2026-12-13",
+      "title": "优化乐学堂协作规范与文档分工"
+    },
+    {
       "revision": "a5bc5ab958c72029e0db46620f7be1a3dd91e2ed",
       "date": "2026-12-07",
       "title": "将乐学堂迁至仓库根目录并移除个人学习旧入口"
