@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "bbe33dde0f22a3a9ad8adbbb61671a5ccadf98cf",
+      "date": "2026-12-13",
+      "title": "修复竖屏目录与地图交互，纠正教材例题并保护学习记录和积分"
+    },
+    {
       "revision": "26f4dd40730c8b5c21779faa03fb024afbc8552d",
       "date": "2026-12-13",
       "title": "优化乐学堂协作规范与文档分工"
