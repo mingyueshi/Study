@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "5a130420fcc9d81256735870a1c916c9afdcba13",
+      "date": "2026-12-13",
+      "title": "清理中文朗读与自动播报，保留英语发音和跟读"
+    },
+    {
       "revision": "bbe33dde0f22a3a9ad8adbbb61671a5ccadf98cf",
       "date": "2026-12-13",
       "title": "修复竖屏目录与地图交互，纠正教材例题并保护学习记录和积分"
