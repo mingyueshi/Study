@@ -235,7 +235,7 @@
 
 /* ---------- 打印 ---------- */
 @media print {
-  .hlinks, .reveal-btn, .say, .learn-btn { display: none !important; }
+  .hlinks, .reveal-btn, .learn-btn { display: none !important; }
   .hanzi-card, .stage-timeline, .hall-card, .book-card { break-inside: avoid; box-shadow: none; }
   .evo-strip { overflow: visible; }
 }

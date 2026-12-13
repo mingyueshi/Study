@@ -46,6 +46,13 @@ class ConcurrentProgressTests(TransactionTestCase):
 
 
 class ProgressTests(PlatformFixture):
+    def test_chinese_item_keeps_its_text_and_figure_without_speech_controls(self):
+        response = self.client.get(f'/items/{self.item.pk}/')
+        for value in ('认识数字', '十进制', 'figure-reference', '我的学习记录'):
+            self.assertContains(response, value)
+        for value in ('speech.js', 'tts.js', 'data-say', '朗读标题'):
+            self.assertNotContains(response, value)
+
     @classmethod
     def setUpTestData(cls):
         super().setUpTestData()
@@ -200,6 +207,8 @@ class DictionaryWordCardTests(PlatformFixture):
         html = response.content.decode()
         self.assertIn('orphan', html)
         self.assertIn('<h2>音标 <button', html)
+        self.assertIn('data-say="orphan" aria-label="听单词发音"', html)
+        self.assertNotIn('data-say="/ɔːrfən/"', html)
         self.assertNotIn('word-card', html)
 
     def test_word_card_api_schema(self):

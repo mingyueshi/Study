@@ -55,9 +55,9 @@ body:has(.poly-page) { --page-width: 100%; }
   line-height: 1;
 }
 .poly-demo-words { display: grid; gap: 6px; }
-.poly-demo-words button {
+.poly-demo-words > div {
   display: grid;
-  grid-template-columns: auto minmax(2.4em, auto) auto;
+  grid-template-columns: auto minmax(2.4em, auto);
   align-items: center;
   gap: 8px;
   min-height: 36px;
@@ -68,8 +68,7 @@ body:has(.poly-page) { --page-width: 100%; }
   color: var(--poly-warm-ink);
   font-size: 16px;
 }
-.poly-demo-words button:nth-child(2) { background: var(--soft); color: var(--green); }
-.poly-demo-words button:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.poly-demo-words > div:nth-child(2) { background: var(--soft); color: var(--green); }
 
 .poly-starters {
   display: flex;
@@ -153,19 +152,11 @@ body:has(.poly-page) { --page-width: 100%; }
   background: var(--white);
   max-width: 100%;
 }
-.poly-word-chip a { display: grid; padding: 3px 6px 3px 9px; line-height: 1.45; }
+.poly-word-chip a { display: grid; padding: 3px 9px; border-radius: inherit; line-height: 1.45; }
 .poly-word-chip b { font-size: 17px; overflow-wrap: anywhere; }
 .poly-word-chip em { color: var(--green); font-style: normal; text-decoration: underline; text-underline-offset: 3px; }
 .poly-word-chip a span { color: var(--muted); font-size: 14px; }
-.poly-word-chip button {
-  flex: 0 0 36px;
-  padding: 0;
-  border: 0;
-  border-radius: 0 9px 9px 0;
-  background: none;
-  font-size: 15px;
-}
-.poly-word-chip :is(a, button):hover { background: var(--soft); }
+.poly-word-chip a:hover { background: var(--soft); }
 .poly-example { margin: 8px 0 0; color: var(--muted); font-size: 16px; }
 .poly-extra { margin-top: 6px; color: var(--green); font-size: 15px; }
 .poly-extra summary { cursor: pointer; }

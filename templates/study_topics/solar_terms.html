@@ -3,13 +3,12 @@
 {% block title %}二十四节气馆 · 乐学堂{% endblock %}
 {% block content %}
 {% include 'study_topics/tool_layout_css.html' %}
-<link rel="stylesheet" href="{% static 'study_topics/solar-terms.css' %}?v=2dc3ba572df8">
-<script src="{% static 'speech.js' %}" defer></script>
+<link rel="stylesheet" href="{% static 'study_topics/solar-terms.css' %}?v=3f8bface7a01">
 <script src="{% static 'study_topics/astro/vendor/astronomy-engine/astronomy.browser.min.js' %}?v=2.1.19" defer></script>
 <script src="{% static 'study_topics/solar-calendar.js' %}?v=20261117b1" defer></script>
 <script src="{% static 'study_topics/solar-diary.js' %}?v=20261117b1" defer></script>
 <script src="{% static 'study_topics/solar-scenes.js' %}?v=20261117b1" defer></script>
-<script src="{% static 'study_topics/solar-terms.js' %}?v=20261122" defer></script>
+<script src="{% static 'study_topics/solar-terms.js' %}?v=fe7d333967fb" defer></script>
 {{ challenges|json_script:'solar-challenges' }}
 {{ experience|json_script:'solar-experience' }}
 {{ term_experience|json_script:'solar-term-experience' }}
@@ -134,7 +133,6 @@
             {% if term.quote %}
             <blockquote>{{ term.quote.line }}</blockquote>
             <figcaption>{{ term.quote.author }} · <a href="{% url 'poetry-detail' term.quote.pk %}?solar_term={{ term.id }}">《{{ term.quote.title }}》 <span aria-hidden="true">↗</span></a></figcaption>
-            <button type="button" class="solar-read solar-interactive" data-read="{{ term.id }}" aria-pressed="false" aria-label="朗读{{ term.name }}的应景诗句" hidden>听诗句</button>
             {% else %}
             <p>当前诗词库暂时读不到这首诗。</p>
             {% endif %}

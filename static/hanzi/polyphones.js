@@ -168,7 +168,6 @@
         practiceStatus.textContent = '登录状态已变化，请刷新后重新练习。';
         return;
       }
-      window.TTS?.stopSequence();
       question.replaceChildren(...nodes);
       updateCharLinks(activeChar);
       const currentUrl = new URL(location.href);

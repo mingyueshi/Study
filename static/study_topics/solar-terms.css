@@ -222,8 +222,6 @@ body:has(.solar-hall) { --page-width: 100%; }
 #solar-filter-status { margin: 12px 0 0; font-size: 16px; color: var(--muted); }
 #solar-status:empty, #solar-save-status:empty, #solar-storage-status:empty { display: none; }
 .solar-empty { margin-top: 24px; padding: 30px; border: 1px dashed #aac5a3; border-radius: 14px; text-align: center; }
-.solar-card .solar-read { margin-top: 8px; padding: 3px 12px; font-size: 16px; }
-.solar-read[aria-pressed="true"] { background: #e1edda; }
 .solar-observation { margin-top: 20px; padding: 14px; border-radius: 12px; background: var(--season-soft); }
 .solar-observation > button { margin-top: 10px; }
 .solar-learning-guide { padding: 14px 18px; background: var(--white); border-inline-start: 4px solid #80a65f; border-radius: 8px; }

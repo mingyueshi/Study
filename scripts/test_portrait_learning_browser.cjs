@@ -17,6 +17,8 @@ async function directories(page) {
   for (const path of courses) {
     for (const width of courses.indexOf(path) < 2 ? [864, 900, 999, 1000] : [900]) {
       await open(page, path, width);
+      // 课文、例题和知识卡在前端生成，检查渲染后的正文。
+      assert.equal(await page.locator('#cards [data-act="say"], #cards [data-say], #cards [data-say-seq]').count(), 0, path);
       if (width < 1000) await page.getByRole('button', {name: '展开侧栏'}).click();
       await page.waitForFunction(() => {
         const list = document.querySelector('.sl-scroll');

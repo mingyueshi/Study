@@ -20,10 +20,9 @@
   const restartControl = document.getElementById('tts-sequence-restart');
   const stopControl = document.getElementById('tts-sequence-stop');
   const scopeControl = document.getElementById('tts-text-scope');
-  const readingContent = document.getElementById('english-cards') || document.getElementById('english-dialogues') || document.getElementById('words-cards') || document.getElementById('idiom-cards');
-  // 英语沿用原有偏好；中文速度和音量单独保存，避免影响英语跟读。
-  const playbackKey = sequencePlayer?.dataset.ttsLanguage === 'zh-CN' ? 'chinese_tts_pref_v1' : 'words_tts_pref_v1';
-  const sequenceKey = 'textbook_tts_sequence_pref_v1'; // 教材、场景单词和成语共用跟读间隔与次数。
+  const readingContent = document.getElementById('english-cards') || document.getElementById('english-dialogues') || document.getElementById('words-cards');
+  const playbackKey = 'words_tts_pref_v1';
+  const sequenceKey = 'textbook_tts_sequence_pref_v1'; // 教材与场景单词共用跟读间隔与次数。
   const readPreferences = (key) => {
     try {
       const saved = JSON.parse(localStorage.getItem(key) || '{}');
@@ -66,7 +65,7 @@
   /* 单点朗读：全页委托一次绑定 */
   document.addEventListener('click', (event) => {
     const target = event.target.closest('[data-say]');
-    if (!target) return;
+    if (!target || !kit.canSpeak(target.dataset.say)) return;
     event.preventDefault();
     stopSequence();
     const rate = parseFloat(target.dataset.rate);
@@ -82,7 +81,6 @@
       el.classList.remove('tts-paused');
       delete el.dataset.ttsFocusLabel;
       delete el.dataset.ttsPhase;
-      delete el.dataset.ttsContentKey;
       el.removeAttribute('aria-current');
     });
   }
@@ -106,14 +104,12 @@
     if (sequence.pausable) {
       const item = items[index].el;
       item.dataset.ttsPhase = paused ? 'paused' : phase === 'gap' ? 'following' : 'playing';
-      item.dataset.ttsContentKey = sequence.textKey;
       item.dataset.ttsFocusLabel = paused ? '⏸ 在这里暂停' : phase === 'gap' ? '🎤 轮到你读' : sequence.focusLabel;
       item.setAttribute('aria-current', 'true');
       sequence.button.textContent = paused ? '▶ 继续连读' : '⏸ 暂停连读';
       if (sequenceCurrent) {
         sequenceCurrent.hidden = false;
         sequenceCurrent.textContent = items[index].text;
-        if (readingContent?.id === 'idiom-cards') sequenceCurrent.classList.toggle('textbook-player-current-word', sequence.textKey === 'saySeq');
       }
       if (sequenceProgress) {
         sequenceProgress.hidden = false;
@@ -182,7 +178,7 @@
     item.el.classList.add('tts-playing');
     renderSequence(sequence);
     if (sequence.iteration === 0) {
-      const focusTarget = sequence.pausable ? item.el.querySelector?.(sequence.textKey === 'sayExample' ? '.idiom-practice' : '.wtop, .idiom-card-heading') || item.el : item.el;
+      const focusTarget = sequence.pausable ? item.el.querySelector?.('.wtop') || item.el : item.el;
       focusTarget.scrollIntoView({ block: sequence.pausable ? 'center' : 'nearest', behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
     let settled = false;
@@ -208,11 +204,9 @@
   function playSequence(button) {
     const container = document.querySelector(button.dataset.ttsSequence);
     if (!container) return;
-    const selectedScope = scopeControl?.selectedOptions?.[0];
-    const textKey = selectedScope?.dataset.ttsTextKey || 'saySeq';
     const items = Array.from(container.querySelectorAll('[data-say-seq]:not([hidden])'))
-      .map((el) => ({ el, text: el.dataset[textKey] }))
-      .filter((item) => item.text?.trim());
+      .map((el) => ({ el, text: el.dataset.saySeq }))
+      .filter((item) => kit.canSpeak(item.text));
     if (!items.length) return;
     stopSequence();
     const sequence = {
@@ -222,8 +216,7 @@
       interval: intervalControl ? Number(intervalControl.value) : 0,
       repeat: repeatControl ? Number(repeatControl.value) : 1,
       pausable: button.dataset.ttsPausable === 'true',
-      textKey,
-      focusLabel: selectedScope?.dataset.ttsFocusLabel || (readingContent?.id === 'idiom-cards' ? '🔊 听这个成语' : readingContent?.id === 'english-dialogues' ? '🔊 听这一句' : '🔊 听这个单词'),
+      focusLabel: readingContent?.id === 'english-dialogues' ? '🔊 听这一句' : '🔊 听这个单词',
     };
     activeSequence = sequence;
     button.dataset.ttsLabel = button.textContent;

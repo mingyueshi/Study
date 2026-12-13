@@ -69,8 +69,7 @@ window.SILK_ROAD = {
   },
   "resources": {
     "lesson": "hu5-3",
-    "audio": "../history/assets/audio/silk-road.m4a",
-    "transcript": "../history/assets/audio/silk-road.txt"
+    "summary": "../history/assets/audio/silk-road.txt"
   },
   "routes": [
     {

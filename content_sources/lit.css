@@ -6,7 +6,7 @@
 
 .lit-reading #cards :is(.kcard, .lit-author-card, .lit-character-card, h2),
 .lit-reading #cards { scroll-margin-top: 20px; }
-.lit-reading .kcard :is(.k-overview, .kli, .mex button) {
+.lit-reading .kcard :is(.k-overview, .kli, .mex > p) {
   font-size: calc(17px * var(--reading-scale, 1));
 }
 .lit-reading .kcard :is(.k-overview, .ksec, .krecite) { max-width: 68em; }
@@ -33,8 +33,6 @@
 .kcard.learned { background: color-mix(in srgb, var(--card) 94%, #2fbf71); }
 .khead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-right: 40px; }
 .ktitle { font-size: 21px; font-weight: 900; }
-.khead-gap { flex: 1; }
-.kcard .say { width: 32px; height: 32px; }
 .learn-btn {
   position: absolute; top: 12px; right: 12px;
   width: 36px; height: 36px; border-radius: 50%;
@@ -54,17 +52,15 @@
 }
 .klist { list-style: none; display: grid; gap: 5px; }
 .kli {
-  display: block; width: 100%; text-align: left;
-  border: none; background: none; padding: 2px 0;
+  padding: 2px 0;
   font-size: 14.5px; line-height: 1.7; color: var(--ink); font-weight: 600;
 }
-.kli:hover { text-decoration: underline; }
 .klist.mis .kli { color: var(--muted); }
 
 /* ---------- 想一想 ---------- */
 .mex { display: grid; gap: 6px; }
 .mex-q, .mex-steps, .mex-a {
-  display: block; width: 100%; text-align: left; border: none;
+  margin: 0;
   padding: 8px 12px; border-radius: 12px;
   font-size: 14.5px; line-height: 1.7; font-weight: 600;
 }
@@ -89,10 +85,8 @@
 .frows { display: grid; gap: 6px; margin-top: 10px; }
 .frow {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  border: 1.5px solid var(--line); background: #fafbfe;
-  border-radius: 10px; padding: 7px 12px; text-align: left;
+  padding: 7px 0; border-bottom: 1px solid var(--line);
 }
-.frow:active { transform: scale(.98); }
 .frow b { font-size: 15px; font-weight: 900; color: #7a5b18; }
 .frow span { font-size: 15px; font-weight: 700; color: #4a4f63; font-variant-numeric: tabular-nums; }
 .pnote {
@@ -116,8 +110,7 @@
 }
 .lit-reading .mistake-card .unit-tag { color: var(--ink); background: var(--soft); }
 .mist-row {
-  display: flex; align-items: flex-start; gap: 8px;
-  border: none; background: none; text-align: left;
+  display: flex; align-items: flex-start; gap: 8px; margin: 0;
   font-size: 14.5px; line-height: 1.7; font-weight: 600; padding: 2px 4px;
 }
 .mist-mark { flex-shrink: 0; }
@@ -164,7 +157,6 @@ html[data-reading-theme="dark"] .lit-reading .right-row-text { color: oklch(.87 
   background: var(--card); overflow-wrap: anywhere; scroll-margin-top: 110px;
 }
 .lit-author-heading, .lit-character-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
-.lit-author-heading > .say, .lit-character-heading > .say { margin-left: auto; }
 .lit-monogram {
   display: grid; place-items: center; flex: none; width: 58px; height: 58px; border-radius: 18px;
   background: color-mix(in srgb, #8b65c9 15%, var(--card)); color: var(--ink); font-size: 32px; font-weight: 900;
@@ -305,10 +297,6 @@ html[data-reading-theme="dark"] .lit-reading .right-row-text { color: oklch(.87 
   }
   .point-photo:hover img { transform: scale(1.02); }
 
-  /* 朗读按钮反馈 */
-  .say { transition: transform .15s ease, background .2s ease; }
-  .say:hover { transform: scale(1.08); }
-
   /* 减弱动画（尊重系统偏好） */
   @media (prefers-reduced-motion: reduce) {
     .kcard, .formula-card, .mistake-card,
@@ -316,7 +304,7 @@ html[data-reading-theme="dark"] .lit-reading .right-row-text { color: oklch(.87 
       animation: none !important;
     }
     .kcard:hover, .formula-card:hover, .mistake-card:hover,
-    .fig:hover, .learn-btn:hover, .say:hover {
+    .fig:hover, .learn-btn:hover {
       transform: none;
     }
   }
@@ -326,7 +314,7 @@ html[data-reading-theme="dark"] .lit-reading .right-row-text { color: oklch(.87 
 @media print {
   body { background: #fff; font-size: 13px; }
   #app > header, .skip-link,
-  .say, .learn-btn, .goal-tags { display: none !important; }
+  .learn-btn, .goal-tags { display: none !important; }
   .lit-workspace { display: block; padding: 0; }
   .study-content { padding: 0; }
   .unit-head { border: 1px solid #ccc; box-shadow: none; }

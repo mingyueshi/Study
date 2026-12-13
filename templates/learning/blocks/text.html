@@ -1,1 +1,5 @@
-{% comment %}文本块：v1 分节与 v2 {"type":"text"} 共用此渲染{% endcomment %}<section class="reading-section"><h2>{{ block.title }}{% if block.text %} <button class="text-button" type="button" data-say="{{ block.text }}" aria-label="朗读{{ block.title }}">🔊</button>{% endif %}</h2><div class="prose">{{ block.text|linebreaksbr }}</div></section>
+{% comment %}文本块：v1 分节与 v2 {"type":"text"} 共用此渲染。音标旁读对应的英文单词。{% endcomment %}
+<section class="reading-section">
+  <h2>{{ block.title }}{% if item.module.code == 'english' and item.kind == 'word' and block.title == '音标' and block.text %} <button class="text-button" type="button" data-say="{{ item.source_payload.en|default:item.title }}" aria-label="听单词发音">🔊</button>{% endif %}</h2>
+  <div class="prose">{{ block.text|linebreaksbr }}</div>
+</section>

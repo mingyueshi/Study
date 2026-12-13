@@ -52,6 +52,25 @@ function page({hash = '', state = {last: 'lu1', learned: {}}, storageBlocked = f
   };
 }
 
+test('literature lessons and reference views keep readable text and working controls', () => {
+  const p = page();
+  const cards = () => p.get('cards').innerHTML;
+  assert.match(cards(), /<li class="kli">/);
+  assert.match(cards(), /<p class="mex-steps">/);
+  assert.match(cards(), /data-act="learn"/);
+  assert.doesNotMatch(cards(), /data-act="say"/);
+  for (const [view, content] of [
+    ['facts', /<div class="frow">/],
+    ['clinic', /<p class="mist-row right-row-text">/],
+    ['authors', /李白/],
+    ['relationships', /刘备/],
+  ]) {
+    p.app.selectView(view);
+    assert.match(cards(), content);
+    assert.doesNotMatch(cards(), /data-act="say"/);
+  }
+});
+
 test('four books switch independently and character selection keeps existing branches and marks', () => {
   const p = page({hash: '#relationships-sanguo', state: {last: 'lu4', learned: {'lu4-lu4-3': true}}});
   assert.equal(p.app.view, 'relationships');

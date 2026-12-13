@@ -391,6 +391,13 @@ class OlympiadViewTests(TestCase):
         self.assertNotContains(response, 'aria-label="学科筛选"')
         self.assertContains(response, 'aria-label="题型筛选"')
 
+    def test_pronunciation_only_loads_for_english_and_mixed_practice(self):
+        for area, enabled in (('math', False), ('english', True), ('', True)):
+            with self.subTest(area=area):
+                page = self.client.get(reverse('questionbank-practice'), {'area': area})
+                self.assertEqual('speech.js' in page.content.decode(), enabled)
+        self.assertNotContains(self.client.get(reverse('questionbank-olympiad-practice')), 'speech.js')
+
     def test_regular_practice_excludes_olympiad(self):
         regular = seed_choice()
         seed_olympiad()

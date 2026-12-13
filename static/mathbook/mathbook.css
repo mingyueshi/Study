@@ -1,7 +1,7 @@
 /* ============================================================
    数学教材册（mathbook）页面样式
    三段组合，保持静态版 primary 的层叠顺序（books → math → study-theme）：
-   1. books.css 子集：工具栏 / 搜索 / 网格 / 朗读按钮
+   1. books.css 子集：工具栏 / 搜索 / 网格
    2. math.css 全文：数学页专属样式（打印块按平台站点微调）
    3. study-theme.css 数学子集：学习页主题对数学页元素的覆写
    ============================================================ */
@@ -30,11 +30,6 @@
   color: #fff; font-size: 12px; font-weight: 800;
   border-radius: 999px; padding: 3px 12px; box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
 }
-.study-page .say {
-  border: none; background: #eef3fb; background: color-mix(in srgb, var(--c) 14%, white);
-  width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; font-size: 15px;
-}
-.study-page .say:active { transform: scale(.9); }
 .study-page .search-head { font-weight: 800; margin: 4px 2px 12px; color: #5a5570; }
 .study-page .empty {
   background: var(--card); border-radius: 20px; padding: 40px 20px;
@@ -143,8 +138,6 @@
   border-radius: 8px; padding: 2px 8px;
 }
 .study-page .ktitle { font-size: 21px; font-weight: 900; }
-.study-page .khead-gap { flex: 1; }
-.study-page .kcard .say { width: 32px; height: 32px; }
 .study-page .learn-btn {
   position: absolute; top: 12px; right: 12px;
   width: 36px; height: 36px; border-radius: 50%;
@@ -201,7 +194,6 @@
 .study-page .klist { list-style: none; display: grid; gap: 8px; }
 .study-page .kli {
   display: flex; align-items: flex-start; gap: 9px;
-  width: 100%; text-align: left; border: none; background: none; padding: 0;
   font-size: 14.5px; line-height: 1.8; color: #4a4f63; font-weight: 600;
 }
 .study-page .kli-dot {
@@ -209,13 +201,12 @@
   border-radius: 50%; background: var(--c);
 }
 .study-page .kli-dot.warn { border-radius: 2px; background: #d98a3c; }
-.study-page .kli:hover { color: #2a64bc; }
 .study-page .klist.mis .kli { color: #7a5327; }
 
 /* ---------- 例题 ---------- */
 .study-page .mex { display: grid; gap: 8px; }
 .study-page .mex-q, .study-page .mex-steps, .study-page .mex-a {
-  display: block; width: 100%; text-align: left; border: none;
+  margin: 0;
   padding: 11px 14px; border-radius: 12px;
   font-size: 14.5px; line-height: 1.85; font-weight: 600;
 }
@@ -250,10 +241,8 @@
 .study-page .frows { display: grid; gap: 6px; margin-top: 10px; }
 .study-page .frow {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  border: 1.5px solid var(--line); background: #fafbfe;
-  border-radius: 10px; padding: 7px 12px; text-align: left;
+  padding: 7px 0; border-bottom: 1px solid var(--line);
 }
-.study-page .frow:active { transform: scale(.98); }
 .study-page .frow b { font-size: 15px; font-weight: 900; color: #35567e; }
 .study-page .frow span { font-size: 15px; font-weight: 700; color: #4a4f63; font-variant-numeric: tabular-nums; }
 .study-page .pnote {
@@ -271,8 +260,7 @@
   box-shadow: 0 4px 16px rgba(40, 54, 85, .04); overflow-wrap: anywhere;
 }
 .study-page .mist-row {
-  display: flex; align-items: flex-start; gap: 8px;
-  border: none; background: none; text-align: left;
+  display: flex; align-items: flex-start; gap: 8px; margin: 0;
   font-size: 14.5px; line-height: 1.75; font-weight: 600; padding: 2px 4px;
 }
 .study-page .mist-mark { flex-shrink: 0; }
@@ -355,7 +343,7 @@
 @media print {
   body { background: #fff; font-size: 13px; }
   .site-header, .site-footer, .sidebar, .toolbar, .textbook-banner, .skip-link,
-  .say, .learn-btn, .ktabs, .view-bar, .unit-head-fig, .mathbook-progress, .mk-card-actions,
+  .learn-btn, .ktabs, .view-bar, .unit-head-fig, .mathbook-progress, .mk-card-actions,
   .fig-ctrl, .fig-btn { display: none !important; }
   .study-page { background: none; }
   .study-shell { display: block; padding: 0; }
@@ -475,14 +463,12 @@
   .study-page .ktitle { font-size: clamp(25px, 1.7vw, 31px); line-height: 1.5; font-weight: 800; }
   .study-page .k-overview { margin-top: 18px; max-width: 82ch; font-size: 18px; font-weight: 500; line-height: 1.9; }
   .study-page .klist { gap: 8px; }
-  .study-page .kli { min-height: 44px; }
   .study-page :is(.kli, .mex-q, .mex-steps, .mex-a, .mist-row) { font-size: 18px; line-height: 1.9; font-weight: 500; }
   .study-page :is(.mex-q, .mex-steps, .mex-a, .krecite, .pnote) { padding: 14px 16px; border-radius: 15px; }
   .study-page :is(.krecite, .pnote) { font-size: 16px; }
   .study-page .phead h3 { font-size: 23px; line-height: 1.6; }
-  .study-page .frow { padding: 12px 16px; border-radius: 13px; }
+  .study-page .frow { padding-block: 12px; }
   .study-page :is(.frow b, .frow span) { font-size: 18px; }
-  .study-page .say, .study-page .kcard .say { width: 44px; height: 44px; border: 1px solid var(--subject-line); border-radius: 50%; background: var(--subject-soft); font-size: 20px; }
   .study-page .learn-btn { top: 16px; right: 16px; width: 44px; height: 44px; border-width: 2px; border-color: #d6cbb7; background: #fffaf0; font-size: 22px; }
   .study-page .learn-btn.on { color: #fff; background: #2e8055; border-color: #2e8055; }
   .study-page .unit-tag { color: var(--subject-ink); background: var(--subject-soft) !important; border: 1px solid var(--subject-line); border-radius: 9px; padding: 4px 12px; font-size: 13px; box-shadow: none; }

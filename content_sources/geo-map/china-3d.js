@@ -26,7 +26,7 @@
   const profile = $('gm3-profile');
   const featureProfile = $('gm3-feature-profile');
   let selected = '', renderer, scene, camera, controls, frame = 0, failed = false;
-  let sectionController = null, terrainPlay = null, adventure = null, narrator = null, surfaceSampler = null, gamePoint = null, hydrology = null, activities = null, pins = null;
+  let sectionController = null, terrainPlay = null, adventure = null, surfaceSampler = null, gamePoint = null, hydrology = null, activities = null, pins = null;
   let comparison = false, comparisonSaved = null, renderGain = null;
   let terrainStreaming = null, viewTimer = 0, pickGeneration = 0;
   let terrainVisual = null;
@@ -49,7 +49,6 @@
   const tourData = window.GM_CHINA_RIVER_TOURS;
   const allTours = [...tourData.routes, ...extraData.routes];
   const allSources = [...tourData.sources, ...extraData.sources];
-  let narratedStation = '';
   let tourController = null, tourRoute = null, tourView = null, tourPoint = null, tourLastDistance = null, tourStory = '';
   let tourZoom = 6, tourOffset, tourWritingURL = false;
   const tourRoutes = new Map();
@@ -148,7 +147,6 @@
     closeTour();
     flowPlayback?.pause();
     sectionController?.cancel();
-    narrator?.stop();
   }
   $('gm3-content-close').addEventListener('click', () => {
     stopActivities();
@@ -226,11 +224,6 @@
   function syncFlat() {
     $('gm3-label-layer').inert = Boolean(comparison || adventure?.mode === 'hunt' || ['steps','puzzle'].includes(activities?.mode) || root.dataset.sectionDrawing === 'true');
     terrainPlay?.flatten(Boolean(comparison || activities?.active || adventure?.active || tourController || root.dataset.sectionDrawing === 'true' || root.dataset.sectionFrom));
-  }
-  function tourText() {
-    if (!tourRoute || !tourController) return '';
-    const stop = tourRoute.stops[tourController.snapshot().index];
-    return `${stop.name}。${stop.description}。看一看，${stop.observe}`;
   }
   function updateProvinces() {
     terrainPlay?.select(selected);
@@ -528,7 +521,6 @@
       activities?.stop();
       if (adventure?.active) adventure.stop();
       sectionController?.cancel();
-      narrator?.stop();
       closeTour();
       flowPlayback?.pause();
       comparison = true;
@@ -655,7 +647,6 @@
         setComparison(false);
         if (adventure?.active) adventure.stop();
         sectionController?.cancel();
-        narrator?.stop();
         closeTour();
         flowPlayback?.pause();
         terrainPlay?.flatten(true);
@@ -792,9 +783,6 @@
       const sources = stop.sources.map(id => allSources.find(source => source.id === id));
       $('gm3-tour-story').innerHTML = `<p>${esc(stop.description)}</p><p><strong>看一看：</strong>${esc(stop.observe)}</p><div class="gm3-tour-links">${links.join('')}${sources.map(source => `<a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.label)}（需联网）↗</a>`).join('')}</div>`;
     }
-    const voiceKey = `${tourRoute.id}:${state.index}`;
-    if (state.phase === 'travel') narrator?.stop();
-    else if (narratedStation !== voiceKey) { narratedStation = voiceKey; narrator?.station(tourText()); }
     tourMarker.querySelector('text').textContent = state.phase === 'travel' ? (tourRoute.kind === 'flight' ? '✈ 山地飞行' : tourRoute.kind === 'canal' ? '⛵ 虚拟行船' : '沿河前进') : tourRoute.stops[state.index].name;
     root.dataset.tourPlaying = String(state.playing);
     root.dataset.tourPhase = state.phase;
@@ -817,7 +805,6 @@
   }
   function closeTour(restore = true, updateURL = true) {
     if (!tourController) return;
-    narrator?.stop(); narratedStation = '';
     const saved = tourView;
     tourWritingURL = true;
     tourController.dispose(); tourController = null;
@@ -847,7 +834,7 @@
     root.querySelectorAll('[data-estuary]').forEach(b => b.setAttribute('aria-pressed','false'));
     const config = allTours.find(route => route.id === id);
     if (!config || !window.GMRiverTour) return;
-    adventure?.stop(); narrator?.stop(); sectionController?.cancel();
+    adventure?.stop(); sectionController?.cancel();
     terrainPlay?.flatten(true);
     const saved = tourView || (controls && !failed ? { position: camera.position.clone(), target: controls.target.clone(), zoom: camera.zoom, maxZoom: controls.maxZoom } : null);
     closeTour(false, false);
@@ -881,7 +868,6 @@
       request: callback => requestAnimationFrame(callback), cancel: id => cancelAnimationFrame(id),
       canPlay: () => !failed && (showRivers || tourRoute?.kind === 'flight') && fullMotion() && !document.hidden && inView,
       changed: syncTour,
-      holdWhile: () => Boolean(narrator?.reading),
       moved: (point, state) => {
         tourPoint = point;
         $('gm3-tour-progress').value = state.progress;
@@ -1077,7 +1063,7 @@
     terrainVisual?.setAvailable(false);
     root.querySelectorAll('.gm3-visual-controls input,.gm3-visual-controls button').forEach(n=>n.disabled=true);
     if($('gm3-terrain-visual-status'))$('gm3-terrain-visual-status').textContent='3D 画面暂不可用，仍可阅读观察提示。';
-    narrator?.stop(); terrainPlay?.settle();
+    terrainPlay?.settle();
     root.querySelectorAll('#gm3-lift, #gm3-lakes, #gm3-snow, #gm3-stand').forEach(b => { b.disabled = true; });
     flowPlayback?.pause();
     tourController?.pause();
@@ -1091,10 +1077,8 @@
     canvas.hidden = true;
     root.querySelectorAll('.gm3-toolbar button, .gm3-terrain-tools button, #gm3-height').forEach(b => { b.disabled = true; });
   }
-  narrator = window.GMChinaNarrator.create(root, tourText);
-  $('gm3-section-clear').addEventListener('click', narrator.stop);
   adventure = window.GMChinaAdventures.mount({ root,
-    prepare: () => { activities?.stop();setComparison(false);sectionController?.cancel(); narrator?.stop(); closeTour(); flowPlayback?.pause(); terrainPlay?.flatten(true); setView('perspective'); },
+    prepare: () => { activities?.stop();setComparison(false);sectionController?.cancel(); closeTour(); flowPlayback?.pause(); terrainPlay?.flatten(true); setView('perspective'); },
     changed: mode => {
       if (mode === 'browse') closeContent('gm3-challenges');
       else showContent('gm3-challenges');
@@ -1421,7 +1405,7 @@
   $('gm3-snow').addEventListener('click', () => { if (!terrainVisual && $('gm3-snow').getAttribute('aria-pressed') === 'true') root.querySelector('[data-color="terrain"]').click(); });
   $('gm3-stand').addEventListener('click', () => {
     activities?.stop(); setComparison(false);
-    adventure?.stop(); closeTour(); narrator?.stop(); flowPlayback?.pause(); sectionController?.cancel();
+    adventure?.stop(); closeTour(); flowPlayback?.pause(); sectionController?.cancel();
     viewport.scrollIntoView({ block: 'center', behavior: 'instant' });
     const rect = viewport.getBoundingClientRect(); inView = rect.bottom > 0 && rect.top < innerHeight;
   });
@@ -1450,7 +1434,7 @@
     available: flowAvailable, canAnimate: () => fullMotion() && !document.hidden && inView,
     render: drawFlow, changed: syncFlow,
   });
-  const refreshFlow = () => { flowPlayback.refresh(); tourController?.refresh(); if (document.hidden || !inView || !fullMotion()) { narrator?.stop(); terrainPlay?.settle(); } if(terrainStreaming){if(document.hidden||!inView)terrainStreaming.setVisible([]);else queueTerrainView();}requestDraw(); };
+  const refreshFlow = () => { flowPlayback.refresh(); tourController?.refresh(); if (document.hidden || !inView || !fullMotion()) { terrainPlay?.settle(); } if(terrainStreaming){if(document.hidden||!inView)terrainStreaming.setVisible([]);else queueTerrainView();}requestDraw(); };
   const flowObserver = new IntersectionObserver(entries => {
     inView = entries[0].isIntersecting;
     refreshFlow();
@@ -1506,7 +1490,7 @@
   });
   $('gm3-tour-play').addEventListener('click', () => {
     if (!tourController) return;
-    if (tourController.snapshot().playing) { tourController.pause(); narrator?.stop(); }
+    if (tourController.snapshot().playing) tourController.pause();
     else {
       flowPlayback.pause();
       const rect = viewport.getBoundingClientRect();

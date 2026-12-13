@@ -9,7 +9,7 @@
   const searchEl = $('wr-search'), lotteryEl = $('wr-lottery'), gotoEl = $('wr-goto-notebook'),
         titleEl = $('wr-title'), contentEl = $('wr-content'), statsEl = $('wr-stats'),
         hintsEl = $('wr-hints'), feedbackEl = $('wr-feedback'), saveEl = $('wr-save'),
-        clearEl = $('wr-clear'), readEl = $('wr-read'), listEl = $('wr-draft-list'),
+        clearEl = $('wr-clear'), listEl = $('wr-draft-list'),
         countEl = $('wr-draft-count'), notebookEl = $('notebook');
   if (!contentEl) return;
 
@@ -220,7 +220,6 @@
         <p class="wr-draft-preview">${escapeHtml(draft.content.split('\n').find((line) => line.trim()) || '')}</p>
         <div class="wr-draft-actions">
           <button type="button" data-open="1">打开</button>
-          <button type="button" data-read="1">🔊 读</button>
           <button type="button" data-del="1" class="wr-draft-delete">删除</button>
         </div>
       </div>`).join('');
@@ -285,8 +284,6 @@
     if (!draft) return;
     if (button.dataset.open) {
       openDraft(draft);
-    } else if (button.dataset.read) {
-      if (window.SpeechKit) SpeechKit.speak(`${draft.title || '未命名作文'}。${draft.content}`);
     } else if (button.dataset.del) {
       if (!confirm(`删除《${draft.title || '未命名'}》？删了就找不回来了。`)) return;
       const response = await fetch(`/writing/api/drafts/${draft.id}/`, {
@@ -393,12 +390,6 @@
     updateStats();
     showFeedback('');
     clearAutosave();
-  });
-
-  readEl?.addEventListener('click', () => {
-    if (window.SpeechKit) {
-      SpeechKit.speak(`${titleEl.value || '未命名作文'}。${contentEl.value || '还没有内容。'}`);
-    }
   });
 
   searchEl?.addEventListener('input', filterCards);

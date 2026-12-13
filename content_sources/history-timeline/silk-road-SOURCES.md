@@ -6,7 +6,7 @@
 
 - `silk-road-data.js` 维护路线分支、选读年代、城市问题、商品、文化交流、证据边界与来源；`silk-road-shared.js` 维护索引、检索、链接和经纬度投影。
 - 直接加载历史精讲的 `knowledge-dynasties.js` 与 `media.js`，复用 `hu5-3` 的定义及编号，不在专题复制精讲正文与练习。
-- 讲解录音和文字稿继续读取 `history/assets/audio/silk-road.m4a` 与 `silk-road.txt`。模型图片继续读取 `HISTORY_MEDIA.zhenghe` 的文件和主出处；《郑和航海图》继续读取 `TIMELINE_MEDIA.tc27`。没有新建重复音频或图像副本。
+- 知识摘要读取 `history/assets/audio/silk-road.txt`。模型图片继续读取 `HISTORY_MEDIA.zhenghe` 的文件和主出处；《郑和航海图》继续读取 `TIMELINE_MEDIA.tc27`。
 - `connections-data.js` 给 `hu5-3` 增加专题入口；张骞及相关事件提供反向链接。所有链接沿用原人物、事件和精讲编号。
 - 侧栏默认在右，可切换左右并保存。城市检索只筛目录，路线切换同时筛选地图、商品和文化交流；地图支持选城、前后浏览、聚焦与全览。网址保存路线、城市、检索词与视野。
 

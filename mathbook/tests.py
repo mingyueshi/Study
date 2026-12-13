@@ -3,6 +3,7 @@
 的契约，按册遍历（册次注册在 scripts/build_mathbook.cjs 的 BOOKS 映射）。"""
 import json
 from copy import deepcopy
+from hashlib import sha256
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
@@ -112,7 +113,10 @@ class MathbookPageTests(TestCase):
         self.assertContains(response, 'id="chips"')
         self.assertContains(response, 'id="search"')
         self.assertContains(response, 'mathbook/books/4a.js?v=')
-        self.assertContains(response, 'mathbook/math-app.js?v=3')
+        self.assertNotContains(response, '/static/speech.js')
+        for asset in ('math-app.js', 'mathbook.css'):
+            digest = sha256((settings.BASE_DIR / 'static/mathbook' / asset).read_bytes()).hexdigest()[:12]
+            self.assertContains(response, f'mathbook/{asset}?v={digest}')
         self.assertContains(response, 'figures/figures.js?v=2')
         self.assertContains(response, '北师大版')
 

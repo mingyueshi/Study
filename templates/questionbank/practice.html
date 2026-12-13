@@ -2,9 +2,11 @@
 {% block content %}
 <link rel="stylesheet" href="{% static 'study_topics/reading.css' %}?v=37b1aaceb767">
 <link rel="stylesheet" href="{% static 'questionbank/bank.css' %}?v=f648a5af1278">
+{% if track == 'regular' and not area or area == 'english' %}
 <script src="{% static 'speech.js' %}" defer></script><script src="{% static 'tts.js' %}" defer></script>
+{% endif %}
 {% if track == 'olympiad' %}<script src="{% static 'questionbank/olympiad.js' %}?v=51893bd66def" defer></script>{% endif %}
-<script src="{% static 'questionbank/practice.js' %}?v=243c17f14198" defer></script>
+<script src="{% static 'questionbank/practice.js' %}?v=2a874613848d" defer></script>
 <div class="qb-practice-page">
 <header class="study-reading-hero">
   <h1>{% if mathbook_title %}{{ mathbook_title }}{% elif grammar_chapter %}{{ grammar_chapter.title }} · {% if mode_wrong %}错题重练{% else %}章节练习{% endif %}{% elif mode_wrong %}错题，再闯一遍{% else %}{{ area_label }}{% endif %}</h1>

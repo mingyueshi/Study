@@ -201,6 +201,15 @@ function questionPractice(questions, correct, effects = true, settings = {}, sto
 
 const exampleQuestion = {type: 'selfcheck', stem: '课本例题', answer: '6', uuid: 'example'};
 
+test('practice only offers pronunciation for English text inside the question', () => {
+  const question = (area, stem) => questionPractice([{...exampleQuestion, area, stem}], [])
+    .get('[data-qb-question]').innerHTML;
+  assert.match(question('english', '「apple」是什么意思？'), /data-say="apple"/);
+  assert.doesNotMatch(question('english', '「孩子们的老师」用英语怎么说？'), /data-say/);
+  assert.doesNotMatch(question('english', '读「apple 苹果」'), /data-say/);
+  assert.doesNotMatch(question('math', '「A」表示什么？'), /data-say/);
+});
+
 test('stale account feedback stops the previous practice without awarding progress', async () => {
   const page = questionPractice([exampleQuestion], ['owner_changed'], true, {owner: 'user-123'});
   await page.answer('right');
@@ -370,7 +379,7 @@ function speechPage({ supported = true, throws = false, controls = false, sequen
   });
   if (pausable) {
     button.dataset.ttsPausable = 'true';
-    const contentId = textbookKind === 'texts' ? 'english-dialogues' : textbookKind === 'scenario' ? 'words-cards' : textbookKind === 'idioms' ? 'idiom-cards' : 'english-cards';
+    const contentId = textbookKind === 'texts' ? 'english-dialogues' : textbookKind === 'scenario' ? 'words-cards' : 'english-cards';
     Object.assign(fields, {
       [textbookKind === 'scenario' ? 'words-play-btn' : 'tts-unit-play']: button, 'tts-sequence-player': element(),
       'tts-sequence-current': element(), 'tts-sequence-progress': element(),
@@ -379,13 +388,6 @@ function speechPage({ supported = true, throws = false, controls = false, sequen
       'tts-text-scope': Object.assign(element(), { value: '#cards' }),
       [contentId]: Object.assign(element(), { id: contentId }),
     });
-    if (textbookKind === 'idioms') {
-      fields['tts-sequence-player'].dataset.ttsLanguage = 'zh-CN';
-      fields['tts-text-scope'].selectedOptions = [{dataset: {ttsTextKey: 'saySeq', ttsFocusLabel: '🔊 听这个成语'}}];
-      delete fields['tts-voice'];
-      items[0].dataset = {saySeq: '兴高采烈', sayExample: '同学们兴高采烈地去春游。'};
-      items[1].dataset = {saySeq: '喜出望外', sayExample: '听到这个好消息，他喜出望外。'};
-    }
   }
   const synth = {
     getVoices: () => voices, addEventListener() {},
@@ -429,13 +431,12 @@ function speechPage({ supported = true, throws = false, controls = false, sequen
     preventDefault() {}, target: { closest: (value) => value === selector ? target : null },
   }));
   return {
-    button, spoken, items, fields, storage, lifecycle, timers, synth, signals, click: () => click(button, '[data-tts-sequence]'),
+    kit: context.window.SpeechKit, button, spoken, items, fields, storage, lifecycle, timers, synth, signals, click: () => click(button, '[data-tts-sequence]'),
     reset() { context.window.TTS.resetSequence(); },
     restart() { fields['tts-sequence-restart'].handlers.click(); },
     stop() { fields['tts-sequence-stop'].handlers.click(); },
-    chooseScope(value, textKey) {
+    chooseScope(value) {
       fields['tts-text-scope'].value = value;
-      if (textKey) fields['tts-text-scope'].selectedOptions = [{dataset: {ttsTextKey: textKey, ttsFocusLabel: '🔊 听这句例句'}}];
       fields['tts-text-scope'].handlers.change();
     },
     clickOther() {
@@ -744,7 +745,7 @@ test('pausing during the follow-along gap freezes its remaining time and repeat 
 });
 
 test('explicit stop exits reading focus, clears paused audio and pending gaps, and starts fresh next time', () => {
-  for (const textbookKind of ['words', 'texts', 'scenario', 'idioms']) {
+  for (const textbookKind of ['words', 'texts', 'scenario']) {
     for (const phase of ['speaking', 'following', 'paused-speaking', 'paused-gap']) {
       const page = speechPage({sequenceControls: true, pausable: true, textbookKind});
       page.adjust('repeat', 2);
@@ -903,13 +904,13 @@ test('idiom headword and example can be selected independently within one card',
 });
 
 test('reading focus follows textbook and scenario items through listening, following, pause and completion', () => {
-  for (const textbookKind of ['words', 'texts', 'scenario', 'idioms']) {
+  for (const textbookKind of ['words', 'texts', 'scenario']) {
     const page = speechPage({ sequenceControls: true, pausable: true, textbookKind });
-    const container = page.fields[textbookKind === 'texts' ? 'english-dialogues' : textbookKind === 'scenario' ? 'words-cards' : textbookKind === 'idioms' ? 'idiom-cards' : 'english-cards'];
+    const container = page.fields[textbookKind === 'texts' ? 'english-dialogues' : textbookKind === 'scenario' ? 'words-cards' : 'english-cards'];
     page.click();
     assert.ok(container.classList.contains('tts-focus-mode'));
     assert.equal(page.items[0]['aria-current'], 'true');
-    assert.match(page.items[0].dataset.ttsFocusLabel, textbookKind === 'texts' ? /听这一句/ : textbookKind === 'idioms' ? /听这个成语/ : /听这个单词/);
+    assert.match(page.items[0].dataset.ttsFocusLabel, textbookKind === 'texts' ? /听这一句/ : /听这个单词/);
     page.finish();
     assert.equal(page.items[0].dataset.ttsPhase, 'following');
     assert.match(page.items[0].dataset.ttsFocusLabel, /轮到你读/);
@@ -928,51 +929,41 @@ test('reading focus follows textbook and scenario items through listening, follo
   }
 });
 
-test('idioms use Chinese speech and independent speed preferences, with repeat gaps before the next idiom', () => {
+test('Chinese speech requests never interrupt English or use the system Chinese voice', () => {
   const page = speechPage({
-    controls: true, sequenceControls: true, pausable: true, textbookKind: 'idioms',
-    voices: [{name: 'Samantha', lang: 'en-US'}, {name: 'Tingting', lang: 'zh-CN'}],
-    stored: {words_tts_pref_v1: '{"rate":1.5}', chinese_tts_pref_v1: '{"rate":0.9}', textbook_tts_sequence_pref_v1: '{"interval":2,"repeat":2}'},
+    controls: true,
+    voices: [{name: 'Tingting', lang: 'zh-CN'}, {name: 'Samantha', lang: 'en-US'}],
+    stored: {words_tts_pref_v1: '{"rate":1.5}', chinese_tts_pref_v1: '{"rate":0.9}'},
   });
-  page.click();
-  assert.equal(page.spoken[0].text, '兴高采烈');
-  assert.equal(page.spoken[0].voice.name, 'Tingting');
-  assert.equal(page.spoken[0].rate, 0.9);
-  page.finish();
-  page.advance(1999);
+  page.say('apple');
+  assert.equal(page.spoken[0].voice.name, 'Samantha');
+  assert.equal(page.spoken[0].rate, 1.5);
+  for (const text of ['兴高采烈', 'apple 是苹果', '𠮷']) page.say(text);
+  assert.equal(page.kit.speak('同学们去春游。'), null);
+  assert.equal(page.kit.speak('apple', {lang: 'zh-CN'}), null);
   assert.equal(page.spoken.length, 1);
-  page.advance(1);
-  assert.equal(page.spoken[1].text, '兴高采烈');
-  page.finish();
-  page.advance(2000);
-  assert.equal(page.spoken[2].text, '喜出望外');
-  page.fields['tts-rate'].value = '1';
-  page.fields['tts-rate'].handlers.input();
-  assert.equal(JSON.parse(page.storage.chinese_tts_pref_v1).rate, 1);
-  assert.equal(JSON.parse(page.storage.words_tts_pref_v1).rate, 1.5);
+  assert.equal(page.synth.speaking, true);
+  const fallback = speechPage({voices: [{name: 'Tingting', lang: 'zh-CN'}]});
+  fallback.say('pear');
+  assert.equal(fallback.spoken[0].lang, 'en-US');
+  assert.equal(fallback.spoken[0].voice, undefined);
 });
 
-test('switching idioms to scene examples discards the paused queue and highlights the matching sentence', () => {
-  const page = speechPage({sequenceControls: true, pausable: true, textbookKind: 'idioms'});
+test('follow-along skips Chinese text without losing the next English line or counting skipped items', () => {
+  const page = speechPage({sequenceControls: true, pausable: true, textbookKind: 'texts'});
+  page.items[0].dataset.saySeq = '你能跳得很高吗？';
   page.click();
-  page.finish();
-  const oldTimer = [...page.timers.values()][0].callback;
-  page.click();
-  page.chooseScope('#cards', 'sayExample');
-  oldTimer();
-  assert.equal(page.spoken.length, 1);
-  assert.equal(page.fields['tts-sequence-player'].dataset.state, 'idle');
-  assert.ok(!page.items[0].dataset.ttsContentKey);
-  page.click();
-  assert.equal(page.spoken[1].text, '同学们兴高采烈地去春游。');
-  assert.equal(page.items[0].dataset.ttsContentKey, 'sayExample');
-  assert.match(page.items[0].dataset.ttsFocusLabel, /听这句例句/);
-  assert.ok(!page.fields['tts-sequence-current'].classList.contains('textbook-player-current-word'));
+  assert.equal(page.spoken[0].text, 'apple');
+  assert.equal(page.items[0]['aria-current'], undefined);
+  assert.equal(page.items[1]['aria-current'], 'true');
+  assert.equal(page.fields['tts-sequence-progress'].max, 1);
   page.finish();
   page.advance(3000);
-  assert.equal(page.spoken[2].text, '听到这个好消息，他喜出望外。');
-  page.restart();
-  assert.equal(page.spoken[3].text, '同学们兴高采烈地去春游。');
+  assert.equal(page.fields['tts-sequence-player'].dataset.state, 'complete');
+  page.items[1].dataset.saySeq = '是的，我能。';
+  page.click();
+  assert.equal(page.spoken.length, 1);
+  assert.ok(!page.button.classList.contains('tts-active'));
 });
 
 test('changing scenario cards clears paused progress and prevents old callbacks from reading detached cards', () => {

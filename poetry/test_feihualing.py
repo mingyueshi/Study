@@ -126,6 +126,9 @@ class FeihualingTests(TestCase):
         )
         self.assertContains(response, "提示学习")
         self.assertContains(response, "feihualing.js")
+        self.assertContains(response, 'id="fh-history"')
+        self.assertNotContains(response, "speech.js")
+        self.assertNotContains(response, "tts.js")
 
     def test_completed_round_writes_exactly_one_record(self):
         state = self.start()

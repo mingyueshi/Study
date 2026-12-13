@@ -733,10 +733,11 @@ class StudyTopicPageTests(SimpleTestCase):
         self.assertContains(old, 'id="cal-title"')
         self.assertContains(old, 'id="dyn-flow"')
 
-    def test_calendar_hosts_local_audio_and_atlas_links_to_map_skills(self):
+    def test_calendar_links_to_summary_and_atlas_links_to_map_skills(self):
         response = self.client.get(reverse('history-timeline-dynasties'))
         self.assertContains(response, 'id="cal-title"')
-        self.assertContains(response, 'study_topics/history/assets/audio/chronology.m4a', count=1)
+        self.assertContains(response, 'study_topics/history/assets/audio/chronology.txt', count=1)
+        self.assertNotContains(response, '<audio')
         for page in ('geography-atlas-china', 'geography-atlas-world'):
             response = self.client.get(reverse(page))
             self.assertContains(response, f'href="{reverse("geography-study")}#lesson-gu2-3"')
@@ -746,6 +747,7 @@ class StudyTopicPageTests(SimpleTestCase):
             with self.subTest(name=name):
                 response = self.client.get(reverse(name))
                 self.assertContains(response, title)
+                self.assertNotContains(response, 'speech.js')
                 self.assertContains(response, f'/static/study_topics/{slug}/{slug}-data.js')
                 self.assertContains(response, f'href="{reverse("home")}?area={area}#modules-title"')
                 self.assertContains(response, 'id="astro-topics"' if slug == 'astro' else 'id="cards"')

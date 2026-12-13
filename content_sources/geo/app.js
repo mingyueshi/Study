@@ -31,8 +31,8 @@
   const sessionAnswers = new Map();
   const hashLesson = location.hash.replace(/^#lesson-/, '');
   let active = chapterOf(hashLesson) || chapters.find(c => c.id === location.hash.slice(1)) || chapters[0];
-  let speakingId = null, utterance = null, statusTimer, previousOverflow = '';
-  const audioClips = {
+  let statusTimer, previousOverflow = '';
+  const summaries = {
     'gu2-3': {name:'scale', title:'比例尺与单位换算'},
     'gu4-3': {name:'seasons', title:'地轴倾斜与四季'},
     'gu5-1': {name:'water-cycle', title:'水循环的主要过程'},
@@ -45,16 +45,6 @@
     clearTimeout(statusTimer);
     statusTimer = setTimeout(() => $('status-message').classList.remove('visible'), 3600);
   };
-  function stopSpeaking() {
-    const wasSpeaking = Boolean(speakingId);
-    speakingId = null; utterance = null;
-    if (wasSpeaking && 'speechSynthesis' in window) speechSynthesis.cancel();
-    root.querySelectorAll('[data-read]').forEach(b => { b.setAttribute('aria-pressed','false'); b.textContent='朗读本点'; });
-  }
-  function pauseMedia(except) {
-    root.querySelectorAll('audio,video').forEach(player => { if (player !== except) player.pause(); });
-  }
-  root.addEventListener('play', event => { pauseMedia(event.target); stopSpeaking(); }, true);
   function openDialog(id) {
     root.querySelectorAll('dialog[open]').forEach(d => d.close());
     previousOverflow = document.body.style.overflow;
@@ -86,9 +76,9 @@
   }
   function resources(l) {
     const picture = l.imageKey && media[l.imageKey];
-    const clip = audioClips[l.id];
+    const summary = summaries[l.id];
     const film = Number.isInteger(l.film) ? films[l.film] : null;
-    return `<aside class="lesson-resources" aria-label="${esc(l.title)}的辅助资料"><p class="resource-label">配套图像与资料</p>${picture?`<figure class="resource-figure"><button class="resource-image" data-image="${esc(l.imageKey)}" aria-label="放大：${esc(picture.alt)}"><img src="${esc(picture.src)}" alt="${esc(picture.alt)}" loading="lazy" width="640" height="430"></button><figcaption>${esc(l.imageCaption || picture.caption)}<br><a class="resource-image-source" href="${esc(picture.source)}" target="_blank" rel="noopener noreferrer">原图及拍摄说明 ↗</a></figcaption></figure>`:''}<div class="resource-links-block">${l.lab && labs[l.lab]?`<button class="resource-action" data-lab="${l.lab}">动画：${labs[l.lab]}<span aria-hidden="true">↗</span></button>`:''}${l.id==='gu4-1'||l.id==='gu4-2'||l.id==='gu5-1'?'<button class="resource-action" data-video>视频：卫星云图变化<span aria-hidden="true">▷</span></button>':''}${film?`<a class="resource-action" href="${esc(film.url)}" target="_blank" rel="noopener noreferrer">影片：${esc(film.title)}<span aria-hidden="true">↗</span></a>`:''}</div>${clip?`<div class="local-audio"><strong>音频｜${esc(clip.title)}</strong><p>知识摘要 · 中文语音合成，可离线播放</p><audio controls preload="metadata" src="${asset(`assets/audio/${clip.name}.m4a`)}" aria-label="${esc(clip.title)}讲解音频"></audio><a class="resource-image-source" href="${asset(`assets/audio/${clip.name}.txt`)}" target="_blank" rel="noopener noreferrer">音频文字稿 ↗</a></div>`:''}<div class="resource-links-block"><p class="resource-label">延伸阅读与核对</p><ul class="reference-list">${l.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a><span class="source-type">原始机构资料 · 需要联网</span></li>`).join('')}</ul></div></aside>`;
+    return `<aside class="lesson-resources" aria-label="${esc(l.title)}的辅助资料"><p class="resource-label">配套图像与资料</p>${picture?`<figure class="resource-figure"><button class="resource-image" data-image="${esc(l.imageKey)}" aria-label="放大：${esc(picture.alt)}"><img src="${esc(picture.src)}" alt="${esc(picture.alt)}" loading="lazy" width="640" height="430"></button><figcaption>${esc(l.imageCaption || picture.caption)}<br><a class="resource-image-source" href="${esc(picture.source)}" target="_blank" rel="noopener noreferrer">原图及拍摄说明 ↗</a></figcaption></figure>`:''}<div class="resource-links-block">${l.lab && labs[l.lab]?`<button class="resource-action" data-lab="${l.lab}">动画：${labs[l.lab]}<span aria-hidden="true">↗</span></button>`:''}${l.id==='gu4-1'||l.id==='gu4-2'||l.id==='gu5-1'?'<button class="resource-action" data-video>视频：卫星云图变化<span aria-hidden="true">▷</span></button>':''}${film?`<a class="resource-action" href="${esc(film.url)}" target="_blank" rel="noopener noreferrer">影片：${esc(film.title)}<span aria-hidden="true">↗</span></a>`:''}${summary?`<a class="resource-action" href="${asset(`assets/audio/${summary.name}.txt`)}" target="_blank" rel="noopener noreferrer">知识摘要：${esc(summary.title)}<span aria-hidden="true">↗</span></a>`:''}</div><div class="resource-links-block"><p class="resource-label">延伸阅读与核对</p><ul class="reference-list">${l.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a><span class="source-type">原始机构资料 · 需要联网</span></li>`).join('')}</ul></div></aside>`;
   }
   function renderLesson(l) {
     const diagram = diagrams[l.id];
@@ -96,12 +86,12 @@
     const done = completed.has(l.id);
     const selected = sessionAnswers.get(l.id);
     const knownCorrect = done || selected === l.quiz.answer;
-    return `<article class="lesson" id="lesson-${l.id}" aria-labelledby="title-${l.id}" tabindex="-1"><header class="lesson-heading"><div><p class="lesson-kicker">知识点 ${numberOf(l.id)}</p><h3 id="title-${l.id}">${esc(l.title)}</h3></div><button class="lesson-read" data-read="${l.id}" aria-pressed="false" aria-label="朗读：${esc(l.title)}">朗读本点</button></header><div class="lesson-layout"><div class="lesson-main"><p class="definition"><strong>定义 / 核心概念</strong>${esc(l.definition)}</p><h4 class="lesson-subheading">必须掌握</h4><ul class="essentials">${l.essentials.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>${l.facts?.length?`<dl class="facts-grid">${l.facts.map(f=>`<div class="fact"><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join('')}</dl>`:''}${l.formula?`<h4 class="lesson-subheading">公式 / 计算规则</h4><div class="formula">${esc(l.formula)}</div>`:''}${l.comparison?`<h4 class="lesson-subheading">分类与对比</h4><div class="table-scroll" role="region" aria-label="${esc(l.title)}对比表" tabindex="0"><table><thead><tr>${l.comparison.headers.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${l.comparison.rows.map(row=>`<tr>${row.map((cell,i)=>i===0?`<th scope="row">${esc(cell)}</th>`:`<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}${figure?`<div class="lesson-diagram">${figure}<p class="diagram-note">配套概念图 · 示意关系，不用于测量真实距离或大小</p></div>`:''}<section class="worked-example"><h4>例题 / 应用</h4><p class="example-question">${esc(l.example.question)}</p><details class="example-solution"><summary>展开推导与答案</summary><ol class="example-steps">${l.example.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p class="example-answer">答案：${esc(l.example.answer)}</p></details></section><section class="misconception"><h4>易错辨析</h4><p class="incorrect">误区：${esc(l.misconception.wrong)}</p><p>正确：${esc(l.misconception.right)}</p></section></div>${resources(l)}</div><details class="lesson-practice" data-practice="${l.id}"><summary>巩固题 <span class="practice-state">${done?'本次记录：已答对':'检验概念与应用'}</span></summary><p class="practice-question">${esc(l.quiz.question)}</p><div class="practice-options">${l.quiz.options.map((option,i)=>`<button class="practice-option${knownCorrect&&i===l.quiz.answer?' correct':!knownCorrect&&selected===i?' incorrect':''}" data-answer="${i}" data-lesson="${l.id}"${selected===i?' aria-pressed="true"':''}><b aria-hidden="true">${String.fromCharCode(65+i)}</b><span>${esc(option)}</span></button>`).join('')}</div><p class="practice-feedback" aria-live="polite">${knownCorrect?esc(l.quiz.explanation):selected!==undefined?'答案还不正确。请对照定义、公式或例题后再试。':''}</p></details></article>`;
+    return `<article class="lesson" id="lesson-${l.id}" aria-labelledby="title-${l.id}" tabindex="-1"><header class="lesson-heading"><p class="lesson-kicker">知识点 ${numberOf(l.id)}</p><h3 id="title-${l.id}">${esc(l.title)}</h3></header><div class="lesson-layout"><div class="lesson-main"><p class="definition"><strong>定义 / 核心概念</strong>${esc(l.definition)}</p><h4 class="lesson-subheading">必须掌握</h4><ul class="essentials">${l.essentials.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>${l.facts?.length?`<dl class="facts-grid">${l.facts.map(f=>`<div class="fact"><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join('')}</dl>`:''}${l.formula?`<h4 class="lesson-subheading">公式 / 计算规则</h4><div class="formula">${esc(l.formula)}</div>`:''}${l.comparison?`<h4 class="lesson-subheading">分类与对比</h4><div class="table-scroll" role="region" aria-label="${esc(l.title)}对比表" tabindex="0"><table><thead><tr>${l.comparison.headers.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${l.comparison.rows.map(row=>`<tr>${row.map((cell,i)=>i===0?`<th scope="row">${esc(cell)}</th>`:`<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}${figure?`<div class="lesson-diagram">${figure}<p class="diagram-note">配套概念图 · 示意关系，不用于测量真实距离或大小</p></div>`:''}<section class="worked-example"><h4>例题 / 应用</h4><p class="example-question">${esc(l.example.question)}</p><details class="example-solution"><summary>展开推导与答案</summary><ol class="example-steps">${l.example.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p class="example-answer">答案：${esc(l.example.answer)}</p></details></section><section class="misconception"><h4>易错辨析</h4><p class="incorrect">误区：${esc(l.misconception.wrong)}</p><p>正确：${esc(l.misconception.right)}</p></section></div>${resources(l)}</div><details class="lesson-practice" data-practice="${l.id}"><summary>巩固题 <span class="practice-state">${done?'本次记录：已答对':'检验概念与应用'}</span></summary><p class="practice-question">${esc(l.quiz.question)}</p><div class="practice-options">${l.quiz.options.map((option,i)=>`<button class="practice-option${knownCorrect&&i===l.quiz.answer?' correct':!knownCorrect&&selected===i?' incorrect':''}" data-answer="${i}" data-lesson="${l.id}"${selected===i?' aria-pressed="true"':''}><b aria-hidden="true">${String.fromCharCode(65+i)}</b><span>${esc(option)}</span></button>`).join('')}</div><p class="practice-feedback" aria-live="polite">${knownCorrect?esc(l.quiz.explanation):selected!==undefined?'答案还不正确。请对照定义、公式或例题后再试。':''}</p></details></article>`;
   }
   function renderChapter(id, scroll=false) {
     const chapter = chapters.find(c=>c.id===id);
     if (!chapter) return;
-    stopSpeaking(); pauseMedia(); active=chapter;
+    $('observation-video').pause(); active=chapter;
     renderNav();
     $('chapter-label').textContent = `第 ${chapter.no} 章 / 8`;
     $('chapter-title').textContent = chapter.title;
@@ -118,28 +108,12 @@
     const target=$(`lesson-${id}`); target.scrollIntoView({behavior:'smooth',block:'start'}); target.focus({preventScroll:true});
     try { history.replaceState(null,'',`#lesson-${id}`); } catch { /* File viewers may restrict URL updates. */ }
   }
-  function readLesson(id) {
-    if (speakingId===id) { stopSpeaking(); return; }
-    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) { status('此浏览器没有可用的朗读功能。部分知识点另有本地讲解音频。'); return; }
-    stopSpeaking(); pauseMedia();
-    const l=lessonMap.get(id);
-    utterance=new SpeechSynthesisUtterance(`${l.title}。定义。${l.definition}。必须掌握。${l.essentials.join('。')}。易错辨析。${l.misconception.right}`);
-    const request = utterance;
-    utterance.lang='zh-CN'; utterance.rate=.88;
-    const voice=speechSynthesis.getVoices().find(v=>/zh[-_]CN/i.test(v.lang)); if (voice) utterance.voice=voice;
-    utterance.onend=()=>{ if(utterance!==request)return; speakingId=null; const b=root.querySelector(`[data-read="${id}"]`); if(b){b.textContent='朗读本点';b.setAttribute('aria-pressed','false');} utterance=null; };
-    utterance.onerror=event=>{ if(utterance!==request)return; stopSpeaking(); if(!['canceled','interrupted'].includes(event.error))status('设备中文语音暂不可用。可阅读文字，或播放知识点旁的本地音频。'); };
-    speakingId=id;
-    const b=root.querySelector(`[data-read="${id}"]`); b.textContent='停止朗读'; b.setAttribute('aria-pressed','true');
-    speechSynthesis.speak(utterance);
-  }
   root.addEventListener('click',event=>{
     const target=event.target;
     const chapterButton=target.closest('[data-chapter]');
     if(chapterButton){ renderChapter(chapterButton.dataset.chapter,true); return; }
     const jumpButton=target.closest('[data-jump]');
     if(jumpButton){event.preventDefault();root.querySelectorAll('dialog[open]').forEach(d=>d.close());jump(jumpButton.dataset.jump);return;}
-    const readButton=target.closest('[data-read]'); if(readButton){readLesson(readButton.dataset.read);return;}
     const image=target.closest('[data-image]');
     if(image){const m=media[image.dataset.image];$('large-image').src=m.src;$('large-image').alt=m.alt;$('large-caption').textContent=`${m.caption} · ${m.credit}`;$('large-source').href=m.source;openDialog('image-dialog');return;}
     const lab=target.closest('[data-lab]'); if(lab){openDialog('lab-dialog');$(`geo-tab-${lab.dataset.lab}`)?.click();return;}
@@ -171,8 +145,8 @@
   });
   $('next-chapter').addEventListener('click',()=>renderChapter(chapters[(chapters.indexOf(active)+1)%chapters.length].id,true));
   if(media.video){const v=media.video;$('observation-video').src=v.src;$('observation-video').poster=v.poster;$('observation-video').setAttribute('aria-label',v.title);$('video-title').textContent=v.title;$('video-caption').textContent=v.caption;$('video-source').href=v.source;}
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){stopSpeaking();pauseMedia();}});
-  window.addEventListener('pagehide',()=>{stopSpeaking();pauseMedia();});
+  document.addEventListener('visibilitychange', () => { if (document.hidden) $('observation-video').pause(); });
+  window.addEventListener('pagehide', () => $('observation-video').pause());
   renderChapter(active.id);
   if(lessonMap.has(hashLesson)) jump(hashLesson);
 })();

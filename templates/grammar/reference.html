@@ -1,9 +1,5 @@
 {% extends 'grammar/base.html' %}
 {% load static %}
-{% block grammar_assets %}
-<script src="{% static 'speech.js' %}" defer></script>
-<script src="{% static 'tts.js' %}" defer></script>
-{% endblock %}
 {% block grammar_content %}
 <nav class="grammar-crumb" aria-label="当前位置">
   <a href="{% url 'grammar' %}">英语语法</a><span aria-hidden="true">/</span><a href="{% url 'grammar' %}#grammar-reference-index">语法速查</a>
@@ -48,7 +44,6 @@
                   <ul class="grammar-notes">{% for note in lesson.notes %}<li>{{ note }}</li>{% endfor %}</ul>
                 {% else %}
                   <p class="grammar-definition">{{ lesson.definition }}</p>
-                  <button class="say-chip" type="button" data-say="{{ lesson.title }}。{{ lesson.definition }}" aria-label="朗读 {{ lesson.title }}"><span aria-hidden="true">🔊</span> 听讲解</button>
                   {% include 'grammar/_reading.html' with lesson=lesson only %}
                 {% endif %}
               </div>

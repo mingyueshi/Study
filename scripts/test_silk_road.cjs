@@ -31,8 +31,10 @@ test('projection keeps north up and east right; focused view stays inside map bo
  assert.equal((land.match(/data-map-city=/g)||[]).length,6);assert.equal((sea.match(/data-map-city=/g)||[]).length,6);
  assert.ok(land.includes('查看敦煌')&&!land.includes('查看古里'));assert.ok(sea.includes('查看古里')&&!sea.includes('查看长安'));
 });
-test('shared lesson, audio, image provenance and stable backlinks stay connected',()=>{
+test('shared lesson, summary, image provenance and stable backlinks stay connected',()=>{
  assert.equal(H.lesson,window.HISTORY_LESSONS_DYNASTIES.find(l=>l.id==='hu5-3'));
+ assert.equal(H.data.resources.summary,'../history/assets/audio/silk-road.txt');
+ assert.equal(H.data.resources.audio,undefined);
  assert.equal(H.lessonHref('hu5-3'),'../history/index.html#lesson-hu5-3');
  assert.equal(H.resolveImage('chart'),window.TIMELINE_MEDIA.tc27[0]);
  assert.equal(H.resolveImage('ship').src,'https://study.local/static/study_topics/history/assets/zhenghe-ship.jpg');

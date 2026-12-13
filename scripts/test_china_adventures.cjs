@@ -69,33 +69,12 @@ test('省份抬起、高度缓升与雪线不改原始海拔，减少动效即�
   play.settle(); assert.equal(root.dataset.rise, '1.000');
 });
 
-test('配音停止使旧朗读回调失效，不支持语音仍保留文字入口', () => {
-  const buttons = new Map();
-  const el = id => { if (!buttons.has(id)) buttons.set(id, { textContent: '', handlers: {}, addEventListener(k, f) { this.handlers[k] = f; }, setAttribute() {} }); return buttons.get(id); };
-  const root = { querySelector: el }; let last;
-  ctx.document = { addEventListener() {} }; ctx.addEventListener = () => {};
-  ctx.speechSynthesis = { cancel() {} }; ctx.SpeechKit = { speak(text, opts) { last = opts; } };
-  const n = ctx.GMChinaNarrator.create(root, () => '当前站');
-  const tour = el('#gm3-voice-tour'), status = el('#gm3-voice-tour-status');
-  // Auto is off; entering a station cannot speak without the user choosing it.
-  n.station('不得自动朗读'); assert.equal(last, undefined);
-  tour.handlers.click();
-  assert.equal(n.reading, true);
-  assert.equal(tour.textContent, '停止朗读');
-  const old = last;
-  tour.handlers.click();
-  old.onend();
-  assert.equal(n.reading, false);
-  assert.equal(tour.textContent, '读这一站');
-  assert.equal(status.textContent, '');
-  tour.handlers.click();
-  old.onerror();
-  assert.equal(n.reading, true);
-  last.onend();
-  assert.equal(n.reading, false);
-  assert.equal(status.textContent, '读完啦。');
-  delete ctx.speechSynthesis; delete ctx.SpeechKit;
-  ctx.GMChinaNarrator.create(root, () => '当前站');
-  assert.equal(tour.disabled, true);
-  assert.match(status.textContent, /仍可阅读文字/);
+test('剖面和站点保留文字讲解，页面与动态脚本不加载配音', () => {
+  const page = fs.readFileSync(path.join(__dirname, '../templates/study_topics/geo-map/china-3d.html'), 'utf8');
+  assert.match(page, /id="gm3-section-summary"/);
+  assert.match(page, /id="gm3-tour-story"/);
+  assert.doesNotMatch(page, /gm3-voice-|speech\.js/);
+  for (const script of ['china-adventures.js', 'china-3d.js']) {
+    assert.doesNotMatch(fs.readFileSync(path.join(base, script), 'utf8'), /GMChinaNarrator|speechSynthesis|SpeechKit/);
+  }
 });

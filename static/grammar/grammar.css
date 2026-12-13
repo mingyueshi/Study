@@ -103,7 +103,7 @@
 .grammar-rule > summary:hover, .grammar-chapter-review > summary:hover { color: var(--green-dark); }
 .grammar-rule-body { padding: 0 .72rem .68rem; }
 .grammar-definition { margin: 0 0 .35rem; }
-.grammar-rule-body .say-chip, .grammar-quiz-option {
+.grammar-quiz-option {
   min-height: 44px;
   padding: .36rem .57rem;
   border: 1px solid var(--line);
@@ -112,8 +112,7 @@
   color: var(--ink);
   font: inherit;
 }
-.grammar-rule-body .say-chip { margin-bottom: .48rem; font-size: .88em; }
-.grammar-rule-body .say-chip:hover, .grammar-quiz-option:not(:disabled):hover { border-color: var(--green); }
+.grammar-quiz-option:not(:disabled):hover { border-color: var(--green); }
 .grammar-block-title { margin: 0 0 .17rem; color: var(--green-dark); font-weight: 750; }
 .grammar-notes, .grammar-essentials ul, .grammar-example-body ol { margin: 0; padding-inline-start: 1.25em; }
 .grammar-notes li + li, .grammar-essentials li + li { margin-top: .17rem; }
@@ -181,7 +180,7 @@
   .grammar-word-class-name { display: block; }
 }
 @media print {
-  .grammar-reference-nav, .grammar-rule-body .say-chip, .grammar-reference-heading nav { display: none !important; }
+  .grammar-reference-nav, .grammar-reference-heading nav { display: none !important; }
   .grammar-topic-card, .grammar-rule, .grammar-review-item { break-inside: avoid; }
   .grammar-word-class-table tr { break-inside: avoid; }
 }

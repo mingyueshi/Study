@@ -117,23 +117,13 @@ html body .gm3-workspace[data-sl-ready][data-sl-mode="compact"] > .sl-sidebar { 
 .gm3-flow-point.is-downstream { fill: #d2661a; }
 .gm3-map-label.is-endpoint { color: #165b34; background: #f0fff1; border: 1px solid #66a97d; border-radius: 7px; padding: 5px 8px; text-shadow: none; }
 .gm3-map-label.is-endpoint.is-downstream { color: #873d0c; border-color: #df9c64; background: #fff5e6; }
-.gm3-choices, .gm3-option-line, .gm3-narration {
+.gm3-choices, .gm3-option-line {
   display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0;
 }
 .gm3-option-line { gap: 6px 10px; }
 .gm3-option-line > span, .gm3-tour-tools label { font-size: 15px; font-weight: 700; }
-.gm3-narration > button {
-  min-height: 36px; padding: 4px 10px; border: 1px solid var(--atlas-border); border-radius: 8px;
-  background: var(--card); color: var(--ink); font-size: 15px; font-weight: 700; line-height: 1.4;
-}
-.gm3-narration > button:enabled:hover { border-color: var(--gm3-accent); }
-.gm3-narration > button[aria-pressed="true"] {
-  color: #fff; background: var(--gm3-accent); border-color: var(--gm3-accent);
-}
-.gm3-narration > button:disabled { opacity: .5; cursor: default; }
-.gm3-narration { margin-top: 10px; }
-.gm3-narration span, .gm3-pin-tools span { color: var(--ink-soft); font-size: 14px; }
-.gm3-narration span:empty, #gm3-pin-count:empty { display: none; }
+.gm3-pin-tools span { color: var(--ink-soft); font-size: 14px; }
+#gm3-pin-count:empty { display: none; }
 .china-3d-topic select {
   min-height: var(--select-height); max-width: 100%; padding: var(--select-padding) 8px;
   color: var(--ink); background: var(--card); border: 1px solid var(--atlas-border); border-radius: var(--select-radius);

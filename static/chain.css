@@ -37,11 +37,8 @@ button:disabled { cursor: default; opacity: .5; }
 .current-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .current-info { min-width: 0; }
 .small-label { color: var(--muted); font-size: 13px; }
-.current-word { display: flex; align-items: center; gap: 14px; max-width: 100%; border: none; background: transparent; margin: 6px 0; text-align: left; padding: 0; cursor: pointer; }
-.current-word span:first-child { font-size: clamp(32px, 3.1vw, 52px); font-weight: 900; letter-spacing: 5px; white-space: nowrap; }
+.current-word { margin: 6px 0; font-size: clamp(32px, 3.1vw, 52px); font-weight: 900; letter-spacing: 5px; white-space: nowrap; }
 .current-word .tail { color: var(--chain); }
-.current-word:hover .tail { text-decoration: underline; }
-.read-icon { font-size: 20px; background: #f0f4fa; border-radius: 50%; width: 40px; height: 40px; display: grid; place-items: center; flex-shrink: 0; }
 .current-pinyin { color: #77739a; font-size: 16px; overflow-wrap: anywhere; }
 .next-target { flex: 0 0 100px; display: flex; flex-direction: column; align-items: center; gap: 2px; background: var(--chain-soft); border: 1px solid #cfebdf; border-radius: 18px; padding: 10px 14px; color: var(--chain); }
 .next-target span { font-size: 11px; font-weight: 700; }
@@ -66,10 +63,7 @@ button:disabled { cursor: default; opacity: .5; }
 .hint-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 10px; max-height: 420px; overflow-y: auto; padding-right: 4px; }
 .hint-choice { display: flex; flex-direction: column; gap: 7px; min-width: 0; border: 1px solid #e9dfca; border-radius: 12px; background: #fff; padding: 14px; text-align: left; transition: transform .14s ease, border-color .14s ease, box-shadow .14s ease; }
 .hint-choice:hover, .hint-choice:focus-within { border-color: #ba9c58; transform: translateY(-2px); box-shadow: 0 4px 10px #233e3712; }
-/* 提示词本身可点读（呼应面板说明「点成语听读音」）。 */
-.hint-word { display: inline-flex; align-self: flex-start; max-width: 100%; margin: -2px -4px; padding: 2px 4px; border: 0; border-radius: 9px; background: none; font: inherit; color: inherit; cursor: pointer; text-align: left; transition: background .14s ease; }
-.hint-word strong { font-size: 18px; }
-.hint-word:hover { background: #f6efdd; }
+.hint-word { font-size: 18px; }
 .hint-choice .hint-pinyin { color: #77739a; font-size: 12px; }
 .hint-choice .hint-meaning { color: #717589; font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
 .hint-fill { color: var(--chain); font-size: 12px; font-weight: 700; margin-top: auto; border: none; background: none; padding: 0; text-align: left; cursor: pointer; }
@@ -105,7 +99,7 @@ button:disabled { cursor: default; opacity: .5; }
 .entry-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; color: #8b94a5; font-size: 11px; }
 .entry-player { color: var(--chain); }
 .entry-partner { color: #7569aa; }
-.trail-word { display: block; border: none; background: none; max-width: 100%; font-size: 23px; font-weight: 800; letter-spacing: 2px; padding-block: 3px; text-align: left; cursor: pointer; padding: 0; }
+.trail-word { display: block; max-width: 100%; font-size: 23px; font-weight: 800; letter-spacing: 2px; }
 .trail-word .tail { color: var(--chain); }
 .trail-pinyin { font-size: 12px; color: #827c9f; margin-top: 3px; overflow-wrap: anywhere; }
 .trail-meaning { font-size: 14px; color: #70798c; margin-top: 7px; line-height: 1.8; overflow-wrap: anywhere; }
@@ -118,7 +112,7 @@ button:disabled { cursor: default; opacity: .5; }
   .chain-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; margin-bottom: 18px; }
   .chain-heading h1 { font-size: 22px; }
   .game-panel { padding: 16px; }
-  .current-word span:first-child { font-size: 30px; letter-spacing: 2px; }
+  .current-word { font-size: 30px; letter-spacing: 2px; }
   .next-target { flex-basis: 64px; padding: 8px 6px; border-radius: 14px; }
   .next-target strong { font-size: 34px; }
   #chain-word { font-size: 19px; padding: 12px; letter-spacing: 1px; }

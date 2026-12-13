@@ -90,12 +90,9 @@ SCRIPT_HOOKS = {
         "      window.StudyTopicConnections.related('places', p.id) +\n      window.GMMedia.preview(p.id) +",
     ),),
 }
-CALENDAR_AUDIO = """<div class="study-calendar-audio">
-          <p>听一听公元纪年与世纪换算</p>
-          <audio controls preload="none" aria-label="公元纪年与世纪换算讲解"
-                 src="{% static 'study_topics/history/assets/audio/chronology.m4a' %}"></audio>
-          <a href="{% static 'study_topics/history/assets/audio/chronology.txt' %}">查看音频文字稿 ↗</a>
-        </div>"""
+CALENDAR_SUMMARY = """<p class="study-calendar-summary">
+          <a href="{% static 'study_topics/history/assets/audio/chronology.txt' %}" target="_blank" rel="noopener noreferrer">知识摘要：公元纪年与世纪换算 ↗</a>
+        </p>"""
 
 
 def replace_once(source, original, replacement):
@@ -162,7 +159,7 @@ def template(source, topic, page, theme, index_route):
         content = replace_once(content, '>地理知识精讲</h1>', '>地理小课堂</h1>')
     if (topic, page) == ('history-timeline', 'dynasties'):
         anchor = '<div class="cal-quiz" id="cal-quiz" aria-label="练一练"></div>'
-        content = replace_once(content, anchor, CALENDAR_AUDIO + '\n        ' + anchor)
+        content = replace_once(content, anchor, CALENDAR_SUMMARY + '\n        ' + anchor)
     if (topic, page) == ('history-timeline', 'territory'):
         content = rewrite_page_links(content, {'territory.html': 'history-timeline-territory',
                                                '../history/index.html': 'history-study'})
@@ -201,7 +198,8 @@ def template(source, topic, page, theme, index_route):
             asset_url += '?v=20261114b9' if topic == 'geo' else '?v=20261114b7'
         if topic == 'geo' and (path.startswith('../sci-process') or path in ('earth-data.js', 'earth.js')):
             asset_url += '?v=20261114b9'
-        if topic == 'geo-map' and path.endswith(('.css', '.js')):
+        if ((topic == 'geo-map' and path.endswith(('.css', '.js')))
+                or (topic in ('geo', 'history') and path in ('app.js', 'styles.css'))):
             asset_url += '?v=' + sha256(resource_content(SOURCE / topic / path, topic, theme)).hexdigest()[:12]
         if shared_experiment or (topic in ('earth', 'ocean', 'climate', 'map-skills') and path.endswith(('.css', '.js'))):
             asset_url += '?v=' + sha256(resource_content(SOURCE / topic / path, topic, theme)).hexdigest()[:12]
@@ -215,9 +213,6 @@ def template(source, topic, page, theme, index_route):
             assets.append(f'<link rel="stylesheet" href="{asset_url}">')
         else:
             assets.append(f'<script src="{asset_url}" defer></script>')
-
-    if topic == 'geo-map' and page == 'china-3d':
-        assets.insert(0, "<script src=\"{% static 'speech.js' %}\" defer></script>")
 
     if theme:
         attrs = attrs.replace(' id="main"', '').replace(' tabindex="-1"', '')

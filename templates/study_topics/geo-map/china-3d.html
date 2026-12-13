@@ -3,9 +3,8 @@
 {# 由 scripts/build_study_topics.py 生成。 #}
 {% block title %}3D 中国地形 · 乐学堂{% endblock %}
 {% block study_assets %}
-<script src="{% static 'speech.js' %}" defer></script>
 <link rel="stylesheet" href="{% static 'study_topics/geo-map/styles.css' %}?v=b161f71ef6f1">
-<link rel="stylesheet" href="{% static 'study_topics/geo-map/china-3d.css' %}?v=60c34545c6c2">
+<link rel="stylesheet" href="{% static 'study_topics/geo-map/china-3d.css' %}?v=f522603cb39e">
 <script src="{% static 'study_topics/geo-map/china-geo.js' %}?v=d8402343bd1d" defer></script>
 <script src="{% static 'study_topics/geo-map/content.js' %}?v=e86ddc18e05f" defer></script>
 <script src="{% static 'study_topics/geo-map/map-data.js' %}?v=27ebda785125" defer></script>
@@ -22,7 +21,7 @@
 <script src="{% static 'study_topics/geo-map/china-terrain-stream.js' %}?v=2d4701a4d60c" defer></script>
 <script src="{% static 'study_topics/geo-map/china-river-flow.js' %}?v=f990596e872d" defer></script>
 <script src="{% static 'study_topics/geo-map/china-river-tour-data.js' %}?v=1836f325c20b" defer></script>
-<script src="{% static 'study_topics/geo-map/china-river-tour.js' %}?v=1747f40e4f53" defer></script>
+<script src="{% static 'study_topics/geo-map/china-river-tour.js' %}?v=4c6f8e686a40" defer></script>
 <script src="{% static 'study_topics/geo-map/china-terrain-section.js' %}?v=ea9564075c5b" defer></script>
 <script src="{% static 'study_topics/geo-map/china-adventures-data.js' %}?v=41ed7a69593c" defer></script>
 <script src="{% static 'study_topics/geo-map/china-hydrology-data.js' %}?v=5cf924e6b704" defer></script>
@@ -31,10 +30,10 @@
 <script src="{% static 'study_topics/geo-map/china-learning-data.js' %}?v=8935d6f8c90e" defer></script>
 <script src="{% static 'study_topics/geo-map/china-learning.js' %}?v=07eda6cc4047" defer></script>
 <script src="{% static 'study_topics/geo-map/china-learning-visual.js' %}?v=7f7e9c5c96ac" defer></script>
-<script src="{% static 'study_topics/geo-map/china-adventures.js' %}?v=32453ef86a35" defer></script>
+<script src="{% static 'study_topics/geo-map/china-adventures.js' %}?v=f7a362aa3fc8" defer></script>
 <script src="{% static 'study_topics/geo-map/china-terrain-play.js' %}?v=f6cb5888b707" defer></script>
 <script src="{% static 'study_topics/geo-map/china-terrain-visual.js' %}?v=4c149f583944" defer></script>
-<script src="{% static 'study_topics/geo-map/china-3d.js' %}?v=6309d18a7758" defer></script>
+<script src="{% static 'study_topics/geo-map/china-3d.js' %}?v=7c7d72d007db" defer></script>
 {% endblock %}
 {% block study_content %}
 <div class="study-atlas">
@@ -271,10 +270,6 @@
               <p id="gm3-section-probe-readout" aria-live="off"></p><div class="gm3-section-probe-tools"><button type="button" id="gm3-section-highest">看最高处</button><button type="button" id="gm3-section-lowest">看最低处</button></div><p id="gm3-section-scrub-note" class="gm3-section-note"></p>
               <p id="gm3-section-summary"></p>
               <p id="gm3-section-route"></p>
-              <div class="gm3-narration">
-                <button type="button" id="gm3-voice-section">读剖面</button>
-                <span id="gm3-voice-section-status" role="status"></span>
-              </div>
             </div>
             <details class="gm3-section-guide">
               <summary>怎么看剖面？</summary>
@@ -295,11 +290,6 @@
             <div class="gm3-tour-progress"><progress id="gm3-tour-progress" max="1" value="0" aria-label="沿河漫游进度"></progress><span id="gm3-tour-progress-text"></span></div>
             <p id="gm3-tour-status" role="status"></p>
             <div id="gm3-tour-story" aria-live="polite"></div>
-            <div class="gm3-narration">
-              <button type="button" id="gm3-voice-tour">读这一站</button>
-              <button type="button" id="gm3-voice-auto" aria-pressed="false">到站自动讲解</button>
-              <span id="gm3-voice-tour-status" role="status"></span>
-            </div>
             <p class="gm3-tour-note" id="gm3-tour-note"></p>
           </section>
           <section class="gm3-activity gm3-flow-panel" id="gm3-flow-panel" data-gm3-content="河流流向" aria-label="河流流向" hidden>

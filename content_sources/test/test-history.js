@@ -102,13 +102,13 @@ FILMS.forEach((f, i) => {
   check(!f.imageKey || !!MEDIA[f.imageKey], '影片 ' + i + ' imageKey 未注册: ' + f.imageKey);
 });
 
-/* ---------- 图示、动画与音频 ---------- */
-console.log('— 图示、动画与音频 —');
+/* ---------- 图示、动画与知识摘要 ---------- */
+console.log('— 图示、动画与知识摘要 —');
 check(Object.keys(DIAGRAMS).length >= 8, '概念图至少 8 幅，实际 ' + Object.keys(DIAGRAMS).length);
 Object.keys(DIAGRAMS).forEach(id => {
   check(lessonIds.has(id), '概念图挂在未知知识点上: ' + id);
 });
-/* app.js 内联注册表：labs（动画）与 audioClips（音频），键必须是真实知识点 */
+/* app.js 内联注册表：labs（动画）与 summaries（知识摘要），键必须是真实知识点 */
 const appText = fs.readFileSync(path.join(DIR, 'app.js'), 'utf8');
 const labsBlock = appText.match(/const labs = \{([^}]*)\}/);
 if (labsBlock) {
@@ -117,30 +117,18 @@ if (labsBlock) {
     if (l.lab) check(labKeys.includes(l.lab), '[' + l.id + '] 动画未在 app.js 注册: ' + l.lab);
   });
 }
-const audioBlock = appText.match(/const audioClips = \{([\s\S]*?)\n  \};/);
-if (audioBlock) {
-  [...audioBlock[1].matchAll(/'(hu\d+-\d+)':/g)].forEach(m => {
-    check(lessonIds.has(m[1]), '音频挂在未知知识点上: ' + m[1]);
-  });
-}
-/* 音频清单与磁盘文件对应 */
-let manifest = null;
-try { manifest = JSON.parse(fs.readFileSync(path.join(DIR, 'assets/audio/manifest.json'), 'utf8')); } catch { /* 下方断言报告 */ }
-check(!!manifest, 'assets/audio/manifest.json 应为可解析的 JSON');
-if (manifest) {
-  const onDisk = fs.readdirSync(path.join(DIR, 'assets/audio')).filter(f => f.endsWith('.m4a'));
-  Object.entries(manifest).forEach(([key, a]) => {
-    check(isStr(a.title) && isStr(a.credit), '音频 ' + key + ' 缺少 title/credit');
-    check(isStr(a.file) && fileExists('assets/audio/' + a.file), '音频 ' + key + ' 文件不存在: ' + a.file);
-    check(isStr(a.transcript) && fileExists('assets/audio/' + a.transcript), '音频 ' + key + ' 文字稿不存在: ' + a.transcript);
-  });
-  const listed = new Set(Object.values(manifest).map(a => a.file));
-  onDisk.forEach(f => check(listed.has(f), '磁盘上的音频未登记进 manifest: ' + f));
-  onDisk.forEach(f => {
-    const txt = f.replace(/\.m4a$/, '.txt');
-    check(fileExists('assets/audio/' + txt), '音频缺少文字稿: ' + txt);
-  });
-}
+const summaryBlock = appText.match(/const summaries = \{([\s\S]*?)\n  \};/);
+const summaries = [...(summaryBlock?.[1] || '').matchAll(/'([^']+)':\s*\{name:'([^']+)', title:'([^']+)'\}/g)];
+check(summaries.length === 4, '四篇知识摘要应挂到对应知识点');
+summaries.forEach(([, id, name, title]) => {
+  check(lessonIds.has(id) && isStr(title), '知识摘要缺少知识点或标题: ' + id);
+  const file = path.join(DIR, 'assets/audio', name + '.txt');
+  const text = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+  check(isStr(text), '缺少知识摘要: ' + name);
+  // 直接打开 text/plain 时服务器可能省略 charset，保留签名避免浏览器按 GBK 显示。
+  check(text.startsWith('\uFEFF'), '知识摘要需使用带签名的 UTF-8: ' + name);
+});
+check(!/speechSynthesis|SpeechSynthesisUtterance|SpeechKit|data-read=|<audio/.test(appText), '中文课程不提供语音朗读');
 
 /* ---------- 关键内容覆盖 ---------- */
 console.log('— 关键内容覆盖 —');
@@ -167,6 +155,6 @@ walk(MEDIA, 'media');
 walk(FILMS, 'films');
 
 console.log(fails === 0
-  ? '\n✅ 全部通过（共断言 ' + checked + ' 项：8 章 37 知识点 + 配图影片 + 图示音频 + 内容安全）'
+  ? '\n✅ 全部通过（共断言 ' + checked + ' 项：8 章 37 知识点 + 配图影片 + 图示摘要 + 内容安全）'
   : '\n❌ 共 ' + fails + ' / ' + checked + ' 项失败');
 process.exit(fails === 0 ? 0 : 1);

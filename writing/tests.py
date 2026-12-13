@@ -237,7 +237,13 @@ class WritingPageTests(TestCase):
         self.assertContains(response, '素材百宝箱')
         self.assertContains(response, '我的自画像')
         self.assertContains(response, '我的作文本')
-        self.assertContains(response, 'data-say=')  # 中文点读
+        self.assertContains(response, '<span class="wr-chip">')
+        self.assertContains(response, 'class="wr-model-text"')
+        self.assertContains(response, 'id="wr-save"')
+        self.assertNotContains(response, 'data-say=')
+        self.assertNotContains(response, 'id="wr-read"')
+        self.assertNotContains(response, 'speech.js')
+        self.assertNotContains(response, 'tts.js')
 
     def test_page_is_session_safe_for_drafts(self):
         # 页面本身不含草稿数据（草稿经 API 拉取）；不登录也能完整浏览。

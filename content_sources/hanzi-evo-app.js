@@ -1,7 +1,7 @@
 /* ============================================================
    乐学堂 · 汉字演变馆 —— 界面逻辑
    字族切换 / 字卡（四段演变·字理故事·组词·查一查）/
-   馆前必读 / 六书速查 / 搜索 / 猜字模式 / 朗读 / 已认全标记 / 打印
+   馆前必读 / 六书速查 / 搜索 / 猜字模式 / 已认全标记 / 打印
    ============================================================ */
 'use strict';
 
@@ -42,19 +42,9 @@ let currentChar = '';
 let query = '';
 let renderedUrl = '';
 
-/* ---------- 朗读 ---------- */
-function speak(text) {
-  if (!window.SpeechKit) return;
-  SpeechKit.speak(String(text), { rate: 0.85 });
-}
-
 /* ---------- 工具 ---------- */
 function esc(s) {
   return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-}
-
-function sayBtn(text) {
-  return '<button class="say" data-act="say" data-t="' + esc(text) + '" title="朗读" aria-label="朗读">🔊</button>';
 }
 
 function normPinyin(s) {
@@ -171,7 +161,7 @@ function charCard(p, color, links, family) {
     '<span class="hbadge">' + p.strokes + ' 画</span>' +
     (p.poly ? '<a class="hbadge poly-badge" href="' + esc(links.polyphones) + '?char=' + encodeURIComponent(p.char) + '">多音字 ↗</a>' : '') +
     '</div>' +
-    '<div class="htools">' + sayBtn('「' + p.char + '」，' + p.pinyin + '。' + p.story) +
+    '<div class="htools">' +
     '<button type="button" class="learn-btn" data-act="learn" data-id="' + esc(p.id) + '" aria-pressed="' + learned + '" aria-label="标记已认全 ' + esc(p.char) + '">' + (learned ? '✓ 已认全' : '标记认全') + '</button></div>' +
     '</div></div>');
   parts.push(evoStrip(p, color));
@@ -222,7 +212,7 @@ function renderSixbooks() {
       return '<a class="ex-char" href="' + charHref(ch) + '" data-act="char" data-char="' + esc(ch) + '" style="--c:' + hit.u.color + '" title="到「' + esc(hit.u.name) + '」看这个字">' + esc(ch) + '</a>';
     }).join('');
     return '<article class="book-card" style="--c:#5b21b6">' +
-      '<div class="bk-head"><span class="bk-emoji">' + b.emoji + '</span><h3>' + esc(b.name) + '</h3>' + sayBtn(b.name + '。' + b.text) + '</div>' +
+      '<div class="bk-head"><span class="bk-emoji">' + b.emoji + '</span><h3>' + esc(b.name) + '</h3></div>' +
       '<p>' + esc(b.text) + '</p>' +
       (examples ? '<div class="bk-examples">' + examples + '</div>' : '') +
       '</article>';
@@ -364,8 +354,7 @@ document.addEventListener('click', e => {
   if (!el) return;
   const act = el.dataset.act;
   try {
-    if (act === 'say') { e.preventDefault(); speak(el.dataset.t); }
-    else if (act === 'learn') { e.preventDefault(); toggleLearn(el.dataset.id); }
+    if (act === 'learn') { e.preventDefault(); toggleLearn(el.dataset.id); }
     else if (act === 'unit') { e.preventDefault(); selectView(el.dataset.id); }
     else if (act === 'reveal') {
       e.preventDefault();

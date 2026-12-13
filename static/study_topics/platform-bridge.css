@@ -62,18 +62,8 @@ body:has(.study-topic-frame.color-history, .study-topic-frame .study-atlas, .stu
   text-underline-offset: .18em;
 }
 
-.study-calendar-audio {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  margin-block: 16px;
-  font-size: 16px;
-}
-
-.study-calendar-audio p { margin: 0; font-weight: 700; }
-.study-calendar-audio audio { width: min(100%, 300px); }
-.study-calendar-audio a { color: var(--green); text-decoration: underline; }
+.study-calendar-summary { margin-block: 16px; font-size: 16px; }
+.study-calendar-summary a { color: var(--green); text-decoration: underline; }
 
 .study-timeline {
   --tl-paper: var(--paper);

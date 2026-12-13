@@ -189,42 +189,6 @@
   get('solar-quiz-restart').addEventListener('click', () => startRound(challenges));
   get('solar-quiz-retry').addEventListener('click', () => startRound(wrong));
 
-  let speaking = null;
-  let speechRun = 0;
-  function stopReading() {
-    speechRun += 1;
-    if (speaking) {
-      speaking.textContent = '听诗句';
-      speaking.setAttribute('aria-pressed', 'false');
-      window.speechSynthesis?.cancel();
-      speaking = null;
-    }
-  }
-  hall.querySelectorAll('[data-read]').forEach(button => button.addEventListener('click', () => {
-    const wasSpeaking = speaking === button;
-    stopReading();
-    if (wasSpeaking) return;
-    const line = terms.get(button.dataset.read).card.querySelector('blockquote').textContent;
-    speaking = button;
-    const run = speechRun;
-    button.textContent = '停止朗读';
-    button.setAttribute('aria-pressed', 'true');
-    if (!window.SpeechKit) {
-      stopReading();
-      button.textContent = '朗读暂不可用';
-      return;
-    }
-    window.SpeechKit.speak(line, {
-      lang: 'zh-CN', rate: 0.8,
-      onend: () => { if (run === speechRun) stopReading(); },
-      onerror: () => {
-        if (run !== speechRun) return;
-        stopReading();
-        button.textContent = '朗读暂不可用';
-      },
-    });
-  }));
-  window.addEventListener('pagehide', stopReading);
   hall.querySelectorAll('.solar-interactive').forEach(element => { element.hidden = false; });
   restoreURL();
 })();

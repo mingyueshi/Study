@@ -146,7 +146,7 @@
     let readButton = '';
     if (question.area === 'english') {
       const word = (question.stem.match(/「([^」]+)」/) || [])[1];
-      if (word) readButton = sayChip(word, `朗读单词 ${word}`);
+      if (word && /[a-z]/i.test(word) && !/\p{Script=Han}/u.test(word)) readButton = sayChip(word, `朗读单词 ${word}`);
     }
     questionBox.innerHTML = `
       <div class="qb-tag-row">${tags}</div>

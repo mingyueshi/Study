@@ -1,7 +1,7 @@
 {% extends 'base.html' %}{% load static %}
 {% block title %}飞花令 · 乐学堂{% endblock %}
 {% block content %}
-<link rel="stylesheet" href="{% static 'poetry/feihualing.css' %}?v=5"><script src="{% static 'speech.js' %}" defer></script><script src="{% static 'tts.js' %}" defer></script>
+<link rel="stylesheet" href="{% static 'poetry/feihualing.css' %}?v=6">
 {{ state|json_script:'feihualing-state' }}
 <div class="fh-page" id="feihualing" data-api="{% url 'feihualing-action' %}">
   <div class="fh-topline"><a class="back" href="{% url 'poetry-index' %}">← 古诗文</a><span>诗词里的小小相逢</span></div>
@@ -43,5 +43,5 @@
     <aside class="fh-panel fh-notebook" aria-labelledby="fh-notebook-title"><div class="fh-notebook-heading"><h2 id="fh-notebook-title">本局诗单</h2><span id="fh-history-count">0 / 5</span></div><p class="fh-notebook-note">把想起的诗句，留在这里。</p><div id="fh-history-empty" class="fh-history-empty"><span aria-hidden="true">笺</span><p>每接住一句诗，<br>这里就多一片风景。</p></div><ol id="fh-history"></ol><p class="fh-notebook-bottom">一字有景，句句有来处。</p></aside>
   </div>
 </div>
-<script src="{% static 'poetry/feihualing.js' %}" defer></script>
+<script src="{% static 'poetry/feihualing.js' %}?v=2" defer></script>
 {% endblock %}

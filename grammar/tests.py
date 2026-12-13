@@ -98,11 +98,16 @@ class GrammarPageTests(TestCase):
         basics = self.client.get(reverse('grammar'), {'chapter': 'basics'})
         self.assertContains(basics, '什么是语法')
         self.assertContains(basics, 'id="lesson-gr1-1"')
+        self.assertContains(basics, 'class="grammar-definition"')
+        self.assertNotContains(basics, '听讲解')
+        self.assertNotContains(basics, 'data-say=')
 
     def test_chapter_filter(self):
         response = self.client.get(reverse('grammar'), {'chapter': 'tenses'})
         self.assertEqual(response.context['current']['id'], 'tenses')
         self.assertContains(response, '一般现在时与三单')
+        self.assertNotContains(response, 'data-say=')
+        self.assertNotContains(response, 'speech.js')
         self.assertNotContains(response, 'am is are 怎么选')  # gr5-1 属于 be 动词章，不在 tenses
 
     def test_invalid_chapter_falls_back_to_first(self):

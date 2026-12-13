@@ -29,7 +29,7 @@ check(D.goods.length>=6&&D.exchanges.length>=4,'商品与交流应覆盖多个�
 for(const e of D.exchanges){check(id(e.id)&&sources(e.sources)&&e.routes.every(k=>routes.has(k))&&e.images.every(k=>D.images[k]),e.id+' 交流关联无效');for(const f of ['title','mechanism','evidence','question','answer'])check(text(e[f]),e.id+' 缺少 '+f);}
 for(const m of D.milestones)check(Number.isInteger(m.year)&&m.year!==0&&text(m.label)&&text(m.text)&&(!m.eventId||events.has(m.eventId)),'年代节点无效');
 check(D.resources.lesson==='hu5-3'&&window.HISTORY_LESSONS_DYNASTIES.some(l=>l.id===D.resources.lesson),'应复用现有精讲编号');
-for(const file of [D.resources.audio,D.resources.transcript])check(fs.existsSync(path.resolve(__dirname,'../history-timeline',file)),'本地音频或文字稿缺失');
+check(fs.existsSync(path.resolve(__dirname,'../history-timeline',D.resources.summary)),'丝路知识摘要缺失');
 for(const [key,i]of Object.entries(D.images)){
  if(i.mediaEvent){check(window.TIMELINE_MEDIA[i.mediaEvent]?.[0]?.type==='image',key+' 共享素材无效');continue;}
  if(i.lessonImage){check(window.HISTORY_MEDIA[i.lessonImage],key+' 精讲素材无效');continue;}

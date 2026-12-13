@@ -53,15 +53,15 @@
 新增 7 张公开图片，均来自 Wikimedia Commons（CC0 / CC BY-SA 系列），已下载到 `assets/` 并改为本地引用。对应知识点：后母戊鼎（hu3-3）、二里头青铜爵（hu3-1）、大雁塔（hu7-4）、布达拉宫（hu7-5）、郑和宝船模型（hu8-4）、《史记》书影（hu5-5）、江南贡院（hu7-2）。
 
 
-## 精讲版新增复习音频（2026-11-03）
+## 知识摘要
 
-四段音频为本页自主编写的知识摘要，使用 macOS Tingting 中文语音合成；不是博物馆或纪录片的原始配音。已保存 AAC/M4A 文件与同名文字稿，播放不依赖联网或设备语音库。
+四篇摘要均由本页编写，可离线查阅。
 
 | 文件 | 对应知识点 | 核对边界 |
 | --- | --- | --- |
-| `assets/audio/chronology.m4a` | hu1-2 公元与世纪 | 无0年；跨公元间隔需要减1 |
-| `assets/audio/qin-system.m4a` | hu5-1 秦统一与郡县制 | 统一文字不等于统一口语 |
-| `assets/audio/silk-road.m4a` | hu5-3 丝路 | 路网逐渐形成；双向与分段交流 |
-| `assets/audio/inventions.m4a` | hu8-1 四大发明 | 区分出现、改进、应用与传播；司南为复原模型 |
+| `assets/audio/chronology.txt` | hu1-2 公元与世纪 | 无0年；跨公元间隔需要减1 |
+| `assets/audio/qin-system.txt` | hu5-1 秦统一与郡县制 | 统一文字不等于统一口语 |
+| `assets/audio/silk-road.txt` | hu5-3 丝路 | 路网逐渐形成；双向与分段交流 |
+| `assets/audio/inventions.txt` | hu8-1 四大发明 | 区分出现、改进、应用与传播；司南为复原模型 |
 
-内容依据见 `FOUNDATIONS-SOURCES.md`、`DYNASTIES-SOURCES.md`。生成方法见 `scripts/generate_audio.py`，清单见 `assets/audio/manifest.json`。原有11张不同实景/文物照片、汉长城短片与3条央视外链继续使用。国博唐三彩照片与央视陕西历史博物馆节目展示的是不同藏品，不能作同一器物辨识。
+内容依据见 `FOUNDATIONS-SOURCES.md`、`DYNASTIES-SOURCES.md`。原有11张不同实景/文物照片、汉长城短片与3条央视外链继续使用。国博唐三彩照片与央视陕西历史博物馆节目展示的是不同藏品，不能作同一器物辨识。

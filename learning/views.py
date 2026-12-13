@@ -137,6 +137,12 @@ def item_detail(request, pk):
     lookup_term = item.source_payload.get('en' if item.kind == 'word' else 'idiom', item.title) if isinstance(item.source_payload, dict) else item.title
     context = {'item': item, 'form': form, 'progress': progress, 'lookup_term': lookup_term, 'protected_selection': bool(links),
                **figure_context(item)}
+    if item.module.code == 'english' and item.kind == 'dialogue':
+        # 分节正文还包含中文说话人、译文和字段名，仅从原始台词取英文。
+        lines = item.source_payload.get('lines', []) if isinstance(item.source_payload, dict) else []
+        context['english_dialogue'] = ' '.join(
+            line['en'] for line in (lines or []) if isinstance(line, dict) and isinstance(line.get('en'), str)
+        )
     if item.kind == 'word':
         card = word_card_context(item, resolver)
         if card.get('word_lexicon'):

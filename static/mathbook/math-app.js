@@ -1,7 +1,7 @@
 /* ============================================================
    乐学堂 · 数学知识点 —— 界面逻辑（mathbook 移植版）
    单元切换 / 知识点卡（图示 → 一句话 → 要点·例题·易错 分段）/ 公式速查 / 易错诊所
-   搜索 / 点读 / 已掌握标记 / 打印
+   搜索 / 已掌握标记 / 打印
    渲染源自 primary/math-app.js；账号进度在统一系统内保存。
    ============================================================ */
 'use strict';
@@ -139,19 +139,9 @@ window.addEventListener('pageshow', (event) => {
   if (event.persisted) window.location.reload();
 });
 
-/* ---------- 朗读 ---------- */
-function speak(text) {
-  if (!window.SpeechKit) return;
-  SpeechKit.speak(String(text), { rate: 0.85 });
-}
-
 /* ---------- 工具 ---------- */
 function esc(s) {
   return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-}
-
-function sayBtn(text) {
-  return '<button class="say" data-act="say" data-t="' + esc(text) + '" title="朗读" aria-label="朗读">🔊</button>';
 }
 
 /* ---------- 图示：优先数学专属库，其次通用库 ---------- */
@@ -241,19 +231,19 @@ function paneBody(u, p, id) {
   if (id === 'items') {
     if (!p.items || !p.items.length) return '';
     return '<ul class="klist">' + p.items.map(m =>
-      '<li><button class="kli" data-act="say" data-t="' + esc(m) + '"><span class="kli-dot"></span>' + esc(m) + '</button></li>').join('') + '</ul>';
+      '<li class="kli"><span class="kli-dot"></span>' + esc(m) + '</li>').join('') + '</ul>';
   }
   if (id === 'example') {
     if (!p.example) return '';
     return '<div class="mex">' +
-      '<button class="mex-q" data-act="say" data-t="' + esc(p.example.q) + '"><span class="mex-tag">题目</span>' + esc(p.example.q) + '</button>' +
-      '<button class="mex-steps" data-act="say" data-t="' + esc(p.example.steps) + '"><span class="mex-tag">思路</span>' + esc(p.example.steps) + '</button>' +
-      '<button class="mex-a" data-act="say" data-t="' + esc(p.example.a) + '"><span class="mex-tag">答案</span>' + esc(p.example.a) + '</button>' +
+      '<p class="mex-q"><span class="mex-tag">题目</span>' + esc(p.example.q) + '</p>' +
+      '<p class="mex-steps"><span class="mex-tag">思路</span>' + esc(p.example.steps) + '</p>' +
+      '<p class="mex-a"><span class="mex-tag">答案</span>' + esc(p.example.a) + '</p>' +
       '</div>';
   }
   if (!p.mistakes || !p.mistakes.length) return '';
   return '<ul class="klist mis">' + p.mistakes.map(m =>
-    '<li><button class="kli" data-act="say" data-t="' + esc(m) + '"><span class="kli-dot warn"></span>' + esc(m) + '</button></li>').join('') + '</ul>';
+    '<li class="kli"><span class="kli-dot warn"></span>' + esc(m) + '</li>').join('') + '</ul>';
 }
 
 function pointCard(u, p, idx) {
@@ -269,11 +259,10 @@ function pointCard(u, p, idx) {
   const out = [];
   out.push('<article class="kcard' + (learned ? ' learned' : '') + '" id="' + esc(p.id) + '" style="--c:' + u.color + ';--i:' + seq + '" data-key="' + esc(key) + '">');
 
-  /* 头部：编号 + 标题 + 朗读 + 已掌握 */
+  /* 头部：编号 + 标题 + 已掌握 */
   out.push('<div class="khead">' +
     '<span class="k-idx">' + esc(unitShort(u) + '-' + pointSeq(u, p)) + '</span>' +
     '<h3 class="ktitle">' + esc(p.title) + '</h3>' +
-    '<span class="khead-gap"></span>' + sayBtn(p.title + '。' + p.overview) +
     '<button class="learn-btn' + (learned ? ' on' : '') + '" data-act="learn" data-unit="' + u.id + '" data-id="' + esc(p.id) + '" title="自评已掌握" aria-pressed="' + learned + '" aria-label="自评已掌握 ' + esc(p.title) + '">' + (learned ? '✓' : '') + '</button>' +
     '</div>');
 
@@ -302,7 +291,7 @@ function pointCard(u, p, idx) {
   }
 
   /* 记忆锚：口诀 */
-  if (p.recall) out.push('<div class="krecite"><span class="kr-ico">💡</span><span class="kr-text">' + esc(p.recall) + '</span>' + sayBtn(p.recall) + '</div>');
+  if (p.recall) out.push('<div class="krecite"><span class="kr-ico">💡</span><span class="kr-text">' + esc(p.recall) + '</span></div>');
 
   /* 关联教学视频（可选） */
   if (p.video) {
@@ -353,9 +342,9 @@ function renderUnit(u) {
 /* ---------- 公式法则速查 ---------- */
 function formulaCard(f, i) {
   return '<article class="formula-card" style="--c:#2f9bd6;--i:' + i + '">' +
-    '<div class="phead"><h3>' + esc(f.title) + '</h3>' + sayBtn(f.title) + '</div>' +
+    '<div class="phead"><h3>' + esc(f.title) + '</h3></div>' +
     '<div class="frows">' + f.items.map(it =>
-      '<button class="frow" data-act="say" data-t="' + esc(it[0] + '，' + it[1]) + '"><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></button>').join('') + '</div>' +
+      '<div class="frow"><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></div>').join('') + '</div>' +
     '<p class="pnote">' + esc(f.note) + '</p></article>';
 }
 
@@ -384,8 +373,8 @@ function renderMistakes() {
     '<div class="wgrid">' + MKB.mistakes.map(m =>
       '<article class="mistake-card" style="--c:#c2557d">' +
       '<span class="unit-tag" style="background:#c2557d">' + esc(m.unit) + '</span>' +
-      '<button class="mist-row wrong-row-text" data-act="say" data-t="' + esc(m.wrong) + '"><span class="mist-mark">❌</span>' + esc(m.wrong) + '</button>' +
-      '<button class="mist-row right-row-text" data-act="say" data-t="' + esc(m.right) + '"><span class="mist-mark">✅</span>' + esc(m.right) + '</button>' +
+      '<p class="mist-row wrong-row-text"><span class="mist-mark">❌</span>' + esc(m.wrong) + '</p>' +
+      '<p class="mist-row right-row-text"><span class="mist-mark">✅</span>' + esc(m.right) + '</p>' +
       '</article>').join('') + '</div>';
 }
 
@@ -484,14 +473,14 @@ function searchResults(q) {
     out.push('<div class="search-head">📐 匹配的公式</div>' + formulaHits.map((f, i) =>
       '<article class="formula-card" style="--c:#2f9bd6;--i:' + i + '"><div class="phead"><h3>' + esc(f.title) + '</h3></div>' +
       '<div class="frows">' + f.items.map(it =>
-        '<button class="frow" data-act="say" data-t="' + esc(it[0] + '，' + it[1]) + '"><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></button>').join('') + '</div></article>').join(''));
+        '<div class="frow"><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></div>').join('') + '</div></article>').join(''));
   }
   if (mistakeHits.length) {
     out.push('<div class="search-head">⚠️ 匹配的易错点</div><div class="wgrid">' + mistakeHits.map(m =>
       '<article class="mistake-card" style="--c:#c2557d">' +
       '<span class="unit-tag" style="background:#c2557d">' + esc(m.unit) + '</span>' +
-      '<button class="mist-row wrong-row-text" data-act="say" data-t="' + esc(m.wrong) + '"><span class="mist-mark">❌</span>' + esc(m.wrong) + '</button>' +
-      '<button class="mist-row right-row-text" data-act="say" data-t="' + esc(m.right) + '"><span class="mist-mark">✅</span>' + esc(m.right) + '</button>' +
+      '<p class="mist-row wrong-row-text"><span class="mist-mark">❌</span>' + esc(m.wrong) + '</p>' +
+      '<p class="mist-row right-row-text"><span class="mist-mark">✅</span>' + esc(m.right) + '</p>' +
       '</article>').join('') + '</div>');
   }
   if (!out.length) out.push('<div class="empty">🔢 没有找到「' + esc(q) + '」，换个词试试～</div>');
@@ -598,8 +587,7 @@ document.addEventListener('click', e => {
   if (!el) return;
   const act = el.dataset.act;
   try {
-    if (act === 'say') { e.preventDefault(); speak(el.dataset.t); }
-    else if (act === 'learn' || act === 'read') { e.preventDefault(); toggleMark(el.dataset.unit, el.dataset.id, act); }
+    if (act === 'learn' || act === 'read') { e.preventDefault(); toggleMark(el.dataset.unit, el.dataset.id, act); }
     else if (act === 'unit') { e.preventDefault(); selectView(el.dataset.id); }
     else if (act === 'kpane') { e.preventDefault(); setPane(el); }
     else if (act === 'allpane') { e.preventDefault(); setAllPanes(el.dataset.p); }

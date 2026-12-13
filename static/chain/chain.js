@@ -12,7 +12,7 @@
   const $ = (id) => document.getElementById(id);
   const els = {
     turn: $('chain-turn'), pool: $('chain-pool'), poolNote: $('chain-pool-note'),
-    currentWord: $('chain-current-word'), currentRead: $('chain-read-current'),
+    currentWord: $('chain-current-word'),
     currentPinyin: $('chain-current-pinyin'), currentMeaning: $('chain-current-meaning'),
     next: $('chain-next'), form: $('chain-form'), input: $('chain-word'),
     feedback: $('chain-feedback'), hints: $('chain-hints'), hintOptions: $('chain-hint-options'),
@@ -69,10 +69,6 @@
   const escapeHtml = (value) => value.replace(/[&<>"']/g, (ch) => (
     {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
 
-  function speak(text) {
-    if (window.SpeechKit) window.SpeechKit.speak(text, { rate: 0.85 });
-  }
-
   function renderModeChrome() {
     const duel = isDuel();
     els.soloScore.hidden = duel;
@@ -128,7 +124,6 @@
 
     const head = last.word.slice(0, -1), tailChar = last.word.slice(-1);
     els.currentWord.innerHTML = `${escapeHtml(head)}<span class="tail">${escapeHtml(tailChar)}</span>`;
-    els.currentRead.dataset.say = last.word;
     els.currentPinyin.textContent = last.pinyin || '';
     els.currentMeaning.textContent = last.meaning || '暂无释义，可以在查词词典里看看。';
     els.next.textContent = playing ? state.next_char : '—';
@@ -169,10 +164,10 @@
       const otherSide = item.by === 'partner' || item.by === 'p2';
       const li = document.createElement('li');
       li.className = 'trail-entry' + (index === 0 ? ' latest' : '');
-      // 已公开词条的成语点文字跳词典详情（新标签，不影响对局）；未公开的仅朗读。
+      // 仅公开词条链接到词典详情，新标签页打开以保留当前对局。
       const wordEl = item.public
         ? `<a class="trail-word" href="/dictionary/${escapeHtml(item.entry_id)}/" target="_blank" rel="noopener noreferrer" title="查看词典详情">${escapeHtml(head2)}<span class="tail">${escapeHtml(tail2)}</span></a>`
-        : `<button class="trail-word" type="button" data-say="${escapeHtml(item.word)}" aria-label="朗读 ${escapeHtml(item.word)}">${escapeHtml(head2)}<span class="tail">${escapeHtml(tail2)}</span></button>`;
+        : `<span class="trail-word">${escapeHtml(head2)}<span class="tail">${escapeHtml(tail2)}</span></span>`;
       li.innerHTML = `<div class="entry-top"><span class="${otherSide ? 'entry-partner' : 'entry-player'}">${who}</span><span>${escapeHtml(item.pinyin || '')}</span></div>` +
         wordEl +
         `<p class="trail-meaning">${escapeHtml(item.meaning || '')}</p>`;
@@ -201,7 +196,6 @@
         ? `接上了！${playerName(state.turn === 'p1' ? 'p2' : 'p1')} +10 分。轮到${playerName(state.turn)}出词。`
         : `接上了！${gained > 0 ? '+' + gained + ' 分。' : ''}轮到小龙想一想……`, 'success');
       render();
-      speak(state.chain[state.chain.length - 1].word);
       els.input.focus();
     });
   });
@@ -220,7 +214,7 @@
       els.hintOptions.innerHTML = (data.hint || []).map((item) => {
         const dictLink = item.public
           ? `<a class="hint-dict" href="/dictionary/${escapeHtml(item.entry_id)}/" target="_blank" rel="noopener noreferrer">词典 ↗</a>` : '';
-        return `<div class="hint-choice"><button class="hint-word" type="button" data-say="${escapeHtml(item.word)}" aria-label="朗读 ${escapeHtml(item.word)}"><strong>${escapeHtml(item.word)}</strong></button>${dictLink}` +
+        return `<div class="hint-choice"><strong class="hint-word">${escapeHtml(item.word)}</strong>${dictLink}` +
         `<span class="hint-pinyin">${escapeHtml(item.pinyin || '')}</span>` +
         `<span class="hint-meaning">${escapeHtml(item.meaning || '暂无释义')}</span>` +
         `<button class="hint-fill" type="button" data-fill="${escapeHtml(item.word)}">填入输入框</button></div>`;
@@ -231,7 +225,6 @@
       els.hintOptions.querySelectorAll('[data-fill]').forEach((button) => button.addEventListener('click', () => {
         els.input.value = button.dataset.fill;
         els.input.focus();
-        speak(button.dataset.fill);
       }));
       render();
     });

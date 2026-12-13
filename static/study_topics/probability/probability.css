@@ -25,8 +25,6 @@
 .kcard.learned { background: #f4fcf7; }
 .khead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-right: 40px; }
 .ktitle { font-size: 21px; font-weight: 900; }
-.khead-gap { flex: 1; }
-.kcard .say { width: 32px; height: 32px; }
 .learn-btn {
   position: absolute; top: 12px; right: 12px;
   width: 36px; height: 36px; border-radius: 50%;
@@ -52,26 +50,21 @@
 }
 .klist { list-style: none; display: grid; gap: 5px; }
 .kli {
-  display: block; width: 100%; text-align: left;
-  border: none; background: none; padding: 2px 0;
+  padding: 2px 0;
   font-size: 14.5px; line-height: 1.7; color: #4a4f63; font-weight: 600;
 }
-.kli:hover { color: #2b5f8f; }
 .klist.mis .kli { color: #7a5327; }
 
 /* ---------- 想一想 ---------- */
 .mex { display: grid; gap: 6px; }
 .mex-q, .mex-steps, .mex-a {
-  display: block; width: 100%; text-align: left; border: none;
+  margin: 0;
   padding: 8px 12px; border-radius: 12px;
   font-size: 14.5px; line-height: 1.7; font-weight: 600;
 }
 .mex-q { background: #e8f4fb; color: #1d6f8f; }
 .mex-steps { background: #f8f9fc; color: #5a5570; }
 .mex-a { background: #e9f9f0; color: #187749; font-weight: 800; }
-.mex-q:hover { background: #d9ecf7; }
-.mex-a:hover { background: #d6f3e2; }
-.mex-steps:hover { background: #eef0f7; }
 
 .krecite {
   margin-top: 12px; background: #eaf2fd; border-radius: 12px;
@@ -90,10 +83,8 @@
 .frows { display: grid; gap: 6px; margin-top: 10px; }
 .frow {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  border: 1.5px solid var(--line); background: #fafbfe;
-  border-radius: 10px; padding: 7px 12px; text-align: left;
+  padding: 7px 0; border-bottom: 1px solid var(--line);
 }
-.frow:active { transform: scale(.98); }
 .frow b { font-size: 15px; font-weight: 900; color: #2b5f8f; }
 .frow span { font-size: 15px; font-weight: 700; color: #4a4f63; font-variant-numeric: tabular-nums; }
 .pnote {
@@ -188,7 +179,7 @@
 @media print {
   .study-course .study-page { background: #fff; font-size: 13px; }
   #app > header, .sidebar, .toolbar, .textbook-banner, .skip-link,
-  .say, .learn-btn, .goal-tags { display: none !important; }
+  .learn-btn, .goal-tags { display: none !important; }
   .study-shell { display: block; padding: 0; }
   .study-content { padding: 0; }
   .unit-head { border: 1px solid #ccc; box-shadow: none; }

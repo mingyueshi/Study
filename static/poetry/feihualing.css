@@ -92,9 +92,6 @@
 .fh-history-meta .is-learning { background: #f6ebd6; color: #8c6940; }
 .fh-history-meta a { color: #56795b; font-size: 12px; }
 .fh-history-meta a:hover { text-decoration: underline; }
-/* 诗句点读：书笺小药丸，慢速念诗。 */
-.fh-read { padding: 2px 9px; border: 1px solid #d8c9a7; border-radius: 999px; background: #faf5e8; color: #715c3d; font-size: 12px; cursor: pointer; transition: background .14s ease, border-color .14s ease; }
-.fh-read:hover { border-color: #c3ad82; background: #f3ead4; }
 /* 新收的诗句轻轻亮一下，把目光引到诗单最新一页。 */
 .fh-history-item.is-new { animation: fh-new-item 1.6s ease; }
 @keyframes fh-new-item { 0% { background: #fdf3d9; } 100% { background: transparent; } }

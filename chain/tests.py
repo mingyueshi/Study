@@ -332,6 +332,12 @@ class ChainPlayTests(TestCase):
         response = self.client.get('/chain/')
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'chain-state')
+        self.assertContains(response, 'id="chain-current-word"')
+        self.assertContains(response, 'id="chain-current-pinyin"')
+        self.assertNotContains(response, 'data-say=')
+        self.assertNotContains(response, '听读音')
+        self.assertNotContains(response, 'speech.js')
+        self.assertNotContains(response, 'tts.js')
 
     def test_start_round_comes_from_pool(self):
         state = self.state()

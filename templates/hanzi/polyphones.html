@@ -1,11 +1,9 @@
 {% extends 'base.html' %}{% load static %}
 {% block title %}多音字 · 乐学堂{% endblock %}
 {% block content %}
-<link rel="stylesheet" href="{% static 'hanzi/polyphones.css' %}?v=2">
-<script src="{% static 'speech.js' %}" defer></script>
-<script src="{% static 'tts.js' %}" defer></script>
+<link rel="stylesheet" href="{% static 'hanzi/polyphones.css' %}?v=3">
 <script src="{% static 'topic-attempts.js' %}?v=2" defer></script>
-<script src="{% static 'hanzi/polyphones.js' %}?v=4" defer></script>
+<script src="{% static 'hanzi/polyphones.js' %}?v=5" defer></script>
 <div class="poly-page" data-poly-page>
   <header class="poly-hero">
     <div>
@@ -20,8 +18,8 @@
     <div class="poly-demo">
       <span class="poly-demo-char" aria-hidden="true">乐</span>
       <div class="poly-demo-words">
-        <button type="button" data-say="快乐" data-rate="0.8" aria-label="朗读快乐"><b>快乐</b><span>lè</span><span aria-hidden="true">🔊</span></button>
-        <button type="button" data-say="音乐" data-rate="0.8" aria-label="朗读音乐"><b>音乐</b><span>yuè</span><span aria-hidden="true">🔊</span></button>
+        <div><b>快乐</b><span>lè</span></div>
+        <div><b>音乐</b><span>yuè</span></div>
       </div>
     </div>
   </header>
@@ -52,7 +50,7 @@
         </div>
         <div data-poly-question>{% include 'hanzi/polyphone_practice.html' %}</div>
         <p class="poly-status" role="status" data-poly-practice-status></p>
-        <noscript><p class="poly-hint">开启 JavaScript 后可以答题和听读，仍可点击目录里的字查看组词。</p></noscript>
+        <noscript><p class="poly-hint">开启 JavaScript 后可以答题。你也可以点击目录里的字查看组词。</p></noscript>
       </section>
     </div>
 

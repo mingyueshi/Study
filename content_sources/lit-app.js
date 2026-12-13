@@ -1,7 +1,7 @@
 /* ============================================================
    乐学堂 · 文学常识 —— 界面逻辑
    文学苑切换 / 知识点卡（要点·想一想·易错·口诀）/ 文学速查 / 文学小诊所
-   搜索 / 点读 / 已掌握标记 / 打印
+   搜索 / 已掌握标记 / 打印
    ============================================================ */
 'use strict';
 
@@ -39,19 +39,9 @@ function lunitById(id) { return LUNIT_BY_ID[id]; }
 function pointKey(u, p) { return u.id + '-' + p.id; }
 function totalLearned() { return LIT.units.reduce((n, u) => n + u.points.filter(p => lkState.learned[pointKey(u, p)]).length, 0); }
 
-/* ---------- 朗读 ---------- */
-function speak(text) {
-  if (!window.SpeechKit) return;
-  SpeechKit.speak(String(text), { rate: 0.85 });
-}
-
 /* ---------- 工具 ---------- */
 function esc(s) {
   return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-}
-
-function sayBtn(text) {
-  return '<button class="say" data-act="say" data-t="' + esc(text) + '" title="朗读" aria-label="朗读">🔊</button>';
 }
 
 /* ---------- 侧栏目录 ---------- */
@@ -104,7 +94,6 @@ function pointCard(u, p) {
   parts.push('<article id="lesson-' + esc(p.id) + '" tabindex="-1" class="kcard' +
     (learned ? ' learned' : '') + '" style="--c:' + u.color + '">');
   parts.push('<div class="khead"><h3 class="ktitle">' + esc(p.title) + '</h3>' +
-    '<span class="khead-gap"></span>' + sayBtn(p.title + '。' + p.overview) +
     '<button class="learn-btn' + (learned ? ' on' : '') + '" data-act="learn" data-unit="' + u.id + '" data-id="' + esc(p.id) + '" title="标记已掌握" aria-pressed="' + learned + '" aria-label="已掌握 ' + esc(p.title) + '">' + (learned ? '✓' : '') + '</button></div>');
   parts.push('<p class="k-overview">' + esc(p.overview) + '</p>');
   if (p.fig && window.LitFigures) parts.push(LitFigures.figHTML(p.fig));
@@ -112,18 +101,18 @@ function pointCard(u, p) {
 
   if (p.items && p.items.length) {
     parts.push(msec('纲', '<ul class="klist">' + p.items.map(m =>
-      '<li><button class="kli" data-act="say" data-t="' + esc(m) + '">' + esc(m) + '</button></li>').join('') + '</ul>'));
+      '<li class="kli">' + esc(m) + '</li>').join('') + '</ul>'));
   }
   if (p.example) {
     parts.push(msec('想', '<div class="mex">' +
-      '<button class="mex-q" data-act="say" data-t="' + esc(p.example.q) + '">📌 ' + esc(p.example.q) + '</button>' +
-      '<button class="mex-steps" data-act="say" data-t="' + esc(p.example.steps) + '">' + esc(p.example.steps) + '</button>' +
-      '<button class="mex-a" data-act="say" data-t="' + esc(p.example.a) + '">✅ ' + esc(p.example.a) + '</button>' +
+      '<p class="mex-q">📌 ' + esc(p.example.q) + '</p>' +
+      '<p class="mex-steps">' + esc(p.example.steps) + '</p>' +
+      '<p class="mex-a">✅ ' + esc(p.example.a) + '</p>' +
       '</div>'));
   }
   if (p.mistakes && p.mistakes.length) {
     parts.push(msec('错', '<ul class="klist mis">' + p.mistakes.map(m =>
-      '<li><button class="kli" data-act="say" data-t="' + esc(m) + '">⚠️ ' + esc(m) + '</button></li>').join('') + '</ul>'));
+      '<li class="kli">⚠️ ' + esc(m) + '</li>').join('') + '</ul>'));
   }
   if (p.recall) {
     parts.push('<div class="krecite">💡 口诀：' + esc(p.recall) + '</div>');
@@ -163,8 +152,7 @@ function sourceLink(title, url) {
 function authorCard(a) {
   return '<article class="lit-author-card" id="author-' + a.id + '" tabindex="-1">' +
     '<div class="lit-author-heading"><span class="lit-monogram" aria-hidden="true">' + esc(a.name[0]) + '</span>' +
-    '<div><p class="lit-eyebrow">' + esc(a.group) + '</p><h2>' + esc(a.name) + '</h2></div>' +
-    sayBtn(a.name + '。' + a.era + '。代表作：' + a.works.join('、') + '。' + a.funFact) + '</div>' +
+    '<div><p class="lit-eyebrow">' + esc(a.group) + '</p><h2>' + esc(a.name) + '</h2></div></div>' +
     '<p class="lit-author-era"><b>年代</b> ' + esc(a.era) + '</p>' +
     '<div class="lit-author-works"><h3>代表作</h3><ul>' + a.works.map(w => '<li>' + esc(w) + '</li>').join('') + '</ul></div>' +
     '<p class="lit-fun-fact"><b>💡 一句趣闻</b>' + esc(a.funFact) + '</p>' +
@@ -202,8 +190,7 @@ function relationshipNode(book, branch, id, label) {
 function characterDetail(book, c) {
   const links = book.branches.flatMap(branch => branch.links).filter(link => link.from === c.id || link.to === c.id);
   return '<article class="lit-character-card" tabindex="-1" id="character-' + book.id + '-' + c.id + '">' +
-    '<div class="lit-character-heading"><div><p class="lit-eyebrow">' + esc(book.title) + ' · 人物档案</p><h2>' + esc(c.name) + '</h2></div>' +
-    sayBtn(c.name + '。' + c.role + '。' + c.episode.title + '。' + c.episode.summary) + '</div><p>' + esc(c.role) + '</p>' +
+    '<div class="lit-character-heading"><div><p class="lit-eyebrow">' + esc(book.title) + ' · 人物档案</p><h2>' + esc(c.name) + '</h2></div></div><p>' + esc(c.role) + '</p>' +
     '<ul class="lit-person-relations">' + links.map(link => {
       const from = book.characters.find(c => c.id === link.from).name;
       const to = book.characters.find(c => c.id === link.to).name;
@@ -236,9 +223,9 @@ function renderRelationships() {
 /* ---------- 文学速查 ---------- */
 function factCard(f) {
   return '<article class="formula-card" style="--c:#b5893a">' +
-    '<div class="phead"><h3>' + esc(f.title) + '</h3>' + sayBtn(f.title) + '</div>' +
+    '<div class="phead"><h3>' + esc(f.title) + '</h3></div>' +
     '<div class="frows">' + f.items.map(it =>
-      '<button class="frow" data-act="say" data-t="' + esc(it[0] + '，' + it[1]) + '"><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></button>').join('') + '</div>' +
+      '<div class="frow"><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></div>').join('') + '</div>' +
     '<p class="pnote">' + esc(f.note) + '</p></article>';
 }
 
@@ -253,8 +240,8 @@ function renderFacts() {
 function mistakeCard(m) {
   return '<article class="mistake-card">' +
     '<span class="unit-tag">' + esc(m.unit) + '</span>' +
-    '<button class="mist-row wrong-row-text" data-act="say" data-t="' + esc(m.wrong) + '"><span class="mist-mark">❌</span>' + esc(m.wrong) + '</button>' +
-    '<button class="mist-row right-row-text" data-act="say" data-t="' + esc(m.right) + '"><span class="mist-mark">✅</span>' + esc(m.right) + '</button>' +
+    '<p class="mist-row wrong-row-text"><span class="mist-mark">❌</span>' + esc(m.wrong) + '</p>' +
+    '<p class="mist-row right-row-text"><span class="mist-mark">✅</span>' + esc(m.right) + '</p>' +
     '</article>';
 }
 
@@ -301,7 +288,7 @@ function searchResults(q) {
     out.push('<div class="search-head">🏆 匹配的速查条目</div>' + factHits.map(f =>
       '<article class="formula-card" style="--c:#b5893a"><div class="phead"><h3>' + esc(f.title) + '</h3></div>' +
       '<div class="frows">' + f.items.map(it =>
-        '<button class="frow" data-act="say" data-t="' + esc(it[0] + '，' + it[1]) + '"><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></button>').join('') + '</div></article>').join(''));
+        '<div class="frow"><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></div>').join('') + '</div></article>').join(''));
   }
   if (mistakeHits.length) {
     out.push('<div class="search-head">🩺 匹配的易错点</div><div class="wgrid">' + mistakeHits.map(mistakeCard).join('') + '</div>');
@@ -416,8 +403,7 @@ document.addEventListener('click', e => {
   }
   const act = el.dataset.act;
   try {
-    if (act === 'say') { e.preventDefault(); speak(el.dataset.t); }
-    else if (act === 'learn') { e.preventDefault(); toggleLearn(el.dataset.unit, el.dataset.id); }
+    if (act === 'learn') { e.preventDefault(); toggleLearn(el.dataset.unit, el.dataset.id); }
     else if (act === 'unit') { e.preventDefault(); selectView(el.dataset.id); }
     else if (act === 'lesson' && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
       e.preventDefault();

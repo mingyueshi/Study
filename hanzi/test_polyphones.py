@@ -109,7 +109,11 @@ class PolyphonePageTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "poly-reading-pinyin")
         self.assertContains(response, "yuè")
-        self.assertContains(response, 'data-say="音乐"')
+        self.assertContains(response, '<b>音乐</b><span>yuè</span>')
+        self.assertContains(response, '<b>快乐</b><span>lè</span>')
+        self.assertNotContains(response, 'data-say=')
+        self.assertNotContains(response, 'speech.js')
+        self.assertNotContains(response, 'tts.js')
 
     def test_unknown_char_falls_back(self):
         response = self.client.get("/hanzi/polyphones/?char=zz")
@@ -124,6 +128,8 @@ class PolyphonePageTests(TestCase):
     def test_fragments_reuse_the_page_sections(self):
         detail = self.client.get("/hanzi/polyphones/", {"part": "detail", "char": "行"})
         self.assertContains(detail, "看字源故事")
+        self.assertContains(detail, 'href="/dictionary/?q=')
+        self.assertNotContains(detail, "data-say=")
         self.assertNotContains(detail, "poly-chip")
 
         for mode in ("", "more"):
@@ -132,6 +138,8 @@ class PolyphonePageTests(TestCase):
             word = first.context["round"]["word"]
             next_question = self.client.get("/hanzi/polyphones/", {**params, "avoid": word})
             self.assertContains(next_question, "data-poly-option")
+            self.assertContains(next_question, "data-poly-feedback")
+            self.assertNotContains(next_question, "data-say=")
             self.assertNotContains(next_question, "poly-chip")
             self.assertNotEqual(next_question.context["round"]["word"], word)
 

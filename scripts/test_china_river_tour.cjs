@@ -85,16 +85,17 @@ test('减少动效、后台或离屏不能播放，但可逐站阅读，恢复�
   assert.equal(frames.size, 0);
 });
 
-
-test('到站配音时等待，朗读结束后继续停站计时，途中暂停仍可用', () => {
-  const route = Tour.buildRoute([[point(100, 30), point(101, 30)]], stops([[100, 30], [101, 30]]), [1]);
-  const frames = new Map(); let id = 0, reading = true, time = 0;
-  const tour = Tour.createTour({ route, holdSeconds: 1, travelSeconds: 2,
-    request: fn => { frames.set(++id, fn); return id; }, cancel: key => frames.delete(key), canPlay: () => true,
-    moved() {}, changed() {}, holdWhile: () => reading,
-  });
-  function advance(n) { for (let i = 0; i < n && frames.size; i++) { const [key, fn] = frames.entries().next().value; frames.delete(key); fn(time); time += 100; } }
-  tour.play(); advance(30); assert.equal(tour.snapshot().distance, 0); assert.equal(tour.snapshot().remaining, 1);
-  reading = false; advance(20); assert.ok(tour.snapshot().distance > 0);
-  tour.pause(); assert.equal(frames.size, 0); tour.dispose();
+test('停站留出观察时间，暂停后从剩余时间继续，再沿路线前进', () => {
+  const { tour, frames, advance } = setup();
+  tour.play(); advance(6);
+  const remaining = tour.snapshot().remaining;
+  assert.ok(remaining > 0 && remaining < 1);
+  assert.equal(tour.snapshot().distance, 0);
+  tour.pause();
+  assert.equal(frames.size, 0);
+  tour.play(); advance(1);
+  assert.equal(tour.snapshot().remaining, remaining);
+  advance(8);
+  assert.ok(tour.snapshot().distance > 0);
+  tour.dispose();
 });

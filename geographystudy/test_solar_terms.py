@@ -50,6 +50,8 @@ class SolarTermsTests(TestCase):
         url = reverse('solar-terms')
         response = self.client.get(url)
         self.assertContains(response, '<blockquote>current simplified 次段</blockquote>')
+        self.assertNotContains(response, 'data-read=')
+        self.assertNotContains(response, 'speech.js')
         self.assertNotContains(response, 'previous simplified 次段')
         self.assertNotContains(response, 'current raw 次段')
         self.assertContains(response, f'href="{reverse("poetry-detail", args=[poem.pk])}?solar_term=yushui"')
