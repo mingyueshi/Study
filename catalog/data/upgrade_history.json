@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "38f0e9b7f5c077446559b2b0cc4a3605d0bfcd1c",
+      "date": "2026-12-14",
+      "title": "升级伟大工程、科学实验室、物质实验室与微生物专题的亲子互动"
+    },
+    {
       "revision": "5a130420fcc9d81256735870a1c916c9afdcba13",
       "date": "2026-12-13",
       "title": "清理中文朗读与自动播报，保留英语发音和跟读"
