@@ -1,0 +1,107 @@
+<defs>
+  <linearGradient id="gw-sky" x2="0" y2="1">
+    <stop stop-color="#a9dbe3"/><stop offset=".54" stop-color="#fff1c8"/><stop offset="1" stop-color="#e6e9c5"/>
+  </linearGradient>
+  <linearGradient id="gw-slope" x2=".3" y2="1">
+    <stop stop-color="#97bb70"/><stop offset=".65" stop-color="#528765"/><stop offset="1" stop-color="#286560"/>
+  </linearGradient>
+  <linearGradient id="gw-valley" x2=".1" y2="1">
+    <stop stop-color="#376e60"/><stop offset=".65" stop-color="#83a86a"/><stop offset="1" stop-color="#c4ba79"/>
+  </linearGradient>
+  <pattern id="gw-stone-texture" width="26" height="12" patternUnits="userSpaceOnUse">
+    <rect width="26" height="12" fill="#968578"/>
+    <path d="M0 0H26M0 6H26M6 0V6M19 6V12" fill="none" stroke="#655c54" stroke-width="1.4"/>
+  </pattern>
+  <pattern id="gw-earth-texture" width="32" height="10" patternUnits="userSpaceOnUse">
+    <rect width="32" height="10" fill="#d99553"/>
+    <path d="M0 1Q8 0 16 1T32 1" fill="none" stroke="#a26134" stroke-width="2"/>
+  </pattern>
+  <pattern id="gw-stone-close" width="92" height="52" patternUnits="userSpaceOnUse">
+    <rect width="92" height="52" fill="#554e45"/>
+    <path d="M1 1H45V24H0ZM48 1H91V24H47ZM24 27H68V50H23ZM0 27H20V50H0ZM71 27H92V50H71Z" fill="#b5a185"/>
+    <path d="M48 4H91V24H47ZM24 30H68V50H23Z" fill="#928372"/>
+    <path d="M0 3H44M49 3H90M25 29H67M0 29H20M72 29H92" stroke="#dfcaa7" stroke-width="3"/>
+    <path d="M8 12h8m10 6h5m36-7h12M39 43h13" stroke="#70695e" stroke-linecap="round" stroke-width="3" opacity=".55"/>
+  </pattern>
+  <pattern id="gw-earth-close" width="120" height="46" patternUnits="userSpaceOnUse">
+    <rect width="120" height="46" fill="#da975d"/>
+    <path d="M0 7Q26 13 60 7T120 7V27Q90 22 60 27T0 27Z" fill="#e5af78"/>
+    <path d="M0 7Q26 13 60 7T120 7M0 27Q30 32 60 27T120 27" fill="none" stroke="#96572f" stroke-width="3"/>
+    <path d="M5 18l7-1m21 5h9m-4 15l14 1m23-20h3m7 19l7-1m0-23h9" stroke="#aa6d3b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M27 12h12m17 21l14-1m40 4h6" stroke="#f8cf93" stroke-width="3"/>
+  </pattern>
+  <g id="gw-pine">
+    <path fill="#324e40" d="M-2 0v-14h4V0Z"/>
+    <path fill="#1d5448" d="M0-47-9-26H-5L-14-15H-8L-17-5H17L8-15H14L5-26H9Z"/>
+    <path fill="#3d7551" d="M0-45-9-26H-5L-14-15H-8L-17-5-4-9Z"/>
+  </g>
+  <g id="gw-grove">
+    <use href="#gw-pine" transform="translate(17 -1) scale(.72)"/>
+    <use href="#gw-pine"/><use href="#gw-pine" transform="translate(-17 5) scale(.55)"/>
+  </g>
+  <g id="gw-tower" stroke="none">
+    <path fill="#474941" opacity=".45" d="M-28 1 6-13 53-3 29 9Z"/>
+    <path fill="url(#gw-stone-texture)" d="M-31 0-25-57H21L28 0Z"/>
+    <path d="M14-55H28L34-7 21 0Z" fill="#585347"/>
+    <path d="M-30-35H17V-28H-30Z" fill="#c8b395"/>
+    <path fill="#decba8" d="M-32-52V-67H-24V-60H-17V-67H-9V-60H-2V-67H6V-60H13V-67H21V-52Z"/>
+    <path fill="#857769" d="M21-67 30-71V-56L21-52Z"/>
+    <path d="M-33-51H21L31-55" fill="none" stroke="#604c3a" stroke-width="3"/>
+    <path fill="#3e4038" d="M-22-37V-43A3 3 0 0 1-16-43V-37ZM-9-37V-43A3 3 0 0 1-3-43V-37ZM4-37V-43A3 3 0 0 1 10-43V-37ZM-13 0V-14A8 8 0 0 1 3-14V0Z"/>
+    <path fill="#403d32" d="M23-37V-46L26-48V-39Z"/>
+  </g>
+  <path id="gw-ridge-line" d="M102 150 148 127 218 132 261 109 299 103 356 65 408 72 468 100 499 103 550 143 601 119 641 125 688 142"/>
+  <path id="gw-valley-line" d="M102 150 163 179 211 189 255 222 334 245 369 266 418 267 454 246 501 236 573 180 626 168 688 142"/>
+  <path id="gw-ends" d="M-16 214 42 170 102 150M688 142 749 101 812 95"/>
+</defs>
+<rect width="800" height="320" fill="url(#gw-sky)"/>
+<circle cx="582" cy="56" r="36" fill="#fff3bd"/>
+<path d="M0 55H40Q65 29 99 48Q137 29 166 51H220L150 57H0ZM411 36H469Q486 19 509 33L584 36ZM573 69H654Q692 41 715 65H800V71Z" fill="#fff9dc" opacity=".76"/>
+<path d="M0 88 68 57 113 87 161 63 178 71 251 38 318 81 389 47 420 57 465 44 511 69 545 62 612 91 687 43 724 58 800 34V257H0Z" fill="#96bfb1"/>
+<path d="M0 115 59 79 102 91 148 81 199 108 271 80 295 97 362 63 390 87 445 76 513 110 580 80 601 87 648 67 737 100 800 59V245H0Z" fill="#6d9b88"/>
+<path d="M0 189 102 149 156 127 219 129 261 107 304 100 356 62 412 72 460 94 502 104 550 140 600 117 638 122 689 139 800 85V320H0Z" fill="url(#gw-slope)"/>
+<path d="M358 66 306 171 253 198 375 233 422 181 388 110 435 160 504 177 460 102 409 76Z" fill="#4a8766"/>
+<path d="M109 148 209 145 270 165 289 184 356 195 384 225 413 206 493 187 545 158 630 137 694 141V320H105Z" fill="url(#gw-valley)"/>
+<path d="M378 320Q466 294 390 268T392 222Q374 245 414 257T505 320" fill="#edd098"/>
+<use href="#gw-grove" transform="translate(290 175) scale(.45)"/><use href="#gw-grove" transform="translate(458 204) scale(.54)"/>
+<path d="M0 199 95 143 167 177 222 184 259 221 329 238 375 269 318 320H0Z" fill="url(#gw-slope)"/>
+<path d="M800 81 686 131 625 160 570 175 502 232 447 244 412 273 534 320H800Z" fill="url(#gw-slope)"/>
+<path d="M0 280 52 253 93 182 123 167 181 227 241 252 123 242 39 303ZM800 126 704 172 660 232 589 238 513 285 682 239 772 197Z" fill="#477f5f" opacity=".76"/>
+<g id="gw-wall" fill="none" stroke="url(#gw-stone-texture)" stroke-linejoin="round">
+  <g id="gw-ridge" class="works-shift">
+    <use href="#gw-ridge-line" stroke="#534e3e" stroke-width="24"/>
+    <use href="#gw-ridge-line" stroke-width="21"/>
+    <use href="#gw-ridge-line" stroke="#e9cd99" transform="translate(0 -10)" stroke-width="9"/>
+    <use href="#gw-ridge-line" stroke="#8e795b" transform="translate(0 -9)" stroke-dasharray="8 6" stroke-width="5"/>
+    <use href="#gw-tower" transform="translate(217 143) scale(.64)"/>
+    <use href="#gw-tower" transform="translate(359 77) scale(.67)"/>
+    <use href="#gw-tower" transform="translate(549 155) scale(.62)"/>
+  </g>
+  <g id="gw-straight" opacity="0" class="works-shift">
+    <use href="#gw-valley-line" stroke="#534e3e" stroke-width="30"/>
+    <use href="#gw-valley-line" stroke-width="27"/>
+    <use href="#gw-valley-line" stroke="#efd39e" transform="translate(0 -13)" stroke-width="10"/>
+    <use href="#gw-valley-line" stroke="#907b5d" transform="translate(0 -13)" stroke-dasharray="10 6" stroke-width="6"/>
+    <use href="#gw-tower" transform="translate(395 281) scale(1.08)"/>
+    <path d="M110 138 687 130" stroke="#fff2c9" stroke-width="9"/>
+    <path d="M110 138 687 130" stroke="#bf3f28" stroke-width="6" stroke-dasharray="15 10"/>
+    <path d="M394 141V199M384 151 394 141 404 151M384 189 394 199 404 189" stroke="#fff6d8" stroke-width="5"/>
+  </g>
+  <use href="#gw-ends" stroke="#534e3e" stroke-width="36"/>
+  <use href="#gw-ends" stroke-width="33"/>
+  <use href="#gw-ends" stroke="#f0d6a7" stroke-width="13" transform="translate(0 -15)"/>
+  <use href="#gw-ends" stroke="#826d50" stroke-dasharray="11 6" stroke-width="7" transform="translate(0 -14)"/>
+</g>
+<use href="#gw-tower" transform="translate(102 167) scale(1.2)"/>
+<use href="#gw-tower" transform="translate(688 156) scale(1.13)"/>
+<path d="M0 255Q149 217 304 320H0ZM800 243Q690 217 562 320H800Z" fill="#256653"/>
+<use href="#gw-grove" transform="translate(65 279) scale(1.75)"/><use href="#gw-grove" transform="translate(178 304) scale(1.5)"/>
+<use href="#gw-grove" transform="translate(574 301) scale(1.06)"/><use href="#gw-grove" transform="translate(749 260) scale(1.85)"/>
+<path d="M0 282Q139 249 263 320H0ZM800 260Q691 268 609 320H800Z" fill="#164c44"/>
+<g id="gw-lens" class="works-shift" opacity="0">
+  <path d="M44 174 181 209" stroke="#fff5d6" stroke-width="5"/>
+  <circle cx="44" cy="174" r="13" fill="none" stroke="#fff5d6" stroke-width="5"/>
+  <circle cx="229" cy="194" r="104" fill="url(#gw-stone-close)" stroke="#2c473c" stroke-width="16"/>
+  <circle id="gw-earth" cx="229" cy="194" r="104" fill="url(#gw-earth-close)" opacity="0"/>
+  <circle cx="229" cy="194" r="104" fill="none" stroke="#fff5d6" stroke-width="9"/>
+</g>

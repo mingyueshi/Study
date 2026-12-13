@@ -1,0 +1,125 @@
+<defs>
+  <linearGradient id="djy-land" x2=".3" y2="1">
+    <stop stop-color="#a9cb89"/><stop offset="1" stop-color="#e8dd92"/>
+  </linearGradient>
+  <linearGradient id="djy-water">
+    <stop stop-color="#287d9e"/><stop offset=".6" stop-color="#39abb7"/><stop offset="1" stop-color="#4ebac1"/>
+  </linearGradient>
+  <pattern id="djy-fields" width="88" height="80" patternUnits="userSpaceOnUse" patternTransform="rotate(-13)">
+    <rect width="88" height="80" fill="#f3de8f"/>
+    <path d="M2 2H85V47H2Z" fill="#8eb95f"/>
+    <path d="M2 51H47V78H2Z" fill="#b6c968"/>
+    <path d="M50 51H85V78H50Z" fill="#dfae4a"/>
+    <path d="M6 15H83M6 25H83M6 35H83M10 57V75M21 57V75M32 57V75" stroke="#557d3d" stroke-width="2" opacity=".4"/>
+  </pattern>
+  <g id="djy-grove">
+    <g fill="#477956">
+      <circle cx="-9" cy="2" r="13"/><circle cx="15" cy="-1" r="12"/><circle cy="-7" r="13"/>
+    </g>
+    <circle cx="-12" cy="-1" r="10" fill="#70a85f"/>
+    <circle cx="12" cy="-5" r="9" fill="#8db34e"/>
+    <circle cx="-2" cy="-11" r="9" fill="#629648"/>
+  </g>
+  <path id="djy-outer" d="M-12 158Q92 158 153 150C232 140 270 76 361 76S611 62 816 76"/>
+  <path id="djy-inner" d="M-12 158Q92 158 153 167C228 180 258 222 345 222S455 232 530 232"/>
+  <path id="djy-canal" d="M530 232Q626 210 690 230T824 203"/>
+  <path id="djy-channel" d="M347 222Q419 219 462 73"/>
+  <path id="djy-arrow" d="M-17 0H16M5-11L16 0 5 11" stroke="#e0ffff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path id="djy-sparkle" d="M0 0h25M19 10h18M44-4h12" stroke="#bdffff" opacity=".65" stroke-linecap="round" stroke-width="3" fill="none"/>
+</defs>
+<rect width="800" height="320" fill="url(#djy-land)"/>
+<path d="M0 0H320Q266 26 191 64T0 88ZM0 320V230Q104 201 193 264T370 320Z" fill="#82ad73"/>
+<path d="M0 0H234Q115 67 0 62ZM0 320V259Q59 220 176 320Z" fill="#648f62"/>
+<path d="M0 0H120L60 32 0 46ZM0 320V283L105 320Z" fill="#45735e"/>
+<path d="M667 112Q686 201 643 320H800V83Z" fill="url(#djy-fields)"/>
+<use href="#djy-grove" x="26" y="88"/><use href="#djy-grove" x="66" y="90"/>
+<use href="#djy-grove" x="207" y="42"/><use href="#djy-grove" x="242" y="22"/>
+<use href="#djy-grove" x="54" y="238"/><use href="#djy-grove" x="86" y="245"/>
+<use href="#djy-grove" x="158" y="292"/><use href="#djy-grove" x="322" y="298"/>
+<use href="#djy-grove" x="362" y="305"/>
+
+<g fill="none" stroke-linecap="round">
+  <g stroke="#d7bf8a" stroke-width="110">
+    <use href="#djy-outer"/><use href="#djy-inner"/>
+  </g>
+  <g stroke="#f8e4bb" stroke-width="102">
+    <use href="#djy-outer"/><use href="#djy-inner"/>
+  </g>
+  <use href="#djy-channel" stroke="#c0aa7c" stroke-width="49"/>
+  <use href="#djy-channel" stroke="#f2daab" stroke-width="40"/>
+  <use href="#djy-canal" stroke="#f9e6b5" stroke-width="42"/>
+  <g id="djy-rivers" stroke="url(#djy-water)" stroke-width="72">
+    <use href="#djy-outer"/><use href="#djy-inner"/>
+  </g>
+  <use href="#djy-canal" stroke="#42afbf" stroke-width="31"/>
+  <path d="M700 233L691 253L716 329M729 235L743 286L805 264M762 232L739 119" stroke="#4ba4ae" stroke-width="9"/>
+</g>
+<g stroke-linejoin="round">
+  <path d="M180 158Q206 154 246 130L231 150Q211 160 241 168L248 182Z" stroke="#8e704c" stroke-width="5" fill="#e7bd80"/>
+  <path d="M193 158L232 141M198 158L244 175" stroke="#fff0c3" stroke-width="4"/>
+  <path d="M375 172L431 193" stroke="#7e6443" stroke-width="18"/>
+  <path d="M375 170L431 191" stroke="#ebc88e" stroke-width="12" stroke-dasharray="10 3"/>
+  <path d="M546 208L575 164 599 171 616 196 595 207Z" fill="#527956"/>
+  <path d="M546 208L575 164 599 171 580 190Z" fill="#7ca257"/>
+  <path d="M539 255L588 241 627 274 594 303 561 294Z" fill="#4c7756"/>
+  <path d="M539 255L588 241 561 294Z" fill="#789c5d"/>
+</g>
+<use href="#djy-grove" x="269" y="156"/><use href="#djy-grove" x="495" y="156"/>
+<use href="#djy-grove" x="666" y="183"/><use href="#djy-grove" x="654" y="283"/>
+<g id="djy-overflow" class="works-shift" opacity="0">
+  <use href="#djy-channel" fill="none" stroke="#288baf" stroke-width="35" opacity=".85"/>
+  <use href="#djy-arrow" id="djy-overflow-arrow" transform="translate(432 145) rotate(-64)"/>
+  <g fill="#ffcd72" stroke="#ae7630" stroke-width="1.5">
+    <circle cx="391" cy="202" r="5"/><circle cx="417" cy="184" r="4"/>
+    <circle cx="414" cy="161" r="4"/><circle cx="447" cy="126" r="5"/>
+    <circle cx="440" cy="103" r="4"/><circle cx="469" cy="91" r="5"/>
+  </g>
+</g>
+<g id="djy-upstream">
+  <use href="#djy-arrow" x="73" y="158"/>
+  <use href="#djy-arrow" x="296" y="217" transform="rotate(15 296 217)"/>
+</g>
+<use href="#djy-arrow" x="306" y="86" transform="rotate(-20 306 86)"/>
+<use id="djy-field-arrow" href="#djy-arrow" x="506" y="231"/>
+<use id="djy-outer-arrow" href="#djy-arrow" x="703" y="69"/>
+<use href="#djy-sparkle" x="114" y="158"/><use href="#djy-sparkle" x="212" y="119"/>
+<use href="#djy-sparkle" x="351" y="65"/><use href="#djy-sparkle" x="507" y="68"/>
+<use href="#djy-sparkle" x="745" y="80"/><use href="#djy-sparkle" x="342" y="230"/>
+<use href="#djy-sparkle" transform="translate(176 180) rotate(16)"/>
+
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <g id="djy-common" opacity="0" class="works-shift">
+    <path d="M14 158Q92 158 153 167C228 180 258 222 345 222" stroke="#174f66" stroke-width="15"/>
+    <path d="M14 158Q92 158 153 167C228 180 258 222 345 222" stroke="#fff5ad" stroke-width="8"/>
+    <path d="M121 152L137 165 118 173M245 183L255 201 236 204" stroke="#fff5ad" stroke-width="6"/>
+  </g>
+  <g id="djy-field" opacity="0" class="works-shift">
+    <path d="M345 222Q433 226 530 232Q626 210 690 230L700 233L691 253 702 287" stroke="#215e66" stroke-width="15"/>
+    <path d="M345 222Q433 226 530 232Q626 210 690 230L700 233L691 253 702 287" stroke="#ffdf55" stroke-width="8"/>
+    <path d="M574 213L591 222 577 234M688 275L703 291 709 271" stroke="#ffdf55" stroke-width="7"/>
+  </g>
+  <g id="djy-spill" opacity="0" class="works-shift">
+    <path d="M345 222Q419 219 462 73Q630 62 782 74" stroke="#153e54" stroke-width="16"/>
+    <path d="M345 222Q419 219 462 73Q630 62 782 74" stroke="#ffa67d" stroke-width="9" stroke-dasharray="14 11"/>
+    <path d="M414 148L433 140 435 161M764 60L783 74 764 86" stroke="#ffa67d" stroke-width="8"/>
+  </g>
+  <g id="djy-blocked" opacity="0" class="works-shift">
+    <path d="M345 222Q369 221 387 207" stroke="#ffeb94" stroke-width="7"/>
+    <circle cx="387" cy="207" r="11" stroke="#913725" stroke-width="6" fill="#fff0cd"/>
+  </g>
+</g>
+<g text-anchor="middle" font-size="26" font-weight="700" fill="#244b40">
+  <g stroke="#47442b" stroke-width="3.5" fill="none">
+    <path d="M149 94L181 156M371 157L399 181M564 167L577 203"/>
+  </g>
+  <g fill="#fff9e6" stroke="#7d764f" stroke-width="2">
+    <rect x="90" y="54" width="102" height="42" rx="12"/>
+    <rect x="297" y="118" width="116" height="42" rx="12"/>
+    <rect x="522" y="125" width="114" height="42" rx="12"/>
+  </g>
+  <text x="141" y="84">鱼嘴</text><text x="355" y="148">飞沙堰</text><text x="579" y="155">宝瓶口</text>
+  <g stroke="#f9f8cf" stroke-width="7" paint-order="stroke">
+    <text x="229" y="277">内江</text><text x="640" y="35">外江</text>
+    <text x="752" y="172">农田</text>
+  </g>
+</g>

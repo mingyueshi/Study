@@ -1,0 +1,91 @@
+<defs>
+  <linearGradient id="zz-sky" x2="0" y2="1">
+    <stop stop-color="#9dd6df"/><stop offset=".64" stop-color="#fff5cf"/>
+  </linearGradient>
+  <linearGradient id="zz-river" x2=".15" y2="1">
+    <stop stop-color="#46c3c7"/><stop offset=".55" stop-color="#278da8"/><stop offset="1" stop-color="#176780"/>
+  </linearGradient>
+  <pattern id="zz-brick" width="66" height="24" patternUnits="userSpaceOnUse">
+    <rect width="66" height="24" fill="#dbbc8d"/>
+    <path d="M1 1H32V11H1ZM34 1H65V11H34Z" fill="#efdbb8"/>
+    <path d="M1 13H16V23H1ZM18 13H49V23H18ZM51 13H65V23H51Z" fill="#e9d3af"/>
+  </pattern>
+  <pattern id="zz-plug" width="38" height="18" patternUnits="userSpaceOnUse">
+    <rect width="38" height="18" fill="#b85434"/>
+    <path d="M0 1H38M0 10H38M7 1V10M26 10V19" fill="none" stroke="#e99d72" stroke-width="2"/>
+  </pattern>
+  <g id="zz-upright">
+    <rect x="-4" y="-23" width="8" height="24" fill="#eeddb5" stroke="#906c4b" stroke-width="1.5"/>
+    <path d="M-6-22H6L4-26H-4Z" fill="#ffe9bb" stroke="#906c4b" stroke-width="1.5"/>
+  </g>
+  <g id="zz-half">
+    <path fill="url(#zz-brick)" fill-rule="evenodd"
+          d="M0 126Q200 79 400 79V118Q257.5 118 115 240H0Z
+             M78 188C70 116 146 103 158 166Z M178 151C172 107 220 94 235 134Z"/>
+    <path d="M78 188C70 116 146 103 158 166ZM178 151C172 107 220 94 235 134Z"
+          fill="none" stroke="#896442" stroke-width="4"/>
+    <path d="M70 189C61 106 152 90 166 165M171 153C163 99 226 82 242 132"
+          fill="none" stroke="#fff0cd" stroke-width="6"/>
+    <path d="M77 187C71 121 143 98 158 166C142 117 86 127 85 185Z
+             M177 151C172 110 220 91 235 134C216 103 187 115 184 149Z" fill="#785638"/>
+    <path d="M95 239Q246 99 400 99V118Q257.5 118 115 240Z" fill="#f6e4be" stroke="#946c47" stroke-width="2"/>
+    <path d="M116 221L132 226M139 201L154 209M165 182L178 192M192 165L204 176
+             M220 149L230 162M247 135L256 150M276 123L282 139M305 113L311 130
+             M336 106L341 123M368 101L370 119M400 99V118" fill="none" stroke="#b08a5e" stroke-width="2"/>
+    <path d="M115 240Q257.5 118 400 118V131Q255 131 129 249Z" fill="#704f38"/>
+    <path d="M0 125Q200 78 400 78" stroke="#8b6749" stroke-width="10" fill="none"/>
+    <path d="M0 122Q200 75 400 75" stroke="#ffefc8" stroke-width="5" fill="none"/>
+    <path d="M0 111Q200 64 400 64" stroke="#886a4d" stroke-width="8" fill="none"/>
+    <path d="M0 109Q200 62 400 62" stroke="#ffe7bd" stroke-width="4" fill="none"/>
+    <use href="#zz-upright" x="28" y="119"/><use href="#zz-upright" x="80" y="108"/>
+    <use href="#zz-upright" x="132" y="99"/><use href="#zz-upright" x="184" y="92"/>
+    <use href="#zz-upright" x="236" y="86"/><use href="#zz-upright" x="288" y="82"/>
+    <use href="#zz-upright" x="340" y="79"/>
+    <path d="M0 210H112L123 229H137V261H0Z" fill="#9c8160" stroke="#7d5e43" stroke-width="3"/>
+    <path d="M0 228H123M0 244H137M94 210V228M62 228V244M93 244V261" stroke="#765941" stroke-width="2"/>
+    <path d="M0 179L33 197L44 215L69 239L80 270H0Z" fill="#717f54"/>
+    <path d="M0 162Q13 151 22 170Q45 165 52 189Q72 179 80 206L0 197Z" fill="#46865e"/>
+    <path d="M0 182Q26 164 38 186L10 192Z" fill="#a8bb64"/>
+  </g>
+  <path id="zz-blocks" d="M78 188C70 116 146 103 158 166ZM178 151C172 107 220 94 235 134Z"
+        fill="url(#zz-plug)" stroke="#8d3f25" stroke-width="3"/>
+  <path id="zz-ripple" d="M0 0h34m9 0h10m-37 7h18m-6 9h55m9 0h8" stroke="#d6fff0"
+        fill="none" stroke-width="3" stroke-linecap="round"/>
+</defs>
+<rect width="800" height="320" fill="url(#zz-sky)"/>
+<circle cx="635" cy="49" r="33" fill="#fff3bb"/>
+<g fill="#fffde8" opacity=".8">
+  <path d="M37 49Q50 32 76 38Q101 5 127 36Q155 28 172 49Z"/>
+  <path d="M516 45Q531 36 544 39Q558 20 577 37Q596 37 607 45Z"/>
+</g>
+<path d="M0 111Q78 32 142 81T282 119T413 111T563 128Q640 91 725 59T800 63V260H0Z" fill="#a4c8ac"/>
+<path d="M0 120Q110 111 177 134T329 162T565 147T800 99V244H0Z" fill="#6ea293"/>
+<path d="M0 149Q130 163 220 169T385 191Q473 187 555 169T800 128V250H0Z" fill="#407e71"/>
+<path d="M178 231Q253 199 318 208T456 206T651 215V248H150Z" fill="#c4c986"/>
+<path d="M267 35q7-4 13 3q2-8 11-8M300 21q7-4 12 2q4-6 11-6M684 39q6-4 10 2q3-7 10-7"
+      fill="none" stroke="#396465" stroke-width="2.5" stroke-linecap="round"/>
+<g data-river="" class="works-shift">
+  <rect y="230" width="800" height="210" fill="url(#zz-river)"/>
+  <path d="M0 231H800" stroke="#efffe6" stroke-width="4"/>
+  <use href="#zz-ripple" x="88" y="236"/><use href="#zz-ripple" x="201" y="239"/>
+  <use href="#zz-ripple" x="354" y="250"/><use href="#zz-ripple" x="480" y="235"/>
+  <use href="#zz-ripple" x="625" y="236"/><use href="#zz-ripple" x="233" y="282"/>
+  <use href="#zz-ripple" x="560" y="271"/><use href="#zz-ripple" x="344" y="332"/>
+  <use href="#zz-ripple" x="236" y="368"/><use href="#zz-ripple" x="459" y="374"/>
+</g>
+<use href="#zz-half"/><use href="#zz-half" transform="translate(800 0) scale(-1 1)"/>
+<use href="#zz-upright" x="400" y="78"/>
+<g data-blocks="" opacity="0" class="works-shift">
+  <use href="#zz-blocks"/><use href="#zz-blocks" transform="translate(800 0) scale(-1 1)"/>
+</g>
+<g transform="translate(443 57)">
+  <path d="M-6 6L-8 16M3 3L7 16" stroke="#253948" stroke-width="5"/>
+  <path d="M-10 7L-6-10Q1-17 7-9L10 8Z" fill="#d5502c"/>
+  <circle cy="-17" r="6.5" fill="#edb480"/>
+  <path d="M-7-15Q-10-28 4-24L8-20L0-20Z" fill="#332e34"/>
+  <path d="M4-6L11-4L22-9" stroke="#d5502c" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <circle cx="22" cy="-9" r="3" fill="#eaab71"/>
+</g>
+<path d="M0 265Q41 247 109 263T149 277H0ZM800 273Q765 255 685 270T649 289H800Z" fill="#437069"/>
+<use href="#zz-ripple" x="9" y="283"/><use href="#zz-ripple" x="383" y="294"/>
+<use href="#zz-ripple" x="660" y="299"/>

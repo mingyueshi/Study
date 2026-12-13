@@ -1,0 +1,73 @@
+.matter-phase {
+  container: mph / inline-size;
+  color: var(--ink); font-size: calc(16px * var(--reading-scale, 1)); line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+  margin: 16px 0; padding: 14px 0;
+  border-block: 1px solid var(--line); text-align: left;
+}
+.matter-phase p { margin: 8px 0 12px; }
+.matter-phase :is(.mph-title,.mph-row) {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+}
+.matter-phase .mph-title { justify-content: space-between; }
+.matter-phase .mph-title button { flex: 0 0 auto; }
+.matter-phase .mph-title strong { flex: 1 1 8em; font-size: 1.15em; color: var(--green-dark); }
+.matter-phase :is(.mph-board,.mph-controls) {
+  display: grid; grid-template-columns: minmax(0,1fr); gap: 10px;
+}
+.matter-phase .mph-board { align-items: center; gap: 14px; }
+.matter-phase .mph-controls { text-align: left; }
+.matter-phase :is(.mph-travel,.mph-twins) {
+  display: grid; align-items: start; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px;
+}
+.matter-phase .mph-travel { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
+.matter-phase .mph-arrow { display: grid; align-self: center; text-align: center; color: var(--green-dark); }
+.matter-phase .mph-arrow span { font-size: 2em; line-height: 1.2; }
+.matter-phase .mph-state { text-align: center; display: grid; gap: 6px; min-width: 0; }
+.matter-phase .mph-visual svg { display: block; width: 100%; height: auto; border-radius: 14px; max-width: 560px; margin-inline: auto; }
+.matter-phase .mph-twins .mph-state :is(span,b) > span { display: inline-block; max-width: 100%; }
+.matter-phase .mph-state b, .matter-phase .mph-measure { color: var(--green-dark); font-weight: 800; text-align: center; }
+.matter-phase .mph-measure { padding-top: 6px; }
+.matter-phase .mph-clue { font-weight: 700; margin-bottom: 0; }
+.matter-phase button, .matter-phase summary {
+  font: inherit; line-height: 1.45; font-weight: 700; cursor: pointer;
+  color: var(--ink); min-height: 44px; padding: 6px 10px;
+}
+.matter-phase button {
+  flex: 1 0 auto; min-width: 44px; max-width: 100%; border-radius: 11px;
+  background: var(--card); border: 1px solid var(--line);
+}
+.matter-phase [data-ph-guess] { flex: 1 1 28%; }
+.matter-phase button:enabled:hover { border-color: var(--green); }
+.matter-phase button[aria-pressed="true"] {
+  background: var(--soft); color: var(--green-dark); border-color: var(--green);
+  box-shadow: inset 0 -3px var(--green);
+}
+.matter-phase [data-ph-action="next"]:enabled { background: #116850; color: white; }
+.matter-phase button:is(:disabled,[aria-disabled="true"]:not([aria-pressed="true"])) { opacity: .6; cursor: default; }
+.matter-phase input[type="range"] { display: block; height: 44px; width: 100%; min-width: 0; margin: 0; accent-color: var(--green); }
+.matter-phase :is(output, summary) { color: var(--green-dark); font-weight: 750; }
+.matter-phase [data-ph-note] {
+  border-left: 4px solid var(--green); background: var(--soft); padding: 10px 14px; margin: 14px 0 4px;
+  font-weight: 650; border-radius: 6px 12px 12px 6px;
+}
+.matter-phase details a { display: inline-block; color: var(--green-dark); text-decoration: underline; }
+.matter-phase summary { padding-inline: 0; }
+.matter-phase :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+@container mph (min-width: 760px) {
+  .matter-phase .mph-board { grid-template-columns: minmax(0, 1fr) minmax(272px, 34%); gap: 18px; }
+  .matter-phase [data-ph-action="warm"], .matter-phase [data-ph-action="cool"] { flex: 1 1 100%; }
+}
+@container mph (max-width: 440px) {
+  .matter-phase .mph-row { gap: 5px; }
+  .matter-phase button { padding-inline: 5px; }
+  .matter-phase :is(.mph-travel,.mph-twins) { gap: 6px; }
+  .matter-phase .mph-arrow { align-self: start; padding-block-start: 1.5em; }
+  .matter-phase .mph-arrow span { font-size: 1.4em; }
+}
+@media print {
+  .matter-phase { break-inside: avoid; font-size: 14px; }
+  .matter-phase :is(details,.mph-controls,button) { display: none; }
+  .matter-phase .mph-board { grid-template-columns: minmax(0,1fr); }
+  .matter-phase .mph-visual svg { max-height: 200px; }
+}

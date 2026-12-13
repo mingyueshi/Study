@@ -1479,6 +1479,7 @@ test('study topic links resolve to real events, places, lessons and chapters', (
       marsLife: '/mysteries/mars-life/', darkMatter: '/mysteries/dark-matter/',
       stars: '/astronomy/stars/', poetry: '/poetry/', idiomStories: '/idioms/stories/',
       elements: '/science/elements/', bodyStation: '/science/body/',
+      whaleSong: '/mysteries/whale-song/', seaBridge: '/interdisciplinary/great-works/hzmb/',
       solarTerms: '/geography/solar-terms/',
       silkRoad: '/history/timeline/silk-road.html',
     }})},
@@ -1507,8 +1508,10 @@ test('study topic links resolve to real events, places, lessons and chapters', (
     historyEvent: data.TIMELINE_EVENTS.map(event => '?event=' + event.id),
     marsLife: [''], darkMatter: [''], stars: [''], poetry: [''], idiomStories: [''], elements: [''], bodyStation: [''],
     solarTerms: ['', ...JSON.parse(fs.readFileSync(path.join(__dirname, '../content_sources/solar-terms.json'), 'utf8')).seasons.flatMap(season => season.terms.map(term => '#' + term.id))],
-    silkRoad: [''],
+    silkRoad: [''], whaleSong: [''], seaBridge: [''],
   };
+  assert.ok(connections.references('su4-5').includes('/mysteries/whale-song/'));
+  assert.ok(connections.references('su8-5').includes('/interdisciplinary/great-works/hzmb/'));
   assert.ok(connections.references('hu5-3').includes('/history/timeline/silk-road.html'));
   for (const [key, source, targets] of [
     ['events', data.TIMELINE_EVENTS, history.map(lesson => '#lesson-' + lesson.id)],

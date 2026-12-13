@@ -34,6 +34,7 @@ const COIL_SETTINGS = {id:'sci-coil-settings', label:'调整电流与线圈匝�
 
 let curView = SUNIT_BY_ID[scState.last] ? scState.last : 'su1';
 let query = '';
+const familyModules = [window.SciFamily, window.SciScenes, window.SciDesign, window.SciField, window.SciOptics, window.SciListen];
 
 function sunitById(id) { return SUNIT_BY_ID[id]; }
 function pointKey(u, p) { return u.id + '-' + p.id; }
@@ -86,8 +87,9 @@ function pointCard(u, p, {experiment = false, settings = null} = {}) {
   const titleTag = experiment ? 'h2' : 'h3';
   const titleId = settings === CIRCUIT_SETTINGS ? ' id="sci-circuit-diagram"' : '';
   parts.push('<div class="khead"><' + titleTag + ' class="ktitle"' + titleId + '>' + esc(p.title) + '</' + titleTag + '>' +
+    (window.SciFamily?.focusButton() || '') +
     '<button class="learn-btn' + (learned ? ' on' : '') + '" data-act="learn" data-unit="' + u.id + '" data-id="' + esc(p.id) + '" title="标记已掌握" aria-pressed="' + learned + '" aria-label="已掌握 ' + esc(p.title) + '">' + (learned ? '✓' : '') + '</button></div>');
-  parts.push('<p class="k-overview">' + esc(p.overview) + '</p>');
+  parts.push(window.SciFamily?.roundHTML(p.id) || '');
   const jump = settings || (experiment && p.fig === 'sci-magnet' ? ELECTRIC_NAVIGATION : null);
   if (jump) parts.push(`<a class="experiment-jump" href="#${jump.id}" data-experiment-jump>${jump.label} ↗</a>`);
   if (p.fig && window.SciFigures) parts.push(SciFigures.figHTML(p.fig, undefined, {
@@ -95,16 +97,18 @@ function pointCard(u, p, {experiment = false, settings = null} = {}) {
     coilSettingsId: settings === COIL_SETTINGS ? COIL_SETTINGS.id : '',
   }));
 
+  if (!p.fig) parts.push(window.SciDesign?.html(p.id) || window.SciField?.html(p.id) || window.SciScenes?.html(p.id) || '');
+  parts.push(window.SciFamily?.teaching(p.id) || '');
+  if (p.example) {
+    const hint = window.SciFamilyData?.hints[p.id];
+    parts.push(`<div class="mex sf-example"><p class="mex-q">再想想 · ${esc(p.example.q)}</p>
+      ${hint ? `<details class="sf-more"><summary>给我一点提示</summary><p class="mex-steps">${esc(hint)}</p></details>` : ''}
+      <details class="sf-more"><summary>看参考答案</summary><p class="mex-a">${esc(p.example.a)}</p><p class="mex-steps">${esc(p.example.steps)}</p></details></div>`);
+  }
+  parts.push('<details class="sf-more sf-guide"><summary>知识梳理与易错提醒</summary><p class="k-overview">' + esc(p.overview) + '</p>');
   if (p.items && p.items.length) {
     parts.push(msec('纲', '<ul class="klist">' + p.items.map(m =>
       '<li class="kli">' + esc(m) + '</li>').join('') + '</ul>'));
-  }
-  if (p.example) {
-    parts.push(msec('想', '<div class="mex">' +
-      '<p class="mex-q">📌 ' + esc(p.example.q) + '</p>' +
-      '<p class="mex-steps">' + esc(p.example.steps) + '</p>' +
-      '<p class="mex-a">✅ ' + esc(p.example.a) + '</p>' +
-      '</div>'));
   }
   if (p.mistakes && p.mistakes.length) {
     parts.push(msec('错', '<ul class="klist mis">' + p.mistakes.map(m =>
@@ -113,25 +117,22 @@ function pointCard(u, p, {experiment = false, settings = null} = {}) {
   if (p.recall) {
     parts.push('<div class="krecite">💡 口诀：' + esc(p.recall) + '</div>');
   }
+  parts.push('</details>');
   parts.push(window.StudyTopicConnections.references(p.id, '接着学'));
   parts.push('</article>');
   return parts.join('');
 }
 
 function renderUnit(u) {
-  const bannerSvg = u.banner && window.SciFigures
-    ? SciFigures.figHTML(u.banner)
-    : '';
-  const banner = bannerSvg
-    ? '<div class="unit-banner">' + bannerSvg + '</div>'
-    : '';
-  return '<div class="unit-head" style="--c:' + u.color + '">' +
-    '<span class="unit-emoji">' + u.emoji + '</span>' +
-    '<div><h1>' + esc(u.no) + ' · ' + esc(u.name) + '</h1>' +
-    '<p>' + esc(u.intro) + '</p>' +
-    '<div class="goal-tags">' + u.goals.map(g => '<span>🎯 ' + esc(g) + '</span>').join('') + '</div></div></div>' +
-    banner +
-    u.points.map(p => pointCard(u, p)).join('');
+  const links = u.points.map(p => `<a href="#lesson-${esc(p.id)}">${esc(p.title)}</a>`).join('');
+  return `<div class="sf-unit" style="--c:${u.color}">
+    <div class="sf-unit-line"><h1>${u.emoji} ${esc(u.no)} · ${esc(u.name)}</h1>
+      <details class="sf-more"><summary>这次学什么</summary>
+        <p>${esc(u.intro)}</p><div class="goal-tags">${u.goals.map(g => `<span>${esc(g)}</span>`).join('')}</div>
+      </details>
+    </div>
+    <nav aria-label="本主题的课">${links}</nav>
+  </div>` + u.points.map(p => pointCard(u, p)).join('');
 }
 
 function renderElectricUnit(u, circuitSettings) {
@@ -235,7 +236,7 @@ function searchResults(q) {
   const ql = q.toLowerCase();
   const pointHits = [];
   SCI.units.forEach(u => u.points.forEach(p => {
-    const hay = [p.title, p.overview, (p.items || []).join(''), p.recall || '',
+    const hay = [p.title, p.overview, window.SciFamily?.search(p.id), (p.items || []).join(''), p.recall || '',
       p.example ? p.example.q + p.example.a + p.example.steps : '', (p.mistakes || []).join('')].join(' ').toLowerCase();
     if (hay.includes(ql)) pointHits.push({ u, p });
   }));
@@ -274,6 +275,7 @@ function searchResults(q) {
 
 /* ---------- 渲染 ---------- */
 function renderMain() {
+  familyModules.forEach(mod => mod?.dispose?.());
   window.SciDemoMotion?.dispose();
   window.SciProcess?.dispose();
   window.SciExperiments?.dispose();
@@ -292,6 +294,8 @@ function renderMain() {
 
 function render() {
   renderMain();
+  const box = document.getElementById('cards');
+  familyModules.forEach(mod => mod?.mount?.(box));
   renderChips();
   renderStats();
 }
@@ -306,7 +310,7 @@ function selectView(id) {
   if (search) search.value = '';
   if (location.hash.startsWith('#lesson-')) history.replaceState(history.state, '', location.pathname + location.search);
   render();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: window.StudyEffects?.motion === 'full' ? 'smooth' : 'instant' });
 }
 
 function toggleLearn(unitId, pointId) {
@@ -334,6 +338,10 @@ document.addEventListener('click', e => {
   try {
     if (act === 'learn') { e.preventDefault(); toggleLearn(el.dataset.unit, el.dataset.id); }
     else if (act === 'unit') { e.preventDefault(); selectView(el.dataset.id); }
+    else if (act === 'surprise') {
+      const pool = SCI.units.flatMap(u => u.points).filter(p => location.hash !== '#lesson-' + p.id);
+      location.hash = 'lesson-' + pool[Math.floor(Math.random() * pool.length)].id;
+    }
     else if (act === 'print') { e.preventDefault(); window.print(); }
   } catch (err) {
     console.error('[科学实验室] 操作出错:', err);
@@ -365,6 +373,7 @@ function openLessonFromHash() {
   if (!unit) return false;
   const current = unit.id === curView && !query && document.getElementById(anchor);
   if (current) {
+    window.SciFamily?.follow(current);
     const jump = current.querySelector('[data-experiment-jump]');
     const group = jump && document.getElementById(jump.hash.slice(1));
     if (group) group.open = true;
@@ -379,5 +388,13 @@ function openLessonFromHash() {
   return true;
 }
 
+// 搜索或切换视图后，点击同一地址也应当能回到完整的一课。
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#lesson-"]');
+  if (link && link.hash === location.hash && !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+    event.preventDefault();
+    openLessonFromHash();
+  }
+});
 window.addEventListener('hashchange', openLessonFromHash);
 if (!openLessonFromHash()) render();

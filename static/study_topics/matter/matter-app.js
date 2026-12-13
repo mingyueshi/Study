@@ -15,7 +15,8 @@ const MATTER_STORE_KEY = 'matterbook_v1';
 let mtState = { last: 'mu1', learned: {} };
 try {
   const raw = localStorage.getItem(MATTER_STORE_KEY);
-  if (raw) mtState = { ...{ last: 'mu1', learned: {} }, ...JSON.parse(raw) };
+  const saved = raw && JSON.parse(raw);
+  if (saved?.learned && typeof saved.learned === 'object' && !Array.isArray(saved.learned)) mtState = saved;
 } catch (e) { /* 仅用内存状态 */ }
 function mtSave() { try { localStorage.setItem(MATTER_STORE_KEY, JSON.stringify(mtState)); } catch (e) {} }
 
@@ -30,6 +31,7 @@ const MExtra_VIEWS = [
 
 let curView = MUNIT_BY_ID[mtState.last] ? mtState.last : 'mu1';
 let query = '';
+let searchOrigin = '';
 
 function munitById(id) { return MUNIT_BY_ID[id]; }
 function pointKey(u, p) { return u.id + '-' + p.id; }
@@ -80,20 +82,32 @@ function pointCard(u, p) {
 
   parts.push('<article id="lesson-' + esc(p.id) + '" class="kcard' + (learned ? ' learned' : '') + '" style="--c:' + u.color + '">');
   parts.push('<div class="khead"><h3 class="ktitle">' + esc(p.title) + '</h3>' +
-    '<button class="learn-btn' + (learned ? ' on' : '') + '" data-act="learn" data-unit="' + u.id + '" data-id="' + esc(p.id) + '" title="标记已掌握" aria-pressed="' + learned + '" aria-label="已掌握 ' + esc(p.title) + '">' + (learned ? '✓' : '') + '</button></div>');
-  parts.push('<p class="k-overview">' + esc(p.overview) + '</p>');
-  if (p.fig && window.MatterFigures) parts.push(MatterFigures.figHTML(p.fig));
-
+    '<button class="learn-btn' + (learned ? ' on' : '') + '" data-act="learn" data-unit="' + u.id + '" data-id="' + esc(p.id) + '" title="标记已掌握" aria-pressed="' + learned + '" aria-label="已掌握 ' + esc(p.title) + '">' + (learned ? '✓' : '') + '</button>');
+  const family = window.MatterFamily;
+  const lab = window.MatterPhase?.html(p.id) || window.MatterElements?.html(p.id) || window.MatterBench?.html(p.id);
+  const player = p.fig?.startsWith('process-');
+  if (family) {
+    parts.push('<button class="mt-focus" type="button" data-mt-focus aria-pressed="false">只看这课</button>');
+  }
+  parts.push('</div>');
+  if (family) parts.push(family.guess(p.id));
+  if (lab) parts.push(lab);
+  if (p.fig && (!lab || player) && window.MatterFigures) {
+    const figure = MatterFigures.figHTML(p.fig);
+    parts.push(lab ? '<details class="mt-details mt-player"><summary>再看一遍分段演示</summary>' + figure + '</details>' : figure);
+  }
+  if (family) parts.push(family.discuss(p.id));
+  if (p.example) {
+    const hint = window.MatterFamilyData?.rounds[p.id]?.hint;
+    parts.push('<section class="mt-extra"><p class="mex-q"><b>再想一想</b> ' + esc(p.example.q) + '</p>' +
+      (hint ? '<details class="mt-details"><summary>给我一个提示</summary><p>' + esc(hint) + '</p></details>' : '') +
+      '<details class="mt-details"><summary>看解题思路和答案</summary><p class="mex-steps">' + esc(p.example.steps) +
+      '</p><p class="mex-a">' + esc(p.example.a) + '</p></details></section>');
+  }
+  parts.push('<details class="mt-details mt-review"><summary>家长讲解 · 要点和易错处</summary><p class="k-overview">' + esc(p.overview) + '</p>');
   if (p.items && p.items.length) {
     parts.push(msec('纲', '<ul class="klist">' + p.items.map(m =>
       '<li class="kli">' + esc(m) + '</li>').join('') + '</ul>'));
-  }
-  if (p.example) {
-    parts.push(msec('想', '<div class="mex">' +
-      '<p class="mex-q">📌 ' + esc(p.example.q) + '</p>' +
-      '<p class="mex-steps">' + esc(p.example.steps) + '</p>' +
-      '<p class="mex-a">✅ ' + esc(p.example.a) + '</p>' +
-      '</div>'));
   }
   if (p.mistakes && p.mistakes.length) {
     parts.push(msec('错', '<ul class="klist mis">' + p.mistakes.map(m =>
@@ -102,24 +116,20 @@ function pointCard(u, p) {
   if (p.recall) {
     parts.push('<div class="krecite">💡 口诀：' + esc(p.recall) + '</div>');
   }
+  parts.push('</details>');
+  if (family) parts.push(family.trail(p.id));
   parts.push(window.StudyTopicConnections.references(p.id, '接着学'));
   parts.push('</article>');
   return parts.join('');
 }
 
 function renderUnit(u) {
-  const bannerSvg = u.banner && window.MatterFigures
-    ? MatterFigures.figHTML(u.banner)
-    : '';
-  const banner = bannerSvg
-    ? '<div class="unit-banner">' + bannerSvg + '</div>'
-    : '';
-  return '<div class="unit-head" style="--c:' + u.color + '">' +
-    '<span class="unit-emoji">' + u.emoji + '</span>' +
-    '<div><h1>' + esc(u.no) + ' · ' + esc(u.name) + '</h1>' +
-    '<p>' + esc(u.intro) + '</p>' +
-    '<div class="goal-tags">' + u.goals.map(g => '<span>🎯 ' + esc(g) + '</span>').join('') + '</div></div></div>' +
-    banner +
+  return `<section class="mt-unit" style="--c:${u.color}">
+    <div><h1>${u.emoji} ${esc(u.no)} · ${esc(u.name)}</h1>
+    <details class="mt-details"><summary>本室目标</summary><p>${esc(u.intro)}</p>
+    <div class="goal-tags">${u.goals.map(g=>'<span>'+esc(g)+'</span>').join('')}</div></details></div>
+    <nav aria-label="本室课程">${u.points.map((p,i)=>`<a href="#lesson-${p.id}">${i+1}. ${esc(p.title)}</a>`).join('')}</nav>
+  </section>` +
     u.points.map(p => pointCard(u, p)).join('');
 }
 
@@ -141,9 +151,9 @@ function renderFacts() {
 
 /* ---------- 混合实验台 ---------- */
 function renderLab() {
-  return '<div class="unit-head" style="--c:#d97745">' +
+  return '<div class="unit-head" id="mix" style="--c:#d97745">' +
     '<span class="unit-emoji">🧪</span><div><h1>混合实验台</h1>' +
-    '<p>选两种厨房材料，倒进烧杯看变化——现象会自动记进观察记录表。东西混在一起会怎样？动手最快。</p></div></div>' +
+    '<p>在屏幕上选两种材料，先猜再看。也可以做两杯，轮流说说看到了什么。</p></div></div>' +
     (window.MatterMix?.html?.() || '<div class="empty">实验台正在准备……</div>');
 }
 
@@ -152,7 +162,8 @@ function searchResults(q) {
   const ql = q.toLowerCase();
   const pointHits = [];
   MATTER.units.forEach(u => u.points.forEach(p => {
-    const hay = [p.title, p.overview, (p.items || []).join(''), p.recall || '',
+    const extra = window.MatterFamilyData;
+    const hay = [extra?.rounds[p.id]?.question, extra?.rounds[p.id]?.swap, extra?.models[p.id]?.title, extra?.models[p.id]?.task, p.title, p.overview, (p.items || []).join(''), p.recall || '',
       p.example ? p.example.q + p.example.a + p.example.steps : '', (p.mistakes || []).join('')].join(' ').toLowerCase();
     if (hay.includes(ql)) pointHits.push({ u, p });
   }));
@@ -180,7 +191,10 @@ function searchResults(q) {
 }
 
 /* ---------- 渲染 ---------- */
+const lessonModules = [window.MatterFamily, window.MatterPhase, window.MatterElements, window.MatterBench];
+
 function renderMain() {
+  lessonModules.forEach(mod=>mod?.dispose?.());
   window.SciProcess?.dispose();
   window.MatterMix?.dispose();
   const box = document.getElementById('cards');
@@ -196,21 +210,27 @@ function renderMain() {
 
 function render() {
   renderMain();
+  lessonModules.forEach(mod=>mod?.mount?.(document.getElementById('cards')));
   renderChips();
   renderStats();
 }
 
 /* ---------- 交互 ---------- */
 function selectView(id) {
+  if (id === 'lab') {
+    if (location.hash === '#mix') openLessonFromHash();
+    else location.hash = 'mix';
+    return;
+  }
   curView = id;
   if (MUNIT_BY_ID[id]) mtState.last = id;
   mtSave();
   query = '';
   const search = document.getElementById('search');
   if (search) search.value = '';
-  if (location.hash.startsWith('#lesson-')) history.replaceState(history.state, '', location.pathname + location.search);
+  if (location.hash.startsWith('#lesson-') || location.hash === '#mix') history.replaceState(history.state, '', location.pathname + location.search);
   render();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
 }
 
 function toggleLearn(unitId, pointId) {
@@ -247,6 +267,7 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => {
   if (e.target && e.target.id === 'search') {
     query = e.target.value.trim();
+    searchOrigin = location.hash;
     render();
   }
 });
@@ -263,12 +284,23 @@ window.MatterExplore = {
 
 function openLessonFromHash() {
   const anchor = window.location.hash.slice(1);
+  if (anchor === 'mix') {
+    if (curView !== 'lab' || query || !document.getElementById('mix')) {
+      curView = 'lab';
+      query = '';
+      document.getElementById('search').value = '';
+      render();
+    }
+    document.getElementById('mix').scrollIntoView();
+    return true;
+  }
   if (!anchor.startsWith('lesson-')) return false;
   const id = anchor.slice('lesson-'.length);
   const unit = MATTER.units.find(item => item.points.some(point => point.id === id));
   if (!unit) return false;
   const current = unit.id === curView && !query && document.getElementById(anchor);
   if (current) {
+    if (!current.classList.contains('mt-only')) window.MatterFamily?.focusLesson(null);
     current.scrollIntoView();
     return true;
   }
@@ -280,5 +312,17 @@ function openLessonFromHash() {
   return true;
 }
 
-window.addEventListener('hashchange', openLessonFromHash);
+window.MatterFamily?.welcome();
+document.addEventListener('click',event=>{
+  const link = event.target.closest('a[href^="#lesson-"],a[href="#mix"]');
+  if (link && link.hash === location.hash && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    event.preventDefault();
+    openLessonFromHash();
+  }
+});
+window.addEventListener('hashchange',event=>{
+  // 浏览器先更新地址，稍后才派发事件。这期间开始的搜索优先于旧跳转。
+  if (event.newURL !== location.href || (query && searchOrigin === location.hash)) return;
+  if (!openLessonFromHash() && !location.hash && curView==='lab') selectView(mtState.last);
+});
 if (!openLessonFromHash()) render();

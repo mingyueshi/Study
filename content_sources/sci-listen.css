@@ -1,0 +1,41 @@
+.sci-listen {
+  border-block: 1px solid var(--line); margin-block: 16px; padding-block: 14px;
+  color: var(--ink); text-align: left; font-size: calc(16px * var(--reading-scale, 1)); line-height: 1.7;
+}
+.sci-listen strong { display: block; color: var(--green-dark); font-size: 1.12em; margin-bottom: 6px; }
+.sci-listen-pair {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 5px 16px; background: var(--soft); border-radius: 10px;
+  padding: 9px 14px; margin-block: 12px; color: var(--green-dark); font-variant-numeric: tabular-nums;
+}
+.sci-listen-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.sci-listen-actions[hidden] { display: none; }
+.sci-listen button {
+  min-height: 46px; padding: 8px 14px; line-height: 1.45; font: inherit; font-weight: 650; cursor: pointer;
+  background: var(--white); border: 1px solid var(--line); color: var(--ink); border-radius: 11px;
+}
+.sci-listen button[data-listen="play"], .sci-listen button[data-listen="challenge"] {
+  border-color: var(--green); color: var(--green-dark); background: var(--soft);
+}
+.sci-listen button:hover:enabled { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+.sci-listen button:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.sci-listen button:disabled { cursor: default; opacity: .58; }
+.sci-listen-prompt { margin: 9px 0 14px; }
+.sci-listen [data-listen-options] { margin-top: 10px; }
+.sci-listen [data-listen-status]:not(:empty) {
+  margin-top: 12px; padding-left: 12px; border-left: 4px solid var(--green); font-weight: 650;
+}
+@media print { .sci-listen { display: none; } }
+/* 频率、振幅、波形和可听的对照来自同一对滑杆。 */
+.sci-tone-bench { display: grid; gap: 14px; container-type: inline-size; grid-template-columns: minmax(0, 1fr); }
+.sci-tone-bench > * { min-width: 0; }
+.sci-tone-bench .sci-listen { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.sci-tone-bench .sci-demo-stage .fig-svg { min-width: 0; }
+.sci-tone-bench .sci-demo-stage { margin: 0; }
+.sci-tone-bench .sci-experiment-range { margin: 6px 0; gap: 0 8px; }
+.sci-tone-bench .sci-experiment-range input { height: 44px; flex-basis: 128px; }
+.sci-tone-bench .sci-listen-pair { font-size: 1em; }
+@container (min-width: 765px) {
+  .sci-tone-bench .sci-listen { grid-column: 2; grid-row: 1 / 3; width: 48cqi; }
+  .sci-tone-bench .sci-tone-slow { grid-column: 1; }
+}

@@ -1,0 +1,70 @@
+/* 看得见的尺度。按活动实际可用宽度排列，局部示意不受 SVG 全局缩放影响。 */
+.mop,.fig .mscale-section {
+  container: micro-optics / inline-size; font-size: calc(16px * var(--reading-scale,1));
+  color: var(--ink); line-height: 1.65; text-align: left; overflow-wrap: anywhere;
+}
+.mop { padding: 14px 0; margin-top: 14px; border-block: 1px solid var(--line); }
+.mop p,.fig .mscale-section p { margin: 8px 0 12px; font-size: 1em; color: inherit; line-height: inherit; }
+.mop-head,.mop-options { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.mop-head { justify-content: space-between; }
+.mop-head strong { font-size: 1.15em; color: var(--green-dark); }
+.mop button,.fig .mscale-section button {
+  font: inherit; font-weight: 700; line-height: 1.45; color: var(--ink);
+  min-height: 44px; max-width: 100%; padding: 7px 12px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--card); cursor: pointer;
+}
+.mop button:hover,.fig .mscale-section button:hover { border-color: var(--green); }
+.mop button[aria-pressed="true"],.fig .mscale-section button[aria-pressed="true"] {
+  color: #fff; background: #14685b; border-color: #14685b;
+}
+.mop :is(button,summary,a):focus-visible,.fig .mscale-section :is(button,input,summary,a):focus-visible {
+  outline: 3px solid var(--green); outline-offset: 2px;
+}
+.mop summary,.fig .mscale-section summary {
+  padding-block: 8px; min-height: 44px; cursor: pointer; font-weight: bold; color: var(--green-dark);
+}
+.mop a,.fig .mscale-section a { color: var(--green-dark); display: block; padding-block: 6px; text-decoration: underline; text-underline-offset: 4px; }
+.mop-board,.fig .mscale-address,.fig .mscale-questions {
+  display: grid; gap: 14px; grid-template-columns: minmax(0,1fr); align-items: center;
+}
+.mop-controls { display: grid; gap: 8px; grid-template-columns: minmax(0,1fr); }
+.mop [data-op-figure] { max-width: 380px; border-radius: 14px; background: #e9f6f5; margin-inline: auto; overflow: hidden; }
+.mop [data-op-figure] svg,.fig .mscale-stage svg { display: block; width: 100%; height: auto; }
+.mop-line { width: 54%; height: 10px; border-inline: 3px solid #11564b; margin: 0 auto 14px; }
+.mop-line::before { display: block; content: ""; transform: translateY(4px); border-top: 3px solid #11564b; }
+.mop-caption { font-size: 1.05em; font-weight: bold; text-align: center; margin-top: 5px; font-variant-numeric: tabular-nums; }
+.mop [data-op-tool] { display: flex; width: 100%; align-items: center; gap: 8px; text-align: left; }
+.mop [data-op-tool] svg { flex: none; border-radius: 10px; background: #e9f6f5; }
+.mop [data-op-note],.fig .mscale-section [data-scale-compare]:not(:empty) {
+  border-radius: 10px; border-left: 4px solid var(--green); background: var(--soft); padding: 10px 12px; margin: 14px 0 4px;
+}
+.fig[data-fig="microbe-scale-lab"] { padding: 0; border: none; background: var(--card); box-shadow: none; }
+.fig .mscale-section { padding: 12px 0; border: 0; border-top: 1px solid var(--line); margin-block: 14px; border-radius: 0; }
+.fig .mscale-stops { gap: 8px; }
+.fig .mscale-stage { width: min(100%,420px); margin-inline: auto; }
+.fig .mscale-slider { margin-block: 6px; }
+.fig [data-scale-pin] { margin-block: 8px; }
+.fig .mscale-section .mscale-compare { color: #155f4d; }
+.fig .mscale-section .mscale-questions { align-items: stretch; }
+.fig .mscale-questions fieldset { min-width: 0; padding: 10px; }
+.fig .mscale-questions legend { font-size: 1em; white-space: normal; overflow-wrap: anywhere; }
+.fig .mscale-section .mscale-options button { text-align: left; }
+.fig .mscale-feedback:empty { display: none; }
+.mop-strip { font-variant-numeric:tabular-nums; font-weight: 700; margin: 4px 0; }
+.mop-strip > div { width: 100%; margin-block: 5px; background: var(--line); border-radius: 6px; overflow: hidden; }
+.mop-strip i { display: block; height: 12px; background: #13766f; }
+.mop-strip + .mop-strip i { background: #8c5bb4; }
+@container micro-optics (min-width: 620px) {
+  .mop-board,.fig .mscale-address,.fig .mscale-section .mscale-questions {
+    grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px;
+  }
+}
+@media print {
+  .mop,.fig .mscale-address,.fig .mscale-questions fieldset { break-inside: avoid; }
+  .mop button,.mop details,.mop-controls,.fig [data-scale-pin],.fig .mscale-section :is(details,a) { display: none; }
+  .fig[data-fig="microbe-scale-lab"] { break-inside: auto; page-break-inside:auto; overflow: visible; }
+  .mop [data-op-figure],.fig .mscale-stage { max-width: 280px; }
+  .mop-board,.fig .mscale-section .mscale-questions { display: block; }
+  .fig .mscale-questions fieldset { margin-bottom: 10px; }
+  .mop-strip i,.fig .mscale-options button { print-color-adjust: exact; }
+}

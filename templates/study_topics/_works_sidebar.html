@@ -1,9 +1,24 @@
 <aside class="works-side study-reading-sidebar" aria-label="工程侧栏">
+  {% if work %}
+  <details class="study-reading-group" open>
+    <summary>这一站</summary>
+    <nav class="study-reading-links" aria-label="本页活动">
+      <a href="#experiment">亲子实验</a>
+      <a href="#design-question">读图找原因</a>
+      <a href="#facts-title">数字与事实</a>
+      <a href="#gallery-title">实景照片</a>
+      <a href="#challenge-title">现场推理</a>
+    </nav>
+  </details>
+  {% endif %}
   <details class="study-reading-group" open>
     <summary>工程目录</summary>
     <nav class="study-reading-links" aria-label="工程目录">
-      {% for item in course.works %}<a href="{% url 'great-work-detail' item.id %}"{% if item.id == work.id %} aria-current="page"{% endif %}>{{ item.name }}</a>{% endfor %}
+      {% for trail in trails %}{% for item in trail.works %}
+      <a href="{% url 'great-work-detail' item.id %}"{% if item.id == work.id %} aria-current="page"{% endif %}>{{ item.name }}<span data-mark="{{ item.id }}" hidden>已讲解</span></a>
+      {% endfor %}{% endfor %}
     </nav>
+    <p class="works-count" data-count hidden></p>
   </details>
   <details class="study-reading-group">
     <summary>相关专题</summary>

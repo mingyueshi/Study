@@ -8,18 +8,60 @@ function text(value) {
   assert.ok(value.trim().length);
 }
 
-assert.equal(course.schema_version, 2);
+assert.equal(course.schema_version, 3);
 text(course.title);
 text(course.intro);
 const drawings = fs.readFileSync(path.join(__dirname, '../../static/study_topics/great-works.svg'), 'utf8');
 assert.deepEqual(course.works.map(work => work.id), [
   'great-wall', 'grand-canal', 'dujiangyan', 'zhaozhou-bridge', 'forbidden-city', 'hzmb',
 ]);
+assert.equal(course.trails.length, 2);
+for (const trail of course.trails) {
+  text(trail.name);
+  text(trail.question);
+  assert.equal(trail.ids.length, 3);
+}
+assert.deepEqual(course.trails.flatMap(t => t.ids).sort(), course.works.map(w => w.id).sort());
+const svgIds = new Set();
 const IMAGE_PREFIXES = [
   'https://thumb.wikimedia.org/wikipedia/commons/thumb/',
   'https://upload.wikimedia.org/wikipedia/commons/',
 ];
 for (const work of course.works) {
+  const lab = work.lab;
+  for (const key of ['title', 'goal', 'question', 'reason', 'swap', 'paper', 'limit']) text(lab[key]);
+  for (const key of ['roles', 'hints', 'choices']) {
+    assert.equal(lab[key].length, 2);
+    lab[key].forEach(text);
+    assert.notEqual(lab[key][0], lab[key][1]);
+  }
+  assert.ok([0, 1].includes(lab.answer));
+  assert.ok(lab.actions.length >= 2);
+  const keys = new Set();
+  for (const [key, label] of lab.actions) {
+    assert.match(key, /^[a-z]+$/);
+    assert.ok(!keys.has(key));
+    keys.add(key);
+    text(label);
+  }
+  const scene = fs.readFileSync(path.join(__dirname, '../../templates/study_topics/works', work.id + '.html'), 'utf8');
+  assert.doesNotMatch(scene, /<(?:script|foreignObject|image)\b|https?:\/\//i);
+  for (const [, id] of scene.matchAll(/\bid="([^"]+)"/g)) {
+    assert.ok(!svgIds.has(id), '总览中的重复 SVG ID ' + id);
+    svgIds.add(id);
+  }
+  const model = require('../../static/study_topics/works/' + work.id + '.js');
+  const state = model.initial();
+  assert.equal(model.describe(state).solved, false);
+  for (const key of keys) {
+    const view = model.describe(model.step(state, key));
+    text(view.message);
+    assert.ok(view.readings.length);
+    view.readings.forEach(text);
+    for (const action of [...view.pressed || [], ...view.disabled || [], ...Object.keys(view.labels || {})]) {
+      assert.ok(keys.has(action), work.id + ' 未登记的按钮 ' + action);
+    }
+  }
   for (const key of ['name', 'place', 'period', 'question', 'setting', 'solution', 'tradeoff', 'caption', 'task', 'answer']) text(work[key]);
   assert.ok(drawings.includes('<symbol id="' + work.id + '"'));
   assert.equal(work.clues.length, 3);

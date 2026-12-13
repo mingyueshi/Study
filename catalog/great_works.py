@@ -65,15 +65,22 @@ class ComparisonForm(forms.Form):
 def great_works(request, work_id=None):
     source = settings.BASE_DIR / 'content_sources' / 'great-works.json'
     course = json.loads(source.read_text(encoding='utf-8'))
-    if course['schema_version'] != 2:
+    if course['schema_version'] != 3:
         raise ImproperlyConfigured('伟大工程的数据版本不受支持。')
     _validate_media(course)
     by_id = {work['id']: work for work in course['works']}
-    context = {'study_area': 'interdisciplinary', 'course': course}
+    trails = [
+        {**trail, 'works': [by_id[key] for key in trail['ids']]}
+        for trail in course['trails']
+    ]
+    context = {'study_area': 'interdisciplinary', 'course': course, 'trails': trails}
     if work_id is not None:
         if work_id not in by_id:
             raise Http404('没有这份工程档案。')
         context['work'] = by_id[work_id]
+        route = [work for trail in trails for work in trail['works']]
+        index = route.index(context['work'])
+        context['next_work'] = route[index + 1] if index + 1 < len(route) else None
     else:
         defaults = {'left': 'zhaozhou-bridge', 'right': 'hzmb'}
         query = request.GET if 'left' in request.GET or 'right' in request.GET else None

@@ -97,6 +97,8 @@ window.STUDY_TOPIC_CONNECTIONS = {
     'lu7-1': [['poetry', '', '按作者或篇名查古诗文原文']],
     'lu7-2': [['idiomStories', '', '到成语典故馆读《史记》等典籍里的故事']],
     'su2-1': [['elements', '', '到元素周期表认识组成物质的元素']],
+    'su4-5': [['whaleSong', '', '去听鲸的歌声，找找音调的高低变化']],
+    'su8-5': [['seaBridge', '', '到伟大工程试着设计港珠澳大桥的跨海路线']],
     'su6-5': [['bodyStation', '', '到人体奥秘站探索身体地图']],
     'su7-3': [['geographyLesson', '#lesson-gu5-1', '到地理小课堂看水循环的路线']],
     'su7-4': [

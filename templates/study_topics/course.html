@@ -7,7 +7,7 @@
 {% with topic='study_topics/'|add:course_slug|add:'/'|add:course_slug %}
 <link rel="stylesheet" href="{% static 'mathbook/mathbook-base.css' %}">
 <link rel="stylesheet" href="{% static 'figures/figures.css' %}">
-<link rel="stylesheet" href="{% static topic|add:'.css' %}{% if course_slug == 'astro' %}?v=218d62da3f24{% elif course_slug == 'lit' %}?v=bff5e7134c79{% elif course_slug == 'sci' %}?v=0d008efcfeb5{% elif course_slug == 'matter' %}?v=b832803fd68f{% elif course_slug == 'microbes' %}?v=3a701dc17030{% elif course_slug == 'probability' %}?v=283107ea4485{% elif course_slug == 'computing' %}?v=14ab6a8c2c73{% elif course_slug == 'food' %}?v=55c5b1fb16ab{% elif course_slug == 'hanzi-evo' %}?v=021084b4e420{% endif %}">
+<link rel="stylesheet" href="{% static topic|add:'.css' %}{% if course_slug == 'astro' %}?v=218d62da3f24{% elif course_slug == 'lit' %}?v=bff5e7134c79{% elif course_slug == 'sci' %}?v=0d008efcfeb5{% elif course_slug == 'matter' %}?v=b832803fd68f{% elif course_slug == 'microbes' %}?v=20261213u{% elif course_slug == 'probability' %}?v=283107ea4485{% elif course_slug == 'computing' %}?v=14ab6a8c2c73{% elif course_slug == 'food' %}?v=55c5b1fb16ab{% elif course_slug == 'hanzi-evo' %}?v=021084b4e420{% endif %}">
 {% if course_slug == 'lit' or course_slug == 'hanzi-evo' %}
 <link rel="stylesheet" href="{% static 'study_topics/reading.css' %}?v=37b1aaceb767">
 {% endif %}
@@ -15,26 +15,67 @@
 {% if course_slug == 'astro' or course_slug == 'sci' %}
 <link rel="stylesheet" href="{% static 'study_topics/map-skills/experiment.css' %}?v=1d0d085a4e06">
 {% endif %}
-<script src="{% static topic|add:'-data.js' %}{% if course_slug == 'sci' %}?v=20261114b10{% elif course_slug == 'lit' %}?v=20261117{% elif course_slug == 'matter' %}?v=20261122b{% elif course_slug == 'microbes' %}?v=20261122{% elif course_slug == 'probability' %}?v=20261123{% elif course_slug == 'computing' %}?v=20261122c{% elif course_slug == 'food' %}?v=20261123b{% endif %}" defer></script>
+<script src="{% static topic|add:'-data.js' %}{% if course_slug == 'sci' %}?v=20261213a{% elif course_slug == 'lit' %}?v=20261117{% elif course_slug == 'matter' %}?v=20261213m{% elif course_slug == 'microbes' %}?v=20261213u{% elif course_slug == 'probability' %}?v=20261123{% elif course_slug == 'computing' %}?v=20261122c{% elif course_slug == 'food' %}?v=20261123b{% endif %}" defer></script>
 {% if course_slug == 'sci' %}
 <link rel="stylesheet" href="{% static 'study_topics/sci/sci-process.css' %}?v=20261122b">
+<link rel="stylesheet" href="{% static 'study_topics/sci/sci-family.css' %}?v=20261213a">
+<link rel="stylesheet" href="{% static 'study_topics/sci/sci-optics.css' %}?v=20261213a">
+<link rel="stylesheet" href="{% static 'study_topics/sci/sci-design.css' %}?v=20261213a">
+<link rel="stylesheet" href="{% static 'study_topics/sci/sci-field.css' %}?v=20261213a">
+<link rel="stylesheet" href="{% static 'study_topics/sci/sci-listen.css' %}?v=20261213a">
+<script src="{% static 'study_topics/sci/sci-family-data.js' %}?v=20261213a" defer></script>
+<script src="{% static 'study_topics/sci/sci-family.js' %}?v=20261213a" defer></script>
+<script src="{% static 'study_topics/sci/sci-scenes.js' %}?v=20261213a" defer></script>
+<script src="{% static 'study_topics/sci/sci-optics-data.js' %}?v=20261213a" defer></script>
+<script src="{% static 'study_topics/sci/sci-optics.js' %}?v=20261213a" defer></script>
+<script src="{% static 'study_topics/sci/sci-design-data.js' %}?v=20261213a" defer></script>
+<script src="{% static 'study_topics/sci/sci-design.js' %}?v=20261213a" defer></script>
+<script src="{% static 'study_topics/sci/sci-field-data.js' %}?v=20261213a" defer></script>
+<script src="{% static 'study_topics/sci/sci-field.js' %}?v=20261213a" defer></script>
+<script src="{% static 'study_topics/sci/sci-listen.js' %}?v=20261213a" defer></script>
 <script src="{% static 'study_topics/sci/sci-demo-data.js' %}" defer></script>
 <script src="{% static 'study_topics/sci/sci-demo-motion.js' %}?v=20261114b10" defer></script>
-<script src="{% static 'study_topics/sci/sci-process-data.js' %}?v=20261122b" defer></script>
+<script src="{% static 'study_topics/sci/sci-process-data.js' %}?v=20261213m" defer></script>
 <script src="{% static 'study_topics/sci/sci-process.js' %}?v=20261122b" defer></script>
-<script src="{% static 'study_topics/sci/sci-experiments-data.js' %}?v=20261114b10" defer></script>
-<script src="{% static 'study_topics/sci/sci-experiments.js' %}?v=aa1ec5ba276b" defer></script>
+<script src="{% static 'study_topics/sci/sci-experiments-data.js' %}?v=20261213a" defer></script>
+<script src="{% static 'study_topics/sci/sci-experiments.js' %}?v=20261213a" defer></script>
 {% endif %}
 {% if course_slug == 'matter' %}
 <link rel="stylesheet" href="{% static 'study_topics/sci/sci-process.css' %}?v=20261122b">
-<script src="{% static 'study_topics/sci/sci-process-data.js' %}?v=20261122b" defer></script>
+<script src="{% static 'study_topics/sci/sci-process-data.js' %}?v=20261213m" defer></script>
 <script src="{% static 'study_topics/sci/sci-process.js' %}?v=20261122b" defer></script>
-<script src="{% static 'study_topics/matter/matter-mix-data.js' %}?v=20261122b" defer></script>
-<script src="{% static 'study_topics/matter/matter-mix.js' %}?v=20261122b" defer></script>
+<link rel="stylesheet" href="{% static 'study_topics/matter/matter-figures.css' %}?v=20261213m">
+<link rel="stylesheet" href="{% static 'study_topics/matter/matter-family.css' %}?v=20261213m">
+<link rel="stylesheet" href="{% static 'study_topics/matter/matter-phase.css' %}?v=20261213m">
+<link rel="stylesheet" href="{% static 'study_topics/matter/matter-elements.css' %}?v=20261213m">
+<link rel="stylesheet" href="{% static 'study_topics/matter/matter-mix.css' %}?v=20261213m">
+<script src="{% static 'study_topics/matter/matter-family-data.js' %}?v=20261213m" defer></script>
+<script src="{% static 'study_topics/matter/matter-family.js' %}?v=20261213m" defer></script>
+<script src="{% static 'study_topics/matter/matter-bench.js' %}?v=20261213m" defer></script>
+<script src="{% static 'study_topics/matter/matter-phase-data.js' %}?v=20261213m" defer></script>
+<script src="{% static 'study_topics/matter/matter-phase.js' %}?v=20261213m" defer></script>
+<script src="{% static 'study_topics/matter/matter-elements-data.js' %}?v=20261213m" defer></script>
+<script src="{% static 'study_topics/matter/matter-elements.js' %}?v=20261213m" defer></script>
+<script src="{% static 'study_topics/matter/matter-mix-data.js' %}?v=20261213m" defer></script>
+<script src="{% static 'study_topics/matter/matter-mix.js' %}?v=20261213m" defer></script>
 {% endif %}
 {% if course_slug == 'microbes' %}
-<script src="{% static 'study_topics/microbes/microbe-scale-data.js' %}?v=20261122" defer></script>
-<script src="{% static 'study_topics/microbes/microbe-scale.js' %}?v=20261122" defer></script>
+<link rel="stylesheet" href="{% static 'study_topics/microbes/microbe-family.css' %}?v=20261213u">
+<link rel="stylesheet" href="{% static 'study_topics/microbes/microbe-optics.css' %}?v=20261213u">
+<link rel="stylesheet" href="{% static 'study_topics/microbes/microbe-defense.css' %}?v=20261213u">
+<link rel="stylesheet" href="{% static 'study_topics/microbes/microbe-habits.css' %}?v=20261213u">
+<script src="{% static 'study_topics/microbes/microbe-scale-data.js' %}?v=20261213u" defer></script>
+<script src="{% static 'study_topics/microbes/microbe-scale.js' %}?v=20261213u" defer></script>
+<script src="{% static 'study_topics/microbes/microbe-optics-data.js' %}?v=20261213u" defer></script>
+<script src="{% static 'study_topics/microbes/microbe-optics.js' %}?v=20261213u" defer></script>
+<script src="{% static 'study_topics/microbes/microbe-defense-data.js' %}?v=20261213u" defer></script>
+<script src="{% static 'study_topics/microbes/microbe-defense.js' %}?v=20261213u" defer></script>
+<script src="{% static 'study_topics/microbes/microbe-habits-data.js' %}?v=20261213u" defer></script>
+<script src="{% static 'study_topics/microbes/microbe-habits.js' %}?v=20261213u" defer></script>
+<script src="{% static 'study_topics/microbes/microbe-atlas-data.js' %}?v=20261213u" defer></script>
+<script src="{% static 'study_topics/microbes/microbe-art.js' %}?v=20261213u" defer></script>
+<script src="{% static 'study_topics/microbes/microbe-food.js' %}?v=20261213u" defer></script>
+<script src="{% static 'study_topics/microbes/microbe-family.js' %}?v=20261213u" defer></script>
 {% endif %}
 {% if course_slug == 'probability' %}
 <script src="{% static 'study_topics/probability/probability-labs-data.js' %}?v=20261123" defer></script>
@@ -55,7 +96,7 @@
 <script src="{% static 'study_topics/astro/astro-observation-data.js' %}?v=e2183c67efe1" defer></script>
 <script src="{% static 'study_topics/astro/astro-observation.js' %}?v=49973adc65f7" defer></script>
 {% endif %}
-<script src="{% static topic|add:'-figures.js' %}{% if course_slug == 'sci' %}?v=3691cdb576af{% elif course_slug == 'astro' %}?v=30b29a3d6258{% elif course_slug == 'matter' %}?v=20261122b{% elif course_slug == 'microbes' %}?v=20261122{% elif course_slug == 'probability' %}?v=20261123{% elif course_slug == 'computing' %}?v=20261122c{% elif course_slug == 'food' %}?v=20261123b{% endif %}" defer></script>
+<script src="{% static topic|add:'-figures.js' %}{% if course_slug == 'sci' %}?v=20261213a{% elif course_slug == 'astro' %}?v=30b29a3d6258{% elif course_slug == 'matter' %}?v=20261213m{% elif course_slug == 'microbes' %}?v=20261213u{% elif course_slug == 'probability' %}?v=20261123{% elif course_slug == 'computing' %}?v=20261122c{% elif course_slug == 'food' %}?v=20261123b{% endif %}" defer></script>
 {% if course_slug == 'astro' %}
 <script src="{% static 'study_topics/astro/astro-photos.js' %}?v=20261129" defer></script>
 <script src="{% static 'study_topics/astro/astro-discovery-data.js' %}?v=20261116" defer></script>
@@ -65,7 +106,7 @@
 <script src="{% static 'study_topics/astro/astro-lab.js' %}?v=20261117" defer></script>
 {% endif %}
 {% if course_slug == 'hanzi-evo' %}<script src="{% static 'study_topics/hanzi-evo/hanzi-evo-player.js' %}?v=00a28db71462" defer></script>{% endif %}
-<script src="{% static topic|add:'-app.js' %}{% if course_slug == 'sci' %}?v=5aaa3e3acccd{% elif course_slug == 'lit' %}?v=77368374429d{% elif course_slug == 'astro' %}?v=da6d17747241{% elif course_slug == 'matter' %}?v=60828786f792{% elif course_slug == 'microbes' %}?v=93d8c710fcb9{% elif course_slug == 'probability' %}?v=bcd1f3e2d9e2{% elif course_slug == 'computing' %}?v=ab043cebe941{% elif course_slug == 'food' %}?v=15e54a7a6bae{% elif course_slug == 'hanzi-evo' %}?v=45b0c2b9c139{% endif %}" defer></script>
+<script src="{% static topic|add:'-app.js' %}{% if course_slug == 'sci' %}?v=20261213a{% elif course_slug == 'lit' %}?v=77368374429d{% elif course_slug == 'astro' %}?v=da6d17747241{% elif course_slug == 'matter' %}?v=20261213m{% elif course_slug == 'microbes' %}?v=20261213u{% elif course_slug == 'probability' %}?v=bcd1f3e2d9e2{% elif course_slug == 'computing' %}?v=ab043cebe941{% elif course_slug == 'food' %}?v=15e54a7a6bae{% elif course_slug == 'hanzi-evo' %}?v=45b0c2b9c139{% endif %}" defer></script>
 {% if course_slug == 'astro' or course_slug == 'sci' %}
 <script src="{% static 'study_topics/map-skills/experiment.js' %}?v=c2884b21d5bb" defer></script>
 {% endif %}
@@ -80,7 +121,7 @@
 {% include 'study_topics/_hanzi_reading.html' %}
 {% else %}
 <div class="study-course">
-  <div class="study-page" data-subject="{{ course_slug }}">
+  <div class="study-page" data-subject="{{ course_slug }}"{% if course_slug == 'sci' %} data-reader="{{ user.pk|default:'guest' }}"{% endif %}>
     <div class="study-shell">
       <aside class="sidebar">
         <p class="sidebar-label">{{ course_section }}目录</p>
@@ -92,7 +133,121 @@
         <p class="stats-pill" id="stats" role="status"></p>
       </aside>
       <div class="study-content">
+        {% if course_slug == 'sci' %}
+        <div class="sf-welcome">
+          <svg class="sf-sketch" aria-hidden="true" viewBox="0 0 240 118" data-reading-preserve>
+            <ellipse cx="118" cy="103" rx="112" ry="8" fill="#235653" opacity=".11"/>
+            <circle cx="136" cy="58" r="52" fill="#ffe4a1"/>
+            <g stroke="#214e55" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M93 92V43Q95 25 74 21Q70 40 93 43M94 58Q97 38 118 39Q115 59 94 58" fill="#69c69a"/>
+              <path d="M32 24H59V56L81 91Q88 103 74 103H16Q3 103 9 92L32 56Z" fill="#f3fcfd"/>
+              <path d="M26 71Q38 68 48 72T65 72L77 94Q79 99 72 99H17Q12 99 14 95Z" fill="#5dc8ce" stroke="none"/>
+              <path d="M29 24H62M31 48H40M26 65H35M72 81H63" fill="none"/>
+              <circle cx="152" cy="47" r="36" fill="#fcfff9"/><circle cx="152" cy="47" r="29" fill="#c1e9ed"/>
+              <path d="M174 76L212 109L222 96L184 64Z" fill="#e99144"/>
+              <path d="M140 65Q129 43 163 29Q176 66 140 65Z" fill="#51ac73"/>
+              <path d="M134 70L157 42M146 55L146 47M146 55L155 55" fill="none"/>
+            </g>
+            <g fill="#fff"><circle cx="35" cy="81" r="5"/><circle cx="56" cy="87" r="3"/><circle cx="30" cy="92" r="2"/></g>
+            <path d="M205 26V46M195 36H215M20 9V21M14 15H26" stroke="#e58d3a" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="49" cy="11" r="5" fill="#47b6bc"/><circle cx="228" cy="63" r="6" fill="#70bb9f"/>
+          </svg>
+          <div><strong>{{ course_title }}</strong><span>{{ course_intro }}</span></div>
+          <nav aria-label="亲子实验推荐">
+            <a href="#lesson-su4-1">小孔成像</a><a href="#lesson-su4-5">听音挑战</a>
+            <a href="#lesson-su3-4">坐上竹排</a><a href="#lesson-su7-4">天气日记</a>
+            <button type="button" data-act="surprise">随机抽一课</button>
+          </nav>
+        </div>
+        {% elif course_slug == 'matter' %}
+        <div class="mt-start" id="mt-start">
+          <div class="mt-intro">
+            <svg aria-hidden="true" class="mt-sketch" data-reading-preserve viewBox="0 0 260 142">
+              <ellipse cx="125" cy="124" rx="116" ry="9" fill="#484075" opacity=".13"/>
+              <circle cx="144" cy="69" r="63" fill="#fce6a5"/>
+              <g stroke="#383866" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">
+                <g transform="rotate(-14 112 79)">
+                  <path d="M104 34h31v33l27 42q7 13-7 13H83q-14 0-7-13l28-42Z" fill="#fafcff"/>
+                  <path d="M98 85q11-6 21 0t22 0l17 26q4 7-5 7H85q-9 0-5-7Z" stroke="none" fill="#9c78dc"/>
+                  <path d="M107 48v19l-19 32M133 86h8m-4 10h10m-5 10h10" stroke="#dad4f3" fill="none"/>
+                  <rect x="98" y="28" width="43" height="10" rx="5" fill="#fff"/>
+                  <g fill="white" stroke="none"><circle cx="106" cy="102" r="5"/><circle cx="124" cy="94" r="3"/><circle cx="95" cy="110" r="2.5"/></g>
+                </g>
+                <path d="M20 56h65v61q0 7-8 7H36q-8 0-8-7V65Z" fill="#fff"/>
+                <path d="M32 78H81V115q0 5-5 5H37q-5 0-5-5Z" fill="#57c5d8" stroke="none"/>
+                <path d="M32 74q10-4 24 0t25 0v18H32Z" fill="#ffbc57" stroke="none"/>
+                <path d="M73 68h11m-7 11h7m-11 11h11m-7 11h7m-11 11h11" stroke-width="2.8"/>
+                <g transform="rotate(19 199 80)">
+                  <rect x="181" y="33" width="30" height="94" rx="15" fill="#fff"/>
+                  <rect x="176" y="32" width="40" height="9" rx="4" fill="#fff"/>
+                  <path d="M185 69q7 4 22 0v44a11 11 0 0 1-22 0Z" fill="#f1798d" stroke="none"/>
+                  <path d="M191 76v28" stroke="#ffbdc2"/>
+                </g>
+                <circle cx="90" cy="17" r="7" fill="#b49aec"/><circle cx="68" cy="32" r="5" fill="#77d2ca"/>
+                <circle cx="236" cy="90" r="6" fill="#72cecf"/>
+                <path d="M31 22v18M22 31h18M160 17v14M153 24h14M222 97v16m-8-8h16" stroke="#df8735"/>
+              </g>
+            </svg>
+            <div><strong>{{ course_title }}</strong><p>{{ course_intro }}</p>
+              <a class="mt-mix-link" href="#mix">开混合实验台 <span>45 组配对 →</span></a>
+            </div>
+          </div>
+          <nav data-mt-trails aria-label="亲子探索路线，每条三课"></nav>
+        </div>
+        {% elif course_slug == 'microbes' %}
+        <template id="mf-body-lesson">
+          <p><a href="{% url 'science-body-lesson' 'immunity' %}">去人体奥秘站看看，小擦伤旁谁先赶来？ ↗</a></p>
+        </template>
+        <section class="mf-start" id="microbe-start" aria-label="亲子探索">
+          <div class="mf-lead">
+            <svg class="mf-microscope" data-reading-preserve aria-hidden="true" viewBox="0 0 292 158">
+              <ellipse cx="153" cy="142" rx="127" ry="10" fill="#215872" opacity=".12"/>
+              <circle cx="138" cy="77" r="71" fill="#b7e9db"/>
+              <g stroke="#20445c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M135 45C199 27 218 110 150 127" fill="none" stroke-width="24"/>
+                <path d="M135 45C199 27 218 110 150 127" fill="none" stroke="#55c9af" stroke-width="16"/>
+                <path d="M121 94h37v9h-37z" fill="#eb8265"/>
+                <path d="M106 102h63v11h-63zM126 113h19v18h-19z" fill="#fefffc"/>
+                <path d="M101 127h76q18 0 19 16H83q1-16 18-16Z" fill="#1c988f"/>
+                <g transform="rotate(28 135 42)">
+                  <path d="M125 12h19v18h-19zM127 68h16v20h-16z" fill="#fff"/>
+                  <rect x="119" y="8" width="31" height="11" rx="4" fill="#317492"/>
+                  <rect x="117" y="26" width="36" height="50" rx="7" fill="#fff"/>
+                  <path d="M121 60h28v11h-28z" fill="#ffc561" stroke="none"/>
+                </g>
+                <circle cx="176" cy="65" r="15" fill="#ffbc53"/>
+                <circle cx="176" cy="65" r="5" fill="#fff" stroke-width="3"/>
+              </g>
+              <g stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+                <g transform="translate(50 77) rotate(-29)" stroke="#155876">
+                  <rect x="-34" y="-20" width="68" height="40" rx="20" fill="#76dce1"/>
+                  <path d="M33 0c20-15 20 26 38 6M-24-10l-6-7M-6-20v-9M11-20l4-6M-9 20v7M18 20l4 5" fill="none"/>
+                  <path d="M-17-4h1M5-5h1M16 6h1" stroke-width="7"/>
+                  <path d="M-9 3q4 8 10 3" fill="none"/>
+                </g>
+                <g transform="translate(240 63)" stroke="#704882">
+                  <path d="M-29-10Q-35-35-14-30Q-5-19 4-26Q28-35 23-9Q14 0 28 5Q41 21 15 22Q4 20 0 33Q-14 46-21 23Q-21 16-36 13Q-51-2-29-10Z" fill="#c9a7ed"/>
+                  <ellipse cx="-7" cy="2" rx="14" ry="10" fill="#936ac9"/>
+                  <circle cx="12" cy="-16" r="4" fill="#fff"/><circle cx="-10" cy="22" r="3" fill="#fff"/>
+                </g>
+                <path d="M64 14v20M54 24h20m149 83v16m-8-8h16" stroke="#da7d38"/>
+                <circle cx="21" cy="36" r="6" stroke="#408ca2" fill="#fff"/><circle cx="253" cy="125" r="7" fill="#ffc46b" stroke="#b46b24"/>
+                <circle cx="63" cy="125" r="9" stroke="#43928b" fill="#fff"/>
+              </g>
+            </svg>
+            <div><strong>{{ course_title }}</strong><p>{{ course_intro }}</p>
+              <div class="mf-links">
+                <a href="#lesson-mm2-4">玩尺度缩放台</a>
+                <a href="#lesson-mm5-2">洗手比一比</a>
+                <button type="button" data-mf-notes>观察手册</button>
+              </div>
+            </div>
+          </div>
+          <nav aria-label="三条亲子路线，每条三课" data-mf-trails></nav>
+        </section>
+        {% else %}
         <div class="textbook-banner"><strong>{{ course_title }}</strong><span>{{ course_intro }}</span></div>
+        {% endif %}
         <div class="toolbar" role="search" aria-label="{{ course_title }}学习工具">
           <div class="search-box">
             <span aria-hidden="true">🔎</span>

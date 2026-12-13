@@ -4,25 +4,52 @@
 {% block content %}
 {% include 'study_topics/tool_layout_css.html' %}
 {% static 'study_topics/great-works.svg' as diagrams %}
-<link rel="stylesheet" href="{% static 'study_topics/great-works.css' %}?v=2">
-<script src="{% static 'study_topics/great-works.js' %}?v=1" defer></script>
-<article class="works-page topic-tool-page">
+<link rel="stylesheet" href="{% static 'study_topics/great-works.css' %}?v=3">
+{% if work %}<script src="{% static 'study_topics/works/' %}{{ work.id }}.js?v=1" defer></script>{% endif %}
+<script src="{% static 'study_topics/great-works.js' %}?v=2" defer></script>
+<article class="works-page topic-tool-page" data-reader="{{ user.pk|default:'guest' }}">
   {% if not work %}
-  <header class="works-hero">
-    <p class="works-kicker">工程观察手册　/　历史 · 地理 · 科学</p>
-    <h1>{{ course.title }}</h1><p>{{ course.intro }}</p>
+  <header class="works-intro">
+    <div><h1>{{ course.title }}</h1><p>{{ course.intro }}</p></div>
+    <div class="works-tools">
+      <button type="button" data-photo-toggle aria-pressed="false" hidden>切换实景（需联网）</button>
+      <a href="#compare">比较两项工程 ↓</a>
+    </div>
   </header>
-<div class="study-reading-layout" data-sidebar-layout=".works-side" data-sidebar-width="280px" data-sidebar-label="工程侧栏">
-  {% include 'study_topics/_works_sidebar.html' %}
-<div class="study-reading-main">
-  <h2 id="directory">选择一处工程</h2>
-  <div class="works-grid">
-    {% for item in course.works %}<a class="works-card" href="{% url 'great-work-detail' item.id %}">
-      <span class="works-media"><img src="{{ item.image }}" alt="{{ item.name }}实景照片（需联网）" loading="lazy"></span>
-      <div><small>档案 0{{ forloop.counter }}　/　{{ item.place }}</small>
-        <h3>{{ item.name }} <span aria-hidden="true">→</span></h3><p>{{ item.question }}</p></div>
-    </a>{% endfor %}
-  </div>
+  {% else %}
+  <header class="works-breadcrumb">
+    <a href="{% url 'great-works' %}">← 伟大工程</a><h1>{{ work.name }}</h1>
+    <span>{{ work.place }}　·　{{ work.period }}</span>
+  </header>
+  {% endif %}
+  <div class="study-reading-layout" data-sidebar-layout=".works-side" data-sidebar-width="265px" data-sidebar-breakpoint="960" data-sidebar-label="工程侧栏">
+    {% include 'study_topics/_works_sidebar.html' %}
+    <div class="study-reading-main">
+    {% if not work %}
+    <div id="directory">
+    {% for trail in trails %}
+      <section class="works-trail" aria-labelledby="trail-{{ forloop.counter }}">
+        <header><h2 id="trail-{{ forloop.counter }}">{{ trail.name }}</h2><p>{{ trail.question }}</p></header>
+        <div class="works-grid">
+          {% for item in trail.works %}
+          <a class="works-card" href="{% url 'great-work-detail' item.id %}">
+            <div class="works-cover">
+              <svg class="works-scene" viewBox="0 0 800 320" aria-hidden="true" data-reading-preserve>
+                {% include 'study_topics/works/'|add:item.id|add:'.html' only %}
+              </svg>
+              <span class="works-media"><img loading="lazy" alt="{{ item.name }}实景照片（需联网）" src="{{ item.image }}"></span>
+            </div>
+            <div class="works-card-copy">
+              <div><small>{{ item.name }}</small><small data-mark="{{ item.id }}" hidden>✓ 已讲解</small></div>
+              <h3>{{ item.lab.title }} <span aria-hidden="true">↗</span></h3>
+              <p>{{ item.question }}</p>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+    </div>
   <section id="compare" class="works-panel" aria-labelledby="compare-title">
     <p class="works-kicker">工程师的对照笔记</p><h2 id="compare-title">比较两项工程</h2>
     <p>先猜猜它们面对的是不是同一种难题，再逐行比较：为什么同样是过水，有时要架桥，有时却要把车道放到海底？</p>
@@ -41,19 +68,13 @@
     </tbody></table>
     {% endif %}
   </section>
-  </div>
-  </div>
   {% else %}
-  <header class="works-hero">
-    <p class="works-kicker">伟大工程　/　工程档案</p><h1>{{ work.name }}</h1><p>{{ work.place }}　·　{{ work.period }}</p>
-  </header>
-<div class="study-reading-layout" data-sidebar-layout=".works-side" data-sidebar-width="280px" data-sidebar-label="工程侧栏">
-  {% include 'study_topics/_works_sidebar.html' %}
-<div class="study-reading-main">
+  {% include 'study_topics/_works_lab.html' %}
   <section aria-labelledby="design-question">
     <h2 id="design-question">{{ work.question }}</h2><p class="works-lead">{{ work.setting }}</p>
+    <div class="works-comparison">
     <figure class="works-photo works-media">
-      <img src="{{ work.image }}" alt="{{ work.name }}实景照片（需联网）">
+      <img src="{{ work.image }}" alt="{{ work.name }}实景照片（需联网）" loading="lazy">
       <figcaption>{% if work.gallery %}{{ work.gallery.0.caption }}　<a href="{{ work.gallery.0.page }}" target="_blank" rel="noopener noreferrer">图源 ↗</a>{% endif %}</figcaption>
     </figure>
     <figure class="works-figure">
@@ -66,11 +87,12 @@
       </svg>
       <figcaption>{{ work.caption }}</figcaption>
     </figure>
+    </div>
     <h3>循着编号读图</h3>
     <ol class="works-clues">{% for clue in work.clues %}<li id="clue-{{ forloop.counter }}" tabindex="-1">
       <strong>{{ forloop.counter }} · {{ clue.label }}</strong><p>{{ clue.text }}</p>
     </li>{% endfor %}</ol>
-    <h3>为什么这样设计？</h3><p class="works-lead">{{ work.solution }}</p><p class="works-lead">{{ work.tradeoff }}</p>
+    <details class="works-explain"><summary>为什么这样设计？</summary><p class="works-lead">{{ work.solution }}</p><p class="works-lead">{{ work.tradeoff }}</p></details>
   </section>
   <section class="works-panel" aria-labelledby="facts-title">
     <p class="works-kicker">用数字校准印象</p><h2 id="facts-title">数字与事实</h2>
@@ -79,6 +101,7 @@
   <section aria-labelledby="gallery-title">
     <h2 id="gallery-title">更多影像</h2>
     <p class="works-gallery-note">以下照片来自维基共享资源（需联网），每张都附出处链接。</p>
+    <p data-gallery-empty hidden>照片暂时无法加载，可以先用本地原理图读工程。</p>
     <div class="works-gallery">{% for item in work.gallery %}{% if not forloop.first %}
       <figure class="works-media">
         <img src="{{ item.src }}" alt="{{ work.name }}：{{ item.caption }}（需联网）" loading="lazy">
@@ -97,8 +120,13 @@
     {% endfor %}</ul>{% endif %}
     <details><summary>图文依据（外部资料需联网）</summary><ul>{% for source in work.sources %}<li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.label }} ↗</a></li>{% endfor %}</ul></details>
   </section>
-  </div>
-  </div>
+  <nav class="works-next" aria-label="接着探索">
+    <a href="{% url 'great-works' %}#directory">← 六项工程总览</a>
+    {% if next_work %}<a href="{% url 'great-work-detail' next_work.id %}">下一站 · {{ next_work.lab.title }} →</a>
+    {% else %}<a href="{% url 'great-works' %}#compare">比较两项工程 →</a>{% endif %}
+  </nav>
   {% endif %}
+    </div>
+  </div>
 </article>
 {% endblock %}

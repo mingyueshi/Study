@@ -1,0 +1,81 @@
+{% with lab=work.lab %}
+<div id="experiment">
+  <section class="works-lab" data-work="{{ work.id }}" aria-labelledby="lab-title">
+    <header class="works-heading">
+      <h2 id="lab-title">{{ lab.title }}</h2>
+      <div class="works-tools" hidden data-interactive>
+        <button type="button" data-guess aria-controls="works-guesses" aria-expanded="false">一起猜</button>
+        <button type="button" data-freeze aria-pressed="false">留图对照</button>
+        <button type="button" data-focus aria-haspopup="dialog">放大讲解</button>
+      </div>
+    </header>
+    <div id="works-guesses" class="works-guess" hidden>
+      <h3>{{ lab.question }}</h3>
+      <div role="status" tabindex="-1" data-turn></div>
+      <div class="works-tools" data-choices>
+        {% for choice in lab.choices %}<button type="button" data-choice="{{ forloop.counter0 }}">{{ choice }}</button>{% endfor %}
+      </div>
+      <div class="works-tools">
+        <button type="button" data-pass hidden>轮到家长选</button>
+        <button type="button" data-reveal hidden>揭晓理由</button>
+        <button type="button" data-retry hidden>重新猜</button>
+      </div>
+      <p data-reason hidden>{{ lab.reason }}</p>
+    </div>
+    <div class="works-mission">
+      <span data-roles>家长当{{ lab.roles.0 }}，孩子当{{ lab.roles.1 }}</span>
+      <span data-goal>{{ lab.goal }}</span>
+    </div>
+    <div class="works-desk">
+      <figure class="works-still" hidden>
+        <img alt="刚才的模型" width="800" height="320">
+        <figcaption></figcaption>
+      </figure>
+      <div class="works-window">
+        <svg class="works-scene" viewBox="0 0 800 320" role="img" aria-labelledby="model-name" data-reading-preserve>
+          <title id="model-name">{{ work.name }}教学示意图</title>
+          {% include 'study_topics/works/'|add:work.id|add:'.html' only %}
+          <g data-pointer visibility="hidden" fill="none" stroke-width="4" pointer-events="none">
+            <circle r="24" stroke="#fff" stroke-width="8"/><circle r="24" stroke="#aa3815"/>
+          </g>
+        </svg>
+        <span class="works-live" hidden>现在 · 换个条件，看看哪里变了</span>
+      </div>
+      <div class="works-console" hidden data-interactive>
+        <div class="works-readings" data-readings aria-label="现场观察"></div>
+        <div class="works-actions" role="group" aria-label="操作工程模型">
+          {% for key,label in lab.actions %}<button type="button" data-action="{{ key }}">{{ label }}</button>{% endfor %}
+        </div>
+        <div class="works-report" role="status" aria-atomic="true">
+          <strong data-success hidden>任务达成</strong>
+          <span data-feedback></span>
+        </div>
+        <div class="works-tools works-tools-bottom">
+          <button type="button" data-hint>给点提示</button>
+          <button type="button" data-undo disabled>上一步</button>
+          <button type="button" data-reset>重来</button>
+          <button type="button" data-swap aria-pressed="false">交换角色</button>
+        </div>
+        <p class="works-tip" data-tip role="status" hidden></p>
+      </div>
+    </div>
+    <div class="works-foot">
+      <span data-model-info>教学示意 · {{ lab.limit }}</span>
+      <button type="button" data-clear-pointer hidden>清除指示圈</button>
+    </div>
+    <div class="works-recap" hidden data-interactive>
+      <span data-discuss>{{ lab.swap }}</span>
+      <button type="button" data-mastered aria-pressed="false">我能讲清了</button>
+    </div>
+    <p class="works-note" role="status" data-saved hidden></p>
+    <div data-fallback>
+      <p>一起猜一猜，{{ lab.question }}</p>
+      <details><summary>对照猜想</summary><p>{{ lab.reason }}</p></details>
+      <p>换位讲一讲，{{ lab.swap }}</p>
+    </div>
+    <details class="works-paper"><summary>离开屏幕，动手做一做</summary><p>{{ lab.paper }}</p></details>
+  </section>
+</div>
+<dialog class="works-dialog" aria-label="{{ work.name }}放大讲解"></dialog>
+{{ lab|json_script:"works-lab-data" }}
+{% endwith %}

@@ -89,9 +89,14 @@
     const feedback = '<p class="sci-process-readout" data-experiment-reading></p><p class="sci-observation" data-experiment-note role="status"></p>';
     const progress = slider('progress', '操作进度', {min:0,max:100,initial:0}) + '<p class="sci-process-status" data-experiment-status role="status"></p>';
     const prompt = `<p class="sci-process-prompt">${esc(entry.prompt)}</p>`;
-    const content = magnetic
+    let content = magnetic
       ? `<div class="sci-lab-demo">${stage}<div class="sci-lab-operate">${prompt}${controls}${feedback}${player}${progress}</div></div>`
       : prompt + controls + player + stage + '<p class="sci-scroll-hint">左右滑动图示，看完整个观察场景。</p>' + feedback + progress;
+    if (kind === 'tone') {
+      const listen = window.SciListen?.html() || '';
+      content = prompt + '<div class="sci-tone-bench"><div>' + stage + controls + '</div>' + listen +
+        '<div class="sci-tone-slow"><b>慢放波形（无声）</b>' + player + progress + feedback + '</div></div>';
+    }
     const external = kind === 'electromagnet' && coilSettingsId;
     return `<section class="sci-process sci-experiment${magnetic ? ' sci-magnetic-experiment' : ''}" data-experiment="${kind}"${external ? ` data-experiment-settings="${esc(coilSettingsId)}"` : ''} aria-label="${esc(entry.title)}">` +
       (kind === 'electromagnet' && !external ? coilSettingsHTML() : '') + content +

@@ -1,0 +1,144 @@
+/* 科学实验室专用。继承学习设置中的背景、文字和强调色。 */
+.sf-welcome, .sf-unit, .sf-scene, .sf-round, .sf-more { line-height: 1.65; }
+.sf-welcome {
+  position: relative; padding: 16px 20px; margin-bottom: 12px;
+  background: linear-gradient(112deg, var(--card-tint), var(--soft));
+  border-radius: 18px; border: 1px solid var(--card-line);
+}
+.sf-welcome > div, .sf-welcome nav, .sf-unit nav, .sf-turn, .sf-switch, .sf-unit-line {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+}
+.sf-welcome strong { font-size: 23px; color: var(--green-dark); }
+.sf-welcome nav { margin-top: 8px; }
+.sf-welcome a, .sf-welcome button, .sf-switch button, .sf-turn button, .sf-focus, .sf-link {
+  min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  padding: 6px 14px; color: var(--ink); font-size: 16px; font-weight: 700; line-height: 1.45;
+  border: 1px solid var(--line); border-radius: 11px; background: var(--card); text-decoration: none;
+}
+.sf-welcome button, .sf-switch button[aria-pressed="true"], .sf-focus[aria-pressed="true"] {
+  background: #126955; border-color: #126955; color: #fff;
+}
+.sf-welcome a:hover, .sf-welcome button:hover, .sf-switch button:hover, .sf-turn button:hover, .sf-focus:hover {
+  border-color: var(--green); box-shadow: 0 2px 0 var(--green);
+}
+.sf-welcome :focus-visible, [data-subject="sci"] .kcard :is(button,summary,a):focus-visible {
+  outline: 3px solid var(--green); outline-offset: 3px;
+}
+.study-content:has(.sci-electric-topic) > .sf-welcome { display: none; }
+.study-course [data-subject="sci"] .toolbar { margin-bottom: 14px; }
+.sf-unit { margin-bottom: 14px; padding-inline: 4px; }
+.sf-unit-line h1 { font-size: 21px; margin: 0; }
+.sf-unit-line > details[open] { flex-basis: 100%; }
+.sf-unit nav { gap: 0 18px; }
+.sf-unit a, .sf-link, .sf-turn .sf-link {
+  min-height: 44px; display: inline-flex; align-items: center; color: var(--green-dark);
+  background: transparent; padding: 4px 0; border: none; font-weight: 650;
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb,currentColor 45%,transparent);
+}
+.sf-unit a:hover { text-decoration-color: currentColor; }
+[data-subject="sci"] .kcard { scroll-margin-top: 12px; }
+[data-subject="sci"] .kcard.learned::after { content: none; }
+[data-subject="sci"] .kcard.learned { background: var(--card); }
+[data-subject="sci"] .learn-btn { top: 18px; right: 14px; width: 42px; height: 42px; }
+[data-subject="sci"] .khead { padding-right: 50px; min-height: 44px; }
+.sf-focus { margin-inline-start: auto; padding-inline: 10px; color: var(--green-dark); }
+.sf-round { margin: 12px 0; border-radius: 14px; background: var(--soft); padding: 12px 16px; }
+.sf-round [hidden] { display: none !important; }
+.sf-question { font-size: 18px; font-weight: 750; margin: 0; }
+.sf-question b { margin-right: 6px; color: var(--green-dark); }
+.sf-turn { margin-top: 8px; }
+.sf-turn span { font-weight: 700; }
+.sf-turn .sf-link { margin-left: auto; }
+.sf-outcome { margin-top: 8px; }
+.sf-scene {
+  border: 1px solid var(--line); border-radius: 16px; padding: 16px;
+  margin: 14px auto; max-width: 960px; background: var(--card);
+}
+.sf-scene h4 { margin: 0; font-size: 20px; }
+.sf-scene p, .sf-more p { margin: 4px 0 8px; }
+.sf-scene svg { display: block; width: 100%; max-width: 760px; margin: 12px auto; border-radius: 12px; }
+.sf-note { background: var(--soft); padding: 10px 14px; border-radius: 10px; font-weight: 650; }
+.sf-more > summary {
+  min-height: 44px; padding-block: 8px; cursor: pointer; font-size: 16px;
+  color: var(--green-dark); font-weight: 750;
+}
+.sf-more a { color: var(--green-dark); }
+.sf-guide, .sf-teach { padding: 4px 12px; border: 1px solid var(--line); border-radius: 12px; margin-top: 12px; }
+.sf-teach { background: var(--soft); }
+.sf-example { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 0 20px; padding: 0 10px; }
+.sf-example .mex-q, .sf-example .sf-more[open] { flex-basis: 100%; }
+.sf-example .mex-q { background: transparent; color: var(--ink); padding-inline: 0; }
+.sf-guide .k-overview, .sf-guide .kli { color: var(--ink); }
+.sf-guide .klist.mis .kli { color: var(--muted); }
+.sf-focused :is(.kcard:not(.sf-current),.sf-unit,.search-head,.wgrid,.formula-card,.unit-head),
+.sf-focused .experiment-content > section:not(:has(.sf-current)) { display: none; }
+.sf-current .sf-question { font-size: 21px; }
+.sf-current .ktitle { font-size: 24px; }
+@media (max-width: 630px) {
+  .sf-welcome, .sf-round, .sf-scene { padding: 10px; }
+  .sf-welcome nav, .sf-switch, .sf-turn { gap: 6px; }
+  .sf-switch button, .sf-welcome a, .sf-welcome button { padding-inline: 9px; flex-grow: 1; }
+  .sf-welcome span { font-size: 16px; }
+  [data-subject="sci"] .kcard { padding: 12px 10px; }
+  [data-subject="sci"] .learn-btn { top: 12px; right: 10px; }
+  .sf-turn span { flex-basis: 100%; }
+  .sf-turn [data-pick] { flex: 1 1 95px; }
+  .sf-turn .sf-link { margin-left: 0; }
+  .sf-focus { margin-left: 0; }
+}
+@media print {
+  .sf-welcome, .sf-unit nav, .sf-focus, .sf-link, .sf-turn span, .sf-switch button[aria-pressed="false"] { display: none !important; }
+  [data-subject="sci"] .kcard { break-inside: auto; page-break-inside: auto; animation: none; }
+  .sf-switch, .sf-turn { break-after: avoid; }
+  .sf-turn button, .sf-switch button[aria-pressed="true"] { color: black; background: white; border-color: #666; }
+  .sf-example, .sf-round, .sf-scene, .sf-teach { break-inside: avoid; }
+  .sf-unit h1, [data-subject="sci"] .khead { break-after: avoid; }
+}
+.sf-sketch { display: none; }
+.sf-round [data-check] { margin-right: 18px; }
+.sf-round [data-pick]:hover { box-shadow: none; border-color: var(--line); background: var(--card); }
+.sf-round [data-pick]:active { border-color: var(--green); background: var(--soft); }
+.sf-outcome[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
+.sf-welcome { overflow: hidden; container-type: inline-size; }
+@container (min-width: 735px) {
+  .sf-sketch { display: block; position: absolute; width: 23%; right: 14px; bottom: 6px; max-height: 112px; }
+  .sf-welcome > div, .sf-welcome nav { margin-right: 23%; }
+}
+@container (max-width: 480px) {
+  .sf-sketch { display: block; position: absolute; width: 80px; right: 12px; top: 3px; }
+  .sf-welcome strong { padding-right: 82px; }
+  .sf-welcome span { width: 100%; }
+}
+/* 窄屏将原翻页键排到右下角，留出图面和中部的滑杆操作区。 */
+@media screen and (max-width: 759px) {
+  body:has(.study-page[data-subject="sci"]) .site-scroll-tools:not([hidden]) {
+    display: flex; top: auto; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); transform: none;
+  }
+  html:has(.study-page[data-subject="sci"]) { scroll-padding-bottom: 64px; }
+}
+.fig[data-fig="sci-animal-class"] { background: var(--card); color: var(--ink); }
+.sf-animals { margin: 8px 0 16px; color: var(--ink); text-align: left; }
+.sf-animals > div {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px),1fr)); gap: 8px;
+  margin-top: 8px;
+}
+.sf-animals details {
+  background: var(--soft); padding: 6px; border-radius: 12px; text-align: center;
+  font-size: 16px; line-height: 1.6; border: 1px solid var(--line);
+}
+.sf-animals + .sf-animals details { background: var(--card-tint); }
+.sf-animals details[open] { border-color: var(--green); }
+.sf-animals summary span { flex: 1; margin-left: 10px; }
+.sf-animals summary svg { width: 48px; max-width: 100%; display: block; margin: auto; }
+.sf-animals .sf-more > summary { padding: 0 2px; }
+.sf-animals b { display: block; margin-top: 6px; }
+@media print { .sf-animals { break-inside: avoid; } }
+
+.sf-viewport { max-width: 100%; }
+.sf-zoom { margin-bottom: 4px; color: #14674f; }
+.sf-zoom[aria-pressed="true"]::after { content: " · 左右滑动查看"; font-weight: 500; }
+.sf-viewport:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+@media screen {
+  .sf-viewport.sf-zoomed { overflow-x: auto; overscroll-behavior-x: contain; }
+  .sf-viewport.sf-zoomed > svg.fig-svg { width: 135%; min-width: 920px; max-width: none; transform: none; }
+}

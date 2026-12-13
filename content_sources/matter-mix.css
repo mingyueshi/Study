@@ -1,0 +1,101 @@
+/* 所有颜色、布局和控件限定在虚拟混合台内。 */
+.mt-mix[data-matter-mix] {
+  container-type: inline-size;
+  font: inherit; color: var(--ink); line-height: 1.65; overflow-wrap: anywhere;
+}
+.mt-mix [hidden] { display: none !important; }
+.mt-mix p { margin: 6px 0; }
+.mt-mix .mt-mix-safety { font-size: 16px; margin: 0 0 12px; }
+.mt-mix .mx-line, .mt-mix .mt-mix-slots { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.mt-mix button, .mt-mix summary { font: inherit; font-weight: 700; min-height: 44px; cursor: pointer; }
+.mt-mix button {
+  padding: 6px 12px; color: var(--ink); border: 1px solid var(--line);
+  background: var(--card); border-radius: 11px; line-height: 1.45;
+}
+.mt-mix button:hover:enabled { border-color: var(--green); }
+.mt-mix button[aria-pressed="true"] { background: var(--soft); color: var(--green-dark); border-color: var(--green); box-shadow: inset 0 -3px var(--green); }
+.mt-mix button:disabled { opacity: .55; cursor: default; }
+.mt-mix :is(button,a,summary):focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.mt-mix summary { padding-block: 8px; color: var(--green-dark); }
+.mt-mix .mx-tasks button { flex: 1 0 auto; }
+.mt-mix [data-mix-question] { font-weight: 700; margin: 10px 0; }
+.mt-mix .mt-mix-palette { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 8px; margin: 10px 0; }
+.mt-mix .mt-reagent {
+  display: flex; align-items: center; justify-content: center; text-align: center; gap: 4px; padding: 7px 4px;
+}
+.mt-mix .mt-reagent span { font-size: 21px; }
+.mt-mix .mt-mix-slots { margin-block: 12px; }
+.mt-mix .mt-mix-slots b { color: var(--green-dark); }
+.mt-mix [data-mix-reset] { margin-left: auto; }
+.mt-mix .mx-desk { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 16px; align-items: center; }
+.mt-mix .mt-mix-stage { overflow: hidden; border: 0; border-radius: 16px; background: transparent; }
+.mt-mix svg { display: block; width: 100%; height: auto; border-radius: 14px; }
+.mt-mix .mt-mix-status { color: var(--ink); font-size: 17px; margin: 0 0 9px; }
+.mt-mix [data-mix-predict] { flex: 1 1 auto; }
+.mt-mix [data-mix-start], .mt-mix [data-mix-keep], .mt-mix [data-mix-next], .mt-mix [data-mix-again] {
+  color: #fff; background: #146a56; border-color: #146a56; min-height: 48px;
+}
+.mt-mix [data-mix-start] { margin-top: 10px; width: 100%; }
+.mt-mix .mt-mix-observe {
+  background: var(--soft); color: var(--ink); border-color: var(--line); gap: 0; margin: 0;
+}
+.mt-mix .mt-mix-text, .mt-mix .mt-mix-why { color: var(--ink); font-size: 17px; }
+.mt-mix .mt-mix-why { font-weight: 500; }
+.mt-mix .mx-note { color: var(--muted); font-size: 15px; }
+.mt-mix [data-mix-compare], .mt-mix .mt-mix-records {
+  padding-top: 14px; margin-top: 14px; border-top: 1px solid var(--line);
+}
+.mt-mix [data-mix-samples] { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 10px; }
+.mt-mix [data-mix-samples] svg { max-width: 290px; margin: 8px auto; }
+.mt-mix [data-mix-samples] b { display: block; text-align: center; }
+.mt-mix [data-mix-prompt] { font-weight: 700; }
+.mt-mix .mx-help { margin-block: 8px; }
+.mt-mix .mx-help li { margin-left: 18px; }
+.mt-mix .mx-help a { display: inline-block; margin-right: 12px; padding-block: 8px; color: var(--green-dark); }
+.mt-mix .mt-rec-count { color: var(--green-dark); font-size: 16px; margin: 0; }
+.mt-mix [data-mix-wipe] { margin-left: auto; }
+.mt-mix [data-mix-storage] { font-size: 15px; color: var(--muted); }
+.mt-mix [data-mix-confirm] { background: var(--soft); padding: 10px; border-radius: 12px; }
+.mt-mix .mt-rec-table { font-size: 16px; }
+.mt-mix .mt-rec-table thead th { font-size: 16px; background: var(--soft); color: var(--ink); }
+.mt-mix .mt-rec-table tr > :last-child { width: 82px; text-align: center; }
+.mt-mix .mt-rec-table :is(td,th) { vertical-align: middle; }
+.mt-mix .mt-rec-table details { color: var(--muted); }
+.mt-mix .mt-rec-kind { white-space: normal; font-size: 14px; }
+@container (max-width: 680px) {
+  .mt-mix .mt-mix-palette { grid-template-columns: repeat(auto-fit,minmax(min(100%,118px),1fr)); }
+  .mt-mix .mx-desk { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .mt-mix .mt-mix-stage { max-width: 310px; width: 100%; margin: 0 auto; }
+  .mt-mix .mt-mix-slots b { flex: 1 0 auto; }
+  .mt-mix [data-mix-new] { margin-right: auto; }
+  .mt-mix .mt-rec-table :is(td,th), .mt-mix .mt-rec-table button { padding: 6px; }
+  .mt-mix .mt-rec-table tr > :last-child { width: 62px; }
+}
+@container (max-width: 430px) {
+  .mt-mix .mx-tasks button { flex: 1 1 115px; }
+  .mt-mix .mt-mix-palette { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .mt-mix .mt-reagent { flex-wrap: wrap; }
+  .mt-mix .mt-mix-slots, .mt-mix .mx-line { gap: 6px; }
+  .mt-mix .mt-rec-table { table-layout: fixed; }
+  .mt-mix .mt-rec-table tr > :first-child { width: 31%; }
+  .mt-mix [data-mix-samples] { gap: 8px; }
+  .mt-mix [data-mix-samples] b { min-height: 3.3em; }
+}
+@keyframes mx-add { from { transform: translateY(-180px); } 47% { transform: translateY(0); } to { transform: translateY(100px); } }
+@keyframes mx-fall { from { transform: translateY(-40px); } to { transform: translateY(142px); } }
+@keyframes mx-rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes mx-bubble { from { transform: translateY(17px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes mx-drop { from { transform: scale(.25); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  .mt-mix .mx-add { animation: mx-add .85s ease-in both; }
+  .mt-mix .mx-fall { animation: mx-fall .85s ease-in both; }
+  .mt-mix .mx-rise { transform-origin: 160px 180px; animation: mx-rise .45s .4s ease-out both; }
+  .mt-mix .mx-reveal .mx-bubble { animation: mx-bubble .5s ease-out both; }
+  .mt-mix .mx-reveal .mx-drop { transform-origin: center; transform-box: fill-box; animation: mx-drop .5s ease-out both; }
+}
+@media print {
+  .mt-mix :is(button,.mt-mix-palette,.mx-tasks,.mx-help,[data-mix-guess],[data-mix-confirm],[data-mix-storage]),
+  .mt-mix .mt-rec-table tr > :last-child { display: none !important; }
+  .mt-mix .mt-mix-stage { display: block !important; max-width: 300px; }
+  .mt-mix .mx-desk, .mt-mix [data-mix-compare], .mt-mix .mt-rec-table tr { break-inside: avoid; }
+}

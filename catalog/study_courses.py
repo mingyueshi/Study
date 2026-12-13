@@ -65,21 +65,21 @@ literature_study = TemplateView.as_view(template_name='study_topics/course.html'
 science_lab = TemplateView.as_view(template_name='study_topics/course.html', extra_context={
     'study_area': 'science', 'study_label': '科学',
     'course_slug': 'sci', 'course_title': '科学实验室', 'course_section': '实验主题',
-    'course_intro': '从身边的现象提出问题，用图示、观察和小实验寻找答案。',
+    'course_intro': '孩子先猜，家长再选。一起找证据，最后换孩子当老师。',
     'course_links': (('science-elements', '查元素周期表'),),
 })
 
 matter_lab = TemplateView.as_view(template_name='study_topics/course.html', extra_context={
     'study_area': 'science', 'study_label': '科学',
     'course_slug': 'matter', 'course_title': '物质实验室', 'course_section': '化学启蒙',
-    'course_intro': '东西是由什么组成的？混在一起会怎样？五个化学启蒙室，从三态变化一路做到元素周期表。',
+    'course_intro': '孩子先猜，家长接招。一起做屏幕实验，再交换角色讲一讲。',
     'course_links': (('science-elements', '查元素周期表'), ('science-rumors', '科学流言粉碎机')),
 })
 
 microbes_lab = TemplateView.as_view(template_name='study_topics/course.html', extra_context={
     'study_area': 'science', 'study_label': '科学',
     'course_slug': 'microbes', 'course_title': '微生物·看不见的世界', 'course_section': '微生物',
-    'course_intro': '一滴水里有什么？细菌是好还是坏？从四大家族到尺度缩放台，再到发酵厨房和免疫防线。',
+    'course_intro': '选一条路线，走三站。孩子先猜，家长接着猜，一起看图找证据。',
     'course_links': (('science-body', '人体奥秘站'), ('science-rumors', '科学流言粉碎机')),
 })
 

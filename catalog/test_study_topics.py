@@ -122,6 +122,9 @@ class StudyTopicPageTests(SimpleTestCase):
         directory = self.client.get(reverse('great-works'))
         self.assertContains(directory, '<h1>伟大工程</h1>', html=True)
         self.assertEqual(len(directory.context['course']['works']), 6)
+        self.assertContains(directory, 'class="works-scene"', count=6)
+        route = [work for trail in directory.context['trails'] for work in trail['works']]
+        self.assertCountEqual(route, directory.context['course']['works'])
         for work in directory.context['course']['works']:
             with self.subTest(work=work['id']):
                 url = reverse('great-work-detail', args=[work['id']])
@@ -129,6 +132,19 @@ class StudyTopicPageTests(SimpleTestCase):
                 self.assertContains(directory, work['image'])
                 page = self.client.get(url)
                 self.assertContains(page, f'<h1>{work["name"]}</h1>', html=True)
+                self.assertContains(page, 'id="experiment"')
+                self.assertContains(page, 'id="works-lab-data" type="application/json"')
+                self.assertContains(page, work['lab']['paper'])
+                self.assertContains(page, work['lab']['goal'])
+                self.assertContains(page, f'data-work="{work["id"]}"')
+                self.assertContains(page, 'class="works-scene"', count=1)
+                self.assertContains(page, 'data-action="', count=len(work['lab']['actions']))
+                asset = f'study_topics/works/{work["id"]}.js'
+                self.assertTrue(finders.find(asset))
+                self.assertContains(page, asset)
+                self.assertNotContains(directory, asset)
+                index = route.index(work)
+                self.assertEqual(page.context['next_work'], route[index + 1] if index + 1 < len(route) else None)
                 self.assertContains(page, f'great-works.svg#{work["id"]}')
                 self.assertContains(page, work['image'])
                 self.assertContains(page, work['gallery'][0]['caption'])
@@ -282,15 +298,19 @@ class StudyTopicPageTests(SimpleTestCase):
                         assets.index('/static/study_topics/sci/sci-process.js'))
         self.assertLess(assets.index('/static/study_topics/sci/sci-process.js'),
                         assets.index('/static/study_topics/matter/matter-figures.js'))
-        data = '/static/study_topics/matter/matter-mix-data.js'
-        player = '/static/study_topics/matter/matter-mix.js'
-        self.assertIn(data, assets)
-        self.assertIn(player, assets)
-        self.assertLess(assets.index(data), assets.index(player))
-        self.assertLess(assets.index(player), assets.index('/static/study_topics/matter/matter-figures.js'))
+        prefix = '/static/study_topics/matter/matter-'
+        for module in ('family', 'phase', 'elements', 'mix'):
+            self.assertIn(f'{prefix}{module}.css', assets)
+            self.assertLess(assets.index(f'{prefix}{module}-data.js'), assets.index(f'{prefix}{module}.js'))
+            self.assertLess(assets.index(f'{prefix}{module}.js'), assets.index(prefix+'figures.js'))
+        self.assertLess(assets.index(prefix+'family-data.js'), assets.index(prefix+'bench.js'))
+        self.assertLess(assets.index(prefix+'bench.js'), assets.index(prefix+'app.js'))
+        self.assertIn(prefix+'figures.css', assets)
         self.assertLess(assets.index('/static/study_topics/matter/matter-figures.js'),
                         assets.index('/static/study_topics/matter/matter-app.js'))
         response = self.client.get(reverse('science-matter'))
+        self.assertContains(response, 'href="#mix"')
+        self.assertContains(response, 'data-mt-trails')
         self.assertContains(response, f'href="{reverse("science-elements")}"')
         self.assertContains(response, f'href="{reverse("science-rumors")}"')
         self.assertNotContains(response, 'study_topics/sci/sci-experiments')
@@ -298,6 +318,15 @@ class StudyTopicPageTests(SimpleTestCase):
     def test_microbes_lab_orders_scale_assets_before_consumers(self):
         page = TopicMarkup(self.client.get(reverse('science-microbes')).content.decode())
         assets = [url.split('?')[0] for url in page.assets]
+        prefix = '/static/study_topics/microbes/microbe-'
+        for name in ('family', 'optics', 'defense', 'habits'):
+            self.assertIn(f'{prefix}{name}.css', assets)
+            if name != 'family':
+                self.assertLess(assets.index(f'{prefix}{name}-data.js'), assets.index(f'{prefix}{name}.js'))
+            self.assertLess(assets.index(f'{prefix}{name}.js'), assets.index('/static/study_topics/microbes/microbes-figures.js'))
+        self.assertLess(assets.index(prefix+'scale.js'), assets.index(prefix+'optics.js'))
+        self.assertLess(assets.index(prefix+'atlas-data.js'), assets.index(prefix+'food.js'))
+        self.assertLess(assets.index(prefix+'art.js'), assets.index('/static/study_topics/microbes/microbes-figures.js'))
         data = '/static/study_topics/microbes/microbe-scale-data.js'
         player = '/static/study_topics/microbes/microbe-scale.js'
         self.assertIn(data, assets)
@@ -307,6 +336,10 @@ class StudyTopicPageTests(SimpleTestCase):
         self.assertLess(assets.index('/static/study_topics/microbes/microbes-figures.js'),
                         assets.index('/static/study_topics/microbes/microbes-app.js'))
         response = self.client.get(reverse('science-microbes'))
+        self.assertContains(response, 'data-mf-trails')
+        self.assertContains(response, f'href="{reverse("science-body-lesson", args=["immunity"])}"')
+        self.assertContains(response, 'href="#lesson-mm2-4"')
+        self.assertContains(response, 'href="#lesson-mm5-2"')
         self.assertContains(response, f'href="{reverse("science-body")}"')
         self.assertContains(response, f'href="{reverse("science-rumors")}"')
 
@@ -387,6 +420,23 @@ class StudyTopicPageTests(SimpleTestCase):
                     asset_path = url.removeprefix('/static/').split('?')[0]
                     digest = sha256(Path(finders.find(asset_path)).read_bytes()).hexdigest()[:12]
                     self.assertEqual(url.split('?', 1)[1:], [f'v={digest}'])
+
+    def test_science_family_materials_load_only_in_science_and_keep_related_lessons(self):
+        page = self.client.get(reverse('science-lab'))
+        self.assertContains(page, 'data-reader="guest"')
+        self.assertContains(page, reverse('great-work-detail', args=['hzmb']))
+        self.assertContains(page, reverse('mystery-case', args=['whale-song']))
+        assets = [url.split('?')[0] for url in TopicMarkup(page.content.decode()).assets]
+        prefix = '/static/study_topics/sci/sci-'
+        for name in ('family', 'field', 'optics', 'design', 'listen'):
+            script = prefix + name + '.js'
+            data = prefix + ('family' if name == 'listen' else name) + '-data.js'
+            self.assertIn(prefix + name + '.css', assets)
+            self.assertLess(assets.index(data), assets.index(script))
+            self.assertLess(assets.index(script), assets.index(prefix + 'app.js'))
+        self.assertLess(assets.index(prefix + 'scenes.js'), assets.index(prefix + 'app.js'))
+        for route in ('science-matter', 'astronomy-explore', 'science-microbes'):
+            self.assertNotContains(self.client.get(reverse(route)), prefix + 'family')
 
     def test_science_and_geography_share_local_process_observation_assets(self):
         for route, consumer in (('science-lab', 'sci/sci-figures.js'), ('geography-study', 'geo/lab.js')):

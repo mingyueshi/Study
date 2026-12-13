@@ -6,7 +6,7 @@
 |---|---|---|
 | 跨学科 · 能源与环境 | `energy-environment.json`（五站正文、风机讲解、用电量与碳账本初始值）；复用地理图谱的三峡卫星影像 | Django 直接读取，`node content_sources/test/test-energy-environment.js` 校验 |
 | 跨学科 · 货币与贸易 | `money-trade.json`（五站正文、购物篮分值、供需模型、照片署名及出处）；实物照片在 `static/study_topics/money-trade/` | Django 直接读取，`node content_sources/test/test-money-trade.js` 校验 |
-| 跨学科 · 伟大工程 | `great-works.json`（六项工程的档案、图注、读图点位、推理任务、数字事实与出处；`image` 与 `gallery` 外链维基共享 960px 实景照并附出处页，`resources` 为延伸资料，域名白名单在 `catalog/great_works.py`）；对应原理图在 `static/study_topics/great-works.svg`，编号按同一 360 × 160 坐标系叠加 | Django 直接读取；`node content_sources/test/test-great-works.js` 校验 |
+| 跨学科 · 伟大工程 | `great-works.json` 第 3 版，`trails` 决定两条路线及下一站，`works[].lab` 维护亲子任务、操作键与名称、两人猜想（`answer` 从 0 起）、提示、换位、纸上活动和示意范围。保留档案、读图点位、推理、图库和出处，外链白名单见 `catalog/great_works.py` | Django 直接读取，无需生成。`node content_sources/test/test-great-works.js` 校验。见[工程插画与互动](#工程插画与互动) |
 | 跨学科 · 时间的故事 | `time-story.json`（五站正文、自测、换算参数及出处）；四张节气卡引用 `solar-terms.json` | Django 直接读取；`node content_sources/test/test-time-story.js` 校验 |
 | 数学 · 数学家的故事 | `mathematicians.json`（中外人物生平、问题、解法、动手题、出处与联读路线）；七桥实验的地点与桥也在对应人物条目中 | Django 直接读取。保留人物 `id` 和分组 `id` 以维持详情与目录深链接。运行 `node content_sources/test/test-mathematicians.js` 和 `.venv/bin/python manage.py test catalog.test_study_topics.StudyTopicPageTests.test_mathematicians_directory_and_stable_person_pages` |
 | 数学、语文教材 | `math-data.js`、`knowledge-data.js`、图示与 `images/` | `make mathbook-data chinesebook-data` |
@@ -32,8 +32,8 @@
 | 教材练习 | 与教材共用语数英数据 | `make questionbank-data` |
 | 历史、地理 | `history/`、`history-timeline/`、`geo/`、`geo-map/` | `make study-topics-data` |
 | 天文、文学、科学 | `astro-*`、`lit-*`、`sci-*` 及 `images/` | `make study-topics-data` |
-| 物质实验室 | `matter-data.js`（5 室 21 知识点与物质速查）、`matter-figures.js`（图示库与 pH 调色卡、反应观察表）、`matter.css`、`matter-app.js`；`matter-mix-data.js` + `matter-mix.js`（桌面混合实验台） | `make study-topics-data`。试剂 `id`、配对键（两 id 按字典序 `a+b`）与现象 `kind` 须稳定：45 组配对必须全覆盖，缺组走 `fallback` 无现象。混合记录存本浏览器 `matter_mix_records_v1`，反应观察表存 `matter_reactions_v1`，不写题库或数据库；知识点 `id`（mu1-1…）与配对键保留维持深链接和记录。溶解、过滤、燃烧分段观察复用 `sci-process-data.js` 的 `dissolve`、`filter`、`burn` 场景。修改后运行 `node content_sources/test/test-matter.js`、`test/test-sci-process.js`、`make study-topics-data`、`make test-frontend` 与 `.venv/bin/python manage.py test catalog.test_study_topics` |
-| 微生物·看不见的世界 | `microbes-data.js`（5 室 21 知识点与微生物速查）、`microbes-figures.js`（图示库与洗手公平比较台）、`microbes.css`、`microbes-app.js`；`microbe-scale-data.js` + `microbe-scale.js`（尺度缩放台，astro-discovery 的向下镜像） | `make study-topics-data`。缩放台固定 5 级（hair→cell→bacteria→virus→molecule），级序与挑战题 `id` 须稳定：挑战沿用天文口径，`first`/`last` 记录只保留合法选项；缩放进度存本浏览器 `microbe_scale_v1`，洗手观察存 `microbe_handwash_v1`，知识点 `id`（mm1-1…）保留维持深链接。尺度挑战题与级别回链按 `#lesson-mmX-Y` 锚点校验；发酵与酿造内容必须保留家庭安全边界表述。修改后运行 `node content_sources/test/test-microbes.js`、`make study-topics-data`、`make test-frontend` 与 `.venv/bin/python manage.py test catalog.test_study_topics` |
+| 物质实验室 | `matter-data.js` 的 5 室 21 课与物质速查、`matter-app.js` 及 `matter.css`。活动分工见[物质实验室的亲子活动](#物质实验室的亲子活动) | `make study-topics-data` 后运行 `make test-content-sources`、`make test-frontend`、`.venv/bin/python manage.py test catalog.test_study_topics science` 和[浏览器回归](../docs/local-development.md#回归检查) |
+| 微生物·看不见的世界 | `microbes-data.js` 的 5 室 21 课和 30 条速查、`microbes-app.js`、`microbes-figures.js` 与 `microbes.css`。分工见[微生物的亲子活动](#微生物的亲子活动) | `make study-topics-data` 后运行 `make test-content-sources`、`make test-frontend`、`.venv/bin/python manage.py test catalog.test_study_topics science` 和[浏览器回归](../docs/local-development.md#回归检查) |
 | 概率与统计乐园 | `probability-data.js`（5 园 21 知识点与概率速查）、`probability-figures.js`（图示库与四个实验台包装）、`probability.css`、`probability-app.js`；`probability-labs-data.js` + `probability-labs.js`（掷骰模拟器、调查生成器、蒙特卡洛估 π、反直觉查证台） | `make study-topics-data`。两骰模式的理论值必须等于组合数/36（7 为 6/36）；计数按位置索引（和 2 存 0 号位）；调查模板与查证题 `id` 须稳定，查证沿用天文口径的 `first`/`last` 记录。掷骰频率存 `prob_dice_v1`，调查存 `prob_survey_v1`，撒点存 `prob_pi_v1`，查证存 `prob_myths_v1`；知识点 `id`（ps1-1…）保留维持深链接。模拟计算用 `probability-labs.js` 导出的 `applyRolls`/`piEstimate` 在 Node 校验（固定种子），撒点档在加载时校验 inside≤total，坏档清零。修改后运行 `node content_sources/test/test-probability.js`、`make study-topics-data`、`make test-frontend` 与 `.venv/bin/python manage.py test catalog.test_study_topics` |
 | 电脑与 AI 怎样工作 | `computing-data.js`（5 站 21 知识点与计算机速查）、`computing-figures.js`（图示库与四个实验台包装）、`computing.css`、`computing-app.js`；`computing-labs-data.js` + `computing-labs.js`（二进制开关台、排序实验台、二分查找台、分类器训练台） | `make study-topics-data`。二分台固定 1～100（floor 取中最坏 7 轮），排序步骤由 `bubbleSortSteps`/`selectionSortSteps` 生成、画面显示最后一步执行后的状态；训练果子固定 12 个，阈值 6 必须全对，考试果子按苹果 5～10、柠檬 1～7 生成保留重叠区。开关档存 `computing_binary_v1`，目标数存 `computing_search_v1`，阈值与考试累计存 `computing_classify_v1`；知识点 `id`（cp1-1…）保留维持深链接。纯计算（二进制往返、排序收敛、二分轮数、分类口径）用 `computing-labs.js` 导出的函数在 Node 校验。修改后运行 `node content_sources/test/test-computing.js`、`make study-topics-data`、`make test-frontend` 与 `.venv/bin/python manage.py test catalog.test_study_topics` |
 | 食物的旅行 | `food-data.js`（5 站 20 知识点与食物速查）、`food-figures.js`（图示库与三个实验台包装）、`food.css`、`food-app.js`；`food-labs-data.js` + `food-labs.js`（溯源台、作物传播时间线地图、营养搭配模拟器） | `make study-topics-data`。溯源台三餐各有 5 站旅程与一道小问题，`farthestIngredient`/`nearestIngredient` 依赖概略距离排序；传播地图固定 4 种作物，事件按年代递增、玉米马铃薯 1492 年前不得离开美洲，地图坐标对应 640×360 简化底图；营养模拟器 20 道菜品按五类取一份，星级 = 基础五档（主食/蛋白/蔬菜/少糖/能量）加水果或奶、粗粮两个半星加分。溯源档存 `food_origin_v1`，餐盘存 `food_meal_v1`，知识点 `id`（fd1-1…）保留维持深链接。纯计算（最远/最近食材、传播点亮、营养评价）用 `food-labs.js` 导出的函数在 Node 校验。修改后运行 `node content_sources/test/test-food.js`、`make study-topics-data`、`make test-frontend` 与 `.venv/bin/python manage.py test catalog.test_study_topics` |
@@ -47,6 +47,12 @@
 专题的统一版关联和去重内容维护在 `static/study_topics/connections-data.js`，平台样式维护在同目录的 `platform-bridge.css` 和 `course.css`。历史和地理的知识摘要保留在各自的 `assets/audio/*.txt`，按原链接提供 UTF-8 文字稿。地理图谱底图随源文件保存，重制工具在 `geo-map/scripts/`。
 
 音标、成语场景和接龙的现行实现及测试分别在 `phonetics`、`idioms` 和 `chain`。旧离线页面、旧音标数据和旧成语玩法的实现与测试随离线版归档。
+
+### 工程插画与互动
+
+总览和详情复用 `templates/study_topics/works/<id>.html` 的 800 × 320 SVG 场景。元素 ID 带专属前缀，图片引用限图内，初始图在无脚本时也要能读懂。原理图沿用 `static/study_topics/great-works.svg` 的 360 × 160 坐标及原有线索锚点。
+
+详情只载入这一项的 `static/study_topics/works/<id>.js`。用 `initial` 初始化，`step` 返回新状态，`draw` 更新场景，`describe` 提供读数、反馈、达成条件和按钮状态。共用的 `great-works.js` 管理亲子交互。猜想、操作及对照图只保留在页面中，自评由本人标记和撤销。运行 `node --test scripts/test_works_*.cjs`，启动开发服务后可用 `node scripts/test_great_works_browser.cjs http://127.0.0.1:8012 chromium` 检查整页，也可将浏览器换为 `webkit`。浏览器依赖见[本地开发](../docs/local-development.md#回归检查)。
 
 ### 文学人物关系与作家名片
 
@@ -78,13 +84,37 @@
 
 修改后运行 `node content_sources/test/test-sci-process.js`、`node content_sources/test/test-sci.js`、`node content_sources/test/test-geo.js`、`make study-topics-data`、`make test-frontend` 与 `.venv/bin/python manage.py test catalog.test_study_topics science`；共用控制器改动也应回归地理水循环。分段顺序只用于讲解，不代表自然过程必须排队进行；食物链亮点只表示传递方向，不表示不变的能量数量。
 
-### 物质实验室的分段观察
+### 微生物的亲子活动
+
+课程锚点 `#lesson-mmX-Y`、图示 ID 和掌握标记 `microbebook_v1` 保持稳定。活动材料为本地插画、概念模型和生活情境。观察限定在屏幕内，食品课围绕成品和安全判断展开。数据中的图注说明简化之处，联网资料供家长选读。新增字段先更新 `test/test-microbe*.js`，生成清单在 `scripts/build_study_topics.py`，交互测试在 `scripts/test_microbe_*.cjs`。
+
+- `microbes-data.js` 维护每课的猜想、证据、提示、换位讲解和三条三站路线。`microbe-family.js` 负责轮答、单课、手册和打印。第一票保密，提前看证据就结束本轮。重绘卡片会重置本轮猜想。`#microbe-notes` 按课汇总观察和解释，存于 `microbe_notebook_v1` 的 `seen`、`thought`。两栏清空移除该课记录。打印后恢复原折叠状态。
+- 第一、三室由 `microbe-atlas-data.js`、`microbe-art.js` 和 `microbes-figures.js` 维护水滴、家族与食品线索。成品观察在 `microbe-food.js`，面包切面按同一组球形气室求交。配套脚本缺失时显示原课要点和观察问题。
+- 第二室的 `microbe-optics-*` 数据和同名 JS、CSS 维护工具、分辨率和单位活动。五级缩放台使用 `microbe-scale-data.js` 与 `microbe-scale.js`，级序为 hair、cell、bacteria、virus、molecule。图中标尺与代表尺寸共用一套数值。保持 6 道挑战 ID、选项顺序和课程回链，`microbe_scale_v1` 的 `first` 和 `last` 分别记录首次和最近选择。
+- 第四室的 `microbe-defense-*` 数据和同名 JS、CSS 讲解身体防御与免疫记忆，免疫课延伸到人体奥秘站。第五室由 `microbe-habits-*` 数据和同名 JS、CSS 维护。洗手公平比较台的虚拟亮片不能用来估算实际清洁效果。沿用 `microbe_handwash_v1`，保留原猜想、揭晓与笔记，亮片使用独立的 `starGuess`、`starSeen`。观察和解释分别写入 `note`、`reason`。存储不可用时在当前页面暂存，刷新会丢失。
+
+### 物质实验室的亲子活动
+
+课程数据和互动沿用 `mu1-1` 至 `mu5-4`，直接链接用 `#lesson-mu2-1` 这样的锚点。模板只在本专题按数据、活动、图示、应用的次序加载。生成清单在 `scripts/build_study_topics.py`。先在 `test/test-matter*.js` 增加结构校验，调整活动时同步维护 `scripts/test_matter_*.cjs`。原图保留作活动脚本缺失时的后备。
+
+- `matter-family-data.js` 维护每课的猜想、证据、提示和换位任务，以及三条路线。`matter-family.js` 管轮答、单课、打印和路线链接。第一票先隐藏，明确跳过即结束本轮。课堂猜想和参数只保留在当前卡片，重绘会复原。掌握标记沿用 `matterbook_v1`。
+- `matter-phase-*`、`matter-elements-*` 的数据与同名 JS、CSS 负责三态及元素活动。元素定位省略空列，保留实际族号，跳转本站元素资料卡。`matter-bench.js` 使用家庭活动数据里的 11 个模型，涵盖溶解分离、酸碱显色和反应观察。图、读数和提示由同一状态绘制。溶解量按[美国化学会数据表第 4 页](https://www.acs.org/content/dam/acsorg/msc/downloads/chapter-5/lesson-6/ch5-l6-activity-sheet.pdf#page=4)取约数。中和配对只对给定强酸和强碱模型成立。
+- `matter-figures.js`、`matter-figures.css` 维护 pH 双杯及反应表。颜色以 `samples` 为准。`matter_reactions_v1` 的旧 `guess/seen/note` 仍可读，新 `reason` 记录解释。勿将笔记直接拼进 HTML。
+- `#mix` 对应 `matter-mix-data.js`、`matter-mix.js` 与 `matter-mix.css`。材料 ID、按字典序拼出的 `a+b` 和 `kind` 保持稳定，45 组必须全覆盖。`matter_mix_records_v1` 沿用原数组，存最近 40 次，另保留未在其中的其他配对各自最近一次，重复不增加已观察组数。记录只在混合完成时写入，清空须二次确认。混合与反应表遇到存储不可用时会提示并在当前页暂存，不走后端。
+
+#### 物质实验室的分段观察
 
 `sci-process-data.js` 另维护物质实验室共用的 `dissolve`（溶解）、`filter`（过滤）与 `burn`（燃烧条件与灭火）三组场景：溶解、过滤是带路径的静态实验场景，燃烧沿用节点高亮（步骤含 `from`/`to`）。物质实验室在 `matter-figures.js` 注册 `process-*` 包装图调用 `SciProcess.html(kind)`，播放器、样式与动效偏好和科学课程共用；播放器或数据缺失时退回静态示意。修改场景说明后运行 `node content_sources/test/test-sci-process.js` 与 `node --test scripts/test_sci_process.cjs`，并按上表回归物质实验室页面。
 
+### 科学实验室的亲子活动
+
+- `sci-data.js` 维护原课和动物翻卡。`sci-family-data.js` 按课号提供两选一的 `rounds`、独立的例题提示 `hints`、三份 `scenes` 和试听参数 `listening`。先更新 `test/test-sci-family.js`，再改数据。选项从 0 编号，提示留到孩子需要时再看，原有 `example.steps` 跟随答案揭晓。`sci-family.js` 管理轮答、换位、单课和打印，`sci-scenes.js` 绘制水位、发芽和照明示意。猜想不计分，掌握标记沿用 `scibook_v1`。
+- `sci-optics`、`sci-design`、`sci-field` 分别维护光学、力与材料、观察手册。每组的 `-data.js` 放条件和讲解，同名脚本与样式负责操作和显示，校验在 `test/test-sci-组名.js`。小孔两端光线按孔心和距离比例延伸，`sci-figures.js` 另有静态回退。手册使用 `sci_field_v1:<读者>:<课号>`，读者取当前账号编号或 `guest`，空读数用 `null`，示例不写实测。存储被拒时暂存于当前页面并提示。
+- `sci-app.js` 先合并专题关联再按 ID 挂载，换页或搜索时清理播放器。原课的覆盖内容和跨专题链接维护在 `static/study_topics/connections-data.js`。生成器清单见 `scripts/build_study_topics.py`，模板依赖见 `templates/study_topics/course.html`。运行 `make test-content-sources`、`make study-topics-data`、`make test-frontend` 和[本地浏览器回归](../docs/local-development.md#回归检查)。
+
 ### 声音与简单机械观察
 
-`sci-experiments-data.js` 维护声音介质、快慢与幅度参数、三种机械的说明、理想模型限制与出处，`sci-experiments.js` 负责数值计算和播放，复用 `sci-process.css`。入口沿用科学 `su4-4`、`su4-5` 和 `su3-5`，不新增课程或学习记录。声音图示只用于观察，不播放声音。动效模块或数据缺失时由 `sci-figures.js` 保留原静态图。
+`sci-experiments-data.js` 维护声音介质、快慢与幅度参数、三种机械的说明、理想模型限制与出处，`sci-experiments.js` 负责数值计算和播放，复用 `sci-process.css`。入口沿用科学 `su4-4`、`su4-5` 和 `su3-5`，不新增课程或学习记录。`sci-listen.js` 读取 `su4-5` 波形滑杆的档位，按需试听、保存对照音和出听辨题，播放与回退见[学习动效](../docs/learning-effects.md#科学实验室亲子试听)。动效模块或数据缺失时由 `sci-figures.js` 保留原静态图。
 
 新增字段先补 `test/test-sci-experiments.js`。修改后运行该校验、`test/test-sci.js`、`make study-topics-data`、`make test-frontend` 和 `.venv/bin/python manage.py test catalog.test_study_topics science`。原有心跳控制在 `static/science/body.js`，丝路旅行控制在 `history/lab.js`，两者也遵守统一动效和系统减少动态设置；后台、离屏、离页时停止，手动阶段仍可用。
 

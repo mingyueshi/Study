@@ -92,16 +92,6 @@
   padding: 9px 12px; font-size: 13.5px; line-height: 1.7; color: #3d5c56; font-weight: 600;
 }
 
-/* ---------- 单元横幅与入场动画 ---------- */
-.unit-banner { margin: 4px 0 14px; border-radius: 14px; overflow: hidden; }
-.unit-banner svg { width: 100%; height: auto; display: block; }
-.unit-banner:hover svg { transform: translateY(-1px); transition: transform .3s ease; }
-@keyframes mbFloat {
-  0%, 100% { transform: translateY(0); opacity: .7; }
-  50% { transform: translateY(-8px); opacity: .95; }
-}
-.mb-float { animation: mbFloat 3.4s ease-in-out infinite; }
-.mb-float.mb-d2 { animation-duration: 4.3s; animation-delay: .7s; }
 @keyframes kFadeUp {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
@@ -121,8 +111,8 @@
   border-color: #c7d4ec;
 }
 .fig:hover .fig-svg { transform: scale(1.005); transition: transform .35s ease; }
-.fig:has(.mscale-section):hover, .fig:has(.mb-handwash):hover { transform: none; }
-.fig:has(.mscale-section):hover .fig-svg, .fig:has(.mb-handwash):hover .fig-svg { transform: none; }
+.fig:has(.mscale-section):hover { transform: none; }
+.fig:has(.mscale-section):hover .fig-svg { transform: none; }
 .fig .fig-btn:disabled { opacity: .5; cursor: default; transform: none; }
 
 /* ============================================================
@@ -170,38 +160,6 @@
   .mscale-address, .mscale-questions { grid-template-columns: 1fr; }
 }
 
-/* ============================================================
-   洗手公平比较台
-   ============================================================ */
-.mb-handwash-safety {
-  margin: 4px 0 10px; padding: 8px 12px; border-radius: 12px;
-  background: #fdf3e4; color: #7a5327; font-size: 13.5px; line-height: 1.7; font-weight: 700;
-}
-.mb-handwash-table, .mb-handwash-table table {
-  width: 100%; border-collapse: collapse; margin-top: 8px;
-  font-size: 13.5px; background: var(--card); min-width: 520px;
-}
-.mb-handwash-table { overflow-x: auto; }
-.mb-handwash-table :is(th, td) {
-  border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; line-height: 1.6;
-}
-.mb-handwash-table thead th { background: #ecf7f4; color: #155f4d; font-size: 12.5px; white-space: nowrap; }
-.mb-handwash-table th[scope="row"] b { font-size: 14.5px; display: block; }
-.mb-row-safety { display: block; margin-top: 3px; font-size: 12px; color: #7a86a0; font-weight: 700; }
-.mb-guess { display: flex; flex-wrap: wrap; gap: 6px; }
-.mb-guess-btn { min-height: 40px; padding: 7px 12px; font-size: 14px; }
-.mb-guess-btn[aria-pressed="true"] { background: #e4f3ee; border-color: #2fbf71; color: #187749; }
-.mb-reveal { margin: 8px 0 4px; padding: 8px 12px; border-radius: 10px; font-size: 13.5px; line-height: 1.7; font-weight: 700; background: #ecf7f4; color: #155f4d; }
-.mb-observe-label { display: grid; gap: 4px; margin-top: 8px; font-size: 12.5px; font-weight: 800; color: #55506d; }
-.mb-observe-label textarea {
-  width: 100%; min-height: 52px; padding: 8px 10px; resize: vertical;
-  border: 1.5px solid var(--line); border-radius: 10px;
-  font-family: inherit; font-size: 13.5px; line-height: 1.6; color: #34384d;
-}
-.mb-observe-label textarea:focus-visible { outline: 3px solid #4d96ff; outline-offset: 2px; }
-.mb-rec-count { margin-top: 6px; font-size: 13px; color: #7a86a0; font-weight: 700; }
-.mb-handwash-note { margin: 10px 0 0; font-size: 13px; line-height: 1.7; color: #4a5f6d; font-weight: 600; }
-
 /* ---------- 打印 ---------- */
 @media print {
   .study-course .study-page { background: #fff; font-size: 13px; }
@@ -212,13 +170,13 @@
   .unit-head { border: 1px solid #ccc; box-shadow: none; }
   .kcard, .formula-card { box-shadow: none; break-inside: avoid; page-break-inside: avoid; margin-bottom: 12px; }
   .unit-banner, .fig { break-inside: avoid; page-break-inside: avoid; }
-  .mscale-stops, .mscale-slider, .mb-guess { display: none !important; }
+  .mscale-stops, .mscale-slider { display: none !important; }
   .mscale-questions { display: block; }
 }
 
 /* ---------- 减少动画偏好 ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .kcard, .formula-card, .unit-head, .mb-float, .fig {
+  .kcard, .formula-card, .unit-head, .fig {
     animation: none !important;
     transition: none !important;
   }

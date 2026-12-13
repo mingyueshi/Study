@@ -306,10 +306,22 @@ def course_outputs():
             yield EVOLUTION_CHARS, evolution_chars_module(data).encode('utf-8')
             yield dest / 'hanzi-evo-player.js', (SOURCE / 'hanzi-evo-player.js').read_bytes()
         if topic == 'sci':
-            for filename in ('sci-demo-data.js', 'sci-demo-motion.js', 'sci-process-data.js', 'sci-process.js', 'sci-process.css', 'sci-experiments-data.js', 'sci-experiments.js'):
+            for filename in (
+                'sci-demo-data.js', 'sci-demo-motion.js', 'sci-process-data.js', 'sci-process.js', 'sci-process.css',
+                'sci-experiments-data.js', 'sci-experiments.js', 'sci-family-data.js', 'sci-family.js', 'sci-family.css',
+                'sci-scenes.js', 'sci-listen.js', 'sci-listen.css',
+                'sci-optics-data.js', 'sci-optics.js', 'sci-optics.css',
+                'sci-design-data.js', 'sci-design.js', 'sci-design.css',
+                'sci-field-data.js', 'sci-field.js', 'sci-field.css',
+            ):
                 yield dest / filename, (SOURCE / filename).read_bytes()
         if topic == 'matter':
-            for filename in ('matter-mix-data.js', 'matter-mix.js'):
+            for filename in (
+                'matter-family-data.js', 'matter-family.js', 'matter-family.css', 'matter-bench.js', 'matter-figures.css',
+                'matter-phase-data.js', 'matter-phase.js', 'matter-phase.css',
+                'matter-elements-data.js', 'matter-elements.js', 'matter-elements.css',
+                'matter-mix-data.js', 'matter-mix.js', 'matter-mix.css',
+            ):
                 yield dest / filename, (SOURCE / filename).read_bytes()
         if topic == 'probability':
             for filename in ('probability-labs-data.js', 'probability-labs.js'):
@@ -321,7 +333,13 @@ def course_outputs():
             for filename in ('food-labs-data.js', 'food-labs.js'):
                 yield dest / filename, (SOURCE / filename).read_bytes()
         if topic == 'microbes':
-            for filename in ('microbe-scale-data.js', 'microbe-scale.js'):
+            for filename in (
+                'microbe-scale-data.js', 'microbe-scale.js',
+                'microbe-optics-data.js', 'microbe-optics.js', 'microbe-optics.css',
+                'microbe-defense-data.js', 'microbe-defense.js', 'microbe-defense.css',
+                'microbe-habits-data.js', 'microbe-habits.js', 'microbe-habits.css',
+                'microbe-atlas-data.js', 'microbe-art.js', 'microbe-food.js', 'microbe-family.js', 'microbe-family.css',
+            ):
                 yield dest / filename, (SOURCE / filename).read_bytes()
         if topic == 'astro':
             for filename in ('astro-discovery-data.js', 'astro-discovery.js', 'astro-media-data.js', 'astro-media.js', 'astro-observation-data.js', 'astro-observation.js', 'astro-lab-data.js', 'astro-lab.js', 'astro-moon-calendar.js', 'astro-portal.js', 'astro-portal.css', 'astro-field.css', 'astro-constellations.js', 'astro-sky.js', 'astro-telescope.js', 'vendor/d3-celestial/LICENSE.txt'):

@@ -27,8 +27,16 @@ const SciFigures = (() => {
       ` font-weight="${opt.fw || 700}" text-anchor="${opt.anchor || 'middle'}"` +
       (opt.cls ? ` class="${opt.cls}"` : '') + `>${s}</text>`;
   };
-  const arrow = (x1, y1, x2, y2, color) =>
-    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color || MUT}" stroke-width="2" marker-end="url(#sfig-arrow)"/>`;
+  // 箭头直接画在连线上，避免把 marker 放在 SVG 外导致浏览器只画出线段。
+  const arrow = (x1, y1, x2, y2, color = MUT) => {
+    const dx = x2 - x1, dy = y2 - y1;
+    const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+    const size = Math.min(9, Math.hypot(dx, dy) * .5);
+    return `<g data-sci-arrow transform="translate(${x2} ${y2}) rotate(${angle})">
+      <path d="M${-Math.hypot(dx, dy)} 0H${-size + 1}" stroke="${color}" stroke-width="2.5"/>
+      <path d="M0 0L-${size} -${size * .55}V${size * .55}Z" fill="${color}"/>
+    </g>`;
+  };
   const DEFS = `<defs><marker id="sfig-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${MUT}"/></marker></defs>`;
 
   /* ================= 走进科学 ================= */
@@ -45,16 +53,17 @@ const SciFigures = (() => {
     ];
     let s = `<svg class="fig-svg" viewBox="0 0 640 176">`;
     steps.forEach((st, i) => {
-      const x = 14 + (i % 3) * 208, y = 14 + Math.floor(i / 3) * 74;
+      const x = 14 + (i < 3 ? i : 5 - i) * 208, y = 14 + Math.floor(i / 3) * 74;
       s += `<rect x="${x}" y="${y}" width="184" height="58" rx="12" fill="#fafbfe" stroke="${st.color}" stroke-width="2"/>`;
       s += `<circle cx="${x + 24}" cy="${y + 29}" r="14" fill="${st.color}"/>`;
       s += txt(x + 24, y + 34, String(st.n), { fs: 14, fw: 900, fill: '#fff' });
       s += txt(x + 46, y + 26, st.t, { anchor: 'start', fs: 15.5, fw: 900 });
       s += txt(x + 46, y + 45, st.d, { anchor: 'start', fs: 11.5, fill: MUT });
-      if (i !== 2 && i !== 5) s += arrow(x + 186, y + 29, x + 206, y + 29, st.color);
+      if (i < 2) s += arrow(x + 186, y + 29, x + 206, y + 29, st.color);
+      if (i === 3 || i === 4) s += arrow(x - 2, y + 29, x - 22, y + 29, st.color);
     });
-    s += arrow(300, 74, 300, 90, TEAL);          /* 设计实验 → 观察记录 */
-    s += txt(456, 160, '结论不理想？换个猜想再来一轮——科学就是在循环中进步', { fs: 12.5, fill: MUT });
+    s += arrow(522, 73, 522, 87, TEAL);          /* 设计实验 → 观察记录 */
+    s += txt(320, 167, '结果和猜想不同？保留原记录，想想下一次怎样验证。', { fs: 12.5, fill: MUT });
     return s + '</svg>';
   };
 
@@ -214,8 +223,8 @@ const SciFigures = (() => {
     /* 斜面 */
     s += `<path d="M470,160 L620,160 L620,92 Z" fill="#eef3fb" stroke="${INK}" stroke-width="2.5"/>`;
     s += `<rect x="486" y="128" width="30" height="24" rx="3" fill="${PURPLE}" opacity=".85"/>`;
-    s += arrow(548, 116, 578, 128, BLUE);
-    s += txt(556, 106, '推着走', { fs: 11.5, fill: BLUE });
+    s += arrow(532, 122, 578, 101, BLUE);
+    s += txt(556, 89, '推着走', { fs: 11.5, fill: BLUE });
     s += txt(546, 40, '斜面：越缓越省力', { fs: 13, fw: 900 });
     s += txt(546, 58, '盘山公路就是斜面', { fs: 11.5, fill: MUT });
     s += txt(320, 206, '机械不省功：省力就要多走距离', { fs: 12.5, fill: MUT });
@@ -226,38 +235,32 @@ const SciFigures = (() => {
 
   /* 光的直线传播 */
   const lightRay = () => {
-    let s = `<svg class="fig-svg" viewBox="0 0 640 206">`;
-    /* 左：影子 */
-    s += `<circle cx="120" cy="52" r="20" fill="${GOLD}"/>`;
-    [26, 34, 42, 50, 58].forEach(a => {
-      s += `<line x1="120" y1="52" x2="${120 + 30 * Math.cos(a * Math.PI / 180)}" y2="${52 + 30 * Math.sin(a * Math.PI / 180)}" stroke="${GOLD}" stroke-width="2.5" stroke-linecap="round"/>`;
-    });
-    s += `<line x1="120" y1="52" x2="242" y2="150" stroke="${GOLD}" stroke-width="3" stroke-dasharray="7 5"/>`;
-    s += `<line x1="120" y1="52" x2="212" y2="150" stroke="${GOLD}" stroke-width="3" stroke-dasharray="7 5"/>`;
-    s += `<rect x="0" y="150" width="300" height="30" fill="#eef0e2"/>`;
-    s += `<rect x="164" y="86" width="12" height="64" rx="3" fill="${INK}"/>`;
-    s += `<path d="M176,150 L242,150 L228,166 L190,166 Z" fill="${MUT}" opacity=".55"/>`;
-    s += txt(120, 24, '太阳', { fs: 12, fill: ORANGE });
-    s += txt(212, 140, '影子', { fs: 12.5, fill: MUT });
-    s += txt(150, 196, '光被挡住，留下影子', { fs: 12.5, fill: MUT });
-    /* 中：分隔 */
-    s += `<line x1="318" y1="20" x2="318" y2="186" stroke="${LINE}" stroke-width="2"/>`;
-    /* 右：小孔成像 */
-    s += `<path d="M360,66 q10,22 0,44 q-10,22 0,44 q10,-8 10,-22 q0,-8 -4,-22 q0,-8 4,-22 q4,-8 -4,-18 q-6,-6 -6,-4 Z" fill="#f0f4fa" stroke="${INK}" stroke-width="2.5"/>`;
-    s += `<line x1="382" y1="88" x2="382" y2="120" stroke="${ORANGE}" stroke-width="3"/>`;
-    s += `<path d="M378,88 l4,-10 4,10 Z" fill="${ORANGE}"/>`;
-    s += txt(370, 76, '烛焰', { fs: 11.5, fill: ORANGE });
-    s += `<rect x="440" y="40" width="12" height="126" fill="${INK}"/>`;
-    s += `<circle cx="446" cy="103" r="4.5" fill="#eaf6fd"/>`;
-    s += txt(446, 34, '小孔板', { fs: 11.5, fill: MUT });
-    s += `<line x1="380" y1="92" x2="540" y2="76" stroke="${ORANGE}" stroke-width="2" stroke-dasharray="5 4"/>`;
-    s += `<line x1="380" y1="114" x2="540" y2="130" stroke="${ORANGE}" stroke-width="2" stroke-dasharray="5 4"/>`;
-    s += `<line x1="380" y1="103" x2="540" y2="103" stroke="${GOLD}" stroke-width="1.6" stroke-dasharray="4 4"/>`;
-    s += `<path d="M540,76 q8,27 0,54 q-8,-27 0,-54 Z" fill="${ORANGE}" opacity=".85"/>`;
-    s += `<rect x="534" y="150" width="12" height="18" fill="${MUT}"/>`;
-    s += txt(516, 178, '倒立的像', { fs: 12.5, fw: 900, fill: RED });
-    s += txt(486, 196, '光走直线，上下颠倒', { fs: 12.5, fill: MUT });
-    return s + '</svg>';
+    if (typeof window !== 'undefined') {
+      const interactive = window.SciOptics?.html('su4-1');
+      if (interactive) return interactive;
+    }
+    /* 离线静态回退。物距与屏距相等，两条光线的中点都是孔心。 */
+    return `<svg class="fig-svg" viewBox="0 0 640 214" data-reading-preserve role="img" aria-label="阳光擦过杆顶到达影尖。箭头上端的光穿过小孔到达光屏下方，下端的光到达上方。">
+      <rect width="640" height="214" rx="12" fill="#f7fafc"/>
+      <path d="M0 148H280V178H0Z" fill="#dff2de"/>
+      <circle cx="72" cy="37" r="20" fill="${GOLD}"/>
+      <path d="M72 37L183 148" stroke="#ae6800" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <rect x="118" y="87" width="8" height="61" fill="${INK}"/>
+      <path d="M122 148H183" stroke="#565f77" stroke-width="7"/>
+      ${txt(204, 143, '影尖', {fs:16})}
+      ${txt(140, 201, '光被杆子挡住，留下影子', {fs:16})}
+      <path d="M296 12V202" stroke="${LINE}" stroke-width="2"/>
+      <path d="M474 36V94M474 106V164" stroke="${INK}" stroke-width="10"/>
+      <circle data-opt-hole cx="474" cy="100" r="6" fill="white"/>
+      <path data-opt-screen d="M574 36V164" stroke="#9ebcca" stroke-width="8"/>
+      <line data-opt-ray="tip" x1="374" y1="61" x2="574" y2="139" stroke="#c64d10" stroke-width="3"/>
+      <line data-opt-ray="tail" x1="374" y1="139" x2="574" y2="61" stroke="#2570c5" stroke-width="3"/>
+      <path d="M374 61l-15 24h10v54h10V85h10Z M574 139l-15 -24h10V61h10v54h10Z" fill="${TEAL}"/>
+      <g fill="#c64d10"><circle cx="374" cy="61" r="5"/><circle cx="574" cy="139" r="5"/></g>
+      <g fill="#2570c5"><rect x="369" y="134" width="10" height="10"/><rect x="569" y="56" width="10" height="10"/></g>
+      ${txt(374, 25, '物体', {fs:17})}${txt(474, 25, '小孔板', {fs:17})}${txt(574, 25, '光屏', {fs:17})}
+      ${txt(474, 201, '两条光线在小孔交叉，屏上成倒像', {fs:16})}
+    </svg>`;
   };
 
   /* 声音的产生与传播 */
@@ -297,6 +300,7 @@ const SciFigures = (() => {
       if (interactive) return interactive;
     }
     let s = `<svg class="fig-svg" viewBox="0 0 640 208">`;
+    s += DEFS;
     /* 条形磁铁 */
     s += `<rect x="60" y="42" width="200" height="36" rx="6" fill="${RED}"/>`;
     s += `<rect x="200" y="42" width="60" height="36" rx="6" fill="${BLUE}"/>`;
@@ -401,7 +405,7 @@ const SciFigures = (() => {
   /* 工程设计六步曲 */
   const engineer = () => {
     const steps = [
-      { t: '明确问题', d: '要解决什么？有何限制', color: BLUE },
+      { t: '明确问题', d: '需求和限制', color: BLUE },
       { t: '调查设计', d: '画图纸、列清单', color: SKY },
       { t: '制作模型', d: '照图纸动手做', color: TEAL },
       { t: '测试改进', d: '哪里不好改哪里', color: GREEN },
@@ -410,14 +414,16 @@ const SciFigures = (() => {
     ];
     let s = `<svg class="fig-svg" viewBox="0 0 640 190">`;
     steps.forEach((st, i) => {
-      const x = 20 + i * 102, y = 40 + (i % 2) * 74;
+      const x = 20 + i * 102, y = 36 + (i % 2) * 66;
       s += `<rect x="${x}" y="${y}" width="92" height="58" rx="12" fill="${st.color}" opacity=".14"/>`;
       s += `<rect x="${x}" y="${y}" width="92" height="58" rx="12" fill="none" stroke="${st.color}" stroke-width="2"/>`;
       s += txt(x + 46, y + 25, st.t, { fs: 13.5, fw: 900, fill: st.color });
       s += txt(x + 46, y + 45, st.d, { fs: 10, fill: MUT });
-      if (i < 5) s += arrow(x + 94, y + 29, x + 100, y + 29, st.color);
+      if (i < 5) s += i % 2 === 0
+        ? arrow(x + 77, y + 60, x + 99, y + 78, st.color)
+        : arrow(x + 77, y - 2, x + 99, y - 20, st.color);
     });
-    s += txt(320, 172, '工程讲约束：在有限的材料、成本和时间里，找到最佳方案', { fs: 12.5, fill: MUT });
+    s += txt(320, 183, '工程讲约束：在有限的材料、成本和时间里，找到最佳方案', { fs: 12.5, fill: MUT });
     s += txt(60, 24, '科学家发现世界', { fs: 12.5, fill: BLUE });
     s += txt(508, 24, '工程师改造世界', { fs: 12.5, fill: PURPLE });
     return s + '</svg>';
@@ -638,31 +644,24 @@ const SciFigures = (() => {
 
   /* 摩擦力与弹力 */
   const friction = () => {
-    let s = `<svg class="fig-svg" viewBox="0 0 640 200">`;
-    /* 左：摩擦 */
-    s += `<rect x="40" y="110" width="140" height="40" rx="5" fill="#a97c50"/>`;
-    for (let i = 0; i < 12; i++) s += `<line x1="${50 + i * 11}" y1="110" x2="${50 + i * 11}" y2="150" stroke="#7a5b3a" stroke-width="1.2"/>`;
-    s += `<rect x="80" y="70" width="50" height="40" rx="4" fill="#8b65c9"/>`;
-    s += arrow(105, 90, 60, 90, BLUE);
-    s += arrow(105, 90, 150, 90, ORANGE);
-    s += txt(105, 60, '推 →', { fs: 12, fill: BLUE });
-    s += txt(105, 140, '← 摩擦', { fs: 12, fill: ORANGE });
-    s += txt(105, 172, '接触面越粗糙，摩擦越大', { fs: 11.5, fill: MUT });
-    /* 中：花纹增摩擦 */
-    s += `<circle cx="320" cy="100" r="34" fill="#34384d"/>`;
-    for (let i = 0; i < 16; i++) {
-      const a = i * 22.5 * Math.PI / 180;
-      s += `<line x1="${320 + 22 * Math.cos(a)}" y1="${100 + 22 * Math.sin(a)}" x2="${320 + 32 * Math.cos(a)}" y2="${100 + 32 * Math.sin(a)}" stroke="#5a5f73" stroke-width="3"/>`;
-    }
-    s += txt(320, 172, '轮胎花纹 · 增大摩擦', { fs: 12, fill: MUT });
-    /* 右：弹力 */
-    s += `<path d="M510,60 q6,12 0,24 q-6,12 0,24 q6,12 0,24 q-6,12 0,24" fill="none" stroke="#e25563" stroke-width="4"/>`;
-    s += arrow(540, 90, 560, 90, GREEN);
-    s += arrow(480, 140, 460, 140, GREEN);
-    s += txt(550, 84, '拉', { fs: 12, fill: GREEN });
-    s += txt(470, 156, '缩', { fs: 12, fill: GREEN });
-    s += txt(510, 172, '橡皮筋 · 弹力', { fs: 12, fill: MUT });
-    s += txt(320, 192, '摩擦并非总是坏家伙：走路、握笔都靠它；弹簧、蹦床靠弹力', { fs: 12, fill: MUT });
+    let s = `<svg class="fig-svg" viewBox="0 0 640 190" data-reading-preserve role="img" aria-label="木块向右滑动时摩擦力向左。起跑时脚向后蹬地，地面对脚的摩擦力向前。拉长的弹簧把手往回拉。">
+      <rect x="8" y="10" width="202" height="166" rx="14" fill="#e8f3fb"/>
+      <rect x="219" y="10" width="202" height="166" rx="14" fill="#e9f6ee"/>
+      <rect x="430" y="10" width="202" height="166" rx="14" fill="#fff4dc"/>
+      <path d="M25 116H193M236 116H404" stroke="#78553b" stroke-width="5"/>
+      <rect x="88" y="70" width="48" height="44" rx="5" fill="#8463bd"/>
+      <path d="M267 57H301V81L332 97Q352 98 349 112H260V95L267 81Z" fill="#338286"/>
+      <path d="M262 108H347M298 88L321 99" stroke="#f4ffff" stroke-width="5"/>
+      <path d="M461 60V119M461 90h12l5 -17 10 34 10 -34 10 34 10 -34 10 34 10 -34 10 34 5 -17h29"
+        stroke="#825931" fill="none" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="576" y="72" width="27" height="36" rx="6" fill="#b57534"/>`;
+    const push = '#225e9b', back = '#a3371b';
+    s += txt(109, 38, '推木块向右滑', {fs:16}) + arrow(136, 86, 183, 86, push);
+    s += arrow(88, 107, 37, 107, back) + txt(109, 151, '桌面对木块的摩擦力向左', {fs:14,fill:back});
+    s += txt(320, 38, '向右起跑，脚向后蹬', {fs:16}) + arrow(350, 107, 399, 107, back);
+    s += txt(320, 151, '地面对脚的摩擦力向右', {fs:14,fill:back});
+    s += txt(531, 38, '向右拉长弹簧', {fs:16}) + arrow(603, 90, 624, 90, push);
+    s += arrow(576, 120, 527, 120, back) + txt(531, 151, '弹簧向左拉手柄', {fs:14,fill:back});
     return s + '</svg>';
   };
 
@@ -753,26 +752,25 @@ const SciFigures = (() => {
   const staticElec = () => {
     let s = `<svg class="fig-svg" viewBox="0 0 640 190">`;
     /* 梳子吸纸 */
-    s += `<path d="M80,40 L140,40 L130,110 L90,110 Z" fill="#d97745" stroke="#a85a2e" stroke-width="2"/>`;
-    s += `<rect x="100" y="30" width="20" height="12" rx="3" fill="#a85a2e"/>`;
-    for (let i = 0; i < 4; i++) s += `<line x1="${92 + i * 12}" y1="110" x2="${92 + i * 12}" y2="124" stroke="#a85a2e" stroke-width="2"/>`;
+    s += `<rect x="27" y="64" width="140" height="17" rx="8" fill="#e49753" stroke="#a85a2e" stroke-width="2"/>`;
+    for (let i = 0; i < 12; i++) s += `<path d="M${66 + i * 8} 81v35" stroke="#b35921" stroke-width="5" stroke-linecap="round"/>`;
     s += `<rect x="70" y="150" width="10" height="10" fill="#eaf6fd" stroke="${SKY}"/>` +
       `<rect x="100" y="156" width="10" height="10" fill="#eaf6fd" stroke="${SKY}"/>` +
       `<rect x="130" y="150" width="10" height="10" fill="#eaf6fd" stroke="${SKY}"/>`;
-    s += arrow(110, 130, 110, 150, ORANGE);
-    s += txt(110, 36, '梳子', { fs: 12, fill: MUT });
+    s += arrow(110, 151, 110, 128, ORANGE);
+    s += txt(110, 48, '塑料梳子', { fs: 12, fill: MUT });
     s += txt(110, 180, '摩擦起电，吸起小纸屑', { fs: 12, fill: MUT });
     /* 电荷 */
     s += txt(320, 30, '同种电荷相斥，异种电荷相吸', { fs: 13, fw: 900, fill: PURPLE });
     s += `<circle cx="280" cy="100" r="22" fill="#e25563"/><text x="280" y="106" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">−</text>` +
       `<circle cx="360" cy="100" r="22" fill="#4d96ff"/><text x="360" y="106" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">+</text>`;
-    s += arrow(302, 100, 338, 100, GREEN);
-    s += txt(320, 140, '异名相吸', { fs: 12, fill: GREEN });
+    s += arrow(302, 100, 318, 100, GREEN) + arrow(338, 100, 322, 100, GREEN);
+    s += txt(320, 140, '异种相吸', { fs: 12, fill: GREEN });
     s += `<circle cx="460" cy="100" r="22" fill="#e25563"/><text x="460" y="106" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">−</text>` +
       `<circle cx="540" cy="100" r="22" fill="#e25563"/><text x="540" y="106" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">−</text>`;
-    s += arrow(482, 100, 460, 100, RED);
-    s += arrow(518, 100, 540, 100, RED);
-    s += txt(500, 140, '同名相斥', { fs: 12, fill: RED });
+    s += arrow(437, 100, 414, 100, RED);
+    s += arrow(563, 100, 586, 100, RED);
+    s += txt(500, 140, '同种相斥', { fs: 12, fill: RED });
     s += txt(320, 170, '脱毛衣的噼啪声、冬天碰门把被电——都是小小的放电', { fs: 12, fill: MUT });
     return s + '</svg>';
   };
@@ -873,11 +871,11 @@ const SciFigures = (() => {
     s += arrow(130, 60, 250, 80, GOLD);
     s += txt(190, 56, '光能', { fs: 11, fill: ORANGE });
     s += arrow(320, 170, 320, 130, SKY);
-    s += txt(340, 150, '水+无机盐', { fs: 11, fill: SKY });
+    s += txt(266, 150, '水和无机盐', { fs: 11, fill: SKY });
     s += arrow(420, 70, 500, 60, GREEN);
     s += txt(470, 52, '氧气 →', { fs: 11, fill: GREEN });
-    s += arrow(420, 100, 500, 110, GOLD);
-    s += txt(470, 124, '← 养料', { fs: 11, fill: ORANGE });
+    s += arrow(500, 110, 400, 100, GOLD);
+    s += txt(470, 124, '二氧化碳', { fs: 11, fill: ORANGE });
     /* 公式 */
     s += `<rect x="380" y="140" width="240" height="46" rx="8" fill="#eaf6fd" stroke="${SKY}" stroke-width="1.5"/>`;
     s += txt(500, 158, '阳光 + 水 + 二氧化碳', { fs: 12, fw: 700 });
@@ -888,40 +886,15 @@ const SciFigures = (() => {
 
   /* 动物大家族 */
   const animalClass = () => {
-    let s = `<svg class="fig-svg" viewBox="0 0 640 220">`;
-    s += txt(160, 24, '脊椎动物（有脊柱）', { fs: 13, fw: 900, fill: BLUE });
-    const vert = [
-      { ico: '🐟', t: '鱼类', d: '水中·鳃·鳞' },
-      { ico: '🐸', t: '两栖', d: '幼时水·鳃' },
-      { ico: '🐢', t: '爬行', d: '鳞片·甲' },
-      { ico: '🐦', t: '鸟类', d: '羽毛·卵生' },
-      { ico: '🐳', t: '哺乳', d: '胎生·哺乳' },
-    ];
-    vert.forEach((v, i) => {
-      const x = 20 + i * 122;
-      s += `<rect x="${x}" y="36" width="112" height="74" rx="12" fill="#eaf4fb" stroke="${BLUE}" stroke-width="1.5"/>`;
-      s += txt(x + 56, 66, v.ico, { fs: 26 });
-      s += txt(x + 56, 88, v.t, { fs: 13, fw: 900, fill: BLUE });
-      s += txt(x + 56, 104, v.d, { fs: 10.5, fill: MUT });
-    });
-    s += txt(480, 24, '无脊椎动物', { fs: 13, fw: 900, fill: PURPLE });
-    const invert = [
-      { ico: '🦋', t: '昆虫', d: '3对足·分头胸腹' },
-      { ico: '🐌', t: '软体', d: '蜗牛·贝壳' },
-      { ico: '🦀', t: '节肢', d: '虾蟹·蜘蛛' },
-    ];
-    invert.forEach((v, i) => {
-      const x = 380 + i * 84;
-      s += `<rect x="${x}" y="36" width="76" height="74" rx="12" fill="#f3eeff" stroke="${PURPLE}" stroke-width="1.5"/>`;
-      s += txt(x + 38, 66, v.ico, { fs: 24 });
-      s += txt(x + 38, 88, v.t, { fs: 12, fw: 900, fill: PURPLE });
-      s += txt(x + 38, 104, v.d, { fs: 9.5, fill: MUT });
-    });
-    /* 易错 */
-    s += `<rect x="20" y="134" width="600" height="72" rx="12" fill="#fff8e8" stroke="${GOLD}" stroke-width="1.5"/>`;
-    s += txt(320, 158, '⚠️ 易错：蝙蝠会飞但不是鸟（胎生哺乳）；蜘蛛有 4 对足不是昆虫', { fs: 13, fw: 700, fill: '#7a5e12' });
-    s += txt(320, 182, '鲸鱼生活在海里却是哺乳动物；鸵鸟不会飞却是鸟', { fs: 12.5, fill: MUT });
-    return s + '</svg>';
+    const groups = typeof SCI !== 'undefined' ? SCI.animalGroups :
+      typeof module !== 'undefined' ? require('./sci-data.js').animalGroups : null;
+    if (!groups) return '';
+    return groups.map(group => `<section class="sf-animals"><strong>${group.title}</strong><div>
+      ${group.cards.map(([icon, name, type, clue]) => `<details class="sf-more">
+        <summary><span><svg data-reading-preserve aria-hidden="true" viewBox="0 0 60 54">
+          <text x="30" y="42" font-size="38" text-anchor="middle">${icon}</text></svg>${name}</span></summary>
+        <b>${type}</b><p>${clue}</p></details>`).join('')}
+      </div></section>`).join('');
   };
 
   /* 我们的身体 */
@@ -1279,14 +1252,14 @@ const SciFigures = (() => {
   };
 
   const DEFAULT_CAPS = {
-    'sci-method': '科学探究六步曲：结论不理想就换个猜想再来一轮',
+    'sci-method': '请顺着箭头，把你们的实验讲给同伴听。',
     'sci-measure': '三种常用测量工具：刻度尺、温度计、天平，数据后面要带单位',
     'demo-sci-states': '互动演示：点一个状态（或加热/冷却）看水的三态变化',
     'sci-air-space': '杯子压入水实验：纸团不湿，证明空气占据空间',
     'sci-dissolve': '分离三招：溶解要搅拌，过滤拦沙子，蒸发收结晶',
     'sci-change': '物理变化 vs 化学变化：关键看有没有新物质产生',
     'sci-machine': '三种简单机械：杠杆、滑轮、斜面，省力就要多走距离',
-    'sci-light-ray': '光的直线传播：影子的成因与小孔成像',
+    'sci-light-ray': '用手指沿光线走一遍，说说光在哪里被挡住，在哪里穿了过去。',
     'sci-sound': '声音由振动产生：响度看振幅，音调看频率',
     'demo-sci-circuit': '互动演示：切换串联、并联、断路，看灯泡亮灭',
     'sci-magnet': '磁铁两极：同极相斥、异极相吸，指南针就是小磁针',
@@ -1298,7 +1271,7 @@ const SciFigures = (() => {
     'sci-safety': '实验安全四守则：听清再动手、不尝不闻、加热要小心、实验后洗手',
     'sci-properties': '物质的性质：颜色、气味、软硬、溶解性、透明度——区分物质的身份证',
     'sci-gravity': '重力竖直向下，浮力向上托；排开水越多浮力越大',
-    'sci-friction': '摩擦力可大可小：花纹增摩擦，润滑油减摩擦；弹簧皮筋靠弹力',
+    'sci-friction': '指一指红色箭头。木块和人都往右运动，为什么摩擦力方向不同？',
     'sci-reflect': '光遇镜面反射（反射角=入射角），入水偏折（折射）使池水看起来更浅',
     'sci-rainbow': '白光经三棱镜色散成七色；物体颜色由它反射的色光决定',
     'sci-sound-props': '音调看振动频率（快慢），响度看振动幅度（大小），音色是声音指纹',
@@ -1306,7 +1279,7 @@ const SciFigures = (() => {
     'sci-conductor': '金属、人体、水是导体；塑料、橡胶、玻璃是绝缘体；安全用电记心中',
     'sci-electromagnet': '电磁铁=铁芯+线圈+电源：通电磁性强、断电磁性弱，应用广泛',
     'sci-photo': '光合作用：阳光+水+二氧化碳 → 养料+氧气，养活了几乎所有生物',
-    'sci-animal-class': '动物分脊椎与无脊椎：鱼两栖爬鸟哺乳；蝙蝠是哺乳不是鸟',
+    'sci-animal-class': '轮流猜一猜它属于哪一类，再点开核对。哪些动物生活在水里，身体结构却很不一样？',
     'sci-body': '人体五大系统：消化供能、呼吸供氧、循环运输、运动支撑、神经指挥',
     'sci-earth-layers': '地球四大圈层：大气圈、水圈、岩石圈、生物圈互相依存',
     'sci-water-cycle': '水循环：蒸发→凝结→降水→径流，淡水珍贵要节约',
@@ -1318,7 +1291,7 @@ const SciFigures = (() => {
     const fn = REG[id];
     if (!fn) return '';
     const capText = cap || DEFAULT_CAPS[id] || '';
-    return `<figure class="fig" data-fig="${id}">${DEFS}${fn(options)}${capText ? `<figcaption class="fig-cap">${capText}</figcaption>` : ''}</figure>`;
+    return `<figure class="fig" data-fig="${id}">${fn(options)}${capText ? `<figcaption class="fig-cap">${capText}</figcaption>` : ''}</figure>`;
   }
 
   /* ---------- 互动演示的事件委托 ---------- */

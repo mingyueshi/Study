@@ -1,0 +1,74 @@
+/* 第四室的图示与图卡。用卡片宽度而非窗口宽度适配阅读区。 */
+.md-lab {
+  container: md / inline-size;
+  margin-block: 16px; padding-block: 14px; border-block: 1px solid var(--line);
+  font-size: calc(16px * var(--reading-scale,1)); line-height: 1.65; color: var(--ink);
+  text-align: left; overflow-wrap: anywhere;
+}
+.md-lab p { margin-block: 8px 12px; }
+.md-lab :is(.md-top,.md-line,.md-options) {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+}
+.md-lab :is(.md-top,.md-line) { justify-content: space-between; }
+.md-lab .md-top strong { font-size: 1.15em; color: var(--green-dark); flex: 1 1 9em; }
+.md-lab :is(button,summary) {
+  padding: 6px 10px; border-radius: 11px; cursor: pointer; min-height: 44px;
+  white-space: normal; font: inherit; line-height: 1.45; font-weight: 700; min-width: 0; max-width: 100%;
+}
+.md-lab button { border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.md-lab :is(button,summary,a):focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.md-lab button:not(:disabled,[aria-disabled=true]):hover { border-color: var(--green); }
+.md-lab button:disabled { cursor: default; opacity: .55; }
+.md-lab button[aria-disabled=true] { cursor: default; }
+.md-lab button[aria-pressed=true] {
+  color: var(--green-dark); background: var(--soft); border-color: var(--green);
+  box-shadow: inset 0 -4px var(--green);
+}
+.md-lab button.md-retry { background: #fff4d9; color: #774514; border-color: #c8872b; box-shadow: inset 0 -4px #e6ad45; }
+.md-lab [data-md-next]:enabled { color: white; background: #126758; border-color: #126758; }
+.md-lab .md-body { display: grid; grid-template-columns: minmax(0,1fr); align-items: center; gap: 12px; }
+.md-lab [data-md-art] svg { display: block; width: 100%; max-width: 520px; height: auto; margin-inline: auto; border-radius: 16px; }
+.md-lab .md-panel { min-width: 0; }
+.md-lab [data-md-progress] { color: var(--green-dark); font-variant-numeric: tabular-nums; }
+.md-lab [data-md-question] { font-weight: 700; }
+.md-lab .md-options { margin-top: 8px; }
+.md-lab .md-options button { flex: 1 0 auto; }
+.md-lab :is(.md-cell,.md-person) .md-options {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: stretch; gap: clamp(5px,1.5cqi,15px);
+  max-width: 620px; margin-inline: auto;
+}
+.md-lab :is(.md-cell,.md-person) .md-options button {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 5px 10px;
+}
+.md-lab .md-options svg { width: 100%; max-width: 144px; height: auto; display: block; }
+.md-lab [data-md-note] {
+  border-radius: 6px 14px 14px 6px; border-left: 4px solid var(--green); background: var(--soft);
+  padding: 10px 14px; font-weight: 650; margin: 14px 0 6px;
+}
+.md-lab summary { padding-left: 0; color: var(--green-dark); }
+.md-lab a { color: var(--green-dark); font-weight: 650; display: block; width: fit-content; padding-block: 6px; text-underline-offset: 4px; }
+@container md (min-width: 650px) {
+  .md-lab :is(.md-layer,.md-step,.md-evidence) { grid-template-columns: minmax(0,1.7fr) minmax(232px,1fr); gap: 20px; }
+  .md-lab :is(.md-layer,.md-step) .md-options { display: grid; grid-template-columns: minmax(0,1fr); }
+}
+@container md (max-width: 340px) {
+  .md-lab .md-cell .md-options { grid-template-columns: minmax(0,1fr); }
+  .md-lab .md-cell .md-options button { flex-direction: row; padding: 5px 10px; gap: 12px; }
+  .md-lab .md-cell .md-options svg { width: 54px; flex: none; }
+}
+@media print {
+  .md-lab { break-inside: avoid; padding-block: 5px; }
+  .md-lab :is([data-md-reset],[data-md-next],details) { display: none !important; }
+  .md-lab [data-md-art] svg { max-width: 340px; }
+  .md-lab .md-options svg { max-width: 104px; }
+  .md-lab button[aria-pressed=true] { outline: 2px solid #176455; }
+}
+.md-lab .md-compare > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.md-lab .md-compare p {
+  display: flex; flex-direction: column; gap: 4px; align-items: center; padding: 10px;
+  background: var(--card-tint); border-radius: 12px; text-align: center;
+}
+.md-lab .md-compare svg { display: block; width: min(84px,100%); height: auto; }
+@media print {
+  .md-lab .md-compare[open] { display: block !important; break-inside: avoid; }
+}

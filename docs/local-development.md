@@ -147,6 +147,14 @@ make test-frontend
 
 ```sh
 node scripts/test_sidebar_layout_browser.cjs http://127.0.0.1:8012 chromium
+node scripts/test_science_family_browser.cjs http://127.0.0.1:8012 chromium
+node scripts/test_science_family_browser.cjs http://127.0.0.1:8012 webkit
+node scripts/test_matter_family_browser.cjs http://127.0.0.1:8012 chromium
+node scripts/test_matter_family_browser.cjs http://127.0.0.1:8012 webkit
+node scripts/test_microbe_family_browser.cjs http://127.0.0.1:8012 chromium
+node scripts/test_microbe_family_browser.cjs http://127.0.0.1:8012 webkit
+node scripts/test_microbe_rooms_browser.cjs http://127.0.0.1:8012 chromium
+node scripts/test_microbe_rooms_browser.cjs http://127.0.0.1:8012 webkit
 node scripts/test_portrait_learning_browser.cjs http://127.0.0.1:8012 chromium
 node scripts/test_portrait_learning_browser.cjs http://127.0.0.1:8012 webkit
 ```

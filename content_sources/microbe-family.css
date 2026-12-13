@@ -1,0 +1,181 @@
+/* 微生物专题。使用实际阅读栏宽度响应侧栏和字号设置。 */
+[data-subject="microbes"] .study-content { container: micro / inline-size; }
+[data-subject="microbes"] :is(.kcard,#microbe-start,#microbe-notes) { scroll-margin-top: 12px; }
+[data-subject="microbes"] :is(button,a,summary,input,textarea):focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+[data-subject="microbes"] .toolbar { margin-bottom: 10px; }
+.mf-start,.mf-unit,.mf-guess,.mf-talk,.mf-route,.mf-detail,.mf-book,.ma-lab { color: var(--ink); line-height: 1.65; overflow-wrap: anywhere; }
+.mf-start {
+  padding: 14px 16px 16px; margin-bottom: 12px; border-radius: 20px; border: 1px solid var(--card-line);
+  background: radial-gradient(ellipse at 76% 10%,#78d9d838,transparent 70%),var(--card-tint);
+}
+.mf-lead { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; gap: 8px; padding-inline: 4px; }
+.mf-lead strong { font-size: 24px; line-height: 1.4; font-weight: 900; }
+.mf-microscope { width: min(28%,256px); flex: none; }
+.mf-lead p { margin: 3px 0 9px; }
+.mf-links,.mf-unit > div,.mf-unit nav,.mf-route,.mf-votes,.ma-controls,.ma-heading {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.mf-start a { color: var(--ink); text-decoration: none; }
+.mf-links :is(a,button),.mf-only,.mf-votes button,.mf-route button,.ma-lab button:not([data-resident]) {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 12px;
+  font: inherit; font-size: 1em; line-height: 1.45; font-weight: 700; padding: 6px 13px; cursor: pointer;
+}
+.mf-links a:first-child,.ma-lab button:not([data-resident])[aria-pressed="true"],.mf-only[aria-pressed="true"],
+.ma-lab button[data-ma-next]:enabled { color: #fff; background: #116b68; border-color: #116b68; }
+.mf-start nav { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-top: 12px; }
+.mf-start nav a {
+  display: flex; align-items: center; gap: 9px; padding: 10px; border: 1px solid var(--line);
+  background: var(--card); border-radius: 14px; line-height: 1.5;
+}
+.mf-start nav svg { width: 36px; flex: none; }
+.mf-start small { display: block; font-weight: 500; line-height: 1.45; font-size: .86em; }
+.mf-start :is(a,button):hover,.mf-only:hover,.mf-votes button:hover,.ma-lab button:not([data-resident]):enabled:hover {
+  box-shadow: 0 2px var(--green); border-color: var(--green);
+}
+.mf-unit { margin: 0 4px 12px; }
+.mf-unit h1,.mf-book h1 { font-size: 21px; margin: 0; }
+.mf-unit > div,.mf-unit nav,.mf-route { gap: 2px 18px; }
+.mf-unit details[open] { flex-basis: 100%; }
+.mf-unit nav a,.mf-route a,.mf-book a,.ma-lab a {
+  color: var(--green-dark); display: inline-block; font-weight: 700; text-decoration: underline;
+  text-decoration-color: var(--card-line); text-underline-offset: 4px; padding-block: 5px;
+}
+.mf-unit a:hover,.mf-route a:hover,.mf-book a:hover,.ma-lab a:hover { text-decoration-color: currentColor; }
+[data-subject="microbes"] #cards:has(.mf-alone) > :not(.mf-alone) { display: none; }
+[data-subject="microbes"] .kcard.learned::after { display: none; }
+[data-subject="microbes"] .khead { padding-right: 44px; min-height: 38px; }
+[data-subject="microbes"] .learn-btn { top: 17px; right: 16px; }
+[data-subject="microbes"] .ktitle { margin: 0; }
+.mf-only { margin-left: auto; padding: 5px 10px; min-height: 38px; font-size: .92em; }
+.mf-guess { margin-top: 10px; background: color-mix(in srgb,#33c6b7 10%,var(--card)); border-radius: 13px; padding: 10px 14px; }
+.mf-guess p { font-weight: 650; margin: 0 0 6px; font-size: 1.05em; }
+.mf-guess b,.mf-swap b,.mf-votes span { color: #116b68; margin-right: 6px; font-weight: 800; }
+.mf-votes [hidden] { display: none !important; }
+.mf-talk [data-mf-reveal] { padding-inline: 12px; background: var(--soft); border-radius: 12px; }
+.mf-detail summary,.ma-lab summary { min-height: 44px; cursor: pointer; font-weight: 700; padding-block: 8px; color: var(--green-dark); }
+.mf-detail[open] { padding-bottom: 8px; }
+.mf-detail p,.ma-lab p { margin: 5px 0; }
+.mf-swap { margin: 0; padding: 12px; }
+.mf-example,.mf-review,.mf-entry,.mf-route { border-top: 1px solid var(--line); padding-top: 6px; }
+.mf-example .mex-q { font-size: 1em; background: var(--soft); color: var(--ink); }
+.mf-example details { display: inline-block; margin-right: 20px; max-width: 100%; vertical-align: top; }
+.mf-example details[open] { display: block; margin-right: 0; }
+.mf-route { margin-top: 6px; }
+.mf-route a:last-child { margin-left: auto; }
+.mf-entry summary span { font-size: .86em; color: var(--green-dark); margin-left: 12px; }
+.mf-entry > div, .mf-book article > div { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit,minmax(min(100%,245px),1fr)); }
+.mf-entry label,.mf-book article b { display: block; font-weight: 750; }
+.mf-entry textarea,.mf-book article p,.mf-writing {
+  margin: 5px 0; background: var(--card); width: 100%; color: var(--ink); border: 1px solid var(--line);
+  font: inherit; font-weight: 500; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65;
+  padding: 8px 10px; border-radius: 10px; box-sizing: border-box; resize: vertical;
+}
+.mf-entry [role="status"] { color: var(--muted); font-size: .9em; }
+.mf-writing { display: none; }
+.mf-book article { border-top: 1px solid var(--line); padding: 10px 0; }
+.mf-book h2 { font-size: 1.08em; margin: 0; }
+
+/* 第一室和第三室的主画面、读图题与手动逐帧。 */
+.ma-lab { container: atlas / inline-size; margin-block: 15px 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+.ma-heading { justify-content: space-between; }
+.ma-heading h4 { margin: 0; font-size: 1.16em; color: var(--green-dark); }
+.ma-desk { display: grid; gap: 14px; align-items: center; grid-template-columns: minmax(0,1fr); margin: 12px 0; }
+.ma-art svg,.ma-display svg,.ma-pool svg { width: 100%; height: auto; display: block; }
+.ma-art svg { margin: auto; max-width: 610px; }
+.ma-panel { min-width: 0; }
+.ma-panel .ma-controls { margin-block: 8px; }
+.ma-controls :is(label,input[type="range"]) { width: 100%; max-width: 100%; min-width: 0; }
+.ma-controls label { padding: 8px 12px; background: var(--soft); border-radius: 12px; font-weight: 700; }
+.ma-controls input[type="range"] { margin: 0; accent-color: #116b68; min-height: 38px; display: block; cursor: pointer; }
+.ma-controls button { flex: 1 0 auto; max-width: 100%; }
+.ma-controls button[aria-disabled="true"] { cursor: default; }
+.ma-lab button[data-ma-next] { width: 100%; }
+.ma-lab button:disabled { opacity: .55; cursor: default; }
+.ma-lab .ma-note,.ma-profile { background: var(--card-tint); border-radius: 6px 12px 12px 6px; border-left: 4px solid #26a698; padding: 9px 12px; }
+.ma-profile strong { color: var(--green-dark); font-size: 1.08em; }
+.ma-panel [data-ma-found] { font-weight: 700; }
+.ma-pool {
+  position: relative; overflow: hidden; border: 2px solid #7bcacb; border-radius: 22px;
+  background: radial-gradient(ellipse at 51% 55%,#f3fffa,#b5eeea 66%,#88d5da);
+}
+.ma-pool [data-resident] {
+  display: grid; place-items: center; position: absolute; padding: 0; left: var(--x); top: var(--y);
+  transform: translate(-50%,-50%); width: 34%; height: 45%; background: none; border: 0; color: #123c49; cursor: pointer;
+}
+.ma-pool [data-ma-creature] { display: block; width: 82%; transform: rotate(var(--tilt)); }
+.ma-pool [data-resident="alga"] [data-ma-creature] { width: 65%; }
+.ma-pool [data-resident] b {
+  position: absolute; bottom: 4%; right: 0; font-size: .88em; min-width: 26px; line-height: 1.55;
+  border: 1px solid #5baba9; border-radius: 99px; background: #fffeee; padding: 1px 7px;
+}
+.ma-pool [data-resident][aria-pressed="true"] b { background: #15565b; color: #fff; }
+.ma-pool [data-resident]:is(:focus-visible,:hover,[aria-pressed="true"]) { outline: 3px dashed #187979; outline-offset: -2px; border-radius: 20px; }
+.ma-display {
+  background: linear-gradient(140deg,#e2f6ee,#f0f6ff); border: 1px solid #c7e6e0; border-radius: 18px;
+  padding: 14px; display: flex; align-items: center; gap: 12px; color: #20445c; min-height: 165px;
+}
+.ma-poster { flex: 0 0 35%; max-width: 200px; }
+.ma-caption { display: grid; gap: 6px; }
+.ma-caption small { font-weight: 700; color: #116b68; }
+.ma-caption strong { font-size: 1.1em; }
+.ma-tiles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.ma-tiles button { flex-direction: column; gap: 4px; }
+.ma-tiles svg { width: min(92px,100%); }
+@media screen and (prefers-reduced-motion:no-preference) {
+  html[data-study-motion="full"] .ma-pool [data-resident] { transition: left .38s ease, top .38s ease; }
+  html[data-study-motion="full"] [data-ma-creature] { transition: transform .38s ease; }
+}
+@container atlas (min-width:715px) {
+  .ma-desk { grid-template-columns: minmax(0,1.9fr) minmax(248px,1fr); }
+  .ma-deck { grid-template-columns: minmax(0,1.6fr) minmax(265px,1fr); }
+  .ma-display { min-height: 225px; }
+}
+@container atlas (max-width:425px) {
+  .ma-display { min-height: 0; padding: 10px; }
+  .ma-caption strong { font-size: 1em; }
+  .ma-pool [data-resident] { width: 37%; }
+  .ma-pool [data-resident] b { font-size: 13px; padding-inline: 4px; bottom: 0; }
+  .ma-pool.ma-revealed [data-resident] b { right: 50%; transform: translateX(50%); white-space: nowrap; }
+}
+@container micro (max-width: 810px) {
+  .mf-start nav small { display: none; }
+  .mf-start nav { gap: 6px; }
+  .mf-start nav a { gap: 4px; padding: 8px; }
+  .mf-start nav svg { width: 26px; }
+  .mf-microscope { width: 24%; }
+}
+@container micro (max-width:610px) {
+  .mf-start { padding: 12px; position: relative; }
+  .mf-lead { padding: 0; }
+  .mf-lead strong { font-size: 21px; display: block; padding-right: 65px; }
+  .mf-lead p { margin-top: 9px; }
+  .mf-microscope { width: min(22%,75px); position: absolute; top: 5px; right: 8px; }
+  .mf-start nav { display: flex; flex-wrap: wrap; margin-top: 8px; }
+  .mf-start nav a,.mf-links :is(a,button) { flex: 1 1 auto; gap: 3px; min-height: 44px; padding: 5px 8px; }
+  .mf-start nav svg { width: 22px; }
+  .mf-start nav a { justify-content: center; }
+  [data-subject="microbes"] .kcard { padding: 10px; }
+  [data-subject="microbes"] .learn-btn { right: 10px; top: 10px; }
+  .mf-only { margin-left: 0; }
+  .mf-unit nav { gap: 0 12px; }
+  .mf-votes span { flex-basis: 100%; }
+  .mf-votes button { padding: 6px 10px; }
+  .mf-route a:last-child { margin-left: 0; }
+}
+@media screen and (max-width:759px) {
+  body:has(.study-page[data-subject="microbes"]) .site-scroll-tools:not([hidden]) {
+    display: flex; top: auto; bottom: calc(8px + env(safe-area-inset-bottom,0px)); transform: none;
+  }
+  html:has(.study-page[data-subject="microbes"]) { scroll-padding-bottom: 64px; }
+}
+@media print {
+  .mf-start,.mf-unit nav,.mf-votes,.mf-route,.mf-only,.mf-entry textarea,.mf-entry [role="status"],.ma-lab details,
+  .ma-lab button:not([data-resident]),.ma-controls label,.mf-talk summary { display: none !important; }
+  [data-subject="microbes"] .kcard { break-inside: auto; animation: none; }
+  .mf-entry,.mf-guess,.mf-talk,.ma-lab,.mf-book article,.mf-example,.mf-review { break-inside: avoid; }
+  .mf-writing { display: block; min-height: 4em; }
+  .mf-talk [data-mf-reveal]::before { content: "对照猜想，看看证据"; font-weight: 800; }
+  .ma-pool { max-width: 420px; print-color-adjust: exact; }
+  .ma-art svg { max-width: 400px; }
+}

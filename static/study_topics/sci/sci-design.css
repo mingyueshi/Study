@@ -1,0 +1,70 @@
+/* 足球场、竹排和小屋共用一组可回看的操作控件。 */
+.sci-design {
+  container: sd / inline-size;
+  margin: 16px 0;
+  padding-block: 12px;
+  border-block: 1px solid var(--line);
+  font-size: calc(16px * var(--reading-scale, 1));
+  font-variant-numeric: tabular-nums;
+  line-height: 1.65;
+  color: var(--ink);
+  text-align: left;
+}
+.sci-design .sd-heading,
+.sci-design .sd-clock,
+.sci-design .sd-options,
+.sci-design .sd-clock label,
+.sci-design [data-design-readout] {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+}
+.sci-design .sd-heading { justify-content: space-between; }
+.sci-design .sd-heading strong { color: var(--green-dark); font-size: 1.14em; }
+.sci-design p { margin: 6px 0 12px; }
+.sci-design .sd-workbench {
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 12px;
+}
+.sci-design [data-design-scene] svg { width: 100%; height: auto; display: block; border-radius: 12px; }
+.sci-design [data-design-readout] { align-items: stretch; margin-top: 8px; line-height: 1.5; }
+.sci-design [data-design-readout] span {
+  flex: 1 0 auto; text-align: center; max-width: 100%;
+  padding: 6px; border-radius: 10px; background: var(--soft); color: var(--green-dark);
+}
+.sci-design [data-design-readout] b { display: block; }
+.sci-design [data-design-readout] [data-met="false"] { background: var(--card); border: 1px dashed var(--muted); color: var(--ink); }
+.sci-design .sd-settings { display: grid; row-gap: 10px; min-width: 0; }
+.sci-design .sd-clock label { flex: 1 1 12em; }
+.sci-design .sd-clock b { min-width: 3.2em; }
+.sci-design .sd-clock input { accent-color: var(--green); flex: 1; min-width: 0; height: 44px; cursor: pointer; }
+.sci-design button,
+.sci-design summary {
+  min-height: 44px; font: inherit; font-weight: 700; line-height: 1.4;
+  color: var(--ink); cursor: pointer; padding: 6px 10px; box-sizing: border-box;
+}
+.sci-design button { border: 1px solid var(--line); background: var(--card); border-radius: 10px; min-width: 44px; }
+.sci-design button[aria-pressed="true"] { color: var(--green-dark); background: var(--soft); border-color: var(--green); box-shadow: inset 0 -3px var(--green); }
+.sci-design button:enabled:hover { border-color: var(--green); }
+.sci-design button:disabled { opacity: .55; cursor: default; }
+.sci-design :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.sci-design .sd-options b { flex-basis: 7em; }
+.sci-design .sd-settings button { flex: 1 0 auto; max-width: 100%; }
+.sci-design [data-design-note] { margin: 14px 0 2px; padding-left: 12px; border-left: 3px solid var(--green); }
+.sci-design details { font-size: .93em; color: var(--muted); }
+.sci-design summary { padding: 11px 0; }
+.sci-design a { color: var(--green-dark); text-decoration: underline; }
+@container sd (max-width: 36em) {
+  .sci-design .sd-options b, .sci-design .sd-clock label { flex-basis: 100%; }
+  .sci-design .sd-settings button { padding-inline: 6px; }
+}
+@container sd (min-width: 56em) {
+  .sci-design .sd-workbench { grid-template-columns: minmax(0, 1fr) minmax(21em, 38%); gap: 18px; }
+  .sci-design .sd-options b, .sci-design .sd-clock label { flex-basis: 100%; }
+}
+@media print {
+  .sci-design { container-type: normal; break-inside: avoid; }
+  .sci-design .sd-heading button, .sci-design details, .sci-design button:not([aria-pressed="true"]),
+  .sci-design .sd-clock input { display: none; }
+  .sci-design .sd-settings { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sci-design .sd-clock b, .sci-design .sd-options b { flex-basis: auto; }
+  .sci-design .sd-settings button { min-height: 0; padding: 0; box-shadow: none; border: 0; }
+  .sci-design [data-design-scene] svg { max-height: 190px; }
+}

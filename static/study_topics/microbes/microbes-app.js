@@ -13,22 +13,32 @@ const MICROBE_STORE_KEY = 'microbebook_v1';
 
 /* ---------- 学习档案 ---------- */
 let mbState = { last: 'mm1', learned: {} };
+let temporaryMarks = false;
 try {
   const raw = localStorage.getItem(MICROBE_STORE_KEY);
-  if (raw) mbState = { ...{ last: 'mm1', learned: {} }, ...JSON.parse(raw) };
-} catch (e) { /* 仅用内存状态 */ }
-function mbSave() { try { localStorage.setItem(MICROBE_STORE_KEY, JSON.stringify(mbState)); } catch (e) {} }
+  const saved = raw && JSON.parse(raw);
+  if (saved?.learned && typeof saved.learned === 'object' && !Array.isArray(saved.learned)) mbState = saved;
+} catch { temporaryMarks = true; }
+function mbSave() {
+  if (temporaryMarks) return;
+  try { localStorage.setItem(MICROBE_STORE_KEY, JSON.stringify(mbState)); }
+  catch { temporaryMarks = true; }
+}
 
 /* ---------- 索引与视图状态 ---------- */
 const MBUNIT_BY_ID = {};
 MICROBES.units.forEach(u => { MBUNIT_BY_ID[u.id] = u; });
 const MBTOTAL_POINTS = MICROBES.units.reduce((n, u) => n + u.points.length, 0);
+const family = window.MicrobeFamily;
+const factCount = MICROBES.facts.reduce((n, f) => n + f.items.length, 0);
 const MBExtra_VIEWS = [
-  { id: 'facts', name: '微生物速查', emoji: '🗂️', color: '#157d73', count: MICROBES.facts.reduce((n, f) => n + f.items.length, 0) },
+  { id: 'notes', name: '观察手册', emoji: '📒', color: '#b2773e', get count() { return family?.count() || 0; } },
+  { id: 'facts', name: '微生物速查', emoji: '🗂️', color: '#157d73', count: factCount },
 ];
 
 let curView = MBUNIT_BY_ID[mbState.last] ? mbState.last : 'mm1';
 let query = '';
+let searchOrigin = '';
 
 function mbunitById(id) { return MBUNIT_BY_ID[id]; }
 function pointKey(u, p) { return u.id + '-' + p.id; }
@@ -65,6 +75,9 @@ function renderChips() {
 function renderStats() {
   const text = '已掌握 ' + totalLearned() + ' / ' + MBTOTAL_POINTS + ' 个知识点';
   document.querySelectorAll('#stats').forEach(el => { el.textContent = text; });
+  if (temporaryMarks) document.querySelectorAll('.sidebar-note').forEach(el => {
+    el.textContent = '学习标记仅在本页保留，刷新后会丢失。';
+  });
 }
 
 /* ---------- 知识点卡 ---------- */
@@ -79,20 +92,21 @@ function pointCard(u, p) {
 
   parts.push('<article id="lesson-' + esc(p.id) + '" class="kcard' + (learned ? ' learned' : '') + '" style="--c:' + u.color + '">');
   parts.push('<div class="khead"><h3 class="ktitle">' + esc(p.title) + '</h3>' +
-    '<button class="learn-btn' + (learned ? ' on' : '') + '" data-act="learn" data-unit="' + u.id + '" data-id="' + esc(p.id) + '" title="标记已掌握" aria-pressed="' + learned + '" aria-label="已掌握 ' + esc(p.title) + '">' + (learned ? '✓' : '') + '</button></div>');
-  parts.push('<p class="k-overview">' + esc(p.overview) + '</p>');
+    '<button class="learn-btn' + (learned ? ' on' : '') + '" data-act="learn" data-unit="' + u.id + '" data-id="' + esc(p.id) + '" title="标记已掌握" aria-pressed="' + learned + '" aria-label="已掌握 ' + esc(p.title) + '">' + (learned ? '✓' : '') + '</button>' +
+    (family?'<button type="button" class="mf-only" data-mf-only aria-pressed="false">只看这课</button>':'')+'</div>');
+  if(family) parts.push(family.guess(p));
   if (p.fig && window.MicrobeFigures) parts.push(MicrobeFigures.figHTML(p.fig));
-
+  if(family) parts.push(family.result(p),family.entry(p.id));
+  if (p.example) {
+    parts.push(`<section class="mf-example"><p class="mex-q"><b>再想一想</b> ${esc(p.example.q)}</p>
+      <details class="mf-detail"><summary>给个提示</summary><p>${esc(p.example.hint)}</p></details>
+      <details class="mf-detail"><summary>看思路和答案</summary>
+        <p class="mex-steps">${esc(p.example.steps)}</p><p class="mex-a">${esc(p.example.a)}</p></details></section>`);
+  }
+  parts.push('<details class="mf-detail mf-review"><summary>家长讲解 · 要点和易错处</summary><p class="k-overview">' + esc(p.overview) + '</p>');
   if (p.items && p.items.length) {
     parts.push(msec('纲', '<ul class="klist">' + p.items.map(m =>
       '<li class="kli">' + esc(m) + '</li>').join('') + '</ul>'));
-  }
-  if (p.example) {
-    parts.push(msec('想', '<div class="mex">' +
-      '<p class="mex-q">📌 ' + esc(p.example.q) + '</p>' +
-      '<p class="mex-steps">' + esc(p.example.steps) + '</p>' +
-      '<p class="mex-a">✅ ' + esc(p.example.a) + '</p>' +
-      '</div>'));
   }
   if (p.mistakes && p.mistakes.length) {
     parts.push(msec('错', '<ul class="klist mis">' + p.mistakes.map(m =>
@@ -101,24 +115,21 @@ function pointCard(u, p) {
   if (p.recall) {
     parts.push('<div class="krecite">💡 口诀：' + esc(p.recall) + '</div>');
   }
+  if (p.id === 'mm4-1') parts.push(document.getElementById('mf-body-lesson')?.innerHTML || '');
+  parts.push('</details>');
+  if(family) parts.push(family.trail(p.id));
   parts.push(window.StudyTopicConnections.references(p.id, '接着学'));
   parts.push('</article>');
   return parts.join('');
 }
 
 function renderUnit(u) {
-  const bannerSvg = u.banner && window.MicrobeFigures
-    ? MicrobeFigures.figHTML(u.banner)
-    : '';
-  const banner = bannerSvg
-    ? '<div class="unit-banner">' + bannerSvg + '</div>'
-    : '';
-  return '<div class="unit-head" style="--c:' + u.color + '">' +
-    '<span class="unit-emoji">' + u.emoji + '</span>' +
-    '<div><h1>' + esc(u.no) + ' · ' + esc(u.name) + '</h1>' +
-    '<p>' + esc(u.intro) + '</p>' +
-    '<div class="goal-tags">' + u.goals.map(g => '<span>🎯 ' + esc(g) + '</span>').join('') + '</div></div></div>' +
-    banner +
+  return `<section class="mf-unit">
+    <div><h1>${u.emoji} ${esc(u.no)} · ${esc(u.name)}</h1>
+      <details class="mf-detail"><summary>本室目标</summary><p>${esc(u.intro)}</p>
+      <div class="goal-tags" style="--c:${u.color}">${u.goals.map(g=>'<span>'+esc(g)+'</span>').join('')}</div></details></div>
+    <nav aria-label="本室课程">${u.points.map((p,i)=>`<a href="#lesson-${p.id}">${i+1}. ${esc(p.title)}</a>`).join('')}</nav>
+    </section>` +
     u.points.map(p => pointCard(u, p)).join('');
 }
 
@@ -134,7 +145,7 @@ function factCard(f) {
 function renderFacts() {
   return '<div class="unit-head" style="--c:#157d73">' +
     '<span class="unit-emoji">🗂️</span><div><h1>微生物速查</h1>' +
-    '<p>' + MICROBES.facts.length + ' 组 · 点一行读一行</p></div></div>' +
+    '<p>' + MICROBES.facts.length + ' 组 · ' + factCount + ' 条。轮流说出关键词和解释。</p></div></div>' +
     MICROBES.facts.map(factCard).join('');
 }
 
@@ -142,8 +153,12 @@ function renderFacts() {
 function searchResults(q) {
   const ql = q.toLowerCase();
   const pointHits = [];
+  const activities = [window.MicrobeAtlasData?.labs, window.MicrobeOpticsData?.lessons,
+    window.MicrobeDefenseData?.lessons, window.MicrobeHabitsData?.lessons];
   MICROBES.units.forEach(u => u.points.forEach(p => {
-    const hay = [p.title, p.overview, (p.items || []).join(''), p.recall || '',
+    const activity = activities.find(group=>group?.[p.id])?.[p.id];
+    const hay = [p.family.question,p.family.swap,p.family.why,p.example.hint,activity?.title,activity?.task,
+      activity?.prompt,activity?.intro,p.title, p.overview, (p.items || []).join(''), p.recall || '',
       p.example ? p.example.q + p.example.a + p.example.steps : '', (p.mistakes || []).join('')].join(' ').toLowerCase();
     if (hay.includes(ql)) pointHits.push({ u, p });
   }));
@@ -178,6 +193,7 @@ function renderMain() {
     box.innerHTML = searchResults(query);
     return;
   }
+  if (curView === 'notes' && family) { box.innerHTML = family.page(); return; }
   if (curView === 'facts') { box.innerHTML = renderFacts(); return; }
   const u = mbunitById(curView);
   box.innerHTML = u ? renderUnit(u) : '';
@@ -185,21 +201,29 @@ function renderMain() {
 
 function render() {
   renderMain();
+  const box = document.getElementById('cards');
+  window.MicrobeFigures?.mount(box);
+  family?.mount(box);
   renderChips();
   renderStats();
 }
 
 /* ---------- 交互 ---------- */
 function selectView(id) {
+  if(id==='notes' && family){
+    if(location.hash==='#microbe-notes') openLessonFromHash();
+    else location.hash='microbe-notes';
+    return;
+  }
   curView = id;
   if (MBUNIT_BY_ID[id]) mbState.last = id;
   mbSave();
   query = '';
   const search = document.getElementById('search');
   if (search) search.value = '';
-  if (location.hash.startsWith('#lesson-')) history.replaceState(history.state, '', location.pathname + location.search);
+  if (location.hash.startsWith('#lesson-') || location.hash==='#microbe-notes') history.replaceState(history.state, '', location.pathname + location.search);
   render();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: window.StudyEffects?.motion==='full'?'smooth':'instant' });
 }
 
 function toggleLearn(unitId, pointId) {
@@ -236,6 +260,7 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => {
   if (e.target && e.target.id === 'search') {
     query = e.target.value.trim();
+    searchOrigin = location.hash;
     render();
   }
 });
@@ -252,22 +277,37 @@ window.MicrobeExplore = {
 
 function openLessonFromHash() {
   const anchor = window.location.hash.slice(1);
-  if (!anchor.startsWith('lesson-')) return false;
-  const id = anchor.slice('lesson-'.length);
-  const unit = MICROBES.units.find(item => item.points.some(point => point.id === id));
-  if (!unit) return false;
-  const current = unit.id === curView && !query && document.getElementById(anchor);
-  if (current) {
-    current.scrollIntoView();
-    return true;
+  let view;
+  if(anchor==='microbe-notes' && family) view='notes';
+  else if(anchor.startsWith('lesson-')) {
+    const id=anchor.slice(7);
+    view=MICROBES.units.find(u=>u.points.some(p=>p.id===id))?.id;
   }
-  curView = unit.id;
-  query = '';
-  document.getElementById('search').value = '';
-  render();
-  document.getElementById(anchor).scrollIntoView();
+  if(!view) return false;
+  if(view!==curView || query || !document.getElementById(anchor)){
+    curView=view;
+    query='';
+    document.getElementById('search').value='';
+    render();
+  }
+  const target=document.getElementById(anchor);
+  if(!target.classList.contains('mf-alone')) family?.focus(null);
+  target.scrollIntoView();
   return true;
 }
 
-window.addEventListener('hashchange', openLessonFromHash);
+family?.welcome();
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-mf-notes]')) {selectView('notes');return;}
+  const a=e.target.closest('a[href^="#lesson-"]');
+  if(a && a.hash===location.hash && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) {
+    e.preventDefault();
+    openLessonFromHash();
+  }
+});
+window.addEventListener('hashchange',event=>{
+  // 跳转事件晚于输入到达时，保留刚刚开始的搜索。
+  if (event.newURL!==location.href || (query && searchOrigin===location.hash)) return;
+  if (!openLessonFromHash() && !location.hash && curView==='notes') selectView(mbunitById(mbState.last)?.id||'mm1');
+});
 if (!openLessonFromHash()) render();

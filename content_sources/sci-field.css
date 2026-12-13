@@ -1,0 +1,62 @@
+/* 地球家园手册随卡片宽度重排，图表保留独立的浅色画纸。 */
+.sfield {
+  container: field / inline-size;
+  margin-block: 18px;
+  border-block: 1px solid var(--line);
+  padding-block: 16px;
+  color: var(--ink);
+  font-size: calc(16px * var(--reading-scale, 1));
+  line-height: 1.7;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.sfield-head, .sfield-switch, .sfield-days {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+}
+.sfield-head { justify-content: space-between; gap: 10px; }
+.sfield-head strong { font-size: 1.14em; color: var(--green-dark); }
+.sfield-task { margin-block: 10px 14px; }
+.sfield-desk { display: grid; gap: 14px; align-items: center; grid-template-columns: minmax(0, 1fr); }
+.sfield [data-field-chart] {
+  max-width: 540px; margin-inline: auto; background: #f4f9fb;
+  border: 1px solid #dbe8ee; border-radius: 14px; padding: 6px;
+}
+.sfield svg { width: 100%; height: auto; display: block; }
+.sfield [data-field-chart] + .sfield-switch { justify-content: center; margin-top: 8px; }
+.sfield-notes { container: notes / inline-size; }
+.sfield-days { margin: 6px 0 12px; gap: 4px; }
+.sfield :is(button, input, select) {
+  box-sizing: border-box; min-height: 46px; border-radius: 10px; border: 1px solid var(--line);
+  font: inherit; line-height: 1.4; padding: 6px 12px; color: var(--ink); background: var(--white);
+}
+.sfield button { font-weight: 650; min-width: 44px; cursor: pointer; }
+.sfield button:hover { border-color: var(--green); }
+.sfield button[aria-pressed="true"] {
+  color: var(--green-dark); background: var(--soft); border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+.sfield :is(button, input, select):focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.sfield-days button { flex: 1 0 auto; padding-inline: 1px; }
+.sfield-inputs { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr)); }
+.sfield-inputs label { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.sfield :is(input, select) { width: 100%; margin-top: 3px; min-width: 0; }
+.sfield [data-field-status] { margin-top: 9px; color: var(--muted); font-size: .95em; }
+.sfield [data-warning="true"] { color: var(--ink); font-weight: 700; }
+.sfield [data-field-result] {
+  margin: 14px 0 8px; padding: 10px 14px; border-inline-start: 4px solid var(--green);
+  background: var(--soft); color: var(--green-dark); font-weight: 650;
+}
+@container field (min-width: 720px) {
+  .sfield-desk { grid-template-columns: minmax(360px, 1.25fr) minmax(324px, 1fr); gap: 22px; }
+}
+@container notes (max-width: 335px) {
+  .sfield-days:has(button:nth-child(7)) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container field (max-width: 395px) {
+  .sfield [data-field-chart] { padding: 0; }
+}
+@media print {
+  .sfield { break-inside: avoid; font-size: 12pt; }
+  .sfield .sfield-switch, .sfield .sfield-inputs, .sfield .sfield-days, .sfield [data-field-status] { display: none; }
+  .sfield [data-field-chart] { max-width: 370px; }
+}

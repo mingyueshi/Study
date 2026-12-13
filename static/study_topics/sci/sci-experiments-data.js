@@ -17,7 +17,7 @@ const SCI_EXPERIMENTS = {
     frequency:{label:'振动快慢', min:1, max:4, initial:2},
     amplitude:{label:'振动幅度', min:1, max:3, initial:2},
     note:'改变快慢时，幅度保持不变；改变幅度时，振动次数保持不变。其他条件相近时，振动越快音调越高，振幅越大声音越响。',
-    model:'图中横轴是示意时间，纵轴是一个振动点偏离中间位置的距离。曲线用来记录振动，不是空气微粒在空间中的行走路线。播放经过放慢，不代表实际可听频率；幅度档位也不是分贝或响度倍数。本图只观察变化，不播放声音。',
+    model:'图中横轴是示意时间，纵轴是一个振动点偏离中间位置的距离。曲线用来记录振动，不是空气微粒在空间中的行走路线。播放经过放慢，不代表实际可听频率；幅度档位也不是分贝或响度倍数。波形慢放没有声音。点击试听或听辨挑战才会发出短音。',
     sources:[
       {title:'OpenStax：声音的频率', url:'https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength'},
       {title:'OpenStax：振幅与声音强弱', url:'https://openstax.org/books/physics/pages/14-2-sound-intensity-and-sound-level'},

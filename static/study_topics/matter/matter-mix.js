@@ -1,234 +1,413 @@
-/* 桌面混合实验模拟器：选试剂 → 倒液混合 → 揭示现象 → 自动记录到观察表。 */
+/* 虚拟混合实验台：选材、预测、观察、两杯对照。 */
 'use strict';
 (() => {
-  const esc = value => String(value).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-  const pairKey = (a, b) => [a, b].sort().join('+');
   const data = typeof MATTER_MIX !== 'undefined' ? MATTER_MIX :
-    typeof module !== 'undefined' && typeof require === 'function' ? require('./matter-mix-data.js') : null;
-  function pairOf(a, b) {
-    if (!data) return null;
-    return data.pairs[pairKey(a, b)] || data.fallback;
-  }
-  if (typeof module !== 'undefined') module.exports = {pairKey, pairOf};
-  if (typeof document === 'undefined') return;
-
-  const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const canPlay = () => !media.matches && (!window.StudyEffects || window.StudyEffects.motion === 'full');
-  const TOTAL_PAIRS = data.reagents.length * (data.reagents.length - 1) / 2;
-  const RECORD_LIMIT = 40;
+    typeof module !== 'undefined' ? require('./matter-mix-data.js') : null;
+  if (!data) return;
+  const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+  const reagent = id => data.reagents.find(item => item.id === id);
+  const pairKey = (a, b) => [a, b].sort().join('+');
+  const pairOf = (a, b) => data.pairs[pairKey(a, b)] || data.fallback;
+  const keys = Object.keys(data.pairs);
+  const solid = id => ['salt','sugar','nail'].includes(id);
+  const pairName = ({a,b}) => reagent(a).name + ' ＋ ' + reagent(b).name;
+  const keyOf = item => pairKey(item.a,item.b);
+  const count = list => new Set(list.map(keyOf)).size;
+  const tasks = data.tasks;
   const records = new Map();
 
-  /* ---------- 观察记录（本机保存，不入库） ---------- */
-  function loadRecords() {
+  // 与原数组兼容。保留最近 40 条历史，并为其余每种配对保留一条，45 组都能计入。
+  function history(list) {
+    if (!Array.isArray(list)) return [];
+    const seen = new Set();
+    return list.filter(item => item && reagent(item.a) && reagent(item.b) && item.a !== item.b &&
+      typeof item.text === 'string').filter((item,i) => {
+        const key = keyOf(item);
+        if (i >= 40 && seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+  }
+  let draft = null;
+  function read() {
+    if (draft) return {list:draft, saved:false};
     try {
-      const list = JSON.parse(localStorage.getItem(data.storeKey) || '[]');
-      return Array.isArray(list) ? list.filter(item => item && item.a && item.b && item.text) : [];
-    } catch (e) { return []; }
+      return {list:history(JSON.parse(localStorage.getItem(data.storeKey) || '[]')), saved:true};
+    } catch { return {list:[], saved:false}; }
   }
-  function saveRecords(list) {
-    try { localStorage.setItem(data.storeKey, JSON.stringify(list.slice(0, RECORD_LIMIT))); } catch (e) {}
-  }
-
-  const reagent = id => data.reagents.find(item => item.id === id);
-  function blend(a, b) {
-    const part = (value, i) => parseInt(value.slice(i, i + 2), 16);
-    const mix = (x, y) => Math.round((x + y) / 2).toString(16).padStart(2, '0');
-    return '#' + [1, 3, 5].map(i => mix(part(a, i), part(b, i))).join('');
-  }
-  const RESULT_COLORS = {'color-red': '#d3626b', 'color-blue': '#4fae9e', 'color-none': '#a67cc8', emulsify: '#e8e0d3'};
-
-  function liquidColor(rec) {
-    const pair = rec.result;
-    if (pair && RESULT_COLORS[pair.kind]) return RESULT_COLORS[pair.kind];
-    if (rec.a && rec.b) return blend(reagent(rec.a).color, reagent(rec.b).color);
-    return '#cfe6f2';
-  }
-
-  /* ---------- 烧杯示意 ---------- */
-  function bubbles() {
-    return '<g class="mt-bubbles" aria-hidden="true">' +
-      [126, 148, 168, 190, 212, 138, 200].map((cx, i) =>
-        `<circle class="mt-bubble" style="animation-delay:${(i * .31).toFixed(2)}s" cx="${cx}" cy="200" r="${4 + i % 3 * 1.6}"/>`).join('') +
-      '</g>';
-  }
-  function stageSVG(rec) {
-    const hasNail = rec.phase !== 'select' && [rec.a, rec.b].filter(Boolean).some(id => id === 'nail');
-    const nail = hasNail ? '<rect x="148" y="202" width="38" height="7" rx="3.5" fill="#8a939e"/><rect x="144" y="201" width="8" height="9" rx="2" fill="#6f7883"/>' : '';
-    const frame = '<path d="M96 34V218H244V34" fill="none" stroke="#7d93a8" stroke-width="5"/>' +
-      '<path d="M96 34q-9 -9 4 -13" fill="none" stroke="#7d93a8" stroke-width="4"/>';
-    const dryPiles = '<circle cx="132" cy="206" r="5" fill="#f3f6f9" stroke="#9fb0c0"/><circle cx="146" cy="208" r="4.5" fill="#f6f2e6" stroke="#b0a279"/>' +
-      '<circle cx="160" cy="207" r="5" fill="#f3f6f9" stroke="#9fb0c0"/><circle cx="188" cy="206" r="5" fill="#f6f2e6" stroke="#b0a279"/>' +
-      '<circle cx="203" cy="208" r="4.5" fill="#f3f6f9" stroke="#9fb0c0"/>';
-    let inner = '';
-    if (rec.phase === 'select') {
-      inner = '<text x="170" y="120" text-anchor="middle" class="mt-stage-hint">空烧杯待命</text>' +
-        '<text x="170" y="146" text-anchor="middle" class="mt-stage-hint">先选两种试剂</text>';
-    } else if (rec.phase === 'pouring') {
-      const color = liquidColor(rec);
-      inner = '<g class="mt-liquid mt-rising"><rect x="100" y="132" width="140" height="82" fill="' + color + '"/>' +
-        '<ellipse cx="170" cy="132" rx="70" ry="8" fill="' + color + '"/></g>' +
-        '<rect class="mt-pour" x="164" y="16" width="12" height="118" fill="' + color + '"/>' +
-        '<ellipse cx="170" cy="20" rx="26" ry="7" fill="none" stroke="#7d93a8" stroke-width="3"/>' +
-        '<text x="170" y="242" text-anchor="middle" class="mt-stage-hint">正在倒入……</text>';
-    } else {
-      const pair = rec.result;
-      const color = liquidColor(rec);
-      const parts = [];
-      if (pair.kind === 'dry') {
-        parts.push(dryPiles);
-      } else if (pair.kind === 'layer') {
-        const other = reagent(rec.a).id === 'oil' ? reagent(rec.b) : reagent(rec.a);
-        const bottom = other.id === 'cabbage' ? '#a67cc8' : other.color;
-        parts.push('<rect x="100" y="132" width="140" height="82" fill="' + bottom + '"/>' +
-          '<rect x="100" y="106" width="140" height="26" fill="#ecd28a"/>' +
-          '<line x1="100" y1="132" x2="240" y2="132" stroke="#fff" stroke-width="3" stroke-opacity=".8"/>');
-      } else {
-        parts.push('<rect x="100" y="132" width="140" height="82" fill="' + color + '"/>' +
-          '<ellipse cx="170" cy="132" rx="70" ry="8" fill="' + color + '"/>');
-      }
-      if (pair.kind === 'gas') parts.push(bubbles());
-      if (pair.kind === 'emulsify') parts.push('<g fill="#fff" fill-opacity=".55" aria-hidden="true">' +
-        '<circle cx="128" cy="176" r="6"/><circle cx="156" cy="196" r="8"/><circle cx="186" cy="170" r="7"/><circle cx="210" cy="192" r="6"/></g>');
-      if (pair.kind === 'dissolve') parts.push('<g class="mt-dissolving" aria-hidden="true">' +
-        '<circle cx="146" cy="206" r="5"/><circle cx="168" cy="209" r="4"/><circle cx="192" cy="205" r="5"/></g>');
-      parts.push(nail);
-      const tag = `<text x="170" y="242" text-anchor="middle" class="mt-stage-hint">${esc(data.kinds[pair.kind] || '混合完成')}</text>`;
-      inner = parts.join('') + tag;
+  function write(rec,list) {
+    rec.list = history(list);
+    try {
+      localStorage.setItem(data.storeKey, JSON.stringify(rec.list));
+      draft = null;
+      rec.saved = true;
+    } catch {
+      draft = rec.list;
+      rec.saved = false;
     }
-    return `<svg class="fig-svg" viewBox="0 0 340 252" role="img" aria-label="混合实验烧杯示意">${frame}${inner}</svg>`;
   }
 
-  /* ---------- 界面 ---------- */
-  function recordsTable(rec) {
-    const rows = rec.list.map((item, i) => {
-      const pair = pairOf(item.a, item.b);
-      const tag = data.kinds[pair.kind] || '混合完成';
-      return `<tr><td>${i + 1}</td><td>${esc(reagent(item.a).name)} + ${esc(reagent(item.b).name)}</td>` +
-        `<td>${esc(item.text)}</td><td><span class="mt-rec-kind" data-kind="${esc(pair.kind)}">${esc(tag)}</span></td></tr>`;
-    }).join('');
-    const seen = new Set(rec.list.map(item => pairKey(item.a, item.b))).size;
-    return `<table class="mt-rec-table"><thead><tr><th>编号</th><th>混合了什么</th><th>看到的现象</th><th>类型</th></tr></thead>` +
-      `<tbody>${rows || '<tr><td colspan="4" class="mt-rec-empty">还没有记录：选两种试剂混合一次，现象会自动记到这里。</td></tr>'}</tbody></table>` +
-      `<p class="mt-rec-count" role="status">已观察 ${seen} / ${TOTAL_PAIRS} 组配对</p>`;
-  }
-
-  function observeHTML(rec) {
-    const pair = rec.result;
-    if (!pair) return '';
-    return `<span class="mt-rec-kind" data-kind="${esc(pair.kind)}">${esc(data.kinds[pair.kind] || '混合完成')}</span>` +
-      `<p class="mt-mix-text">${esc(pair.text)}</p><p class="mt-mix-why">${esc(pair.why)}</p>`;
-  }
-
-  function html() {
-    if (!data) return null;
-    const palette = data.reagents.map(item =>
-      `<button type="button" class="mt-reagent" data-mix-pick="${item.id}" aria-pressed="false">` +
-      `<span class="mt-reagent-emoji" aria-hidden="true">${item.emoji}</span>` +
-      `<span class="mt-reagent-name">${esc(item.name)}</span>` +
-      `<span class="mt-reagent-note">${esc(item.type)} · ${esc(item.note)}</span></button>`).join('');
-    return `<section class="mt-mix" data-matter-mix aria-label="桌面混合实验模拟器">` +
-      `<p class="mt-mix-safety">🔒 ${esc(data.safety)}</p>` +
-      `<div class="mt-mix-palette" role="group" aria-label="选择两种试剂">${palette}</div>` +
-      `<div class="mt-mix-slots"><span class="mt-slot" data-mix-slot="a">A 槽：未选</span>` +
-      `<span class="mt-slot" data-mix-slot="b">B 槽：未选</span>` +
-      `<button type="button" class="fig-btn" data-mix-reset>重新选</button>` +
-      `<button type="button" class="fig-btn" data-mix-wipe>清空记录</button></div>` +
-      `<div class="sci-demo-stage mt-mix-stage" tabindex="0" role="region" aria-label="混合实验烧杯，可横向滚动"></div>` +
-      `<p class="mt-mix-status" role="status"></p>` +
-      `<div class="mt-mix-observe" data-mix-observe hidden></div>` +
-      `<p class="sci-model-note">${esc(data.model)}</p>` +
-      `<div class="mt-mix-records"><h4>观察记录表</h4><div data-mix-records></div></div>` +
-      `</section>`;
-  }
-
-  /* ---------- 状态与渲染 ---------- */
-  function draw(rec) {
-    const root = rec.root;
-    root.querySelectorAll('[data-mix-pick]').forEach(button => {
-      const on = button.dataset.mixPick === rec.a || button.dataset.mixPick === rec.b;
-      button.setAttribute('aria-pressed', String(on));
-    });
-    const slotText = id => id ? `${reagent(id).emoji} ${reagent(id).name}` : '未选';
-    write(root.querySelector('[data-mix-slot="a"]'), 'A 槽：' + slotText(rec.a));
-    write(root.querySelector('[data-mix-slot="b"]'), 'B 槽：' + slotText(rec.b));
-    root.querySelector('.mt-mix-stage').innerHTML = stageSVG(rec);
-    const status = root.querySelector('.mt-mix-status');
-    write(status, rec.phase === 'select' ? '各选一种试剂，选满两种自动开始混合。' :
-      rec.phase === 'pouring' ? '正在倒入烧杯……' : '现象已记录。换个配对继续，或点「重新选」。');
-    const observe = root.querySelector('[data-mix-observe]');
-    observe.hidden = rec.phase !== 'done';
-    observe.innerHTML = rec.phase === 'done' ? observeHTML(rec) : '';
-    root.querySelector('[data-mix-records]').innerHTML = recordsTable(rec);
-    root.querySelector('[data-mix-wipe]').disabled = !rec.list.length;
-  }
-  const write = (node, text) => { if (node) node.textContent = text; };
-
-  function startMix(rec) {
-    rec.phase = 'pouring';
-    rec.result = null;
-    draw(rec);
-    const delay = canPlay() ? 1150 : 0;
-    rec.timer = window.setTimeout(() => {
-      rec.phase = 'done';
-      rec.result = pairOf(rec.a, rec.b);
-      rec.list = [{a: rec.a, b: rec.b, text: rec.result.text, at: Date.now()}, ...rec.list];
-      saveRecords(rec.list);
-      draw(rec);
-    }, delay);
-  }
-
-  function pick(rec, id) {
-    if (rec.phase === 'pouring') return;
-    if (!rec.a) { rec.a = id; rec.phase = 'select'; draw(rec); return; }
-    if (id === rec.a && !rec.b) { write(rec.root.querySelector('.mt-mix-status'), '同一杯不用和自己混合，再选另一种试剂。'); return; }
-    if (!rec.b) { rec.b = id; startMix(rec); return; }
-    rec.a = id; rec.b = null; rec.phase = 'select'; rec.result = null; draw(rec);
-  }
-
-  /* ---------- 挂载与清理 ---------- */
-  function mount(fig) {
-    if (!data || records.has(fig)) return;
-    const root = fig.matches?.('[data-matter-mix]') ? fig : fig.querySelector('[data-matter-mix]');
-    if (!root) return;
-    const rec = {fig, root, a: null, b: null, phase: 'select', result: null, list: loadRecords(), timer: null};
-    records.set(fig, rec);
-    rec.click = event => {
-      const button = event.target.closest('[data-mix-pick],[data-mix-reset],[data-mix-wipe]');
-      if (!button || button.disabled) return;
-      if (rec.timer) { window.clearTimeout(rec.timer); rec.timer = null; }
-      if (button.dataset.mixPick) pick(rec, button.dataset.mixPick);
-      else if (button.hasAttribute('data-mix-reset')) {
-        rec.a = rec.b = null; rec.phase = 'select'; rec.result = null; draw(rec);
-      } else { rec.list = []; saveRecords(rec.list); draw(rec); }
+  // 图中的颜色用于区分材料。固体不画成液流，油中未溶的颗粒在底部。
+  function sample(a,b) {
+    const ids = [a,b].sort();
+    const pair = pairOf(a,b);
+    const fluids = ids.filter(id => !solid(id));
+    const oil = ids.includes('oil');
+    const colors = {'color-red':'#ed637a', 'color-blue':'#47bcae','color-none':ids.includes('water') ? '#b996d2' : '#9963c0',
+      neutral:'#d8dfd1', emulsify:'#e6dcbb'};
+    const top = oil ? 'oil' : fluids.find(id => id !== 'water') || fluids[0];
+    const reference = typeof window !== 'undefined' && window.MatterFamilyData?.samples;
+    const shade = ids.includes('cabbage') && ['color-red','color-blue'].includes(pair.kind)
+      ? reference?.[ids.find(id=>id!=='cabbage')]?.color : '';
+    const liquid = shade || colors[pair.kind] || (top ? reagent(top).color : '');
+    return {
+      liquid, nail:ids.includes('nail'), layer:oil && fluids.length === 2 && pair.kind === 'layer',
+      bottom:oil && fluids.length===2 ? reagent(fluids.find(id => id !== 'oil')).color : '',
+      grains:!fluids.length || (oil && fluids.length === 1 && !ids.includes('nail')),
+      gas:pair.kind === 'gas', flakes:pair.kind === 'neutral', drops:pair.kind === 'emulsify',
     };
-    root.addEventListener('click', rec.click);
-    if (window.StudyEffects?.watch) rec.unwatch = window.StudyEffects.watch(fig, () => pause(fig));
-    else if (typeof IntersectionObserver === 'function') {
-      const observer = new IntersectionObserver(entries => { if (entries.some(entry => !entry.isIntersecting)) pause(fig); });
-      observer.observe(fig); rec.unwatch = () => observer.disconnect();
+  }
+
+  const text = (x,y,label,size=17) => `<text x="${x}" y="${y}" fill="#214855" font-size="${size}" font-weight="700" text-anchor="middle">${esc(label)}</text>`;
+  const nail = (x,y) => `<g transform="translate(${x} ${y})"><path d="M-25 -4H18L29 0 18 4H-25Z" fill="#8596a7" stroke="#445865" stroke-width="1.5"/><rect x="-30" y="-9" width="7" height="18" rx="2" fill="#495967"/></g>`;
+  function grains(x,y,n=10) {
+    return Array.from({length:n},(_,i) => `<rect x="${x+i*9}" y="${y-7-(i%3===1 ? 3 : 0)}" width="7" height="7" rx="1" fill="#fff8de" stroke="#776c4d" transform="rotate(${i%2?20:-15} ${x+i*9} ${y})"/>`).join('');
+  }
+  function fluid(y,color) {
+    return `<path d="M86 ${y}H234V169Q234 180 221 180H99Q86 180 86 169Z" fill="${color}"/>
+      <ellipse cx="160" cy="${y}" rx="74" ry="7" fill="${color}" stroke="#264c5f" stroke-opacity=".28" stroke-width="1.5"/>`;
+  }
+  function fillCup(a,b) {
+    const s = sample(a,b);
+    let drawing = '';
+    if (s.liquid) drawing = fluid(82,s.liquid);
+    if (s.layer) drawing += fluid(118,s.bottom);
+    if (s.grains) drawing += grains(100,178,s.nail?6:14);
+    if (s.nail) drawing += nail(s.grains?194:160,169);
+    for (let i=0; i<18; i++) {
+      const x = 105 + (i*41)%117, y = 100 + (i*29)%68;
+      if (s.flakes) drawing += `<path d="M${x} ${y}l6 -4 4 5 -6 3Z" fill="#fff" stroke="#a5a99d" stroke-width="1"/>`;
+      if (s.drops) drawing += `<circle class="mx-drop" cx="${x}" cy="${y}" r="${3+i%5}" fill="#f5c456" stroke="#bb8333" stroke-width="1.5"/>`;
+      if (s.gas) drawing += `<circle class="mx-bubble" cx="${x}" cy="${y-15}" r="${3+i%6}" fill="white" fill-opacity=".8" stroke="#629798" stroke-width="1.8"/>`;
     }
+    return drawing;
+  }
+  function bottle(id, x) {
+    const item = reagent(id);
+    const inside = !item ? text(0,125,'?',40) :
+      id === 'nail' ? nail(0,139) : solid(id) ? grains(-31,150,8) + grains(-24,137,6) :
+        `<path d="M-38 104Q-20 100 0 104T38 104V143Q38 153 29 153H-29Q-38 153-38 143Z" fill="${item.color}"/>`;
+    return `<g transform="translate(${x},0)">
+      <path d="M-15 47V70Q-42 74-42 94V144Q-42 157-29 157H29Q42 157 42 144V94Q42 74 15 70V47Z" fill="#fff" stroke="#396274" stroke-width="3"/>
+      ${inside}<rect x="-21" y="38" width="42" height="15" rx="4" fill="${item?'#228276':'#869ea4'}"/>
+      <path d="M-31 89V135" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+      ${text(0,193,item ? item.name : '待选')}
+    </g>`;
+  }
+  function stageSVG({a,b,phase}) {
+    const ready = phase==='done', pouring = phase==='pouring';
+    const frame = `<ellipse cx="160" cy="187" rx="108" ry="11" fill="#9ebbb7" opacity=".36"/>
+      <path d="M66 38H240V171Q240 186 222 186H98Q80 186 80 171V54Z" fill="#fff" stroke="#336172" stroke-width="4" stroke-linejoin="round"/>`;
+    let scene, label;
+    if (!ready && !pouring) {
+      label = [a,b].map(id => reagent(id)?.name || '待选').join(' 加 ');
+      scene = bottle(a,85) + bottle(b,235) + text(160,116,'＋',26);
+    } else {
+      label = ready ? pairOf(a,b).text : '两种材料正在混合';
+      const inlet = (id,x) => {
+        const shape = id === 'nail' ? nail(x,25) : solid(id) ? grains(x-20,28,5) :
+          `<path d="M${x} 0V173" stroke="${reagent(id).color}" stroke-width="14" stroke-linecap="round"/>`;
+        return `<g class="${solid(id) ? 'mx-fall' : 'mx-add'}">${shape}</g>`;
+      };
+      const liquid = [a,b].find(id=>!solid(id));
+      const rise = liquid ? `<g class="mx-rise">${fluid(82,reagent(liquid).color)}</g>` : '';
+      scene = frame + (ready ? fillCup(a,b) : inlet(a,125) + inlet(b,195) + rise) +
+        '<path d="M97 60V151" stroke="#e5f2f3" stroke-width="7" stroke-linecap="round" opacity=".6"/>' +
+        '<path d="M210 60h20m-12 18h12m-20 18h20m-12 18h12m-20 18h20m-12 18h12" stroke="#375666" stroke-width="2.5"/>';
+    }
+    return `<svg viewBox="0 0 320 216" data-reading-preserve role="img" aria-label="${esc(label)}">
+      <rect width="320" height="216" fill="#e9f6f4"/><path d="M0 155H320V216H0Z" fill="#d1e8e5"/>${scene}</svg>`;
+  }
+
+  if (typeof module !== 'undefined') module.exports = {pairKey,pairOf,history,count,sample,stageSVG};
+  if (typeof document === 'undefined') return;
+  const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const canPlay = () => !media.matches && (!window.StudyEffects || window.StudyEffects.motion==='full');
+  const button = (key,label,value='') => `<button type="button" data-mix-${key}="${esc(value)}">${esc(label)}</button>`;
+  function html() {
+    const materials = data.reagents.map(r => `<button type="button" class="mt-reagent" data-mix-pick="${r.id}" aria-pressed="false">
+      <span aria-hidden="true">${r.emoji}</span>${esc(r.name)}</button>`).join('');
+    return `<section class="mt-mix" data-matter-mix aria-label="桌面混合实验模拟器">
+      <p class="mt-mix-safety">${esc(data.safety)}</p>
+      <div class="mx-line mx-tasks" role="group" aria-label="选择一项亲子任务">
+        ${button('task','自由选材','free')}${tasks.map(t=>button('task',t.name,t.base)).join('')}
+      </div>
+      <p data-mix-question></p>
+      <div class="mt-mix-palette" role="group" aria-label="选择两种材料">${materials}</div>
+      <div class="mt-mix-slots">
+        <b data-mix-slot="a"></b><span>＋</span><b data-mix-slot="b"></b>
+        ${button('reset','重新选')}${button('new','试试没见过的组合')}
+      </div>
+      <div class="mx-desk">
+        <div class="mt-mix-stage"></div>
+        <div class="mx-controls">
+          <p class="mt-mix-status" role="status"></p>
+          <div data-mix-guess>
+            <div class="mx-line" role="group" aria-label="猜一猜主要现象">
+              ${Object.entries(data.predictions).map(([k,t])=>button('predict',t,k)).join('')}
+            </div>
+            ${button('start','开始混合')}
+          </div>
+          <div class="mt-mix-observe" data-mix-observe hidden>
+            <p data-mix-feedback></p><p class="mt-mix-text"></p>
+            <details><summary>为什么会这样？</summary><p class="mt-mix-why"></p></details>
+            <div class="mx-line">${button('next','换第二杯') }${button('keep','留下这杯做对照')}${button('again','重新挑战')}</div>
+          </div>
+        </div>
+      </div>
+      <p class="mx-note">杯中颜色帮助辨认材料。气泡和颗粒放大了，变化过程也加快了。</p>
+      <section data-mix-compare hidden aria-label="两杯对照">
+        <div class="mx-line"><strong>两杯对照</strong>${button('drop','收起留样')}</div>
+        <div data-mix-samples></div>
+        <p data-mix-prompt></p>
+        <details data-mix-conclusion><summary>对照发现</summary><p></p></details>
+      </section>
+      <details class="mx-help"><summary>材料说明和模型依据</summary>
+        <p>${esc(data.model)}</p>
+        <ul>${data.reagents.map(r=>`<li>${r.name} · ${r.type}。${r.note}</li>`).join('')}</ul>
+        <p>延伸阅读（英文，需联网）</p>
+        ${data.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a>`).join('')}
+      </details>
+      <div class="mt-mix-records">
+        <div class="mx-line"><h4>观察记录表</h4><b class="mt-rec-count"></b>${button('wipe','清空记录')}</div>
+        <p data-mix-storage role="status"></p>
+        <div data-mix-confirm hidden>
+          <p>确定清空本浏览器的混合观察记录？这一步不能撤销。</p>
+          ${button('cancel','保留记录')}${button('clear','确认清空')}
+        </div>
+        <div data-mix-records></div>
+      </div>
+    </section>`;
+  }
+
+  const at = (rec,selector) => rec.root.querySelector(selector);
+  const get = (rec,k) => at(rec,'[data-mix-'+k+']');
+  function drawRecords(rec) {
+    const n = count(rec.list);
+    at(rec,'.mt-rec-count').textContent = `已观察 ${n} / ${keys.length} 组配对`;
+    get(rec,'storage').textContent = rec.saved
+      ? '仅在本浏览器保存。保留最近 40 次和其他配对最近一次的观察。'
+      : '本浏览器无法保存，记录暂存在当前页面。刷新前请记下发现。';
+    get(rec,'new').disabled = n===keys.length;
+    get(rec,'new').textContent = n===keys.length ? '已集齐 45 组' : '试试没见过的组合';
+    get(rec,'wipe').disabled = !rec.list.length;
+    const items = rec.list.map((item,i) => {
+      const pair = pairOf(item.a,item.b);
+      const previous = item.text !== pair.text ?
+        `<details><summary>原记录</summary><p>${esc(item.text)}</p></details>` : '';
+      return `<tr><th scope="row">${pairName(item)}</th><td>${esc(pair.text)} <span class="mt-rec-kind" data-kind="${pair.kind}">${esc(data.kinds[pair.kind])}</span>${previous}</td>
+        <td>${button('review','再试',String(i))}</td></tr>`;
+    });
+    get(rec,'records').innerHTML = items.length ? `<table class="mt-rec-table">
+      <thead><tr><th>材料</th><th>模型中的现象</th><th>重做</th></tr></thead><tbody>${items.join('')}</tbody></table>` :
+      '<p>完成一次混合，观察到的现象就会记在这里。重复配对只算一组。</p>';
+  }
+
+  function compare(rec) {
+    const first = rec.kept;
+    get(rec,'compare').hidden = !first;
+    if (!first) return;
+    const both = rec.phase==='done';
+    const glass = (label,item) => `<div><b>${label} · ${pairName(item)}</b>${stageSVG({...item,phase:'done'})}
+      <p>${esc(pairOf(item.a,item.b).text)}</p></div>`;
+    get(rec,'samples').innerHTML = glass('第一杯',first) + (both ? glass('第二杯',rec) : '<p>等第二杯完成，再把它们并排看。</p>');
+    get(rec,'drop').hidden = Boolean(rec.task);
+    get(rec,'prompt').textContent = !both ? '' : rec.task?.prompt || '用手指找一找，两杯有哪些材料相同？你们看到的现象一样吗？';
+    const details = get(rec,'conclusion');
+    details.hidden = !both;
+    details.open = false;
+    if (!both) return;
+    const same = [rec.a,rec.b].filter(id => id===first.a || id===first.b);
+    details.querySelector('p').textContent = rec.task?.explanation ||
+      (same.length===1 ? `两杯都有${reagent(same[0]).name}。试着说说换掉了哪种材料，观察到什么差别。再想想，还有哪些条件需要保持相同？` :
+      same.length===2 ? '两杯选的是同一组。再做一次时，试着只换掉一种材料。' :
+        '两杯的材料都变了，无法只根据这一对结果判断是哪一种材料起作用。试着保留一种材料再比一比。');
+  }
+
+  function draw(rec) {
+    const {root,a,b,phase,task,prediction} = rec;
+    const pouring = phase==='pouring', done = phase==='done';
+    root.querySelectorAll('[data-mix-task]').forEach(btn=>{
+      btn.setAttribute('aria-pressed',String(btn.dataset.mixTask===(task?.base || 'free')));
+    });
+    get(rec,'question').textContent = task ? (rec.kept?'第二杯 · ':'第一杯 · ') + task.question :
+      rec.kept ? '第一杯已经留下。换一种材料，再猜一猜。' : '家长和孩子各选一种材料，或选上面的一项任务，比较两杯。';
+    at(rec,'.mt-mix-palette').hidden = Boolean(task);
+    root.querySelectorAll('[data-mix-pick]').forEach(btn=>{
+      btn.setAttribute('aria-pressed',String(btn.dataset.mixPick===a || btn.dataset.mixPick===b));
+      btn.disabled = pouring;
+    });
+    const slot = id => id ? reagent(id).emoji + ' ' + reagent(id).name : '待选';
+    at(rec,'[data-mix-slot="a"]').textContent = slot(a);
+    at(rec,'[data-mix-slot="b"]').textContent = slot(b);
+    at(rec,'.mt-mix-stage').innerHTML = stageSVG(rec);
+    get(rec,'guess').hidden = pouring || done;
+    get(rec,'start').disabled = !b;
+    get(rec,'start').textContent = prediction || !b ? '开始混合' : '直接混合';
+    root.querySelectorAll('[data-mix-predict]').forEach(btn=>{
+      btn.disabled = !b;
+      btn.setAttribute('aria-pressed', String(btn.dataset.mixPredict===prediction));
+    });
+    at(rec,'.mt-mix-status').textContent = pouring ? '正在模拟混合…' :
+      done ? '我看到了什么？' :
+      b ? '孩子猜主要现象，家长说依据。也可以直接混合。' :
+      a ? '再选一种不同的材料。' : '你们猜会看到什么？';
+    const observe = get(rec,'observe');
+    observe.hidden = !done;
+    observe.querySelector('details').open = false;
+    if (done) {
+      const pair = pairOf(a,b);
+      get(rec,'feedback').textContent = !prediction ? '先说看到什么，再揭开原因。' :
+        prediction===pair.prediction ? `猜中了！你预测的是「${data.predictions[prediction]}」。` :
+        `你猜「${data.predictions[prediction]}」，这里主要看到「${data.predictions[pair.prediction]}」。`;
+      at(rec,'.mt-mix-text').textContent = pair.text;
+      at(rec,'.mt-mix-why').textContent = pair.why;
+      get(rec,'next').hidden = !task || Boolean(rec.kept);
+      get(rec,'keep').hidden = Boolean(task);
+      get(rec,'again').hidden = !task || !rec.kept;
+    }
+    compare(rec);
+  }
+
+  function stop(rec) {
+    if (rec.timer != null) window.clearTimeout(rec.timer);
+    rec.timer = null;
+    rec.generation++;
+  }
+
+  function select(rec,a=null,b=null,task=null,kept=null) {
+    stop(rec);
+    Object.assign(rec,{a,b,task,kept,prediction:null,phase:'select'});
     draw(rec);
+  }
+
+  const sampleOf = rec => ({a:rec.a,b:rec.b});
+  function mix(rec) {
+    if (!rec.b || rec.phase!=='select') return;
+    const generation = ++rec.generation;
+    const finish = () => {
+      if (rec.generation!==generation || !rec.root.isConnected) return;
+      rec.phase='done';
+      rec.timer=null;
+      write(rec,[{...sampleOf(rec),text:pairOf(rec.a,rec.b).text,at:Date.now()}, ...read().list]);
+      draw(rec);
+      if (canPlay()) at(rec,'.mt-mix-stage svg').classList.add('mx-reveal');
+      drawRecords(rec);
+      if (rec.root.contains(document.activeElement) || document.activeElement===document.body) {
+        get(rec,'observe').querySelector('summary').focus({preventScroll:true});
+      }
+    };
+    if (!canPlay()) return finish();
+    rec.phase='pouring';
+    draw(rec);
+    rec.timer = window.setTimeout(finish,850);
+  }
+
+  function predict(rec,btn) {
+    rec.prediction = btn.dataset.mixPredict===rec.prediction ? null : btn.dataset.mixPredict;
+    draw(rec);
+  }
+  function handle(rec,btn) {
+    const d = btn.dataset;
+    get(rec,'confirm').hidden = true;
+    if (d.mixPick) {
+      const id = d.mixPick;
+      if (rec.phase==='pouring') return;
+      if (rec.phase==='done' || !rec.a) select(rec,id,null,null,rec.kept);
+      else if (id===rec.a) select(rec,rec.b,null,null,rec.kept);
+      else select(rec,rec.a,rec.b===id ? null : id,null,rec.kept);
+    } else if (d.mixTask || 'mixAgain' in d) {
+      const task = d.mixTask ? tasks.find(t=>t.base===d.mixTask) : rec.task;
+      if (task) select(rec,task.base,task.partners[0],task);
+      else select(rec);
+    } else if (d.mixPredict) predict(rec,btn);
+    else if ('mixStart' in d) mix(rec);
+    else if ('mixNext' in d) {
+      select(rec,rec.task.base,rec.task.partners[1],rec.task,sampleOf(rec));
+      at(rec,'[data-mix-predict]').focus();
+    } else if ('mixKeep' in d) {
+      select(rec,rec.a,null,null,sampleOf(rec));
+      at(rec,'[data-mix-pick]').focus();
+    } else if ('mixDrop' in d) {
+      rec.kept = null;
+      draw(rec);
+      get(rec,'reset').focus();
+    } else if ('mixReset' in d) select(rec);
+    else if ('mixNew' in d) {
+      const seen = new Set(rec.list.map(keyOf));
+      const unseen = keys.filter(key=>!seen.has(key));
+      if (unseen.length) select(rec,...unseen[Math.floor(Math.random()*unseen.length)].split('+'));
+    } else if ('mixReview' in d) {
+      const item = rec.list[Number(d.mixReview)];
+      if (item) {
+        select(rec,item.a,item.b);
+        at(rec,'[data-mix-predict]').focus();
+      }
+    } else if ('mixWipe' in d) {
+      get(rec,'confirm').hidden = false;
+      get(rec,'cancel').focus();
+    } else if ('mixCancel' in d) get(rec,'wipe').focus();
+    else if ('mixClear' in d) {
+      select(rec);
+      write(rec,[]);
+      drawRecords(rec);
+      get(rec,'reset').focus();
+    }
+  }
+
+  function mount(fig) {
+    const root = fig.matches?.('[data-matter-mix]') ? fig : fig.querySelector('[data-matter-mix]');
+    if (!root || records.has(root)) return;
+    const rec = {root,generation:0,timer:null,...read()};
+    records.set(root,rec);
+    rec.click = event => {
+      const btn = event.target.closest('button');
+      if (btn && !btn.disabled && root.contains(btn)) handle(rec,btn);
+    };
+    root.addEventListener('click',rec.click);
+    const viewport = at(rec,'.mx-desk');
+    if (window.StudyEffects?.watch) rec.unwatch = window.StudyEffects.watch(viewport,()=>pause(root));
+    else if (typeof IntersectionObserver==='function') {
+      const observer = new IntersectionObserver(entries => { if (entries.some(e=>!e.isIntersecting)) pause(root); });
+      observer.observe(viewport);
+      rec.unwatch = () => observer.disconnect();
+    }
+    select(rec);
+    drawRecords(rec);
   }
   function pause(fig) {
-    for (const [target, rec] of records) {
-      if (fig && target !== fig) continue;
-      if (rec.timer) { window.clearTimeout(rec.timer); rec.timer = null; }
-      if (rec.phase === 'pouring') { rec.phase = 'select'; rec.result = null; draw(rec); }
+    for (const [root,rec] of records) {
+      if (fig && fig!==root && !fig.contains(root)) continue;
+      if (rec.phase==='pouring') {
+        stop(rec);
+        rec.phase='select';
+        draw(rec);
+        at(rec,'.mt-mix-status').textContent = '演示已暂停。可以再次混合，尚未写入记录。';
+      }
     }
   }
-  function remove(fig, record) {
-    pause(fig);
-    record.unwatch?.();
-    record.root.removeEventListener('click', record.click);
-    records.delete(fig);
+  function remove(root,rec) {
+    stop(rec);
+    rec.unwatch?.();
+    root.removeEventListener('click',rec.click);
+    records.delete(root);
   }
-  const dispose = () => { for (const [fig, record] of records) remove(fig, record); };
-  const prune = () => { for (const [fig, record] of records) if (!fig.isConnected) remove(fig, record); };
-  const changed = () => records.forEach(() => {});
-  document.addEventListener('study:effects-change', changed);
-  media.addEventListener?.('change', changed);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
-  window.addEventListener('pagehide', () => pause());
-
-  window.MatterMix = {html, mount, pause, dispose, prune, pairOf, records: loadRecords};
+  const dispose = () => { for (const [root,rec] of records) remove(root,rec); };
+  const prune = () => { for (const [root,rec] of records) if (!root.isConnected) remove(root,rec); };
+  const changed = () => { if (!canPlay()) pause(); };
+  document.addEventListener('study:effects-change',changed);
+  media.addEventListener?.('change',changed);
+  document.addEventListener('visibilitychange',()=>{ if (document.hidden) pause(); });
+  window.addEventListener('pagehide',()=>pause());
+  window.MatterMix = {html,mount,pause,dispose,prune,pairOf,records:()=>read().list};
 })();

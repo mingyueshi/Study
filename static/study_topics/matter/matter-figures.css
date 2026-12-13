@@ -1,0 +1,126 @@
+/* 两杯对照与反应观察表。控件、色带和读数只依赖所处的知识卡宽度。 */
+.fig[data-fig="matter-ph-card"], .fig[data-fig="matter-reaction-table"] {
+  transform: none;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.fig :is([data-mt-ph],[data-mt-reactions]) {
+  container-type: inline-size;
+  color: var(--ink);
+  font-size: calc(16px * var(--reading-scale,1));
+  line-height: 1.65;
+}
+.fig :is([data-mt-ph],[data-mt-reactions]) p { margin: 4px 0 10px; }
+.fig :is([data-mt-ph],[data-mt-reactions]) .fig-btn {
+  min-height: 44px;
+  padding: 7px 12px;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: normal;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.fig :is([data-mt-ph],[data-mt-reactions]) .fig-btn[aria-pressed="true"] {
+  color: #493379;
+  background: #f1ebff;
+  box-shadow: inset 0 -3px #815aba;
+  border-color: #8056bf;
+}
+.fig :is([data-mt-ph],[data-mt-reactions]) :is(button,summary,textarea):focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+.fig [data-mt-ph] .mt-ph-samples {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  margin-block: 12px;
+}
+.fig [data-mt-ph] [data-ph-pin], .fig [data-mt-reactions] [data-mt-act="reveal"]:enabled {
+  color: white; background: #20695f; border-color: #20695f;
+}
+.mt-ph-scale {
+  display: grid;
+  grid-template-columns: repeat(15,minmax(0,1fr));
+  gap: 2px;
+  font-weight: 750;
+  font-size: clamp(10px, 3.7cqi, 1em);
+  text-align: center;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.mt-ph-step { white-space: nowrap; }
+.mt-ph-step i { display: block; border-radius: 5px; height: 32px; }
+.mt-ph-step::before, .mt-ph-step::after { display: block; line-height: 1.4; min-height: 1.4em; content: ""; }
+.mt-ph-step.mt-now::before { content: "▼"; }
+.mt-ph-step.mt-fixed::after { content: "◆"; }
+.mt-ph-step.mt-now i { outline: 2px solid var(--ink); outline-offset: 1px; }
+.mt-ph-axis {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  font-size: .94em; text-align: center; font-weight: 700;
+}
+.mt-ph-axis span:first-child { text-align: left; }
+.mt-ph-axis span:last-child { text-align: right; }
+.fig .mt-ph-readout {
+  display: flex; align-items: stretch; gap: 8px;
+  margin-block: 12px;
+  color: inherit; font-size: 1em;
+}
+.mt-ph-cup {
+  flex: 1 0 40%; min-width: 0;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  background: var(--soft); border-radius: 14px; padding: 12px;
+}
+.mt-ph-cup svg { flex-shrink: 0; width: 90px; height: auto; }
+.mt-ph-cup b, .mt-ph-cup span { display: block; color: inherit; font-size: 1em; }
+.mt-ph-cup span { font-size: .92em; }
+.mt-ph-compare { flex-basis: 100%; font-weight: 700; }
+.fig [data-mt-ph] .mt-ph-note, .fig [data-mt-reactions] .mt-rec-count {
+  color: var(--muted); font-weight: 600; font-size: .94em;
+}
+
+.fig [data-mt-reactions] .mt-reaction-table {
+  display: block; width: 100%; min-width: 0; font-size: 1em; background: none;
+}
+.mt-reaction-table thead {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.mt-reaction-table tbody { display: grid; gap: 14px; }
+.mt-reaction-table tbody tr {
+  display: grid; gap: 10px; grid-template-columns: repeat(2,minmax(0,1fr));
+  border: 1px solid var(--line); border-radius: 14px; padding: 14px;
+}
+.mt-reaction-table tbody :is(th,td) {
+  display: block; padding: 0; min-width: 0; border: 0;
+}
+.mt-reaction-table tbody :is(th,td:nth-child(2)) { grid-column: 1/-1; }
+.mt-reaction-table tbody th[scope="row"] { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
+.mt-reaction-table tbody th[scope="row"] b { font-size: 1.08em; }
+.mt-reaction-table .mt-row-safety { font-size: .94em; color: var(--muted); }
+.mt-reaction-table .mt-guess { gap: 8px; }
+.mt-reaction-table .mt-reveal {
+  display: flex; gap: 12px; align-items: center;
+  font-size: 1em; padding: 10px;
+}
+.mt-reaction-table .mt-reveal svg { flex-shrink: 0; width: 140px; height: auto; }
+.mt-reaction-table .mt-reveal summary { cursor: pointer; padding-block: 8px; min-height: 44px; }
+.mt-reaction-table .mt-observe-label { font-size: 1em; margin: 0; color: inherit; }
+.mt-reaction-table .mt-observe-label textarea {
+  font-size: 1em; min-width: 0; background: var(--card); color: var(--ink); box-sizing: border-box;
+}
+.mt-reaction-table .mt-written { display: none; }
+@container (max-width: 590px) {
+  .fig [data-mt-ph] .mt-ph-samples button, .mt-reaction-table .mt-guess button { flex: 1 1 auto; }
+  .mt-ph-readout .mt-ph-cup { flex-direction: column; justify-content: start; gap: 4px; padding: 8px; }
+  .mt-ph-readout .mt-ph-cup svg { width: min(80px,90%); }
+  .mt-reaction-table tbody tr { grid-template-columns: minmax(0,1fr); padding: 10px; }
+  .mt-reaction-table .mt-reveal { flex-direction: column; gap: 6px; }
+}
+@media print {
+  .fig [data-mt-ph] .mt-ph-samples, .fig [data-mt-reactions] .mt-rec-count { display: none; }
+  .mt-reaction-table .mt-written { display: grid; gap: 4px; }
+  .mt-written span { white-space: pre-wrap; min-height: 4em; border-bottom: 1px solid #777; }
+  .mt-reaction-table tbody tr { break-inside: avoid; }
+  .mt-ph-step i { print-color-adjust: exact; }
+}
