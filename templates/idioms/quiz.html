@@ -1,6 +1,6 @@
 {% extends 'idioms/layout.html' %}{% load static %}{% block title %}看释义猜成语 · 乐学堂{% endblock %}
 {% block idiom_crumb %}{% endblock %}
-{% block idiom_content %}<link rel="stylesheet" href="{% static 'study_topics/reading.css' %}?v=37b1aaceb767"><link rel="stylesheet" href="{% static 'idioms/quiz.css' %}?v=2"><script src="{% static 'idioms/quiz.js' %}?v=2" defer></script>
+{% block idiom_content %}<link rel="stylesheet" href="{% static 'study_topics/reading.css' %}?v=37b1aaceb767"><link rel="stylesheet" href="{% static 'idioms/quiz.css' %}?v=2"><script src="{% static 'idioms/quiz.js' %}?v=3" defer></script>
 <div class="idiom-quiz-page">
   <header class="study-reading-hero">
     <h1>看释义猜成语</h1>
@@ -40,7 +40,7 @@
   </div>
   <p class="quiz-score" data-quiz-score>连续答对 <b data-quiz-streak>{{ score.streak }}</b> · 累计答对 <b data-quiz-correct>{{ score.correct }}</b>／<b data-quiz-asked>{{ score.asked }}</b></p>
   <section class="quiz-result" hidden data-quiz-result>
-    <p class="quiz-result-head"><b data-quiz-headword></b> <button class="say-chip" type="button" data-say="" data-quiz-say aria-label="朗读成语">🔊</button></p>
+    <p class="quiz-result-head"><b data-quiz-headword></b></p>
     <p class="quiz-result-pinyin" hidden data-quiz-pinyin></p>
     <p class="quiz-result-definition" data-quiz-explanation></p>
     <p class="quiz-result-example" hidden data-quiz-example></p>

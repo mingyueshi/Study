@@ -181,7 +181,11 @@ function questionPractice(questions, correct, effects = true, settings = {}, sto
       addEventListener() {},
     },
     fetch: async (url, request) => {
+      assert.equal(request.headers['X-Questionbank-Owner'], settings.owner);
       requests.push(JSON.parse(request.body));
+      if (correct[requests.length - 1] === 'owner_changed') {
+        return {ok: false, status: 409, json: async () => ({code: 'owner_changed', error: '登录状态已变化'})};
+      }
       return {ok: true, json: async () => ({correct: correct[requests.length - 1]})};
     },
   }));
@@ -196,6 +200,26 @@ function questionPractice(questions, correct, effects = true, settings = {}, sto
 }
 
 const exampleQuestion = {type: 'selfcheck', stem: '课本例题', answer: '6', uuid: 'example'};
+
+test('stale account feedback stops the previous practice without awarding progress', async () => {
+  const page = questionPractice([exampleQuestion], ['owner_changed'], true, {owner: 'user-123'});
+  await page.answer('right');
+  assert.equal(page.get('[data-qb-feedback-head]').textContent, '登录状态已变化');
+  assert.equal(page.get('[data-qb-final-score]').textContent, '');
+  assert.deepEqual(page.celebrations, []);
+});
+
+test('a corrected textbook example supersedes the cached single question', async () => {
+  const storage = new Map();
+  const settings = {singleQuestion: '1', owner: 'guest'};
+  const previous = {...exampleQuestion, attempt_id: 'old', revision: 'old'};
+  questionPractice([previous], [], true, settings, storage);
+  const revised = {...previous, stem: '修订后的例题', attempt_id: 'new', revision: 'new'};
+  const page = questionPractice([revised], [], true, settings, storage);
+  assert.match(page.get('[data-qb-question]').innerHTML, /修订后的例题/);
+  const disabled = questionPractice([], [], true, settings, storage);
+  assert.equal(disabled.get('[data-qb-question]').innerHTML, '');
+});
 
 test('mixed question practice keeps self-checks out of the objectively graded score', async () => {
   const page = questionPractice([exampleQuestion, {type: 'truefalse', stem: '判断题', uuid: 'boolean'}], [true, false]);
@@ -781,7 +805,7 @@ function readingSelectionPage(kind = 'words', supported = true) {
     select(index, {say = kind === 'texts', link = false, detail = null, ignored = false} = {}) {
       const button = {matches: () => !ignored};
       root.handlers.click({target: {closest(selector) {
-        if (selector === '[data-say-seq]') return items[index];
+        if (selector === (kind === 'idioms' ? '[data-reading-card]' : '[data-say-seq]')) return items[index];
         if (selector === 'a, input, textarea, select, summary') return link ? {} : null;
         if (selector === 'button') return button;
         if (selector === '[data-say]') return say ? {} : null;
@@ -1233,6 +1257,7 @@ function writingPage({ scope, storage, drafts = [], save, guestScope = '', searc
   get('notebook').dataset.autosaveScope = scope;
   const calls = [];
   const context = vm.createContext({
+    crypto: require('node:crypto').webcrypto,
     document: {getElementById: get, querySelectorAll: () => [], addEventListener() {}, cookie: ''},
     window: {addEventListener() {}},
     localStorage: {
@@ -1255,8 +1280,8 @@ function writingPage({ scope, storage, drafts = [], save, guestScope = '', searc
       get('wr-content').value = content;
       get('wr-content').handlers.input();
     },
-    open(id) {
-      const button = {dataset: {open: '1'}, closest: () => ({dataset: {id}})};
+    open(id, action = 'open') {
+      const button = {dataset: {[action]: '1'}, closest: () => ({dataset: {id}})};
       return get('wr-draft-list').handlers.click({target: {closest: () => button}});
     },
     save: () => get('wr-save').handlers.click(),
@@ -1284,6 +1309,40 @@ const savedDraft = {
   id: '9533864e-234a-4d89-a6db-fc9544d63829', revision: 3,
   title: '作文标题', content: '原稿正文', topic_title: '', updated_at: '',
 };
+
+test('a stale deletion submits the displayed revision and leaves the latest draft intact', async () => {
+  const page = writingPage({
+    scope: 'student', storage: new Map(), drafts: [savedDraft],
+    save: async () => ({ok: false, status: 409, json: async () => ({})}),
+  });
+  await new Promise(setImmediate);
+  await page.open(savedDraft.id, 'del');
+  assert.equal(page.calls[1].request.method, 'DELETE');
+  assert.deepEqual(JSON.parse(page.calls[1].request.body), {revision: 3});
+  assert.match(page.get('wr-feedback').textContent, /新版本/);
+  assert.match(page.get('wr-draft-list').innerHTML, /作文标题/);
+});
+
+test('an uncertain writing save survives a reload and sends the original body before patching edits', async () => {
+  const storage = new Map();
+  const first = writingPage({scope: 'student', storage, save: async () => { throw new Error('offline'); }});
+  first.type('初稿');
+  await first.save();
+  const original = JSON.parse(first.calls[1].request.body);
+  assert.match(original.request_id, /^[0-9a-f]{32}$/);
+  first.type('第二版');
+  const retry = writingPage({
+    scope: 'student', storage,
+    save: async () => ({ok: true, json: async () => ({...savedDraft, revision: 1, content: '初稿'})}),
+  });
+  await retry.save();
+  assert.deepEqual(JSON.parse(retry.calls[1].request.body), original);
+  assert.equal(retry.get('wr-content').value, '第二版');
+  assert.equal(JSON.parse(storage.get('writing_autosave_v2:student')).draftId, savedDraft.id);
+  await retry.save();
+  assert.equal(retry.calls[2].request.method, 'PATCH');
+  assert.equal(JSON.parse(retry.calls[2].request.body).content, '第二版');
+});
 
 test('a writing link can open an owned draft outside the latest list', async () => {
   const storage = new Map();

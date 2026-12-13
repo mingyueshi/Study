@@ -1,4 +1,4 @@
-<div data-poly-round data-answer="{{ round.answer }}" data-char="{{ round.char }}" data-word="{{ round.word }}">
+<div data-poly-round data-attempt-id="{{ attempt_id }}" data-topic-owner="{{ topic_owner }}" data-answer="{{ round.answer }}" data-char="{{ round.char }}" data-word="{{ round.word }}">
   <p class="poly-hint">{% if more_practice %}词库拓展{% else %}常用词练习{% endif %} · 这个词里，「{{ round.char }}」读什么？</p>
   <div class="poly-word">
     {% for char, syllable in round.cells %}

@@ -1,0 +1,4 @@
+<div class="reading-sidebar-header" role="group" aria-label="侧栏操作">
+      <button class="sidebar-side-toggle reading-sidebar-collapse" id="reading-sidebar-collapse" type="button" aria-controls="{% if with_player %}tts-sequence-player reading-sidebar-settings {% endif %}reading-sidebar-directory" aria-expanded="true" hidden>收起侧栏</button>
+      <button class="sidebar-side-toggle" id="english-sidebar-toggle" type="button" aria-controls="{{ reading_layout_id|default:'english-textbook-layout' }}" aria-label="将侧栏移到左侧">← 移到左侧</button>
+</div>

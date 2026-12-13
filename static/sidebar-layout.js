@@ -103,7 +103,10 @@
         const natural = instance.panels.reduce((total, panel) => {
           const scroll = panel.querySelector(':scope > .sl-scroll');
           const fixed = panel.querySelector(':scope > .sl-fixed');
-          const first = scroll.firstElementChild, last = scroll.lastElementChild;
+          // 窄屏会隐藏目录末尾的说明，隐藏项没有布局框，不能参与高度计算。
+          let first = scroll.firstElementChild, last = scroll.lastElementChild;
+          while (first && !first.getClientRects().length) first = first.nextElementSibling;
+          while (last && !last.getClientRects().length) last = last.previousElementSibling;
           const contentHeight = first && last ? last.getBoundingClientRect().bottom - first.getBoundingClientRect().top : 0;
           const style = getComputedStyle(panel);
           const edges = ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth'].reduce((sum, key) => sum + (parseFloat(style[key]) || 0), 0);

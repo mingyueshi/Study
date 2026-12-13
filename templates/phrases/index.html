@@ -1,5 +1,6 @@
 {% extends 'base.html' %}{% load static %}{% block title %}日常用语 · 乐学堂{% endblock %}
-{% block content %}<link rel="stylesheet" href="{% static 'phrases/phrases.css' %}?v=13"><script src="{% static 'speech.js' %}" defer></script><script src="{% static 'tts.js' %}" defer></script><script src="{% static 'phrases/phrases.js' %}?v=5" defer></script>
+{% block content %}<link rel="stylesheet" href="{% static 'phrases/phrases.css' %}?v=13"><script src="{% static 'speech.js' %}" defer></script><script src="{% static 'tts.js' %}" defer></script><script src="{% static 'topic-attempts.js' %}?v=2" defer></script>
+<script src="{% static 'phrases/phrases.js' %}?v=6" defer></script>
 <header class="phrase-hero">
   <div class="phrase-hero-copy">
     <p class="eyebrow">英语 · 开口说</p>
@@ -38,7 +39,7 @@
         <span class="phrase-practice-summary-meta">连续 <b data-phrases-streak>0</b> · 累计 <b data-phrases-correct>0</b>／<b data-phrases-asked>0</b></span>
         <span class="phrase-practice-arrow" aria-hidden="true"></span>
       </summary>
-      <section class="phrase-practice" data-phrases-round
+      <section class="phrase-practice" data-phrases-round data-attempt-id="{{ attempt_id }}" data-topic-owner="{{ topic_owner }}"
                data-answer="{{ round.en }}" data-id="{{ round.id }}"
                data-report-url="{% url 'phrases-report' %}">
         <p class="phrase-prompt"><b>{{ round.zh }}</b><span>英文怎么说？</span></p>

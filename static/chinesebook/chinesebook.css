@@ -86,8 +86,7 @@
   border-radius: 999px; padding: 1px 8px; font-size: 12px; font-weight: 800; white-space: nowrap;
 }
 .kauthor { color: var(--muted); font-size: 13px; font-weight: 700; }
-.khead-gap { flex: 1; }
-.kcard .say { width: 32px; height: 32px; }
+
 .learn-btn {
   position: absolute; top: 12px; right: 12px;
   width: 36px; height: 36px; border-radius: 50%;
@@ -111,7 +110,6 @@
   border: none; background: none; padding: 2px 0;
   font-size: 14.5px; line-height: 1.7; color: #4a4f63; font-weight: 600;
 }
-.kli:hover { color: #2a64bc; }
 .klist.tips .kli { color: #6b5320; }
 .ktheme, .kcraft {
   display: block; width: 100%; text-align: left; border: none; background: none;
@@ -129,7 +127,6 @@
   border-radius: 10px; padding: 4px 9px; max-width: 100%;
   display: flex; flex-direction: column; align-items: center; gap: 1px;
 }
-.wpill:active { transform: scale(.94); }
 .wpill b { font-size: 15.5px; font-weight: 800; color: var(--c); }
 .wpill i { font-style: normal; font-size: 11.5px; color: var(--muted); font-weight: 600; }
 .fw {
@@ -137,7 +134,6 @@
   border-radius: 999px; padding: 4px 11px;
   font-size: 13.5px; font-weight: 800; color: #6b6580;
 }
-.fw:active { transform: scale(.94); }
 
 /* ---------- 多音字 / 近反义词行 ---------- */
 .polys { display: grid; gap: 6px; }
@@ -152,7 +148,7 @@
   border: 1.5px solid var(--line); background: #fafbfe;
   border-radius: 10px; padding: 4px 9px; max-width: 100%;
 }
-.poly-half:active { transform: scale(.94); }
+
 .poly-py { color: #7c76a8; font-size: 13px; font-weight: 800; }
 .poly-w { font-size: 13.5px; font-weight: 700; color: #4a4f63; }
 .sas { display: flex; flex-direction: column; gap: 6px; }
@@ -161,7 +157,6 @@
   text-align: left; border: 1.5px solid var(--line); background: #fafbfe;
   border-radius: 10px; padding: 6px 10px; max-width: 100%;
 }
-.sa-row:active { transform: scale(.98); }
 .sa-row b { font-size: 15px; font-weight: 900; color: #34384d; }
 .sa-n, .sa-a { font-size: 13px; font-weight: 700; border-radius: 8px; padding: 2px 8px; }
 .sa-n { background: #e9f7ef; color: #1f7a4d; }
@@ -199,11 +194,9 @@
   background: #fbfcff; border-radius: 10px; padding: 8px 12px;
   font-size: 14px; line-height: 1.75; font-weight: 700; color: #3c4256;
 }
-.kb-quote:hover { background: #fff; border-color: color-mix(in srgb, var(--c) 55%, white); color: var(--c); }
 
 /* ---------- 真实素材：真实的世界 ---------- */
 .klist.kbfacts .kli { color: #1e5e43; }
-.klist.kbfacts .kli:hover { color: #145236; }
 
 /* ---------- 真实素材：拓展视频 ---------- */
 .kb-videos { display: grid; gap: 6px; }
@@ -286,7 +279,7 @@
   font-size: 17px; font-weight: 700; color: #4a4463;
   padding: 3px 6px; border-radius: 8px; letter-spacing: .5px;
 }
-.pline:hover { background: #f5f2fb; color: #7c5cc4; }
+
 .pnote {
   margin-top: 10px; background: #f6f3fc; border-radius: 12px;
   padding: 9px 12px; font-size: 13.5px; line-height: 1.7; color: #5f5a75; font-weight: 600;
@@ -319,7 +312,6 @@
   font-size: 15.5px; font-weight: 700; color: #5a4a3a;
   padding: 4px 8px; border-radius: 8px; line-height: 1.6;
 }
-.sitem:hover { background: #fdf4ec; color: #c05f22; }
 
 /* ---------- 字词复习 ---------- */
 .wsub { margin: 18px 2px 12px; font-size: 17px; font-weight: 900; color: #35567e; }
@@ -349,7 +341,6 @@
   border: none; background: #fafbfe; border-radius: 10px;
   padding: 5px 10px; text-align: left;
 }
-.sim-row:active { transform: scale(.97); }
 .sim-row b { font-size: 19px; font-weight: 900; color: var(--c); }
 .sim-row i { font-style: normal; font-size: 13.5px; font-weight: 700; color: #4a4f63; }
 
@@ -434,18 +425,8 @@
     transform: translateY(-2px) scale(1.04);
   }
 
-  /* ---------- 词语 / 多音字胶囊按压反馈 ---------- */
-  .wpill, .poly-half, .sa-row, .fw, .sim-row, .sitem, .pline {
-    transition: transform .15s ease, background .2s ease, border-color .2s ease;
-  }
-  .kb-quote, .kbv, .kbio { transition: background .2s ease, border-color .2s ease, transform .15s ease; }
-  .kb-quote:active, .kbv:active { transform: scale(.985); }
-  .wpill:hover { transform: translateY(-2px); }
-  .fw:hover { border-color: var(--c, #b8a878); background: color-mix(in srgb, var(--c, #d9cfba) 10%, #fdfaf3); }
-  .poly-half:hover { border-color: color-mix(in srgb, var(--c) 50%, white); background: #fff; }
-  .sa-row:hover { border-color: #b9c7de; background: #fff; }
-  .pline:hover { transform: translateX(4px); }
-  .sitem:hover { transform: translateX(4px); }
+  .kbv { transition: background .2s ease, border-color .2s ease, transform .15s ease; }
+  .kbv:active { transform: scale(.985); }
 
   /* ---------- 已复习标记呼吸 ---------- */
   .learn-btn.on {
@@ -465,14 +446,6 @@
   .fig:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(40, 54, 85, .06); }
   .fig-svg { transition: transform .4s ease; }
   .fig:hover .fig-svg { transform: scale(1.01); }
-
-  /* ---------- 诗句逐行轻微提示 ---------- */
-  .pline { position: relative; }
-  .pline:hover::before {
-    content: '▶'; position: absolute; left: -14px; top: 50%;
-    transform: translateY(-50%); font-size: 10px; color: var(--c, #7c5cc4);
-    animation: fadeIn .2s ease;
-  }
 
   /* ---------- 横幅装饰缓慢浮动 ---------- */
   .unit-banner svg circle { animation: floatY 4s ease-in-out infinite; }
@@ -501,7 +474,7 @@
 @media print {
   body { background: #fff; font-size: 13px; }
   .site-header, .site-footer, .sidebar, .toolbar, .textbook-banner, .skip-link,
-  .say, .learn-btn, .goal-tags { display: none !important; }
+  .learn-btn, .goal-tags { display: none !important; }
   .study-shell { display: block; padding: 0; }
   .study-content { padding: 0; }
   .unit-head { border: 1px solid #ccc; box-shadow: none; }
@@ -576,7 +549,6 @@
   .study-page .wpill i { font-size: 14px; }
   .study-page .fw { min-height: 44px; padding: 7px 12px; font-size: 16px; }
   .study-page :is(.poly-char, .big-char) { background: var(--subject-soft); color: var(--subject-ink); }
-  .study-page .say, .study-page .kcard .say { width: 44px; height: 44px; border: 1px solid var(--subject-line); border-radius: 50%; background: var(--subject-soft); font-size: 20px; }
   .study-page .learn-btn { top: 16px; right: 16px; width: 44px; height: 44px; border-width: 2px; border-color: #d6cbb7; background: #fffaf0; font-size: 22px; }
   .study-page .learn-btn.on { color: #fff; background: #2e8055; border-color: #2e8055; }
   .study-page .search-head { margin-block: 4px 20px; font-size: 19px; color: var(--subject-ink); }

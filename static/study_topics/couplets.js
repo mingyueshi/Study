@@ -97,42 +97,6 @@
   filterExamples();
   revealExampleLink();
 
-  let activeRead = null;
-  let readingSequence = 0;
-  function stopReading() {
-    readingSequence += 1;
-    window.speechSynthesis?.cancel();
-    if (activeRead) activeRead.textContent = '听一听';
-    activeRead = null;
-  }
-  root.querySelectorAll('[data-read]').forEach(button => {
-    button.disabled = !('speechSynthesis' in window);
-    if (button.disabled) button.textContent = '浏览器暂不支持朗读';
-    button.addEventListener('click', () => {
-      const stopping = activeRead === button;
-      stopReading();
-      if (stopping) return;
-      const example = examples.get(button.dataset.read);
-      const sequence = readingSequence;
-      activeRead = button;
-      button.textContent = '停止朗读';
-      const finished = () => {
-        if (sequence !== readingSequence || activeRead !== button) return;
-        button.textContent = '听一听';
-        activeRead = null;
-      };
-      window.SpeechKit.speak(`${example.upper_text}。${example.lower_text}。`, {
-        lang: 'zh-CN', rate: 0.75, onend: finished,
-        onerror: () => {
-          if (sequence !== readingSequence) return;
-          finished();
-          button.textContent = '朗读未成功，点此重试';
-        },
-      });
-    });
-  });
-  window.addEventListener('pagehide', stopReading);
-
   const puzzle = root.querySelector('[data-puzzle]');
   const puzzleSelect = puzzle.querySelector('[data-puzzle-select]');
   const bank = puzzle.querySelector('[data-puzzle-bank]');

@@ -1,7 +1,7 @@
 /* 不规则复数：网格筛选 + 「给单数选复数」判分上报。
    前端判分只做即时展示；每题只答一次，答错即揭示正确答案并锁定，
    上报一次由服务端按词表确定性选项集复核后落学习记录（对错都记），
-   失败不打扰练习。键盘：数字 1~4 作答，答完 Enter 换一题。 */
+   保存失败时在作答反馈处提示。键盘：数字 1~4 作答，答完 Enter 换一题。 */
 'use strict';
 
 (() => {
@@ -94,7 +94,6 @@
       stats = { ...stats, ...JSON.parse(localStorage.getItem(STORE_KEY) || '{}') };
     } catch (e) { /* 使用默认 */ }
 
-    const csrf = () => decodeURIComponent((document.cookie.match(/(?:^|;\s*)primary_csrftoken=([^;]*)/) || [])[1] || '');
     const render = () => {
       round.querySelector('[data-plural-streak]').textContent = stats.streak;
       round.querySelector('[data-plural-correct]').textContent = stats.correct;
@@ -106,20 +105,6 @@
       } catch (e) { /* 无痕模式静默降级 */ }
     };
     render();
-
-    const report = (chosen) => {
-      fetch(round.dataset.reportUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf() },
-        body: JSON.stringify({
-          singular: round.dataset.singular,
-          chosen,
-          answer: round.dataset.answer,
-        }),
-      }).then((response) => (response.ok ? response.json() : null))
-        .then((data) => { if (window.rewardToast && data && data.rewards) window.rewardToast(data.rewards); })
-        .catch(() => {});
-    };
 
     const choose = (option) => {
       if (answered) return;
@@ -148,7 +133,9 @@
       save();
       render();
       requestAnimationFrame(() => examples.scrollIntoView({block: 'nearest'}));
-      report(option.dataset.form);
+      window.reportTopicAttempt(round, {
+        singular: round.dataset.singular, chosen: option.dataset.form, answer: round.dataset.answer,
+      }, feedback);
     };
 
     options.forEach((option) => {

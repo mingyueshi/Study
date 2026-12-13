@@ -1,5 +1,5 @@
 /* 猜遗产竞猜：页面从深读卡题池确定性抽题，四选一判分即时展示；
-   每题上报一次由服务端按题池复核后落学习记录（对错都记），失败不打扰练习。
+   每题上报一次由服务端按题池复核后落学习记录（对错都记），保存失败时在作答反馈处提示。
    键盘：数字 1~4 作答。 */
 'use strict';
 
@@ -24,7 +24,6 @@
   const askedNode = root.querySelector('[data-quiz-asked]');
   const correctNode = root.querySelector('[data-quiz-correct]');
   const STORE_KEY = 'heritages_stats_v1';
-  const csrf = () => decodeURIComponent((document.cookie.match(/(?:^|;\s*)primary_csrftoken=([^;]*)/) || [])[1] || '');
   let stats = {
     asked: Number(root.dataset.asked) || 0,
     correct: Number(root.dataset.correct) || 0,
@@ -86,20 +85,6 @@
     });
   };
 
-  const report = (site, chosen) => {
-    fetch(root.dataset.reportUrl, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf()},
-      body: JSON.stringify({
-        site: site.id,
-        chosen: chosen.id,
-        options: Array.from(optionsNode.querySelectorAll('.heritage-quiz-option'), node => node.dataset.site),
-      }),
-    }).then(response => (response.ok ? response.json() : null))
-      .then(data => { if (window.rewardToast && data && data.rewards) window.rewardToast(data.rewards); })
-      .catch(() => {});
-  };
-
   const choose = (button, site) => {
     if (answered) return;
     answered = true;
@@ -121,7 +106,11 @@
     optionsNode.querySelectorAll('button').forEach(node => { node.disabled = true; });
     if (detailLink) { detailLink.hidden = false; detailLink.href = `/heritages/sites/${site.id}/`; }
     renderStats();
-    report(site, {id: chosenId});
+    window.reportTopicAttempt(root, {
+      site: site.id,
+      chosen: chosenId,
+      options: Array.from(optionsNode.querySelectorAll('.heritage-quiz-option'), node => node.dataset.site),
+    }, feedback);
   };
 
   document.addEventListener('keydown', event => {

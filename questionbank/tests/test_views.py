@@ -31,9 +31,9 @@ def seed_olympiad(**overrides):
     return question
 
 
-def post_answer(client, payload):
+def post_answer(client, payload, owner='guest'):
     return client.post(reverse('questionbank-answer'), data=json.dumps(payload),
-                       content_type='application/json')
+                       content_type='application/json', headers={'X-Questionbank-Owner': owner})
 
 
 class HomeViewTests(TestCase):
@@ -221,10 +221,62 @@ class AnswerApiTests(TestCase):
         user = User.objects.create_user(username='kid', password='x' * 12)
         self.client.force_login(user)
         question = seed_choice()
-        post_answer(self.client, {'uuid': str(question.uuid), 'given': {'value': 0}})
+        post_answer(self.client, {'uuid': str(question.uuid), 'given': {'value': 0}}, owner=f'user-{user.pk}')
         record = AnswerRecord.objects.get()
         self.assertEqual(record.user, user)
         self.assertEqual(record.guest_key, '')
+
+    def test_old_page_cannot_credit_another_student_or_guest(self):
+        from accounts.models import User
+        from incentives.models import PointEvent
+
+        first = User.objects.create_user(username='first-student')
+        second = User.objects.create_user(username='second-student')
+        self.client.force_login(first)
+        seed_choice()
+        page = self.client.get(reverse('questionbank-practice'))
+        owner = f'user-{first.pk}'
+        self.assertContains(page, f'data-owner="{owner}"')
+        question = page.context['questions'][0]
+        data = {'uuid': question['uuid'], 'attempt_id': question['attempt_id'],
+                'revision': question['revision'], 'given': {'value': 0}}
+        self.client.logout()
+        self.assertEqual(post_answer(self.client, data, owner).status_code, 409)
+        self.client.force_login(second)
+        for old_owner in (owner, 'guest'):
+            response = post_answer(self.client, data, old_owner)
+            self.assertEqual(response.status_code, 409)
+            self.assertEqual(response.json()['code'], 'owner_changed')
+        self.assertEqual(AnswerRecord.objects.count(), 0)
+        self.assertEqual(PointEvent.objects.count(), 0)
+
+    def test_selfcheck_rewards_have_distinct_labels_and_share_the_daily_cap(self):
+        from accounts.models import User
+        from incentives.models import PointEvent
+        from incentives.rules import EVENT_RULES
+        from incentives.services import stats_for
+
+        user = User.objects.create_user(username='selfcheck-student')
+        self.client.force_login(user)
+        owner = f'user-{user.pk}'
+        code = 'questionbank_correct'
+        cap = EVENT_RULES[code]['daily_cap']
+        PointEvent.objects.bulk_create([PointEvent(user=user, code=code, points=2, note='挑战题库答对')
+                                        for _ in range(cap - 1)])
+        question = make_question(type='selfcheck', payload={'answer': '十万'})
+        question.save()
+        response = post_answer(self.client, {'uuid': str(question.uuid), 'given': {'self': 'right'}}, owner)
+        award = next(row for row in response.json()['rewards'] if row['type'] == 'points')
+        self.assertEqual(award['label'], '挑战题库自评做对')
+        self.assertEqual(award['points'], 2)
+        self.assertEqual(PointEvent.objects.filter(note=award['label']).count(), 1)
+        self.assertEqual(stats_for(user)[code], 1)
+        summary = self.client.get(reverse('questionbank')).context['summary']
+        self.assertEqual((summary['correct'], summary['selfchecked']), (0, 1))
+        objective = seed_olympiad()
+        post_answer(self.client, {'uuid': str(objective.uuid), 'given': {'value': 0}}, owner)
+        self.assertEqual(PointEvent.objects.filter(code=code).count(), cap)
+        self.assertEqual(stats_for(user)[code], 2)
 
     def test_rejects_bad_requests(self):
         question = seed_choice()
@@ -243,19 +295,22 @@ class AnswerApiTests(TestCase):
         from accounts.models import User
         from incentives.models import PointEvent
 
-        self.client.force_login(User.objects.create_user(username='retry-student'))
+        user = User.objects.create_user(username='retry-student')
+        self.client.force_login(user)
+        owner = f'user-{user.pk}'
         seed_choice()
         url = reverse('questionbank-practice')
         question = self.client.get(url).context['questions'][0]
         submission = {'uuid': question['uuid'], 'attempt_id': question['attempt_id'],
                       'revision': question['revision'], 'given': {'value': 0}}
-        self.assertTrue(post_answer(self.client, submission).json()['correct'])
-        self.assertTrue(post_answer(self.client, submission).json()['correct'])
-        self.assertEqual(post_answer(self.client, {**submission, 'given': {'value': 1}}).status_code, 409)
+        self.assertTrue(post_answer(self.client, submission, owner).json()['correct'])
+        self.assertTrue(post_answer(self.client, submission, owner).json()['correct'])
+        self.assertEqual(post_answer(self.client, {**submission, 'given': {'value': 1}}, owner).status_code, 409)
         self.assertEqual(AnswerRecord.objects.count(), 1)
         self.assertEqual(PointEvent.objects.filter(code='questionbank_correct').count(), 1)
         submission['attempt_id'] = self.client.get(url).context['questions'][0]['attempt_id']
-        self.assertTrue(post_answer(self.client, submission).json()['correct'])
+        self.assertEqual(PointEvent.objects.get().note, '挑战题库答对')
+        self.assertTrue(post_answer(self.client, submission, owner).json()['correct'])
         self.assertEqual(AnswerRecord.objects.count(), 2)
 
     def test_saved_question_revision_prevents_answering_changed_content(self):

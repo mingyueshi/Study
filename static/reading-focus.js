@@ -19,7 +19,7 @@
   }
 
   root.addEventListener('click', event => {
-    const item = event.target.closest('[data-say-seq]');
+    const item = event.target.closest('[data-say-seq]') || event.target.closest('[data-reading-card]');
     if (!item || !root.contains(item) || event.target.closest('a, input, textarea, select, summary')) return;
     const button = event.target.closest('button');
     if (button && !button.matches('[data-say], [data-reading-select]')) return;

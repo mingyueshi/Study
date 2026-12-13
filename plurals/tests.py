@@ -1,6 +1,7 @@
 """不规则复数专题测试：数据契约、出题确定性、页面只读与 report 拒伪。"""
 import json
 import random
+from uuid import uuid4
 
 from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
@@ -136,7 +137,8 @@ class PluralPageTests(TestCase):
 
 class PluralReportTests(TestCase):
     def post_report(self, payload):
-        return self.client.post(reverse('plurals-report'), data=json.dumps(payload),
+        payload = {'attempt_id': str(uuid4()), **payload}
+        return self.client.post(reverse('plurals-report'), data=json.dumps(payload), HTTP_X_TOPIC_OWNER='guest',
                                 content_type='application/json')
 
     def test_report_recomputes_correctness(self):

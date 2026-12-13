@@ -4,6 +4,7 @@ from datetime import date, timedelta
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
 from unittest import skipUnless
+from uuid import uuid4
 
 from django.db import connection, connections
 from django.test import RequestFactory, TestCase, TransactionTestCase
@@ -93,27 +94,54 @@ class RecordEventTests(TestCase):
 
 @skipUnless(connection.vendor == 'postgresql', '需要 PostgreSQL 行锁')
 class ConcurrentRecordEventTests(TransactionTestCase):
+    def run_twice(self, action):
+        barrier = Barrier(2)
+
+        def worker():
+            try:
+                barrier.wait(timeout=5)
+                return action()
+            finally:
+                connections.close_all()
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            requests = [pool.submit(worker) for _ in range(2)]
+            return [request.result(timeout=10) for request in requests]
+
     def test_parallel_awards_share_one_daily_limit(self):
         from django.contrib.auth import get_user_model
 
         user = get_user_model().objects.create_user('parallel-learner')
         for _ in range(9):
             services.record_event(user, 'plural_correct')
-        barrier = Barrier(2)
-
-        def award():
-            try:
-                barrier.wait(timeout=5)
-                return services.record_event(user, 'plural_correct')
-            finally:
-                connections.close_all()
-
-        with ThreadPoolExecutor(max_workers=2) as pool:
-            requests = [pool.submit(award) for _ in range(2)]
-            results = [request.result(timeout=10) for request in requests]
+        results = self.run_twice(lambda: services.record_event(user, 'plural_correct'))
         self.assertEqual(sum(bool(awards) for awards in results), 1)
         self.assertEqual(PointEvent.objects.filter(user=user, code='plural_correct').count(), 10)
         self.assertEqual(CheckIn.objects.filter(user=user).count(), 1)
+
+    def test_parallel_redemption_replays_one_deduction(self):
+        from django.contrib.auth import get_user_model
+
+        user = get_user_model().objects.create_user('parallel-redeemer')
+        item = RewardItem.objects.create(name='公园郊游', cost=50)
+        PointEvent.objects.create(user=user, code='manual_bonus', points=200, note='已有积分')
+        token = services.redemption_confirmation(user, item)
+        ids = self.run_twice(lambda: services.redeem(user, item.pk, token).pk)
+        self.assertEqual(ids[0], ids[1])
+        self.assertEqual(Redemption.objects.count(), 1)
+        self.assertEqual(services.stats_for(user)['balance'], 150)
+
+    def test_parallel_writing_creates_and_rewards_only_one_copy(self):
+        from django.contrib.auth import get_user_model
+        from writing.models import WritingDraft
+        from writing.services import save_draft
+
+        user = get_user_model().objects.create_user('parallel-writer')
+        data = {'request_id': uuid4(), 'title': '春天', 'content': '燕子来了。'}
+        ids = self.run_twice(lambda: save_draft(auth_request(user), data).pk)
+        self.assertEqual(ids[0], ids[1])
+        self.assertEqual(WritingDraft.objects.count(), 1)
+        self.assertEqual(PointEvent.objects.filter(code='writing_draft').count(), 1)
 
 
 class CheckinStatusTests(TestCase):
@@ -191,13 +219,14 @@ class RedeemTests(TestCase):
         from django.contrib.auth import get_user_model
         self.user = get_user_model().objects.create_user('saver', password='x')
         self.item = RewardItem.objects.create(name='公园郊游', icon='🎡', cost=50)
+        self.confirmation = services.redemption_confirmation(self.user, self.item)
 
     def _grant(self, points):
         PointEvent.objects.create(user=self.user, code='questionbank_correct', points=points, note='答题')
 
     def test_redeem_success_and_balance(self):
         self._grant(60)
-        redemption = services.redeem(self.user, self.item.pk)
+        redemption = services.redeem(self.user, self.item.pk, self.confirmation)
         self.assertEqual(redemption.status, Redemption.Status.PENDING)
         self.assertEqual(services.stats_for(self.user)['balance'], 10)
         self.assertEqual(redemption.item_name, '公园郊游')
@@ -205,7 +234,7 @@ class RedeemTests(TestCase):
     def test_redeem_insufficient(self):
         self._grant(10)
         with self.assertRaises(services.RedemptionError):
-            services.redeem(self.user, self.item.pk)
+            services.redeem(self.user, self.item.pk, self.confirmation)
         self.assertEqual(Redemption.objects.count(), 0)
         self.assertEqual(services.stats_for(self.user)['balance'], 10)
 
@@ -214,11 +243,11 @@ class RedeemTests(TestCase):
         self.item.save()
         self._grant(100)
         with self.assertRaises(services.RedemptionError):
-            services.redeem(self.user, self.item.pk)
+            services.redeem(self.user, self.item.pk, self.confirmation)
 
     def test_cancel_refunds_points(self):
         self._grant(50)
-        redemption = services.redeem(self.user, self.item.pk)
+        redemption = services.redeem(self.user, self.item.pk, self.confirmation)
         stale = Redemption.objects.get(pk=redemption.pk)
         self.assertEqual(services.stats_for(self.user)['balance'], 0)
         services.cancel_redemption(redemption, note='下雨改期')
@@ -229,10 +258,14 @@ class RedeemTests(TestCase):
         self.assertEqual(services.home_summary(self.user)['earned'], 50)
         self.assertEqual(services.stats_for(self.user)['points_earned'], 50)
         self.assertEqual(PointEvent.objects.filter(user=self.user, code='redeem_refund').count(), 1)
+        retried = services.redeem(self.user, self.item.pk, self.confirmation)
+        self.assertEqual(retried.pk, redemption.pk)
+        self.assertEqual(retried.status, Redemption.Status.CANCELLED)
+        self.assertEqual(PointEvent.objects.filter(user=self.user, code='redeem').count(), 1)
 
     def test_mark_done_keeps_balance_deducted(self):
         self._grant(50)
-        redemption = services.redeem(self.user, self.item.pk)
+        redemption = services.redeem(self.user, self.item.pk, self.confirmation)
         services.mark_redemption_done(redemption)
         self.assertEqual(redemption.status, Redemption.Status.DONE)
         self.assertEqual(services.stats_for(self.user)['balance'], 0)
@@ -294,7 +327,9 @@ class PluralsReportIntegrationTests(TestCase):
         self.answer = self.question['plural']
 
     def post_report(self, chosen=None):
-        return self.client.post('/plurals/api/report/', data={
+        owner = f'user-{self.user.pk}' if '_auth_user_id' in self.client.session else 'guest'
+        return self.client.post('/plurals/api/report/', HTTP_X_TOPIC_OWNER=owner, data={
+            'attempt_id': str(uuid4()),
             'singular': self.question['singular'],
             'chosen': chosen if chosen is not None else self.answer,
             'answer': self.answer,
@@ -371,7 +406,7 @@ class HookServiceTests(TestCase):
     def test_writing_draft_new_only(self):
         from writing.services import save_draft
         request = auth_request(self.user, '/writing/api/drafts/')
-        data = {'title': '我的周末', 'content': '今天我和家人去了公园，玩得很开心。'}
+        data = {'title': '我的周末', 'content': '今天我和家人去了公园，玩得很开心。', 'request_id': uuid4()}
         draft = save_draft(request, data)
         self.assertEqual(PointEvent.objects.filter(user=self.user, code='writing_draft').count(), 1)
         save_draft(request, {'title': '我的周末（改）', 'content': '改一句。', 'revision': draft.revision}, draft=draft)

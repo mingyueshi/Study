@@ -2,10 +2,7 @@
    乐学堂 · 语文知识点 —— 界面逻辑（chinesebook 移植版）
    单元切换 / 课文知识卡 / 必背古诗文 / 日积月累 / 字词复习
    真实素材：作者小传 / 原文金句 / 真实百科 / 拓展视频
-   搜索 / 点读 / 已复习标记 / 打印
-   源自 primary/knowledge-app.js：页面逻辑不变，仅图片路径改走 /static/、
-   存储键改为按教材名派生（同科目多册互不覆盖），并去掉独立站点时代的
-   首页跳转（平台导航由 base.html 承担）。
+   搜索 / 已复习标记 / 打印
    ============================================================ */
 'use strict';
 
@@ -41,19 +38,9 @@ function unitById(id) { return UNIT_BY_ID[id]; }
 function lessonKey(u, l) { return u.id + '-' + l.id; }
 function totalLearned() { return KB.units.reduce((n, u) => n + u.lessons.filter(l => kbState.learned[lessonKey(u, l)]).length, 0); }
 
-/* ---------- 朗读 ---------- */
-function speak(text) {
-  if (!window.SpeechKit) return;
-  SpeechKit.speak(String(text), { rate: 0.85 });
-}
-
 /* ---------- 工具 ---------- */
 function esc(s) {
   return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-}
-
-function sayBtn(text) {
-  return '<button class="say" data-act="say" data-t="' + esc(text) + '" title="朗读" aria-label="朗读">🔊</button>';
 }
 
 /* ---------- 侧栏目录 ---------- */
@@ -80,28 +67,28 @@ function renderStats() {
 /* ---------- 课文知识卡 ---------- */
 function wordPills(words) {
   return '<div class="pills">' + words.map(w =>
-    '<button class="wpill" data-act="say" data-t="' + esc(w[0]) + '"><b>' + esc(w[0]) + '</b><i>' + esc(w[1]) + '</i></button>'
+    '<span class="wpill"><b>' + esc(w[0]) + '</b><i>' + esc(w[1]) + '</i></span>'
   ).join('') + '</div>';
 }
 
 function fourWordChips(list) {
   return '<div class="pills">' + list.map(w =>
-    '<button class="fw" data-act="say" data-t="' + esc(w) + '">' + esc(w) + '</button>'
+    '<span class="fw">' + esc(w) + '</span>'
   ).join('') + '</div>';
 }
 
 function polyRows(rows, styleVar) {
   return '<div class="polys">' + rows.map(r =>
     '<div class="poly-row"' + (styleVar ? ' style="--c:' + styleVar + '"' : '') + '><b class="poly-char">' + esc(r[0]) + '</b>' +
-    '<button class="poly-half" data-act="say" data-t="' + esc(r[2]) + '"><span class="poly-py">' + esc(r[1]) + '</span><span class="poly-w">' + esc(r[2]) + '</span></button>' +
-    '<button class="poly-half" data-act="say" data-t="' + esc(r[4]) + '"><span class="poly-py">' + esc(r[3]) + '</span><span class="poly-w">' + esc(r[4]) + '</span></button>' +
+    '<span class="poly-half"><span class="poly-py">' + esc(r[1]) + '</span><span class="poly-w">' + esc(r[2]) + '</span></span>' +
+    '<span class="poly-half"><span class="poly-py">' + esc(r[3]) + '</span><span class="poly-w">' + esc(r[4]) + '</span></span>' +
     '</div>').join('') + '</div>';
 }
 
 function synantRows(rows) {
   return '<div class="sas">' + rows.map(r =>
-    '<button class="sa-row" data-act="say" data-t="' + esc(r[0] + '。近义词' + r[1] + '。反义词' + r[2]) + '">' +
-    '<b>' + esc(r[0]) + '</b><span class="sa-n">近 ' + esc(r[1]) + '</span><span class="sa-a">反 ' + esc(r[2]) + '</span></button>'
+    '<span class="sa-row">' +
+    '<b>' + esc(r[0]) + '</b><span class="sa-n">近 ' + esc(r[1]) + '</span><span class="sa-a">反 ' + esc(r[2]) + '</span></span>'
   ).join('') + '</div>';
 }
 
@@ -122,20 +109,19 @@ function authorBio(l, color) {
     '<span class="kbio-ava" aria-hidden="true">👤</span>' +
     '<div class="kbio-body"><b>' + esc(l.author) + '</b><i>' + esc(l.authorLife || '') + '</i>' +
     '<p>' + esc(l.authorBio) + '</p></div>' +
-    sayBtn(l.author + '。作者小传。' + (l.authorLife || '') + '。' + l.authorBio) +
     '</div>';
 }
 
 function excerptSec(l, color) {
   if (!l || !l.excerpts || !l.excerpts.length) return '';
   return ksec('句', '<div class="kb-quotes" style="--c:' + color + '">' + l.excerpts.map(q =>
-    '<button class="kb-quote" data-act="say" data-t="' + esc(q) + '">✒️ ' + esc(q) + '</button>').join('') + '</div>');
+    '<span class="kb-quote">✒️ ' + esc(q) + '</span>').join('') + '</div>');
 }
 
 function factSec(l) {
   if (!l || !l.facts || !l.facts.length) return '';
   return ksec('世', '<ul class="klist kbfacts">' + l.facts.map(f =>
-    '<li><button class="kli" data-act="say" data-t="' + esc(f) + '">🌍 ' + esc(f) + '</button></li>').join('') + '</ul>');
+    '<li class="kli">🌍 ' + esc(f) + '</li>').join('') + '</ul>');
 }
 
 function videoCards(vids) {
@@ -166,7 +152,6 @@ function lessonCard(u, l) {
     '<h3 class="ktitle">' + esc(l.title) + '</h3>' +
     '<span class="ktag">' + esc(l.tag) + '</span>' +
     (l.author ? '<span class="kauthor">' + esc(l.author) + '</span>' : '') +
-    '<span class="khead-gap"></span>' + sayBtn(l.title + '。' + l.overview) +
     '<button class="learn-btn' + (learned ? ' on' : '') + '" data-act="learn" data-unit="' + u.id + '" data-id="' + esc(l.id) + '" title="标记已复习" aria-pressed="' + learned + '" aria-label="已复习 ' + esc(l.title) + '">' + (learned ? '✓' : '') + '</button></div>');
   parts.push('<p class="k-overview">' + esc(l.overview) + '</p>');
   parts.push(authorBio(l, u.color));
@@ -175,10 +160,10 @@ function lessonCard(u, l) {
 
   if (l.main && l.main.length) {
     parts.push(ksec('梳', '<ul class="klist">' + l.main.map(m =>
-      '<li><button class="kli" data-act="say" data-t="' + esc(m) + '">' + esc(m) + '</button></li>').join('') + '</ul>'));
+      '<li class="kli">' + esc(m) + '</li>').join('') + '</ul>'));
   }
   if (l.theme) {
-    parts.push(ksec('旨', '<button class="ktheme" data-act="say" data-t="' + esc(l.theme) + '">' + esc(l.theme) + '</button>'));
+    parts.push(ksec('旨', '<span class="ktheme">' + esc(l.theme) + '</span>'));
   }
   parts.push(excerptSec(l, u.color));
   if (l.words && l.words.length) parts.push(ksec('词', wordPills(l.words)));
@@ -186,12 +171,12 @@ function lessonCard(u, l) {
   if (l.poly && l.poly.length) parts.push(ksec('音', polyRows(l.poly)));
   if (l.synant && l.synant.length) parts.push(ksec('反', synantRows(l.synant)));
   if (l.craft) {
-    parts.push(ksec('法', '<button class="kcraft" data-act="say" data-t="' + esc(l.craft) + '">' + esc(l.craft) + '</button>'));
+    parts.push(ksec('法', '<span class="kcraft">' + esc(l.craft) + '</span>'));
   }
   parts.push(factSec(l));
   if (l.tips && l.tips.length) {
     parts.push(ksec('考', '<ul class="klist tips">' + l.tips.map(t =>
-      '<li><button class="kli" data-act="say" data-t="' + esc(t) + '">⭐ ' + esc(t) + '</button></li>').join('') + '</ul>'));
+      '<li class="kli">⭐ ' + esc(t) + '</li>').join('') + '</ul>'));
   }
   if (l.recite) {
     parts.push('<div class="krecite">📖 背诵：' + esc(l.recite) + '</div>');
@@ -210,14 +195,14 @@ function exampleCards(items, color) {
     if (ex.overview) parts.push('<p class="k-overview">' + esc(ex.overview) + '</p>');
     if (ex.main && ex.main.length) {
       parts.push(ksec('梳', '<ul class="klist">' + ex.main.map(m =>
-        '<li><button class="kli" data-act="say" data-t="' + esc(m) + '">' + esc(m) + '</button></li>').join('') + '</ul>'));
+        '<li class="kli">' + esc(m) + '</li>').join('') + '</ul>'));
     }
     if (ex.craft) {
-      parts.push(ksec('法', '<button class="kcraft" data-act="say" data-t="' + esc(ex.craft) + '">' + esc(ex.craft) + '</button>'));
+      parts.push(ksec('法', '<span class="kcraft">' + esc(ex.craft) + '</span>'));
     }
     if (ex.tips && ex.tips.length) {
       parts.push(ksec('考', '<ul class="klist tips">' + ex.tips.map(t =>
-        '<li><button class="kli" data-act="say" data-t="' + esc(t) + '">⭐ ' + esc(t) + '</button></li>').join('') + '</ul>'));
+        '<li class="kli">⭐ ' + esc(t) + '</li>').join('') + '</ul>'));
     }
     parts.push('</article>');
     return parts.join('');
@@ -271,7 +256,6 @@ function poetBio(p) {
     '<span class="kbio-ava" aria-hidden="true">' + (isPoet ? '🖌️' : '📜') + '</span>' +
     '<div class="kbio-body"><b>' + esc(name) + '</b><i>' + esc(p.life || '') + '</i>' +
     '<p>' + esc(p.bio) + '</p></div>' +
-    sayBtn(name + '。' + label + '。' + p.bio) +
     '</div>';
 }
 
@@ -282,11 +266,11 @@ function poemCard(p) {
   const bg = p.bg || '';
   return '<article class="poem-card" style="--c:#8b65c9">' +
     '<div class="phead"><h3>' + esc(p.title) + '</h3><span class="pmeta">' + meta +
-    '<span class="pkind">' + esc(p.kind) + '</span></span>' + sayBtn(p.title + '。' + p.lines.join('')) + '</div>' +
+    '<span class="pkind">' + esc(p.kind) + '</span></span></div>' +
     img +
     fig +
     '<div class="plines">' + p.lines.map(line =>
-      '<button class="pline" data-act="say" data-t="' + esc(line) + '">' + esc(line) + '</button>').join('') + '</div>' +
+      '<span class="pline">' + esc(line) + '</span>').join('') + '</div>' +
     '<p class="pnote">' + esc(p.note) + '</p>' +
     (p.notes ? '<div class="pnotes">' + p.notes.map(n =>
       '<span class="pnote-row"><b>' + esc(n[0]) + '</b>' + esc(n[1]) + '</span>').join('') + '</div>' : '') +
@@ -312,7 +296,7 @@ function renderSayings() {
       '<section class="saying-card" style="--c:#d96c2f"><div class="shead"><h3>' + esc(g.title) + '</h3>' +
       '<span class="pkind">' + esc(g.kind) + '</span></div>' +
       '<div class="sitems">' + g.items.map(item =>
-        '<button class="sitem" data-act="say" data-t="' + esc(item) + '">' + esc(item) + '</button>').join('') + '</div>' +
+        '<span class="sitem">' + esc(item) + '</span>').join('') + '</div>' +
       '<p class="pnote">' + esc(g.note) + '</p></section>').join('');
 }
 
@@ -325,13 +309,13 @@ function renderWords() {
     '<div class="wgrid polygrid">' + KB.polyphonic.map(r =>
       '<article class="poly-card" style="--c:#3f8fbf"><span class="big-char">' + esc(r[0]) + '</span>' +
       '<div class="poly-readings">' +
-      '<button class="poly-half" data-act="say" data-t="' + esc(r[2]) + '"><span class="poly-py">' + esc(r[1]) + '</span><span class="poly-w">' + esc(r[2]) + '</span></button>' +
-      '<button class="poly-half" data-act="say" data-t="' + esc(r[4]) + '"><span class="poly-py">' + esc(r[3]) + '</span><span class="poly-w">' + esc(r[4]) + '</span></button>' +
+      '<span class="poly-half"><span class="poly-py">' + esc(r[1]) + '</span><span class="poly-w">' + esc(r[2]) + '</span></span>' +
+      '<span class="poly-half"><span class="poly-py">' + esc(r[3]) + '</span><span class="poly-w">' + esc(r[4]) + '</span></span>' +
       '</div></article>').join('') + '</div>' +
     '<h2 class="wsub">🧩 形近字</h2>' +
     '<div class="wgrid">' + KB.similar.map(group =>
       '<article class="similar-card" style="--c:#3f8fbf">' + group.map(p =>
-        '<button class="sim-row" data-act="say" data-t="' + esc(p[1]) + '"><b>' + esc(p[0]) + '</b><i>' + esc(p[1]) + '</i></button>').join('') +
+        '<span class="sim-row"><b>' + esc(p[0]) + '</b><i>' + esc(p[1]) + '</i></span>').join('') +
       '</article>').join('') + '</div>';
 }
 
@@ -387,19 +371,19 @@ function searchResults(q) {
     out.push('<div class="search-head">🗒️ 匹配的名句</div>' + sayingHits.map(g =>
       '<section class="saying-card" style="--c:#d96c2f"><div class="shead"><h3>' + esc(g.title) + '</h3></div>' +
       '<div class="sitems">' + g.items.map(item =>
-        '<button class="sitem" data-act="say" data-t="' + esc(item) + '">' + esc(item) + '</button>').join('') + '</div></section>').join(''));
+        '<span class="sitem">' + esc(item) + '</span>').join('') + '</div></section>').join(''));
   }
   if (polyHits.length || simHits.length) {
     out.push('<div class="search-head">🔁 匹配的字词</div>');
     if (polyHits.length) out.push('<div class="wgrid polygrid">' + polyHits.map(r =>
       '<article class="poly-card" style="--c:#3f8fbf"><span class="big-char">' + esc(r[0]) + '</span>' +
       '<div class="poly-readings">' +
-      '<button class="poly-half" data-act="say" data-t="' + esc(r[2]) + '"><span class="poly-py">' + esc(r[1]) + '</span><span class="poly-w">' + esc(r[2]) + '</span></button>' +
-      '<button class="poly-half" data-act="say" data-t="' + esc(r[4]) + '"><span class="poly-py">' + esc(r[3]) + '</span><span class="poly-w">' + esc(r[4]) + '</span></button>' +
+      '<span class="poly-half"><span class="poly-py">' + esc(r[1]) + '</span><span class="poly-w">' + esc(r[2]) + '</span></span>' +
+      '<span class="poly-half"><span class="poly-py">' + esc(r[3]) + '</span><span class="poly-w">' + esc(r[4]) + '</span></span>' +
       '</div></article>').join('') + '</div>');
     if (simHits.length) out.push('<div class="wgrid">' + simHits.map(group =>
       '<article class="similar-card" style="--c:#3f8fbf">' + group.map(p =>
-        '<button class="sim-row" data-act="say" data-t="' + esc(p[1]) + '"><b>' + esc(p[0]) + '</b><i>' + esc(p[1]) + '</i></button>').join('') +
+        '<span class="sim-row"><b>' + esc(p[0]) + '</b><i>' + esc(p[1]) + '</i></span>').join('') +
       '</article>').join('') + '</div>');
   }
   if (!out.length) out.push('<div class="empty">📖 没有找到「' + esc(q) + '」，换个词试试～</div>');
@@ -451,8 +435,7 @@ document.addEventListener('click', e => {
   if (!el) return;
   const act = el.dataset.act;
   try {
-    if (act === 'say') { e.preventDefault(); speak(el.dataset.t); }
-    else if (act === 'learn') { e.preventDefault(); toggleLearn(el.dataset.unit, el.dataset.id); }
+    if (act === 'learn') { e.preventDefault(); toggleLearn(el.dataset.unit, el.dataset.id); }
     else if (act === 'unit') { e.preventDefault(); selectView(el.dataset.id); }
     else if (act === 'print') { e.preventDefault(); window.print(); }
   } catch (err) {

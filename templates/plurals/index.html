@@ -1,12 +1,13 @@
 {% extends 'base.html' %}{% load static %}{% block title %}不规则复数 · 乐学堂{% endblock %}
-{% block content %}<link rel="stylesheet" href="{% static 'plurals/plurals.css' %}?v=14"><script src="{% static 'speech.js' %}" defer></script><script src="{% static 'tts.js' %}" defer></script><script src="{% static 'plurals/plurals.js' %}?v=7" defer></script>
+{% block content %}<link rel="stylesheet" href="{% static 'plurals/plurals.css' %}?v=14"><script src="{% static 'speech.js' %}" defer></script><script src="{% static 'tts.js' %}" defer></script><script src="{% static 'topic-attempts.js' %}?v=2" defer></script>
+<script src="{% static 'plurals/plurals.js' %}?v=8" defer></script>
 {% include 'grammar/_topic_hero.html' with title='不规则复数' intro=total|stringformat:'d'|add:' 组单复数 · 美式音标 · 双语例句' only %}
 
 <div class="plural-workspace" data-sidebar-label="筛选与练习">
   <div class="plural-side">
     <details class="plural-tool plural-practice-tool" id="practice" open>
       <summary>练一练 <span>给单数选复数</span></summary>
-      <section class="plural-practice" data-plural-round
+      <section class="plural-practice" data-plural-round data-attempt-id="{{ attempt_id }}" data-topic-owner="{{ topic_owner }}"
                data-answer="{{ round.plural }}" data-singular="{{ round.singular }}"
                data-answer-ipa="{{ round.plural_ipa }}"
                data-report-url="{% url 'plurals-report' %}">

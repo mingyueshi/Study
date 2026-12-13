@@ -7,8 +7,10 @@
 """
 import logging
 from datetime import timedelta
+from uuid import uuid4
 
 from django.contrib.auth import get_user_model
+from django.core import signing
 from django.db import connection, transaction
 from django.db.models import Q, Sum
 from django.utils import timezone
@@ -59,7 +61,7 @@ def record_event(user, code, *, request=None, note=None):
                 if used < rule['daily_cap']:
                     PointEvent.objects.create(user=user, code=code, points=rule['points'],
                                               note=note or rule['label'])
-                    awards.append({'type': 'points', 'points': rule['points'], 'label': rule['label']})
+                    awards.append({'type': 'points', 'points': rule['points'], 'label': note or rule['label']})
             _, created = CheckIn.objects.get_or_create(user=user, date=today)
             if created:
                 awards.append({'type': 'checkin', 'streak': checkin_status(user)['current']})
@@ -232,18 +234,41 @@ def home_summary(user):
 # 兑换与核销
 # ---------------------------------------------------------------------------
 
+REDEMPTION_SALT = 'incentives.redeem'
+
+
+def _offer(item):
+    return [item.name, item.cost, item.note]
+
+
+def redemption_confirmation(user, item):
+    """每张表单对应一次兑换意愿，绑定当时展示的奖励和账号。"""
+    return signing.dumps([uuid4().hex, user.pk, item.pk, _offer(item)], salt=REDEMPTION_SALT)
+
+
 @transaction.atomic
-def redeem(user, item_id):
-    """兑换一个奖励：扣积分、落兑换记录（待核销）。失败抛 RedemptionError。"""
+def redeem(user, item_id, confirmation):
+    """重试先返回原记录。首次兑换按锁定的奖励和余额核验，扣分与记录同时提交。"""
+    try:
+        request_id, user_id, confirmed_item_id, offer = signing.loads(confirmation, salt=REDEMPTION_SALT)
+    except signing.BadSignature as error:
+        raise RedemptionError('请刷新页面后重新确认奖励。') from error
+    if user_id != user.pk or confirmed_item_id != item_id:
+        raise RedemptionError('账号或所选奖励已变化，请重新确认。')
+    _lock_account(user.pk)
+    previous = Redemption.objects.filter(user=user, request_id=request_id).first()
+    if previous:
+        return previous
     item = RewardItem.objects.select_for_update().filter(pk=item_id, is_active=True).first()
     if item is None:
         raise RedemptionError('这个奖励现在不能兑换，请看看别的奖励吧。')
-    # 锁用户行串行化同一账号的并发兑换；余额来自流水求和，账实永不分离。
-    _lock_account(user.pk)
+    if _offer(item) != offer:
+        raise RedemptionError(f'奖励已更新，「{item.name}」现在需要 {item.cost} 积分。请重新确认后再兑换。')
     balance = PointEvent.objects.filter(user=user).aggregate(total=Sum('points'))['total'] or 0
     if balance < item.cost:
         raise RedemptionError(f'积分还差 {item.cost - balance} 分，再学一学就能兑换啦。')
-    redemption = Redemption.objects.create(user=user, item=item, item_name=item.name, cost=item.cost)
+    redemption = Redemption.objects.create(user=user, item=item, item_name=item.name, cost=item.cost,
+                                           request_id=request_id)
     PointEvent.objects.create(user=user, code='redeem', points=-item.cost, note=f'兑换「{item.name}」')
     return redemption
 

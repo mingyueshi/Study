@@ -14,7 +14,12 @@ PILOT_BOOK = '4a'
 
 def _sources():
     mkb = load_book(PILOT_BOOK)['mkb']
-    points = {point['id']: point['title'] for unit in mkb['units'] for point in unit['points']}
+    points = {}
+    for unit in mkb['units']:
+        for point in unit['points']:
+            revision = point['example'].get('revision')
+            ref = f"math:{point['id']}:example" + (f':rev{revision}' if revision else '')
+            points[point['id']] = (point['title'], ref)
     mistakes = []
     for item in mkb['mistakes']:
         # 与 build_questionbank.cjs 的来源定位一致。
@@ -29,19 +34,15 @@ def _active():
                                    source_key='primary-math')
 
 
-def _example_ref(point):
-    return f'math:{point}:example'
-
-
 def reader_links(book):
     if book != PILOT_BOOK:
         return {}
     points, mistakes = _sources()
     refs = set(_active().filter(
-        Q(type=Question.Type.SELFCHECK, source_ref__in=[_example_ref(point) for point in points])
+        Q(type=Question.Type.SELFCHECK, source_ref__in=[ref for _, ref in points.values()])
         | Q(type=Question.Type.TRUE_FALSE, source_ref__in=mistakes),
     ).values_list('source_ref', flat=True))
-    topics = [point for point in points if _example_ref(point) in refs]
+    topics = [point for point, (_, ref) in points.items() if ref in refs]
     if refs.intersection(mistakes):
         topics.append('mistakes')
     return {topic: reverse('questionbank-mathbook-practice', args=[book, topic]) for topic in topics}
@@ -55,8 +56,9 @@ def practice_scope(book, topic):
         title = '易错诊所 · 判断练习'
         rows = _active().filter(type=Question.Type.TRUE_FALSE, source_ref__in=mistakes)
     elif topic in points:
-        title = f'{points[topic]} · 例题自评'
-        rows = _active().filter(type=Question.Type.SELFCHECK, source_ref=_example_ref(topic))
+        point_title, ref = points[topic]
+        title = f'{point_title} · 例题自评'
+        rows = _active().filter(type=Question.Type.SELFCHECK, source_ref=ref)
     else:
         raise Http404('找不到这个知识点。')
     return title, rows.values_list('pk', flat=True)

@@ -5,7 +5,6 @@
 含义明确：答题数、答对数、按学科分计，不合成跨学科掌握百分比。
 """
 from datetime import timedelta
-import random
 from uuid import uuid4
 
 from django.db.models import Count, Q
@@ -36,8 +35,8 @@ def practice_size(value):
 def pick_questions(*, area='', track='', count=DEFAULT_SIZE, ids=None, tag=''):
     """按轨别与学科抽题：active 且可选轨别、领域过滤；ids 用于错题重练等限定池。
 
-    标签过滤在 Python 侧完成：JSON 数组包含查找仅 PostgreSQL 支持，而题库
-    规模可控，先取整池再按标签筛选后随机取样。"""
+    语文课文和多音字总表可能收录同一道题。先按练习范围筛选，再跳过同组
+    已出现的题干，继续补足题数。两份原题和各自的错题记录仍可单独重练。"""
     rows = Question.objects.filter(active=True)
     if track in Question.Track.values:
         rows = rows.filter(track=track)
@@ -45,10 +44,23 @@ def pick_questions(*, area='', track='', count=DEFAULT_SIZE, ids=None, tag=''):
         rows = rows.filter(area=area)
     if ids is not None:
         rows = rows.filter(pk__in=ids)
-    if tag:
-        pool = [question for question in rows if tag in (question.tags or [])]
-        return pool if len(pool) <= count else random.sample(pool, count)
-    return list(rows.order_by('?')[:count])
+    rows = rows.order_by('?')
+    if not count:
+        return []
+    if not tag and (area in (Question.Area.MATH, Question.Area.ENGLISH) or track == Question.Track.OLYMPIAD):
+        return list(rows[:count])
+    picked, chinese_stems = [], set()
+    for question in rows.iterator(chunk_size=count):
+        if tag and tag not in (question.tags or []):
+            continue
+        if question.area == Question.Area.CHINESE:
+            if question.stem in chinese_stems:
+                continue
+            chinese_stems.add(question.stem)
+        picked.append(question)
+        if len(picked) == count:
+            break
+    return picked
 
 
 def question_revision(question):
@@ -119,7 +131,8 @@ def record_answer(question, given, owner, attempt_id=None, *, request=None):
             raise AttemptConflict('这次作答已经提交。请刷新后再练习。')
     if created and record.correct and request is not None and request.user.is_authenticated:
         from incentives.services import record_event
-        record_event(request.user, 'questionbank_correct', request=request)
+        note = '挑战题库自评做对' if question.type == Question.Type.SELFCHECK else '挑战题库答对'
+        record_event(request.user, 'questionbank_correct', request=request, note=note)
     return record, {
         'correct': record.correct,
         'reveal': types.reveal(question.type, question.payload),

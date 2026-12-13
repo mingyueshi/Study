@@ -1,6 +1,6 @@
 {% extends 'idioms/layout.html' %}{% load static %}{% block title %}成语配对 · 乐学堂{% endblock %}
 {% block idiom_crumb %}{% endblock %}
-{% block idiom_content %}<link rel="stylesheet" href="{% static 'idioms/pairs.css' %}?v=3"><script src="{% static 'idioms/pairs.js' %}?v=2" defer></script>
+{% block idiom_content %}<link rel="stylesheet" href="{% static 'idioms/pairs.css' %}?v=3"><script src="{% static 'idioms/pairs.js' %}?v=3" defer></script>
 {{ state|json_script:'pairs-state' }}
 <header class="pairs-hero">
   <div class="pairs-hero-copy">

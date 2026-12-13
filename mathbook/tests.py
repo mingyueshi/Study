@@ -247,6 +247,38 @@ class MathbookPracticeTests(TestCase):
         for name in ('2026-11-internal-core.json', '2026-11-math-mistakes-correct.json'):
             import_batch(json.loads((folder / name).read_text(encoding='utf-8')))
 
+    def test_revised_examples_keep_history_and_open_at_original_reader_links(self):
+        folder = settings.BASE_DIR / 'questionbank/data/questions'
+        revision = json.loads((folder / '2026-12-math-examples.json').read_text(encoding='utf-8'))
+        reader = reverse('mathbook-book', args=['4a'])
+        before = self.client.get(reader).context['practice_links']
+        examples = {p['id']: p['example'] for unit in load_book('4a')['mkb']['units'] for p in unit['points']}
+        expected = {'mu1-4': '10030040', 'mu6-3': '原来写「3」的后面朝上'}
+        old = Question.objects.get(source_ref='math:mu1-4:example')
+        answer = AnswerRecord.objects.create(question=old, guest_key='before-revision', given={'self': 'right'})
+        for topic in expected:
+            self.assertNotIn(topic, before)
+        self.assertEqual(import_batch(revision, dry_run=True)['status'], 'dry-run')
+        self.assertTrue(Question.objects.get(pk=old.pk).active)
+        self.assertEqual(import_batch(revision)['imported'], 2)
+        self.assertEqual(import_batch(revision, verify_only=True)['status'], 'already')
+        self.assertEqual(import_batch(revision)['status'], 'already')
+        answer.refresh_from_db()
+        self.assertEqual(answer.question_id, old.pk)
+        self.assertEqual(answer.question.payload, old.payload)
+        self.assertFalse(answer.question.active)
+        after = self.client.get(reader).context['practice_links']
+        for topic, result in expected.items():
+            with self.subTest(topic=topic):
+                self.assertFalse(Question.objects.get(source_ref=f'math:{topic}:example').active)
+                self.assertEqual(after[topic], reverse('questionbank-mathbook-practice', args=['4a', topic]))
+                page = self.client.get(after[topic])
+                self.assertContains(page, f'href="{reader}#{topic}"')
+                item, = page.context['questions']
+                self.assertEqual(item['answer'], result)
+                self.assertEqual((item['stem'], item['answer'], item['steps']),
+                                 tuple(examples[topic][key] for key in ('q', 'a', 'steps')))
+
     def test_reading_card_opens_exact_example_and_returns_to_the_same_point(self):
         reader = reverse('mathbook-book', args=['4a'])
         url = reverse('questionbank-mathbook-practice', args=['4a', 'mu2-1'])

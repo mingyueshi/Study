@@ -54,9 +54,6 @@
 .pairs-row-def { margin: 4px 0 0; color: var(--muted, #586b62); font-size: 13px; line-height: 1.7; }
 .pairs-side-note { margin: 12px 0 0; color: var(--muted, #586b62); font-size: 14px; line-height: 1.75; }
 
-/* 朗读按钮：本页样式自足（浅紫药丸，同其他专题页）。 */
-.say-chip { padding: 4px 13px; border: 1.5px solid #ddd3ef; border-radius: 999px; background: #f4edfd; color: #5d5484; font-size: 15px; font-weight: 700; cursor: pointer; transition: border-color .14s ease; }
-.say-chip:hover { border-color: #b9a8e2; }
 
 /* 配对成功横幅：留在棋盘上方，剩余词卡原地继续。 */
 .pairs-banner { margin: 0 0 18px; padding: 16px 20px; border: 1px solid #cfe0c2; border-radius: 16px; background: linear-gradient(120deg, #f2f9ec, #e9f5e0); }

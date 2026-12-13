@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% load static %}{% block title %}语文知识点 · 乐学堂{% endblock %}
-{% block content %}<link rel="stylesheet" href="{% static 'chinesebook/chinesebook-base.css' %}?v=3"><link rel="stylesheet" href="{% static 'figures/figures.css' %}?v=2"><link rel="stylesheet" href="{% static 'chinesebook/chinesebook.css' %}?v=1">
+{% block content %}<link rel="stylesheet" href="{% static 'chinesebook/chinesebook-base.css' %}?v=3"><link rel="stylesheet" href="{% static 'figures/figures.css' %}?v=2"><link rel="stylesheet" href="{% static 'chinesebook/chinesebook.css' %}?v=2">
 <div class="study-page" data-subject="knowledge">
   <div class="study-shell">
     <aside class="sidebar">
@@ -8,7 +8,7 @@
         <summary>切换单元 <span class="nav-current"></span></summary>
         <nav id="chips" aria-label="单元切换"></nav>
       </details>
-      <p class="sidebar-note"><span id="kb-edition">{{ textbook }}</span><br><a href="{% url 'mathbook' %}">🔢 数学教材</a><br>看要点 · 听课文 · 打印复习</p>
+      <p class="sidebar-note"><span id="kb-edition">{{ textbook }}</span><br><a href="{% url 'mathbook' %}">🔢 数学教材</a><br>看要点 · 查字词 · 打印复习</p>
       {% if book == '4a' %}
       <nav class="sidebar-note" aria-label="语文练习">
         <a href="{% url 'classical' %}?curriculum=4a">古文精读馆 →</a><br>
@@ -31,9 +31,8 @@
     </div>
   </div>
 </div>
-<script src="{% static 'speech.js' %}" defer></script>
 <script src="{{ data_src }}" defer></script>
 <script src="{% static 'figures/figures.js' %}?v=2" defer></script>
-<script src="{% static 'chinesebook/knowledge-app.js' %}?v=1" defer></script>
+<script src="{% static 'chinesebook/knowledge-app.js' %}?v=2" defer></script>
 <script src="{% static 'chinesebook/layout.js' %}?v=2" defer></script>
 {% endblock %}

@@ -105,7 +105,6 @@
 
   function showResult(card, firstCorrect, streak) {
     node('[data-quiz-headword]').textContent = card.headword;
-    node('[data-quiz-say]').dataset.say = card.headword + '。' + card.definition;
     const pinyin = node('[data-quiz-pinyin]');
     pinyin.textContent = card.pinyin;
     pinyin.hidden = !card.pinyin;

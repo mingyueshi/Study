@@ -2,7 +2,6 @@
 {% load static %}
 {% block title %}{{ article.title }} · 古文精读馆 · 乐学堂{% endblock %}
 {% block classical_assets %}
-<script src="{% static 'speech.js' %}" defer></script>
 {{ article|json_script:'classical-data' }}
 {% endblock %}
 {% block classical_attributes %}data-classical-reader data-initial-mode="{{ initial_mode }}" data-initial-line="{{ initial_line }}" data-initial-section="{{ initial_section }}"{% endblock %}
@@ -83,32 +82,12 @@
       <section id="read" class="cw-section" aria-labelledby="cw-read-title">
         <div class="cw-section-heading"><div><p class="cw-eyebrow">01 · 先读顺，再读懂</p><h2 id="cw-read-title">一{{ article.unit_label }}一{{ article.unit_label }}，找线索</h2></div><span class="cw-badge">{{ article.sentences|length }} {{ article.unit_label }}</span></div>
         <p>{{ article.background }}</p><p class="cw-editorial">{{ article.editorial_note }}</p>
-        <section class="cw-speech" aria-labelledby="cw-voice-title">
-          <h3 id="cw-voice-title">朗读</h3>
-          <div class="cw-voice-settings" data-js-only hidden>
-            <div class="inline-choice" data-inline-choice>
-              <label>朗读速度<select data-speech-rate>
-                <option value="0.65">慢一点</option><option value="0.85" selected>平常速度</option><option value="1">稍快一点</option>
-              </select></label>
-            </div>
-            <div class="inline-choice" data-inline-choice>
-              <label>每{{ article.unit_label }}次数<select data-speech-repeat>
-                <option value="1">1 遍</option><option value="2">2 遍</option><option value="3">3 遍</option>
-              </select></label>
-            </div>
-            <div class="cw-side-actions">
-              <button class="cw-button cw-primary" type="button" data-speak-all>全文朗读 ♪</button>
-              <button class="cw-button" type="button" data-stop-speech>停止</button>
-            </div>
-          </div>
-          <p class="cw-help" data-speech-status role="status">朗读使用设备语音，难读字以本篇注音为准。</p>
-        </section>
-        <div class="cw-reading-tools" data-js-only hidden><label><input type="checkbox" data-show-breaks> 显示朗读停顿</label><label><input type="checkbox" data-show-referents> 标出指代词</label><button type="button" class="cw-button" data-expand-translations>展开全部译文</button></div>
+        <div class="cw-reading-tools" data-js-only hidden><label><input type="checkbox" data-show-breaks> 显示断句</label><label><input type="checkbox" data-show-referents> 标出指代词</label><button type="button" class="cw-button" data-expand-translations>展开全部译文</button></div>
         <p class="cw-help">点有下划线的词看这里的解释；展开「读懂这一{{ article.unit_label }}」，核对你自己的理解。</p>
         {% for sentence in article.sentences %}
         {% if sentence.section_heading %}{% include 'classical/_section_heading.html' with section=sentence.section_heading %}{% endif %}
         <article class="cw-sentence" id="line-{{ sentence.id }}" data-sentence="{{ sentence.id }}" tabindex="-1">
-          <div class="cw-line-heading"><span class="cw-line-no">{{ forloop.counter|stringformat:'02d' }}</span><button type="button" class="cw-audio cw-button" data-speak="{{ sentence.id }}" data-js-only hidden aria-label="朗读第{{ forloop.counter }}{{ article.unit_label }}">听这一{{ article.unit_label }} ♪</button><a class="cw-line-anchor" href="?line={{ sentence.id }}#line-{{ sentence.id }}" aria-label="第{{ forloop.counter }}{{ article.unit_label }}的固定链接">本{{ article.unit_label }}链接</a></div>
+          <div class="cw-line-heading"><span class="cw-line-no">{{ forloop.counter|stringformat:'02d' }}</span><a class="cw-line-anchor" href="?line={{ sentence.id }}#line-{{ sentence.id }}" aria-label="第{{ forloop.counter }}{{ article.unit_label }}的固定链接">本{{ article.unit_label }}链接</a></div>
           <p class="cw-original">{% for part in sentence.parts %}{% if part.note %}<a class="cw-word{% if part.note.kind == 'referent' %} cw-referent{% endif %}" href="#note-{{ sentence.id }}-{{ part.note.id }}" data-word aria-controls="note-{{ sentence.id }}-{{ part.note.id }}" aria-expanded="false">{{ part.text }}</a>{% else %}{{ part.text }}{% endif %}{% endfor %}</p>
           {% if sentence.reference %}<p class="cw-unit-source"><span>出处：{{ sentence.reference.label }}</span> <a href="{% url 'classical-source' article.id %}?line={{ sentence.id }}">查本机原典 →</a></p>{% endif %}
           {% if collection %}<details class="cw-unit-print"><summary>打印这一{{ article.unit_label }}</summary><div class="cw-print-links"><a href="{% url 'classical-print' article.id %}?view=original&amp;unit={{ sentence.id }}" target="_blank" rel="noopener">本{{ article.unit_label }}原文 ↗</a><a href="{% url 'classical-print' article.id %}?view=study&amp;unit={{ sentence.id }}" target="_blank" rel="noopener">本{{ article.unit_label }}讲解 ↗</a></div></details>{% endif %}
@@ -142,5 +121,5 @@
         <p class="cw-help">正文、解释和练习随项目保存，阅读时无需访问外部网站。</p>
       </section>
       <nav class="cw-next" aria-label="前后篇目">{% if previous %}<a href="{% url 'classical-detail' previous.id %}">← {{ previous.title }}</a>{% endif %}<a href="{{ directory_url }}">返回{{ directory_label }}</a>{% if following %}<a href="{% url 'classical-detail' following.id %}">{{ following.title }} →</a>{% endif %}</nav>
-  <noscript><p class="cw-editorial">当前未启用脚本，仍可阅读原文、展开讲解、查看练习答案与打开打印页。朗读、遮挡背诵和即时判题需要启用脚本。</p></noscript>
+  <noscript><p class="cw-editorial">当前未启用脚本，仍可阅读原文、展开讲解、查看练习答案与打开打印页。遮挡背诵和即时判题需要启用脚本。</p></noscript>
 {% endblock %}

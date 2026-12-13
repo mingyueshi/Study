@@ -98,6 +98,7 @@ class Redemption(models.Model):
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, verbose_name='玩家',
                              on_delete=models.CASCADE, related_name='redemptions')
+    request_id = models.UUIDField('兑换请求标识', unique=True, null=True, editable=False)
     item = models.ForeignKey(RewardItem, verbose_name='奖励项', on_delete=models.PROTECT,
                              related_name='redemptions')
     item_name = models.CharField('奖励名称快照', max_length=50)

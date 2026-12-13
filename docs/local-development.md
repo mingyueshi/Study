@@ -8,7 +8,7 @@
 python3.12 bootstrap.py --serve
 ```
 
-脚本按 `requirements.txt` 准备虚拟环境，校验基础包，迁移空库，离线恢复基础内容与资料文件，导入 5 个题库批次（296 道可练题），建立必要权限组并预建飞花令索引。内容恢复不访问网络，不需要 Node、历史 `output/` 或人工逐个启用词库；首次安装 Python 依赖可能联网。已有依赖可加 `--skip-install`。只有完整校验成功才启动服务，不会在只准备了半份内容时显示“就绪”。
+脚本按 `requirements.txt` 准备虚拟环境，校验基础包，迁移空库，离线恢复基础内容与资料文件，导入 6 个题库批次（296 道可练题），建立必要权限组并预建飞花令索引。内容恢复不访问网络，不需要 Node、历史 `output/` 或人工逐个启用词库；首次安装 Python 依赖可能联网。已有依赖可加 `--skip-install`。只有完整校验成功才启动服务，不会在只准备了半份内容时显示“就绪”。
 
 默认数据库为 `db.sqlite3`。不创建默认账号或密码；管理账号需运行 `.venv/bin/python manage.py createsuperuser`。后台登录与普通学习登录分开，学习账号由管理员创建。
 
@@ -141,6 +141,14 @@ python3.12 bootstrap.py --skip-install --refresh-data
 .venv/bin/python manage.py check
 .venv/bin/python manage.py makemigrations --check --dry-run
 make test-frontend
+```
+
+在已恢复课程和诗词资料的本地服务上，设置 `PLAYWRIGHT_MODULE` 指向本机 Playwright 模块（已在模块搜索路径时可省略）。同时检查桌面竖屏下的目录、翻页按钮和地图标注。
+
+```sh
+node scripts/test_sidebar_layout_browser.cjs http://127.0.0.1:8012 chromium
+node scripts/test_portrait_learning_browser.cjs http://127.0.0.1:8012 chromium
+node scripts/test_portrait_learning_browser.cjs http://127.0.0.1:8012 webkit
 ```
 
 Node 仅供可选前端测试／历史教材导出，完整初始化不依赖它。SQLite 跳过 PostgreSQL 专用并发用例，不能据此声称生产并发通过。浏览器／设备语音和实际页面验收独立于这些检查。

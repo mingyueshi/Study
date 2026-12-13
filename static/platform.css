@@ -398,6 +398,11 @@ textarea { resize: vertical; line-height: 1.9; }
   box-shadow: 0 0 0 1px var(--line), 0 3px 12px #233e3726;
 }
 .site-scroll-tools[hidden] { display: none; }
+/* 给翻页按钮和焦点轮廓留出独立边距，避免覆盖右侧目录。 */
+@media screen and (min-width: 760px) {
+  :root { --gutter: max(clamp(58px, 3vw, 80px), calc(58px + env(safe-area-inset-right, 0px))); }
+  .site-scroll-tools { right: calc(7px + env(safe-area-inset-right, 0px)); }
+}
 .site-scroll-tools button {
   display: grid;
   place-items: center;

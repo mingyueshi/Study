@@ -34,7 +34,8 @@ def _shop_url(category='', *, anchor=False):
 
 
 def _shop_context(user, balance, category=''):
-    rows = [{'item': item, 'can_redeem': user.is_authenticated and balance >= item.cost}
+    rows = [{'item': item, 'can_redeem': user.is_authenticated and balance >= item.cost,
+             'confirmation': services.redemption_confirmation(user, item) if user.is_authenticated else ''}
             for item in RewardItem.objects.filter(is_active=True)]
     grouped = {code: [] for code in (*CATEGORY_CODES, 'other')}
     for row in rows:
@@ -147,9 +148,12 @@ def redeem_view(request):
         messages.error(request, '没有选中要兑换的奖励。')
         return redirect(destination)
     try:
-        redemption = services.redeem(request.user, item_id)
+        redemption = services.redeem(request.user, item_id, request.POST.get('confirmation', ''))
     except services.RedemptionError as error:
         messages.error(request, str(error))
     else:
-        messages.success(request, f'兑换成功！「{redemption.item_name}」已提交，请告诉家长来核销。')
+        if redemption.status == Redemption.Status.PENDING:
+            messages.success(request, f'兑换成功！「{redemption.item_name}」已提交，请告诉家长来核销。')
+        else:
+            messages.info(request, f'这笔「{redemption.item_name}」兑换{redemption.get_status_display()}。')
     return redirect(destination)

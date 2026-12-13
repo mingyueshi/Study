@@ -1,9 +1,10 @@
-/* 诗词地图：左目录（加宽）右地图 + 地点面板；青绿山水色系，可打印。 */
+/* 诗词地图：地点目录、地图与诗文；青绿山水色系，可打印。 */
 .map-shell { display: grid; grid-template-columns: clamp(300px, 26vw, 360px) minmax(0, 1fr); gap: 24px; align-items: start; }
 .map-side { position: sticky; top: 24px; max-height: calc(100dvh - 48px); display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid var(--line, #dce6d9); border-radius: 20px; background: var(--white, #fff); overflow: hidden; }
 .map-search input { width: 100%; min-height: 44px; border: 1.5px solid #cdd9c4; border-radius: 12px; padding: 8px 12px; font-size: 16px; }
 .map-search input:focus { border-color: var(--green, #22634c); }
 .map-provinces { display: flex; flex-wrap: wrap; gap: 6px; }
+.map-provinces[hidden], .china-map .map-dots[hidden] { display: none; }
 .map-provinces .chip { min-height: 32px; padding: 4px 11px; border: 1px solid #d8e2cd; border-radius: 10px; background: #f7faf3; color: #3d4750; font-size: 14px; cursor: pointer; }
 .map-provinces .chip:hover { border-color: var(--green, #22634c); }
 .map-provinces .chip.on { border-color: var(--green, #22634c); background: var(--green, #22634c); color: #fff; font-weight: 700; }
@@ -18,19 +19,31 @@
 .place-row[aria-current="page"] .place-count { color: var(--green, #22634c); font-weight: 800; }
 .place-row.hidden { display: none; }
 
-/* 右侧合并为一列：地图在上，地点面板接在下方。 */
+/* 正文保持一列：地图在上，地点面板接在下方。 */
 .map-board { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
 .china-wrap { padding: 14px; border: 1px solid var(--line, #dce6d9); border-radius: 20px; background: #f4f8f0; }
 .china-map { display: block; width: 100%; height: auto; }
 .china-map .map-province { fill: #e7efe2; stroke: #ffffff; stroke-width: .8; }
 .china-map .map-dotted { fill: none; stroke: #7a94c4; stroke-width: 1.4; stroke-dasharray: 5 3; }
-.map-marker circle { fill: #ffffff; stroke: #4f7d5c; stroke-width: 2; }
-.map-marker.on circle { fill: var(--green, #22634c); stroke: #234b38; }
-.map-marker .marker-emoji { font-size: 11px; text-anchor: middle; }
-.map-marker .marker-label { font-size: 11px; font-weight: 700; fill: #33404d; text-anchor: middle; paint-order: stroke; stroke: #f4f8f0; stroke-width: 3px; }
-.map-marker.on .marker-label { fill: #1d3a2a; font-weight: 900; }
-.map-marker:hover circle { fill: #dcebda; }
-.map-marker.dimmed { opacity: .18; pointer-events: none; }
+.map-canvas { position: relative; }
+.map-marker {
+  position: absolute; transform: translate(-50%, -50%); width: 34px; height: 34px;
+  display: grid; place-items: center; padding: 0; border-radius: 50%;
+  background: var(--white); color: var(--green-dark); border: 2px solid var(--green);
+  font-weight: 750; font-size: 17px; line-height: 1;
+}
+.map-marker.on, .map-marker:hover, .map-marker:focus-visible { background: var(--green); color: var(--white); }
+.map-marker.on { outline: 3px solid var(--orange); outline-offset: 1px; }
+.marker-label {
+  pointer-events: none; position: absolute; bottom: calc(100% + 4px); white-space: nowrap;
+  color: var(--ink); font-size: calc(15px * var(--reading-scale, 1)); line-height: 1.3;
+  text-shadow: 0 0 3px var(--white), 0 0 5px var(--white);
+}
+.map-choices { width: min(380px, 92vw); max-height: 80dvh; padding: 18px; background: var(--white); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; }
+.map-choices::backdrop { background: #17352f66; }
+.map-choices form { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.map-choices h2 { margin: 0; font-size: 21px; }
+.map-choices .place-row { min-height: 56px; }
 
 .place-panel { padding: 22px; border: 1px solid var(--line, #dce6d9); border-radius: 20px; background: var(--white, #fff); }
 .place-head h2 { margin: 0; font-size: 27px; }
@@ -53,18 +66,17 @@
 .poem-row-main b { font-size: 17px; }
 .poem-row-main .poem-quote { margin-top: 4px; font-size: 16px; }
 .poem-row-actions { display: flex; flex-direction: column; gap: 6px; }
-.say-chip { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #cfe0c2; border-radius: 11px; background: #fff; font-size: 17px; }
-.say-chip:hover { background: #eef6e6; }
-.say-chip.link { text-decoration: none; color: var(--green, #22634c); font-weight: 800; }
+.poem-link { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #cfe0c2; border-radius: 11px; background: #fff; font-size: 17px; text-decoration: none; color: var(--green, #22634c); font-weight: 800; }
+.poem-link:hover { background: #eef6e6; }
 .map-source { margin: 16px 0 0; color: var(--muted, #586b62); font-size: 13px; line-height: 1.7; }
 
 @media (max-width: 980px) {
   .map-shell { grid-template-columns: minmax(0, 1fr); }
   .map-side { position: static; max-height: none; }
-  .map-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 300px; }
+  .map-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); max-height: 300px; }
 }
 @media print {
-  .map-side, .poem-actions, .say-chip, .back, .map-search { display: none !important; }
+  .map-side, .poem-actions, .poem-link, .back, .map-search { display: none !important; }
   .map-shell, .map-board { display: block; }
   .place-panel { break-inside: avoid; }
 }

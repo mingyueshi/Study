@@ -14,11 +14,15 @@
   <aside class="qb-side study-reading-sidebar" aria-label="挑战设置和专题导航">
     <details class="study-reading-group" open>
       <summary>挑战设置</summary>
+      {% if total %}
       <form class="qb-challenge-picker" action="{{ practice_url }}" method="get">
       <label>专攻题型<select name="tag"><option value="">全部题型 · 混合挑战</option>{% for item in tags %}<option value="{{ item.tag }}">{{ item.tag }} · {{ item.count }} 题</option>{% endfor %}</select></label>
       <div class="inline-choice" data-inline-choice><label>每组题数<select name="count"><option value="5">5 题</option><option value="10" selected>10 题</option><option value="20">20 题</option></select></label></div>
       <button class="button" type="submit">开始挑战 →</button>
       </form>
+      {% else %}
+      <p>题目准备中</p>
+      {% endif %}
     </details>
     <details class="study-reading-group">
       <summary>相关专题</summary>

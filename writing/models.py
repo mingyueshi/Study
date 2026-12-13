@@ -43,3 +43,10 @@ class WritingDraft(models.Model):
             raise ValidationError({'content': '正文不超过 20000 字。'})
         if self.title and len(self.title) > 120:
             raise ValidationError({'title': '标题不超过 120 字。'})
+
+
+class DraftCreation(models.Model):
+    """首次保存的回执。删稿后只留随机标识，避免迟到的重试重建作文或重复发分。"""
+
+    request_id = models.UUIDField(primary_key=True, editable=False)
+    draft = models.OneToOneField(WritingDraft, null=True, on_delete=models.SET_NULL, related_name='+')

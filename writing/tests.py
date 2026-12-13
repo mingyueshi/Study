@@ -1,9 +1,11 @@
+from uuid import uuid4
+
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.test import SimpleTestCase, TestCase
 
 from .catalog import load_curriculum, validate
-from .models import WritingDraft
+from .models import DraftCreation, WritingDraft
 from .services import MAX_CONTENT, DraftConflict, owner_filter, save_draft
 
 
@@ -57,7 +59,8 @@ class DraftApiTests(TestCase):
     """草稿双轨 API：游客会话、登录账号、revision 并发、隔离与上限。"""
 
     def create_draft(self, client, **overrides):
-        payload = {'title': '我的自画像', 'content': '镜子里站着一个瘦瘦的男孩。', 'topic_title': '我的自画像'}
+        payload = {'request_id': str(uuid4()), 'title': '我的自画像',
+                   'content': '镜子里站着一个瘦瘦的男孩。', 'topic_title': '我的自画像'}
         payload.update(overrides)
         return client.post('/writing/api/drafts/', payload, content_type='application/json')
 
@@ -80,7 +83,8 @@ class DraftApiTests(TestCase):
         self.assertEqual(updated.status_code, 200)
         self.assertEqual(updated.json()['revision'], 2)
 
-        deleted = self.client.delete(f"/writing/api/drafts/{draft['id']}/")
+        deleted = self.client.delete(f"/writing/api/drafts/{draft['id']}/", {'revision': 2},
+                                     content_type='application/json')
         self.assertEqual(deleted.status_code, 200)
         self.assertEqual(self.client.get('/writing/api/drafts/').json()['drafts'], [])
 
@@ -90,6 +94,53 @@ class DraftApiTests(TestCase):
                                       {'title': 'x', 'content': 'y', 'revision': 0},
                                       content_type='application/json')
         self.assertEqual(conflict.status_code, 409)
+
+    def test_deleting_requires_the_version_that_was_confirmed(self):
+        draft = self.create_draft(self.client).json()
+        url = f"/writing/api/drafts/{draft['id']}/"
+        revised = self.client.patch(url, {'title': '新标题', 'content': '新正文', 'revision': 1},
+                                    content_type='application/json')
+        for data, status in (({}, 400), ({'revision': True}, 400), ({'revision': 1}, 409)):
+            response = self.client.delete(url, data, content_type='application/json')
+            self.assertEqual(response.status_code, status)
+        self.assertEqual(self.client.get(url).json(), revised.json())
+        self.assertEqual(self.client.delete(url, {'revision': 2}, content_type='application/json').status_code, 200)
+
+    def test_create_retry_once_and_new_creation_still_earns_points(self):
+        from incentives.models import PointEvent
+
+        user = get_user_model().objects.create_user(username='retry-writer')
+        self.client.force_login(user)
+        key = str(uuid4())
+        original = self.create_draft(self.client, request_id=key).json()
+        retry = self.create_draft(self.client, request_id=key).json()
+        self.assertEqual(retry['id'], original['id'])
+        self.assertNotIn('rewards', retry)
+        self.assertEqual(self.create_draft(self.client, request_id=key, content='不同的正文').status_code, 409)
+        self.assertEqual(WritingDraft.objects.count(), 1)
+        self.assertEqual(PointEvent.objects.get(code='writing_draft').points, 8)
+        self.assertNotEqual(self.create_draft(self.client).json()['id'], original['id'])
+        self.assertEqual(PointEvent.objects.filter(code='writing_draft').count(), 2)
+
+    def test_guest_retry_cannot_cross_owners_overwrite_or_restore_a_deleted_draft(self):
+        key = str(uuid4())
+        original = self.create_draft(self.client, request_id=key).json()
+        self.assertEqual(self.create_draft(self.client, request_id=key).json(), original)
+        self.assertEqual(self.create_draft(self.client_class(), request_id=key).status_code, 409)
+        url = f"/writing/api/drafts/{original['id']}/"
+        updated = self.client.patch(url, {'title': '改稿', 'content': '改好了', 'revision': 1},
+                                    content_type='application/json')
+        self.assertEqual(self.create_draft(self.client, request_id=key).status_code, 409)
+        self.assertEqual(self.client.get(url).json(), updated.json())
+        self.client.delete(url, {'revision': 2}, content_type='application/json')
+        self.assertEqual(self.create_draft(self.client, request_id=key).status_code, 409)
+        self.assertFalse(WritingDraft.objects.exists())
+        self.assertIsNone(DraftCreation.objects.get().draft_id)
+
+    def test_invalid_creation_key_rejected(self):
+        for key in (None, '', 'invalid', 12):
+            self.assertEqual(self.create_draft(self.client, request_id=key).status_code, 400)
+        self.assertFalse(WritingDraft.objects.exists())
 
     def test_oversized_content_rejected(self):
         response = self.create_draft(self.client, content='字' * (MAX_CONTENT + 1))
@@ -173,7 +224,7 @@ class DraftApiTests(TestCase):
         request = RequestFactory().post('/writing/api/drafts/')
         request.user = user
         request.session = {}
-        first = save_draft(request, {'title': 't', 'content': 'c', 'revision': 0})
+        first = save_draft(request, {'title': 't', 'content': 'c', 'request_id': uuid4()})
         with self.assertRaises(DraftConflict):
             save_draft(request, {'title': 't', 'content': 'c2', 'revision': 0}, draft=first)
 

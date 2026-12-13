@@ -26,7 +26,7 @@ test('本机旧记录与越界作答被过滤，讲述自查不能变成选择�
   for (const value of [false, true, '1', -1, NaN, Infinity, null]) assert.deepEqual(cleanProgress({answers: {q1: value}}, article).answers, {});
 });
 
-test('分段朗读与背诵只取连续原句，附诗独立且不修改全篇作答', () => {
+test('分段背诵与练习只取连续原句，附诗独立且不修改全篇作答', () => {
   const article = require('../content_sources/classical/tengwanggexu.json');
   const before = JSON.stringify(article);
   const chosen = sectionSentences(article, 'p3');

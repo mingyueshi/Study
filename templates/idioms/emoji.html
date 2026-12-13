@@ -1,6 +1,6 @@
 {% extends 'idioms/layout.html' %}{% load static %}{% block title %}成语表情猜猜看 · 乐学堂{% endblock %}
 {% block idiom_crumb %}{% endblock %}
-{% block idiom_content %}<link rel="stylesheet" href="{% static 'idioms/emoji.css' %}?v=5"><script src="{% static 'idioms/emoji.js' %}" defer></script>
+{% block idiom_content %}<link rel="stylesheet" href="{% static 'idioms/emoji.css' %}?v=5"><script src="{% static 'idioms/emoji.js' %}?v=3" defer></script>
 {{ state|json_script:'emoji-state' }}
 <header class="eq-hero">
   <div class="eq-hero-copy">

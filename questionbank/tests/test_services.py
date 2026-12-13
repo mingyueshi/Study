@@ -1,5 +1,6 @@
 """服务层：抽题、内嵌题目形状、错题本口径、判分落库与统计。"""
 from django.test import TestCase
+from django.urls import reverse
 
 from questionbank import services, types
 from questionbank.models import AnswerRecord, Question
@@ -23,6 +24,37 @@ def seed_questions():
 
 
 class PickTests(TestCase):
+    def test_chinese_deduplicates_within_scope_and_keeps_both_sources_available(self):
+        _, _, lesson = seed_questions()
+        alternate = make_question(area='chinese', stem=lesson.stem, payload=CHOICE,
+                                  source_key='primary-chinese', source_ref='chinese:polyphonic:号',
+                                  tags=['多音字'])
+        alternate.save()
+        other = make_question(area='chinese', stem='「号召」中的「号」怎么读？', payload=CHOICE,
+                              source_key='primary-chinese', source_ref='chinese:u2:poly:号')
+        other.save()
+        for filters in ({'area': 'chinese'}, {}, {'ids': [lesson.pk, alternate.pk, other.pk]}):
+            group = services.pick_questions(**filters)
+            stems = [q.stem for q in group if q.area == 'chinese']
+            self.assertCountEqual(stems, [lesson.stem, other.stem])
+        self.assertEqual(services.pick_questions(ids=[alternate.pk]), [alternate])
+        self.assertEqual(services.pick_questions(tag='多音字'), [alternate])
+
+    def test_empty_areas_do_not_offer_unavailable_practice(self):
+        home = self.client.get(reverse('questionbank'))
+        self.assertContains(home, '题目准备中', count=4)
+        self.assertNotContains(home, '开始练习')
+        self.assertNotContains(home, '开始挑战')
+        olympiad = self.client.get(reverse('questionbank-olympiad'))
+        self.assertContains(olympiad, '题目准备中')
+        self.assertNotContains(olympiad, '开始挑战')
+        seed_questions()
+        home = self.client.get(reverse('questionbank'))
+        self.assertContains(home, '题目准备中', count=2)
+        self.assertContains(home, '开始练习', count=2)
+        seed_olympiad()
+        self.assertContains(self.client.get(reverse('questionbank-olympiad')), '开始挑战')
+
     def test_pick_filters_area_and_active(self):
         math_choice, math_self, chinese = seed_questions()
         chinese.active = False

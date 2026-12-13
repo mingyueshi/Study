@@ -2,9 +2,9 @@
 {% block title %}场景成语 · 乐学堂{% endblock %}
 {% block idiom_assets %}
 <link rel="stylesheet" href="{% static 'english-study.css' %}?v=12">
-<link rel="stylesheet" href="{% static 'idioms/scene-study.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'idioms/scene-study.css' %}?v=3">
 <script src="{% static 'english-study.js' %}?v=4" defer></script>
-<script src="{% static 'reading-focus.js' %}?v=1" defer></script>
+<script src="{% static 'reading-focus.js' %}?v=2" defer></script>
 {% endblock %}
 {% block idiom_content %}
 <div class="study-skin idiom-learning">
@@ -30,11 +30,7 @@
 </header>
 <div class="idiom-workspace english-library-layout" id="idiom-layout" data-reading-layout data-sidebar-side="right">
   <aside class="english-sidebar" aria-label="成语学习侧栏">
-    {% include 'includes/tts_player.html' with player_mode='idiom' reading_layout_id='idiom-layout' %}
-    <details class="tts-details textbook-settings" id="reading-sidebar-settings">
-      <summary>朗读设置</summary>
-      {% include 'includes/tts_controls.html' with language='zh' sequence_settings=True sequence_status_in_player=True %}
-    </details>
+    {% include 'includes/reading_sidebar_header.html' with reading_layout_id='idiom-layout' %}
     <div class="english-sidebar-body" id="reading-sidebar-directory">
       <nav id="idiom-scenes" class="idiom-scene-nav" aria-label="切换成语场景">
         <div class="idiom-nav-title"><h2>切换场景</h2><span>{{ scene_count }} 个</span></div>
@@ -85,11 +81,11 @@
     </header>
     <div class="idiom-card-toolbar">
       <p><strong>本组成语</strong></p>
-      <p class="idiom-meta">本组可读 {{ available_count }} / {{ cards|length }} 个成语</p>
+      <p class="idiom-meta">{% if available_count %}本组可读 {{ available_count }} / {{ cards|length }} 个成语{% else %}本组词卡待核对，先换一个场景试试吧。{% endif %}</p>
     </div>
     <div class="idiom-cards" id="idiom-cards">
       {% for card in cards %}
-      <article class="idiom-reader" id="word-{{ card.id }}"{% if card.reading %} data-say-seq="{{ card.headword }}" data-say-example="{{ card.example }}"{% endif %}>
+      <article class="idiom-reader" id="word-{{ card.id }}"{% if card.reading %} data-reading-card{% endif %}>
         {% with reading=card.reading %}
         <header class="idiom-card-heading">
           <span class="idiom-seal" aria-hidden="true">{{ card.headword|first }}</span>
@@ -98,12 +94,11 @@
             <h3>{% if reading %}<button class="reading-select" type="button" data-reading-select aria-pressed="false" aria-label="选中成语 {{ card.headword }}">{{ card.headword }}</button>{% else %}{{ card.headword }}{% endif %}</h3>
             {% include 'idioms/pinyin.html' %}
           </div>
-          {% if reading %}<button type="button" class="say-chip" data-say="{{ card.headword }}" aria-label="朗读 {{ card.headword }}">🔊</button>{% endif %}
         </header>
         <div class="idiom-card-body">
         {% if reading %}
           <dl class="idiom-practice">
-            <div><dt>场景例句 <button type="button" class="say-chip idiom-example-say" data-reading-target=".idiom-example-select" data-say="{{ card.example }}" aria-label="朗读{{ card.headword }}的场景例句">🔊</button></dt><dd class="idiom-scene-example"><button class="reading-select idiom-example-select" type="button" data-reading-select data-reading-detail aria-pressed="false" aria-label="选中{{ card.headword }}的场景例句">{{ card.example }}</button></dd></div>
+            <div><dt>场景例句</dt><dd class="idiom-scene-example"><button class="reading-select idiom-example-select" type="button" data-reading-select data-reading-detail aria-pressed="false" aria-label="选中{{ card.headword }}的场景例句">{{ card.example }}</button></dd></div>
             <div><dt>用法提示</dt><dd>{{ card.note }}</dd></div>
           </dl>
           <dl class="idiom-definition">{% include 'idioms/gloss.html' %}</dl>

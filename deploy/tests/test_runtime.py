@@ -244,6 +244,16 @@ class RuntimeTests(unittest.TestCase):
             with self.subTest(image_digest=image_digest), patch.object(runtime, 'digest', return_value=image_digest):
                 self.assertEqual(runtime.preflight(allow_baseline_upgrade=True), old_state)
 
+    def test_study_records_upgrade_preserves_all_previous_baselines(self):
+        state = runtime.read_state()
+        with patch.object(runtime, 'digest', return_value=runtime.STUDY_RECORDS_BASELINE):
+            for source in (runtime.INITIAL_BASELINE, runtime.REWARD_CATEGORY_BASELINE,
+                           runtime.ENGLISH_WORD_MARKS_BASELINE, runtime.HERITAGE_ANSWERS_BASELINE):
+                with self.subTest(source=source):
+                    old = {**state, 'baseline_digest': source}
+                    runtime.save_state(self.current, old)
+                    self.assertEqual(runtime.preflight(allow_baseline_upgrade=True), old)
+
     def test_known_baseline_upgrade_requires_full_update_and_preserves_data(self):
         old_state, image_digest = self.use_legacy_baseline()
         with self.assertRaisesRegex(RuntimeError, 'make update'):

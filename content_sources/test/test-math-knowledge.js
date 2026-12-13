@@ -58,11 +58,24 @@ MKB.units.forEach((u, i) => {
     check(isStr(p.life), t + ' 缺少「生活中的数学」情境（life）');
     check(Array.isArray(p.items) && p.items.length >= 2 && p.items.every(isStr), t + ' 知识要点至少 2 条');
     check(p.example && isStr(p.example.q) && isStr(p.example.a) && isStr(p.example.steps), t + ' 例题不完整（q/a/steps）');
+    if (p.example?.revision !== undefined) {
+      check(Number.isInteger(p.example.revision) && p.example.revision >= 2, t + ' 修订号应是从 2 开始的整数');
+    }
     if (p.mistakes) check(p.mistakes.every(isStr), t + ' 易错提醒应为字符串');
     if (p.recall) check(isStr(p.recall), t + ' 口诀应为字符串');
   });
 });
 check(seenPoints.size === 43, '全册应为 43 个知识点，实际 ' + seenPoints.size);
+
+const points = new Map(MKB.units.flatMap(unit => unit.points.map(point => [point.id, point])));
+const writing = points.get('mu1-4');
+const digits = String(1003 * 10000 + 40);
+check(writing.example.a === digits && writing.example.steps.includes(digits)
+  && MFIGS.figHTML(writing.fig).includes('>' + digits + '</text>'), '万级 1003 与个级 0040 的例题和图示要一致');
+const rolling = points.get('mu6-3');
+check(rolling.example.a.includes('后面朝上') && rolling.example.steps.includes('前面朝下')
+  && rolling.recall.includes('后面朝上') && rolling.recall.includes('右面朝上'), '正方体翻滚方向与例题、口诀不一致');
+check(MFIGS.figHTML(rolling.fig).includes('原来的后面朝上'), '图示应说清翻滚后哪个面朝上');
 
 /* ---------- 公式与易错 ---------- */
 console.log('— 公式法则与易错诊所 —');

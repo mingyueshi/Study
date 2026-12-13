@@ -50,7 +50,7 @@
     .filter((p) => S.provLabel.has(p.id) && !PROV_LABEL_SKIP[p.id] && S.provLabel.get(p.id)[2] >= PROV_LABEL_SKIP_AREA)
     .map((p) => {
       const at = PROV_LABEL_AT[p.id] || S.provLabel.get(p.id);
-      return `<text class="gm-prov-label" x="${S.MX(at[0]).toFixed(1)}" y="${S.MY(at[1]).toFixed(1)}" text-anchor="middle">${esc(S.displayName(p.name))}</text>`;
+      return `<text class="gm-prov-label" data-code="${p.adcode}" x="${S.MX(at[0]).toFixed(1)}" y="${S.MY(at[1]).toFixed(1)}" text-anchor="middle">${esc(S.displayName(p.name))}</text>`;
     }).join('');
 
   const stepShade = () => {
@@ -136,7 +136,8 @@
   const neutral = (fill) => S.provincePathsSVG(() => fill);
   const colored = () => S.provincePathsSVG((p) => regionColor[p.region] || '#d9d2b8', { interactive: true });
 
-  svg.setAttribute('viewBox', `0 0 ${S.W} ${S.H.toFixed(0)}`);
+  // 经度标注位于底图南边界外，为大字号留出完整一行。
+  svg.setAttribute('viewBox', `0 0 ${S.W} ${Math.ceil(S.H) + 66}`);
   svg.innerHTML =
     S.clipDefs() + S.mapPrelude() +
     `<g data-g="province">${colored()}${provLabels()}${capitalSVG()}</g>` +
@@ -148,6 +149,46 @@
   const badge = (text, color) => `<span class="gm-badge" style="--badge:${esc(color)}">${esc(text)}</span>`;
   const row = (label, value) => `<div class="gm-row"><span class="gm-row-label">${esc(label)}</span><span class="gm-row-value">${esc(value)}</span></div>`;
   const cultureByCode = new Map(window.GM_PROVINCE_CULTURE.provinces.map(item => [item.adcode, item]));
+
+  // 用屏幕像素确定字号。相邻标注排不下全称时采用省域档案里的简称。
+  svg.querySelectorAll('.gm-grid-label[text-anchor="middle"]').forEach(label => label.setAttribute('y', S.H + 45));
+  svg.querySelector('.gm-inset-title')?.setAttribute('dy', '-1.1em');
+  const names = [...svg.querySelectorAll('.gm-prov-label')].map(node => ({
+    node, name: node.textContent, short: cultureByCode.get(node.dataset.code)?.shortNames[0],
+    x: Number(node.getAttribute('x')), y: Number(node.getAttribute('y')),
+  }));
+  let lastSize = 0;
+  function fitLabels() {
+    const scale = svg.getScreenCTM()?.a;
+    if (!scale) return;
+    const reading = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--reading-scale')) || 1;
+    const size = Math.max(10.5, 15 * reading / scale);
+    if (size === lastSize) return;
+    lastSize = size;
+    svg.style.setProperty('--province-size', size + 'px');
+    // 在放大的标注和北京星标之间留出空隙。
+    for (const name of svg.querySelectorAll('.gm-cap-label')) {
+      name.setAttribute('dy', -24 - size * .6);
+      name.textContent = size > 22 ? '北京' : '首都北京';
+    }
+    const capital = svg.querySelector('.gm-cap-label');
+    const placed = capital ? [{
+      x: Number(capital.getAttribute('x')), y: Number(capital.getAttribute('y')) - 24 - size * .6,
+      width: capital.textContent.length * size,
+    }] : [];
+    if (capital) placed.push({x: placed[0].x, y: Number(capital.getAttribute('y')) - 24, width: 16});
+    for (const label of names) {
+      const text = [label.name, label.short].find(value => value && !placed.some(other =>
+        Math.abs(label.y - other.y) < size * 1.1 &&
+        Math.abs(label.x - other.x) < (value.length * size + other.width) / 2 + size * .15));
+      label.node.textContent = text || '';
+      if (text) placed.push({x: label.x, y: label.y, width: text.length * size});
+    }
+  }
+  new ResizeObserver(fitLabels).observe(svg);
+  const labelObserver = new MutationObserver(fitLabels);
+  labelObserver.observe(svg, {attributes: true, attributeFilter: ['viewBox']});
+  labelObserver.observe(document.documentElement, {attributes: true, attributeFilter: ['data-reading-size']});
 
   function openCard(id) {
     const kind = id === 'capital' ? id : id[0];

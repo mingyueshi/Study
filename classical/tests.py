@@ -221,7 +221,9 @@ class ClassicalPageTests(SimpleTestCase):
         url = reverse('classical-detail', args=['tengwanggexu'])
         response = self.client.get(url, {'section': 'p3', 'mode': 'recite'})
         self.assertEqual(response.context['initial_section'], 'p3')
-        self.assertContains(response, 'data-speak-section="p3"')
+        self.assertNotContains(response, 'data-speak')
+        self.assertContains(response, '?section=p3&amp;mode=recite#recite')
+        self.assertContains(response, '?section=p3&amp;mode=practice#practice')
         self.assertContains(response, 'id="section-poem"')
         self.assertEqual(len(response.context['article']['sentences']), 71)
         self.assertEqual(len(response.context['article']['questions']), 24)
@@ -332,10 +334,15 @@ class ClassicalPageTests(SimpleTestCase):
                 self.assertIn('role="search"', sidebar)
                 self.assertIn('id="cw-contents"', sidebar)
                 self.assertIn('古文专题导航', sidebar)
-                self.assertNotIn('data-speak-all', sidebar)
+                self.assertNotContains(response, 'speech.js')
+                self.assertNotContains(response, 'data-speak')
+                self.assertNotContains(response, 'data-speech')
+                self.assertNotContains(response, '听读 · 遮挡背诵')
                 if route == 'classical-detail':
                     self.assertIn('aria-current="page"', sidebar)
-                    self.assertContains(response, 'data-speak-all')
+                    self.assertContains(response, 'data-show-breaks')
+                    self.assertContains(response, 'data-expand-translations')
+                    self.assertContains(response, 'data-reveal')
                     self.assertContains(response, 'id="line-s11"')
 
     def test_index_and_article_search_link_directly_to_matching_units(self):

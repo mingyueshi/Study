@@ -20,6 +20,8 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_POST, require_safe
 
+from learning.topic_attempts import new_attempt, parse_attempt, record_attempt
+
 DATA_PATH = Path(__file__).resolve().parent / "plural_data" / "plurals.json"
 TIERS = ('core', 'extended')
 
@@ -153,6 +155,7 @@ def page(request):
         "groups": group_rows,
         "total": len(items),
         "round": practice_round(rng),
+        **new_attempt(request),
         "next_href": "?q_seed=" + secrets.token_hex(4) + "#practice",
     })
 
@@ -164,26 +167,14 @@ def report(request):
     from .models import PluralAnswer
     from .records import owner_filter
 
-    if request.content_type != "application/json" or len(request.body) > 2000:
-        return JsonResponse({"error": "请求格式不正确。"}, status=400)
-    try:
-        data = json.loads(request.body)
-    except (ValueError, UnicodeError, RecursionError):
-        return JsonResponse({"error": "请求格式不正确。"}, status=400)
-    singular, chosen, answer = (data.get(key) for key in ("singular", "chosen", "answer"))
-    if not isinstance(data, dict) or not all(isinstance(value, str) for value in (singular, chosen, answer)):
-        return JsonResponse({"error": "请求格式不正确。"}, status=400)
-    pool_options = {item["singular"]: set(item["options"]) for item in practice_items()}
-    if singular not in practice_pool() or chosen not in pool_options[singular] \
-            or answer not in pool_options[singular]:
+    data = parse_attempt(request, "singular", "answer")
+    if data is None:
+        return JsonResponse({"error": "请求格式不正确，请刷新页面后再试。"}, status=400)
+    singular, chosen = data["singular"], data["chosen"]
+    item = next((row for row in practice_items() if row["singular"] == singular), None)
+    if not item or chosen not in item["options"] or data["answer"] != item["plural"]:
         return JsonResponse({"error": "这道题不在练习范围，请刷新页面后再试。"}, status=400)
-    answer = PluralAnswer.objects.create(
-        singular=singular, chosen=chosen[:40], answer=answer,
-        correct=chosen == answer, **owner_filter(request),
+    return record_attempt(
+        request, PluralAnswer, owner_filter, data["attempt_id"], "plural_correct",
+        singular=singular, chosen=chosen, answer=item["plural"], correct=chosen == item["plural"],
     )
-    if request.user.is_authenticated and answer.correct:
-        from incentives.services import record_event
-        record_event(request.user, "plural_correct", request=request)
-    from incentives.services import take_awards
-    rewards = take_awards(request)
-    return JsonResponse({"ok": True} | ({"rewards": rewards} if rewards else {}))

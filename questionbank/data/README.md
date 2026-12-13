@@ -2,7 +2,7 @@
 
 `questionbank/data/questions/` 存放 Git 跟踪的题库批次 JSON。每份文件是一个
 「全有或全无」的导入批次，经 `manage.py import_questions` 导入数据库，运行时
-只读数据库表。首次初始化导入随项目提供的 5 个批次，后续默认初始化只读核对回执、逐题内容和修订批次的停用状态。
+只读数据库表。首次初始化按文件名顺序导入全部批次，后续默认初始化只读核对回执、逐题内容和修订批次的停用状态。
 
 奥数分步提示另存于本目录的 `olympiad-hints.json`，运行时按题目 UUID 只读关联，不需要重新导入或修改已发布批次。
 
@@ -15,17 +15,16 @@
 | `2026-11-olympiad-intro.json` | `2026-11-olympiad-intro` | 人工撰写的四年级奥数入门（奥数轨） | 30 |
 | `2026-11-math-mistakes-correct.json` | `2026-11-math-mistakes-correct` | 四上易错诊所的正确陈述补充 | 15 |
 | `2026-11-olympiad-practice.json` | `2026-11-olympiad-practice` | 四年级奥数扩充，含 70 道新题及 16 道首批题修订 | 86 |
+| `2026-12-math-examples.json` | `2026-12-math-examples` | 四上「大数的写法」「翻滚正方体」两道例题自评修订 | 2 |
 
-5 个批次共导入 312 条题目记录，其中 16 条是已停用的奥数原题，共有 296 道可练题。
+6 个批次共导入 314 条题目记录。停用 16 道奥数原题和 2 道数学自评原题后，有 296 道可练题。
 
 ## 生成与导入
 
-教材同步题由转换脚本从 `content_sources/` 同源数据生成。奥数题直接维护批次 JSON。
+教材同步题由转换脚本从 `content_sources/` 同源数据生成。脚本对照已发布的首批题目，核对未变内容，只输出数学修订批次。奥数题直接维护批次 JSON。
 
 ```sh
-node scripts/build_questionbank.cjs          # 生成批次 JSON（确定性，重跑无 diff）
-.venv/bin/python manage.py import_questions \
-  --input questionbank/data/questions/2026-11-internal-core.json [--dry-run]
+make mathbook-data questionbank-data
 ```
 
 生成规则（改规则会改变内容指纹，需换 batch_id 重新导入）：
@@ -33,7 +32,7 @@ node scripts/build_questionbank.cjs          # 生成批次 JSON（确定性，�
 - **数学 `primary-math`**：知识点 `example{q,a,steps}` → 自评题（答案与解题
   步骤随题内嵌供对照）；顶层易错诊所 `{unit,wrong,right}` → 判断题。
 - **语文 `primary-chinese`**：课文 `poly` 与顶层 `polyphonic`
-  `[字,音1,词1,音2,词2]` → 「给词选读音」选择题（两音确定性轮换）。
+  `[字,音1,词1,音2,词2]` → 「给词选读音」选择题（两音确定性轮换）。课文与总表里的同题保留各自的来源和练习记录，按学科、题型或错题范围筛选后，同一组只出一次相同题干。
 - **英语 `primary-english`**：教材同步单词按单元轮转取样（上限 60）→
   词义四选一（干扰项取同册词义池，去词性前缀）。
 
@@ -87,11 +86,19 @@ node scripts/build_questionbank.cjs          # 生成批次 JSON（确定性，�
 
 ### 已有数据库补题
 
-已有首批奥数题的数据库在仓库根目录执行以下命令补题。若使用独立数据库，沿用运行服务时的 `PRIMARY_SQLITE_PATH`。
+先备份目标数据库，在仓库根目录沿用运行服务时的数据库配置。已有前 5 批的库可只补数学修订批次，导入后再核对旧题停用状态。仅预演时在第一条命令末尾加 `--dry-run`。
 
 ```sh
-.venv/bin/python manage.py import_questions \
-  --input questionbank/data/questions/2026-11-olympiad-practice.json
+.venv/bin/python manage.py import_questions --input questionbank/data/questions/2026-12-math-examples.json
+.venv/bin/python manage.py import_questions --input questionbank/data/questions/2026-12-math-examples.json --verify-only
+```
+
+若题库为空或缺少多批，可按文件名顺序补齐全部批次。已有批次会核对并跳过。遇到指纹冲突时先查清旧题来源。
+
+```sh
+for batch in questionbank/data/questions/*.json; do
+  .venv/bin/python manage.py import_questions --input "$batch" || break
+done
 ```
 
 后续批次候选包括希望杯官网历届真题 PDF

@@ -1,0 +1,46 @@
+{
+ "schema_version": 1,
+ "batch_id": "2026-12-math-examples",
+ "generator": "scripts/build_questionbank.cjs",
+ "note": "修订四上数学「大数的写法」「翻滚正方体」两道例题自评，保留旧题与历史记录。",
+ "retire": {
+  "a97bbd7c-1539-54b9-a86b-7b6e93eee880": "b854ad9813774adf31a92178f341469290cc62796787863071854a788b933ed3",
+  "6ee34312-4358-5ba6-af4a-9dc2d61ebe61": "7e4adbe629b6f88a469ad746b2a49082925560b896b32fa3abda74b1c581ac3e"
+ },
+ "questions": [
+  {
+   "uuid": "a77119db-eb89-5534-aa91-12f4bdaccffe",
+   "type": "selfcheck",
+   "area": "math",
+   "grade": 4,
+   "stem": "一千零三万零四十写作多少？",
+   "payload": {
+    "answer": "10030040",
+    "steps": "万级写 1003，个级的四十要补足四位，写成 0040。把 1003 和 0040 连起来，就是 10030040。"
+   },
+   "tags": [
+    "数学·认识更大的数",
+    "数学·大数的写法"
+   ],
+   "source_key": "primary-math",
+   "source_ref": "math:mu1-4:example:rev2"
+  },
+  {
+   "uuid": "e26c39a3-b775-51a2-9d87-5e65a62ed131",
+   "type": "selfcheck",
+   "area": "math",
+   "grade": 4,
+   "stem": "一个正方体上面写「1」、前面写「2」、后面写「3」。向前翻滚一次后，哪个面朝上？",
+   "payload": {
+    "answer": "原来写「3」的后面朝上",
+    "steps": "向前翻滚时，原来的前面朝下，写「2」的面贴住桌面。与它相对的后面就朝上，所以朝上的数字是 3。"
+   },
+   "tags": [
+    "数学·图形的奥秘",
+    "数学·翻滚正方体"
+   ],
+   "source_key": "primary-math",
+   "source_ref": "math:mu6-3:example:rev2"
+  }
+ ]
+}

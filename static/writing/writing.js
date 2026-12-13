@@ -23,6 +23,7 @@
   let drafts = [];
   let currentDraftId = null;
   let currentRevision = 0;
+  let pendingCreation = null;
   let goodWords = [];
 
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (ch) => (
@@ -116,7 +117,7 @@
   function stashAutosave() {
     if (!autosaveScope || ownerChanged) return;
     const snapshot = JSON.stringify({
-      draftId: currentDraftId, revision: currentRevision,
+      draftId: currentDraftId, revision: currentRevision, pendingCreation,
       topic: contentEl.dataset.topic || '', title: titleEl.value, content: contentEl.value,
     });
     try {
@@ -126,6 +127,7 @@
   }
 
   function clearAutosave() {
+    pendingCreation = null;
     if (!autosaveScope || autosaveSnapshot === null) return;
     try {
       const key = AUTOSAVE_PREFIX + autosaveScope;
@@ -142,6 +144,7 @@
       const saved = JSON.parse(raw);
       if (saved && (saved.draftId || saved.title || saved.content)) {
         currentDraftId = saved.draftId || null;
+        pendingCreation = saved.pendingCreation || null;
         currentRevision = saved.revision || 0;
         autosaveSnapshot = raw;
         dirty = true;
@@ -287,9 +290,15 @@
     } else if (button.dataset.del) {
       if (!confirm(`删除《${draft.title || '未命名'}》？删了就找不回来了。`)) return;
       const response = await fetch(`/writing/api/drafts/${draft.id}/`, {
-        method: 'DELETE', headers: {'X-CSRFToken': csrf(), 'X-Writing-Scope': autosaveScope},
-      });
+        method: 'DELETE',
+        headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf(), 'X-Writing-Scope': autosaveScope},
+        body: JSON.stringify({revision: draft.revision}),
+      }).catch(() => null);
       if (ownerChanged) return;
+      if (!response) {
+        showFeedback('网络中断，未确认是否删除。请刷新作文本核对。', true);
+        return;
+      }
       if (response.ok) {
         drafts = drafts.filter((d) => d.id !== draft.id);
         if (currentDraftId === draft.id) {
@@ -301,7 +310,11 @@
         showFeedback('已删除。');
       } else {
         const data = await response.json().catch(() => ({}));
-        if (!handleOwnerChange(data)) showFeedback('删除没成功，请刷新后再试。', true);
+        if (handleOwnerChange(data)) return;
+        if (response.status === 409) {
+          await loadDrafts();
+          if (!ownerChanged) showFeedback('这篇作文有新版本，已保留。请核对最新稿后再删除。', true);
+        } else showFeedback('删除没成功，请刷新后再试。', true);
       }
     }
   });
@@ -323,23 +336,36 @@
         await loadDrafts();
         if (ownerChanged || !autosaveScope) return;
       }
+      if (method === 'POST' && !pendingCreation) {
+        // 局域网 HTTP 也能生成随机标识。收到回执前，连同原文一起暂存，刷新后重试同一次新建。
+        const request_id = Array.from(crypto.getRandomValues(new Uint8Array(16)),
+          byte => byte.toString(16).padStart(2, '0')).join('');
+        pendingCreation = {...body, request_id};
+        stashAutosave();
+      }
+      const submitted = pendingCreation || body;
       const response = await fetch(url, {
         method, headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf(),
                           'X-Writing-Scope': autosaveScope},
-        body: JSON.stringify(body),
+        body: JSON.stringify(submitted),
       });
       const data = await response.json().catch(() => ({}));
       if (ownerChanged || handleOwnerChange(data)) return;
       if (!response.ok || !data?.id) {
-        const message = response.status === 409 ? '这篇草稿已在别处保存。暂存还在，请先核对最新稿。'
+        if (pendingCreation && [400, 413, 415].includes(response.status)) {
+          pendingCreation = null;
+          stashAutosave();
+        }
+        const message = response.status === 409 && currentDraftId ? '这篇草稿已在别处保存。暂存还在，请先核对最新稿。'
           : data?.error || '保存没成功，请稍后再试。';
         showFeedback(message, true);
         return;
       }
       currentDraftId = data.id;
       currentRevision = data.revision;
+      pendingCreation = null;
       if (window.rewardToast && data.rewards) window.rewardToast(data.rewards);
-      dirty = titleEl.value.trim() !== title || contentEl.value !== content;
+      dirty = titleEl.value.trim() !== submitted.title || contentEl.value !== submitted.content;
       if (dirty) stashAutosave();
       else clearAutosave();
       showFeedback(dirty ? '已保存上一版，你刚写的内容已暂存。' : `已保存《${data.title || '未命名'}》到作文本。`);

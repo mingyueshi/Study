@@ -19,6 +19,8 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_POST, require_safe
 
+from learning.topic_attempts import new_attempt, parse_attempt, record_attempt
+
 DATA_PATH = Path(__file__).resolve().parent / "polyphone_data" / "polyphones.json"
 STARTERS_PATH = DATA_PATH.with_name("starters.json")
 MAX_PRACTICE_CHARS = 60  # 练习选题池：证据最厚的常见字
@@ -258,6 +260,7 @@ def page(request):
     current = practice_round(rng, mode, request.GET.get("avoid", "")[:40])
     context.update({
         "round": current,
+        **new_attempt(request),
         "more_practice": mode == "more",
         "next_href": "?" + urlencode({"char": char, "mode": mode, "avoid": current["word"]}),
         "mode_href": "?" + urlencode({"char": char, "mode": "" if mode else "more", "avoid": current["word"]}),
@@ -287,26 +290,16 @@ def report(request):
     from .models import PolyphoneAnswer
     from .records import owner_filter
 
-    if request.content_type != "application/json" or len(request.body) > 2000:
-        return JsonResponse({"error": "请求格式不正确。"}, status=400)
-    try:
-        data = json.loads(request.body)
-    except (ValueError, UnicodeError, RecursionError):
-        return JsonResponse({"error": "请求格式不正确。"}, status=400)
-    if not isinstance(data, dict) or not all(isinstance(data.get(key), str) for key in ("char", "word", "chosen", "answer")):
-        return JsonResponse({"error": "请求格式不正确。"}, status=400)
-    char, word, chosen, answer = (data[key] for key in ("char", "word", "chosen", "answer"))
-    practice_chars = {item["char"] for item in common_chars()} | starter_readings().keys()
-    readings = {reading["pinyin"] for reading in char_index()[char]["readings"]} if char in char_index() else set()
-    if char not in practice_chars or chosen not in readings or answer not in readings:
+    data = parse_attempt(request, "char", "word", "answer")
+    if data is None:
+        return JsonResponse({"error": "请求格式不正确，请刷新页面后再试。"}, status=400)
+    char, word, chosen = data["char"], data["word"], data["chosen"]
+    question = next((item for pool in (starter_questions(), practice_items()) for item in pool
+                     if item["char"] == char and item["word"] == word), None)
+    if (not question or data["answer"] != question["answer"]
+            or chosen not in {option["pinyin"] for option in question["options"]}):
         return JsonResponse({"error": "这道题不在练习范围，请刷新页面后再试。"}, status=400)
-    answer = PolyphoneAnswer.objects.create(
-        char=char, word=word[:40], chosen=chosen, answer=answer,
-        correct=chosen == answer, **owner_filter(request),
+    return record_attempt(
+        request, PolyphoneAnswer, owner_filter, data["attempt_id"], "polyphone_correct",
+        char=char, word=word, chosen=chosen, answer=question["answer"], correct=chosen == question["answer"],
     )
-    if request.user.is_authenticated and answer.correct:
-        from incentives.services import record_event
-        record_event(request.user, "polyphone_correct", request=request)
-    from incentives.services import take_awards
-    rewards = take_awards(request)
-    return JsonResponse({"ok": True} | ({"rewards": rewards} if rewards else {}))

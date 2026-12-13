@@ -64,8 +64,8 @@ TABLES = (
 )
 PERSONAL = (
     "learning_progress", "mathbook_bookprogress", "words_wordprogress", "chain_gameround",
-    "writing_writingdraft", "questionbank_answerrecord", "hanzi_polyphoneanswer",
-    "idioms_playrecord", "phrases_phraseanswer", "plurals_pluralanswer",
+    "writing_writingdraft", "writing_draftcreation", "questionbank_answerrecord", "hanzi_polyphoneanswer",
+    "idioms_playrecord", "heritages_heritageanswer", "phrases_phraseanswer", "plurals_pluralanswer",
     "poetry_feihualinground", "incentives_pointevent", "incentives_redemption",
     "incentives_checkin", "incentives_badgeaward",
 )

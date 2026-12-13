@@ -1,6 +1,6 @@
 /* 把 content_sources/ 的数学、语文、英语数据按规则转换为题库批次 JSON。
-   产出 questionbank/data/questions/2026-11-internal-core.json，经
-   `manage.py import_questions --input <文件>` 导入。
+   用首批 2026-11-internal-core.json 核对未变题目，只输出新增修订批次。
+   用 `manage.py import_questions --input <文件>` 导入。
 
    生成规则（改规则重跑会产生新的内容指纹，需换批次号再导入）：
    - math：知识点 example{q,a,steps} → 自评题；顶层易错诊所 → 判断题。
@@ -13,10 +13,13 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { isDeepStrictEqual } = require('node:util');
 
 const SOURCES = path.resolve(__dirname, '../content_sources');
-const BATCH = '2026-11-internal-core';
-const TARGET = process.argv[2] || path.resolve(__dirname, '../questionbank/data/questions/', `${BATCH}.json`);
+const BATCH_DIR = path.resolve(__dirname, '../questionbank/data/questions/');
+const CORE = require(path.join(BATCH_DIR, '2026-11-internal-core.json'));
+const BATCH = '2026-12-math-examples';
+const TARGET = process.argv[2] || path.join(BATCH_DIR, `${BATCH}.json`);
 const ENGLISH_CAP = 60; // 教材同步词义题上限（按单元轮转取样，各单元覆盖均匀）
 
 const MKB = require(path.join(SOURCES, 'math-data.js'));
@@ -83,7 +86,7 @@ function mathQuestions() {
         payload: { answer: example.a, steps: example.steps || '' },
         tags: [`数学·${unit.name}`, `数学·${point.title}`],
         sourceKey: 'primary-math',
-        sourceRef: `math:${point.id}:example`,
+        sourceRef: `math:${point.id}:example` + (example.revision ? `:rev${example.revision}` : ''),
       }));
     }
   }
@@ -206,18 +209,47 @@ function englishQuestions() {
   return list;
 }
 
-/* ── 汇总产出 ─────────────────────────────────────────────────────────────── */
-const questions = [...mathQuestions(), ...chineseQuestions(), ...englishQuestions()];
-audit(questions);
+/* 与 questionbank.types.content_checksum 保持相同的键顺序和普通轨默认值。 */
+function checksum({ uuid, ...question }) {
+  const body = JSON.stringify({ track: 'regular', ...question }, (_, value) =>
+    value && typeof value === 'object' && !Array.isArray(value)
+      ? Object.fromEntries(Object.keys(value).sort().map(key => [key, value[key]]))
+      : value);
+  return crypto.createHash('sha256').update(body).digest('hex');
+}
+
+const generated = [...mathQuestions(), ...chineseQuestions(), ...englishQuestions()];
+audit(generated);
+const originals = new Map(CORE.questions.map(q => [q.source_ref, q]));
+const questions = [];
+const retire = {};
+for (const item of generated) {
+  const ref = item.source_ref.replace(/:rev2$/, '');
+  const original = originals.get(ref);
+  if (!original) throw new Error(`新增题须单独建批次：${ref}`);
+  originals.delete(ref);
+  if (item.source_ref !== ref) {
+    questions.push(item);
+    retire[original.uuid] = checksum(original);
+  } else if (!isDeepStrictEqual(item, original)) {
+    throw new Error(`已发布题目发生变化，需创建修订批次：${ref}`);
+  }
+}
+if (originals.size) throw new Error('首批题目缺少来源：' + [...originals.keys()].join('、'));
 
 const payload = {
   schema_version: 1,
   batch_id: BATCH,
   generator: 'scripts/build_questionbank.cjs',
-  note: '内部数据规则生成：数学例题与易错、语文多音字、英语教材同步词义。来源定位与内容身份一一对应。',
+  note: '修订四上数学「大数的写法」「翻滚正方体」两道例题自评，保留旧题与历史记录。',
+  retire,
   questions,
 };
 
+if (fs.existsSync(TARGET) && path.dirname(path.resolve(TARGET)) === BATCH_DIR
+    && !isDeepStrictEqual(JSON.parse(fs.readFileSync(TARGET, 'utf8')), payload)) {
+  throw new Error('已有批次内容不可覆盖，请更换批次号。');
+}
 fs.mkdirSync(path.dirname(TARGET), { recursive: true });
 fs.writeFileSync(TARGET, JSON.stringify(payload, null, 1) + '\n');
 

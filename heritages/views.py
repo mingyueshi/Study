@@ -5,7 +5,6 @@
 数据经 ``json_script`` 注入模板，前端与后端共用同一份 sites.json，不另维护副本。
 """
 import hashlib
-import json
 from functools import lru_cache
 from pathlib import Path
 
@@ -15,6 +14,8 @@ from django.shortcuts import render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_POST, require_safe
+
+from learning.topic_attempts import new_attempt, parse_attempt, record_attempt
 
 from . import heritage
 from .heritage import KIND_LABELS
@@ -156,6 +157,7 @@ def quiz(request):
                   'clue': site['clue'], 'kind': site['kind'], 'country': site['country']}
                  for site in pool],
         'pool_size': len(pool),
+        **new_attempt(request),
         'asked': asked, 'correct': correct,
         'kind_labels': KIND_LABELS,
     })
@@ -168,29 +170,18 @@ def report(request):
     from .models import HeritageAnswer
     from .records import owner_filter
 
-    if request.content_type != "application/json" or len(request.body) > 2000:
-        return JsonResponse({"error": "请求格式不正确。"}, status=400)
-    try:
-        data = json.loads(request.body)
-    except (ValueError, UnicodeError, RecursionError):
-        return JsonResponse({"error": "请求格式不正确。"}, status=400)
-    site_id, chosen = (data.get(key) for key in ("site", "chosen"))
-    if not isinstance(data, dict) or not all(isinstance(value, str) for value in (site_id, chosen)):
-        return JsonResponse({"error": "请求格式不正确。"}, status=400)
+    data = parse_attempt(request, "site")
+    if data is None:
+        return JsonResponse({"error": "请求格式不正确，请刷新页面后再试。"}, status=400)
+    site_id, chosen = data["site"], data["chosen"]
     pool_ids = heritage.quiz_pool_ids()
     options = data.get("options")
-    if site_id not in pool_ids or chosen not in pool_ids \
-            or not isinstance(options, list) or len(options) != 4 \
-            or not all(isinstance(option, str) and option in pool_ids for option in options) \
-            or len(set(options)) != 4 or site_id not in options or chosen not in options:
+    if (site_id not in pool_ids or chosen not in pool_ids
+            or not isinstance(options, list) or len(options) != 4
+            or not all(isinstance(option, str) and option in pool_ids for option in options)
+            or len(set(options)) != 4 or site_id not in options or chosen not in options):
         return JsonResponse({"error": "这道题不在练习范围，请刷新页面后再试。"}, status=400)
-    answer = HeritageAnswer.objects.create(
-        site=site_id, chosen=chosen[:60],
-        correct=chosen == site_id, **owner_filter(request),
+    return record_attempt(
+        request, HeritageAnswer, owner_filter, data["attempt_id"], "heritage_correct",
+        site=site_id, chosen=chosen, options=options, correct=chosen == site_id,
     )
-    if request.user.is_authenticated and answer.correct:
-        from incentives.services import record_event
-        record_event(request.user, "heritage_correct", request=request)
-    from incentives.services import take_awards
-    rewards = take_awards(request)
-    return JsonResponse({"ok": True} | ({"rewards": rewards} if rewards else {}))

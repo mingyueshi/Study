@@ -97,8 +97,6 @@ body:has(.idiom-story-hall) { --page-width: 100%; }
   font-weight: 650;
 }
 .story-actions button[aria-pressed="true"] { background: var(--soft); border-color: var(--green); }
-.story-card .story-audio-status { margin-top: 10px; color: var(--muted); font-size: 15px; }
-.story-card .story-audio-status:empty { margin: 0; }
 .story-quote {
   margin: 20px 0;
   padding: 12px 16px;
@@ -137,7 +135,7 @@ body:has(.idiom-story-hall) { --page-width: 100%; }
 .hall-reading-links a[hidden] { display: none; }
 
 @media print {
-  .hall-results button, .story-actions, .story-audio-status, .hall-reading-links { display: none !important; }
+  .hall-results button, .story-actions, .hall-reading-links { display: none !important; }
   .story-card[hidden] { display: block; }
   .story-card { break-inside: avoid; margin-bottom: 16px; }
 }

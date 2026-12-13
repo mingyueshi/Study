@@ -9,6 +9,7 @@ class PolyphoneAnswer(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, verbose_name='练习者', null=True, blank=True,
                              on_delete=models.CASCADE, related_name='polyphone_answers')
     guest_key = models.CharField('游客会话键', max_length=64, blank=True, db_index=True)
+    attempt_id = models.UUIDField('作答标识', null=True, unique=True, editable=False)
     char = models.CharField('多音字', max_length=4)
     word = models.CharField('例词', max_length=40, blank=True)
     chosen = models.CharField('所选拼音', max_length=40)

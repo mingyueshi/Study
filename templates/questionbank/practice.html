@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="{% static 'questionbank/bank.css' %}?v=f648a5af1278">
 <script src="{% static 'speech.js' %}" defer></script><script src="{% static 'tts.js' %}" defer></script>
 {% if track == 'olympiad' %}<script src="{% static 'questionbank/olympiad.js' %}?v=51893bd66def" defer></script>{% endif %}
-<script src="{% static 'questionbank/practice.js' %}?v=b59e65ab8800" defer></script>
+<script src="{% static 'questionbank/practice.js' %}?v=243c17f14198" defer></script>
 <div class="qb-practice-page">
 <header class="study-reading-hero">
   <h1>{% if mathbook_title %}{{ mathbook_title }}{% elif grammar_chapter %}{{ grammar_chapter.title }} · {% if mode_wrong %}错题重练{% else %}章节练习{% endif %}{% elif mode_wrong %}错题，再闯一遍{% else %}{{ area_label }}{% endif %}</h1>
@@ -32,6 +32,7 @@
     {{ questions|json_script:"qb-questions" }}
     <section class="qb-board" data-qb-practice{% if not questions %} hidden{% endif %}
       data-owner="{% if user.is_authenticated %}user-{{ user.pk }}{% else %}guest{% endif %}"
+      data-single-question="{{ single_question|yesno:'1,0' }}"
       data-new-round="{% if request.GET.new == '1' %}1{% else %}0{% endif %}" data-restart-url="{{ restart_url }}"
       data-answer-url="{% url 'questionbank-answer' %}" data-practice-url="{{ practice_url }}" data-area="{{ area }}" data-tag="{{ tag }}" data-mode-wrong="{{ mode_wrong|yesno:'1,0' }}" data-size="{{ size }}" data-track="{{ track }}">
       <p class="qb-progress" role="status">第 <b data-qb-index>1</b>／<b data-qb-total>0</b> 题<span data-qb-tally></span></p>

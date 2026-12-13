@@ -169,6 +169,10 @@ def mathbook_page(request, book, topic):
 @require_POST
 def answer(request):
     """逐题判分：校验请求形状 → 服务端判分 → 落记录 → 返回判定与解析。"""
+    # 页面归属只用于识别切换账号。实际写入仍以当前会话为准。
+    owner = f'user-{request.user.pk}' if request.user.is_authenticated else 'guest'
+    if request.headers.get('X-Questionbank-Owner', 'guest') != owner:
+        return JsonResponse({'code': 'owner_changed', 'error': '登录状态已变化，请刷新后重新练习。'}, status=409)
     if request.content_type != 'application/json' or len(request.body) > MAX_BODY:
         return JsonResponse({'error': '请求格式不正确。'}, status=400)
     try:

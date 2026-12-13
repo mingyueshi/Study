@@ -8,7 +8,7 @@ from django.views.decorators.http import require_GET, require_http_methods
 from .catalog import grouped_categories, load_curriculum
 from .models import WritingDraft
 from .services import (
-    DraftConflict, autosave_scope, draft_payload, list_drafts, owner_filter,
+    DraftConflict, autosave_scope, delete_draft, draft_payload, list_drafts, owner_filter,
     parse_draft_payload, save_draft,
 )
 
@@ -45,6 +45,8 @@ def drafts_api(request):
             return error
         try:
             draft = save_draft(request, data)
+        except DraftConflict:
+            return JsonResponse({'error': '这次保存已处理，草稿内容或状态已变化，请核对作文本。'}, status=409)
         except OperationalError:
             return JsonResponse({'error': '数据库暂忙，请稍后再试。'}, status=503)
         payload = draft_payload(draft)
@@ -80,14 +82,16 @@ def drafts_detail(request, pk):
         return JsonResponse({'error': '草稿不存在。'}, status=404)
     if request.method == 'GET':
         return JsonResponse(draft_payload(draft))
-    if request.method == 'DELETE':
-        draft.delete()
-        return JsonResponse({'deleted': True})
     data, error = parse_draft_payload(request, require_revision=True)
     if error:
         return error
     try:
+        if request.method == 'DELETE':
+            delete_draft(request, draft.pk, data['revision'])
+            return JsonResponse({'deleted': True})
         draft = save_draft(request, data, draft=draft)
+    except WritingDraft.DoesNotExist:
+        return JsonResponse({'error': '草稿不存在。'}, status=404)
     except DraftConflict:
         return JsonResponse({'error': '草稿已在别处保存，请刷新后核对。', 'revision': draft.revision}, status=409)
     except OperationalError:

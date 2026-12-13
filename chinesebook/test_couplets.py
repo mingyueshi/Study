@@ -9,6 +9,12 @@ class CoupletsWorkshopTests(SimpleTestCase):
         url = reverse('couplets')
         response = self.client.get(url)
         self.assertContains(response, '对联工坊')
+        self.assertNotContains(response, 'speech.js')
+        self.assertNotContains(response, 'data-read=')
+        for example in response.context['course']['examples']:
+            self.assertContains(response, f'data-use="{example["id"]}"')
+            for ending in example['endings']:
+                self.assertContains(response, ending['pinyin'])
         self.assertContains(response, f'href="{reverse("home")}?area=chinese#modules-title"')
         self.assertContains(response, f'href="{reverse("literature-study")}"')
         for fragment in ('rules', 'examples', 'practice', 'studio'):

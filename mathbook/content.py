@@ -98,6 +98,9 @@ def validate(manifest, mkb):
             example = point.get('example') or {}
             _require(example.get('q') and example.get('a') and example.get('steps'),
                      where + ' 例题不完整（q/a/steps）。')
+            if 'revision' in example:
+                _require(isinstance(example['revision'], int) and example['revision'] >= 2,
+                         where + ' 例题修订号应为不小于 2 的整数。')
             if point.get('video'):
                 _require(point['video'] in video_ids, where + ' 关联视频不在清单。')
 

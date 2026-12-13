@@ -10,6 +10,7 @@ class PluralAnswer(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, verbose_name='答题人', null=True, blank=True,
                              on_delete=models.CASCADE, related_name='plural_answers')
     guest_key = models.CharField('游客会话键', max_length=64, blank=True, db_index=True)
+    attempt_id = models.UUIDField('作答标识', null=True, unique=True, editable=False)
     singular = models.CharField('单数', max_length=40)
     chosen = models.CharField('所填复数', max_length=40)
     answer = models.CharField('正确复数', max_length=40)

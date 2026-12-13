@@ -112,8 +112,6 @@
 .eq-answer { font-size: 28px; font-weight: 900; color: var(--ink, #233e37); }
 .eq-pinyin { color: #77739a; font-size: 17px; font-weight: 650; }
 .eq-def { margin: 6px 0 0; color: #4d5c54; font-size: 16px; line-height: 1.85; }
-.eq-say { padding: 4px 13px; border: 1.5px solid #ddd3ef; border-radius: 999px; background: #f4edfd; color: #5d5484; font-size: 15px; cursor: pointer; transition: border-color .14s ease; }
-.eq-say:hover { border-color: #b9a8e2; }
 .eq-entry { color: var(--green, #22634c); font-size: 16px; text-underline-offset: .18em; }
 .eq-next { min-height: 52px; padding: 10px 28px; margin-top: 16px; border: 2px solid var(--green, #22634c); border-radius: 14px; background: var(--green, #22634c); color: #fff; font-size: 18px; font-weight: 800; cursor: pointer; transition: background .14s ease, border-color .14s ease; }
 .eq-next:hover { background: var(--green-dark, #184b39); border-color: var(--green-dark, #184b39); }
@@ -157,5 +155,5 @@
   .eq-dot { width: 34px; height: 34px; font-size: 15px; }
 }
 @media print {
-  .eq-side, .eq-actions, .eq-reveal, .eq-say, .eq-next, .eq-again { display: none !important; }
+  .eq-side, .eq-actions, .eq-reveal, .eq-next, .eq-again { display: none !important; }
 }

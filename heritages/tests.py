@@ -3,6 +3,7 @@ import json
 import re
 from pathlib import Path
 from unittest import mock
+from uuid import uuid4
 
 from django.contrib.auth import get_user_model
 from django.test import Client, TestCase
@@ -205,12 +206,13 @@ class QuizTests(TestCase):
     """竞猜：上报按题池复核重算，对错都记；游客键只在 POST 生成。"""
 
     def setUp(self):
-        self.client = Client()
+        self.client = Client(HTTP_X_TOPIC_OWNER='guest')
         self.pool_ids = sorted(heritage.quiz_pool_ids())
         self.options = self.pool_ids[:4]
         self.site = self.options[0]
 
     def post_report(self, payload):
+        payload = {'attempt_id': str(uuid4()), **payload}
         return self.client.post(reverse('heritages-report'), data=json.dumps(payload),
                                 content_type='application/json')
 
@@ -256,6 +258,7 @@ class QuizTests(TestCase):
         guest_key = HeritageAnswer.objects.get().guest_key
         user = get_user_model().objects.create_user(username='kid', password='pw-123456')
         self.client.force_login(user)
+        self.client.defaults['HTTP_X_TOPIC_OWNER'] = f'user-{user.pk}'
         self.post_report({'site': self.site, 'chosen': self.options[1], 'options': self.options})
         self.assertEqual(HeritageAnswer.objects.filter(user=user).count(), 1)
         self.assertEqual(HeritageAnswer.objects.filter(user=user).get().guest_key, '')
@@ -264,6 +267,7 @@ class QuizTests(TestCase):
     def test_incentives_awarded_on_correct(self):
         user = get_user_model().objects.create_user(username='kid2', password='pw-123456')
         self.client.force_login(user)
+        self.client.defaults['HTTP_X_TOPIC_OWNER'] = f'user-{user.pk}'
         with mock.patch('incentives.services.record_event') as record_event, \
                 mock.patch('incentives.services.take_awards', return_value=[]) as take_awards:
             self.post_report({'site': self.site, 'chosen': self.site, 'options': self.options})
@@ -277,6 +281,7 @@ class QuizTests(TestCase):
         self.post_report({'site': self.site, 'chosen': self.site, 'options': self.options})
         user = get_user_model().objects.create_user(username='kid3', password='pw-123456')
         self.client.force_login(user)
+        self.client.defaults['HTTP_X_TOPIC_OWNER'] = f'user-{user.pk}'
         self.post_report({'site': self.site, 'chosen': self.site, 'options': self.options})
         summary = learning_summary(user)
         self.assertEqual(summary, {'asked': 1, 'correct': 1, 'week': 1})

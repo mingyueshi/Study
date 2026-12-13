@@ -28,7 +28,9 @@
     <p class="qb-area-mine">我答过 {{ card.answered }} 题 · 答对 {{ card.correct }} 题{% if card.selfchecked %} · 自评 {{ card.selfchecked }} 题{% endif %}</p>
     {% endif %}
     <div class="qb-area-actions">
-      {% if card.practice_url %}
+      {% if not card.count %}
+      <span>题目准备中</span>
+      {% elif card.practice_url %}
       <a class="button small" href="{{ card.practice_url }}?count=10">开始挑战 →</a>
       {% if card.answered %}<a class="button small ghost" href="{{ olympiad_wrong_url }}">奥数错题本</a>{% endif %}
       {% else %}

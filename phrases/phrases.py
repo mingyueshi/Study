@@ -20,6 +20,8 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_POST, require_safe
 
+from learning.topic_attempts import new_attempt, parse_attempt, record_attempt
+
 DATA_PATH = Path(__file__).resolve().parent / "data" / "phrases.json"
 TIERS = ('core', 'extended')
 
@@ -159,6 +161,7 @@ def page(request):
         "total": len(data["items"]),
         "core_count": sum(1 for item in data["items"] if item["tier"] == "core"),
         "round": practice_round(rng),
+        **new_attempt(request),
         "next_href": "?q_seed=" + secrets.token_hex(4) + "#practice",
     })
 
@@ -170,26 +173,14 @@ def report(request):
     from .models import PhraseAnswer
     from .records import owner_filter
 
-    if request.content_type != "application/json" or len(request.body) > 4000:
-        return JsonResponse({"error": "请求格式不正确。"}, status=400)
-    try:
-        data = json.loads(request.body)
-    except (ValueError, UnicodeError, RecursionError):
-        return JsonResponse({"error": "请求格式不正确。"}, status=400)
-    phrase_id, chosen, answer = (data.get(key) for key in ("id", "chosen", "answer"))
-    if not isinstance(data, dict) or not all(isinstance(value, str) for value in (phrase_id, chosen, answer)):
-        return JsonResponse({"error": "请求格式不正确。"}, status=400)
-    pool_options = {item["id"]: set(item["options"]) for item in practice_items()}
-    if phrase_id not in practice_pool() or chosen not in pool_options[phrase_id] \
-            or answer not in pool_options[phrase_id]:
+    data = parse_attempt(request, "id", "answer", max_bytes=4000)
+    if data is None:
+        return JsonResponse({"error": "请求格式不正确，请刷新页面后再试。"}, status=400)
+    phrase_id, chosen = data["id"], data["chosen"]
+    item = next((row for row in practice_items() if row["id"] == phrase_id), None)
+    if not item or chosen not in item["options"] or data["answer"] != item["en"]:
         return JsonResponse({"error": "这道题不在练习范围，请刷新页面后再试。"}, status=400)
-    answer = PhraseAnswer.objects.create(
-        phrase=phrase_id, chosen=chosen[:200], answer=answer,
-        correct=chosen == answer, **owner_filter(request),
+    return record_attempt(
+        request, PhraseAnswer, owner_filter, data["attempt_id"], "phrase_correct",
+        phrase=phrase_id, chosen=chosen, answer=item["en"], correct=chosen == item["en"],
     )
-    if request.user.is_authenticated and answer.correct:
-        from incentives.services import record_event
-        record_event(request.user, "phrase_correct", request=request)
-    from incentives.services import take_awards
-    rewards = take_awards(request)
-    return JsonResponse({"ok": True} | ({"rewards": rewards} if rewards else {}))

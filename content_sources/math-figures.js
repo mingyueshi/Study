@@ -85,7 +85,7 @@ const MathFigures = (() => {
       ['万级', ['1', '0', '0', '3'], SKY, '一千零三万'],
       ['个级', ['0', '0', '4', '0'], GREEN, '零四十'],
     ];
-    let s = '<svg class="fig-svg" viewBox="0 0 640 186">';
+    let s = '<svg class="fig-svg" viewBox="0 0 640 206">';
     s += seq(0, txt(320, 26, '一千零三万零四十', { fs: 20, fw: 900 }));
     s += seq(0.1, arrow(320, 36, 320, 56, 'gray'));
     let d = 0.2;
@@ -99,8 +99,8 @@ const MathFigures = (() => {
       });
     });
     s += seq(0.95, arrow(320, 128, 320, 146, 'blue'));
-    s += seq(1.05, txt(320, 172, '10300040', { fs: 22, fw: 900, fill: BLUE }));
-    s += seq(1.2, txt(320, 184, '哪一位上没有计数单位，就写 0 占位', { fs: 12, fill: MUT }));
+    s += seq(1.05, txt(320, 172, groups.map(g => g[1].join('')).join(''), { fs: 22, fw: 900, fill: BLUE }));
+    s += seq(1.2, txt(320, 197, '哪一位上没有计数单位，就写 0 占位', { fs: 14, fill: MUT }));
     return s + '</svg>' + replayBtn();
   };
 
@@ -796,21 +796,21 @@ const MathFigures = (() => {
   /* 翻滚正方体 */
   const mRollCube = () => {
     let s = '<svg class="fig-svg" viewBox="0 0 640 190">';
-    const face = (x, y, label, c, d) => seq(d, `<rect x="${x}" y="${y}" width="56" height="56" rx="8" fill="${c}22" stroke="${c}" stroke-width="2"/>` +
-      txt(x + 28, y + 36, label, { fs: 20, fill: c, fw: 900 }));
-    s += seq(0, txt(60, 28, '原来', { fs: 13, fill: MUT, fw: 800 }));
-    s += face(40, 40, '上', BLUE, 0.05);
-    s += face(40, 100, '前', GREEN, 0.1);
-    s += seq(0.3, arrow(110, 68, 180, 68, 'blue') + txt(145, 56, '向前翻', { fs: 12, fill: BLUE }));
-    s += seq(0.45, txt(240, 28, '翻一次后', { fs: 13, fill: MUT, fw: 800 }));
-    s += face(220, 40, '前', GREEN, 0.5);
-    s += face(220, 100, '下', '#8a8a8a', 0.55);
-    s += seq(0.8, arrow(290, 68, 360, 68, 'blue'));
-    s += face(400, 40, '下', '#8a8a8a', 0.85);
-    s += face(400, 100, '后', RED, 0.9);
-    s += seq(1.1, txt(500, 40, '…继续翻', { fs: 12, fill: MUT }));
-    s += seq(1.25, `<rect x="60" y="164" width="520" height="20" rx="10" fill="${BLUE}0e"/>` +
-      txt(320, 178, '向前翻：前→下，上→前，后→上，下→后', { fs: 12.5, fill: BLUE, fw: 800 }));
+    const cube = (x, top, front) => `
+      <g transform="translate(${x} 24)" stroke-width="2" stroke-linejoin="round">
+        <path d="M0 32 44 0H136L92 32Z" fill="${top.color}22" stroke="${top.color}"/>
+        <path d="M92 32 136 0V92L92 124Z" fill="#e9eef5" stroke="${MUT}"/>
+        <rect x="0" y="32" width="92" height="92" fill="${front.color}22" stroke="${front.color}"/>
+        ${txt(68, 23, top.n, { fs: 22, fill: top.color, fw: 900 })}
+        ${txt(46, 89, front.n, { fs: 32, fill: front.color, fw: 900 })}
+      </g>`;
+    const top = { n: 1, color: BLUE };
+    const front = { n: 2, color: GREEN };
+    const back = { n: 3, color: RED };
+    s += seq(0, cube(76, top, front) + txt(144, 177, '前面是 2，后面是 3', { fs: 16 }));
+    s += seq(0.3, arrow(245, 89, 395, 89, 'blue') + txt(320, 73, '向前翻一次', { fs: 16, fill: BLUE }));
+    s += seq(0.7, cube(428, back, top) + txt(496, 177, '原来的后面朝上', { fs: 16 }));
+    s += seq(1, txt(320, 116, '2 贴住桌面', { fs: 15, fill: GREEN }));
     return s + '</svg>' + replayBtn();
   };
 

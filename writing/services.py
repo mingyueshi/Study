@@ -1,11 +1,12 @@
 """作文草稿的双轨归属与保存（仿 words.services 的场景单词模式）。"""
 
 import json
+from uuid import UUID
 
 from django.db import transaction
 from django.utils.crypto import salted_hmac
 
-from .models import WritingDraft
+from .models import DraftCreation, WritingDraft
 
 GUEST_KEY = 'writing_guest'
 MAX_TITLE = 120
@@ -56,6 +57,16 @@ def parse_draft_payload(request, require_revision):
         return None, JsonResponse({'error': 'JSON 格式不正确。'}, status=400)
     if not isinstance(data, dict):
         return None, JsonResponse({'error': 'JSON 格式不正确。'}, status=400)
+    if require_revision:
+        if type(data.get('revision')) is not int or data['revision'] < 0:
+            return None, JsonResponse({'error': '需要 revision 非负整数。'}, status=400)
+        if request.method == 'DELETE':
+            return data, None
+    else:
+        try:
+            data['request_id'] = UUID(data.get('request_id'))
+        except (ValueError, TypeError, AttributeError):
+            return None, JsonResponse({'error': '新建标识无效，请刷新后再保存。'}, status=400)
     if type(data.get('title')) is not str or type(data.get('content')) is not str:
         return None, JsonResponse({'error': '需要 title 与 content 字符串。'}, status=400)
     if len(data['title']) > MAX_TITLE:
@@ -64,8 +75,6 @@ def parse_draft_payload(request, require_revision):
         return None, JsonResponse({'error': f'正文不超过 {MAX_CONTENT} 字。'}, status=400)
     if 'topic_title' in data and (type(data['topic_title']) is not str or len(data['topic_title']) > 120):
         return None, JsonResponse({'error': 'topic_title 需为不超过 120 字的字符串。'}, status=400)
-    if require_revision and (type(data.get('revision')) is not int or data['revision'] < 0):
-        return None, JsonResponse({'error': '需要 revision 非负整数。'}, status=400)
     return data, None
 
 
@@ -83,24 +92,47 @@ def list_drafts(request):
     return WritingDraft.objects.filter(**owner_filter(request)).order_by('-updated_at', '-pk')[:100]
 
 
+def _locked_draft(request, pk, revision):
+    draft = WritingDraft.objects.select_for_update().get(pk=pk, **owner_filter(request))
+    if draft.revision != revision:
+        raise DraftConflict
+    return draft
+
+
+@transaction.atomic
+def delete_draft(request, pk, revision):
+    _locked_draft(request, pk, revision).delete()
+
+
 @transaction.atomic
 def save_draft(request, data, draft=None):
-    """新建或更新草稿；更新时按 revision 乐观并发，冲突抛 DraftConflict。"""
-    is_new = draft is None
-    if draft is None:
-        draft = WritingDraft(**owner_filter(request))
-    else:
-        draft = WritingDraft.objects.select_for_update().get(pk=draft.pk)
-        if draft.revision != data['revision']:
+    """新建请求和草稿一起提交，重试只返回原稿。修改和删除共用同一套版本检查。"""
+    fields = {'title': data['title'].strip(), 'content': data['content'],
+              'topic_title': data.get('topic_title', draft.topic_title if draft else '')}
+    if draft is not None:
+        draft = _locked_draft(request, draft.pk, data['revision'])
+        for key, value in fields.items():
+            setattr(draft, key, value)
+        draft.revision += 1
+        draft.full_clean(exclude=('user', 'guest_key'))
+        draft.save()
+        return draft
+
+    receipt, created = DraftCreation.objects.get_or_create(request_id=data['request_id'])
+    if not created:
+        if not receipt.draft_id or not autosave_scope(request):
             raise DraftConflict
-    draft.topic_title = data.get('topic_title', draft.topic_title)
-    draft.title = data['title'].strip()[:MAX_TITLE]
-    draft.content = data['content'][:MAX_CONTENT]
-    draft.revision += 1
+        original = WritingDraft.objects.filter(pk=receipt.draft_id, **owner_filter(request)).first()
+        if not original or original.revision != 1 or any(getattr(original, key) != value for key, value in fields.items()):
+            raise DraftConflict
+        return original
+
+    draft = WritingDraft(**owner_filter(request), **fields, revision=1)
     draft.full_clean(exclude=('user', 'guest_key'))
     draft.save()
-    if is_new and request.user.is_authenticated:
-        # 只有动笔新写一篇才记激励；旧稿反复保存不重复发分。
+    receipt.draft = draft
+    receipt.save(update_fields=['draft'])
+    if request.user.is_authenticated:
         from incentives.services import record_event
         record_event(request.user, 'writing_draft', request=request)
     return draft

@@ -122,7 +122,6 @@
                 ${row.definition ? `<em>${escape(row.definition)}</em>` : ''}
               </span>
               <span class="eq-review-links">
-                <button type="button" class="eq-say" data-say="${escape(row.headword)}。${escape(row.definition || '')}" aria-label="朗读 ${escape(row.headword)}">🔊 朗读</button>
                 ${row.entry_id ? `<a class="eq-entry" href="/idioms/entries/${row.entry_id}/">词典 →</a>` : ''}
               </span>
             </li>`).join('')}</ul>
@@ -159,7 +158,6 @@
         <p class="eq-answer-line">
           <b class="eq-answer">${escape(card.headword)}</b>
           ${card.pinyin ? `<span class="eq-pinyin">${escape(card.pinyin)}</span>` : ''}
-          <button type="button" class="eq-say" data-say="${escape(card.headword)}。${escape(card.definition || '')}" aria-label="朗读 ${escape(card.headword)}">🔊 朗读</button>
           ${card.entry_id ? `<a class="eq-entry" href="/idioms/entries/${card.entry_id}/">词典 →</a>` : ''}
         </p>
         ${card.definition ? `<p class="eq-def">${escape(card.definition)}</p>` : ''}

@@ -79,7 +79,6 @@
         <p>{{ example.note }}</p>
         <p class="couplet-endings">上联收在 <strong>{{ example.upper_end }}（{{ example.endings.0.pinyin }}）</strong> · 仄声<br>下联收在 <strong>{{ example.lower_end }}（{{ example.endings.1.pinyin }}）</strong> · 平声</p>
         <div class="couplets-actions" data-example-actions hidden>
-          <button class="couplets-plain" type="button" data-read="{{ example.id }}">听一听</button>
           <button class="couplets-plain" type="button" data-use="{{ example.id }}">用这副联改一改</button>
         </div>
       </article>
@@ -189,6 +188,5 @@
 
 </div>
 {{ course|json_script:'couplets-data' }}
-<script src="{% static 'speech.js' %}" defer></script>
-<script src="{% static 'study_topics/couplets.js' %}?v=2" defer></script>
+<script src="{% static 'study_topics/couplets.js' %}?v=3" defer></script>
 {% endblock %}

@@ -10,6 +10,7 @@ class PhraseAnswer(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, verbose_name='答题人', null=True, blank=True,
                              on_delete=models.CASCADE, related_name='phrase_answers')
     guest_key = models.CharField('游客会话键', max_length=64, blank=True, db_index=True)
+    attempt_id = models.UUIDField('作答标识', null=True, unique=True, editable=False)
     phrase = models.CharField('短语编号', max_length=16)
     chosen = models.CharField('所选英文', max_length=200)
     answer = models.CharField('正确英文', max_length=200)

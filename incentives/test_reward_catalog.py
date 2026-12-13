@@ -229,13 +229,48 @@ class RewardShopTests(TestCase):
 
     def test_redemption_returns_to_shop_and_records_one_deduction(self):
         self.client.force_login(self.user)
-        response = self.client.post(reverse('rewards-redeem'), {'item': self.item.pk, 'return_to': 'shop'})
+        PointEvent.objects.create(user=self.user, code='manual_bonus', points=100, note='已有积分')
+        form = self._form()
+        response = self.client.post(reverse('rewards-redeem'), form)
         self.assertRedirects(response, reverse('rewards-shop'), fetch_redirect_response=False)
         self.assertEqual(PointEvent.objects.get(user=self.user, code='redeem').points, -30)
         self.assertEqual(Redemption.objects.filter(user=self.user).count(), 1)
-        response = self.client.post(reverse('rewards-redeem'), {'item': self.item.pk, 'return_to': 'shop'})
+        response = self.client.post(reverse('rewards-redeem'), form)
         self.assertRedirects(response, reverse('rewards-shop'), fetch_redirect_response=False)
         self.assertEqual(Redemption.objects.filter(user=self.user).count(), 1)
+        self.assertEqual(PointEvent.objects.filter(user=self.user, code='redeem').count(), 1)
+        self.client.post(reverse('rewards-redeem'), self._form())
+        self.assertEqual(Redemption.objects.filter(user=self.user).count(), 2)
+        self.assertEqual(PointEvent.objects.filter(user=self.user, code='redeem').count(), 2)
+
+    def _form(self, page='rewards-shop'):
+        response = self.client.get(reverse(page))
+        token = response.context['items'][0]['confirmation']
+        self.assertContains(response, f'name="confirmation" value="{token}"')
+        return {'item': self.item.pk, 'return_to': 'shop', 'confirmation': token}
+
+    def test_changed_reward_requires_a_fresh_confirmation(self):
+        self.client.force_login(self.user)
+        form = self._form('rewards')
+        self.item.cost = 35
+        self.item.save()
+        response = self.client.post(reverse('rewards-redeem'), form, follow=True)
+        self.assertContains(response, '现在需要 35 积分')
+        self.assertFalse(Redemption.objects.filter(user=self.user).exists())
+        self.assertFalse(PointEvent.objects.filter(code='redeem').exists())
+        self.client.post(reverse('rewards-redeem'), self._form())
+        self.assertEqual(PointEvent.objects.get(code='redeem').points, -35)
+
+    def test_old_or_mismatched_confirmation_cannot_charge_anyone(self):
+        self.client.force_login(self.user)
+        form = self._form()
+        second = RewardItem.objects.create(name='另一份奖励', cost=10)
+        for changes in ({'item': second.pk}, {'confirmation': ''}, {'confirmation': 'invalid'}):
+            self.client.post(reverse('rewards-redeem'), {**form, **changes})
+        self.client.force_login(self.other)
+        PointEvent.objects.create(user=self.other, code='manual_bonus', points=100, note='已有积分')
+        self.client.post(reverse('rewards-redeem'), form)
+        self.assertFalse(PointEvent.objects.filter(code='redeem').exists())
 
     def test_return_destination_is_allowlisted_on_error(self):
         self.client.force_login(self.user)
@@ -309,12 +344,17 @@ class RewardCategoryFilterTests(TestCase):
         response = self.client.get(next_url)
         self.assertContains(response, 'name="category" value="toy"')
         item = RewardItem.objects.filter(category='toy', is_active=True).first()
-        response = self.client.post(reverse('rewards-redeem'), {'item': item.pk, 'return_to': 'shop', 'category': 'toy'})
+        token = response.context['items'][0]['confirmation']
+        response = self.client.post(reverse('rewards-redeem'), {
+            'item': item.pk, 'confirmation': token, 'return_to': 'shop', 'category': 'toy'})
         self.assertRedirects(response, next_url, fetch_redirect_response=False)
         self.assertEqual(Redemption.objects.get(user=self.user).item_id, item.pk)
         self.assertEqual(PointEvent.objects.get(user=self.user, code='redeem').points, -item.cost)
         expensive = RewardItem.objects.get(name='500 元大心愿')
-        response = self.client.post(reverse('rewards-redeem'), {'item': expensive.pk, 'return_to': 'shop', 'category': 'wish'})
+        rows = self.client.get(reverse('rewards-shop'), {'category': 'wish'}).context['items']
+        token = next(row['confirmation'] for row in rows if row['item'] == expensive)
+        response = self.client.post(reverse('rewards-redeem'), {
+            'item': expensive.pk, 'confirmation': token, 'return_to': 'shop', 'category': 'wish'})
         self.assertRedirects(response, reverse('rewards-shop') + '?category=wish', fetch_redirect_response=False)
         self.assertEqual(Redemption.objects.filter(user=self.user).count(), 1)
         response = self.client.post(reverse('rewards-redeem'), {'item': 'invalid', 'return_to': 'shop', 'category': 'https://invalid.example'})

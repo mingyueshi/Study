@@ -11,7 +11,7 @@
   const directoryLinks = [...directory.querySelectorAll('[data-hall-jump]')];
   const readingLinks = hall.querySelector('.hall-reading-links');
   const storyByHash = new Map(stories.map(story => ['#' + story.id, story]));
-  let current = null, playback = null;
+  let current = null;
 
   function focusReading(target) {
     if (workspace.dataset.slMode === 'compact' && workspace.dataset.slOpen === 'true') narrowToggle().click();
@@ -31,7 +31,6 @@
 
   function selectStory(story) {
     if (!story || current === story) return;
-    stopSpeech('已停止朗读。', true);
     current = story;
     stories.forEach(card => { card.hidden = card !== story; });
     directoryLinks.forEach(link => {
@@ -53,39 +52,6 @@
     if (focus && (match || hash === '#hall-results')) focusReading(match || results);
   }
 
-  function stopSpeech(message, cancel = false) {
-    if (!playback) return;
-    const {button, status} = playback;
-    playback = null;
-    if (cancel) window.speechSynthesis.cancel();
-    button.setAttribute('aria-pressed', 'false');
-    button.textContent = '朗读成语与释义';
-    status.textContent = message;
-  }
-
-  function speak(button) {
-    if (playback?.button === button) {
-      stopSpeech('已停止朗读。', true);
-      return;
-    }
-    stopSpeech('已停止朗读。', true);
-    const status = button.closest('[data-hall-story]').querySelector('[data-hall-speech-status]');
-    if (!window.SpeechKit || !window.speechSynthesis) {
-      status.textContent = '这台设备暂不支持语音朗读。';
-      return;
-    }
-    const task = {button, status};
-    playback = task;
-    button.setAttribute('aria-pressed', 'true');
-    button.textContent = '停止朗读';
-    status.textContent = '正在朗读。';
-    window.SpeechKit.speak(button.dataset.hallSay, {
-      lang: 'zh-CN',
-      onend() { if (playback === task) stopSpeech('朗读完成。'); },
-      onerror() { if (playback === task) stopSpeech('这次没有读出来。请检查设备语音后再试。'); },
-    });
-  }
-
   const opener = hall.querySelector('[data-hall-directory]');
   if (opener) {
     opener.hidden = false;
@@ -100,14 +66,6 @@
       });
     });
   }
-
-  hall.querySelectorAll('[data-hall-say]').forEach(button => {
-    button.hidden = false;
-    button.addEventListener('click', () => speak(button));
-  });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stopSpeech('已停止朗读。', true); });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') stopSpeech('已停止朗读。', true); });
-  window.addEventListener('pagehide', () => stopSpeech('已停止朗读。', true));
 
   hall.addEventListener('click', event => {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

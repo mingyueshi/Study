@@ -8,13 +8,11 @@
     </div>
     {% if reading %}
     <div class="story-actions">
-      <button class="study-reading-control" type="button" data-hall-say="{{ card.headword }}。{{ card.meaning }}" aria-pressed="false" hidden>朗读成语与释义</button>
       <a href="{% url 'idiom-entry' card.entry_id %}">查词典 <span aria-hidden="true">↗</span></a>
     </div>
     {% endif %}
   </header>
   {% if reading %}
-  <p class="story-audio-status" role="status" data-hall-speech-status></p>
   <blockquote class="story-quote">「{{ card.quote }}」</blockquote>
   <section class="story-body" aria-labelledby="story-body-{{ card.id }}">
     <h4 id="story-body-{{ card.id }}">典故</h4>

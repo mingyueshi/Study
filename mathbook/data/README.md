@@ -41,7 +41,9 @@ make mathbook-data                          # 或 node scripts/build_mathbook.cj
 
 例题自评与易错诊所题由 `scripts/build_questionbank.cjs` 从同一份
 `content_sources/math-data.js` 生成批次进题库。四上知识卡按 `math:{知识点ID}:example`
-打开对应的自评题，易错诊所按原始条目打开判断练习。自评记录孩子的对照结果，
+打开对应的自评题。修订例题在 `example` 中标记整数 `revision`（从 2 起），来源定位加上 `:rev2` 等后缀。
+[修订批次](../../questionbank/data/README.md#已有数据库补题)尚未导入时隐藏该题的自评入口，知识点链接保持不变。
+易错诊所按原始条目打开判断练习。自评记录孩子的对照结果，
 判断题由服务端判分。题库分别显示自评和客观答对，练完可以返回原知识点或易错诊所。
 
 ## 账号进度

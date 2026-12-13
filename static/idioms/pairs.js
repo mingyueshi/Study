@@ -1,6 +1,6 @@
 /* 成语配对：左右两栏各五张词卡，点左再点右提交配对；判定在服务端。
    签名态保存已配对结果与尝试次数；本页临时练习，刷新重开。
-   配对成功不整屏替换：横幅展示这一对（拼音/释义/朗读/词典），
+   配对成功不整屏替换：横幅展示这一对（拼音/释义/词典），
    剩余词卡原地继续，答错抖动两卡并保留左侧选中，键盘 1~5 / Esc 可用。 */
 'use strict';
 
@@ -71,7 +71,6 @@
     rowsEl.innerHTML = (result.rows || []).map(row =>
       `<div class="pairs-row${row.relation === 'near' ? ' near' : ' opp'}">` +
       `<b>${escape(row.a.headword)}</b><span class="pairs-relation">${escape(row.relation_label)}</span><b>${escape(row.b.headword)}</b>` +
-      `<button type="button" class="say-chip" data-say="${escape(row.a.headword)}。${escape(row.b.headword)}。" aria-label="朗读 ${escape(row.a.headword)} 和 ${escape(row.b.headword)}">🔊</button>` +
       `<p class="pairs-row-def">${escape(row.a.definition || row.b.definition || '')}</p></div>`).join('');
   }
 
@@ -82,7 +81,6 @@
   function matchedBanner(matched) {
     const def = (card) => card.definition
       ? `<p class="pairs-banner-def"><b>${escape(card.headword)}</b>${card.pinyin ? `<i>${escape(card.pinyin)}</i>` : ''}${escape(card.definition)}` +
-        ` <button type="button" class="say-chip" data-say="${escape(card.headword)}。${escape(card.definition)}" aria-label="朗读 ${escape(card.headword)}">🔊</button>` +
         (card.entry_id ? `<a class="pairs-dict" href="/idioms/entries/${card.entry_id}/">词典 →</a>` : '') + '</p>'
       : '';
     return `

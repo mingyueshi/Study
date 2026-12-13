@@ -20,7 +20,7 @@
 {% endblock %}
 {% block classical_main %}
 {% if q %}{% include 'classical/_matches.html' with unit_label=articles.0.unit_label %}{% endif %}
-  <div class="cw-facts"><span><strong>{{ articles|length }}</strong> {{ collection.part_label }}</span><span><strong>{{ unit_count }}</strong> {{ articles.0.unit_label }}原文与译解</span><span><strong>{{ question_count }}</strong> 道理解练习</span><span>听读 · 遮挡背诵 · 打印</span></div>
+  <div class="cw-facts"><span><strong>{{ articles|length }}</strong> {{ collection.part_label }}</span><span><strong>{{ unit_count }}</strong> {{ articles.0.unit_label }}原文与译解</span><span><strong>{{ question_count }}</strong> 道理解练习</span><span>断句 · 遮挡背诵 · 打印</span></div>
   <p class="cw-editorial">分段依本馆原典，其他版本的文字和分段可能不同。每次挑一小段慢慢读；遇到古代礼制、称谓和观念，可以与家长一起讨论。</p>
   <section class="cw-catalog" aria-labelledby="cw-books-title"><h2 id="cw-books-title">{{ collection.title }}篇章导读</h2><p class="cw-help">每{{ collection.part_label }}两道选择题、一题讲述自查。复习标记只保存在当前浏览器。</p><div class="cw-card-grid">
     {% for item in articles %}<article class="cw-card" id="book-{{ item.id }}" tabindex="-1" data-article-card="{{ item.id }}" data-revision="{{ item.revision }}"><div class="cw-card-top"><span class="cw-badge">第 {{ forloop.counter }} {{ collection.part_label }}</span><span>{{ item.sentences|length }} {{ item.unit_label }} · {{ item.character_count }} 字</span></div><h3><a href="{% url 'classical-detail' item.id %}">{{ item.title }}</a></h3><p>{{ item.intro }}</p><footer><span class="cw-read-mark" data-card-mark></span><a class="cw-card-link" href="{% url 'classical-detail' item.id %}">打开这一{{ collection.part_label }} →</a></footer></article>{% endfor %}

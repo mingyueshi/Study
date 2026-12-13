@@ -3,6 +3,7 @@ import json
 import random
 import re
 from pathlib import Path
+from uuid import uuid4
 
 from django.test import SimpleTestCase, TestCase
 
@@ -150,10 +151,11 @@ class PolyphoneReportTests(TestCase):
         cls.readings = [reading["pinyin"] for reading in char_index()[cls.item["char"]]["readings"]]
 
     def post_report(self, **overrides):
-        payload = {"char": self.item["char"], "word": self.item["readings"][0]["words"][0]["word"],
+        payload = {"attempt_id": str(uuid4()), "char": self.item["char"], "word": self.item["readings"][0]["words"][0]["word"],
                    "chosen": self.readings[0], "answer": self.readings[0]}
         payload.update(overrides)
-        return self.client.post("/hanzi/polyphones/api/report/", payload, content_type="application/json")
+        return self.client.post("/hanzi/polyphones/api/report/", payload,
+                                content_type="application/json", HTTP_X_TOPIC_OWNER="guest")
 
     def test_valid_reports_record_with_server_recomputed_correctness(self):
         # chosen 与 answer 一致：服务端重算为答对，前端的 correct 字段被忽略。

@@ -70,18 +70,6 @@
     }
   }
 
-  function report(round, chosen) {
-    const token = document.cookie.match(/(?:^|;\s*)primary_csrftoken=([^;]*)/)?.[1] || '';
-    fetch(practice.dataset.reportUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-CSRFToken': decodeURIComponent(token) },
-      keepalive: true,
-      body: JSON.stringify({ char: round.char, word: round.word, chosen, answer: round.answer }),
-    }).then((response) => (response.ok ? response.json() : null))
-      .then((data) => { if (data?.rewards) window.rewardToast?.(data.rewards); })
-      .catch(() => {});
-  }
-
   function answer(option) {
     const round = option.closest('[data-poly-round]');
     if (round.dataset.answered || question.hasAttribute('aria-busy')) return;
@@ -96,7 +84,8 @@
     if (!ok) option.classList.add('bad');
     round.querySelector('[data-poly-mask]').textContent = correct;
     round.querySelector('[data-poly-review]').hidden = false;
-    round.querySelector('[data-poly-feedback]').textContent = ok
+    const feedback = round.querySelector('[data-poly-feedback]');
+    feedback.textContent = ok
       ? `答对啦！「${word}」的「${char}」读 ${correct}。`
       : `再读一读：「${word}」的「${char}」读 ${correct}。`;
     stats.asked += 1;
@@ -104,7 +93,7 @@
     stats.streak = ok ? stats.streak + 1 : 0;
     try { localStorage.setItem(storageKey, JSON.stringify(stats)); } catch { /* 继续用本页计数 */ }
     renderStats();
-    report(round.dataset, chosen);
+    window.reportTopicAttempt(round, {char, word, chosen, answer: correct}, feedback);
   }
 
   async function loadPart(url, name, selector, signal) {
@@ -174,6 +163,11 @@
     const url = new URL(link.href);
     try {
       const nodes = await loadPart(url, 'practice', ':scope > [data-poly-round]');
+      const nextRound = Array.from(nodes).find((node) => node.matches?.('[data-poly-round]'));
+      if (nextRound.dataset.topicOwner !== question.querySelector('[data-poly-round]').dataset.topicOwner) {
+        practiceStatus.textContent = '登录状态已变化，请刷新后重新练习。';
+        return;
+      }
       window.TTS?.stopSequence();
       question.replaceChildren(...nodes);
       updateCharLinks(activeChar);

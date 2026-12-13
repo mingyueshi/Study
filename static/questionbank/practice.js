@@ -21,6 +21,11 @@
           || !saved.answers.every(answer => typeof answer?.correct === 'boolean' && answer.given)
           || (saved.completed && saved.answers.length !== saved.questions.length)
           || !Array.isArray(saved.hints) || !Number.isFinite(saved.elapsedMs)) return null;
+      if (board.dataset.singleQuestion === '1') {
+        const current = initialQuestions[0];
+        const previous = saved.questions[0];
+        if (!current || previous.uuid !== current.uuid || previous.revision !== current.revision) return null;
+      }
       return saved;
     } catch (_) { return null; }
   }
@@ -180,12 +185,17 @@
     saveRound();
     const response = await fetch(board.dataset.answerUrl, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf() },
+      headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf(), 'X-Questionbank-Owner': owner },
       body: JSON.stringify({ uuid: question.uuid, attempt_id: question.attempt_id, revision: question.revision, given: round.pending }),
     }).catch(() => null);
-    const verdict = response?.ok ? await response.json().catch(() => null) : null;
+    const verdict = await response?.json().catch(() => null);
     submitting = false;
-    if (typeof verdict?.correct !== 'boolean') {
+    if (response?.status === 409 && verdict?.code === 'owner_changed') {
+      pauseTimer();
+      showFeedback({correct: false, restart: true, head: verdict.error, reveal: '', explanation: '', steps: ''}, true);
+      return;
+    }
+    if (!response?.ok || typeof verdict?.correct !== 'boolean') {
       round.blocked = response?.status === 400 || response?.status === 409;
       saveRound();
       showSubmissionError(true);
