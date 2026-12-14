@@ -170,6 +170,16 @@ class DictionaryWordCardTests(PlatformFixture):
         self.assertEqual(links['bus stop'], '组')
         self.assertEqual(links['tram'], '类')
 
+    def test_textbook_expressions_use_the_same_dictionary_card_and_english_only_audio(self):
+        self.bus.source_payload['phrases'] = [{'en': 'by bus', 'zh': '乘公交车'}]
+        self.bus.save(update_fields=['source_payload'])
+        response = self.client.get(f'/items/{self.bus.pk}/')
+        self.assertTrue(response.context['is_dictionary_word'])
+        for text in ('by bus', 'catch the bus', 'miss the bus', 'Did you catch the bus?'):
+            self.assertContains(response, f'data-say="{text}"', count=1)
+        self.assertContains(response, '你赶上公交车了吗？')
+        self.assertNotRegex(response.content.decode(), r'data-say="[^"]*[一-鿿]')
+
     def test_word_card_renders_dictionary_driven_content(self):
         response = self.client.get(f'/items/{self.item.pk}/')
         self.assertEqual(response.status_code, 200)

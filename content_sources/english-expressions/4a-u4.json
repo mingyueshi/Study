@@ -1,0 +1,22 @@
+{
+  "wonderful": {"phrases":[["a wonderful idea","一个绝妙的主意"],["a wonderful time","一段美好的时光"]],"dialogue":[["Shall we turn this box into a boat?","咱们把这个箱子改成小船，好吗？"],["What a wonderful idea!","这主意太棒了！"]]},
+  "season": {"phrases":[["the strawberry season","草莓成熟的季节"],["the change of seasons","季节的更替"]],"dialogue":[["When does the strawberry season start?","草莓什么时候开始成熟？"],["In May on our farm. Come and pick some!","我们农场是五月。来摘一些吧！"]]},
+  "spring": {"phrases":[["spring flowers","春天开的花"],["the first day of spring","春天的第一天"]],"dialogue":[["Which spring flowers do you like best?","春天开的花里，你最喜欢哪种？"],["Daffodils, because they look like little trumpets!","黄水仙，因为它们像小喇叭！"]]},
+  "summer": {"phrases":[["the summer holidays","暑假"],["a summer evening","夏日的傍晚"]],"dialogue":[["What are you doing in the summer holidays?","暑假你打算做什么？"],["I'm going camping with my cousins.","我要和表兄妹们去露营。"]]},
+  "autumn": {"phrases":[["autumn leaves","秋天的树叶"],["early autumn","初秋"]],"dialogue":[["What can we make with these autumn leaves?","这些秋叶可以拿来做什么？"],["Let's make a lion's mane!","我们来做狮子的鬃毛吧！"]]},
+  "winter": {"phrases":[["a winter coat","一件冬天穿的外套"],["a cold winter morning","寒冷的冬日清晨"]],"dialogue":[["Why are you wearing a winter coat indoors?","你怎么在屋里还穿着冬天的外套？"],["I'm just about to go out.","我正要出门呢。"]]},
+  "favourite": {"phrases":[["your favourite song","你最喜欢的歌"],["my favourite book","我最喜欢的书"]],"dialogue":[["Can you play your favourite song?","你能弹一弹你最喜欢的歌吗？"],["Only if you sing along!","那你得跟着唱才行！"]]},
+  "birthday": {"phrases":[["a birthday present","一份生日礼物"],["on my birthday","在我生日那天"]],"dialogue":[["Can I invite Sam over on my birthday?","我过生日那天能请萨姆来家里玩吗？"],["Of course, and he can help decorate the cake.","当然可以，他还可以帮忙装饰蛋糕。"]]},
+  "fly": {"phrases":[["fly over the trees","飞过树梢"],["fly a paper plane","放飞纸飞机"]],"dialogue":[["Can your toy plane fly over the trees?","你的玩具飞机能飞过树梢吗？"],["It can hardly get off the ground!","它连飞起来都费劲！"]]},
+  "fly kites": {"phrases":[["fly kites on the beach","在沙滩上放风筝"],["learn to fly kites","学放风筝"]],"dialogue":[["Where did you learn to fly kites?","你是在哪儿学会放风筝的？"],["In the field behind Grandpa's house.","在爷爷家后面的田野里。"]]},
+  "happen": {"phrases":[["happen often","经常发生"],["happen again","再次发生"]],"dialogue":[["Do power cuts happen often?","这儿经常停电吗？"],["No, this is the first one this year.","不，这是今年头一回。"]]},
+  "snowstorm": {"phrases":[["a sudden snowstorm","一场突如其来的暴风雪"],["after the snowstorm","暴风雪过后"]],"dialogue":[["What did the garden look like after the snowstorm?","暴风雪过后，花园变成什么样了？"],["We could only see the top of the gate!","大门只剩顶上露在外面了！"]]},
+  "wait": {"phrases":[["wait in a queue","排队等候"],["wait your turn","等着轮到自己"]],"dialogue":[["Do we have to wait in a queue for tickets?","买票得排队吗？"],["No, I've already got ours.","不用，咱们的票我已经买好了。"]]},
+  "beach": {"phrases":[["a sandy beach","一片沙滩"],["walk along the beach","沿着海滩散步"]],"dialogue":[["Shall we walk along the beach?","咱们沿着海滩走走吧？"],["Yes, let's look for shells.","好啊，我们去找贝壳吧。"]]},
+  "sea": {"phrases":[["a view of the sea","海景"],["a dip in the sea","下海游一会儿"]],"dialogue":[["Does your room have a view of the sea?","从你的房间能看到海吗？"],["Yes, I can even see a lighthouse.","能，我还能看到一座灯塔呢。"]]},
+  "equator": {"phrases":[["cross the equator","穿过赤道"],["the equator on a globe","地球仪上的赤道"]],"dialogue":[["Can you find the equator on a globe?","你能在地球仪上找到赤道吗？"],["It's the line round the middle.","就是绕着中间的那条线。"]]},
+  "round": {"phrases":[["look round","四处看看"],["round the corner","在拐角那边"]],"dialogue":[["Is the bakery far?","面包店远吗？"],["No, it's just round the corner.","不远，拐个弯就到了。"]]},
+  "all year round": {"phrases":[["open all year round","全年开放"],["play football all year round","一年四季都踢足球"]],"dialogue":[["Is the pool open all year round?","游泳池全年都开放吗？"],["Yes, even when it snows.","是的，下雪天也开。"]]},
+  "quite": {"phrases":[["quite sure","十分确定"],["quite different","很不一样"]],"dialogue":[["Are you quite sure this is your bag?","你确定这是你的包吗？"],["Yes, look at my name on the strap.","确定，你看，背带上有我的名字。"]]},
+  "join": {"phrases":[["join the team","加入队伍"],["join in the game","一起参加游戏"]],"dialogue":[["Can I join in the game?","我能加入你们的游戏吗？"],["Yes, you can be the dragon!","当然，你来当龙吧！"]]}
+}

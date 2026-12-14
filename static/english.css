@@ -14,7 +14,12 @@
 .unit-nav .unit-words i { margin-left: 2px; font-style: normal; font-size: 12px; font-weight: 600; }
 .unit-nav .unit-card[aria-current="page"] .unit-words { color: color-mix(in srgb, var(--c, #609cbd) 90%, var(--ink)); }
 
-/* 关联词图例：反/近/根/组/类 */
+/* 关联词图例和词卡共用类型色。 */
+:is(.rel-legend, #english-cards) .t-opp { --rc: #b54043; }
+:is(.rel-legend, #english-cards) .t-near { --rc: #326ab6; }
+:is(.rel-legend, #english-cards) .t-family { --rc: #7651b7; }
+:is(.rel-legend, #english-cards) .t-phrase { --rc: #a35412; }
+:is(.rel-legend, #english-cards) .t-group { --rc: #24764d; }
 .rel-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .rel-legend > b { color: #465765; font-weight: 800; }
 .rel-legend .lg { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border: 1px solid color-mix(in srgb, var(--rc) 35%, #fff); border-radius: 9px; background: color-mix(in srgb, var(--rc) 10%, #fff); color: color-mix(in srgb, var(--rc) 72%, #33404d); }
@@ -51,13 +56,6 @@
 #english-cards .part i { font-style: normal; font-size: 15px; color: var(--muted, #586b62); }
 #english-cards .memo { margin: 16px 0 0; padding: 12px 15px; border: 1px solid #f0e4c3; border-radius: 14px; background: #fff8e8; color: #655638; font-size: 17px; line-height: 1.85; }
 
-/* 常见短语与句式（例） */
-#english-cards .phrases { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
-#english-cards .phrase { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; max-width: 100%; min-height: 46px; padding: 8px 13px; border: 1px solid #b9d8ee; border-radius: 13px; background: #eef6fc; color: var(--ink, #233e37); overflow-wrap: anywhere; text-align: left; cursor: pointer; transition: transform .12s ease, background .12s ease, box-shadow .12s ease; }
-#english-cards .phrase:hover { background: #e0effb; transform: translateY(-2px); box-shadow: 0 5px 12px #2c5f8618; }
-#english-cards .phrase:active { transform: scale(.97); }
-#english-cards .phrase b { font-size: 18px; font-weight: 800; color: #2c5f86; }
-#english-cards .phrase i { font-style: normal; font-size: 15px; color: #5a7285; font-weight: 600; }
 #english-cards .wcard-footer { display: flex; justify-content: flex-end; margin-top: auto; padding-top: 14px; }
 #english-cards .card-link { color: var(--muted, #586b62); font-size: 16px; transition: color .12s ease; }
 #english-cards .card-link:hover { color: var(--green, #22634c); }

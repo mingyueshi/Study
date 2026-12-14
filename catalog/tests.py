@@ -76,6 +76,38 @@ def knowledge_snapshot():
 
 
 class EnglishTextbookTests(PlatformFixture):
+    def test_unit_and_detail_share_additional_expressions_without_altering_original_cards(self):
+        snapshot = english_snapshot()
+        original = [{'en': 'play sports', 'zh': '做运动'}]
+        word = snapshot['modules'][0]['data']['ENGLISH_UNITS'][0]['words'][0]
+        word.update(key='4a-u1:sport', phrases=original)
+        import_snapshot(snapshot, publish=True)
+        item = ContentItem.objects.get(source_key='primary:english:4a-u1:4a-u1:sport')
+        unit_url = '/books/primary-english-first/?unit=4a-u1'
+        detail_url = f'/items/{item.pk}/'
+        for url in (unit_url, detail_url):
+            response = self.client.get(url)
+            self.assertContains(response, 'data-say="a team sport"', count=1)
+            self.assertContains(response, '你最喜欢什么运动？', count=1)
+            self.assertNotContains(response, 'data-say-seq="a team sport"')
+        self.assertContains(self.client.get(unit_url), 'data-say="play sports"')
+        item.refresh_from_db()
+        self.assertEqual(item.source_payload['phrases'], original)
+        item.import_locked = True
+        item.save(update_fields=['import_locked'])
+        for url in (unit_url, detail_url):
+            self.assertNotContains(self.client.get(url), 'data-say="a team sport"')
+        self.assertContains(self.client.get(unit_url), 'data-say="play sports"')
+
+    def test_expressions_depend_on_the_source_unit_not_just_the_word(self):
+        from .english_word_links import english_word_expressions
+        units = {}
+        for unit, phrase in [('4a-u3', 'a waterproof coat'), ('4b-u6', 'take off your coat')]:
+            item = ContentItem(kind='word', title='coat', source_key=f'primary:english:{unit}:{unit}:coat')
+            self.assertEqual(english_word_expressions(item, units)['phrases'][0][0], phrase)
+        for key in ('primary:english:4a-u3:4b-u6:coat', 'manual:coat', 'primary:english:4a-u9:4a-u9:coat'):
+            self.assertIsNone(english_word_expressions(ContentItem(kind='word', source_key=key), units))
+
     def test_travel_unit_uses_curated_links_for_existing_word_cards(self):
         snapshot = english_snapshot()
         snapshot['modules'][0]['data']['ENGLISH_UNITS'].append({

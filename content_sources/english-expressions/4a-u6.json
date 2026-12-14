@@ -1,0 +1,23 @@
+{
+  "wheel": {"phrases":[["the front wheel","前轮"],["a spare wheel","备用车轮"]],"dialogue":[["Why won't your bike move?","你的自行车怎么推不动了？"],["The front wheel is stuck.","前轮卡住了。"]]},
+  "left": {"phrases":[["to your left","在你左边"],["take the first left","在第一个路口左转"]],"dialogue":[["Where's the music room?","音乐教室在哪儿？"],["Take the first left and look for a blue door.","在第一个路口左转，找一扇蓝色的门。"]]},
+  "straight": {"phrases":[["straight ahead","正前方"],["go straight home","直接回家"]],"dialogue":[["Can you see the clock tower?","你能看见钟楼吗？"],["Yes, it's straight ahead.","能，就在正前方。"]]},
+  "library": {"phrases":[["a library card","一张借书证"],["borrow books from the library","从图书馆借书"]],"dialogue":[["How do I get a library card?","怎么才能办张借书证？"],["Let's ask at the front desk.","咱们去服务台问问吧。"]]},
+  "centre": {"phrases":[["a sports centre","一座体育中心"],["the centre of the circle","圆心"]],"dialogue":[["Where do you play badminton?","你在哪儿打羽毛球？"],["There's a sports centre next to our school.","我们学校旁边有个体育中心。"]]},
+  "cinema": {"phrases":[["a cinema ticket","一张电影票"],["outside the cinema","在电影院外面"]],"dialogue":[["Let's meet outside the cinema at two.","我们两点在电影院外面见吧。"],["Great, I'll bring the tickets.","好，我来带票。"]]},
+  "hospital": {"phrases":[["a children's hospital","一家儿童医院"],["visit someone in hospital","去医院探望病人"]],"dialogue":[["Where does your mum work?","你妈妈在哪儿工作？"],["She's a nurse at a children's hospital.","她在一家儿童医院当护士。"]]},
+  "supermarket": {"phrases":[["a supermarket trolley","一辆超市购物车"],["the nearest supermarket","最近的超市"]],"dialogue":[["How far is the nearest supermarket?","最近的超市离这儿有多远？"],["It's a five-minute walk.","走路五分钟就到。"]]},
+  "museum": {"phrases":[["a science museum","一座科学博物馆"],["the museum shop","博物馆商店"]],"dialogue":[["Where did you get that tiny dinosaur?","你那只小恐龙是从哪儿买的？"],["I bought it in the museum shop.","我在博物馆商店买的。"]]},
+  "tomorrow": {"phrases":[["tomorrow morning","明天上午"],["the day after tomorrow","后天"]],"dialogue":[["Is the class trip tomorrow morning?","班级出游是明天上午吗？"],["No, it's the day after tomorrow.","不是，是后天。"]]},
+  "woman": {"phrases":[["a young woman","一位年轻女子"],["the woman with the umbrella","那位拿着伞的女士"]],"dialogue":[["Who's the woman with the umbrella?","那位拿着伞的女士是谁？"],["She's our new art teacher.","她是我们新来的美术老师。"]]},
+  "excuse": {"phrases":[["please excuse the mess","请别介意这里这么乱"],["excuse me for being late","请原谅我迟到"]],"dialogue":[["Please excuse the mess in my room.","我房间里有点乱，请别介意。"],["Shall I help you tidy up?","我帮你收拾一下吧？"]]},
+  "excuse me": {"phrases":[["excuse me for a moment","失陪一下"],["excuse me, please","劳驾，请让一下"]],"dialogue":[["Excuse me, please. Can I get past?","劳驾，能让我过去吗？"],["Of course, let me move my bag.","当然，我把包挪开。"]]},
+  "wish": {"phrases":[["my birthday wish","我的生日愿望"],["wish you luck","祝你好运"]],"dialogue":[["Can I tell you my birthday wish?","我能把我的生日愿望告诉你吗？"],["Let me guess! Is it a puppy?","让我猜猜！是想要只小狗吗？"]]},
+  "true": {"phrases":[["a true story","一个真实的故事"],["true or false","对还是错"]],"dialogue":[["Is this film based on a true story?","这部电影是根据真实故事改编的吗？"],["Yes, it happened in our village!","是的，事情就发生在我们村里！"]]},
+  "step": {"phrases":[["take a step back","往后退一步"],["the next step","下一步"]],"dialogue":[["Could you take a step back for the photo?","拍照时你能往后退一步吗？"],["Is this far enough?","退到这儿够了吗？"]]},
+  "own": {"phrases":[["my own key","我自己的钥匙"],["in your own words","用你自己的话"]],"dialogue":[["Can you tell the story in your own words?","你能用自己的话讲讲这个故事吗？"],["Can I give it a different ending?","我能给它换个结尾吗？"]]},
+  "cross": {"phrases":[["cross the bridge","过桥"],["cross the river","过河"]],"dialogue":[["Do we need to cross the bridge?","我们要过桥吗？"],["No, the playground is on this side.","不用，游乐场就在这边。"]]},
+  "careful": {"phrases":[["a careful look","仔细看一眼"],["a careful driver","一位谨慎的司机"]],"dialogue":[["Take a careful look at the picture.","仔细看一看这幅画。"],["Oh, there's a face in the clouds!","哇，云里藏着一张脸！"]]},
+  "be careful": {"phrases":[["be careful on the stairs","上下楼梯要小心"],["be careful not to slip","小心别滑倒"]],"dialogue":[["Be careful not to slip on the ice.","小心别在冰上滑倒。"],["I'll hold your hand.","我会拉着你的手。"]]},
+  "underground": {"phrases":[["live underground","生活在地下"],["an underground station","一座地铁站"]],"dialogue":[["Which animals live underground?","哪些动物住在地下？"],["Moles do!","鼹鼠呀！"]]}
+}

@@ -7,7 +7,7 @@ from django.http import JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_http_methods
-from catalog.english_word_links import english_word_links
+from catalog.english_word_links import english_word_expressions, english_word_links
 from catalog.learning_digest import learning_digest
 from catalog.models import ENGLISH_RELATION_TAGS, Placement, published_items
 from lexicon.models import ContentEntryLink, SourceRecord
@@ -144,6 +144,8 @@ def item_detail(request, pk):
             line['en'] for line in (lines or []) if isinstance(line, dict) and isinstance(line.get('en'), str)
         )
     if item.kind == 'word':
+        if item.module.code == 'english':
+            context['word_expressions'] = english_word_expressions(item)
         card = word_card_context(item, resolver)
         if card.get('word_lexicon'):
             # 固定关联失效时仍走受保护词卡；不能降级到旧中文副本。

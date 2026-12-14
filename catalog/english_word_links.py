@@ -1,5 +1,6 @@
 from functools import lru_cache
 import json
+import re
 
 from django.conf import settings
 
@@ -31,3 +32,17 @@ def english_word_links(item):
     payload = item.source_payload if isinstance(item.source_payload, dict) else {}
     links = payload.get('links')
     return links if isinstance(links, list) else []
+
+
+def english_word_expressions(item, units=None):
+    """按原始单元区分同形词。同一页共用已读单元，改编排后刷新即可看到。"""
+    match = re.fullmatch(r'primary:english:([a-z0-9-]+):\1:(.+)', item.source_key or '')
+    if item.import_locked or not match:
+        return None
+    unit, word = match.groups()
+    if units is None:
+        units = {}
+    if unit not in units:
+        source = settings.BASE_DIR / 'content_sources/english-expressions' / f'{unit}.json'
+        units[unit] = json.loads(source.read_text(encoding='utf-8')) if source.is_file() else {}
+    return units[unit].get(word)

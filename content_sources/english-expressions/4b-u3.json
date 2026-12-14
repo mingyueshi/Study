@@ -1,0 +1,16 @@
+{
+  "talent": {"phrases":[["a talent for drawing","绘画天赋"],["a hidden talent","隐藏的才艺"]],"dialogue":[["You've got a talent for drawing!","你真有画画的天赋！"],["Thanks! Shall I draw your cat next?","谢谢！下一张我画你家的猫好吗？"]]},
+  "act": {"phrases":[["act out a story","把故事演出来"],["act the part of a king","扮演国王"]],"dialogue":[["Shall we act out a story?","咱们演个故事吧？"],["Yes! Can I be the big bad wolf?","好呀！我能演大灰狼吗？"]]},
+  "magic": {"phrases":[["a magic show","一场魔术表演"],["a bit of magic","一点小魔术"]],"dialogue":[["Want to see a bit of magic?","想看个小魔术吗？"],["Yes! Can you make this coin disappear?","想！你能把这枚硬币变没吗？"]]},
+  "shine": {"phrases":[["a chance to shine","大显身手的机会"],["shine in the dark","在黑暗中发光"]],"dialogue":[["It's my turn to sing. I'm nervous!","轮到我唱了，我好紧张！"],["You know the song. This is your chance to shine!","这首歌你很熟。这下可以大显身手啦！"]]},
+  "puzzle": {"phrases":[["a missing puzzle piece","一块找不到的拼图"],["solve a puzzle","解开一个谜题"]],"dialogue":[["Can you help me solve a puzzle?","你能帮我解个谜吗？"],["Of course. What's the first clue?","当然。第一条线索是什么？"]]},
+  "dancer": {"phrases":[["a ballet dancer","一名芭蕾舞演员"],["a street dancer","一名街舞舞者"]],"dialogue":[["Who's the ballet dancer in this photo?","照片里跳芭蕾舞的是谁呀？"],["That's Mum when she was young!","那是妈妈年轻的时候！"]]},
+  "win": {"phrases":[["win a prize","获奖"],["win the race","赢得赛跑"]],"dialogue":[["Did you win a prize?","你得奖了吗？"],["Yes, I got a box of paints!","得了，奖品是一盒颜料！"]]},
+  "just": {"phrases":[["just one more","再来一个就好"],["just for fun","只是为了好玩"]],"dialogue":[["Are you making a film for school?","你是在给学校拍片子吗？"],["No, it's just for fun.","不是，就是拍着玩的。"]]},
+  "duck": {"phrases":[["a rubber duck","一只橡皮鸭"],["a duck on the pond","池塘里的一只鸭子"]],"dialogue":[["Have you seen my rubber duck?","你看到我的橡皮鸭了吗？"],["It's floating in the bath.","它在浴缸里漂着呢。"]]},
+  "boy": {"phrases":[["the boy in blue","穿蓝衣服的男孩"],["a baby boy","一个男宝宝"]],"dialogue":[["Who's the boy in blue?","穿蓝衣服的男孩是谁？"],["He's my cousin. He's playing the drums today.","他是我表哥。今天他负责打鼓。"]]},
+  "anything": {"phrases":[["anything to eat","有什么吃的"],["choose anything you like","随便挑你喜欢的东西"]],"dialogue":[["Have we got anything to eat?","咱们还有什么吃的吗？"],["There are two apples in my bag.","我包里有两个苹果。"]]},
+  "cock-a-doodle-doo": {"phrases":[["go cock-a-doodle-doo","发出喔喔喔的叫声"],["Cock-a-doodle-doo! Wake up!","喔喔喔！醒醒啦！"]],"dialogue":[["What does the cockerel say?","公鸡怎么叫呀？"],["Cock-a-doodle-doo! It's morning!","喔喔喔！天亮啦！"]]},
+  "enough": {"phrases":[["enough buns for everyone","够大家分的小面包"],["warm enough to swim","暖和得可以游泳了"]],"dialogue":[["Have we got enough buns for everyone?","我们的小面包够大家分吗？"],["Yes, there's a bun for each of us.","够，咱们每人都有一个小面包。"]]},
+  "slowly": {"phrases":[["read slowly","慢慢读"],["breathe in slowly","慢慢吸气"]],"dialogue":[["Could you read slowly?","你能读慢一点吗？"],["Sure. Tell me when to turn the page.","行。该翻页了就告诉我。"]]}
+}

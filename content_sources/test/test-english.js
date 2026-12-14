@@ -70,6 +70,44 @@ for (const unit of ENGLISH_UNITS) {
 ok(total === 310, '总词数应为 310，实际 ' + total);
 ok(ENGLISH_WORDS.length === total, '练习索引导出数应与词卡数一致');
 
+console.log('— 搭配和双人对话 —');
+const expressionKey = en => en.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const extensionsByHeadword = new Map();
+for (const unit of ENGLISH_UNITS) {
+  const entries = require('../english-expressions/' + unit.id + '.json');
+  ok(Object.keys(entries).length === unit.words.length, unit.id + ' 拓展应逐词对应教材');
+  for (const word of unit.words) {
+    const tag = word.key;
+    const entry = entries[word.en];
+    ok(entry && Object.keys(entry).sort().join(',') === 'dialogue,phrases', tag + ' 缺搭配或对话');
+    if (!entry) continue;
+    const seen = extensionsByHeadword.get(word.en) || new Set();
+    extensionsByHeadword.set(word.en, seen);
+    for (const item of [...word.phrases, ...word.links, word]) seen.add(expressionKey(item.en));
+    const head = new RegExp('\\b' + expressionKey(word.en) + '(?:es|s)?\\b');
+    for (const name of ['phrases', 'dialogue']) {
+      const lines = entry[name];
+      ok(Array.isArray(lines) && lines.length === 2, tag + ' ' + name + ' 应有两条');
+      if (!Array.isArray(lines)) continue;
+      let matches = 0;
+      for (const pair of lines) {
+        const valid = Array.isArray(pair) && pair.length === 2 && pair.every(s => typeof s === 'string' && s.trim() === s && s);
+        ok(valid, tag + ' 需一对双语文本');
+        if (!valid) continue;
+        const [en, zh] = pair;
+        ok(/[a-z]/i.test(en) && !/[\u4e00-\u9fff<>\n]| {2}/.test(en), tag + ' 点读只能使用英文：' + en);
+        ok(/[\u4e00-\u9fff]/.test(zh) && !/[<>\n]/.test(zh), tag + ' 译文缺失：' + en);
+        if (name === 'dialogue') ok(/^[A-Z].*[.!?]$/.test(en), tag + ' 对话须有首字母大写和句末标点：' + en);
+        const key = expressionKey(en);
+        if (head.test(key)) matches++;
+        ok(!seen.has(key), tag + ' 重复表达：' + en);
+        seen.add(key);
+      }
+      ok(matches >= (name === 'phrases' ? 2 : 1), tag + ' 两条搭配和整段对话都要用到目标词');
+    }
+  }
+}
+
 console.log('— 单元关联词 —');
 for (const [unitId, words] of Object.entries(CURATED_WORD_LINKS)) {
   const unit = ENGLISH_UNITS.find(item => item.id === unitId);

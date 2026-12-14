@@ -25,7 +25,7 @@ function speech() {
 }
 async function layout(page) {
   const overflow = await page.evaluate(() => [document.documentElement,
-    ...document.querySelectorAll('.ef-bar,.ef-dialog[open],.ef-stage,.ef-modes,.ef-form,.ef-move')]
+    ...document.querySelectorAll('.ef-bar,.ef-dialog[open],.ef-stage,.ef-modes,.ef-form,.ef-move,.word-expressions,.word-talk,.word-turns')]
     .filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.className || el.tagName));
   assert.deepEqual(overflow, [], page.url() + ' ' + overflow.join(', '));
 }
@@ -183,6 +183,47 @@ async function words(page, path) {
     assert.ok(await page.isEnabled(open));
   }
 }
+async function expressions(page) {
+  for (const [path, word, sample] of [
+    [book + '?unit=4a-u2', 'dish', 'dry the dishes'],
+    ['/books/primary-english-second/?unit=4b-u6', 'coat', 'take off your coat'],
+  ]) {
+    await page.goto(url(path));
+    const panel = page.locator('[data-expression-word="' + word + '"]');
+    const pairs = panel.locator('.word-pairs button');
+    assert.equal(await pairs.count(), 2);
+    assert.equal(await pairs.locator('mark').count(), 2);
+    assert.equal(await pairs.first().getAttribute('data-say'), sample);
+    await pairs.first().click();
+    assert.equal(await spoken(page), sample);
+    const talk = panel.locator('.word-talk');
+    const turns = talk.locator('[data-say]');
+    assert.ok(await turns.first().isHidden());
+    await talk.locator('summary').press('Enter');
+    assert.equal(await turns.count(), 2);
+    await talk.locator('[data-swap-roles]').click();
+    assert.deepEqual(await talk.locator('.word-role').allTextContents(), ['孩子', '家长']);
+    await talk.locator('[data-cover-english]').click();
+    assert.equal(await talk.locator('[lang=en]:visible').count(), 0);
+    assert.equal(await talk.locator('[lang=zh]:visible').count(), 2);
+    await turns.first().click();
+    assert.equal(await spoken(page), await turns.first().getAttribute('data-say'));
+    await talk.locator('[data-cover-english]').click();
+    assert.equal(await talk.locator('[lang=en]:visible').count(), 2);
+    await layout(page);
+    await page.click('#tts-unit-play:visible, .ef-bar [data-play]:visible');
+    assert.equal(await spoken(page), word);
+    await page.click('#tts-sequence-stop:visible, .ef-bar [data-stop]:visible');
+    const lines = await panel.locator('[data-say]').evaluateAll(nodes => nodes.map(n => n.dataset.say));
+    const detail = page.locator('.wcard[data-say-seq="' + word + '"] .card-link');
+    await page.goto(url(await detail.getAttribute('href')));
+    assert.ok(await turns.first().isVisible());
+    assert.deepEqual(await panel.locator('[data-say]').evaluateAll(nodes => nodes.map(n => n.dataset.say)), lines);
+    await turns.last().click();
+    assert.equal(await spoken(page), lines.at(-1));
+    await layout(page);
+  }
+}
 async function examples(page) {
   for (const path of ['/grammar/', '/pronouns/', '/pronouns/possessive/', '/english-mnemonics/']) {
     await page.goto(url(path));
@@ -230,6 +271,7 @@ async function examples(page) {
       await roleplay(page);
       await words(page, book);
       await words(page, '/words/');
+      await expressions(page);
       await examples(page);
       await page.evaluate(() => { delete window.SpeechKit; });
       await page.click(open);

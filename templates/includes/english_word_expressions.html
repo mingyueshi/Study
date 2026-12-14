@@ -1,0 +1,39 @@
+{% if examples or expressions %}
+<div class="word-expressions" data-expression-word="{{ word }}">
+  {% if examples %}
+  <div class="wsec">
+    <span class="seclabel" title="原有短语与例句">例</span>
+    <div class="phrases">
+      {% for phrase in examples %}
+      <button class="phrase" type="button" data-say="{{ phrase.en }}" aria-label="朗读 {{ phrase.en }}" title="点一下朗读英文"><b lang="en">{{ phrase.en }}</b><i>{{ phrase.zh }}</i></button>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  {% if expressions %}
+  <div class="wsec">
+    <span class="seclabel" title="拓展搭配">搭</span>
+    <div class="phrases word-pairs">
+      {% for en, zh in expressions.phrases %}
+      <button class="phrase" type="button" data-say="{{ en }}" aria-label="朗读 {{ en }}" title="点一下朗读英文"><b lang="en">{{ en }}</b><i>{{ zh }}</i></button>
+      {% endfor %}
+    </div>
+  </div>
+  <details class="word-talk"{% if expanded %} open{% endif %}>
+    <summary>亲子对话<span>拓展 · 点一句听英文</span></summary>
+    <div class="word-turns">
+      {% for en, zh in expressions.dialogue %}
+      <button type="button" data-say="{{ en }}" data-reading-detail>
+        <span class="word-role">{% if forloop.first %}家长{% else %}孩子{% endif %}</span>
+        <span><b lang="en">{{ en }}</b><span lang="zh">{{ zh }}</span></span>
+      </button>
+      {% endfor %}
+    </div>
+    <div class="word-talk-actions" hidden>
+      <button type="button" data-swap-roles>换角色</button>
+      <button type="button" data-cover-english>遮住英文</button>
+    </div>
+  </details>
+  {% endif %}
+</div>
+{% endif %}
