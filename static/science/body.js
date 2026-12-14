@@ -3,17 +3,50 @@
 
   const viewer = document.getElementById('body-media-dialog');
   if (viewer && typeof viewer.showModal === 'function') {
+    const large = viewer.querySelector('[data-large-photo]');
+    const viewport = viewer.querySelector('.bf-viewport');
+    const zoom = viewer.querySelector('[data-bf-zoom]');
+    const task = viewer.querySelector('[data-bf-photo-task]');
+    let clues = [], index = 0;
+    function showClue() {
+      task.textContent = (index === 0 ? '孩子找' : '家长找') + ' · ' + clues[index];
+    }
+    function magnify(active, x = .5, y = .5) {
+      viewport.classList.toggle('bf-enlarged', active);
+      zoom.setAttribute('aria-pressed', String(active));
+      zoom.textContent = active ? '还原全图' : '放大细节 2×';
+      if (active) {
+        viewport.scrollLeft = x * large.clientWidth - viewport.clientWidth / 2;
+        viewport.scrollTop = y * large.clientHeight - viewport.clientHeight / 2;
+      }
+    }
+    viewer.querySelector('[data-bf-find]').addEventListener('click', () => {
+      index = 1 - index;
+      showClue();
+    });
+    zoom.addEventListener('click', () => magnify(!viewport.classList.contains('bf-enlarged')));
+    large.addEventListener('click', event => {
+      magnify(!viewport.classList.contains('bf-enlarged'), event.offsetX / large.clientWidth, event.offsetY / large.clientHeight);
+    });
+    large.addEventListener('load', () => {
+      viewport.style.setProperty('--bf-ratio', String(large.naturalWidth / large.naturalHeight));
+    });
     document.querySelectorAll('[data-body-photo]').forEach(link => {
       link.addEventListener('click', event => {
         event.preventDefault();
         const card = link.closest('figure');
         const photo = link.querySelector('img');
-        const large = viewer.querySelector('[data-large-photo]');
+        clues = [...card.querySelectorAll('.body-media-clues li')].map(el => el.textContent);
+        index = 0;
+        showClue();
+        magnify(false);
+        viewport.style.removeProperty('--bf-ratio');
         large.src = link.href;
         large.alt = photo.alt;
         viewer.querySelector('h2').textContent = card.querySelector('h3').textContent;
         viewer.querySelector('[data-large-caption]').textContent = card.querySelector('.body-media-description').textContent;
         viewer.showModal();
+        viewer.scrollTop = 0;
       });
     });
   }

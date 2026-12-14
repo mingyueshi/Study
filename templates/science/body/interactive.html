@@ -46,6 +46,7 @@
     <p data-process-body>{{ lesson.animation.modes.0.phases.0.body }}</p>
   </div>
   <p class="body-process-note">{{ lesson.animation.note }}</p>
+  <div id="activity" data-body-activity="{{ lesson.slug }}"></div>
   <noscript><p>当前显示静态图，也可以展开下面的过程说明。</p>{% for mode in lesson.animation.modes %}<details><summary>{{ mode.label }}</summary><ol>{% for phase in mode.phases %}<li><strong>{{ phase.title }}</strong>：{{ phase.body }}</li>{% endfor %}</ol></details>{% endfor %}</noscript>
   {{ lesson.animation|json_script:"body-animation-data" }}
 </section>

@@ -157,6 +157,7 @@ test: ## 跑全量测试（需先 install）
 	$(MANAGE) test
 
 test-frontend: ## 跑 Node 前端回归测试
+	node --test scripts/test_body_family.cjs scripts/test_body_exchange.cjs scripts/test_body_rhythm.cjs scripts/test_body_frames.cjs
 	node --test scripts/test_microbe_family.cjs scripts/test_microbe_food.cjs scripts/test_microbe_optics.cjs scripts/test_microbe_defense.cjs scripts/test_microbe_habits.cjs
 	node --test scripts/test_matter_family.cjs scripts/test_matter_phase.cjs scripts/test_matter_elements.cjs scripts/test_matter_mix.cjs scripts/test_matter_figures.cjs
 	node --test scripts/test_sci_family.cjs scripts/test_sci_design.cjs scripts/test_sci_field.cjs scripts/test_sci_listen.cjs scripts/test_sci_optics.cjs

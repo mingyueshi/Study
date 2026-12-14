@@ -2,24 +2,25 @@
 {% load static %}
 {% block title %}{{ station.title }} · 乐学堂{% endblock %}
 {% block station %}
-<header class="body-hero">
+<header class="body-hero bf-home" id="trails">
   <div class="body-hero-copy">
-    <p class="body-kicker"><span></span> 生命世界 · 身体观察手册</p>
+    <p class="body-kicker"><span></span> 生命世界 · 亲子探索</p>
     <h1>{{ station.title }}</h1>
-    <p class="body-intro">{{ station.intro }}</p>
-    <p class="body-station-stats"><span><strong>{{ lesson_count }}</strong> 张身体地图</span><span><strong>{{ media_count }}</strong> 幅观察图像</span><span><strong>{{ question_count }}</strong> 道课程自测</span><span><strong>{{ expedition.challenges|length }}</strong> 道定位挑战</span></p>
-    <div class="body-hero-actions">
-      <a class="body-button body-button-primary" href="#missions">打开人体图层 ↓</a>
-      <a class="body-button body-button-light" href="#healthy-life">健康生活实验台</a>
-      <a class="body-button body-button-light" href="#growth">看看身体怎么长大</a>
-      <a class="body-button body-button-light" href="#lessons">课程目录</a>
-      <a class="body-button body-button-light" href="{% url 'science-body-lesson' 'circulation' %}#heart">看心脏泵血 ↗</a>
-    </div>
+    <p class="body-intro">挑一条路线，每条走四站。轮流猜，动手试，再换孩子讲给你听。</p>
+    <nav class="bf-trails" aria-label="选一条亲子路线">
+      {% for trail in trails %}
+      <a href="{% url 'science-body-lesson' trail.steps.0 %}#together" data-bf-trail="{{ trail.id }}">
+        {% include 'science/body/trail-icon.html' %}
+        <span><strong>{{ trail.name }}</strong><small>{{ trail.prompt }}</small></span>
+        <span aria-hidden="true">→</span>
+      </a>
+      {% endfor %}
+    </nav>
   </div>
   <figure class="body-cover">
     <svg viewBox="0 0 500 380" role="group" aria-label="点身体地图，打开一课">
-      <use href="{% static 'science/body-atlas.svg' %}#atlas"></use>
-      <path d="M153 41 221 58M355 42l-77 29" stroke="#68918b" stroke-width="2" fill="none"/>
+      <use href="{% static 'science/body-atlas.svg' %}?v=20261214a#atlas"></use>
+      <path d="M153 41 229 52M355 42l-89 30" stroke="#68918b" stroke-width="2" fill="none"/>
       <a href="{% url 'science-body-lesson' 'nerves' %}" aria-label="大脑与神经，跟消息跑接力">
         <rect x="20" y="20" width="133" height="36" rx="10" fill="#dceced" stroke="#7babb2"/><text x="86" y="44" text-anchor="middle" font-size="16" font-weight="750" fill="#275b62">大脑与神经</text>
       </a>
@@ -31,16 +32,26 @@
       <a href="{% url 'science-body-lesson' 'circulation' %}" aria-label="循环，看心脏怎样送血"><rect class="body-atlas-hit" x="366" y="77" width="115" height="55" rx="12"/></a>
       <a href="{% url 'science-body-lesson' 'movement' %}" aria-label="骨骼肌肉，弯一弯手臂"><rect class="body-atlas-hit" x="366" y="247" width="115" height="55" rx="12"/></a>
     </svg>
-    <figcaption><span>图 01</span> 点图上的标签，打开一个小剧场</figcaption>
+    <figcaption>点图上的标签看动画，或<a href="#missions">切换全身图层 ↓</a></figcaption>
   </figure>
 </header>
+<nav class="bf-links" aria-label="身体地图工具">
+  <a href="#lessons">{{ lesson_count }} 课目录</a>
+  <a href="#missions">人体图层与定位</a>
+  <a href="#relay" data-bf-game-link hidden>身体接力赛</a>
+  <a href="#discoveries" data-bf-count hidden>发现册</a>
+  <a href="#healthy-life">健康生活实验台</a>
+  <a href="#growth">成长路线</a>
+  <a href="{% url 'science-body-lesson' 'circulation' %}#heart">看心脏泵血 ↗</a>
+</nav>
 {% include 'science/body/expedition.html' %}
 {% include 'science/body/healthy-life.html' %}
 {% include 'science/body/growth.html' %}
 {% include 'science/body/passport.html' %}
+{% include 'science/body/family-home.html' %}
 <section class="body-section" id="lessons" aria-labelledby="body-lessons-title">
   <div class="body-section-heading">
-    <p class="body-kicker">观察路线</p>
+    <p class="body-kicker">{{ media_count }} 幅观察图像 · {{ question_count }} 道自测 · {{ expedition.challenges|length }} 道定位挑战</p>
     <h2 id="body-lessons-title">{{ lesson_count }} 张身体地图</h2>
   </div>
   <ol class="body-lesson-grid">

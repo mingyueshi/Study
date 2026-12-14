@@ -1,0 +1,41 @@
+<section id="relay" class="body-panel bf-relay" data-bf-relay hidden aria-labelledby="bf-relay-title">
+  <div class="bf-section-head">
+    <h2 id="bf-relay-title">身体接力赛</h2>
+    <button type="button" data-bf-reset>重玩</button>
+  </div>
+  <nav aria-label="选一条路线复习">
+    {% for trail in trails %}<a href="#relay-{{ trail.id }}" id="relay-{{ trail.id }}" data-bf-game="{{ trail.id }}">{{ trail.name }}</a>{% endfor %}
+  </nav>
+  <div class="bf-play">
+    <div class="bf-riddle">
+      <strong data-bf-turn></strong>
+      <p data-bf-clue></p>
+    </div>
+    <div class="bf-answers">
+      <div data-bf-choices></div>
+      <p data-bf-feedback role="status"></p>
+      <button type="button" data-bf-deal hidden>下一棒 →</button>
+    </div>
+  </div>
+  <details data-bf-finale hidden>
+    <summary>听听另一种讲法</summary><p></p>
+  </details>
+</section>
+{{ trails|json_script:"bf-relay-data" }}
+<section class="body-panel bf-book" id="discoveries" hidden aria-labelledby="bf-book-title">
+  <div class="bf-section-head">
+    <h2 id="bf-book-title">我们的身体发现册</h2>
+    <button type="button" data-bf-print hidden>打印发现册</button>
+  </div>
+  <p data-bf-summary>在各课的亲子发现卡里，把观察和想法分开写。这里可以重读、打印和回到原课。</p>
+  <div class="bf-cards">
+    {% for item in lessons %}
+    <article data-bf-card="{{ item.slug }}" hidden>
+      <h3><a href="{% url 'science-body-lesson' item.slug %}#discovery">{{ item.label }} · {{ item.title }} ↗</a></h3>
+      <p><b>我在图里看到</b><span data-bf-seen></span></p>
+      <p><b>我的解释或新问题</b><span data-bf-idea></span></p>
+    </article>
+    {% endfor %}
+  </div>
+  <a href="#trails">再选一条路线 ↑</a>
+</section>

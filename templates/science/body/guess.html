@@ -1,0 +1,15 @@
+<section class="bf-guess" aria-labelledby="bf-ask" data-bf-round>
+  <h2 id="bf-ask"><span>先猜一猜</span> {{ lesson.family.ask }}</h2>
+  <div class="bf-poll" hidden>
+    <strong role="status" tabindex="-1">孩子先选</strong>
+    {% for option in lesson.family.options %}<button type="button" data-bf-vote>{{ option }}</button>{% endfor %}
+    <button type="button" data-bf-again hidden>重新猜</button>
+  </div>
+  <details class="bf-hint"><summary>家长提示 · 看哪里</summary><p>{{ lesson.family.hint }}</p></details>
+  <div class="bf-shortcuts">
+    <a href="#activity">{% if process_observation_id %}玩定格侦探{% else %}动手看图{% endif %} ↓</a>
+    <a href="#discovery">对照证据 ↓</a>
+    <a href="#checkup">三题挑战 ↓</a>
+    <span class="body-course-progress" data-current-progress hidden></span>
+  </div>
+</section>

@@ -6,6 +6,8 @@
 <link rel="stylesheet" href="{% static 'science/body-lab.css' %}?v=20261122">
 {% if process_observation_id %}<link rel="stylesheet" href="{% static 'science/body-process.css' %}?v=32060123b929">{% endif %}
 {% if process_observation_id %}<link rel="stylesheet" href="{% static 'study_topics/map-skills/experiment.css' %}?v=1d0d085a4e06">{% endif %}
+{% if body_activity %}<link rel="stylesheet" href="{% static 'science/body-'|add:body_activity|add:'.css' %}?v=20261214a">{% endif %}
+<link rel="stylesheet" href="{% static 'science/body-family.css' %}?v=20261214a">
 <div class="body-station color-science">
   {% if not process_observation_id %}
   <nav class="study-topic-nav" aria-label="人体奥秘站导航">
@@ -15,9 +17,14 @@
   {% block station %}{% endblock %}
   {{ body_progress|json_script:"body-progress-data" }}
   <script src="{% static 'science/body-progress.js' %}?v=20261116" defer></script>
-  <script src="{% static 'science/body.js' %}?v=8512878a18b7" defer></script>
-  {% if process_observation_id %}<script src="{% static 'science/body-process.js' %}?v=c8b72bba11ad" defer></script>{% endif %}
+  <script src="{% static 'science/body.js' %}?v=20261214a" defer></script>
+  {% if process_observation_id %}<script src="{% static 'science/body-process.js' %}?v=20261214a" defer></script>{% endif %}
   {% if process_observation_id %}<script src="{% static 'study_topics/map-skills/experiment.js' %}?v=c2884b21d5bb" defer></script>{% endif %}
+  {% if body_activity %}
+  <script src="{% static 'science/body-'|add:body_activity|add:'-data.js' %}?v=20261214a" defer></script>
+  <script src="{% static 'science/body-'|add:body_activity|add:'.js' %}?v=20261214a" defer></script>
+  {% endif %}
+  <script src="{% static 'science/body-family.js' %}?v=20261214a" defer></script>
   {% block station_scripts %}{% endblock %}
 </div>
 {% endblock %}

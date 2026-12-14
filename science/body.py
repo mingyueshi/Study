@@ -23,6 +23,13 @@ def load_content():
     content = json.loads(source.read_text(encoding='utf-8'))
     if content['schema_version'] != 1:
         raise ImproperlyConfigured('人体奥秘站的数据版本不受支持。')
+    by_slug = {lesson['slug']: lesson for lesson in content['lessons']}
+    for trail in content['trails']:
+        trail['cards'] = [
+            {'slug': slug, 'label': by_slug[slug]['label'], 'clue': by_slug[slug]['family']['clue'],
+             'reason': by_slug[slug]['family']['evidence']}
+            for slug in trail['steps']
+        ]
     return {
         **content,
         'study_area': 'science',
@@ -49,9 +56,16 @@ def detail(request, slug):
     lessons = content['lessons']
     for index, lesson in enumerate(lessons):
         if lesson['slug'] == slug:
+            trail = next(t for t in content['trails'] if slug in t['steps'])
+            position = trail['steps'].index(slug)
             return render(request, 'science/body/detail.html', {
                 **content,
                 'lesson': lesson,
+                'trail': trail,
+                'station_number': position + 1,
+                'next_station': trail['cards'][position + 1] if position + 1 < len(trail['steps']) else None,
+                'body_activity': ('frames' if slug in PROCESS_OBSERVATION_IDS else
+                                  'exchange' if slug in ('endocrine', 'urinary', 'nutrition') else 'rhythm'),
                 'process_observation_id': PROCESS_OBSERVATION_IDS.get(slug),
                 'health_connections': [
                     scene for scene in content['health']['scenarios']

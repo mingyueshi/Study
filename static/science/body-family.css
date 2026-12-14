@@ -1,0 +1,183 @@
+/* 亲子路线与发现卡，沿用全站阅读颜色和原有实验侧栏。 */
+.body-station :is(.bf-home,.bf-guess,.bf-discovery,.bf-book,.bf-relay,.bf-links,.bf-dir) {
+  --bf-line: var(--card-line, var(--atlas-edge));
+  --bf-tint: color-mix(in srgb,var(--green) 8%,var(--atlas-white));
+  color: var(--ink); font-size: calc(16px * var(--reading-scale,1)); line-height: 1.6;
+  min-width: 0; overflow-wrap: anywhere;
+}
+.body-station :is(a,button,input,textarea,summary):focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.body-station :is(#together,#activity,#relay,#discoveries,#discovery,#trails,#explore) { scroll-margin-top: 16px; }
+.body-station .bf-home {
+  background: radial-gradient(ellipse at 70% 40%,#92decb4d,transparent 65%),var(--card-tint);
+  padding: clamp(16px,2.3vw,38px); border: 1px solid var(--bf-line); border-radius: 24px; gap: clamp(18px,3vw,56px);
+  grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+}
+.bf-home .body-hero-copy { width: min(100%,740px); }
+.bf-home .body-kicker { margin-bottom: 4px; color: var(--green-dark); font-size: .9em; }
+.body-station .bf-home h1 { font-size: clamp(32px,3.3vw,58px); margin-bottom: 8px; }
+.bf-home .body-intro { font-size: 1.04em; color: var(--ink); max-width: 40em; }
+.bf-trails { display: grid; gap: 9px; margin-top: 15px; }
+.bf-trails a {
+  display: flex; align-items: center; gap: 12px; border-radius: 15px; padding: 9px 14px;
+  background: var(--atlas-white); color: var(--ink); border: 1px solid var(--bf-line); text-decoration: none;
+}
+.bf-trails svg { flex: none; width: clamp(42px,4vw,66px); }
+.bf-trails strong { font-size: 1.12em; color: var(--green-dark); }
+.bf-trails small { display: block; line-height: 1.45; font-size: .93em; }
+.bf-trails a > span:last-child { margin-left: auto; color: var(--green-dark); font-weight: 800; font-size: 1.2em; }
+.bf-home .body-cover { width: min(100%,575px); }
+.bf-home figcaption { text-align: center; color: var(--muted); font-size: .92em; }
+.bf-home figcaption a,.bf-shortcuts a,.bf-discovery a,.bf-book a { color: var(--green-dark); font-weight: 720; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--bf-line); }
+.bf-links,.bf-relay nav,.bf-section-head,.bf-poll,.bf-shortcuts,.bf-tools,.bf-travel,.bf-discovery header {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+}
+.bf-links { margin-block: 14px 22px; }
+.bf-links a,.body-station :is(.bf-poll,.bf-tools,.bf-book,.bf-relay) button,.bf-relay nav a,.bf-travel a {
+  font: inherit; font-size: 1em; font-weight: 720; line-height: 1.45; color: var(--ink); border: 1px solid var(--bf-line);
+  background: var(--atlas-white); min-height: 44px; display: inline-flex; padding: 8px 13px; border-radius: 12px;
+  align-items: center; justify-content: center; cursor: pointer; text-decoration: none; text-align: center;
+}
+.bf-links a { flex: auto; }
+.body-station :is(.bf-poll,.bf-tools,.bf-book,.bf-relay) button:hover,.body-station :is(.bf-links,.bf-trails,.bf-relay nav) a:hover {
+  border-color: var(--green); box-shadow: 0 2px var(--green);
+}
+.body-station .bf-relay nav a[aria-current=true],.body-station .bf-relay button:is([data-hit],[data-bf-deal]),.body-station .bf-travel a {
+  color: #fff; background: #156856; border-color: #156856;
+}
+
+/* 进入课程先给出一个问题，避免长目录推走主画面。 */
+.body-station [data-body-lesson] #together {
+  grid-template-columns: minmax(0,1fr);
+  min-height: 0; padding: clamp(14px,1.7vw,24px); border-radius: 18px 18px 0 0; gap: 4px; margin: 14px 0 0;
+}
+#together .body-kicker { letter-spacing: .02em; font-size: calc(15px * var(--reading-scale,1)); margin: 0; }
+#together .body-kicker a { font-weight: 750; color: inherit; text-underline-offset: 4px; }
+.body-station #together h1 { font-size: clamp(24px,2.4vw,40px); line-height: 1.35; margin: 0; }
+.body-station #together .body-lesson-lead { margin: 0; font-size: calc(16px * var(--reading-scale,1)); }
+.bf-guess {
+  border: 1px solid var(--bf-line); border-top: 0; border-radius: 0 0 18px 18px; background: var(--atlas-white);
+  padding: 12px clamp(14px,1.7vw,24px); margin-bottom: 12px;
+  display: grid; align-items: center; gap: 6px 18px; grid-template-columns: minmax(0,1fr) auto;
+}
+.body-station .bf-guess h2 { font-size: 1.14em; margin: 0; line-height: 1.6; }
+.bf-guess h2 span,.bf-swap strong,.bf-poll strong,.bf-entry summary span { color: var(--green-dark); margin-right: 6px; }
+.bf-poll { grid-row: 2; }
+.bf-hint { grid-area: 1 / 2 / 3; max-width: 16em; }
+.bf-hint[open] { padding: 10px 14px; border-radius: 14px; background: var(--bf-tint); }
+.bf-hint p,.bf-explain p { margin-block: 4px; }
+.body-station :is(.bf-discovery,.bf-relay,.bf-dir,.bf-hint) summary {
+  cursor: pointer; min-height: 44px; padding-block: 9px; line-height: 1.55; font-weight: 740; color: var(--green-dark);
+}
+.bf-shortcuts { grid-column: 1 / -1; gap: 0 18px; }
+.bf-shortcuts a { padding-block: 6px; }
+.bf-shortcuts .body-course-progress { margin-left: auto; color: var(--muted); font-size: .87em; padding: 0; }
+.body-station .body-workspace { margin-top: 14px; }
+[data-body-activity] { min-width: 0; grid-column: 1 / -1; }
+[data-body-activity]:empty { display: none; }
+.body-station:has([data-body-activity]:empty) a[href="#activity"],
+.body-station:has(#notebook[hidden]) a[href="#notebook"] { display: none; }
+#explore > [data-body-activity]:not(:empty) + .body-lesson-route { margin-top: 16px; }
+.body-station .bf-dir { padding: 8px 16px; }
+.body-station .bf-dir nav { margin: 6px 0; }
+.body-station .bf-dir a { padding-inline: 8px; }
+
+/* 每课的证据、口头复述和记录。 */
+.bf-discovery header,.bf-section-head,.bf-tools,.bf-travel { justify-content: space-between; }
+.body-station :is(.bf-discovery,.bf-book,.bf-relay) h2 { margin: 0; font-size: 1.36em; line-height: 1.45; }
+.bf-explain,.bf-travel,.bf-riddle { background: var(--bf-tint); border-radius: 14px; padding: 10px 16px; margin-block: 12px; }
+.bf-explain { padding-block: 4px; }
+.bf-explain p { padding-bottom: 8px; }
+.bf-explain [data-bf-picks]:empty { display: none; }
+.bf-entry { border-top: 1px solid var(--bf-line); margin-top: 10px; }
+.bf-entry > div,.bf-cards,.bf-play { display: grid; gap: 14px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.bf-entry label,.bf-cards b { font-weight: 730; display: block; }
+.bf-entry textarea {
+  width: 100%; border: 1px solid var(--bf-line); border-radius: 10px; padding: 10px;
+  font: inherit; font-weight: 500; color: var(--ink); background: var(--atlas-white); display: block; margin-top: 4px; resize: vertical;
+}
+.bf-entry [data-bf-message] { font-size: .92em; margin-block: 8px; }
+.bf-travel { margin-bottom: 0; padding-block: 14px; }
+.bf-travel div { flex: 1 1 16em; }
+.bf-travel p { margin: 3px 0 0; }
+.body-station :is(.bf-relay,.bf-book) { margin-block: 24px; }
+.bf-cards article { border-block-start: 2px solid var(--bf-line); padding-top: 14px; min-width: 0; }
+.bf-cards h3 { margin: 0; font-size: 1.08em; }
+.bf-cards p { margin-block: 10px; white-space: pre-wrap; }
+.bf-relay nav { margin: 12px 0; }
+.bf-relay nav a { scroll-margin-top: 112px; }
+.bf-play { align-items: start; gap: 20px; }
+.bf-riddle { margin: 0; padding: 20px; }
+.bf-riddle strong { color: var(--green-dark); }
+.bf-riddle p { font-size: 1.2em; font-weight: 700; margin: 7px 0; }
+[data-bf-choices] { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+.body-station .bf-relay button[data-miss] { border-style: dashed; border-color: #b26a21; }
+.bf-answers p { margin: 10px 0; }
+.bf-relay details { margin-top: 10px; }
+@media (max-width:950px) {
+  .bf-guess { grid-template-columns: minmax(0,1fr); gap: 4px; }
+  .bf-hint { grid-area: auto; width: 100%; max-width: none; }
+  .bf-shortcuts .body-course-progress { width: 100%; }
+  .bf-play,.bf-cards { grid-template-columns: minmax(0,1fr); gap: 12px; }
+}
+@media (max-width:760px) {
+  .body-station .bf-home { grid-template-columns: minmax(0,1fr); gap: 12px; border-radius: 18px; padding: 14px; }
+  .bf-home .body-cover { width: min(100%,400px); }
+  .bf-trails { gap: 7px; margin-top: 9px; }
+  .bf-trails a { gap: 8px; padding: 8px; }
+  .bf-trails small { font-size: .88em; }
+  .bf-trails svg { width: 38px; }
+  .bf-guess { margin-bottom: 8px; padding: 10px; }
+  .bf-poll { gap: 6px; }
+  .bf-shortcuts { gap: 2px 14px; }
+  .body-station .bf-poll button { padding-inline: 10px; }
+  .bf-entry > div { grid-template-columns: minmax(0,1fr); }
+  .bf-explain,.bf-riddle,.bf-travel { padding-inline: 10px; }
+  .body-station .bf-relay nav a { flex: 1 1 auto; padding: 7px 9px; }
+  body:has(.body-station) .site-scroll-tools:not([hidden]) {
+    display: flex; top: auto; bottom: calc(8px + env(safe-area-inset-bottom,0px)); transform: none;
+  }
+  html:has(.body-station) { scroll-padding-bottom: 64px; }
+}
+.bf-print,[data-bf-sheet] { display: none; }
+@media print {
+  body:has([data-bf-sheet]) > :not([data-bf-sheet]) { display: none !important; }
+  body > [data-bf-sheet] { display: block !important; font-size: 14pt; color: #172e29; overflow-wrap: anywhere; }
+  [data-bf-sheet] :is(h1,h2,b) { display: block; margin: 12pt 0 6pt; break-after: avoid; }
+  [data-bf-sheet] h1 { font-size: 20pt; }
+  [data-bf-sheet] h2 { font-size: 16pt; }
+  [data-bf-sheet] :is(div,p) { white-space: pre-wrap; }
+  [data-bf-sheet] div { min-height: 83pt; padding: 9pt; border: 1px solid #54796a; }
+  [data-bf-sheet] article { break-inside: avoid; border-top: 1px solid; }
+  .bf-print { display: block; white-space: pre-wrap; min-height: 3em; }
+  .bf-tools,.bf-travel,.bf-poll,.bf-shortcuts,.bf-entry textarea,.bf-entry [role="status"] { display: none !important; }
+}
+
+/* 观察窗把同一张图的两条线索留在手边。 */
+.body-gallery-grid .body-media-card:only-child {
+  grid-column: 1 / -1; display: grid; align-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%,290px),1fr));
+}
+.body-media-dialog form,.bf-photo-tools {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.body-media-dialog form h2 { flex: 1 1 9em; font-size: clamp(19px,2vw,27px); margin: 0; }
+.bf-photo-tools { margin-block: 12px; }
+.bf-photo-tools p { flex: 1 1 18em; margin: 0; font-weight: 700; }
+.bf-photo-tools button[aria-pressed=true] { border-color: var(--green); background: var(--soft); }
+.bf-viewport {
+  overflow: auto; max-height: 54dvh; overscroll-behavior: contain; background: white;
+  border: 1px solid var(--atlas-edge); border-radius: 12px;
+}
+.bf-viewport img {
+  /* 取放大后的实际宽高来定位，不能在过渡开始时读到旧尺寸。 */
+  transition-property: none;
+  display: block; margin: auto; cursor: zoom-in; width: min(100%,calc(54dvh * var(--bf-ratio,1)));
+  height: auto; max-height: none; max-width: none;
+}
+.bf-viewport.bf-enlarged img { width: min(200%,calc(108dvh * var(--bf-ratio,1))); cursor: zoom-out; }
+@media (max-width: 600px) {
+  .body-media-dialog { padding: 12px; }
+  .body-media-dialog .body-button { padding-inline: 10px; }
+  .body-media-dialog form h2 { flex: 1 1 7em; }
+  .bf-photo-tools { justify-content: start; }
+}

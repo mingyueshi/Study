@@ -2,15 +2,13 @@
 {% load static %}
 {% block title %}{{ lesson.label }} · {{ station.title }} · 乐学堂{% endblock %}
 {% block station %}
-{% if not process_observation_id %}{% include 'science/body/lesson-navigation.html' with group='lessons' %}{% endif %}
 <article class="body-{{ lesson.slug }}{% if process_observation_id %} body-process-lab geo-experiment{% endif %}" data-body-lesson="{{ lesson.slug }}">
-  <header class="body-lesson-header body-lesson-header-compact{% if process_observation_id %} experiment-heading{% endif %}">
-    <p class="body-kicker"><span></span> 第 {{ number }} 课 · {{ lesson.label }}</p>
+  <header id="together" class="body-lesson-header body-lesson-header-compact{% if process_observation_id %} experiment-heading{% endif %}">
+    <p class="body-kicker"><a href="{% url 'science-body' %}#trails">← {{ trail.name }}</a> · 第 {{ station_number }} / 4 站 · {{ lesson.label }}</p>
     <h1>{{ lesson.title }}</h1>
     <p class="body-lesson-lead">{{ lesson.teaser }}</p>
   </header>
-  {% if not process_observation_id %}{% include 'science/body/lesson-navigation.html' with group='sections' %}{% endif %}
-  <p class="body-course-progress" data-current-progress hidden></p>
+  {% include 'science/body/guess.html' %}
   {% if process_observation_id %}
   <div class="experiment-workspace" data-sidebar-layout=".experiment-side" data-sidebar-width="clamp(260px, 24vw, 320px)"
        data-sidebar-label="{% if lesson.slug == 'circulation' %}循环{% elif lesson.slug == 'movement' %}屈伸{% elif lesson.slug == 'nerves' %}神经{% elif lesson.slug == 'senses' %}感官{% else %}{{ lesson.label }}{% endif %}实验工具" data-sidebar-collapse-key="primary_sidebar_collapsed_v1:.body-side">
@@ -21,16 +19,17 @@
       {% if lesson.slug == 'circulation' %}
         {% include 'science/body/heart.html' %}
       {% elif lesson.route_title %}
-        <div class="body-route-workbench">
+        <div id="explore">
+          <div id="activity" data-body-activity="{{ lesson.slug }}"></div>
           {% include 'science/body/lesson-route.html' %}
-          {% include 'science/body/gallery.html' %}
         </div>
       {% else %}
         {% include 'science/body/interactive.html' %}
       {% endif %}
+      {% include 'science/body/discovery.html' %}
       {% if lesson.slug == 'nerves' %}{% include 'science/body/reaction.html' %}{% endif %}
       {% if lesson.slug == 'senses' %}{% include 'science/body/blindspot.html' %}{% endif %}
-      {% if not lesson.route_title %}{% include 'science/body/gallery.html' %}{% endif %}
+      {% include 'science/body/gallery.html' %}
       {% include 'science/body/extras.html' %}
       {% if health_connections %}
       <section class="body-panel body-health-links" aria-labelledby="lesson-health-title">
@@ -88,6 +87,14 @@
     </aside>
     {% else %}
     <aside class="body-side">
+      <details class="body-panel bf-dir">
+        <summary>本课内容</summary>
+        {% include 'science/body/lesson-navigation.html' with group='sections' %}
+      </details>
+      <details class="body-panel bf-dir">
+        <summary>人体奥秘站课程</summary>
+        {% include 'science/body/lesson-navigation.html' with group='lessons' %}
+      </details>
       <section class="body-panel body-observe">
         <p class="body-kicker">先观察</p>
         <h2>试一试</h2>
@@ -109,9 +116,18 @@
     {% endif %}
   </div>
   <dialog class="body-media-dialog" id="body-media-dialog" aria-labelledby="body-media-title">
-    <form method="dialog"><button type="submit" class="body-button" autofocus>关闭大图 ×</button></form>
-    <h2 id="body-media-title"></h2>
-    <img data-large-photo alt="">
+    <form method="dialog">
+      <h2 id="body-media-title"></h2>
+      <button type="submit" class="body-button" autofocus>关闭大图 ×</button>
+    </form>
+    <div class="bf-photo-tools">
+      <button type="button" class="body-button" data-bf-zoom aria-pressed="false">放大细节 2×</button>
+      <button type="button" class="body-button" data-bf-find>换条线索</button>
+      <p data-bf-photo-task role="status"></p>
+    </div>
+    <div class="bf-viewport" tabindex="0" role="region" aria-label="观察图像，放大后可滚动查看">
+      <img data-large-photo alt="">
+    </div>
     <p data-large-caption></p>
   </dialog>
   <details class="body-sources">

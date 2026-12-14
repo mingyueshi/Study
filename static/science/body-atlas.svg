@@ -54,19 +54,31 @@
     <path d="M250 24v332M49 190h402" fill="none" stroke="#a7c9bc" stroke-dasharray="4 7"/>
     <path d="M231 93c-13-6-20-19-18-34 2-20 17-32 37-32s35 12 37 32c2 15-5 28-18 34v15l37 13c12 4 22 14 29 31l28 72c3 8-1 15-8 17-8 2-14-2-18-9l-29-55-2 54 10 91c2 14-20 21-25 7l-28-84h-26l-28 84c-5 14-27 7-25-7l10-91-2-54-29 55c-4 7-10 11-18 9-7-2-11-9-8-17l28-72c7-17 17-27 29-31l37-13Z" fill="#fbefd8" stroke="#688b7b" stroke-width="2.5" stroke-linejoin="round"/>
     <path d="M202 140c11 2 19 7 26 15m70-15c-11 2-19 7-26 15M207 232c15 2 26 6 32 13m54-13c-15 2-26 6-32 13" fill="none" stroke="#a98b64" stroke-width="3" stroke-linecap="round"/>
+    <g fill="none" stroke="#8d4558" stroke-linecap="round" stroke-width="2">
+      <path d="M250 39Q240 32 235 40Q226 40 226 48Q217 55 226 61Q229 67 239 63Q246 68 250 62Q258 68 264 62Q275 64 276 55Q281 48 272 44Q268 35 262 39Q255 33 250 39Z" fill="#f39c9b"/>
+      <path d="M250 39V62M234 41Q232 48 240 48T244 57M258 41Q255 46 261 47T268 56M225 53Q236 52 235 61M264 62Q257 61 259 54"/>
+      <path d="M245 82q5 5 10 0"/>
+      <g fill="#194f5a" stroke="#194f5a">
+        <circle cx="235" cy="72" r="3"/><circle cx="265" cy="72" r="3"/>
+      </g>
+    </g>
     <use href="#lungs" transform="translate(172 120) scale(.87)"/>
     <use href="#gut" transform="translate(190 173) scale(.69)"/>
     <use href="#pump-art" transform="translate(217 158) scale(.49)"/>
-    <use href="#arm" transform="translate(338 133) rotate(58) scale(.37)"/>
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M311 139L329 184L347 221" fill="none" stroke="#846052" stroke-width="11"/>
+      <path d="M311 139L329 184L347 221" fill="none" stroke="#fff9de" stroke-width="7"/>
+      <path d="M309 137Q337 152 329 183Q311 172 309 137Z" fill="#e9918b" stroke="#a34d50" stroke-width="2"/>
+    </g>
     <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M112 93h56l49 59" stroke="#2c786b"/>
       <path d="M116 268h60l51-48" stroke="#a86b3d"/>
       <path d="M392 105h-56l-62 79" stroke="#a34742"/>
-      <path d="M401 275h-44l-29-71" stroke="#645784"/>
+      <path d="M401 275h-44l-28-91" stroke="#645784"/>
     </g>
     <g stroke="#f9f9eb" stroke-width="3">
       <circle cx="217" cy="152" r="6" fill="#2c786b"/><circle cx="227" cy="220" r="6" fill="#a86b3d"/>
-      <circle cx="274" cy="184" r="6" fill="#a34742"/><circle cx="328" cy="204" r="6" fill="#645784"/>
+      <circle cx="274" cy="184" r="6" fill="#a34742"/><circle cx="329" cy="184" r="6" fill="#645784"/>
     </g>
     <g text-anchor="middle" dominant-baseline="central" font-weight="750" font-size="19" font-family="PingFang SC, Microsoft YaHei, sans-serif">
       <rect x="32" y="73" width="88" height="40" rx="12" fill="#d1eee2" stroke="#7fae9e"/><text x="76" y="93" fill="#205e53">呼吸</text>

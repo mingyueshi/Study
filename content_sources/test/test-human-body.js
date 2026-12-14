@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const { schema_version, station, lessons, heart, pulse, reaction, blindspot, expedition, growth, notebook, health } = require('../human-body.json');
+const { schema_version, station, lessons, heart, pulse, reaction, blindspot, expedition, growth, notebook, health, trails } = require('../human-body.json');
 const art = fs.readFileSync(path.join(__dirname, '../../static/science/body-atlas.svg'), 'utf8');
 
 function text(value) {
@@ -71,6 +71,23 @@ assert.equal(schema_version, 1);
 texts(station, ['title', 'intro', 'prompt', 'answer']);
 const originalSlugs = ['breathing', 'digestion', 'circulation', 'movement', 'nerves', 'senses'];
 const lessonSlugs = lessons.map(lesson => lesson.slug);
+assert.deepEqual(trails.map(t => t.id), ['run', 'lunch', 'day']);
+for (const trail of trails) {
+  texts(trail, ['name', 'prompt', 'finish', 'explain']);
+  assert.equal(trail.steps.length, 4);
+}
+assert.deepEqual(trails.flatMap(t => t.steps).sort(), [...lessonSlugs].sort());
+for (const key of ['ask', 'hint', 'evidence', 'swap', 'clue', 'bridge']) {
+  const lines = lessons.map(l => l.family[key]);
+  lines.forEach(text);
+  assert.equal(new Set(lines).size, lessons.length, key);
+}
+for (const {family} of lessons) {
+  assert.equal(family.options.length, 2);
+  family.options.forEach(text);
+  assert.notEqual(...family.options);
+  assert.ok([0, 1].includes(family.answer));
+}
 assert.deepEqual(lessonSlugs, [...originalSlugs, 'endocrine', 'urinary', 'immunity', 'skin', 'nutrition', 'sleep']);
 for (const id of ['atlas', ...originalSlugs]) {
   assert.ok(art.includes(`<symbol id="${id}"`), `缺少本地图示 ${id}`);

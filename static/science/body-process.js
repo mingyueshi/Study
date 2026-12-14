@@ -32,6 +32,17 @@
       start += phase.duration;
     }
   }
+  // 定格图只保存原动画的阶段与段内比例。改动各步时长后仍能找到同一刻。
+  function locate(modes, shot) {
+    const target = modes.find(m => m.id === shot?.mode);
+    if (!target || !Number.isFinite(shot.fraction) || shot.fraction < 0 || shot.fraction >= 1) return null;
+    let time = 0;
+    for (const phase of target.phases) {
+      if (phase.id === shot.phase) return {mode:target, time:time + phase.duration * shot.fraction};
+      time += phase.duration;
+    }
+    return null;
+  }
   function createPlayer({duration, render, changed = () => {}, allowed = () => true, request, cancel}) {
     let time = 0, playing = false, speed = 1, frame = null, previous = null, generation = 0;
     const state = () => ({time, playing, speed, duration});
@@ -67,7 +78,7 @@
     }
     return {state, play, pause, seek, setSpeed(value) { if ([.5, 1, 1.5].includes(value)) speed = value; changed(state()); }};
   }
-  if (typeof module !== 'undefined') module.exports = {frameAt, createPlayer, smooth, armAngleAt, armTimeAtAngle};
+  if (typeof module !== 'undefined') module.exports = {frameAt, createPlayer, smooth, armAngleAt, armTimeAtAngle, locate};
   if (typeof document === 'undefined') return;
   const root = document.querySelector('[data-body-process]');
   if (!root) return;
@@ -277,6 +288,13 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) player.pause(); });
   window.addEventListener('pagehide', () => player.pause());
   chooseMode(content.modes[0].id);
+  window.BodyProcess = {armAngleAt, smooth, freeze(shot) {
+    const target = locate(content.modes, shot);
+    if (!target) return false;
+    if (mode !== target.mode) chooseMode(target.mode.id);
+    player.seek(target.time);
+    return true;
+  }};
   if (window.StudyEffects?.watch) window.StudyEffects.watch(root, () => player.pause());
   else if (typeof IntersectionObserver === 'function') new IntersectionObserver(entries => { if (entries.some(entry => !entry.isIntersecting)) player.pause(); }).observe(root);
   (settings === root ? $('[data-process-controls]') : settings).hidden = false;

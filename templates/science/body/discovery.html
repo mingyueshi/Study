@@ -1,0 +1,38 @@
+<section class="body-panel bf-discovery" id="discovery" aria-labelledby="bf-label">
+  <header>
+    <h2 id="bf-label">亲子发现卡</h2>
+    <a href="#together">回到猜想 ↑</a>
+  </header>
+  <details class="bf-explain" data-bf-answer>
+    <summary>看看证据</summary>
+    <p data-bf-picks></p>
+    <p><strong>{% for option in lesson.family.options %}{% if forloop.counter0 == lesson.family.answer %}{{ option }}。{% endif %}{% endfor %}</strong>{{ lesson.family.evidence }}</p>
+  </details>
+  <p class="bf-swap"><strong>换你当老师</strong> {{ lesson.family.swap }}</p>
+  {% if lesson.slug == 'immunity' %}<p><a href="{% url 'science-microbes' %}#lesson-mm4-3">到微生物实验室翻一翻免疫记忆故事 ↗</a></p>{% endif %}
+  <details class="bf-entry" data-bf-entry hidden>
+    <summary>记下这课的发现 <span data-bf-saved></span></summary>
+    <div>
+      <label>我在图里看到<textarea rows="2" maxlength="320" data-bf-field="seen" placeholder="哪一处动了？哪里不同？"></textarea><span class="bf-print"></span></label>
+      <label>我的解释或新问题<textarea rows="2" maxlength="320" data-bf-field="idea" placeholder="我觉得……因为……"></textarea><span class="bf-print"></span></label>
+    </div>
+    <p data-bf-message role="status"></p>
+  </details>
+  <div class="bf-tools">
+    <a href="{% url 'science-body' %}#discoveries" data-bf-library hidden>翻开发现册</a>
+    <button type="button" data-bf-print hidden>打印本课发现卡</button>
+  </div>
+  <nav class="bf-travel" aria-label="亲子路线">
+    <div><b>{{ trail.name }} · {{ station_number }} / 4</b>
+      <p>{{ lesson.family.bridge }}</p></div>
+    {% if next_station %}
+    <a href="{% url 'science-body-lesson' next_station.slug %}#together" data-bf-next>下一站 · {{ next_station.label }} →</a>
+    {% else %}
+    <a href="{% url 'science-body' %}#relay-{{ trail.id }}" data-bf-next data-bf-last hidden>来玩身体接力赛 →</a>
+    <noscript>
+      <details><summary>{{ trail.finish }}</summary><p>{{ trail.explain }}</p></details>
+      <a href="{% url 'science-body' %}#trails">换一条路线 →</a>
+    </noscript>
+    {% endif %}
+  </nav>
+</section>

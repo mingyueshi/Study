@@ -4,6 +4,44 @@ from django.urls import reverse
 
 
 class HumanBodyStationTests(SimpleTestCase):
+    def test_parent_routes_cover_each_lesson_and_load_only_its_activity(self):
+        station = self.client.get(reverse('science-body'))
+        self.assertContains(station, 'data-bf-trail=', count=3)
+        self.assertContains(station, 'data-bf-card=', count=12)
+        self.assertContains(station, 'id="bf-relay-data"')
+        groups = {
+            'frames': ('breathing', 'digestion', 'circulation', 'movement', 'nerves', 'senses'),
+            'exchange': ('endocrine', 'urinary', 'nutrition'),
+            'rhythm': ('immunity', 'skin', 'sleep'),
+        }
+        visited = []
+        for trail in station.context['trails']:
+            self.assertEqual(len(trail['steps']), 4)
+            for i, slug in enumerate(trail['steps']):
+                with self.subTest(trail=trail['id'], lesson=slug):
+                    visited.append(slug)
+                    url = reverse('science-body-lesson', args=[slug])
+                    page = self.client.get(url)
+                    self.assertEqual(page.context['station_number'], i + 1)
+                    self.assertContains(page, f'data-body-activity="{slug}"', count=1)
+                    self.assertContains(page, 'data-bf-vote', count=2)
+                    self.assertContains(page, 'data-bf-entry', count=1)
+                    self.assertContains(page, 'id="together"', count=1)
+                    self.assertContains(page, 'id="discovery"', count=1)
+                    if i == 0:
+                        self.assertContains(station, f'href="{url}#together"')
+                    if i < 3:
+                        destination = reverse('science-body-lesson', args=[trail['steps'][i + 1]]) + '#together'
+                    else:
+                        destination = reverse('science-body') + '#relay-' + trail['id']
+                    self.assertContains(page, f'href="{destination}" data-bf-next')
+                    for group, lessons in groups.items():
+                        for ext in ('-data.js', '.js', '.css'):
+                            path = f'science/body-{group}{ext}'
+                            self.assertTrue(finders.find(path))
+                            self.assertContains(page, path, count=int(slug in lessons))
+        self.assertCountEqual(visited, [item['slug'] for item in station.context['lessons']])
+
     def test_index_and_twelve_lessons_are_public(self):
         index = self.client.get(reverse('science-body'))
         self.assertContains(index, '人体奥秘站')
@@ -23,7 +61,9 @@ class HumanBodyStationTests(SimpleTestCase):
                 self.assertContains(index, f'href="{lesson_url}"')
                 lesson = self.client.get(lesson_url)
                 self.assertContains(lesson, f'{label} · 人体奥秘站')
-                self.assertContains(lesson, '/static/science/body.js?v=8512878a18b7')
+                self.assertContains(lesson, '/static/science/body.js?v=20261214a')
+                self.assertContains(lesson, 'data-bf-zoom', count=1)
+                self.assertContains(lesson, 'data-bf-find', count=1)
                 if lesson.context['process_observation_id']:
                     self.assertContains(lesson, 'role="img"')
                     self.assertContains(lesson, f'data-body-process="{slug}"')

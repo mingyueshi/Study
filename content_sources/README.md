@@ -41,7 +41,7 @@
 | 食物的旅行 | `food-data.js`（5 站 20 知识点与食物速查）、`food-figures.js`（图示库与三个实验台包装）、`food.css`、`food-app.js`；`food-labs-data.js` + `food-labs.js`（溯源台、作物传播时间线地图、营养搭配模拟器） | `make study-topics-data`。溯源台三餐各有 5 站旅程与一道小问题，`farthestIngredient`/`nearestIngredient` 依赖概略距离排序；传播地图固定 4 种作物，事件按年代递增、玉米马铃薯 1492 年前不得离开美洲，地图坐标对应 640×360 简化底图；营养模拟器 20 道菜品按五类取一份，星级 = 基础五档（主食/蛋白/蔬菜/少糖/能量）加水果或奶、粗粮两个半星加分。溯源档存 `food_origin_v1`，餐盘存 `food_meal_v1`，知识点 `id`（fd1-1…）保留维持深链接。纯计算（最远/最近食材、传播点亮、营养评价）用 `food-labs.js` 导出的函数在 Node 校验。修改后运行 `node content_sources/test/test-food.js`、`make study-topics-data`、`make test-frontend` 与 `.venv/bin/python manage.py test catalog.test_study_topics` |
 | 科学流言粉碎机 | `science-rumors.json`（24 项任务的说法、证据卡、判断、迁移题与出处，另含可选 `icon`、`media` 和 `activity`） | Django 直接读取。`skills` 为四种查证方法，任务 `skill` 引用其 ID；`challenge` 为迁移题，含题干、三个稳定选项 ID、逐项反馈和正确选项，详情与五题训练共用；`toolkit_sources` 保存方法出处。`media` 记录本地素材路径、图注、署名与原始资料页，`activity` 记录材料、步骤和注意事项。新增媒体放在 `static/science/rumor-media/`，也可复用本系统已有素材。保留任务 `slug` 以维持深链接和旧版进度；本机收藏、手记、待巩固和训练轮次由 `static/science/rumors-learning.js` 管理，不写入题库或数据库。修改后运行 `node content_sources/test/test-science-rumors.js`、`node --test scripts/test_rumors_learning.cjs` 与 `.venv/bin/python manage.py test science.test_rumors` |
 | 二十四节气馆 | `solar-terms.json`（节气、三候、习俗、农谚、24 个观察任务、12 道挑战、72 个联读任务、课程关联、出处与诗篇定位） | Django 直接读取。诗篇按题名、作者及从零开始的段落序号在当前简体语料中取句。保留季节与节气 `id` 以维持深链接和本机观察笔记，挑战的 `term` 指向节气卡。`learning_lessons` 登记课程 ID 与标题，`learning` 维护每卡地理、文学与读诗问题，校验时核对课程源中的真实 ID 和标题；跨页 `solar_term` 只按已知节气 ID 恢复。修改后运行 `node content_sources/test/test-solar-terms.js` |
-| 人体奥秘站 | `human-body.json`（12 课、18 幅本地图像及出处、36 道自测、人体图层、健康生活情境、成长路线和脉搏手册） | Django 直接读取。原六课的过程演示由 `animation.modes[].phases[]` 和 `static/science/body-process.js` 驱动，新课的分步图解使用 `route_title` 与 `stops[]`。`expedition.organs[]` 维护器官档案，`expedition.layers[]` 维护图层说明，其图形在 `templates/science/body/system-layers.html`；`health.scenarios[]` 的 `links[]` 同时生成情境到课程及课程回情境的入口。`growth.stages[]` 维护成长时间线。保留课程 `slug`、题目 `id` 和科学实验室的 `su6-5` 以维持深链接及本地学习足迹，修改后运行 `node content_sources/test/test-human-body.js`。 |
+| 人体奥秘站 | `human-body.json` 的 12 课、三条路线、18 幅本地观察图和出处、36 道自测、人体图层、健康生活情境、成长路线和脉搏手册。见[人体奥秘站的亲子活动](#人体奥秘站的亲子活动) | Django 直接读取。运行 `make test-content-sources`、`make test-frontend`、`.venv/bin/python manage.py test science.test_body` 和[浏览器回归](../docs/local-development.md#回归检查) |
 | 汉字演变馆 | `hanzi-evo-*`、`images/glyphs/`（古字形 SVG）与 `hanzi-evo-availability.json` | `make study-topics-data`；字形重抓见 `scripts/fetch_hanzi_glyphs.py` |
 
 `make test-content-sources` 运行本目录的源文件校验。`make content-data` 重生成全部随项目维护的文件和题库批次；命令只写文件。题库题目发生变化时，按[题库数据说明](../questionbank/data/README.md)处理新批次。已发布批次的备注可能保留旧来源名称，以维持原有导入指纹。
@@ -85,6 +85,15 @@
 继续复用 `sci-process-data.js`、`sci-process.js` 与 `sci-process.css`，新增 `photo`、`foodchain` 两组观察说明。节点名称、关系方向、分段说明、模型限制和出处维护在数据文件，SVG 布局和播放逻辑留在渲染器。`test/test-sci-process.js` 校验节点／阶段 ID 唯一性、关系引用与方向，避免把原料进出、取食方向画反。原知识点 `su6-2`、`su6-4` 和五种生物保持不变，动效模块或数据缺失时由 `sci-figures.js` 保留原静态图。
 
 修改后运行 `node content_sources/test/test-sci-process.js`、`node content_sources/test/test-sci.js`、`node content_sources/test/test-geo.js`、`make study-topics-data`、`make test-frontend` 与 `.venv/bin/python manage.py test catalog.test_study_topics science`；共用控制器改动也应回归地理水循环。分段顺序只用于讲解，不代表自然过程必须排队进行；食物链亮点只表示传递方向，不表示不变的能量数量。
+
+### 人体奥秘站的亲子活动
+
+主文件保留原课程 `slug`、题目 `id` 和科学实验室的 `su6-5`，延续深链接及学习足迹。新增字段先补 `test/test-human-body.js` 或 `test/test-body-*.js`。主文件和 `static/science/` 的互动资源直接加载，不经过专题生成器。新增版本同步 `templates/science/body/base.html` 的静态资源版本号。
+
+- `trails[].steps` 每条四站，每课恰好出现一次。`lessons[].family` 维护猜想、选项、正确下标、家长提示、证据、复述、接力线索和下一站的问题。Django 从同一份课程组装路线与接力赛。原课可用 `#together`、`#activity`、`#discovery`，首页可用 `#trails`、`#relay`、`#discoveries`。无脚本时保留静态图文、复述问题和各站链接。
+- `body-family.js` 的轮答只在当前课保留，第一票隐藏，两人选完后再展开证据，也可以直接跳过。发现册使用独立键 `study.body.discoveries.v1`，每课按 `slug` 保存观察 `seen` 和解释 `idea`，两栏清空即移除，存储失败时只留在本页。发现卡打印只取当前问题、提示、文字和换位任务。保留 `study.body.progress.v1` 学习足迹、`study.body.pulse.v1` 脉搏手册及原重置范围。
+- 前六课的 `animation.modes[].phases[]` 驱动 `body-process.js`。定格侦探、物质去向与免疫等新互动分为 `frames`、`exchange`、`rhythm` 三组，每课只加载一组 `body-组名-data.js`、`body-组名.js` 和 `body-组名.css`。画面应交代简化之处，模型数值只用于比较。后六课同时保留 `route_title` 与 `stops[]` 的三步讲解。图库 `gallery[].clues` 的两条线索同时供课文和大图窗口使用。
+- `expedition.organs[]` 维护器官档案，`expedition.layers[]` 维护图层说明，图形在 `templates/science/body/system-layers.html`。`health.scenarios[].links[]` 同时生成情境到课程及课程回情境的入口。`growth.stages[]` 维护成长时间线。
 
 ### 微生物的亲子活动
 

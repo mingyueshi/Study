@@ -1,0 +1,76 @@
+/* 定格题在整个实验台宽度内成对显示，窄屏保留并排。 */
+.body-process [data-body-activity] {
+  grid-column: 1 / -1;
+  min-width: 0;
+  container: frames / inline-size;
+  scroll-margin-top: 16px;
+}
+.body-process .body-process-stage { scroll-margin-top: 14px; }
+.bfm-panel {
+  margin: 12px 0;
+  padding: 16px 20px;
+  border: 1px solid var(--atlas-edge);
+  border-radius: 15px;
+  background: var(--atlas-white);
+  color: var(--atlas-ink);
+  font-size: calc(17px * var(--reading-scale,1));
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.bfm-panel :is(h3,p) { margin: 0; }
+.bfm-panel h3 { font-size: 1.22em; line-height: 1.45; margin-block: 5px; }
+.bfm-top,.bfm-end { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+.bfm-top { color: var(--lesson-accent); font-weight: 800; }
+.bfm-panel button,[data-bfm-return] {
+  display: block;
+  font: inherit;
+  font-size: .94em;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--lesson-accent);
+  background: var(--lesson-tint);
+  border: 1px solid var(--atlas-edge);
+  border-radius: 10px;
+  padding: 6px 14px;
+  min-height: 44px;
+  line-height: 1.35;
+}
+.bfm-panel button:hover:not(:disabled),[data-bfm-return]:hover { border-color: var(--lesson-accent); }
+.bfm-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-block: 12px; }
+.bfm-pair > div { display: grid; grid-template-rows: 1fr auto; }
+.bfm-panel [data-bfm-choice] {
+  width: 100%; position: relative;
+  padding: 0; display: grid; place-items: center;
+  border-width: 2px;
+  background: radial-gradient(ellipse at center,#fffef2,#e7f5f2);
+  color: #244f56;
+}
+.bfm-panel [data-bfm-choice] svg { display: block; width: 100%; max-width: 342px; height: auto; border-radius: 8px; }
+.bfm-panel [data-bfm-choice] span { width: 100%; padding: 5px; border-radius: 0 0 8px 8px; background: var(--lesson-tint); color: var(--lesson-accent); }
+.bfm-panel [data-bfm-choice][aria-pressed=true] { border-color: #a25522; }
+.bfm-panel [data-bfm-choice][aria-pressed=true] span { color: white; background: #96451b; }
+.bfm-panel [data-bfm-choice][aria-pressed=true][aria-disabled=true] { border-color: #207961; }
+.bfm-panel [data-bfm-choice][aria-pressed=true][aria-disabled=true] span { color: white; background: #18614e; }
+.bfm-panel [data-bfm-choice][aria-disabled=true] { cursor: default; }
+.bfm-panel [data-bfm-seek] { margin: 6px auto 0; font-size: .9em; padding-inline: 6px; background: transparent; }
+.body-process [data-bfm-return] { margin: 0 auto 8px; font-size: 16px; }
+.bfm-end { border-top: 1px solid var(--atlas-edge); padding-top: 12px; }
+.bfm-end p { flex: 1 1 15em; font-size: .97em; }
+.bfm-panel [data-bfm-next] { background: var(--lesson-accent); color: var(--atlas-white); }
+.bfm-panel [data-bfm-next]:disabled { background: transparent; color: var(--atlas-muted); opacity:.72; cursor: default; }
+/* 窄屏把图片区和播放说明接在一起，题目始终排在演示说明下方。 */
+@media screen and (max-width: 1279px) {
+  .body-process:has(.bfm-panel) { display: flex; flex-direction: column; }
+  .body-process [data-body-activity] { order: 1; }
+}
+@container frames (max-width: 510px) {
+  .bfm-panel { padding: 10px; }
+  .bfm-pair { gap: 8px; }
+  .bfm-panel [data-bfm-seek] { font-size: .86em; padding-inline: 3px; }
+  .bfm-panel [data-bfm-next] { width: 100%; }
+}
+@media print {
+  .bfm-panel { break-inside: avoid; }
+  .bfm-panel :is([data-bfm-reset],[data-bfm-next],[data-bfm-seek]), [data-bfm-return] { display: none; }
+  .bfm-panel [data-bfm-choice] { print-color-adjust: exact; }
+}

@@ -1,0 +1,29 @@
+<svg viewBox="0 0 68 64" data-reading-preserve aria-hidden="true" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+  {% if trail.id == 'run' %}
+    <circle cx="33" cy="32" r="30" fill="#c9f0e4"/>
+    <g stroke="#125664" transform="rotate(-11 33 32)">
+      <path d="M8 46V27L14 20Q24 28 31 16Q35 15 41 25L53 36Q64 38 61 49H12Q8 49 8 46Z" fill="#60c6ba"/>
+      <path d="M8 42H61V49H8Z" fill="white"/>
+      <path d="M31 25L38 21M36 30L43 26M41 35L48 31M10 30Q18 31 20 41"/>
+      <path d="M22 34L29 32L26 39L36 36" stroke="#fffacd" stroke-width="4"/>
+    </g>
+    <path d="M4 19H15M13 12H21" stroke="#398586"/>
+  {% elif trail.id == 'lunch' %}
+    <circle cx="33" cy="32" r="30" fill="#ffe4ac"/>
+    <g stroke="#874431">
+      <path d="M30 35L51 5M36 35L62 10"/>
+      <path d="M12 32Q8 24 17 22Q16 15 25 16Q31 9 38 16Q47 14 48 22Q57 23 55 32Z" fill="#fffef2"/>
+      <path d="M23 23l4-1M35 21l2 2M44 27l3-2" stroke="#eab26f"/>
+      <path d="M24 48V55H43V48" fill="#ef7856"/>
+      <path d="M7 30H60Q57 51 33 51Q11 51 7 30Z" fill="#ff9879"/>
+      <path d="M13 37h41" stroke="#fff0bf" stroke-width="4"/>
+    </g>
+  {% else %}
+    <circle cx="33" cy="32" r="30" fill="#e1e4ff"/>
+    <g stroke="#405080">
+      <path d="M33 8A24 24 0 1 0 57 39Q30 46 33 8Z" fill="#ffcf68"/>
+      <path d="M18 34q3 5 7 0M46 7l3 10 10 3-10 4-3 10-3-10-9-4 9-3Z" fill="#fffef6"/>
+      <circle cx="58" cy="31" r="1" fill="#405080"/>
+    </g>
+  {% endif %}
+</svg>
