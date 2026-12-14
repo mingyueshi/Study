@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "f48a28e8eaea646738a6f7ce029180dcf7b8f1ff",
+      "date": "2026-12-14",
+      "title": "优化英语教材与专题的竖屏共读、听拼和亲子互动"
+    },
+    {
       "revision": "38f0e9b7f5c077446559b2b0cc4a3605d0bfcd1c",
       "date": "2026-12-14",
       "title": "升级伟大工程、科学实验室、物质实验室与微生物专题的亲子互动"
