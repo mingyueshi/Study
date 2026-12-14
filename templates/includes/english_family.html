@@ -1,0 +1,72 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'english-family.css' %}?v=1">
+{% if kind == 'texts' or kind == 'words' %}
+<script src="{% static 'english-reading.js' %}?v=1" defer></script>
+<div id="english-reading-bar" class="ef-bar" data-owner="{{ request.user.pk|default:'guest' }}" data-reading-unit="{{ selected_unit.code }}" hidden>
+  <div class="ef-controls" role="group" aria-label="随手跟读">
+    <button type="button" data-skip="-1" title="向左键">上一{% if kind == 'texts' %}句{% else %}个{% endif %}</button>
+    <button type="button" data-skip="0">重听</button>
+    <button type="button" data-skip="1" title="向右键">下一{% if kind == 'texts' %}句{% else %}个{% endif %}</button>
+    <span data-position></span>
+  </div>
+  <div class="ef-controls ef-folded">
+    <button type="button" data-play title="空格键">连读</button>
+    <button type="button" data-stop>停止</button>
+  </div>
+  <button type="button" data-family-open class="ef-primary" aria-haspopup="dialog" hidden>{{ label }}</button>
+</div>
+{% else %}
+<button type="button" data-family-open class="ef-start ef-primary" aria-haspopup="dialog" hidden>{{ label }}</button>
+{% endif %}
+<script src="{% static 'english-family.js' %}?v=1" defer></script>
+<dialog id="english-family" class="ef-dialog" data-kind="{{ kind }}" aria-labelledby="ef-title">
+  <div class="ef-sheet">
+    <header>
+      <h2 id="ef-title">{{ label }}</h2>
+      {% if kind == 'texts' %}
+      <select data-story aria-label="选择共读课文" hidden>
+        {% for item in dialogue_items %}<option value="dialogue-{{ item.pk }}">{{ item.summary|default:item.title }}</option>{% endfor %}
+      </select>
+      {% endif %}
+      <button type="button" data-exit>退出共学</button>
+    </header>
+    <div class="ef-modes" role="group" aria-label="练习方式" hidden></div>
+    <div class="ef-track"><progress max="1" value="0" aria-label="当前位置"></progress><span data-count></span></div>
+    <div class="ef-stage">
+      <div class="ef-turn"><strong data-turn aria-live="polite"></strong><button type="button" data-switch>换人</button></div>
+      <div aria-live="polite" aria-atomic="true">
+        <p data-task></p>
+        <p class="ef-question" data-question></p>
+        <p class="ef-note" data-clue></p>
+      </div>
+      <form class="ef-form" hidden>
+        <input aria-label="拼出听到的单词" placeholder="输入英文" lang="en" spellcheck="false" autocapitalize="off" autocomplete="off">
+        <button type="submit">检查拼写</button>
+      </form>
+      <div class="ef-answer" id="ef-answer" hidden>
+        <p data-answer></p>
+        <p data-detail></p>
+      </div>
+      <p class="ef-status" role="status"></p>
+      <div class="ef-controls ef-actions">
+        <button type="button" data-listen>听一听</button>
+        <button type="button" data-hint>给个提示</button>
+        <button type="button" class="ef-primary" data-reveal aria-controls="ef-answer" aria-expanded="false">看答案</button>
+      </div>
+    </div>
+    <div class="ef-controls ef-move">
+      <button type="button" data-prev>上一个</button>
+      <button type="button" data-save aria-pressed="false">留着再练</button>
+      <button type="button" class="ef-primary" data-next>下一个</button>
+    </div>
+    <div class="ef-end" hidden>
+      <h3>这一轮到这里</h3>
+      <p></p>
+      <div class="ef-controls">
+        <button type="button" data-again>再来一轮</button>
+        <button type="button" data-review class="ef-primary">只练留下的</button>
+      </div>
+    </div>
+    <p class="ef-shortcuts">← → 换题　·　空格听示范　·　回车揭晓　·　Esc 退出</p>
+  </div>
+</dialog>

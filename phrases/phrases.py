@@ -12,6 +12,7 @@ import re
 import secrets
 from functools import lru_cache
 from pathlib import Path
+from urllib.parse import urlencode
 
 from django.core.exceptions import ImproperlyConfigured
 from django.http import JsonResponse
@@ -19,6 +20,7 @@ from django.shortcuts import render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_POST, require_safe
+from django.views.decorators.vary import vary_on_headers
 
 from learning.topic_attempts import new_attempt, parse_attempt, record_attempt
 
@@ -127,8 +129,12 @@ def practice_pool():
     return {item["id"] for item in practice_items()}
 
 
-def practice_round(rng):
-    item = rng.choice(practice_items())
+def practice_round(rng, pool=None, step=0):
+    """按同一个种子重放整轮顺序，靠位置换题，无需给游客建会话。"""
+    pool = practice_items() if pool is None else pool
+    if not pool:
+        return None
+    item = rng.sample(pool, len(pool))[step % len(pool)]
     options = list(item["options"])
     rng.shuffle(options)
     return {**item, "options": options}
@@ -137,10 +143,12 @@ def practice_round(rng):
 @ensure_csrf_cookie
 @never_cache
 @require_safe
+@vary_on_headers("X-Phrase-Panel")
 def page(request):
     data = load_data()
-    seed = request.GET.get("q_seed", "")[:40]
-    rng = random.Random(seed) if seed else random.SystemRandom()
+    seed = request.GET.get("q_seed", "")[:40] or secrets.token_hex(4)
+    raw_step = request.GET.get("step", "")[:6]
+    step = int(raw_step) if raw_step.isdecimal() else 0
     pattern_counts = {pattern["code"]: 0 for pattern in data["patterns"]}
     scenario_counts = {scenario["code"]: 0 for scenario in data["scenarios"]}
     for item in data["items"]:
@@ -151,19 +159,50 @@ def page(request):
                 for pattern in data["patterns"] if pattern_counts[pattern["code"]]]
     scenarios = [{**scenario, "count": scenario_counts[scenario["code"]]}
                  for scenario in data["scenarios"]]
-    return render(request, "phrases/index.html", {
-        "patterns": patterns,
-        "scenarios": scenarios,
+    view = "scenario" if "scenario" in request.GET else "pattern"
+    definitions = scenarios if view == "scenario" else patterns
+    labels = {row["code"]: row.get("zh") or row.get("name") for row in definitions}
+    selected = request.GET.get(view)
+    if selected not in labels:
+        selected = "all"
+    query = request.GET.get("q", "")[:80].strip()
+    needle = query.casefold()
+    groups = {code: [] for code in labels if selected in {"all", code}}
+    eligible = set()
+    for item in data["items"]:
+        if item[view] not in groups or (needle and needle not in item["en"].casefold() and needle not in item["zh"]):
+            continue
+        groups[item[view]].append(item)
+        if item["tier"] == "core":
+            eligible.add(item["id"])
+    pool = [item for item in practice_items() if item["id"] in eligible]
+    params = request.GET.copy()
+    params["q_seed"] = seed if len(pool) > 1 else secrets.token_hex(4)
+    params["step"] = (step + 1) % len(pool) if pool else 0
+    context = {
+        "round": practice_round(random.Random(seed), pool, step),
+        "practice_count": len(pool),
+        **new_attempt(request),
+        "next_href": "?" + params.urlencode() + "#practice",
+    }
+    panel = request.headers.get("X-Phrase-Panel")
+    if panel == "practice" and pool:
+        return render(request, "phrases/_practice.html", context)
+    context.update({
+        "view": view, "selected": selected, "query": query,
+        "scope": labels.get(selected, "全部话题" if view == "scenario" else "全部句式"),
+        "groups": [{**row, "items": groups[row["code"]]} for row in definitions if groups.get(row["code"])],
+        "visible_count": sum(map(len, groups.values())),
+        "all_search": "?" + urlencode({"scenario": "all", "q": query}),
+        "patterns": patterns, "scenarios": scenarios,
         "items": [{"id": item["id"], "en": item["en"], "zh": item["zh"],
                    "pattern": item["pattern"], "scenario": item["scenario"],
                    "tier": item["tier"], "unit": item["unit_id"], "head": item["head"]}
                   for item in data["items"]],
         "total": len(data["items"]),
         "core_count": sum(1 for item in data["items"] if item["tier"] == "core"),
-        "round": practice_round(rng),
-        **new_attempt(request),
-        "next_href": "?q_seed=" + secrets.token_hex(4) + "#practice",
     })
+    return render(request, "phrases/_results.html" if panel == "results" else "phrases/index.html", context)
 
 
 @never_cache

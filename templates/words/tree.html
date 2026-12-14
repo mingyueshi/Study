@@ -1,7 +1,7 @@
 {% extends 'base.html' %}{% load static %}{% block title %}词以类聚 · 乐学堂{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'study_topics/reading.css' %}?v=37b1aaceb767">
-<link rel="stylesheet" href="{% static 'words/tree.css' %}?v=4a9cd65aaf3d"><script src="{% static 'speech.js' %}" defer></script><script src="{% static 'tts.js' %}" defer></script><script src="{% static 'words/tree.js' %}?v=4e865abe9287" defer></script>
+<link rel="stylesheet" href="{% static 'words/tree.css' %}?v=41b0606419f9"><script src="{% static 'speech.js' %}" defer></script><script src="{% static 'tts.js' %}" defer></script><script src="{% static 'words/tree.js' %}?v=ac8b7bd973dc" defer></script>
 <div class="tree-page">
   <header class="study-reading-hero">
     <h1>词以类聚</h1>
@@ -37,16 +37,30 @@
           {% if is_spelling %}
           <div class="tree-family-views" data-family-views hidden aria-label="拼写家族学习方式">
             <button class="tree-tool" type="button" data-family-view="memory" aria-pressed="true">🃏 翻卡记单词</button>
+            <button class="tree-tool" type="button" data-family-view="spell" aria-pressed="false">🎧 听音拼词</button>
             <button class="tree-tool" type="button" data-family-view="outline" aria-pressed="false">🔤 词尾目录</button>
           </div>
           <section class="family-memory" data-family-memory hidden aria-label="单词家族记忆卡">
             <h3 data-family-title>单词家族记忆卡</h3>
-            <p class="tree-family-tip">先读正面的单词，猜猜意思，再翻过来核对。彩色部分是这一家的共同词尾。</p>
-            <div class="family-memory-tools">
-              <button type="button" class="tree-tool" data-family-reset>全部翻回</button>
+            <div data-family-cards>
+              <p class="tree-family-tip">先读正面的单词，猜猜意思，再翻过来核对。彩色部分是这一家的共同词尾。</p>
+              <div class="family-memory-tools">
+                <button type="button" class="tree-tool" data-family-reset>全部翻回</button>
+              </div>
+              <p class="family-memory-progress" data-family-progress role="status" aria-live="polite"></p>
+              <div class="family-memory-grid" data-family-deck></div>
             </div>
-            <p class="family-memory-progress" data-family-progress role="status" aria-live="polite"></p>
-            <div class="family-memory-grid" data-family-deck></div>
+            <div class="family-spell" data-family-spell hidden>
+              <p data-spell-turn></p>
+              <b lang="en" data-spell-word></b>
+              <div class="family-spell-tools">
+                <button type="button" class="button" data-spell-listen>听单词</button>
+                <button type="button" class="tree-tool" data-spell-hint>看中文</button>
+              </div>
+              <p data-spell-feedback role="status"></p>
+              <div data-spell-options lang="en"></div>
+              <button type="button" class="button" data-spell-next hidden>换人拼下一个 →</button>
+            </div>
             <div class="family-memory-nav"><button class="tree-tool" type="button" data-family-prev>← 上一家族</button><button class="tree-tool" type="button" data-family-next>下一家族 →</button></div>
           </section>
           {% elif is_morphology %}<p class="tree-family-tip">先展开前缀、后缀或词根，再点一个家族。点彩色拆词卡，看它怎样构成、怎样用。</p>

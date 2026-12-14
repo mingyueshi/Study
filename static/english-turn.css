@@ -1,0 +1,94 @@
+/* 在原题旁揭晓，保留普通学习页的点读、讲解和选中状态。 */
+.english-turn-switch, .english-turn-head, .english-turn-order, .english-turn-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.english-turn-switch {
+  grid-column: 1 / -1;
+  margin-bottom: .85rem;
+  border-bottom: 1px solid var(--line);
+}
+.english-turn-switch button, .english-turn button {
+  min-height: 44px;
+  padding: .36em .72em;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  color: var(--ink);
+  background: var(--white);
+  font-size: .94em;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.english-turn-switch button {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: .4rem .4rem 0 0;
+  background: transparent;
+}
+.english-turn-switch button[aria-pressed="true"] {
+  background: var(--soft);
+  border-bottom-color: var(--green);
+  color: var(--green-dark);
+}
+.english-turn-switch button:hover, .english-turn button:enabled:hover { box-shadow: inset 0 0 0 1px var(--green); }
+.english-turn-switch button:focus-visible, .english-turn button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.english-turn {
+  min-width: 0;
+  margin-top: .8rem;
+  padding: clamp(.65rem, 1.4vw, 1rem);
+  border: 1px dashed var(--green);
+  border-radius: .85rem;
+  background: var(--paper);
+  scroll-margin: 1rem;
+}
+.english-turn p { margin: 0; overflow-wrap: anywhere; }
+.english-turn-head strong { margin-right: auto; color: var(--green-dark); }
+.english-turn-head button { font-size: .88em; }
+.english-turn .english-turn-cue {
+  margin-block: .58rem;
+  font-weight: 730;
+  font-size: clamp(1.1em, 2.05vw, 1.5em);
+  line-height: 1.5;
+}
+.english-turn .english-turn-source, #order-line { font-size: 1.15em; margin-bottom: .5rem; }
+.english-turn-actions button { min-width: 6em; }
+.english-turn [data-turn-reveal][aria-expanded="false"],
+.english-turn [data-order-listen], .english-turn [data-order-check]:enabled {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--paper);
+}
+.english-turn button:disabled { color: var(--muted); background: var(--paper); cursor: default; }
+.english-turn-order { margin-bottom: .45rem; }
+.english-turn-order [data-order-count] { margin-left: auto; color: var(--green-dark); font-size: .88em; font-weight: 650; }
+.english-turn-order p { flex-basis: 100%; }
+.english-turn-order [data-order-status]:empty, .english-turn-feedback:empty { display: none; }
+.english-turn .english-turn-feedback:not(:empty) { margin-top: .55rem; font-weight: 650; }
+
+/* 连同点读和对照区一起移出键盘与读屏顺序。打印保留原课文和练习。 */
+@media screen {
+  [data-turn-covered] [data-turn-answer],
+  [data-turn-covered] ~ :is(section, details),
+  [data-turn-active] :is(.timeline-controls small, .timeline-people b, .shop-product small) { display: none !important; }
+  [data-turn-covered] .ec-object[data-highlight] { border-color: transparent; background: transparent; }
+}
+.shop-workbench .english-turn-switch, .shop-workbench .english-turn { margin: 0; }
+.shop-workbench[data-turn-active] { grid-template-columns: minmax(0, 1fr); }
+.shop-workbench[data-turn-active] .shop-photo { width: min(100%, 4rem); }
+.shop-workbench[data-turn-active] .shop-controls { padding-block: .7rem; }
+@container (min-width: 640px) {
+  .shop-workbench[data-turn-active] .shop-shelves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+  .shop-workbench[data-turn-active] .shop-shelf + .shop-shelf { margin: 0; }
+}
+@media (max-width: 640px) {
+  .english-turn-switch, .english-turn-head { gap: .24rem; }
+  .english-turn-switch button, .english-turn-head button { padding-inline: .46em; }
+  .english-turn-actions button { min-width: 0; flex: 1 0 auto; }
+  [data-turn-active] .timeline-controls, [data-turn-active] .lab-controls { gap: .6rem; }
+  [data-turn-active] .timeline-moment-list label > span { padding-block: .22rem; }
+}
+@media print {
+  .english-turn-switch, .english-turn { display: none; }
+}

@@ -1,6 +1,6 @@
 /* 日常用语专题：句式/话题双视图 + 「看中文选英文」练习。 */
 
-/* ── hero：蓝系渐变卡（紧凑：统计数据与侧栏重复，不再展示） ──────────── */
+/* ── 常用情境直达 ──────────── */
 .phrase-hero {
   display: flex;
   flex-wrap: wrap;
@@ -15,19 +15,43 @@
   border: 1px solid #d2e3f2;
   border-radius: 20px;
 }
-.phrase-hero-copy { flex: 1 1 320px; min-width: 0; }
+.phrase-hero-copy { flex: 1 1 200px; min-width: 0; }
 .phrase-hero h1 { margin: 2px 0 0; font-size: clamp(26px, 2.6vw, 36px); }
 .phrase-hero .eyebrow { margin-bottom: 2px; }
-.phrase-hero-demo { display: grid; gap: 6px; justify-items: end; }
-.phrase-demo-line { padding: 5px 14px; border-radius: 14px 14px 14px 4px; background: #fff; border: 1px solid #dce6f5; color: #234b38; font-size: 17px; font-weight: 750; box-shadow: 0 3px 0 #cddff0; }
-.phrase-demo-line.small { border-radius: 14px 14px 4px 14px; background: var(--soft); border-color: #c9ddc5; color: var(--green); font-size: 14px; transform: translateX(-26px) rotate(-2deg); box-shadow: 0 3px 0 #c9ddc5; }
-.phrase-demo-line:nth-child(3) { background: var(--card-tint); border-color: #ecd9c5; color: var(--card-accent); transform: rotate(2deg); box-shadow: 0 3px 0 #ecd9c5; }
+.phrase-shortcuts, .phrase-scope, .phrase-turn header, .phrase-turn-actions {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+}
+.phrase-shortcuts a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--white);
+  color: var(--green); font-weight: 700;
+}
+.phrase-shortcuts a:hover { border-color: var(--green); }
+.phrase-shortcuts a[aria-current] { color: #fff; background: var(--green); }
+.phrase-scope { margin-bottom: 14px; }
+.phrase-scope h2 { margin: 0 auto 0 0; font-size: 22px; }
+.phrase-scope small { display: inline-block; margin-left: 12px; color: var(--muted); font-size: 16px; font-weight: 500; }
+.phrase-turn {
+  padding: clamp(16px, 3vw, 36px); background: var(--white); border: 2px solid var(--line);
+  border-radius: 22px; text-align: center;
+}
+.phrase-turn header { justify-content: space-between; }
+.phrase-turn header strong { color: var(--green); font-size: 21px; }
+.phrase-turn-prompt, .phrase-turn-answer { font-size: clamp(25px, 3vw, 40px); line-height: 1.5; font-weight: 750; overflow-wrap: anywhere; }
+.phrase-turn-prompt { margin: 32px 0 12px; }
+.phrase-turn-answer { margin: 0 0 12px; color: var(--green); }
+.phrase-turn-hint { margin: 22px 0; color: var(--muted); }
+.phrase-turn-actions { justify-content: center; }
+.phrase-turn-actions .button { min-height: 48px; }
+.phrase-main [hidden] { display: none !important; }
+.phrase-main [aria-busy="true"] { opacity: .5; }
+.phrase-empty a, .phrase-error a { color: var(--green); font-weight: 700; text-decoration: underline; }
 
 /* 朗读按钮：本页样式自足（浅紫药丸，同其他专题页）。 */
-.say-chip { padding: 4px 13px; border: 1.5px solid #ddd3ef; border-radius: 999px; background: #f4edfd; color: #5d5484; font-size: 15px; font-weight: 700; cursor: pointer; transition: border-color .14s ease; }
+.say-chip { flex-shrink: 0; min-height: 44px; padding: 4px 13px; border: 1.5px solid #ddd3ef; border-radius: 999px; background: #f4edfd; color: #5d5484; font-size: 15px; font-weight: 700; cursor: pointer; transition: border-color .14s ease; }
 .say-chip:hover { border-color: #b9a8e2; }
 
-/* ── 左右工作区：左 sticky（练习 + 全部控制），右纯词卡流 ─────────────── */
+/* ── 左右工作区：由通用阅读侧栏管理筛选和目录 ─────────────── */
 .phrase-workspace { display: grid; grid-template-columns: minmax(320px, 380px) minmax(0, 1fr); gap: 22px; align-items: start; margin: 6px 0 30px; }
 .phrase-side { position: sticky; top: 16px; display: grid; gap: 14px; }
 .phrase-main { min-width: 0; }
@@ -45,11 +69,9 @@
 /* 词卡分组区：浅底分带，与蓝虚线练习卡形成功能色区分 */
 #phrase-groups { padding: 20px 24px 24px; border: 1px solid var(--line); border-radius: 22px; background: #fbfdf9; }
 #phrase-groups .phrase-group:last-child { margin-bottom: 0; }
-.phrase-practice-title { margin: 0 0 10px; color: var(--muted); font-weight: 800; font-size: 13px; letter-spacing: .04em; }
 .phrase-prompt { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; margin: 0; font-size: 26px; font-weight: 800; }
-.phrase-prompt span { font-size: 18px; font-weight: 700; color: var(--muted); }
-.phrase-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
-.phrase-option { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--white); font-size: 17px; font-weight: 700; text-align: left; cursor: pointer; transition: transform .14s ease, border-color .14s ease, background .14s ease; }
+.phrase-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.phrase-option { color: var(--ink); overflow-wrap: anywhere; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--white); font-size: 19px; font-weight: 700; text-align: left; cursor: pointer; transition: transform .14s ease, border-color .14s ease, background .14s ease; }
 .phrase-option:hover:enabled { border-color: #4d96ff; background: #eef4fb; transform: translateY(-2px); }
 .phrase-option:active:enabled { transform: translateY(0); }
 .phrase-option:disabled { cursor: default; opacity: .68; }
@@ -68,7 +90,6 @@
 .phrase-feedback .say-chip { margin-inline: 2px; }
 .phrase-score-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed #cddcee; flex-wrap: wrap; }
 .phrase-score { margin: 0; color: var(--muted); font-size: 15px; }
-.phrase-score b { color: var(--green); font-size: 20px; }
 .phrase-actions { margin: 0; }
 /* 答完一题，「换一题」升为主行动引导继续。 */
 .phrase-practice.done .phrase-actions .button { border-color: #2c7a4b; background: #2c7a4b; color: #fff; }
@@ -82,7 +103,7 @@
 .phrase-count b { color: var(--green); font-size: 19px; }
 .phrase-filters h2 { margin: 0 0 10px; font-size: 17px; }
 .phrase-chip-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: 6px; }
-.phrase-chip { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); color: var(--ink); font-size: 14px; font-weight: 650; text-align: left; cursor: pointer; }
+.phrase-chip { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 10px; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); color: var(--ink); font-size: 14px; font-weight: 650; text-align: left; cursor: pointer; }
 .phrase-chip i { color: var(--muted); font-style: normal; font-size: 12px; font-variant-numeric: tabular-nums; }
 .phrase-chip:hover { background: var(--soft); }
 .phrase-chip[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: #fff; }
@@ -95,7 +116,7 @@
 .phrase-card:hover, .phrase-card:focus-within { transform: translateY(-3px); border-color: #e2d5f4; box-shadow: 0 6px 14px #233e3714; }
 .phrase-card.collocation { border-top-color: #d9c89e; }
 .phrase-card.collocation:hover, .phrase-card.collocation:focus-within { border-color: #e8dfc8; }
-.phrase-tier { position: absolute; top: 10px; right: 12px; padding: 1px 10px; border-radius: 999px; background: #f0e4c3; color: #655638; font-size: 12px; font-weight: 800; }
+.phrase-tier { display: inline-block; margin-bottom: 5px; padding: 1px 10px; border-radius: 999px; background: #f0e4c3; color: #655638; font-size: 12px; font-weight: 800; }
 .phrase-en { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 22px; font-weight: 750; line-height: 1.55; overflow-wrap: anywhere; }
 .phrase-zh { margin: 5px 0 0; color: #465765; font-size: 18px; line-height: 1.7; }
 .phrase-empty { padding: 26px; border-radius: 16px; background: var(--soft); color: var(--muted); }
@@ -105,11 +126,20 @@
   .phrase-workspace { grid-template-columns: minmax(0, 1fr); }
   .phrase-side { position: static; }
   .phrase-practice { max-width: 760px; }
-  .phrase-options { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 }
 @media (max-width: 720px) {
-  .phrase-hero { flex-direction: column; align-items: flex-start; }
-  .phrase-hero-demo { display: none; }
+  .phrase-hero { flex-direction: column; align-items: flex-start; padding: 14px; }
+  .phrase-hero-copy { flex: none; }
+  .phrase-shortcuts { gap: 6px; }
+  .phrase-shortcuts a { padding-inline: 10px; font-size: 16px; }
+  .phrase-practice-details summary { flex-wrap: wrap; padding-inline: 14px; }
+  .phrase-practice-details .phrase-practice, #phrase-groups { padding: 14px; }
+  .phrase-options { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .phrase-option { padding: 9px 12px; }
+  .phrase-score { display: none; }
+  .phrase-score-row { justify-content: end; }
+  .phrase-turn-actions .button { flex: 1 1 auto; }
+  .phrase-turn-actions [data-turn-next] { flex-basis: 100%; }
   .phrase-prompt { font-size: 24px; }
 }
 @media print {

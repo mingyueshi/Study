@@ -10,6 +10,8 @@
     <p>选一个主题，进专题和孩子一起听、说、动手练。</p>
   </div>
   <div class="grammar-hub-links">
+    <script src="{% static 'speech.js' %}" defer></script>
+    {% include 'includes/english_family.html' with kind='grammar' label='看例子猜词类' %}
     <a class="button small ghost" href="#grammar-word-classes">看词类速查 <span aria-hidden="true">↓</span></a>
     <a class="button small ghost" href="#grammar-reference-index">查规则或复习 <span aria-hidden="true">↓</span></a>
   </div>

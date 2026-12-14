@@ -20,6 +20,8 @@
     const count = Number(state.get('count'));
     const input = event.target;
 
+    // 亲子抽题一次换整组物品，普通操作按原来的点选顺序处理。
+    if (input === form) picked = inputs.filter(item => item.checked).map(item => item.value);
     if (inputs.includes(input)) {
       if (input.checked && picked.length === count) {
         input.checked = false;
@@ -58,7 +60,7 @@
     families.forEach((family) => { family.hidden = family.dataset.ecFamily !== direction.family; });
     selection.textContent = active
       ? `已选 ${count} 样。点一下已选物品，就能拿下它。`
-      : `已选 ${picked.length}／${count} 样，选满就会显示例句。`;
+      : `已选 ${picked.length}／${count} 样，选满后就能比一比了。`;
     result.hidden = !active;
     if (active) {
       result.querySelectorAll('[data-ec-field]').forEach((node) => {

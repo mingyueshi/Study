@@ -68,9 +68,24 @@
         count.setAttribute('aria-label', `已掌握 ${scenario.learned}，共 ${scenario.total} 词`);
       }
     }
-    render();
+    // 在朗读或点读时保留原节点，避免中断、丢失焦点或抢读提示音。
+    if (document.getElementById('english-family')?.open || cardsEl.classList.contains('tts-focus-mode') || cardsEl.classList.contains('has-reading-selection')) {
+      for (const button of cardsEl.querySelectorAll('[data-learn]')) {
+        const entry = WORDS_BY_ID.get(button.dataset.learn);
+        if (entry.target_id !== data.target_id) continue;
+        button.closest('.wcard').classList.toggle('learned', data.learned);
+        button.classList.toggle('on', data.learned);
+        button.setAttribute('aria-pressed', String(data.learned));
+        button.setAttribute('aria-label', entry.en + (data.learned ? '：取消掌握' : '：标记掌握'));
+        button.lastChild.textContent = data.learned ? ' 已掌握' : ' 标记掌握';
+      }
+      const count = cardsEl.querySelector('.unit-progress strong');
+      if (count) count.textContent = units.get(curUnit).learned;
+    } else {
+      render();
+      if (data.learned && window.TTS) window.TTS.speak('Great!', { rate: 0.9 });
+    }
     showFeedback(`${word?.en || '单词'}：${data.learned ? '已标记掌握' : '已取消掌握'}。`);
-    if (data.learned && window.TTS) window.TTS.speak('Great!', { rate: 0.9 });
   }
 
   function picHTML(word) {
@@ -88,7 +103,7 @@
       `${r.zh ? `<i class="rel-zh">${escapeHtml(r.zh)}</i>` : ''}</button>`).join('');
     const tag = word.textbook_url ? '教材词卡' : [unit.emoji, unit.zh].filter(Boolean).join(' ');
     const unitTag = showUnitTag && tag ? `<span class="unit-tag">${escapeHtml(tag)}</span>` : '';
-    return `<article class="wcard${word.learned ? ' learned' : ''}" data-word="${escapeHtml(word.id)}" data-say-seq="${escapeHtml(word.en)}" style="--c:${escapeHtml(unit.color || '#4d96ff')}">${unitTag}` +
+    return `<article class="wcard${word.learned ? ' learned' : ''}" data-word="${escapeHtml(word.id)}" data-reading-target-id="${escapeHtml(word.target_id || word.id)}" data-say-seq="${escapeHtml(word.en)}" style="--c:${escapeHtml(unit.color || '#4d96ff')}">${unitTag}` +
       `<div class="wtop"><button class="pic" type="button" data-say="${escapeHtml(word.en)}" aria-label="朗读 ${escapeHtml(word.en)}">${picHTML(word)}</button>` +
       `<div class="winfo"><div class="wline"><h2 class="word"><button class="word-select" type="button" data-reading-select aria-pressed="false" aria-label="选中单词 ${escapeHtml(word.en)}">${escapeHtml(word.en)}</button></h2><button class="say" type="button" data-say="${escapeHtml(word.en)}" aria-label="朗读 ${escapeHtml(word.en)}">🔊</button></div>` +
       `<div class="wmeta"><span class="ipa">${escapeHtml(word.ipa)}</span><span class="zh">${escapeHtml(word.zh || word.source_status || '')}</span></div></div></div>` +
@@ -115,7 +130,7 @@
     const selected = WORDS_BY_ID.get(curWord);
     const visible = searching ? allWords.filter(matchSearch)
       : selected ? [selected] : state.words.filter((word) => word.scenario === unit?.id);
-    // 重画词卡前使旧队列与回调失效，场景、搜索及掌握操作都从新范围开始。
+    // 重画词卡前使旧队列与回调失效，场景和搜索都从新范围开始。
     window.TTS?.resetSequence?.(visible.length ? '准备好了，点击开始连读。' : '暂时没有可连读的单词，试着换个搜索词。');
 
     activeButton?.removeAttribute('aria-current');

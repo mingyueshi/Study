@@ -3,6 +3,7 @@
 {% block title %}英语时间线 · 乐学堂{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'english_timeline/timeline.css' %}?v=3">
+<link rel="stylesheet" href="{% static 'english-turn.css' %}?v=1">
 <script src="{% static 'speech.js' %}" defer></script>
 <script src="{% static 'tts.js' %}" defer></script>
 <script src="{% static 'english_timeline/timeline.js' %}" defer></script>
@@ -11,7 +12,8 @@
   {% include 'grammar/_topic_hero.html' with title='英语时间线' intro='选动作，换时间，听同一句话怎么变。' only %}
   <div class="timeline-layout" data-sidebar-layout=".timeline-sidebar" data-sidebar-width="255px" data-sidebar-breakpoint="900" data-sidebar-label="学习目录">
     <div class="timeline-main">
-      <section class="timeline-lab" id="timeline" aria-label="切换时间和动作">
+      <section class="timeline-lab" data-turn-stage="timeline" id="timeline" aria-label="切换时间和动作">
+        {% include 'includes/english-turn.html' with kind='timeline' only %}
         <form method="get" action="{% url 'english-timeline' %}" class="timeline-controls">
           <fieldset class="timeline-actions">
             <legend>选一个动作</legend>
@@ -51,7 +53,7 @@
           <button type="submit" class="button small" data-timeline-apply>切换例句</button>
         </form>
 
-        <div class="timeline-current" data-timeline-current data-timeline-audio-group>
+        <div class="timeline-current" data-turn-answer data-timeline-current data-timeline-audio-group>
           <div class="timeline-example" aria-live="polite" aria-atomic="true">
             <h2 data-timeline-text="tense">{{ current.tense }}</h2>
             <p class="timeline-sentence" lang="en">{% include "english_timeline/_sentence.html" with sentence=current only %}</p>
@@ -72,7 +74,7 @@
           </div>
         </div>
 
-        <div class="timeline-will" data-timeline-will data-timeline-audio-group{% if selected_moment != 'plan' %} hidden{% endif %}>
+        <div class="timeline-will" data-turn-answer data-timeline-will data-timeline-audio-group{% if selected_moment != 'plan' %} hidden{% endif %}>
           <h3>换个说法 · <span lang="en">will</span></h3>
           <p>{{ will.rule }}</p>
           <p class="timeline-alternative" lang="en">{% include "english_timeline/_sentence.html" with sentence=will only %}</p>
@@ -80,7 +82,7 @@
           <button type="button" class="timeline-play" data-timeline-speak="{{ will.speech }}" data-timeline-audio="speech" aria-label="听整句 {{ will.en }}"><span aria-hidden="true">🔊</span> 听整句</button>
           <p class="timeline-status" data-timeline-status role="status"></p>
         </div>
-        <p class="timeline-pronunciation">音标标出常见的美式读法，点读使用设备的英语语音。</p>
+        <p class="timeline-pronunciation" data-turn-answer>音标标出常见的美式读法，点读使用设备的英语语音。</p>
       </section>
 
       <section class="timeline-section" id="compare" aria-labelledby="timeline-compare-heading">

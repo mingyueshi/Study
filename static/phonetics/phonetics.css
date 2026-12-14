@@ -38,6 +38,15 @@ body:has(.ph-board) :is(.shell, .site-top-inner, .site-header, .site-footer) { m
 .ph-compare-sound { min-width: 0; padding: 14px; background: var(--soft); border-radius: 14px; }
 .ph-compare-sound .ph-symbol-text { font-size: 34px; }
 .ph-compare-sound .ph-examples { margin: 12px 0; }
+.ph-guess { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ph-guess button { min-height: 44px; }
+.ph-guess-choice { flex: 1 0 60px; border-radius: 12px; background: var(--white); color: var(--green-dark);
+  font: inherit; font-size: calc(23px * var(--reading-scale, 1)); font-weight: 750; border: 2px solid var(--line); cursor: pointer; }
+.ph-guess-choice:hover:enabled { border-color: var(--green); background: var(--soft); }
+.ph-guess-choice:disabled { opacity: .55; }
+.ph-guess p { flex-basis: 100%; color: var(--green-dark); }
+.ph-guess p:empty { display: none; }
+@media print { .ph-guess { display: none; } }
 .ph-review-link, .ph-wrong-notebook a, #ph-quiz-result-links a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 .ph-review-link { display: inline-block; font-size: 16px; }
 .ph-practice-toolbar { padding: 18px; background: var(--soft); border: 1px solid var(--line); border-radius: 18px; }
@@ -114,6 +123,7 @@ body:has(.ph-board) :is(.shell, .site-top-inner, .site-header, .site-footer) { m
   .ph-symbol-text { font-size: 34px; }
   .ph-card { padding: 14px 15px; }
   .ph-compare-sound { padding: 10px; }
+  .ph-guess [data-guess-listen] { flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .ph-card { transition: none; } .ph-card:hover, .ph-card:focus-within { transform: none; } }
 @media print {

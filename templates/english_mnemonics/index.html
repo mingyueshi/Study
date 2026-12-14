@@ -9,6 +9,7 @@
   {% include 'grammar/_topic_hero.html' with title='英语口诀' intro='适合小学高年级到初中起步。先用一句口诀记住区别，再换个例子试一试。' only %}
   <div class="mnemonic-workspace" data-sidebar-layout=".mnemonic-sidebar" data-sidebar-width="258px" data-sidebar-breakpoint="900" data-sidebar-label="口诀目录" data-sidebar-fixed=".mnemonic-sidebar-heading">
     <div class="mnemonic-reading">
+      {% include 'includes/english_family.html' with kind='rhyme' label='口诀接力' %}
       <noscript><p>可展开每条口诀看例子和答案。启用 JavaScript 后可以点读并即时作答。</p></noscript>
       {% for group in groups %}
         <section class="mnemonic-group" id="{{ group.id }}" aria-labelledby="{{ group.id }}-title">

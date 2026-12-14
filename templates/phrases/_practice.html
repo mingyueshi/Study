@@ -1,0 +1,22 @@
+<details class="phrase-practice-details" id="practice" open>
+  <summary>
+    <span class="phrase-practice-summary-title">看中文选英文</span>
+    <span class="phrase-practice-summary-meta">连续 <b data-phrases-streak>0</b> · 累计 <b data-phrases-correct>0</b>／<b data-phrases-asked>0</b></span>
+  </summary>
+  <section class="phrase-practice" data-phrases-round data-attempt-id="{{ attempt_id }}" data-topic-owner="{{ topic_owner }}"
+           data-answer="{{ round.en }}" data-id="{{ round.id }}" data-report-url="{% url 'phrases-report' %}">
+    <p class="phrase-prompt" tabindex="-1"><b>{{ round.zh }}</b></p>
+    <div class="phrase-options">
+      {% for option in round.options %}
+        <button class="phrase-option" type="button" data-phrases-option data-en="{{ option }}">
+          <i class="phrase-option-key" aria-hidden="true">{{ forloop.counter }}</i><span lang="en">{{ option }}</span>
+        </button>
+      {% endfor %}
+    </div>
+    <p class="phrase-feedback" role="status" data-phrases-feedback></p>
+    <div class="phrase-score-row">
+      <span class="phrase-score">{% if practice_count > 1 %}按数字选答案，答完按回车换题{% else %}当前只匹配这一句{% endif %}</span>
+      <div class="phrase-actions"><a class="button small ghost" href="{{ next_href }}">{% if practice_count > 1 %}换一题{% else %}再练这句{% endif %} ↻</a></div>
+    </div>
+  </section>
+</details>

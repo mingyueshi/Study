@@ -1,6 +1,7 @@
 {% extends "pronouns/base.html" %}
 {% block pronoun_content %}
 {% include 'grammar/_topic_hero.html' with title='英语代词' intro='同一个「我」，换个位置怎么说？' only %}
+{% include 'includes/english_family.html' with kind='pronouns' label='轮流填代词' %}
 <section class="pronoun-preview" aria-label="听一听 I 和 me">
   {% for card in preview %}{% include "pronouns/_word.html" %}{% endfor %}
 </section>

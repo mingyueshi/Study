@@ -1,173 +1,220 @@
-/* 日常用语：句式/话题双视图渲染、筛选搜索 + 「看中文选英文」判分上报。
-   前端判分只做即时展示；每题只答一次，答错即揭示正确答案并锁定，上报一次
-   由服务端按确定性选项集复核后落学习记录（对错都记），保存失败时在作答反馈处提示。
-   键盘：数字 1~4 作答，答完 Enter 换一题。 */
+/* 练习与浏览使用同一次筛选。服务器为每道选择题签发独立的作答标识，
+   轮流说只取当前列表里的整句，隐藏选择题和原文，不提交作答。 */
 'use strict';
 
 (() => {
-  const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (ch) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-  }[ch]));
-  const sayChip = (text, label) => `<button class="say-chip" type="button" data-say="${escapeHtml(text)}" aria-label="朗读 ${escapeHtml(label || text)}">🔊</button>`;
+  const results = document.querySelector('[data-results]');
+  const search = document.querySelector('[data-phrases-search]');
+  const error = document.querySelector('.phrase-error');
+  let activeChip = document.querySelector('[data-chip-row] [aria-pressed="true"]');
+  let controller;
+  let timer;
 
-  /* ── 练习：判分 + 上报 + 计分 ─────────────────────────────────────── */
-  const round = document.querySelector('[data-phrases-round]');
-  if (round) {
-    const options = Array.from(round.querySelectorAll('[data-phrases-option]'));
+  function bindRound() {
+    const round = results.querySelector('[data-phrases-round]');
+    if (!round) return;
+    const options = [...round.querySelectorAll('[data-phrases-option]')];
     const feedback = round.querySelector('[data-phrases-feedback]');
-    const nextLink = round.querySelector('.phrase-actions a');
-    const STORE_KEY = 'phrases_stats_v1';
-    let stats = { streak: 0, correct: 0, asked: 0 };
-    let answered = false;
+    const storageKey = 'phrases_stats_v1';
+    let stats = {streak: 0, correct: 0, asked: 0};
     try {
-      stats = { ...stats, ...JSON.parse(localStorage.getItem(STORE_KEY) || '{}') };
-    } catch (e) { /* 使用默认 */ }
-
+      stats = {...stats, ...JSON.parse(localStorage.getItem(storageKey) || '{}')};
+    } catch { /* 仍可练习 */ }
     const render = () => {
-      /* 计数同时出现在折叠摘要与计分行，全部同步 */
-      document.querySelectorAll('[data-phrases-streak]').forEach((el) => { el.textContent = stats.streak; });
-      document.querySelectorAll('[data-phrases-correct]').forEach((el) => { el.textContent = stats.correct; });
-      document.querySelectorAll('[data-phrases-asked]').forEach((el) => { el.textContent = stats.asked; });
-    };
-    const save = () => {
-      try {
-        localStorage.setItem(STORE_KEY, JSON.stringify(stats));
-      } catch (e) { /* 无痕模式静默降级 */ }
+      for (const name of ['streak', 'correct', 'asked']) {
+        results.querySelector('[data-phrases-' + name + ']').textContent = stats[name];
+      }
     };
     render();
-
-    const choose = (option) => {
-      if (answered) return;
-      answered = true;
-      const ok = option.dataset.en === round.dataset.answer;
-      stats.asked += 1;
-      if (ok) {
-        stats.correct += 1;
-        stats.streak += 1;
-        option.classList.add('right');
-        feedback.innerHTML = `🎉 答对啦！跟读一遍：${sayChip(round.dataset.answer)}`;
-        feedback.classList.add('ok');
-      } else {
-        stats.streak = 0;
-        option.classList.add('wrong');
-        options.forEach((button) => {
-          if (button.dataset.en === round.dataset.answer) button.classList.add('right');
-        });
-        feedback.innerHTML = `正确答案是 ${sayChip(round.dataset.answer)}，跟读记住它。`;
-        feedback.classList.add('bad');
-      }
-      options.forEach((button) => { button.disabled = true; });
+    options.forEach(option => option.addEventListener('click', () => {
+      if (round.classList.contains('done') || results.inert) return;
+      const answer = round.dataset.answer;
+      const ok = option.dataset.en === answer;
       round.classList.add('done');
-      save();
+      options.forEach(button => {
+        button.disabled = true;
+        if (button.dataset.en === answer) button.classList.add('right');
+      });
+      if (!ok) option.classList.add('wrong');
+      const say = document.createElement('button');
+      say.type = 'button';
+      say.className = 'say-chip';
+      say.dataset.say = answer;
+      say.textContent = '听整句';
+      feedback.classList.add(ok ? 'ok' : 'bad');
+      feedback.append(ok ? '答对啦！再跟读一遍。' : '正确答案是 ' + answer + ' ', say);
+      stats.asked += 1;
+      stats.streak = ok ? stats.streak + 1 : 0;
+      if (ok) stats.correct += 1;
+      try { localStorage.setItem(storageKey, JSON.stringify(stats)); } catch { /* 仍可练习 */ }
       render();
-      window.reportTopicAttempt(round, {
-        id: round.dataset.id, chosen: option.dataset.en, answer: round.dataset.answer,
-      }, feedback);
-    };
+      window.reportTopicAttempt(round, {id: round.dataset.id, chosen: option.dataset.en, answer}, feedback);
+    }));
+  }
 
-    options.forEach((option) => {
-      option.addEventListener('click', () => choose(option));
-    });
-
-    /* 键盘：输入框里不抢按键；数字 1~4 作答，答完 Enter 换一题。 */
-    document.addEventListener('keydown', (event) => {
-      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
-      if (event.target.closest?.('input, textarea, select, .phrase-side')) return;
-      if (event.key === 'Enter') {
-        if (answered && nextLink) {
-          event.preventDefault();
-          nextLink.click();
-        }
-        return;
+  function bindTurns() {
+    const toggle = results.querySelector('[data-turn-toggle]');
+    if (!toggle) return;
+    const turns = results.querySelector('#phrase-turn');
+    const browse = results.querySelector('[data-browse]');
+    const cards = [...browse.querySelectorAll('.phrase-card:not(.collocation)')];
+    const answer = turns.querySelector('[data-turn-en]');
+    const reveal = turns.querySelector('[data-turn-reveal]');
+    const hint = turns.querySelector('[data-turn-hint]');
+    const next = turns.querySelector('[data-turn-next]');
+    let index = 0;
+    let child = true;
+    let voice;
+    const showAnswer = visible => {
+      answer.hidden = !visible;
+      reveal.setAttribute('aria-expanded', String(visible));
+      reveal.textContent = visible ? '遮住英文' : '看英文';
+      if (!turns.hidden && turns.getBoundingClientRect().bottom > innerHeight) {
+        turns.scrollIntoView({block: 'nearest'});
       }
-      if (answered) return;
-      const index = ['1', '2', '3', '4'].indexOf(event.key);
-      if (index < 0 || index >= options.length) return;
-      event.preventDefault();
-      choose(options[index]);
+    };
+    const reset = () => {
+      voice = null;
+      window.TTS?.stopSequence();
+      turns.querySelector('[data-turn-who]').textContent = (child ? '孩子说' : '家长说') + ' · ' + (index + 1) + ' / ' + cards.length;
+      turns.querySelector('[data-turn-zh]').textContent = cards[index].querySelector('.phrase-zh').textContent;
+      answer.textContent = cards[index].querySelector('[data-say]').dataset.say;
+      hint.textContent = '试着用英语说出来，再听原句。';
+      next.textContent = index + 1 === cards.length ? '再来一轮' : '下一句 · ' + (child ? '家长说' : '孩子说');
+      showAnswer(false);
+    };
+    toggle.addEventListener('click', () => {
+      const start = turns.hidden;
+      turns.hidden = !start;
+      browse.hidden = start;
+      toggle.textContent = start ? '退出轮流说' : '轮流说';
+      toggle.setAttribute('aria-expanded', String(start));
+      reset();
+    });
+    reveal.addEventListener('click', () => showAnswer(answer.hidden));
+    turns.querySelector('[data-turn-listen]').addEventListener('click', () => {
+      const request = {};
+      voice = request;
+      const unavailable = () => {
+        if (request === voice) hint.textContent = '暂时不能朗读，点「看英文」一起读。';
+      };
+      hint.textContent = '听完再说一次。';
+      if (!window.TTS?.speak(answer.textContent, {onerror: unavailable})) unavailable();
+    });
+    turns.querySelector('[data-turn-swap]').addEventListener('click', () => {
+      child = !child;
+      reset();
+    });
+    next.addEventListener('click', () => {
+      index = (index + 1) % cards.length;
+      // 再来一轮时，第一句也换人说。
+      if (index || cards.length % 2) child = !child;
+      reset();
     });
   }
 
-  /* ── 浏览：双视图渲染 + 分组筛选 + 搜索 ───────────────────────────── */
-  const groupsRoot = document.querySelector('[data-phrase-groups]');
-  if (!groupsRoot) return;
-  const items = JSON.parse(document.getElementById('phrase-items').textContent || '[]');
-  const patterns = JSON.parse(document.getElementById('phrase-patterns').textContent || '[]');
-  const scenarios = JSON.parse(document.getElementById('phrase-scenarios').textContent || '[]');
-  const wordsUrl = groupsRoot.dataset.wordsUrl;
-  const visibleNode = document.querySelector('[data-phrases-visible]');
-  let activeChip = document.querySelector('[data-chip-row] [aria-pressed="true"]');
-
-  const card = (item) => `<article class="phrase-card${item.tier === 'extended' ? ' collocation' : ''}">
-    ${item.tier === 'extended' ? '<span class="phrase-tier">搭配</span>' : ''}
-    <p class="phrase-en">${escapeHtml(item.en)}${sayChip(item.en)}</p>
-    <p class="phrase-zh">${escapeHtml(item.zh)}</p>
-  </article>`;
-
-  const renderGroups = (rows) => {
-    const html = rows.map((group) => {
-      const link = group.wordsUrl
-        ? `<a class="phrase-words-link" href="${escapeHtml(group.wordsUrl)}">去场景单词学词 →</a>` : '';
-      return `<section class="phrase-group">
-        <div class="section-heading"><div><h2>${escapeHtml(group.title)}</h2><p>${escapeHtml(group.formula)}</p></div>${link}</div>
-        <div class="phrase-grid">${group.items.map(card).join('')}</div>
-      </section>`;
-    }).join('');
-    groupsRoot.innerHTML = html || '<p class="phrase-empty">这个筛选下没有短语，换一个试试。</p>';
-  };
-
-  const countVisible = () => {
-    if (visibleNode) visibleNode.textContent = groupsRoot.querySelectorAll('.phrase-card').length;
-  };
-
-  const applyFilter = () => {
-    const view = activeChip.closest('[data-chip-row]').dataset.chipRow;
-    const active = activeChip.dataset.chip;
-    const query = (document.querySelector('[data-phrases-search]')?.value || '').trim().toLowerCase();
-    const pool = items.filter((item) => {
-      if (view === 'pattern' && !item.pattern) return false;
-      if (active !== 'all' && item[view] !== active) return false;
-      if (query && !item.en.toLowerCase().includes(query) && !item.zh.includes(query)) return false;
-      return true;
+  function markTopic() {
+    document.querySelectorAll('[data-topic]').forEach(link => {
+      if (link.dataset.topic === activeChip.dataset.chip) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
     });
-    const definitions = view === 'pattern' ? patterns : scenarios;
-    const groups = definitions
-      .map((definition) => {
-        const groupItems = pool.filter((item) => item[view] === definition.code);
-        // 场景单词页的深链是 ?word=<词头>：取该组第一条短语的词头作为入口词。
-        const head = (groupItems[0] || {}).head;
-        return {
-          title: view === 'pattern' ? definition.name : definition.zh,
-          formula: view === 'pattern' ? definition.formula
-            : '这个话题里的常用表达，点喇叭跟读。',
-          code: definition.code,
-          wordsUrl: view === 'scenario' && head
-            ? `${wordsUrl}?word=${encodeURIComponent(head)}` : '',
-          items: groupItems,
-        };
-      })
-      .filter((group) => group.items.length);
-    renderGroups(groups);
-    countVisible();
-  };
+  }
 
-  document.querySelectorAll('[data-chip-row]').forEach((row) => {
-    row.addEventListener('click', (event) => {
+  // 检索中停用原题。慢响应和旧题的异步上报都不能改写新题。
+  function load(url, panel, delay = 0) {
+    clearTimeout(timer);
+    controller?.abort();
+    controller = new AbortController();
+    const {signal} = controller;
+    results.inert = true;
+    results.setAttribute('aria-busy', 'true');
+    error.hidden = true;
+    window.TTS?.stopSequence();
+    timer = setTimeout(async () => {
+      try {
+        const response = await fetch(url, {signal, headers: {'X-Phrase-Panel': panel}});
+        if (!response.ok) throw new Error();
+        const html = await response.text();
+        if (signal.aborted) return;
+        const fragment = document.createElement('template');
+        fragment.innerHTML = html;
+        if (panel === 'practice') {
+          const practice = fragment.content.querySelector('details#practice');
+          if (!practice) throw new Error();
+          results.querySelector('#practice').replaceWith(practice);
+        } else {
+          const scope = fragment.content.querySelector('.phrase-scope');
+          if (!scope) throw new Error();
+          results.replaceChildren(fragment.content);
+          document.querySelector('[data-phrases-visible]').textContent = scope.dataset.count;
+          bindTurns();
+        }
+        bindRound();
+        history.replaceState(history.state, '', url);
+        results.inert = false;
+        if (panel === 'practice') results.querySelector('.phrase-prompt').focus();
+      } catch {
+        if (signal.aborted) return;
+        error.hidden = false;
+        error.querySelector('[data-retry]').href = url;
+      } finally {
+        if (!signal.aborted) results.removeAttribute('aria-busy');
+      }
+    }, delay);
+  }
+
+  function applyFilter(delay = 0) {
+    const url = new URL(location.href);
+    for (const key of ['pattern', 'scenario', 'q', 'q_seed', 'step']) url.searchParams.delete(key);
+    url.searchParams.set(activeChip.closest('[data-chip-row]').dataset.chipRow, activeChip.dataset.chip);
+    if (search.value.trim()) url.searchParams.set('q', search.value.trim());
+    load(url, 'results', delay);
+  }
+
+  document.querySelectorAll('[data-chip-row]').forEach(row => {
+    row.addEventListener('click', event => {
       const chip = event.target.closest('[data-chip]');
       if (!chip) return;
-      const nextChip = chip === activeChip ? row.querySelector('[data-chip="all"]') : chip;
       activeChip.setAttribute('aria-pressed', 'false');
-      activeChip = nextChip;
+      activeChip = chip === activeChip ? row.querySelector('[data-chip="all"]') : chip;
       activeChip.setAttribute('aria-pressed', 'true');
+      markTopic();
       applyFilter();
+      document.querySelector('.phrase-workspace[data-sl-mode="compact"][data-sl-open="true"] .sl-toggle')?.click();
+      if (results.getBoundingClientRect().top < 0) results.scrollIntoView({block: 'start'});
     });
   });
+  search.addEventListener('input', () => applyFilter(180));
+  results.addEventListener('click', event => {
+    const link = event.target.closest('.phrase-actions a');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    load(link.href, 'practice');
+  });
 
-  document.querySelector('[data-phrases-search]').addEventListener('input', applyFilter);
-
-  applyFilter();
-
-  /* 换一题等入口带 #practice 锚点回到本页时，确保练一练处于展开态 */
-  const practiceDetails = document.getElementById('practice');
-  if (practiceDetails && location.hash === '#practice') practiceDetails.open = true;
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.isComposing || event.repeat || results.inert ||
+        event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (event.target.closest('input, textarea, select, [contenteditable], .sl-sidebar, .site-masthead, dialog')) return;
+    const exit = results.querySelector('[data-turn-toggle][aria-expanded="true"]');
+    if (exit && event.key === 'Escape') {
+      exit.click();
+      exit.focus();
+      return;
+    }
+    const practice = results.querySelector('details#practice[open]');
+    if (exit || !practice || event.target.closest('a, summary, button:not([data-phrases-option])')) return;
+    if (event.key === 'Enter' && event.target.closest('[data-phrases-option]')) return;
+    const bounds = practice.getBoundingClientRect();
+    if (bounds.bottom <= 0 || bounds.top >= innerHeight) return;
+    const action = event.key === 'Enter' ? practice.querySelector('.done .phrase-actions a')
+      : practice.querySelectorAll('[data-phrases-option]:enabled')[Number(event.key) - 1];
+    if (action) {
+      event.preventDefault();
+      action.click();
+    }
+  });
+  markTopic();
+  bindRound();
+  bindTurns();
 })();

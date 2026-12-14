@@ -16,7 +16,8 @@
     const product = products[state.get('product')];
     const round = product.dialogues[state.get('quantity')];
     playback += 1;
-    window.TTS?.stopSequence();
+    // 听单时可以边听边选货。货架上的选择不改变顾客的订单。
+    if (!shop.querySelector('[data-order-playing]')) window.TTS?.stopSequence();
 
     shop.querySelectorAll('[data-shop-quantity]').forEach((label) => {
       label.textContent = product.dialogues[label.dataset.shopQuantity].label;

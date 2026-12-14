@@ -21,8 +21,32 @@
       transform.parentElement.hidden = false;
       const get = name => transform.querySelector(`[data-transform-${name}]`);
       const flip = get('flip');
-      const seen = new Set();
-      let deck = [], index = 0, revealed = false;
+      const list = document.querySelector('[data-plural-relay-list]');
+      const again = new Set();
+      let deck = [], index = 0, revealed = false, seen = new Set();
+      // 接力暂存原来翻到的那张，退出后原样恢复。标记只在这一轮有效。
+      let saved = null;
+      const player = i => i % 2 ? '家长' : '孩子';
+      const renderList = () => {
+        if (!saved || !list) return;
+        list.replaceChildren(...deck.map((item, i) => {
+          const row = document.createElement('li');
+          row.append(`${i + 1} · ${player(i)}`);
+          if (i === index) row.setAttribute('aria-current', 'step');
+          if (seen.has(item.singular)) {
+            const word = document.createElement('b');
+            word.lang = 'en';
+            word.textContent = `${item.emoji || '✓'} ${item.singular}`;
+            row.append(word);
+            if (again.has(item)) row.append('再练');
+          } else if (i === index) {
+            const turn = document.createElement('span');
+            turn.textContent = '轮到你了';
+            row.append(turn);
+          }
+          return row;
+        }));
+      };
       const render = () => {
         const card = deck[index];
         flip.classList.toggle('is-transformed', revealed);
@@ -48,22 +72,64 @@
           ? `${card.singular} → ${card.plural}。${card.singular === card.plural ? '数量变多，单词的样子不变！' : card.note || '把单数和复数连起来读一读。'}`
           : '先想一想：它的复数是什么？';
         get('progress').textContent = `第 ${index + 1}／${deck.length} 个 · 已变身 ${seen.size}／${deck.length}${seen.size === deck.length ? '，全都看过啦！' : ''}`;
-        get('next').disabled = index === deck.length - 1;
-        get('restart').hidden = index !== deck.length - 1;
+        const relay = Boolean(saved);
+        const last = index === deck.length - 1;
+        const ready = !relay || seen.has(card.singular);
+        get('turn').hidden = !relay;
+        get('turn').textContent = `轮到${player(index)} · ${revealed ? '读一读复数例句' : '先说复数，再翻卡'}`;
+        get('next').textContent = relay ? '换人 →' : '下一个 →';
+        get('next').hidden = relay && last;
+        get('next').disabled = last || !ready;
+        get('again').hidden = !relay || !revealed;
+        get('again').textContent = again.has(card) ? '✓ 已选再练' : '再练这张';
+        get('again').setAttribute('aria-pressed', String(again.has(card)));
+        get('review').hidden = !relay || !last || !ready || !again.size;
+        get('review').textContent = `再练这 ${again.size} 张`;
+        get('restart').textContent = relay ? '再玩五张 ↻' : '再玩一轮 ↻';
+        get('restart').hidden = !last || !ready;
+        renderList();
       };
-      const restart = () => {
+      const restart = (cards = pool) => {
         const lastWord = deck[index]?.singular;
-        deck = [...pool];
+        deck = [...cards];
         for (let i = deck.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           [deck[i], deck[j]] = [deck[j], deck[i]];
         }
         if (deck.length > 1 && deck[0].singular === lastWord) [deck[0], deck[1]] = [deck[1], deck[0]];
+        if (saved) deck = deck.slice(0, 5);
         index = 0;
         revealed = false;
-        seen.clear();
+        seen = new Set();
+        again.clear();
         render();
       };
+      get('relay').addEventListener('click', () => {
+        window.TTS?.stopSequence();
+        if (saved) {
+          ({deck, index, revealed, seen} = saved);
+          saved = null;
+          again.clear();
+          render();
+        } else {
+          saved = {deck, index, revealed, seen};
+          restart();
+        }
+        get('relay').textContent = saved ? '退出亲子接力' : '亲子接力 · 5 张';
+        get('relay').setAttribute('aria-pressed', String(Boolean(saved)));
+        flip.focus();
+      });
+      get('again').addEventListener('click', () => {
+        const card = deck[index];
+        if (again.has(card)) again.delete(card);
+        else again.add(card);
+        render();
+      });
+      get('review').addEventListener('click', () => {
+        window.TTS?.stopSequence();
+        restart(again);
+        flip.focus();
+      });
       flip.addEventListener('click', () => {
         revealed = !revealed;
         if (revealed) seen.add(deck[index].singular);
@@ -71,11 +137,13 @@
       });
       get('next').addEventListener('click', () => {
         if (index >= deck.length - 1) return;
+        window.TTS?.stopSequence();
         index += 1;
         revealed = false;
         render();
+        if (saved) flip.focus();
       });
-      get('restart').addEventListener('click', () => { restart(); flip.focus(); });
+      get('restart').addEventListener('click', () => { window.TTS?.stopSequence(); restart(); flip.focus(); });
       restart();
     }
   }
@@ -164,6 +232,7 @@
 
   const openLinkedTool = () => {
     const tool = document.getElementById(window.location.hash.slice(1));
+    if (tool === round?.parentElement && transform?.querySelector('[data-transform-relay][aria-pressed="true"]')) transform.parentElement.open = false;
     if (tool?.classList.contains('plural-tool')) tool.open = true;
   };
   openLinkedTool();

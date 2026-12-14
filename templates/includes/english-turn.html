@@ -1,0 +1,33 @@
+{% load static %}
+<script src="{% static 'english-turn.js' %}?v=1" defer></script>
+<div class="english-turn-switch" role="group" aria-label="学习方式" data-turn-switch hidden>
+  <button type="button" data-turn-mode="study" aria-pressed="true">自由学习</button>
+  <button type="button" data-turn-mode="speak" aria-pressed="false">我先说</button>
+  {% if kind == "shop" %}<button type="button" data-turn-mode="order" aria-pressed="false">听单配货</button>{% endif %}
+</div>
+<div class="english-turn" data-turn-panel role="group" aria-label="亲子轮流练" hidden>
+  <div class="english-turn-head">
+    <strong data-turn-role role="status"></strong>
+    <button type="button" data-turn-swap>换人</button>
+    <button type="button" data-turn-exit>退出</button>
+  </div>
+  <div role="status" aria-atomic="true">
+    <p class="english-turn-cue" data-turn-cue></p>
+    {% if kind == "lab" %}<p class="english-turn-source" data-turn-source lang="en" hidden></p>{% endif %}
+  </div>
+  {% if kind == "shop" %}
+    <div class="english-turn-order" data-order hidden>
+      <button type="button" data-order-listen>听订单</button>
+      <button type="button" data-order-text aria-expanded="false" aria-controls="order-line">看文字</button>
+      <span data-order-count></span>
+      <p lang="en" id="order-line" hidden></p>
+      <p role="status" data-order-status></p>
+    </div>
+  {% endif %}
+  <div class="english-turn-actions">
+    <button type="button" data-turn-reveal aria-expanded="false">揭晓例句</button>
+    {% if kind == "shop" %}<button type="button" data-order-check hidden>核对商品</button>{% endif %}
+    <button type="button" data-turn-next>抽一题</button>
+  </div>
+  {% if kind == "shop" %}<p class="english-turn-feedback" data-order-feedback role="status"></p>{% endif %}
+</div>

@@ -415,15 +415,106 @@
   const previous = memory.querySelector('[data-family-prev]');
   const next = memory.querySelector('[data-family-next]');
   const families = Array.from(outline.querySelectorAll(':scope > .tree-nodes > .tree-branch'));
+  const spell = memory.querySelector('[data-family-spell]');
+  const spellPart = name => spell.querySelector(`[data-spell-${name}]`);
+  const listen = spellPart('listen');
+  const hint = spellPart('hint');
+  const feedback = spellPart('feedback');
+  const spellNext = spellPart('next');
+  const options = spellPart('options');
+  let words = [], cursor = 0, speechId = 0;
+  const shuffle = items => {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    return items;
+  };
+  const renderSpelling = () => {
+    speechId++;
+    const word = words[cursor];
+    spellPart('turn').textContent = `轮到${cursor % 2 ? '家长' : '孩子'} · 第 ${cursor + 1}／${words.length} 个`;
+    spellPart('word').replaceChildren('＿', el('span', 'tree-word-ending', word.ending));
+    feedback.textContent = '听一听，选出单词的开头。';
+    listen.textContent = '听单词';
+    hint.hidden = false;
+    spellNext.hidden = true;
+    options.replaceChildren();
+    shuffle(words.map(item => item.en.slice(0, -item.ending.length))).forEach(start => {
+      const button = el('button', 'tree-tool', start);
+      button.type = 'button';
+      button.disabled = true;
+      button.addEventListener('click', () => {
+        if (start + word.ending !== word.en) {
+          feedback.textContent = `开头不是 ${start}，再听一次试试。`;
+          return;
+        }
+        speechId++;
+        spellPart('word').replaceChildren();
+        addSpelling(spellPart('word'), word);
+        const done = cursor + 1 === words.length;
+        feedback.textContent = `${done ? '全家族拼完啦' : '拼对了'}！${word.en} ${word.ipa} · ${word.zh}`;
+        hint.hidden = true;
+        options.hidden = true;
+        spellNext.textContent = done ? '再玩一轮 ↻' : '换人拼下一个 →';
+        spellNext.hidden = false;
+        spellNext.focus({preventScroll: true});
+      });
+      options.append(button);
+    });
+    options.hidden = false;
+  };
+  const enableChoices = () => {
+    for (const button of options.children) button.disabled = false;
+  };
+  hint.addEventListener('click', () => {
+    feedback.textContent = `中文提示 · ${words[cursor].zh}`;
+    enableChoices();
+  });
+  listen.addEventListener('click', () => {
+    const id = ++speechId;
+    const word = words[cursor];
+    const onerror = () => {
+      if (id !== speechId) return;
+      feedback.textContent = `暂时无法朗读，试试看中文拼词 · ${word.zh}`;
+    };
+    if (!options.hidden) {
+      feedback.textContent = '选好开头，读出整个单词。';
+      enableChoices();
+    }
+    listen.textContent = '再听一遍';
+    if (window.TTS) {
+      window.TTS.stopSequence();
+      window.TTS.speak(word.en, {onerror});
+    } else onerror();
+  });
+  spellNext.addEventListener('click', () => {
+    speechId++;
+    window.TTS?.stopSequence();
+    cursor = (cursor + 1) % words.length;
+    if (!cursor) shuffle(words);
+    renderSpelling();
+    listen.focus({preventScroll: true});
+  });
   const viewed = new Set();
   let flips = [];
   let activeFamily;
   const updateProgress = () => {
     progress.textContent = `这一家族已翻看 ${viewed.size}／${flips.length} 张${viewed.size === flips.length ? '，试着把它们连起来读一读！' : '，先猜一猜，再翻卡。'}`;
   };
+  const prepareFamily = family => {
+    const name = family.querySelector('summary').dataset.branchZh;
+    memory.setAttribute('aria-label', spell.hidden ? '单词家族记忆卡' : '单词家族听音拼词');
+    memory.querySelector('[data-family-title]').textContent = `${name} 家族${spell.hidden ? '记忆卡' : '听音拼词'}`;
+    if (!spell.hidden) {
+      words = shuffle(ownChips(family.querySelector('details')).map(chipData));
+      cursor = 0;
+      renderSpelling();
+    }
+  };
   const renderMemory = (family) => {
     activeFamily = family;
-    memory.querySelector('[data-family-title]').textContent = `${family.querySelector('summary').dataset.branchZh} 家族记忆卡`;
+    prepareFamily(family);
     viewed.clear();
     flips = [];
     deck.replaceChildren();
@@ -526,15 +617,27 @@
   const viewKey = 'words_family_view_v1';
   const showView = (view) => {
     const isMemory = view !== 'outline';
+    const isSpelling = view === 'spell';
+    if (isSpelling || !spell.hidden) {
+      speechId++;
+      window.TTS?.stopSequence();
+    }
+    spell.hidden = !isSpelling;
+    memory.querySelector('[data-family-cards]').hidden = isSpelling;
+    panel.hidden = isSpelling;
+    shell.classList.toggle('is-spelling', isSpelling);
+    const results = document.getElementById('tree-results');
+    if (results) results.hidden = isSpelling;
     memory.hidden = !isMemory;
     outline.hidden = isMemory;
     board.querySelector('[data-tree-outline-tools]').hidden = isMemory;
     views.querySelectorAll('[data-family-view]').forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.familyView === (isMemory ? 'memory' : 'outline')));
+      button.setAttribute('aria-pressed', String(button.dataset.familyView === view));
     });
     const family = wallBranch || families[0];
     if (isMemory) {
       if (family !== activeFamily) renderMemory(family);
+      else prepareFamily(family);
       if (!params.has('within')) syncBranch(family);
       if (!panel.querySelector('.tree-word-card')) renderMemoryGuide(family);
     } else if (!panel.querySelector('.tree-word-card')) renderWall(wallBranch, false, false);
@@ -542,11 +645,12 @@
   views.hidden = false;
   let initialView = 'memory';
   try { initialView = localStorage.getItem(viewKey) || 'memory'; } catch (e) { /* 默认翻卡 */ }
-  showView(initialView);
+  showView(initialView === 'outline' ? 'outline' : 'memory');
   views.addEventListener('click', (event) => {
     const button = event.target.closest('[data-family-view]');
-    if (!button) return;
+    if (!button || button.getAttribute('aria-pressed') === 'true') return;
     showView(button.dataset.familyView);
+    if (button.dataset.familyView === 'spell') return;
     try { localStorage.setItem(viewKey, button.dataset.familyView); } catch (e) { /* 本页仍可切换 */ }
   });
 })();

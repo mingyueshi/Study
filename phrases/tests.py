@@ -1,6 +1,7 @@
 """日常用语专题测试：数据契约、出题确定性、页面只读与 report 拒伪。"""
 import json
 import random
+from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
 from django.conf import settings
@@ -119,6 +120,52 @@ class PhrasePageTests(TestCase):
         second = self.client.get(reverse('phrases'), {'q_seed': 'abc'}).context['round']
         self.assertEqual(first['id'], second['id'])
         self.assertEqual(first['options'], second['options'])
+
+    def test_filtered_round_uses_the_visible_sentences_once_each(self):
+        url = reverse('phrases')
+        params = {'scenario': 'u-shopping', 'q_seed': 'shop'}
+        expected = {row['id'] for row in phrases.load_data()['items'] if row['scenario'] == 'u-shopping'}
+        seen = set()
+        attempts = set()
+        for _ in expected:
+            page = self.client.get(url, params, HTTP_X_PHRASE_PANEL='practice')
+            self.assertNotIn(settings.SESSION_COOKIE_NAME, page.cookies)
+            self.assertNotContains(page, 'data-phrase-groups')
+            self.assertEqual(page.context['practice_count'], len(expected))
+            seen.add(page.context['round']['id'])
+            attempts.add(page.context['attempt_id'])
+            params = parse_qs(urlsplit(page.context['next_href']).query)
+            self.assertEqual(params['scenario'], ['u-shopping'])
+        self.assertEqual(seen, expected)
+        self.assertEqual(len(attempts), len(expected))
+
+    def test_search_matches_phrase_cards_and_survives_next(self):
+        params = {'q': 'NOTEBOOK', 'scenario': 'u-shopping'}
+        first = self.client.get(reverse('phrases'), params, HTTP_X_PHRASE_PANEL='results')
+        self.assertEqual(first.context['visible_count'], 2)
+        self.assertEqual(first.context['practice_count'], 2)
+        self.assertContains(first, 'data-turn-toggle')
+        self.assertNotContains(first, 'data-chip-row')
+        query = parse_qs(urlsplit(first.context['next_href']).query)
+        second = self.client.get(reverse('phrases'), query)
+        self.assertEqual(second.context['query'], 'NOTEBOOK')
+        self.assertIn('notebook', second.context['round']['en'])
+        self.assertNotEqual(second.context['round']['id'], first.context['round']['id'])
+
+    def test_single_match_and_non_sentences(self):
+        url = reverse('phrases')
+        single = self.client.get(url, {'q': '借用你的铅笔', 'pattern': 'can', 'step': '-1'})
+        self.assertEqual(single.context['practice_count'], 1)
+        self.assertEqual(single.context['round']['en'], 'Can I borrow your pencil?')
+        self.assertContains(single, '再练这句')
+        for query, count in [('play sports', 1), ('<not-found>', 0)]:
+            page = self.client.get(url, {'scenario': 'u-sports', 'q': query})
+            self.assertEqual(page.context['visible_count'], count)
+            self.assertIsNone(page.context['round'])
+            self.assertNotContains(page, 'data-phrases-option')
+            self.assertNotContains(page, 'data-turn-toggle')
+            self.assertNotContains(page, '<not-found>')
+            self.assertContains(page, '在全部话题里搜')
 
     def test_page_is_read_only(self):
         response = self.client.get(reverse('phrases'))

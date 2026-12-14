@@ -33,6 +33,7 @@
     window.TTS?.resetSequence(deselect ? '已取消选中，可以自由浏览。' : '已选中这里，可以慢慢读一读。');
     clearSelection();
     if (deselect) return;
+    window.TTS?.selectStart?.(item);
     selected = item;
     selected.classList.add('reading-selected');
     selectedAction = nextAction;
@@ -48,7 +49,7 @@
     window.TTS?.resetSequence('已退出选中，可以自由浏览。');
     clearSelection();
   });
-  // 搜索、换场景和掌握操作重绘词卡前，也清除手动选中。
+  // 搜索或切换场景重绘词卡前，也清除手动选中。
   document.addEventListener('tts:reset', clearSelection);
   play?.addEventListener('click', () => { if (!play.classList.contains('tts-active')) clearSelection(); });
   stop?.addEventListener('click', clearSelection);

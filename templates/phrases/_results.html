@@ -1,0 +1,64 @@
+<div class="phrase-scope" data-count="{{ visible_count }}">
+  <h2>{{ scope }}{% if query %} · “{{ query }}”{% endif %}<small>{{ practice_count }} 句可练</small></h2>
+  {% if query %}<a class="button small ghost" data-clear-search href="?{{ view }}={{ selected }}">清除搜索</a>{% endif %}
+  {% if round %}
+    <button class="button small" type="button" data-turn-toggle aria-expanded="false" aria-controls="phrase-turn">轮流说</button>
+  {% endif %}
+</div>
+
+{% if round %}
+  <section class="phrase-turn" id="phrase-turn" aria-label="轮流说英语" hidden>
+    <header>
+      <strong data-turn-who></strong>
+      <button class="button small ghost" type="button" data-turn-swap>换人</button>
+    </header>
+    <div aria-live="polite" aria-atomic="true">
+      <p class="phrase-turn-prompt" data-turn-zh></p>
+      <p class="phrase-turn-answer" data-turn-en lang="en" hidden></p>
+    </div>
+    <p class="phrase-turn-hint" data-turn-hint role="status"></p>
+    <div class="phrase-turn-actions">
+      <button type="button" class="button ghost" data-turn-listen>听原句</button>
+      <button type="button" class="button ghost" data-turn-reveal aria-expanded="false">看英文</button>
+      <button type="button" class="button" data-turn-next></button>
+    </div>
+  </section>
+{% endif %}
+
+<div data-browse>
+  {% if round %}
+    {% include 'phrases/_practice.html' %}
+  {% else %}
+    <p class="phrase-empty" id="practice" role="status">
+      {% if groups %}只找到搭配，可以点读。换个词再练整句。{% else %}这里没有匹配的表达。{% endif %}
+      {% if query and view != 'scenario' or query and selected != 'all' %}<a href="{{ all_search }}">在全部话题里搜</a>{% endif %}
+    </p>
+  {% endif %}
+
+  {% if groups %}
+    <div id="phrase-groups" data-phrase-groups>
+      {% for group in groups %}
+        <section class="phrase-group">
+          <div class="section-heading">
+            {% if view == 'scenario' %}
+              <h2>{{ group.zh }}</h2>
+              {% if group.items.0.head %}<a class="phrase-words-link" href="{% url 'scenario-words' %}?word={{ group.items.0.head|urlencode }}">去场景单词学词 →</a>{% endif %}
+            {% else %}
+              <div><h2>{{ group.name }}</h2><p>{{ group.formula }}</p></div>
+            {% endif %}
+          </div>
+          <div class="phrase-grid">
+            {% for item in group.items %}
+              <article class="phrase-card{% if item.tier == 'extended' %} collocation{% endif %}" data-item="{{ item.id }}">
+                {% if item.tier == 'extended' %}<span class="phrase-tier">搭配</span>{% endif %}
+                <p class="phrase-en" lang="en">{{ item.en }}<button class="say-chip" type="button" data-say="{{ item.en }}" aria-label="朗读 {{ item.en }}">🔊</button></p>
+                <p class="phrase-zh">{{ item.zh }}</p>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+      {% endfor %}
+    </div>
+    <p class="phrase-note-foot">句式里收录整句，话题里还能找到搭配。选择话题后可以去场景单词学词。</p>
+  {% endif %}
+</div>

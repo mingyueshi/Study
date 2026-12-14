@@ -1,10 +1,16 @@
 {% extends 'base.html' %}{% load static %}{% block title %}不规则复数 · 乐学堂{% endblock %}
-{% block content %}<link rel="stylesheet" href="{% static 'plurals/plurals.css' %}?v=14"><script src="{% static 'speech.js' %}" defer></script><script src="{% static 'tts.js' %}" defer></script><script src="{% static 'topic-attempts.js' %}?v=2" defer></script>
-<script src="{% static 'plurals/plurals.js' %}?v=8" defer></script>
+{% block content %}<link rel="stylesheet" href="{% static 'plurals/plurals.css' %}?v=15"><script src="{% static 'speech.js' %}" defer></script><script src="{% static 'tts.js' %}" defer></script><script src="{% static 'topic-attempts.js' %}?v=2" defer></script>
+<script src="{% static 'plurals/plurals.js' %}?v=9" defer></script>
 {% include 'grammar/_topic_hero.html' with title='不规则复数' intro=total|stringformat:'d'|add:' 组单复数 · 美式音标 · 双语例句' only %}
 
 <div class="plural-workspace" data-sidebar-label="筛选与练习">
   <div class="plural-side">
+    <section class="plural-relay-note" aria-label="本轮接力">
+      <h2>本轮接力</h2>
+      <ol data-plural-relay-list></ol>
+      <p>翻卡后点「再练这张」，一轮结束就能把选中的词再玩一遍。</p>
+      <p>收起「单词变身屋」即可继续浏览词表和练习。</p>
+    </section>
     <details class="plural-tool plural-practice-tool" id="practice" open>
       <summary>练一练 <span>给单数选复数</span></summary>
       <section class="plural-practice" data-plural-round data-attempt-id="{{ attempt_id }}" data-topic-owner="{{ topic_owner }}"
@@ -38,14 +44,16 @@
 
   <div class="plural-main plural-shell">
     <details class="plural-tool plural-transform-tool" id="transform" hidden>
-      <summary>单词变身屋</summary>
+      <summary>单词变身屋 <span>亲子接力 · 5 张</span></summary>
       <section class="plural-transform" data-plural-transform aria-labelledby="transform-title">
         <div class="plural-transform-intro">
           <h2 id="transform-title">一个变多个，单词怎么变？</h2>
           <p>先读单数例句，猜一猜变成两个或更多时怎么说。翻卡听复数例句，跟着读一遍。</p>
+          <button type="button" class="button small ghost" data-transform-relay aria-pressed="false">亲子接力 · 5 张</button>
           <p class="plural-transform-progress" data-transform-progress role="status" aria-live="polite"></p>
         </div>
         <div class="plural-transform-stage">
+          <p data-transform-turn hidden></p>
           <button class="plural-transform-card" type="button" data-transform-flip aria-pressed="false">
             <span class="plural-transform-count" data-transform-count></span><span class="plural-transform-emoji" data-transform-emoji aria-hidden="true"></span><b lang="en" data-transform-word></b><span class="plural-ipa" data-transform-ipa></span><span data-transform-zh></span><span class="plural-transform-cue" data-transform-cue></span>
           </button>
@@ -58,7 +66,13 @@
             <p class="plural-example-en" lang="en" data-transform-example-en></p>
             <p class="plural-example-cn" lang="zh-CN" data-transform-example-cn></p>
           </div>
-          <div class="plural-transform-actions"><button class="say-chip" type="button" data-transform-say>🔊 听读音</button><button class="button small" type="button" data-transform-next>下一个 →</button><button type="button" data-transform-restart hidden>再玩一轮 ↻</button></div>
+          <div class="plural-transform-actions">
+            <button class="say-chip" type="button" data-transform-say>🔊 听读音</button>
+            <button type="button" class="button small ghost" data-transform-again aria-pressed="false" hidden>再练这张</button>
+            <button class="button small" type="button" data-transform-next>下一个 →</button>
+            <button type="button" class="button small" data-transform-review hidden></button>
+            <button type="button" data-transform-restart hidden>再玩一轮 ↻</button>
+          </div>
         </div>
       </section>
     </details>

@@ -3,9 +3,10 @@
 {% block title %}英语小商店 · 乐学堂{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'english_shop/shop.css' %}?v=3">
+<link rel="stylesheet" href="{% static 'english-turn.css' %}?v=1">
 <script src="{% static 'speech.js' %}" defer></script>
 <script src="{% static 'tts.js' %}" defer></script>
-<script src="{% static 'english_shop/shop.js' %}" defer></script>
+<script src="{% static 'english_shop/shop.js' %}?v=2" defer></script>
 {{ products|json_script:"english-shop-products" }}
 
 <article class="english-shop" data-english-shop>
@@ -13,7 +14,8 @@
 
   <div class="shop-layout" data-sidebar-layout=".shop-sidebar" data-sidebar-width="248px" data-sidebar-breakpoint="900" data-sidebar-label="学习目录">
     <div class="shop-main">
-      <section class="shop-workbench" id="counter" aria-label="选商品和购物对话">
+      <section class="shop-workbench" data-turn-stage="shop" id="counter" aria-label="选商品和购物对话">
+        {% include 'includes/english-turn.html' with kind='shop' only %}
         <form method="get" action="{% url 'english-shop' %}" class="shop-controls">
           <fieldset class="shop-shelves">
             <legend>挑一样商品</legend>
@@ -49,7 +51,7 @@
           <button type="submit" class="button small" data-shop-apply>更新对话</button>
         </form>
 
-        <div class="shop-conversation">
+        <div class="shop-conversation" data-turn-answer>
           <header class="shop-conversation-heading">
             <h2>购物对话</h2>
             <p><strong data-shop-product="name">{{ product.name }}</strong><span data-shop-product="type_label">{{ product.type_label }}</span></p>

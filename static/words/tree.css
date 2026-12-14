@@ -165,6 +165,17 @@ body:has(.tree-page) { --page-width: 100%; }
 .tree-family-views { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 22px; }
 .tree-family-views .tree-tool { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; font-size: 17px; font-weight: 750; }
 .tree-family-views [aria-pressed="true"] { border-color: #6952b2; background: #eee6ff; color: #51368e; }
+.tree-shell.is-spelling { grid-template-columns: minmax(0, 1fr); }
+.tree-shell-spelling [hidden], .tree-search-results[hidden] { display: none; }
+.family-spell { display: grid; justify-items: center; gap: 18px; padding: clamp(14px, 3vw, 40px) 10px;
+  background: var(--soft); border-radius: 20px; text-align: center; }
+.family-spell p { margin: 0; font-size: calc(18px * var(--reading-scale, 1)); }
+.family-spell [data-spell-turn] { color: var(--green-dark); font-weight: 750; }
+.family-spell [data-spell-word] { font-size: calc(clamp(38px, 6vw, 68px) * var(--reading-scale, 1)); line-height: 1.2; }
+.family-spell-tools, [data-spell-options] { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.family-spell button { min-height: 48px; font-size: calc(17px * var(--reading-scale, 1)); font-weight: 700; }
+[data-spell-options] button { min-width: 2.25em; justify-content: center; font-size: calc(26px * var(--reading-scale, 1)); }
+[data-spell-options] button:disabled { cursor: default; opacity: .6; }
 .family-memory h3 { margin: 0 0 8px; font-size: 25px; }
 .family-memory-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
 .family-memory-progress { margin: 16px 0; color: #66518a; font-size: 16px; font-weight: 650; }

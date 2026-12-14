@@ -21,6 +21,9 @@
   const stopControl = document.getElementById('tts-sequence-stop');
   const scopeControl = document.getElementById('tts-text-scope');
   const readingContent = document.getElementById('english-cards') || document.getElementById('english-dialogues') || document.getElementById('words-cards');
+  const readingBar = document.getElementById('english-reading-bar');
+  let startItem = null;
+  const startLabel = unitPlay?.textContent;
   const playbackKey = 'words_tts_pref_v1';
   const sequenceKey = 'textbook_tts_sequence_pref_v1'; // 教材与场景单词共用跟读间隔与次数。
   const readPreferences = (key) => {
@@ -140,6 +143,8 @@
 
   function resetSequence(message = '准备好了，点击开始连读。') {
     stopSequence();
+    if (startItem) unitPlay.textContent = startLabel;
+    startItem = null;
     if (restartControl) restartControl.disabled = true;
     if (stopControl) stopControl.disabled = true;
     if (sequenceCurrent) { sequenceCurrent.hidden = true; sequenceCurrent.textContent = ''; }
@@ -201,16 +206,37 @@
     });
   }
 
-  function playSequence(button) {
+  function sequenceItems(button) {
     const container = document.querySelector(button.dataset.ttsSequence);
-    if (!container) return;
-    const items = Array.from(container.querySelectorAll('[data-say-seq]:not([hidden])'))
-      .map((el) => ({ el, text: el.dataset.saySeq }))
-      .filter((item) => kit.canSpeak(item.text));
+    if (!container) return [];
+    return Array.from(container.querySelectorAll('[data-say-seq]:not([hidden])'))
+      .filter(el => kit.canSpeak(el.dataset.saySeq));
+  }
+
+  // 点读只改变下一次连读的起点，不立即开始播放。跨篇点读时让侧栏与实际范围一致。
+  function selectStart(item) {
+    if (!readingBar || !unitPlay || unitPlay.disabled || !kit.canSpeak(item.dataset.saySeq)) return;
+    if (scopeControl && !document.querySelector(unitPlay.dataset.ttsSequence)?.contains(item)) {
+      const chapter = item.closest('.dialogue-card');
+      if (!chapter) return;
+      scopeControl.value = '#' + chapter.id + ' .dialogue-lines';
+      scopeControl.dispatchEvent(new Event('change', {bubbles: true}));
+    }
+    startItem = item;
+    unitPlay.textContent = readingContent.id === 'english-dialogues' ? '从这句连读' : '从这里连读';
+    restartControl.disabled = false;
+    stopControl.disabled = false;
+  }
+
+  function playSequence(button, from = null) {
+    const items = sequenceItems(button).map(el => ({ el, text: el.dataset.saySeq }));
     if (!items.length) return;
     stopSequence();
+    if (startItem) unitPlay.textContent = startLabel;
+    startItem = null;
     const sequence = {
-      button, items, index: 0, iteration: 0, phase: 'speaking', paused: false,
+      button, items, index: Math.max(0, items.findIndex(item => item.el === from)),
+      iteration: 0, phase: 'speaking', paused: false,
       timer: null, timerToken: 0, remaining: 0, deadline: 0,
       rate: parseFloat(button.dataset.ttsRate) || 0.78,
       interval: intervalControl ? Number(intervalControl.value) : 0,
@@ -263,7 +289,7 @@
       if (activeSequence.paused) resumeSequence(activeSequence);
       else pauseSequence(activeSequence);
     } else if (activeSequence?.button === button) stopSequence();
-    else playSequence(button);
+    else playSequence(button, button === unitPlay ? startItem : null);
   });
   if (restartControl && unitPlay) restartControl.addEventListener('click', () => {
     if (!restartControl.disabled) playSequence(unitPlay);
@@ -306,7 +332,8 @@
       window.speechSynthesis.addEventListener('voiceschanged', populate);
     }
     select.addEventListener('change', () => {
-      stopSequence();
+      if (readingBar) resetSequence();
+      else stopSequence();
       kit.setVoicePref(select.value);
       speak('Hello! Nice to meet you.', { rate: 0.9 });
     });
@@ -319,4 +346,9 @@
     if (sequencePlayer) setPlayerState('error', '当前浏览器不支持语音朗读。');
   }
   window.TTS = { stopSequence, resetSequence, speak };
+  if (readingBar && unitPlay) {
+    window.TTS.selectStart = selectStart;
+    window.TTS.readingItems = () => sequenceItems(unitPlay);
+    window.TTS.readFrom = item => playSequence(unitPlay, item);
+  }
 })();

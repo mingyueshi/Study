@@ -3,6 +3,7 @@
 {% block title %}英语造句实验室 · 乐学堂{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'sentence_lab/lab.css' %}?v=3">
+<link rel="stylesheet" href="{% static 'english-turn.css' %}?v=1">
 <script src="{% static 'speech.js' %}" defer></script>
 <script src="{% static 'tts.js' %}" defer></script>
 <script src="{% static 'sentence_lab/lab.js' %}" defer></script>
@@ -12,7 +13,8 @@
 
   <div class="lab-layout" data-sidebar-layout=".lab-sidebar" data-sidebar-width="252px" data-sidebar-breakpoint="900" data-sidebar-label="学习目录">
     <div class="lab-main">
-      <section class="lab-workbench" id="transform" aria-label="切换例句和句型">
+      <section class="lab-workbench" data-turn-stage="lab" id="transform" aria-label="切换例句和句型">
+        {% include 'includes/english-turn.html' with kind='lab' only %}
         <form method="get" action="{% url 'english-sentence-lab' %}" class="lab-controls">
           <fieldset>
             <legend>选一句话</legend>
@@ -38,10 +40,10 @@
           </fieldset>
           <button type="submit" class="button small" data-lab-apply>切换例句</button>
         </form>
-        <p class="lab-live" data-lab-live role="status"></p>
+        <p class="lab-live" data-turn-answer data-lab-live role="status"></p>
 
         {% for example in examples.values %}
-          <div data-lab-example="{{ example.id }}"{% if example.id != selected_example %} hidden{% endif %}>
+          <div data-turn-answer data-lab-example="{{ example.id }}"{% if example.id != selected_example %} hidden{% endif %}>
             {% for form in example.forms %}
               <div class="lab-stage" data-lab-mode="{{ form.id }}" data-lab-audio-group{% if form.id != selected_mode %} hidden{% endif %}>
                 <p class="lab-context">{{ example.context }} <span aria-hidden="true">·</span> {{ form.label }}</p>
@@ -72,7 +74,7 @@
             {% endfor %}
           </div>
         {% endfor %}
-        <p class="lab-audio-note">词卡标出单独读时的常见美式音标。点读使用设备的英语语音。</p>
+        <p class="lab-audio-note" data-turn-answer>词卡标出单独读时的常见美式音标。点读使用设备的英语语音。</p>
       </section>
 
       <section class="lab-section" id="compare" aria-labelledby="lab-compare-heading">
