@@ -2,6 +2,16 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "0b1fb4ea03903336eacf08ca914a76a8065908e0",
+      "date": "2026-12-14",
+      "title": "将场景单词拓展至高中并加入双语搭配和亲子练习"
+    },
+    {
+      "revision": "76ee25cf7336dc4a53283493d99f2e4249912da2",
+      "date": "2026-12-14",
+      "title": "为四年级英语教材词卡补充常用搭配和亲子对话"
+    },
+    {
       "revision": "f48a28e8eaea646738a6f7ce029180dcf7b8f1ff",
       "date": "2026-12-14",
       "title": "优化英语教材与专题的竖屏共读、听拼和亲子互动"
