@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "job": [["find a new job","找一份新工作"],["my dream job","我梦想中的职业"]],
+    "teacher": [["our English teacher","我们的英语老师"],["ask a teacher for help","请老师帮忙"]],
+    "doctor": [["see a doctor","看医生"],["a doctor at the hospital","医院里的一位医生"]],
+    "nurse": [["a school nurse","一位学校护士"],["a nurse on duty","一位值班护士"]],
+    "cook": [["a good cook","一位好厨师"],["cook lunch for the children","给孩子们做午饭"]],
+    "driver": [["a bus driver","公交车司机"],["thank the driver","向司机道谢"]],
+    "police officer": [["a police officer on a bike","一位骑自行车的警察"],["ask a police officer the way","向警察问路"]],
+    "postman": [["the postman's bag","邮递员的挎包"],["wait for the postman","等邮递员"]],
+    "singer": [["my favourite singer","我最喜欢的歌手"],["a singer in a band","乐队里的歌手"]],
+    "dancer": [["a ballet dancer","一名芭蕾舞演员"],["a group of young dancers","一群年轻舞者"]],
+    "pilot": [["an airline pilot","一名民航飞行员"],["train to be a pilot","接受飞行员培训"]],
+    "waiter": [["call the waiter over","把服务员叫过来"],["a waiter in a cafe","咖啡馆的服务员"]]
+  },
+  "junior": [
+    ["artist","/ˈɑːtɪst/","n. 艺术家；画家","🎨",["a local artist","一位本地艺术家"],["an artist at work","正在创作的画家"]],
+    ["engineer","/ˌendʒɪˈnɪə/","n. 工程师","🧑‍🔧",["a software engineer","一名软件工程师"],["a team of engineers","一支工程师团队"]],
+    ["manager","/ˈmænɪdʒə/","n. 经理；负责人","👩‍💼",["a hotel manager","酒店经理"],["speak to the manager","和负责人谈谈"]],
+    ["reporter","/rɪˈpɔːtə/","n. 记者","🎤",["a sports reporter","一名体育记者"],["work as a reporter","当记者"]],
+    ["dentist","/ˈdentɪst/","n. 牙医","🦷",["a visit to the dentist","去看一次牙医"],["our family dentist","我们家的牙医"]],
+    ["factory","/ˈfæktəri/","n. 工厂","🏭",["a toy factory","玩具厂"],["work in a factory","在工厂上班"]]
+  ],
+  "senior": [
+    ["career","/kəˈrɪə/","n. 职业；职业生涯","💼",["choose a career","选择职业"],["a career in medicine","医疗行业的职业生涯"]],
+    ["interview","/ˈɪntəvjuː/","n. 面试","💬",["prepare for a job interview","准备求职面试"],["an interview question","一道面试题"]],
+    ["employer","/ɪmˈplɔɪə/","n. 雇主","🏢",["a former employer","以前的雇主"],["contact a potential employer","联系潜在雇主"]],
+    ["qualification","/ˌkwɒlɪfɪˈkeɪʃən/","n. 资格；资历","📜",["a teaching qualification","教师资格"],["gain professional qualifications","取得专业资格"]],
+    ["salary","/ˈsæləri/","n. 薪水","💰",["a starting salary","起薪"],["earn a monthly salary","每月领工资"]],
+    ["profession","/prəˈfeʃən/","n. 职业；行业","🧑‍⚕️",["enter the teaching profession","从事教育工作"],["a doctor by profession","职业是医生"]]
+  ]
+}

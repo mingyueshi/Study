@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "sky": [["a starry sky","繁星点点的夜空"],["look up at the night sky","抬头看夜空"]],
+    "sun": [["the morning sun","清晨的太阳"],["dry in the sun","在阳光下晒干"]],
+    "moon": [["a full moon","一轮满月"],["walk on the Moon","在月球上行走"]],
+    "star": [["a bright star","一颗明亮的星星"],["count stars at night","夜里数星星"]],
+    "cloud": [["a dark cloud","一朵乌云"],["a cloud shaped like a rabbit","一朵像兔子的云"]],
+    "rainbow": [["see a rainbow after the rain","雨后看见彩虹"],["the colours of the rainbow","彩虹的颜色"]],
+    "rocket": [["launch a rocket","发射火箭"],["a model rocket","一个火箭模型"]],
+    "spaceship": [["a toy spaceship","一艘玩具飞船"],["travel in a spaceship","乘宇宙飞船旅行"]],
+    "astronaut": [["become an astronaut","成为宇航员"],["an astronaut in space","太空中的宇航员"]],
+    "planet": [["the red planet","红色星球"],["a planet with rings","一颗有光环的行星"]],
+    "earth": [["the Earth and the Moon","地球和月球"],["dig in the soft earth","在松软的泥土里挖"]],
+    "comet": [["a comet's tail","彗星的尾巴"],["watch a comet pass","看彗星划过"]]
+  },
+  "junior": [
+    ["space","/speɪs/","n. 太空；空间","🚀",["a space station","空间站"],["a trip into space","一次太空之旅"]],
+    ["telescope","/ˈtelɪskəʊp/","n. 望远镜","🔭",["look through a telescope","用望远镜看"],["set up a telescope","架起望远镜"]],
+    ["dawn","/dɔːn/","n. 黎明；拂晓","🌅",["just before dawn","天亮前不久"],["watch the sky at dawn","观察黎明时的天空"]],
+    ["shine","/ʃaɪn/","v. 照耀；发光","✨",["stars that shine at night","夜晚闪耀的星星"],["shine through the clouds","穿过云层照下来"]],
+    ["sunset","/ˈsʌnset/","n. 日落；晚霞","🌇",["watch the sunset","看日落"],["just before sunset","太阳落山前不久"]],
+    ["land","/lænd/","v. 着陆；降落","🛬",["land on the Moon","在月球上着陆"],["land safely on Earth","安全降落在地球上"]]
+  ],
+  "senior": [
+    ["orbit","/ˈɔːbɪt/","n. 轨道","🪐",["enter orbit","进入轨道"],["the orbit of a planet","行星的运行轨道"]],
+    ["gravity","/ˈɡrævəti/","n. 重力；引力","🍎",["the pull of gravity","重力的牵引"],["the force of gravity on the Moon","月球上的重力"]],
+    ["satellite","/ˈsætəlaɪt/","n. 卫星","🛰️",["a weather satellite","气象卫星"],["satellite images of Earth","地球的卫星图像"]],
+    ["universe","/ˈjuːnɪvɜːs/","n. 宇宙","🌌",["the age of the universe","宇宙的年龄"],["explore the universe","探索宇宙"]],
+    ["solar","/ˈsəʊlə/","adj. 太阳的","☀️",["the solar system","太阳系"],["a solar eclipse","一次日食"]],
+    ["galaxy","/ˈɡæləksi/","n. 星系","🌌",["a distant galaxy","遥远的星系"],["the centre of our galaxy","我们所在星系的中心"]]
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "primary": {
+    "apple": [["bite into an apple","咬一口苹果"],["a glass of apple juice","一杯苹果汁"]],
+    "banana": [["peel a banana","剥香蕉皮"],["a bunch of bananas","一把香蕉"]],
+    "pear": [["a juicy pear","一个多汁的梨"],["cut a pear in half","把梨切成两半"]],
+    "peach": [["a ripe peach","一个熟透的桃子"],["a peach tree in bloom","一棵开花的桃树"]],
+    "grape": [["a bunch of grapes","一串葡萄"],["fresh grape juice","鲜榨葡萄汁"]],
+    "watermelon": [["a slice of watermelon","一片西瓜"],["pick out the watermelon seeds","挑出西瓜籽"]],
+    "strawberry": [["pick a strawberry","摘一颗草莓"],["spread strawberry jam on toast","在烤面包上抹草莓酱"]],
+    "mango": [["a bowl of mango pieces","一碗芒果块"],["make a mango smoothie","做一杯芒果奶昔"]],
+    "fruit": [["fresh fruit for breakfast","早餐吃的新鲜水果"],["make a fruit salad","做水果沙拉"]],
+    "lemon": [["a slice of lemon","一片柠檬"],["squeeze a lemon","挤柠檬汁"]],
+    "cherry": [["a cherry on top","顶上的一颗樱桃"],["a slice of cherry pie","一块樱桃派"]],
+    "pineapple": [["cut up a pineapple","把菠萝切成块"],["pineapple rings","菠萝圈"]],
+    "kiwi": [["peel a kiwi","给猕猴桃去皮"],["green kiwi slices","绿色的猕猴桃片"]]
+  },
+  "junior": [
+    ["ripe","/raɪp/","adj. 成熟的","🍑",["a ripe banana","一根熟香蕉"],["Is this mango ripe yet?","这个芒果熟了吗？"]],
+    ["sour","/ˈsaʊə/","adj. 酸的","🍋",["a sour apple","一个酸苹果"],["These grapes taste sour.","这些葡萄吃起来很酸。"]],
+    ["juicy","/ˈdʒuːsi/","adj. 多汁的","🍊",["a juicy orange","一个汁水丰富的橙子"],["keep the filling juicy","让馅料保持多汁"]],
+    ["peel","/piːl/","v. 削皮；剥皮","🍌",["peel a mango","给芒果去皮"],["peel the apples before cooking","煮苹果前先削皮"]],
+    ["slice","/slaɪs/","n. 薄片","🍉",["a thin slice of apple","一片薄薄的苹果"],["cut the melon into slices","把瓜切成片"]],
+    ["bunch","/bʌntʃ/","n. 串；束","🍇",["a small bunch of red grapes","一小串红葡萄"],["bananas sold by the bunch","按把卖的香蕉"]]
+  ],
+  "senior": [
+    ["orchard","/ˈɔːtʃəd/","n. 果园","🌳",["a family apple orchard","一座家庭苹果园"],["walk through a pear orchard","穿过梨园"]],
+    ["citrus","/ˈsɪtrəs/","adj. 柑橘类的","🍊",["citrus fruit","柑橘类水果"],["a fresh citrus scent","清新的柑橘香味"]],
+    ["preserve","/prɪˈzɜːv/","v. 保存；保留","🫙",["preserve fruit in syrup","用糖浆保存水果"],["preserve the fresh flavour","保留新鲜的风味"]],
+    ["texture","/ˈtekstʃə/","n. 口感；质地","🥝",["the crisp texture of an apple","苹果清脆的口感"],["blend until smooth in texture","搅打至质地细腻"]],
+    ["variety","/vəˈraɪəti/","n. 品种；多样性","🍎",["a new variety of pear","一个梨的新品种"],["a wide variety of fruit","种类繁多的水果"]],
+    ["squeeze","/skwiːz/","v. 挤；榨","🍋",["squeeze the juice out of an orange","把橙汁挤出来"],["squeeze a little lime over the fruit","在水果上挤一点青柠汁"]]
+  ]
+}

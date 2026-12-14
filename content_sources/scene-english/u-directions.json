@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "left": [["on your left","在你的左边"],["the left side of the road","马路左侧"]],
+    "right": [["take the first right","在第一个路口右转"],["the right answer","正确答案"]],
+    "turn": [["turn left at the corner","在拐角处左转"],["turn back the way you came","转身往回走"]],
+    "straight": [["go straight ahead","一直往前走"],["walk straight home","径直走回家"]],
+    "crossing": [["a pedestrian crossing","人行横道"],["wait at the crossing","在路口等候"]],
+    "near": [["near the school gate","在校门附近"],["a shop near my house","我家附近的一家店"]],
+    "behind": [["behind the library","在图书馆后面"],["stand behind me","站在我身后"]],
+    "in front of": [["in front of the museum","在博物馆前面"],["sit in front of Tom","坐在汤姆前面"]],
+    "between": [["between the bank and the park","在银行和公园之间"],["a path between two trees","两棵树之间的小路"]],
+    "next to": [["next to the lift","紧挨着电梯"],["sit next to a friend","坐在朋友旁边"]],
+    "map": [["look at a map","看地图"],["find our town on the map","在地图上找到我们的小镇"]],
+    "ask": [["ask for directions","问路"],["ask the way to the zoo","问去动物园的路"]]
+  },
+  "junior": [
+    ["corner","/ˈkɔːnə/","n. 拐角；角落","↪️",["a shop on the corner","街角的一家店"],["just around the corner","就在拐角那边"]],
+    ["opposite","/ˈɒpəzɪt/","prep. 在……对面","↔️",["opposite the cinema","在电影院对面"],["sit opposite each other","面对面坐着"]],
+    ["along","/əˈlɒŋ/","prep. 沿着","🛣️",["walk along the river","沿着河走"],["trees along the road","路边的一排排树"]],
+    ["towards","/təˈwɔːdz/","prep. 朝；向","➡️",["head towards the exit","朝出口走去"],["point towards the station","指向车站"]],
+    ["entrance","/ˈentrəns/","n. 入口","🚪",["the main entrance","正门"],["meet at the park entrance","在公园入口碰面"]],
+    ["exit","/ˈeksɪt/","n. 出口","🚶",["follow the exit signs","跟着出口标志走"],["take the next exit","从下一个出口驶出"]]
+  ],
+  "senior": [
+    ["landmark","/ˈlændmɑːk/","n. 地标；路标","🗼",["a famous local landmark","当地著名的地标"],["use the tower as a landmark","用那座塔作参照物"]],
+    ["junction","/ˈdʒʌŋkʃn/","n. 交叉路口","🚦",["a busy road junction","繁忙的交叉路口"],["turn right at the next junction","在下个路口右转"]],
+    ["roundabout","/ˈraʊndəbaʊt/","n. 环岛；环形交叉路口","🔄",["go straight on at the roundabout","到环岛时直行"],["take the second exit at the roundabout","从环岛的第二个出口驶出"]],
+    ["navigate","/ˈnævɪɡeɪt/","v. 导航；辨别方向","🧭",["navigate by the stars","靠星星辨别方向"],["navigate the city on foot","步行在城里认路"]],
+    ["shortcut","/ˈʃɔːtkʌt/","n. 近路；捷径","⚡",["take a shortcut through the park","穿过公园抄近路"],["find a shortcut to the station","找到去车站的近路"]],
+    ["distance","/ˈdɪstəns/","n. 距离；远处","📏",["within walking distance","在步行可达的范围内"],["see the hills in the distance","看见远处的山丘"]]
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "mirror": [["look in the mirror","照镜子"],["wipe the mirror clean","把镜子擦干净"]],
+    "towel": [["a dry towel","一条干毛巾"],["hang up your towel","挂好毛巾"]],
+    "soap": [["a bar of soap","一块肥皂"],["wash with soap and water","用肥皂和水清洗"]],
+    "toothbrush": [["an electric toothbrush","一把电动牙刷"],["rinse your toothbrush","冲洗牙刷"]],
+    "toothpaste": [["a tube of toothpaste","一管牙膏"],["squeeze out some toothpaste","挤点牙膏"]],
+    "comb": [["a wooden comb","一把木梳"],["comb your hair","梳头发"]],
+    "tap": [["turn off the tap","关上水龙头"],["water from the tap","水龙头里流出来的水"]],
+    "sink": [["a sink full of water","一池子水"],["stand by the sink","站在洗手池旁"]],
+    "shower": [["have a quick shower","快速冲个澡"],["turn on the shower","打开淋浴器"]],
+    "toilet": [["flush the toilet","冲马桶"],["Where's the toilet?","厕所在哪儿？"]],
+    "tissue": [["a box of tissues","一盒纸巾"],["blow your nose with a tissue","用纸巾擤鼻涕"]],
+    "wash": [["wash your hands before lunch","午饭前洗手"],["wash your face with warm water","用温水洗脸"]]
+  },
+  "junior": [
+    ["shampoo","/ʃæmˈpuː/","n. 洗发水","🧴",["a bottle of shampoo","一瓶洗发水"],["rinse out the shampoo","把洗发水冲干净"]],
+    ["brush","/brʌʃ/","v. 刷；梳理","🪥",["brush your teeth","刷牙"],["brush your hair before school","上学前梳头"]],
+    ["bath","/bɑːθ/","n. 盆浴；浴缸","🛁",["have a warm bath","洗个温水澡"],["fill the bath with water","把浴缸放满水"]],
+    ["wet","/wet/","adj. 湿的","💦",["a wet floor","湿漉漉的地板"],["get your hair wet","把头发弄湿"]],
+    ["dry","/draɪ/","v. 擦干；弄干","☀️",["dry your hands on a towel","用毛巾擦干手"],["let your hair dry naturally","让头发自然干"]],
+    ["basin","/ˈbeɪsn/","n. 盆；洗脸盆","🚰",["a basin of warm water","一盆温水"],["fill the basin halfway","把脸盆装半盆水"]]
+  ],
+  "senior": [
+    ["hygiene","/ˈhaɪdʒiːn/","n. 卫生；清洁","🧼",["personal hygiene","个人卫生"],["good hygiene habits","良好的卫生习惯"]],
+    ["rinse","/rɪns/","v. 冲洗；漱口","🚿",["rinse your mouth","漱口"],["rinse the basin with clean water","用清水冲洗洗脸盆"]],
+    ["drain","/dreɪn/","n. 排水口；下水道","💧",["a blocked drain","堵塞的下水道"],["water runs down the drain","水流进排水口"]],
+    ["leak","/liːk/","n. 漏水；漏水处","🚰",["a leak under the sink","洗手池下面的漏水处"],["fix a leak in the pipe","修好水管漏水的地方"]],
+    ["absorb","/əbˈzɔːb/","v. 吸收","🧽",["absorb water quickly","快速吸水"],["a mat that absorbs moisture","一块能吸潮的垫子"]],
+    ["slippery","/ˈslɪpəri/","adj. 滑的；容易打滑的","⚠️",["slippery bathroom tiles","容易打滑的浴室地砖"],["The floor is slippery when wet.","地板湿了会很滑。"]]
+  ]
+}

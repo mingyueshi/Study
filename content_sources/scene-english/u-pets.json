@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "pet": [["keep a pet","养宠物"],["a pet shop","一家宠物店"]],
+    "puppy": [["a playful puppy","一只爱玩的小狗"],["train a puppy","训练小狗"]],
+    "kitten": [["a tiny kitten","一只小小的猫咪"],["a litter of kittens","一窝小猫"]],
+    "hamster": [["a hamster wheel","仓鼠跑轮"],["a pet hamster","一只宠物仓鼠"]],
+    "parrot": [["a talking parrot","一只会说话的鹦鹉"],["a parrot's beak","鹦鹉的喙"]],
+    "goldfish": [["a goldfish tank","金鱼缸"],["a pair of goldfish","两条金鱼"]],
+    "cage": [["a bird cage","一个鸟笼"],["clean the cage","清理笼子"]],
+    "collar": [["a dog collar","狗项圈"],["a name tag on the collar","项圈上的名牌"]],
+    "leash": [["keep the dog on a leash","用牵引绳牵着狗"],["hold the leash","握住牵引绳"]],
+    "bone": [["a toy bone","一根玩具骨头"],["bury a bone","埋一根骨头"]],
+    "fur": [["soft fur","柔软的毛"],["brush the cat's fur","给猫梳毛"]],
+    "feed": [["feed the fish","喂鱼"],["feed the dog twice a day","每天喂狗两次"]]
+  },
+  "junior": [
+    ["owner","/ˈəʊnə/","n. 主人；拥有者","🧑",["a pet owner","宠物主人"],["find the owner","找到主人"]],
+    ["tail","/teɪl/","n. 尾巴","🐕",["wag its tail","摇尾巴"],["a long tail","一条长尾巴"]],
+    ["paw","/pɔː/","n. 爪子","🐾",["paw prints","爪印"],["lift a paw","抬起一只爪子"]],
+    ["bark","/bɑːk/","v. 吠叫","🐶",["bark at strangers","冲陌生人叫"],["bark loudly","大声吠叫"]],
+    ["gentle","/ˈdʒentəl/","adj. 温柔的；轻柔的","🫶",["be gentle with animals","温柔地对待动物"],["a gentle touch","轻轻的抚摸"]],
+    ["vet","/vet/","n. 兽医","🩺",["take the cat to the vet","带猫去看兽医"],["work as a vet","当兽医"]]
+  ],
+  "senior": [
+    ["adopt","/əˈdɒpt/","v. 领养；采纳","🏠",["adopt a stray cat","领养一只流浪猫"],["adopt a new approach","采用新方法"]],
+    ["companion","/kəmˈpænjən/","n. 伙伴","🐕",["a loyal companion","忠实的伙伴"],["a companion for my dog","我家狗狗的玩伴"]],
+    ["behaviour","/bɪˈheɪvjə/","n. 行为","🐈",["observe animal behaviour","观察动物行为"],["reward good behaviour","奖励良好行为"]],
+    ["welfare","/ˈwelfeə/","n. 福祉；福利","💗",["animal welfare","动物福利"],["improve the welfare of pets","改善宠物的生活条件"]],
+    ["abandon","/əˈbændən/","v. 遗弃；放弃","💔",["never abandon a pet","绝不遗弃宠物"],["abandon a plan","放弃计划"]],
+    ["affection","/əˈfekʃən/","n. 喜爱；关爱","🥰",["show affection for a pet","表达对宠物的喜爱"],["a sign of affection","表示亲昵的举动"]]
+  ]
+}

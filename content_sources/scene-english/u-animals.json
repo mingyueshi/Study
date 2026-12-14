@@ -1,0 +1,33 @@
+{
+  "primary": {
+    "cat": [["a black and white cat","一只黑白相间的猫"],["stroke the cat","轻抚小猫"]],
+    "dog": [["walk the dog","遛狗"],["a guide dog","一只导盲犬"]],
+    "duck": [["ducks on the pond","池塘里的鸭子"],["a duck with a yellow bill","一只黄嘴鸭"]],
+    "pig": [["a baby pig","一只小猪崽"],["pigs rolling in the mud","在泥里打滚的猪"]],
+    "rabbit": [["a rabbit hole","一个兔子洞"],["a rabbit with long ears","一只长耳朵兔子"]],
+    "bird": [["a bird's nest","一个鸟巢"],["listen to the birds","听鸟儿鸣叫"]],
+    "elephant": [["an elephant's trunk","大象的长鼻子"],["a herd of elephants","一群大象"]],
+    "monkey": [["a monkey in a tree","树上的一只猴子"],["watch the monkeys climb","看猴子爬树"]],
+    "panda": [["a giant panda","一只大熊猫"],["a panda eating bamboo","一只正在吃竹子的大熊猫"]],
+    "tiger": [["a tiger's stripes","老虎身上的条纹"],["a tiger cub","一只小老虎"]],
+    "horse": [["ride a horse","骑马"],["a horse and cart","一辆马车"]],
+    "cow": [["milk a cow","挤牛奶"],["cows in a field","田野里的奶牛"]],
+    "sheep": [["a flock of sheep","一群绵羊"],["count sheep","数绵羊"]]
+  },
+  "junior": [
+    ["wild","/waɪld/","adj. 野生的","🐆",["wild animals","野生动物"],["a wild rabbit","一只野兔"]],
+    ["beak","/biːk/","n. 鸟喙；鸟嘴","🦜",["a long curved beak","又长又弯的鸟喙"],["carry a twig in its beak","用嘴衔着一根细树枝"]],
+    ["feather","/ˈfeðə/","n. 羽毛","🪶",["a peacock feather","一根孔雀羽毛"],["a bird with bright feathers","一只羽毛鲜艳的鸟"]],
+    ["lion","/ˈlaɪən/","n. 狮子","🦁",["a lion's mane","狮子的鬃毛"],["a pride of lions","一群狮子"]],
+    ["giraffe","/dʒəˈrɑːf/","n. 长颈鹿","🦒",["a giraffe's long neck","长颈鹿的长脖子"],["a baby giraffe","一只小长颈鹿"]],
+    ["zebra","/ˈzebrə/","n. 斑马","🦓",["a herd of zebras","一群斑马"],["a zebra crossing","一条人行横道"]]
+  ],
+  "senior": [
+    ["habitat","/ˈhæbɪtæt/","n. 栖息地","🌳",["a natural habitat","天然栖息地"],["restore wildlife habitats","恢复野生动物的栖息地"]],
+    ["species","/ˈspiːʃiːz/","n. 物种","🦋",["an endangered species","一种濒危物种"],["several species of birds","好几种鸟"]],
+    ["mammal","/ˈmæməl/","n. 哺乳动物","🐘",["a marine mammal","一种海洋哺乳动物"],["the largest land mammal","最大的陆地哺乳动物"]],
+    ["migration","/maɪˈɡreɪʃən/","n. 迁徙","🦆",["bird migration","鸟类迁徙"],["follow a migration route","沿着迁徙路线行进"]],
+    ["survive","/səˈvaɪv/","v. 生存；挺过","🌱",["survive a harsh winter","熬过严冬"],["survive in the wild","在野外生存"]],
+    ["conservation","/ˌkɒnsəˈveɪʃən/","n. 自然保护","🐼",["wildlife conservation","野生动物保护"],["support a conservation project","支持一个自然保护项目"]]
+  ]
+}

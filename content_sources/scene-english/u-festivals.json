@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "festival": [["a lantern festival","一场花灯节"],["my favourite festival","我最喜欢的节日"]],
+    "birthday": [["a birthday wish","一个生日愿望"],["When is your birthday?","你的生日是哪一天？"]],
+    "cake": [["a slice of chocolate cake","一块巧克力蛋糕"],["bake a cake together","一起烤蛋糕"]],
+    "gift": [["wrap a gift","把礼物包好"],["a gift for a friend","送给朋友的礼物"]],
+    "card": [["make a birthday card","做一张生日贺卡"],["sign your name on the card","在卡片上签名"]],
+    "party": [["throw a party","办聚会"],["invite friends to the party","邀请朋友来参加聚会"]],
+    "Spring Festival": [["go home for the Spring Festival","回家过春节"],["a Spring Festival tradition","一项春节习俗"]],
+    "Mid-Autumn Festival": [["eat mooncakes at the Mid-Autumn Festival","中秋节吃月饼"],["a Mid-Autumn Festival family dinner","中秋家宴"]],
+    "Christmas": [["decorate a Christmas tree","装饰圣诞树"],["on Christmas Eve","在平安夜"]],
+    "Children's Day": [["a Children's Day concert","一场儿童节音乐会"],["play games on Children's Day","儿童节玩游戏"]],
+    "Halloween": [["a Halloween costume","一套万圣节装扮"],["go trick-or-treating on Halloween","万圣节玩不给糖就捣蛋的游戏"]],
+    "National Day": [["the National Day holiday","国庆假期"],["watch a parade on National Day","国庆节看游行"]]
+  },
+  "junior": [
+    ["celebrate","/ˈselɪbreɪt/","v. 庆祝","🎉",["celebrate the New Year","庆祝新年"],["celebrate with a family meal","一家人聚餐庆祝"]],
+    ["lantern","/ˈlæntən/","n. 灯笼","🏮",["carry a paper lantern","提着一盏纸灯笼"],["hang lanterns outside","在屋外挂灯笼"]],
+    ["parade","/pəˈreɪd/","n. 游行；庆祝队伍","🥁",["join the parade","加入游行队伍"],["a colourful street parade","色彩缤纷的街头游行"]],
+    ["costume","/ˈkɒstjuːm/","n. 节庆服装；戏服","👘",["wear a dragon costume","穿上龙形表演服"],["a prize for the best costume","最佳装扮奖"]],
+    ["decorate","/ˈdekəreɪt/","v. 装饰","🎄",["decorate the hall with flowers","用鲜花装饰大厅"],["decorate biscuits with icing","用糖霜装饰饼干"]],
+    ["invitation","/ˌɪnvɪˈteɪʃn/","n. 邀请；请柬","💌",["send a party invitation","发出聚会请柬"],["accept an invitation","接受邀请"]]
+  ],
+  "senior": [
+    ["tradition","/trəˈdɪʃn/","n. 传统","🎊",["a family tradition","家庭传统"],["keep a tradition alive","把传统传承下去"]],
+    ["custom","/ˈkʌstəm/","n. 习俗","🥟",["respect local customs","尊重当地习俗"],["the custom of giving red envelopes","发红包的习俗"]],
+    ["symbol","/ˈsɪmbl/","n. 象征；标志","🕊️",["a symbol of good luck","好运的象征"],["use a dove as a symbol of peace","用鸽子象征和平"]],
+    ["ceremony","/ˈserəməni/","n. 典礼；仪式","🎓",["the opening ceremony","开幕式"],["attend a graduation ceremony","参加毕业典礼"]],
+    ["heritage","/ˈherɪtɪdʒ/","n. 遗产；传统","🏛️",["protect cultural heritage","保护文化遗产"],["a festival celebrating local heritage","弘扬当地传统文化的节日"]],
+    ["occasion","/əˈkeɪʒn/","n. 场合；时刻","🎂",["save it for a special occasion","把它留到特殊场合再用"],["mark the occasion with a photo","拍照纪念这一刻"]]
+  ]
+}

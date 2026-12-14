@@ -28,6 +28,7 @@
 | 古文精读馆 | `classical/catalog.json` 与一篇章一个 JSON（11 篇古文、1 首古诗、《论语》二十篇和《道德经》八十一章，共 1058 个精读段、371 道练习） | Django 直接读取并校验，无需入库。运行 `node content_sources/test/test-classical.js` 和 `.venv/bin/python manage.py test classical`。分类、插图、原典定位与打印见 [专题维护](../classical/README.md) |
 | 病句医院、错别字诊所 | `chinese-clinics.json`（病例、句子和辨析提示），形近字与多音字候选来自四上教材的 `knowledge-data.js` | 病例由 Django 直接读取。改教材字词后运行 `make chinesebook-data`，再运行 `.venv/bin/python manage.py test chinesebook.test_clinics` |
 | 场景单词导入来源 | `words-data.js` | `node scripts/export_words_scenario.cjs`，默认导出到 `data/words-scenario.json` |
+| 场景单词分级与常用搭配 | `scene-english/u-*.json` 与 `scene-english/targets.json` | Django 页面直接读取。小学按原场景、词头、目标 UUID 和中文版本 UUID 关联，失效时暂停搭配。初高中各六个自编词，按词头、英式音标、场景释义、图示、两组中英搭配排列。调整固定目标或版本须复核语义。改后运行 `node content_sources/test/test-scene-english.js` 和 `.venv/bin/python manage.py test words`。 |
 | 词以类聚 · 拼写家族 | `word-families.json`（词尾、例词、音标和释义） | Django 直接读取。改后运行 `.venv/bin/python manage.py test words.test_tree` |
 | 词以类聚 · 词根词缀树 | `word-morphology.json`（前缀、后缀、词根家族、拆分、拼写说明、双语例句与出处） | Django 直接读取并校验，无需生成或入库。保留家族及例词 ID，修改后运行 `.venv/bin/python manage.py test words.test_morphology words.test_tree` |
 | 教材练习 | 与教材共用语数英数据 | `make questionbank-data` |

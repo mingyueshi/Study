@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "farm": [["live on a farm","住在农场里"],["visit a dairy farm","参观奶牛场"]],
+    "farmer": [["a rice farmer","种水稻的农民"],["help the farmer pick apples","帮农场主摘苹果"]],
+    "field": [["a field of wheat","一片麦田"],["work in the fields","在田里干活"]],
+    "hay": [["a pile of hay","一堆干草"],["give the horses some hay","给马喂些干草"]],
+    "tractor": [["drive a tractor","开拖拉机"],["big tractor wheels","拖拉机的大轮子"]],
+    "corn": [["corn on the cob","整根的玉米棒"],["a bowl of corn soup","一碗玉米汤"]],
+    "tomato": [["pick a red tomato","摘一个红番茄"],["tomato sauce for pasta","拌意面的番茄酱"]],
+    "potato": [["dig up potatoes","挖土豆"],["a baked potato","一个烤土豆"]],
+    "carrot": [["pull up a carrot","拔一根胡萝卜"],["a piece of carrot cake","一块胡萝卜蛋糕"]],
+    "cucumber": [["a slice of cucumber","一片黄瓜"],["cucumber sandwiches","黄瓜三明治"]],
+    "cabbage": [["half a cabbage","半颗卷心菜"],["make cabbage soup","做卷心菜汤"]],
+    "pumpkin": [["grow a giant pumpkin","种一个大南瓜"],["a slice of pumpkin pie","一块南瓜派"]]
+  },
+  "junior": [
+    ["barn","/bɑːn/","n. 谷仓；农用棚舍","🏚️",["store hay in the barn","把干草存进谷仓"],["a red barn by the field","田边的红色谷仓"]],
+    ["fence","/fens/","n. 栅栏","🚧",["a wooden fence","木栅栏"],["mend the farm fence","修农场的围栏"]],
+    ["crop","/krɒp/","n. 庄稼；收成","🌾",["grow different crops","种植不同作物"],["a good crop of apples","苹果大丰收"]],
+    ["harvest","/ˈhɑːvɪst/","v. 收割；采收","🧺",["harvest rice in autumn","秋天收割水稻"],["harvest the first strawberries","采收第一批草莓"]],
+    ["wheat","/wiːt/","n. 小麦","🌾",["grow wheat","种小麦"],["turn wheat into flour","把小麦磨成面粉"]],
+    ["goat","/ɡəʊt/","n. 山羊","🐐",["a baby goat","一只小山羊"],["milk a goat","挤羊奶"]]
+  ],
+  "senior": [
+    ["agriculture","/ˈæɡrɪkʌltʃə/","n. 农业","🚜",["modern agriculture","现代农业"],["use of water in agriculture","农业用水"]],
+    ["irrigation","/ˌɪrɪˈɡeɪʃn/","n. 灌溉","💧",["an irrigation system","一套灌溉系统"],["use rainwater for irrigation","利用雨水灌溉"]],
+    ["fertile","/ˈfɜːtaɪl/","adj. 肥沃的","🌱",["fertile soil","肥沃的土壤"],["keep the land fertile","保持土地肥沃"]],
+    ["livestock","/ˈlaɪvstɒk/","n. 牲畜","🐄",["raise livestock","饲养牲畜"],["provide shelter for livestock","给牲畜搭棚遮风避雨"]],
+    ["yield","/jiːld/","n. 产量","📈",["increase crop yield","提高作物产量"],["the average yield per hectare","每公顷的平均产量"]],
+    ["cultivate","/ˈkʌltɪveɪt/","v. 耕种；栽培","🌱",["cultivate the land","耕种土地"],["cultivate mushrooms indoors","在室内栽培蘑菇"]]
+  ]
+}

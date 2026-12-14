@@ -1,13 +1,13 @@
 {% extends 'base.html' %}{% load static %}{% block title %}场景单词 · 乐学堂{% endblock %}
-{% block content %}<link rel="stylesheet" href="{% static 'words/words.css' %}?v=6"><link rel="stylesheet" href="{% static 'english-study.css' %}?v=12"><script src="{% static 'english-study.js' %}?v=4" defer></script><script src="{% static 'speech.js' %}" defer></script><script src="{% static 'tts.js' %}?v=10" defer></script><script src="{% static 'reading-focus.js' %}?v=3" defer></script>{{ state|json_script:"words-state" }}
+{% block content %}<link rel="stylesheet" href="{% static 'words/words.css' %}?v=7"><link rel="stylesheet" href="{% static 'english-study.css' %}?v=12"><script src="{% static 'english-study.js' %}?v=4" defer></script><script src="{% static 'speech.js' %}" defer></script><script src="{% static 'tts.js' %}?v=10" defer></script><script src="{% static 'reading-focus.js' %}?v=3" defer></script>{{ state|json_script:"words-state" }}
 <div class="study-skin"><div class="study-shell words-shell english-library-layout" id="english-textbook-layout" data-sidebar-side="right">
   <aside class="english-sidebar" aria-label="场景学习控制与目录">
     {% include 'includes/tts_player.html' with player_mode='scenario' %}
     <details class="tts-details textbook-settings" id="reading-sidebar-settings"><summary>⚙ 朗读设置</summary>{% include 'includes/tts_controls.html' with sequence_settings=True sequence_status_in_player=True %}</details>
     <div class="english-sidebar-body" id="reading-sidebar-directory">
       <section class="sidebar" aria-label="场景选择">
-        <div class="sidebar-label">场景目录 <span class="nav-count">{{ state.scenarios|length }} 个场景 · {{ state.words|length }} 词</span></div>
-        <div class="search-box"><label class="sr-only" for="words-search">搜索单词、中文、场景或主题</label><input id="words-search" type="search" placeholder="搜索单词、中文、场景或主题" autocomplete="off"></div>
+        <div class="sidebar-label">场景目录 <span class="nav-count">{{ state.scenarios|length }} 个场景 · {{ state.words|add:state.extensions|length }} 词</span></div>
+        <div class="search-box"><label class="sr-only" for="words-search">搜索单词、搭配、中文、场景或主题</label><input id="words-search" type="search" placeholder="搜词、搭配或场景" autocomplete="off"></div>
         <nav id="words-chips" aria-label="按主题选择场景或单词">
           {% for topic in topics %}
           <details class="scene-group" data-topic="{{ topic.label }}">
@@ -28,9 +28,18 @@
   </aside>
   <section class="study-content">
     {% include 'includes/english_family.html' with kind='words' label='亲子共学' %}
+    {% if state.extensions %}
+    <div id="words-stages" role="group" aria-label="按学段选词" hidden>
+      <button type="button" data-stage="primary">小学<span></span></button>
+      <button type="button" data-stage="junior">初中<span></span></button>
+      <button type="button" data-stage="senior">高中<span></span></button>
+      <button type="button" data-stage="all">全部<span></span></button>
+      <button type="button" id="words-practice" aria-haspopup="dialog" hidden>练搭配</button>
+    </div>
+    {% endif %}
     <p id="words-feedback" class="words-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
     <div id="words-cards" tabindex="-1"></div>
   </section>
 </div></div>
-<script src="{% static 'words/words.js' %}?v=7" defer></script>
+<script src="{% static 'words/words.js' %}?v=8" defer></script>
 {% endblock %}

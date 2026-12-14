@@ -1,0 +1,36 @@
+{
+  "primary": {
+    "classroom": [["at the back of the classroom","在教室后排"],["keep the classroom tidy","保持教室整洁"]],
+    "window": [["open the window a little","把窗户开一点"],["sit by the window","坐在窗边"]],
+    "door": [["knock on the door","敲门"],["hold the door open","扶住门让别人通过"]],
+    "desk": [["sit at my desk","坐在我的课桌前"],["clear your desk","把课桌上的东西收起来"]],
+    "chair": [["pull up a chair","拉把椅子过来坐"],["push your chair in","把椅子推回桌子下面"]],
+    "light": [["switch on the light","开灯"],["a light schoolbag","一个轻便的书包"]],
+    "blackboard": [["write on the blackboard","在黑板上写字"],["wipe the blackboard clean","把黑板擦干净"]],
+    "picture": [["draw a picture of a cat","画一幅猫的画"],["take a picture of our class","给我们班拍张照"]],
+    "computer": [["turn off the computer","关电脑"],["save it on the computer","把它保存在电脑上"]],
+    "fan": [["a ceiling fan","一台吊扇"],["make a paper fan","做一把纸扇"]],
+    "book": [["turn to page ten in your book","把书翻到第十页"],["borrow a book","借一本书"]],
+    "pencil": [["sharpen a pencil","削铅笔"],["write in pencil","用铅笔写"]],
+    "ruler": [["draw a line with a ruler","用尺子画一条线"],["a wooden ruler","一把木尺"]],
+    "eraser": [["lend me your eraser","把你的橡皮借给我"],["an eraser on the end of a pencil","铅笔末端的橡皮"]],
+    "chalk": [["a piece of chalk","一支粉笔"],["draw with coloured chalk","用彩色粉笔画画"]],
+    "clock": [["look at the clock","看钟"],["a clock on the wall","墙上的一只钟"]]
+  },
+  "junior": [
+    ["row","/rəʊ/","n. 一排","🪑",["sit in the front row","坐在第一排"],["three rows of seats","三排座位"]],
+    ["notice","/ˈnəʊtɪs/","n. 通知；告示","📌",["put up a notice","张贴通知"],["read the notice aloud","大声读出通知"]],
+    ["shelf","/ʃelf/","n. 架子；搁板","📚",["on the top shelf","在架子最上层"],["a shelf full of books","摆满书的架子"]],
+    ["partner","/ˈpɑːtnə/","n. 同伴；搭档","👫",["work with a partner","和同伴合作"],["change partners","换搭档"]],
+    ["answer","/ˈɑːnsə/","v. 回答","🙋",["answer a question","回答问题"],["answer in English","用英语回答"]],
+    ["repeat","/rɪˈpiːt/","v. 重复","🔁",["repeat after me","跟我读"],["repeat the last sentence","重复最后一句"]]
+  ],
+  "senior": [
+    ["projector","/prəˈdʒektə/","n. 投影仪","📽️",["connect a laptop to the projector","把笔记本电脑接到投影仪上"],["adjust the projector","调节投影仪"]],
+    ["discussion","/dɪˈskʌʃən/","n. 讨论","💬",["join a group discussion","参加小组讨论"],["lead a discussion on climate change","主持一场关于气候变化的讨论"]],
+    ["participate","/pɑːˈtɪsɪpeɪt/","v. 参与","🙋‍♀️",["participate in class activities","参与课堂活动"],["encourage everyone to participate","鼓励每个人参与"]],
+    ["illustrate","/ˈɪləstreɪt/","v. 举例说明；给……配图","🎨",["illustrate a point with an example","举例说明一个观点"],["illustrate a story","给故事配图"]],
+    ["feedback","/ˈfiːdbæk/","n. 反馈意见","📝",["give feedback on a speech","对演讲给出反馈"],["ask for detailed feedback","征求详细意见"]],
+    ["concentrate","/ˈkɒnsəntreɪt/","v. 集中注意力","🎯",["concentrate on the task","专心完成任务"],["find it hard to concentrate","觉得很难集中注意力"]]
+  ]
+}

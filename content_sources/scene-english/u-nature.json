@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "nature": [["close to nature","亲近大自然"],["a nature reserve","一个自然保护区"]],
+    "mountain": [["climb a mountain","爬山"],["a mountain range","一条山脉"]],
+    "lake": [["by the lake","在湖边"],["a deep lake","一个很深的湖"]],
+    "island": [["on an island","在岛上"],["a desert island","一座荒岛"]],
+    "waterfall": [["the top of the waterfall","瀑布顶端"],["the roar of a waterfall","瀑布的轰鸣声"]],
+    "cave": [["a dark cave","一个漆黑的洞穴"],["cave paintings","洞穴壁画"]],
+    "desert": [["cross the desert","穿越沙漠"],["desert plants","沙漠植物"]],
+    "volcano": [["an active volcano","一座活火山"],["at the foot of a volcano","在火山脚下"]],
+    "stone": [["a stone bridge","一座石桥"],["skip stones on the lake","在湖面打水漂"]],
+    "valley": [["a narrow valley","一条狭窄的山谷"],["deep in the valley","在山谷深处"]],
+    "wave": [["a huge wave","一个巨浪"],["ride the waves","乘风破浪"]],
+    "jungle": [["a thick jungle","茂密的丛林"],["deep in the jungle","在丛林深处"]]
+  },
+  "junior": [
+    ["sand","/sænd/","n. 沙；沙子","🏖️",["a grain of sand","一粒沙"],["draw in the sand","在沙地上画画"]],
+    ["rock","/rɒk/","n. 岩石","🪨",["a piece of rock","一块岩石"],["rock climbing","攀岩"]],
+    ["stream","/striːm/","n. 小溪","🏞️",["cross a stream","过小溪"],["a mountain stream","山间小溪"]],
+    ["view","/vjuː/","n. 景色；视野","🌄",["a view of the mountains","群山的景色"],["come into view","映入眼帘"]],
+    ["hilltop","/ˈhɪltɒp/","n. 山顶","⛰️",["on a hilltop","在山顶上"],["a hilltop village","一座山顶村庄"]],
+    ["environment","/ɪnˈvaɪrənmənt/","n. 环境","🌍",["protect the environment","保护环境"],["the natural environment","自然环境"]]
+  ],
+  "senior": [
+    ["landscape","/ˈlændskeɪp/","n. 风景；地貌","🏞️",["a mountain landscape","山地景色"],["shape the landscape","塑造地貌"]],
+    ["altitude","/ˈæltɪtjuːd/","n. 海拔；高度","🏔️",["at high altitude","在高海拔地区"],["gain altitude","升高"]],
+    ["erosion","/ɪˈrəʊʒən/","n. 侵蚀；流失","🌧️",["soil erosion","水土流失"],["prevent coastal erosion","防止海岸侵蚀"]],
+    ["resource","/rɪˈzɔːs/","n. 资源","💧",["natural resources","自然资源"],["a valuable resource","宝贵的资源"]],
+    ["region","/ˈriːdʒən/","n. 地区；区域","🗺️",["a mountainous region","山区"],["in the northern region","在北部地区"]],
+    ["threaten","/ˈθretən/","v. 威胁；危及","⚠️",["threaten the environment","威胁环境"],["threaten wildlife","危及野生动植物"]]
+  ]
+}

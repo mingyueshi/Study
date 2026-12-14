@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "morning": [["early in the morning","一大早"],["on Monday morning","在星期一上午"]],
+    "afternoon": [["this afternoon","今天下午"],["spend the afternoon reading","花一下午看书"]],
+    "evening": [["in the evening","在晚上"],["an evening walk","傍晚散步"]],
+    "night": [["last night","昨晚"],["stay up all night","一整夜没睡"]],
+    "breakfast": [["have porridge for breakfast","早餐喝粥"],["make breakfast for Dad","给爸爸做早饭"]],
+    "lunch": [["bring a packed lunch","自带午餐"],["meet after lunch","午饭后碰面"]],
+    "dinner": [["cook dinner together","一起做晚饭"],["stay for dinner","留下来吃晚饭"]],
+    "get up": [["get up at seven","七点起床"],["What time do you get up?","你几点起床？"]],
+    "go to school": [["go to school by bike","骑车上学"],["Do you go to school on Saturdays?","你星期六上学吗？"]],
+    "go to bed": [["go to bed early","早点上床睡觉"],["read before you go to bed","睡前看书"]],
+    "o'clock": [["at eight o'clock","在八点钟"],["It's six o'clock already!","已经六点了！"]],
+    "time": [["tell the time","看钟认时间"],["It's time for school.","该上学了。"]]
+  },
+  "junior": [
+    ["noon","/nuːn/","n. 中午；正午","☀️",["meet at noon","中午十二点见"],["open from noon until six","从中午十二点营业到六点"]],
+    ["midnight","/ˈmɪdnaɪt/","n. 午夜","🌃",["stay up until midnight","熬夜到午夜"],["just after midnight","刚过午夜"]],
+    ["quarter","/ˈkwɔːtə/","n. 一刻钟","🕒",["a quarter past nine","九点一刻"],["a quarter to six","差一刻六点"]],
+    ["alarm","/əˈlɑːm/","n. 闹钟；闹铃","⏰",["set an alarm for seven","把闹钟定在七点"],["My alarm didn't go off.","我的闹钟没响。"]],
+    ["late","/leɪt/","adj. 迟到的；晚的","🏃",["be late for class","上课迟到"],["a late breakfast","一顿吃得很晚的早餐"]],
+    ["daily","/ˈdeɪli/","adj. 每日的；日常的","📆",["my daily routine","我的日常作息"],["a daily walk with the dog","每天遛狗散步"]]
+  ],
+  "senior": [
+    ["punctual","/ˈpʌŋktʃuəl/","adj. 准时的","⌚",["be punctual for class","准时上课"],["a punctual train service","准点的列车服务"]],
+    ["countdown","/ˈkaʊntdaʊn/","n. 倒计时","⏳",["start the countdown","开始倒计时"],["the countdown to the holidays","假期倒计时"]],
+    ["priority","/praɪˈɒrəti/","n. 优先事项；优先权","⭐",["make sleep a priority","把睡眠放在重要位置"],["give priority to urgent tasks","优先处理急事"]],
+    ["duration","/djuˈreɪʃn/","n. 持续时间","🕰️",["the duration of the flight","飞行时长"],["record the duration of each call","记录每次通话的时长"]],
+    ["span","/spæn/","n. 一段时间；持续时间","📏",["a short attention span","注意力集中的时间很短"],["in the span of a week","在一周时间内"]],
+    ["interval","/ˈɪntəvl/","n. 间隔；幕间休息","⏱️",["at regular intervals","每隔固定的时间"],["during the interval","在幕间休息时"]]
+  ]
+}

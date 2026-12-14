@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "trip": [["a school trip","一次学校组织的出游"],["go on a trip","去旅行"]],
+    "travel": [["travel abroad","出国旅行"],["travel by train","乘火车旅行"]],
+    "airport": [["arrive at the airport","到达机场"],["an international airport","一座国际机场"]],
+    "ticket": [["a return ticket","一张往返票"],["book a ticket online","在网上订票"]],
+    "passport": [["show your passport","出示护照"],["a passport photo","一张护照照片"]],
+    "suitcase": [["pack a suitcase","收拾行李箱"],["a suitcase on wheels","一个带轮子的行李箱"]],
+    "luggage": [["a piece of luggage","一件行李"],["collect your luggage","领取行李"]],
+    "hotel": [["check in at a hotel","在酒店办理入住"],["a hotel room","一间酒店客房"]],
+    "camera": [["a digital camera","一台数码相机"],["smile for the camera","对着镜头微笑"]],
+    "souvenir": [["a souvenir shop","一家纪念品商店"],["bring back a souvenir","带回一件纪念品"]],
+    "postcard": [["send a postcard","寄一张明信片"],["a picture postcard","一张风景明信片"]],
+    "guide": [["a tour guide","一位导游"],["a guide to London","一本伦敦旅游指南"]]
+  },
+  "junior": [
+    ["seaside","/ˈsiːsaɪd/","n. 海滨","🏖️",["a seaside town","一座海滨小镇"],["a trip to the seaside","一次海边之旅"]],
+    ["flight","/flaɪt/","n. 航班；飞行","✈️",["catch a flight","赶飞机"],["a direct flight","直达航班"]],
+    ["tourist","/ˈtʊərɪst/","n. 游客","📷",["a tourist attraction","一处旅游景点"],["foreign tourists","外国游客"]],
+    ["abroad","/əˈbrɔːd/","adv. 在国外；到国外","🌍",["study abroad","出国留学"],["go abroad on holiday","出国度假"]],
+    ["local","/ˈləʊkəl/","adj. 当地的","📍",["local food","当地美食"],["the local language","当地的语言"]],
+    ["delay","/dɪˈleɪ/","n. 延误；耽搁","⏳",["a two-hour delay","两小时的延误"],["without delay","毫不耽搁"]]
+  ],
+  "senior": [
+    ["destination","/ˌdestɪˈneɪʃən/","n. 目的地","🏁",["reach our destination","到达目的地"],["a popular holiday destination","热门度假胜地"]],
+    ["accommodation","/əˌkɒməˈdeɪʃən/","n. 住宿；住处","🏨",["book accommodation","预订住处"],["overnight accommodation","过夜的住处"]],
+    ["reservation","/ˌrezəˈveɪʃən/","n. 预订","🛎️",["make a reservation","预订"],["confirm a hotel reservation","确认酒店预订"]],
+    ["itinerary","/ɪˈtɪnərəri/","n. 旅行日程","📋",["plan an itinerary","规划行程"],["a detailed itinerary","一份详细的行程表"]],
+    ["explore","/ɪkˈsplɔː/","v. 探索；探讨","🧭",["explore the city on foot","步行探索这座城市"],["explore different cultures","探索不同的文化"]],
+    ["border","/ˈbɔːdə/","n. 边界；国界","🛂",["cross the border","穿越边境"],["a border town","一座边境小镇"]]
+  ]
+}

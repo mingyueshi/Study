@@ -1,0 +1,33 @@
+{
+  "primary": {
+    "sport": [["my favourite sport","我最喜欢的运动"],["try a new sport","尝试一项新运动"]],
+    "football": [["play football after school","放学后踢足球"],["watch a football match","看足球比赛"]],
+    "basketball": [["a basketball court","一个篮球场"],["bounce a basketball","拍篮球"]],
+    "volleyball": [["play beach volleyball","打沙滩排球"],["hit the volleyball over the net","把排球打过网"]],
+    "ping-pong": [["a ping-pong bat","一只乒乓球拍"],["play ping-pong with Dad","和爸爸打乒乓球"]],
+    "badminton": [["a badminton racket","一把羽毛球拍"],["join the badminton club","加入羽毛球社"]],
+    "tennis": [["a pair of tennis shoes","一双网球鞋"],["have a tennis lesson","上一节网球课"]],
+    "baseball": [["catch a baseball","接住棒球"],["a baseball glove","一只棒球手套"]],
+    "team": [["join the school team","加入校队"],["work as a team","齐心协力"]],
+    "race": [["run a race","参加赛跑"],["the start of the race","比赛开始时"]],
+    "win": [["win a gold medal","赢得一枚金牌"],["win by one point","以一分之差获胜"]],
+    "skate": [["learn to skate","学滑冰"],["skate on the ice","在冰面上滑冰"]],
+    "exercise": [["do morning exercises","做早操"],["get some exercise","活动活动身体"]]
+  },
+  "junior": [
+    ["coach","/kəʊtʃ/","n. 教练","📣",["a swimming coach","一位游泳教练"],["ask the coach for advice","向教练请教"]],
+    ["score","/skɔː/","v. 得分；进球","🏅",["score a goal","踢进一球"],["score ten points","得十分"]],
+    ["goal","/ɡəʊl/","n. 球门；进球","🥅",["stand in front of the goal","站在球门前"],["the first goal of the season","本赛季的第一个进球"]],
+    ["player","/ˈpleɪə/","n. 运动员；队员","⛹️",["the youngest player on the team","队里最年轻的队员"],["eleven players on the pitch","场上的十一名球员"]],
+    ["champion","/ˈtʃæmpiən/","n. 冠军","🏆",["a world champion","一位世界冠军"],["become the school chess champion","成为学校的国际象棋冠军"]],
+    ["practice","/ˈpræktɪs/","n. 练习；训练","🏃",["football practice","足球训练"],["put a new skill into practice","把新技巧用到实战中"]]
+  ],
+  "senior": [
+    ["athlete","/ˈæθliːt/","n. 运动员","🏃‍♀️",["a professional athlete","职业运动员"],["train young athletes","培养青少年运动员"]],
+    ["opponent","/əˈpəʊnənt/","n. 对手","🥊",["face a strong opponent","迎战强劲对手"],["shake hands with your opponent","与对手握手"]],
+    ["endurance","/ɪnˈdjʊərəns/","n. 耐力","🏊",["build up endurance","增强耐力"],["a test of endurance","对耐力的考验"]],
+    ["technique","/tekˈniːk/","n. 技巧；技术","🎾",["improve your swimming technique","改进游泳技术"],["a useful breathing technique","一种实用的呼吸技巧"]],
+    ["tournament","/ˈtʊənəmənt/","n. 锦标赛；联赛","🏟️",["enter a tennis tournament","报名参加网球锦标赛"],["host an international tournament","举办国际赛事"]],
+    ["qualify","/ˈkwɒlɪfaɪ/","v. 取得资格；晋级","🏅",["qualify for the final","晋级决赛"],["qualify as a coach","取得教练资格"]]
+  ]
+}

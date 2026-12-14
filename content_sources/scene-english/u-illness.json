@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "sick": [["feel sick on the bus","坐公交车时觉得恶心"],["look after a sick child","照顾生病的孩子"]],
+    "fever": [["have a high fever","发高烧"],["My fever has gone down.","我的烧退了。"]],
+    "cough": [["a dry cough","干咳"],["cough all night","整夜咳嗽"]],
+    "headache": [["a bad headache","剧烈的头痛"],["My headache is gone.","我头不痛了。"]],
+    "toothache": [["have toothache","牙疼"],["wake up with toothache","醒来时牙疼"]],
+    "stomachache": [["a sudden stomachache","突然肚子疼"],["stay home with a stomachache","因为肚子疼待在家里"]],
+    "patient": [["a patient in bed","卧床的病人"],["be patient with children","对孩子有耐心"]],
+    "ambulance": [["call an ambulance","叫救护车"],["the sound of an ambulance","救护车的声音"]],
+    "bandage": [["a clean bandage","一条干净的绷带"],["a bandage on her arm","她手臂上的绷带"]],
+    "rest": [["have a good rest","好好休息一下"],["rest for a while","休息一会儿"]],
+    "better": [["feel much better","感觉好多了"],["get better soon","早日康复"]],
+    "check-up": [["a dental check-up","牙齿检查"],["go for a check-up","去做体检"]]
+  },
+  "junior": [
+    ["medicine","/ˈmedɪsən/","n. 药；医学","💊",["a bottle of medicine","一瓶药"],["study medicine","学医"]],
+    ["temperature","/ˈtemprətʃə/","n. 体温；温度","🌡️",["take your temperature","量体温"],["normal body temperature","正常体温"]],
+    ["pain","/peɪn/","n. 疼痛","🤕",["a sharp pain in my back","我背部的一阵剧痛"],["describe the pain","描述疼痛的感觉"]],
+    ["clinic","/ˈklɪnɪk/","n. 诊所；门诊部","🏥",["a local clinic","附近的诊所"],["wait outside the clinic","在诊所外等候"]],
+    ["sore","/sɔː/","adj. 疼痛的","😣",["a sore throat","喉咙痛"],["sore feet after a long walk","走了很久后酸痛的双脚"]],
+    ["appointment","/əˈpɔɪntmənt/","n. 预约","📆",["book an appointment","预约就诊"],["cancel a dental appointment","取消看牙的预约"]]
+  ],
+  "senior": [
+    ["symptom","/ˈsɪmptəm/","n. 症状","🤧",["describe your symptoms","描述你的症状"],["the first symptom","最先出现的症状"]],
+    ["recovery","/rɪˈkʌvəri/","n. 康复；恢复","🌱",["make a full recovery","完全康复"],["a long recovery period","漫长的康复期"]],
+    ["prescription","/prɪˈskrɪpʃən/","n. 处方","📝",["write a prescription","开处方"],["a prescription from the doctor","医生开的处方"]],
+    ["treatment","/ˈtriːtmənt/","n. 治疗；处理","🩺",["receive medical treatment","接受治疗"],["the cost of treatment","治疗费用"]],
+    ["examination","/ɪɡˌzæmɪˈneɪʃən/","n. 检查；检验","🩻",["a physical examination","身体检查"],["the results of the examination","检查结果"]],
+    ["insurance","/ɪnˈʃʊərəns/","n. 保险","🛡️",["health insurance","医疗保险"],["an insurance card","一张保险卡"]]
+  ]
+}

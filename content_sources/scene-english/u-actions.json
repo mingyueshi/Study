@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "run": [["run across the playground","跑过操场"],["run as fast as you can","尽你所能快跑"]],
+    "jump": [["jump over a puddle","跳过水坑"],["jump up and down","上蹦下跳"]],
+    "walk": [["walk to the shops","步行去商店"],["walk home together","一起走回家"]],
+    "swim": [["swim like a fish","像鱼一样游泳"],["learn to swim","学游泳"]],
+    "fly": [["fly a kite on the beach","在海滩上放风筝"],["fly south for the winter","飞往南方过冬"]],
+    "sing": [["sing along with the radio","跟着收音机一起唱"],["sing a song for Mum","给妈妈唱首歌"]],
+    "dance": [["dance to the music","随着音乐跳舞"],["dance in a circle","围成一圈跳舞"]],
+    "eat": [["eat with a spoon","用勺子吃饭"],["eat up your vegetables","把蔬菜吃完"]],
+    "drink": [["drink some milk","喝点牛奶"],["drink from a cup","用杯子喝"]],
+    "sleep": [["sleep in a tent","睡在帐篷里"],["sleep until nine","睡到九点"]],
+    "read": [["read a story aloud","大声读故事"],["read the signs","看标志"]],
+    "write": [["write a shopping list","写购物清单"],["write to a friend","给朋友写信"]]
+  },
+  "junior": [
+    ["carry","/ˈkæri/","v. 提；搬；携带","📦",["carry a heavy bag","提一个沉重的袋子"],["carry an umbrella with you","随身带把伞"]],
+    ["push","/pʊʃ/","v. 推；按","🫸",["push the door open","把门推开"],["push the red button","按红色按钮"]],
+    ["pull","/pʊl/","v. 拉；拖","🪢",["pull a chair closer","把椅子拉近一点"],["pull the rope together","一起拉绳子"]],
+    ["throw","/θrəʊ/","v. 扔；投","🤾",["throw a ball to me","把球扔给我"],["throw away the wrapper","扔掉包装纸"]],
+    ["catch","/kætʃ/","v. 接住；抓住","🧤",["catch a falling cup","接住掉下来的杯子"],["catch the ball with both hands","双手接球"]],
+    ["climb","/klaɪm/","v. 攀登；爬","🧗",["climb the stairs","上楼梯"],["climb into bed","爬上床"]]
+  ],
+  "senior": [
+    ["stretch","/stretʃ/","v. 伸展；伸手够","🤸",["stretch your arms above your head","双臂向上伸过头顶"],["stretch across the table for the salt","探身去够桌对面的盐"]],
+    ["grip","/ɡrɪp/","v. 紧握","✊",["grip the handle firmly","握紧把手"],["grip the rail with both hands","双手握住栏杆"]],
+    ["coordinate","/kəʊˈɔːdɪneɪt/","v. 协调；配合","🤹",["coordinate your movements","协调动作"],["coordinate a group performance","统筹一场集体表演"]],
+    ["bend","/bend/","v. 弯曲；弯腰","🙇",["bend your knees slightly","双膝微屈"],["bend down to tie a shoelace","弯腰系鞋带"]],
+    ["drag","/dræɡ/","v. 拖动；拖拽","🛷",["drag a suitcase upstairs","把箱子拖上楼"],["drag a file into a folder","把文件拖进文件夹"]],
+    ["rotate","/rəʊˈteɪt/","v. 旋转；轮换","🔄",["rotate the picture clockwise","顺时针旋转图片"],["rotate the roles each week","每周轮换角色"]]
+  ]
+}

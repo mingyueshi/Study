@@ -1,0 +1,31 @@
+{
+  "primary": {
+    "home": [["stay at home","待在家里"],["on my way home","在我回家的路上"]],
+    "bedroom": [["share a bedroom with my sister","和姐姐共用一间卧室"],["tidy my bedroom","收拾我的卧室"]],
+    "living room": [["watch TV in the living room","在客厅看电视"],["the living room carpet","客厅的地毯"]],
+    "kitchen": [["help in the kitchen","在厨房帮忙"],["a kitchen sink","一个厨房水槽"]],
+    "bathroom": [["use the bathroom","用一下卫生间"],["the bathroom door","卫生间的门"]],
+    "bed": [["get out of bed","起床"],["read in bed","躺在床上看书"]],
+    "sofa": [["sit on the sofa","坐在沙发上"],["a sofa by the window","窗边的沙发"]],
+    "table": [["sit at the table","在桌旁就坐"],["clear the table after dinner","晚饭后收拾餐桌"]],
+    "phone": [["answer the phone","接电话"],["talk on the phone","打电话聊天"]],
+    "fridge": [["put the milk in the fridge","把牛奶放进冰箱"],["a fridge full of food","装满食物的冰箱"]],
+    "study": [["read in the study","在书房读书"],["study for a test","为考试复习"]]
+  },
+  "junior": [
+    ["flat","/flæt/","n. 公寓；一套住房","🏢",["move into a new flat","搬进新公寓"],["a flat with two bedrooms","一套有两间卧室的公寓"]],
+    ["stairs","/steəz/","n. 楼梯","🪜",["go down the stairs","下楼梯"],["at the top of the stairs","在楼梯顶端"]],
+    ["balcony","/ˈbælkəni/","n. 阳台","🌇",["grow flowers on the balcony","在阳台上种花"],["a balcony overlooking the sea","一个能俯瞰大海的阳台"]],
+    ["curtain","/ˈkɜːtən/","n. 窗帘；帘子","🪟",["draw the curtains at night","晚上拉上窗帘"],["a shower curtain","一幅浴帘"]],
+    ["cupboard","/ˈkʌbəd/","n. 橱柜","🚪",["put the cups in the cupboard","把杯子放进橱柜"],["an empty kitchen cupboard","一个空的厨房橱柜"]],
+    ["neighbour","/ˈneɪbə/","n. 邻居","🏘️",["our next-door neighbour","我们的隔壁邻居"],["say hello to the neighbours","和邻居们打招呼"]]
+  ],
+  "senior": [
+    ["residential","/ˌrezɪˈdenʃəl/","adj. 住宅的；居住的","🏘️",["a quiet residential area","一个安静的住宅区"],["a residential building","一栋住宅楼"]],
+    ["furniture","/ˈfɜːnɪtʃə/","n. 家具","🛋️",["a piece of furniture","一件家具"],["rearrange the furniture","重新摆放家具"]],
+    ["household","/ˈhaʊshəʊld/","n. 一家人；住户","🏡",["a household of four","一个四口之家"],["one copy per household","每户一份"]],
+    ["renovate","/ˈrenəveɪt/","v. 翻新；整修","🛠️",["renovate an old house","翻新老房子"],["renovate the kitchen","重新装修厨房"]],
+    ["layout","/ˈleɪaʊt/","n. 布局；布置","🗺️",["plan the layout of a room","规划房间的布局"],["an open-plan layout","开放式布局"]],
+    ["spacious","/ˈspeɪʃəs/","adj. 宽敞的","🏠",["a spacious dining room","宽敞的餐厅"],["make a small flat feel spacious","让小公寓显得宽敞"]]
+  ]
+}

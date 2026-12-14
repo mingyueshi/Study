@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "doll": [["a doll's house","玩偶屋"],["dress up a doll","给娃娃打扮"]],
+    "robot": [["a toy robot","一个玩具机器人"],["build a robot","搭建机器人"]],
+    "puzzle": [["a jigsaw puzzle","一幅拼图"],["solve a puzzle","解开一道谜题"]],
+    "balloon": [["blow up a balloon","吹气球"],["a hot-air balloon","一个热气球"]],
+    "blocks": [["building blocks","积木"],["stack the blocks","把积木摞起来"]],
+    "board game": [["play a board game","玩桌游"],["my favourite board game","我最喜欢的桌游"]],
+    "marble": [["a glass marble","一颗玻璃弹珠"],["play marbles","玩弹珠"]],
+    "swing": [["sit on a swing","坐在秋千上"],["push the swing","推秋千"]],
+    "slide": [["go down the slide","滑滑梯"],["a water slide","一座水滑梯"]],
+    "sandbox": [["play in the sandbox","在沙坑里玩"],["a bucket for the sandbox","一个玩沙用的小桶"]],
+    "hide and seek": [["play hide and seek","玩捉迷藏"],["a game of hide and seek","一场捉迷藏游戏"]],
+    "skipping rope": [["turn the skipping rope","摇跳绳"],["borrow a skipping rope","借一根跳绳"]]
+  },
+  "junior": [
+    ["model","/ˈmɒdəl/","n. 模型","✈️",["a model plane","一架模型飞机"],["make a model of a house","做一座房子模型"]],
+    ["rule","/ruːl/","n. 规则","📜",["follow the rules","遵守规则"],["explain the rules","讲解规则"]],
+    ["piece","/piːs/","n. 块；棋子","🧩",["a missing piece","缺少的一块"],["move a chess piece","移动一枚棋子"]],
+    ["invent","/ɪnˈvent/","v. 发明；创造","💡",["invent a new game","发明一种新游戏"],["invent a character","虚构一个角色"]],
+    ["collect","/kəˈlekt/","v. 收集","🧸",["collect toy cars","收集玩具汽车"],["collect all the pieces","把所有零件收齐"]],
+    ["fair","/feə/","adj. 公平的","⚖️",["a fair game","一场公平的比赛"],["That's not fair!","这不公平！"]]
+  ],
+  "senior": [
+    ["strategy","/ˈstrætədʒi/","n. 策略","♟️",["a winning strategy","获胜策略"],["change your strategy","改变你的策略"]],
+    ["imagination","/ɪˌmædʒɪˈneɪʃən/","n. 想象力","💭",["use your imagination","发挥你的想象力"],["a vivid imagination","丰富的想象力"]],
+    ["creativity","/ˌkriːeɪˈtɪvəti/","n. 创造力","🎨",["encourage creativity","鼓励创新"],["show great creativity","展现出非凡的创造力"]],
+    ["assemble","/əˈsembəl/","v. 组装","🧱",["assemble a model","组装模型"],["easy to assemble","容易组装"]],
+    ["cooperate","/kəʊˈɒpəreɪt/","v. 合作；配合","🤝",["cooperate with teammates","与队友合作"],["cooperate to solve a problem","合作解决问题"]],
+    ["virtual","/ˈvɜːtʃuəl/","adj. 虚拟的","🥽",["a virtual world","一个虚拟世界"],["virtual reality","虚拟现实"]]
+  ]
+}

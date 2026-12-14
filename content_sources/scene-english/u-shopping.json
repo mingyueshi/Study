@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "shopping": [["go shopping with Dad","和爸爸去购物"],["make a shopping list","列购物清单"]],
+    "buy": [["buy a pair of shoes","买一双鞋"],["buy Mum a present","给妈妈买件礼物"]],
+    "pay": [["pay by card","刷卡付款"],["pay for the drinks","付饮料钱"]],
+    "price": [["check the price","查看价格"],["at half price","以半价"]],
+    "cheap": [["a cheap pair of gloves","一双便宜的手套"],["cheap and cheerful","便宜又好用"]],
+    "expensive": [["an expensive watch","一块昂贵的手表"],["too expensive for me","对我来说太贵了"]],
+    "money": [["save money for a bike","攒钱买自行车"],["spend money on books","花钱买书"]],
+    "change": [["keep the change","不用找零"],["change the colour","改变颜色"]],
+    "cashier": [["hand the money to the cashier","把钱交给收银员"],["ask the cashier for a bag","向收银员要个袋子"]],
+    "receipt": [["keep the receipt","留好小票"],["a receipt for the shoes","买鞋的小票"]],
+    "basket": [["pick up a shopping basket","拿起一个购物篮"],["put it in the basket","把它放进篮子里"]],
+    "try on": [["try on this jacket","试穿这件夹克"],["try on a pair of glasses","试戴一副眼镜"]]
+  },
+  "junior": [
+    ["cost","/kɒst/","v. 价钱为；花费","🏷️",["How much does it cost?","这个多少钱？"],["cost less than a pound","不到一英镑"]],
+    ["counter","/ˈkaʊntə/","n. 柜台","🛍️",["the checkout counter","收银台"],["stand behind the counter","站在柜台后面"]],
+    ["sale","/seɪl/","n. 特价销售；出售","🏷️",["a winter sale","冬季促销"],["items for sale","待售物品"]],
+    ["customer","/ˈkʌstəmə/","n. 顾客","🛒",["serve a customer","接待一位顾客"],["a regular customer","一位老顾客"]],
+    ["cash","/kæʃ/","n. 现金","💵",["pay in cash","用现金付款"],["carry some cash","带点现金"]],
+    ["offer","/ˈɒfə/","n. 优惠；提议","🎁",["a special offer","特别优惠"],["an offer that ends today","今天截止的优惠"]]
+  ],
+  "senior": [
+    ["discount","/ˈdɪskaʊnt/","n. 折扣","🏷️",["get a student discount","享受学生折扣"],["a discount on winter coats","冬季外套的折扣"]],
+    ["refund","/ˈriːfʌnd/","n. 退款","💸",["ask for a full refund","要求全额退款"],["a refund for a faulty toy","因玩具有问题而得到的退款"]],
+    ["exchange","/ɪksˈtʃeɪndʒ/","v. 更换；兑换","🔄",["exchange a shirt for a smaller one","把衬衫换成小一号的"],["exchange money","兑换货币"]],
+    ["budget","/ˈbʌdʒɪt/","n. 预算","🧮",["set a shopping budget","制订购物预算"],["stay within the budget","不超出预算"]],
+    ["purchase","/ˈpɜːtʃəs/","n. 购买；购买的物品","🛒",["proof of purchase","购物凭证"],["an online purchase","一次网购"]],
+    ["afford","/əˈfɔːd/","v. 买得起；负担得起","👛",["afford a new computer","买得起新电脑"],["more than I can afford","超出我的承受能力"]]
+  ]
+}

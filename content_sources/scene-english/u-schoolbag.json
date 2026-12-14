@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "schoolbag": [["pack my schoolbag","整理好我的书包"],["carry a schoolbag on my back","背着书包"]],
+    "school": [["walk to school","步行去上学"],["after school","放学后"]],
+    "maths book": [["open your maths book","打开你的数学书"],["a problem in my maths book","我的数学书里的一道题"]],
+    "English book": [["read an English book","读一本英文书"],["a story in our English book","我们英语书里的一个故事"]],
+    "Chinese book": [["read a poem from the Chinese book","读语文书上的一首诗"],["put a cover on my Chinese book","给我的语文书包书皮"]],
+    "storybook": [["a bedtime storybook","一本睡前故事书"],["pick a storybook for tonight","挑一本今晚读的故事书"]],
+    "notebook": [["take out your notebook","拿出你的笔记本"],["write it in your notebook","把它记在笔记本上"]],
+    "pencil box": [["close your pencil box","合上你的铅笔盒"],["a metal pencil box","一个金属铅笔盒"]],
+    "crayon": [["a box of crayons","一盒蜡笔"],["colour the sun with a red crayon","用红蜡笔给太阳涂色"]],
+    "candy": [["a piece of candy","一颗糖"],["a bag of fruit candy","一袋水果糖"]],
+    "toy": [["a toy train","一列玩具火车"],["put your toys away","把你的玩具收好"]],
+    "key": [["the key to the front door","前门的钥匙"],["a bunch of keys","一串钥匙"]]
+  },
+  "junior": [
+    ["pen","/pen/","n. 钢笔；笔","🖊️",["a blue pen","一支蓝色的笔"],["put the cap back on the pen","盖好笔帽"]],
+    ["paper","/ˈpeɪpə/","n. 纸","📄",["a sheet of paper","一张纸"],["fold the paper in half","把纸对折"]],
+    ["glue","/ɡluː/","n. 胶水","📎",["a bottle of glue","一瓶胶水"],["let the glue dry","等胶水干透"]],
+    ["scissors","/ˈsɪzəz/","n. 剪刀","✂️",["a pair of scissors","一把剪刀"],["cut out a star with scissors","用剪刀剪出一颗星星"]],
+    ["dictionary","/ˈdɪkʃənəri/","n. 词典","📖",["look up a word in a dictionary","在词典里查单词"],["an online dictionary","一本在线词典"]],
+    ["folder","/ˈfəʊldə/","n. 文件夹","📁",["keep worksheets in a folder","把练习单放在文件夹里"],["label each folder","给每个文件夹贴标签"]]
+  ],
+  "senior": [
+    ["stationery","/ˈsteɪʃənəri/","n. 文具","✏️",["a stationery shop","一家文具店"],["stock up on stationery","备足文具"]],
+    ["compartment","/kəmˈpɑːtmənt/","n. 分隔层；隔间","🎒",["the main compartment of a bag","书包的主袋"],["a separate compartment for shoes","单独放鞋的隔层"]],
+    ["calculator","/ˈkælkjəleɪtə/","n. 计算器","🧮",["check the total on a calculator","用计算器核对总数"],["a scientific calculator","一台科学计算器"]],
+    ["highlighter","/ˈhaɪlaɪtə/","n. 荧光笔","🖍️",["mark key words with a highlighter","用荧光笔标出关键词"],["a set of highlighters","一套荧光笔"]],
+    ["organise","/ˈɔːɡənaɪz/","v. 整理；安排","🗂️",["organise notes by topic","按主题整理笔记"],["organise a book swap","组织一次换书活动"]],
+    ["essential","/ɪˈsenʃəl/","adj. 必不可少的","⭐",["essential school supplies","必备学习用品"],["essential for fieldwork","野外考察必不可少的"]]
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "milk": [["a carton of milk","一盒牛奶"],["pour milk over cereal","把牛奶倒在麦片上"]],
+    "juice": [["freshly squeezed orange juice","鲜榨橙汁"],["a carton of grape juice","一盒葡萄汁"]],
+    "water": [["fill a bottle with water","把瓶子装满水"],["a sip of water","一小口水"]],
+    "bread": [["a slice of bread","一片面包"],["spread butter on bread","把黄油抹在面包上"]],
+    "sandwich": [["a cheese sandwich","奶酪三明治"],["cut a sandwich in half","把三明治切成两半"]],
+    "hamburger": [["a hamburger with onions","加洋葱的汉堡包"],["order a hamburger","点一个汉堡包"]],
+    "pizza": [["share a pizza","分着吃一个比萨饼"],["a slice of cold pizza","一块凉比萨"]],
+    "ice cream": [["a scoop of ice cream","一球冰淇淋"],["chocolate ice cream","巧克力冰淇淋"]],
+    "cookie": [["a chocolate chip cookie","一块巧克力豆曲奇"],["fill the cookie jar","把曲奇罐装满"]],
+    "chocolate": [["a bar of chocolate","一板巧克力"],["melt the chocolate","把巧克力融化"]],
+    "yogurt": [["a pot of yogurt","一小杯酸奶"],["mix fruit with yogurt","把水果和酸奶拌在一起"]],
+    "popcorn": [["a bag of popcorn","一袋爆米花"],["make popcorn at home","在家做爆米花"]]
+  },
+  "junior": [
+    ["packet","/ˈpækɪt/","n. 小包；小袋","📦",["a packet of crisps","一包薯片"],["open the packet","撕开包装袋"]],
+    ["butter","/ˈbʌtə/","n. 黄油","🧈",["toast with butter","抹了黄油的烤面包"],["a little melted butter","少许融化的黄油"]],
+    ["biscuit","/ˈbɪskɪt/","n. 饼干","🍪",["a tin of biscuits","一盒饼干"],["dip a biscuit in milk","把饼干蘸进牛奶里"]],
+    ["snack","/snæk/","n. 零食；点心","🍿",["an after-school snack","放学后吃的点心"],["pack a snack for the journey","带点路上吃的零食"]],
+    ["sweet","/swiːt/","adj. 甜的","🍬",["a sweet drink","一杯甜饮料"],["too sweet for me","对我来说太甜了"]],
+    ["dessert","/dɪˈzɜːt/","n. 餐后甜点","🍮",["have fruit for dessert","饭后吃水果当甜点"],["share a dessert","分着吃一份甜点"]]
+  ],
+  "senior": [
+    ["wrapper","/ˈræpə/","n. 包装纸","🍫",["a chocolate wrapper","一张巧克力包装纸"],["tear off the wrapper","撕掉包装纸"]],
+    ["additive","/ˈædətɪv/","n. 添加剂","🧂",["a food additive","食品添加剂"],["drinks without artificial additives","不含人工添加剂的饮料"]],
+    ["flavour","/ˈfleɪvə/","n. 味道；口味","😋",["a rich chocolate flavour","浓郁的巧克力味"],["choose your favourite flavour","选你最喜欢的口味"]],
+    ["artificial","/ˌɑːtɪˈfɪʃəl/","adj. 人工的；人造的","🧪",["artificial colours","人工色素"],["an artificial sweetener","一种人造甜味剂"]],
+    ["packaging","/ˈpækɪdʒɪŋ/","n. 包装材料；包装","📦",["recyclable packaging","可回收包装"],["reduce plastic packaging","减少塑料包装"]],
+    ["consume","/kənˈsjuːm/","v. 吃；喝；消耗","🍽️",["consume less sugar","少吃糖"],["the amount of juice we consume","我们喝掉的果汁量"]]
+  ]
+}

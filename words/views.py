@@ -10,6 +10,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 from . import services
 from .directory import scene_directory, textbook_entries
+from .scene_materials import add_scene_materials
 
 MAX_BODY = 2000
 
@@ -19,6 +20,7 @@ MAX_BODY = 2000
 @require_GET
 def page(request):
     state = services.state_payload(services.owner_filter(request))
+    add_scene_materials(state)
     books = textbook_entries()
     state['textbook_words'] = list(books.values())
     return render(request, 'words/play.html', {'state': state, 'topics': scene_directory(state, books)})

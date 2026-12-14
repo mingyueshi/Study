@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "flower": [["a bunch of flowers","一束花"],["put the flowers in a vase","把花插进花瓶里"]],
+    "tree": [["climb a tree","爬树"],["sit under a tree","坐在树下"]],
+    "grass": [["cut the grass","修剪草坪"],["wet grass after the rain","雨后湿漉漉的草"]],
+    "leaf": [["a maple leaf","一片枫叶"],["the back of a leaf","叶子的背面"]],
+    "rose": [["a red rose","一朵红玫瑰"],["a rose garden","一座玫瑰园"]],
+    "sunflower": [["sunflower seeds","葵花籽"],["grow a tall sunflower","种一棵高高的向日葵"]],
+    "tulip": [["a row of tulips","一排郁金香"],["plant tulip bulbs","种下郁金香种球"]],
+    "seed": [["plant a seed","种下一粒种子"],["a bag of grass seed","一袋草籽"]],
+    "soil": [["dry soil","干燥的土壤"],["dig a hole in the soil","在土里挖个坑"]],
+    "plant": [["a plant by the window","窗边的一盆植物"],["plant a cherry tree","种一棵樱桃树"]],
+    "branch": [["a bird on a branch","树枝上的一只鸟"],["a broken branch","一根折断的树枝"]],
+    "bamboo": [["a bamboo basket","一个竹篮"],["a forest of bamboo","一片竹林"]]
+  },
+  "junior": [
+    ["root","/ruːt/","n. 根；根部","🌱",["tree roots","树根"],["put down roots","扎根"]],
+    ["stem","/stem/","n. 茎；梗","🌿",["a long green stem","一根长长的绿茎"],["cut the stems at an angle","斜着剪花茎"]],
+    ["grow","/ɡrəʊ/","v. 生长；种植","🌱",["grow beans in a pot","在花盆里种豆子"],["grow towards the light","向着光生长"]],
+    ["pot","/pɒt/","n. 花盆","🪴",["a clay pot","一个陶土花盆"],["move the plant to a bigger pot","把植物移到大一点的盆里"]],
+    ["sunlight","/ˈsʌnlaɪt/","n. 阳光","🌞",["direct sunlight","直射的阳光"],["need more sunlight","需要更多阳光"]],
+    ["bud","/bʌd/","n. 芽；花蕾","🌷",["a tiny flower bud","一颗小花苞"],["new buds on the branches","枝头的新芽"]]
+  ],
+  "senior": [
+    ["adapt","/əˈdæpt/","v. 适应","🌵",["adapt to dry conditions","适应干旱的环境"],["plants that adapt quickly","适应能力强的植物"]],
+    ["nutrient","/ˈnjuːtriənt/","n. 养分；营养物质","💧",["nutrients in the soil","土壤中的养分"],["a lack of nutrients","养分不足"]],
+    ["bloom","/bluːm/","v. 开花","🌸",["begin to bloom","开始开花"],["flowers that bloom at night","夜间开放的花"]],
+    ["moisture","/ˈmɔɪstʃə/","n. 水分；湿气","💦",["moisture in the soil","土壤中的水分"],["help plants retain moisture","帮助植物保持水分"]],
+    ["growth","/ɡrəʊθ/","n. 生长；发育","🌲",["a period of rapid growth","快速生长期"],["record the growth of a bean plant","记录豆苗的生长"]],
+    ["mineral","/ˈmɪnərəl/","n. 矿物质","🪨",["water and minerals","水分和矿物质"],["soil rich in minerals","富含矿物质的土壤"]]
+  ]
+}

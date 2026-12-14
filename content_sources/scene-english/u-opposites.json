@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "big": [["a big surprise","一个大惊喜"],["too big for me","对我来说太大了"]],
+    "small": [["a small village","一个小村庄"],["cut into small pieces","切成小块"]],
+    "young": [["a young child","一个年幼的孩子"],["too young to drive","年龄太小，不能开车"]],
+    "old": [["an old man","一位老人"],["an old pair of shoes","一双旧鞋"]],
+    "new": [["a new neighbour","一位新邻居"],["learn something new","学点新东西"]],
+    "fast": [["a fast train","一列快车"],["How fast can you swim?","你游得有多快？"]],
+    "slow": [["a slow walk","慢悠悠的散步"],["a slow start","缓慢的开端"]],
+    "high": [["a high wall","一堵高墙"],["a high score","高分"]],
+    "low": [["a low table","一张矮桌子"],["a low voice","低沉的声音"]],
+    "far": [["far from home","离家很远"],["How far is it?","有多远？"]],
+    "heavy": [["a heavy box","一个很重的箱子"],["heavy traffic","拥堵的交通"]],
+    "early": [["have an early breakfast","早早吃完早餐"],["arrive early","提前到达"]]
+  },
+  "junior": [
+    ["wide","/waɪd/","adj. 宽的；广泛的","↔️",["a wide street","一条宽阔的街道"],["three metres wide","三米宽"]],
+    ["narrow","/ˈnærəʊ/","adj. 狭窄的；有限的","🪡",["a narrow bridge","一座窄桥"],["a narrow gap","一道窄缝"]],
+    ["empty","/ˈempti/","adj. 空的；无人的","🪹",["an empty bottle","一个空瓶子"],["an empty classroom","一间没人的教室"]],
+    ["full","/fʊl/","adj. 满的；饱的","🈵",["a full glass of water","满满一杯水"],["I'm full now.","我现在吃饱了。"]],
+    ["soft","/sɒft/","adj. 柔软的；轻柔的","🧸",["a soft pillow","一个柔软的枕头"],["soft music","轻柔的音乐"]],
+    ["hard","/hɑːd/","adj. 坚硬的；困难的","🪨",["a hard surface","坚硬的表面"],["a hard question","一道难题"]]
+  ],
+  "senior": [
+    ["increase","/ɪnˈkriːs/","v. 增加；提高","📈",["increase the speed","提高速度"],["increase by ten percent","增加百分之十"]],
+    ["decrease","/dɪˈkriːs/","v. 减少；降低","📉",["decrease the volume","调低音量"],["decrease in size","体积缩小"]],
+    ["positive","/ˈpɒzətɪv/","adj. 积极的；正的","➕",["a positive attitude","积极的态度"],["a positive number","正数"]],
+    ["negative","/ˈneɡətɪv/","adj. 消极的；负的","➖",["a negative effect","负面影响"],["a negative number","负数"]],
+    ["temporary","/ˈtemprəri/","adj. 暂时的；临时的","⏱️",["a temporary job","一份临时工作"],["a temporary solution","权宜之计"]],
+    ["permanent","/ˈpɜːmənənt/","adj. 永久的；长期的","♾️",["a permanent home","固定的家"],["a permanent change","永久性的改变"]]
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "primary": {
+    "red": [["a red apple","一个红苹果"],["turn red in autumn","秋天变红"]],
+    "blue": [["a clear blue sky","晴朗的蓝天"],["a pair of blue jeans","一条蓝色牛仔裤"]],
+    "yellow": [["a bright yellow raincoat","一件亮黄色的雨衣"],["yellow leaves","黄叶"]],
+    "green": [["a green light","绿灯"],["green tea","绿茶"]],
+    "black": [["a black cat","一只黑猫"],["write in black ink","用黑色墨水写字"]],
+    "white": [["a white shirt","一件白衬衫"],["as white as snow","像雪一样白"]],
+    "brown": [["brown eyes","棕色的眼睛"],["a brown paper bag","一个牛皮纸袋"]],
+    "orange": [["peel an orange","剥橙子"],["an orange hat","一顶橙色的帽子"]],
+    "pink": [["pink flowers","粉红色的花朵"],["a pale pink dress","一条浅粉色的连衣裙"]],
+    "purple": [["a bunch of purple grapes","一串紫葡萄"],["a dark purple scarf","一条深紫色的围巾"]],
+    "colour": [["my favourite colour","我最喜欢的颜色"],["change colour","改变颜色"]]
+  },
+  "junior": [
+    ["grey","/ɡreɪ/","adj. 灰色的","🩶",["grey hair","花白的头发"],["a grey sky","灰蒙蒙的天空"]],
+    ["golden","/ˈɡəʊldən/","adj. 金黄色的","🏅",["golden sunlight","金色的阳光"],["a golden beach","金黄色的沙滩"]],
+    ["silver","/ˈsɪlvə/","adj. 银色的","🥈",["a silver car","一辆银色的汽车"],["silver stars on a dress","裙子上的银色星星"]],
+    ["bright","/braɪt/","adj. 鲜艳的；明亮的","🌟",["bright colours","鲜艳的颜色"],["a bright room","明亮的房间"]],
+    ["pale","/peɪl/","adj. 浅色的；苍白的","🕊️",["pale blue walls","浅蓝色的墙壁"],["look pale","看上去脸色苍白"]],
+    ["mix","/mɪks/","v. 混合；调和","🎨",["mix red and yellow","把红色和黄色混合"],["mix paint with water","用水调颜料"]]
+  ],
+  "senior": [
+    ["shade","/ʃeɪd/","n. 色调；深浅不同的颜色","🟦",["a darker shade of blue","一种更深的蓝色"],["different shades of green","深浅不同的绿色"]],
+    ["contrast","/ˈkɒntrɑːst/","n. 对比；反差","🌓",["a sharp contrast between light and dark","鲜明的明暗对比"],["increase the colour contrast","增强色彩对比"]],
+    ["vivid","/ˈvɪvɪd/","adj. 鲜艳的；生动的","🌺",["vivid red petals","鲜红的花瓣"],["a vivid description","生动的描述"]],
+    ["fade","/feɪd/","v. 褪色；逐渐消失","🍂",["fade in the sun","在阳光下褪色"],["fade into the distance","渐渐消失在远处"]],
+    ["transparent","/trænsˈpærənt/","adj. 透明的","🪟",["a transparent glass bowl","一个透明的玻璃碗"],["a transparent layer of paint","一层透明的颜料"]],
+    ["spectrum","/ˈspektrəm/","n. 光谱；范围","🌈",["the visible spectrum","可见光谱"],["a broad spectrum of colours","多种多样的颜色"]]
+  ]
+}

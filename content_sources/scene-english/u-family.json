@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "family": [["a family photo","一张全家福"],["spend time with my family","和家人共度时光"]],
+    "father": [["my father's bike","我爸爸的自行车"],["go fishing with my father","和爸爸一起去钓鱼"]],
+    "mother": [["a present for my mother","送给我妈妈的礼物"],["help my mother cook","帮妈妈做饭"]],
+    "parents": [["both my parents","我父母俩"],["ask your parents first","先问问你的父母"]],
+    "uncle": [["visit my uncle","去看望舅舅"],["my uncle's farm","我叔叔的农场"]],
+    "aunt": [["stay with my aunt","住在姑姑家"],["a letter from my aunt","姨妈寄来的一封信"]],
+    "brother": [["my big brother","我的哥哥"],["share a room with my brother","和弟弟合住一间房"]],
+    "sister": [["my little sister","我的妹妹"],["take turns with my sister","和姐姐轮流来"]],
+    "baby brother": [["hold my baby brother","抱抱我的小弟弟"],["a toy for my baby brother","给小弟弟的玩具"]],
+    "grandpa": [["go for a walk with Grandpa","和爷爷去散步"],["Grandpa's old photos","外公的老照片"]],
+    "grandma": [["call Grandma on Sunday","星期天给奶奶打电话"],["bake a cake with Grandma","和外婆一起烤蛋糕"]],
+    "cousin": [["my older cousin","比我年长的表亲"],["play with my cousins","和我的堂兄弟姐妹一起玩"]]
+  },
+  "junior": [
+    ["relative","/ˈrelətɪv/","n. 亲戚","👪",["a close relative","一位近亲"],["visit relatives during the holidays","假期里走亲戚"]],
+    ["nephew","/ˈnefjuː/","n. 侄子；外甥","👦",["my youngest nephew","我最小的侄子"],["teach my nephew to swim","教外甥游泳"]],
+    ["niece","/niːs/","n. 侄女；外甥女","👧",["my niece's birthday","我侄女的生日"],["read to my niece","读书给外甥女听"]],
+    ["twins","/twɪnz/","n. 双胞胎","👯",["a pair of twins","一对双胞胎"],["tell the twins apart","分辨出这对双胞胎"]],
+    ["elder","/ˈeldə/","adj. 年长的","👵",["my elder sister","我的姐姐"],["the elder of the two brothers","兄弟俩中的哥哥"]],
+    ["married","/ˈmærid/","adj. 已婚的","💍",["a married couple","一对夫妻"],["get married in June","在六月结婚"]]
+  ],
+  "senior": [
+    ["generation","/ˌdʒenəˈreɪʃən/","n. 一代人","👪",["three generations under one roof","三代人住在一起"],["pass stories on to the next generation","把故事传给下一代"]],
+    ["ancestor","/ˈænsestə/","n. 祖先","🌳",["trace our ancestors","追溯我们的祖先"],["a common ancestor","一位共同的祖先"]],
+    ["reunion","/ˌriːˈjuːniən/","n. 团聚；重聚","🥮",["a family reunion","一次家庭团聚"],["plan a school reunion","筹办一次校友聚会"]],
+    ["resemble","/rɪˈzembəl/","v. 像；与……相似","🪞",["resemble your father","长得像你的父亲"],["closely resemble each other","彼此非常相像"]],
+    ["upbringing","/ˈʌpˌbrɪŋɪŋ/","n. 家庭教育；成长经历","🌱",["a strict upbringing","严格的家教"],["talk about your upbringing","谈谈你的成长经历"]],
+    ["independent","/ˌɪndɪˈpendənt/","adj. 独立的；自主的","🦅",["become more independent","变得更加独立"],["make independent decisions","独立作决定"]]
+  ]
+}

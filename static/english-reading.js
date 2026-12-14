@@ -105,7 +105,8 @@
   // 大字、侧栏折叠或恢复书签时工具条会换行，为词卡深链接留出实际高度。
   function measure() {
     const height = getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0;
-    root.style.setProperty('--ef-offset', (height + 20) + 'px');
+    // 场景学段栏和词卡是同级元素，跳转时共同避开吸顶工具条。
+    root.parentElement.style.setProperty('--ef-offset', (height + 20) + 'px');
   }
   measure();
   if (window.ResizeObserver) new ResizeObserver(measure).observe(bar);

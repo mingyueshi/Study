@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "onion": [["chop an onion","切碎一个洋葱"],["onion rings","洋葱圈"]],
+    "garlic": [["a clove of garlic","一瓣大蒜"],["garlic bread","蒜香面包"]],
+    "mushroom": [["mushroom soup","蘑菇汤"],["slice the mushrooms","把蘑菇切片"]],
+    "lettuce": [["a head of lettuce","一棵生菜"],["wash the lettuce","洗生菜"]],
+    "spinach": [["fresh spinach","新鲜菠菜"],["spinach leaves","菠菜叶"]],
+    "broccoli": [["a head of broccoli","一棵西兰花"],["steam the broccoli","蒸西兰花"]],
+    "celery": [["a stick of celery","一根芹菜"],["celery juice","芹菜汁"]],
+    "pea": [["green peas","青豌豆"],["pea soup","豌豆汤"]],
+    "bean": [["grow beans","种豆子"],["bean sprouts","豆芽"]],
+    "pepper": [["a red pepper","一个红甜椒"],["salt and pepper","盐和胡椒粉"]],
+    "eggplant": [["grilled eggplant","烤茄子"],["cut the eggplant into cubes","把茄子切成小块"]],
+    "radish": [["a bunch of radishes","一把小萝卜"],["radish salad","凉拌萝卜"]]
+  },
+  "junior": [
+    ["salad","/ˈsæləd/","n. 沙拉","🥗",["make a salad","做沙拉"],["salad dressing","沙拉酱"]],
+    ["fresh","/freʃ/","adj. 新鲜的","🌱",["fresh from the garden","刚从菜园摘的"],["keep food fresh","让食物保鲜"]],
+    ["cut","/kʌt/","v. 切；割","✂️",["cut the onion in half","把洋葱切成两半"],["cut into thin strips","切成细条"]],
+    ["boil","/bɔɪl/","v. 煮沸；水煮","🫕",["boil some water","烧些开水"],["boil the carrots","用水煮胡萝卜"]],
+    ["fry","/fraɪ/","v. 煎；炒","🍳",["fry an egg","煎一个鸡蛋"],["fry the onions gently","用小火炒洋葱"]],
+    ["serve","/sɜːv/","v. 端上；供应","🍽️",["serve dinner","端上晚饭"],["serve with rice","配米饭上桌"]]
+  ],
+  "senior": [
+    ["organic","/ɔːˈɡænɪk/","adj. 有机的","🌿",["organic farming","有机农业"],["organic produce","有机农产品"]],
+    ["protein","/ˈprəʊtiːn/","n. 蛋白质","🫘",["plant protein","植物蛋白"],["a source of protein","蛋白质的来源"]],
+    ["limit","/ˈlɪmɪt/","v. 限制","🚧",["limit food waste","减少食物浪费"],["limit the amount of salt","限制盐的用量"]],
+    ["contain","/kənˈteɪn/","v. 含有；容纳","📦",["contain vitamins","含有维生素"],["contain no added sugar","不含添加糖"]],
+    ["supply","/səˈplaɪ/","n. 供应；供给","🛒",["the food supply","食品供应"],["in short supply","供应不足"]],
+    ["sustainable","/səˈsteɪnəbəl/","adj. 可持续的","♻️",["sustainable farming","可持续农业"],["sustainable development","可持续发展"]]
+  ]
+}

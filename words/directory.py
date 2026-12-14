@@ -1,6 +1,7 @@
 """场景目录只编排入口，词卡及学习身份仍由场景和教材各自维护。"""
 from django.urls import reverse
 
+from catalog.english_word_links import english_word_expressions
 from catalog.models import published_items
 from lexicon.chinese import LessonResolver
 
@@ -35,10 +36,12 @@ def textbook_entries():
         selection = getattr(item, 'word_selection', {})
         if not selection.get('available'):
             continue
+        expressions = english_word_expressions(item)
         entries[item.source_key] = {
             'id': f'book-{item.pk}', 'en': selection['headword'], 'zh': selection['definition'],
             'ipa': (selection.get('pronunciation') or {}).get('value', ''),
             'chinese_example': selection.get('chinese_example', ''),
+            'phrases': expressions['phrases'] if expressions else [],
             'emoji': item.source_payload.get('emoji', ''), 'segments': item.source_payload.get('parts', []),
             'memo': item.source_payload.get('memo', ''), 'textbook_url': reverse('item', args=[item.pk]),
         }

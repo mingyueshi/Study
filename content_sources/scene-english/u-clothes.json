@@ -1,0 +1,37 @@
+{
+  "primary": {
+    "hat": [["a straw hat","一顶草帽"],["hold on to your hat","扶住帽子"]],
+    "cap": [["wear a baseball cap","戴棒球帽"],["put your cap on backwards","把鸭舌帽反过来戴"]],
+    "coat": [["hang up your coat","挂好外套"],["a coat with big pockets","一件有大口袋的大衣"]],
+    "shirt": [["button up your shirt","扣好衬衫扣子"],["a striped shirt","一件条纹衬衫"]],
+    "T-shirt": [["a plain white T-shirt","一件纯白色T恤"],["print a picture on a T-shirt","把图案印在T恤上"]],
+    "dress": [["a dress with flowers on it","一条有花朵图案的连衣裙"],["wear a dress to the party","穿连衣裙去参加聚会"]],
+    "skirt": [["a short skirt","一条短裙"],["a skirt with pockets","一条带口袋的裙子"]],
+    "pants": [["a pair of black pants","一条黑色长裤"],["roll up your pants","把裤腿卷起来"]],
+    "shorts": [["wear shorts in summer","夏天穿短裤"],["a pair of football shorts","一条足球短裤"]],
+    "sweater": [["knit a sweater","织毛衣"],["a soft wool sweater","一件柔软的羊毛衫"]],
+    "jacket": [["zip up your jacket","拉上夹克的拉链"],["a jacket with a hood","一件连帽夹克"]],
+    "scarf": [["wrap a scarf around your neck","在脖子上围一条围巾"],["a long red scarf","一条红色长围巾"]],
+    "gloves": [["put on your gloves","戴上手套"],["a pair of gardening gloves","一双园艺手套"]],
+    "socks": [["a pair of clean socks","一双干净的袜子"],["wear odd socks","穿两只不成对的袜子"]],
+    "boots": [["pull on your boots","穿上靴子"],["a pair of muddy boots","一双沾满泥的靴子"]],
+    "raincoat": [["pack a raincoat","带上雨衣"],["a raincoat with a hood","一件连帽雨衣"]],
+    "uniform": [["wear a school uniform","穿校服"],["a pilot in uniform","一位身穿制服的飞行员"]]
+  },
+  "junior": [
+    ["pocket","/ˈpɒkɪt/","n. 衣袋","👖",["a pocket in my jacket","夹克上的一个口袋"],["keep a key in your pocket","把钥匙放在口袋里"]],
+    ["button","/ˈbʌtn/","n. 纽扣","🔘",["sew on a button","钉上纽扣"],["undo the top button","解开最上面一颗扣子"]],
+    ["sleeve","/sliːv/","n. 袖子","👕",["roll up your sleeves","卷起袖子"],["a stain on my sleeve","我袖子上的一块污渍"]],
+    ["size","/saɪz/","n. 尺码","📏",["try a smaller size","试试小一号的"],["What size do you wear?","你穿多大码？"]],
+    ["fit","/fɪt/","v. 合身；合脚","👗",["These jeans fit well.","这条牛仔裤很合身。"],["Do the shoes still fit?","这双鞋还合脚吗？"]],
+    ["match","/mætʃ/","v. 与……相配","🧦",["a tie to match the shirt","和衬衫相配的领带"],["These socks don't match.","这两只袜子不成对。"]]
+  ],
+  "senior": [
+    ["fabric","/ˈfæbrɪk/","n. 面料","🧵",["choose fabric for a dress","挑选连衣裙面料"],["a sample of the fabric","一块面料小样"]],
+    ["pattern","/ˈpætn/","n. 图案；纸样","🟪",["a pattern of blue stars","蓝色星星图案"],["follow a sewing pattern","照着裁剪纸样做"]],
+    ["casual","/ˈkæʒuəl/","adj. 休闲的；随意的","👕",["casual clothes for the weekend","周末穿的休闲服"],["a more casual look","更休闲的装扮"]],
+    ["formal","/ˈfɔːml/","adj. 正式的","👔",["formal dress for a concert","音乐会穿的正装"],["a formal occasion","正式场合"]],
+    ["alter","/ˈɔːltə/","v. 修改衣服的尺寸或款式","🪡",["alter a pair of trousers","改一条长裤"],["alter the length of a skirt","修改裙长"]],
+    ["waterproof","/ˈwɔːtəpruːf/","adj. 防水的","🌧️",["a waterproof jacket","防水夹克"],["check that the seams are waterproof","检查接缝是否防水"]]
+  ]
+}

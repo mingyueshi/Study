@@ -5,7 +5,7 @@ from django.test import SimpleTestCase, TestCase
 
 from .families import SOURCE, load_spelling_root, validate as validate_families
 from .models import ScenarioWord
-from .tree import MAX_DEPTH, find_branch, find_path, load_tree, validate
+from .tree import MAX_DEPTH, find_branch, find_path, iter_words, load_tree, validate
 
 REAL_SCENARIOS = True  # 树数据与场景词库共同演进；页面测试直接用真实树数据。
 
@@ -142,11 +142,15 @@ class TreePageTests(TestCase):
         from words.services import state_payload
 
         state = state_payload({"guest_key": "tree-test"})
-        candidate = next((w for w in state["words"] if w["ipa"] and w["zh"]), None)
-        if candidate is None:
+        if not state["words"]:
             self.skipTest("场景词库为空")
-        response = self.client.get(f"/words/tree/?word={candidate['en']}")
+        # 词义树只收录部分场景词，不能假定第一张词卡也在树上。
+        tree_words = {w["en"] for w in iter_words(load_tree()["roots"])}
+        candidate = next((w for w in state["words"] if w["ipa"] and w["zh"] and w["en"] in tree_words), None)
+        self.assertIsNotNone(candidate, "词义树应有可从场景词库读取的词卡")
+        response = self.client.get("/words/tree/", {"word": candidate["en"]})
         self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context["selected_word"]["en"], candidate["en"])
         self.assertContains(response, "去场景页学会它")
         self.assertContains(response, f"word={candidate['en']}")
 

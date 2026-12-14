@@ -1,0 +1,30 @@
+{
+  "primary": {
+    "library": [["borrow books from the library","从图书馆借书"],["a library card","一张借书证"]],
+    "playground": [["run around the playground","绕着操场跑"],["meet in the playground","在操场见面"]],
+    "garden": [["a school garden","校园里的花园"],["grow vegetables in the garden","在花园里种菜"]],
+    "teachers' office": [["go to the teachers' office","去教师办公室"],["outside the teachers' office","在教师办公室外面"]],
+    "art room": [["paint in the art room","在美术教室里画画"],["the art room next door","隔壁的美术教室"]],
+    "music room": [["practise in the music room","在音乐教室里练习"],["the piano in our music room","我们音乐教室里的钢琴"]],
+    "computer room": [["use the computer room","使用计算机房"],["the rules for the computer room","计算机房的使用规定"]],
+    "gym": [["play basketball in the gym","在体育馆里打篮球"],["walk past the gym","走过体育馆"]],
+    "canteen": [["have lunch in the canteen","在食堂吃午饭"],["the school canteen menu","学校食堂的菜单"]],
+    "first floor": [["on the first floor","在一楼（美式说法）"],["take the lift to the first floor","乘电梯到二楼（英式说法）"]]
+  },
+  "junior": [
+    ["hall","/hɔːl/","n. 礼堂；大厅","🏫",["the school hall","学校礼堂"],["wait in the entrance hall","在门厅等候"]],
+    ["gate","/ɡeɪt/","n. 大门","🚪",["at the school gate","在校门口"],["close the main gate","关上正门"]],
+    ["lab","/læb/","n. 实验室","🔬",["a science lab","科学实验室"],["work in pairs in the lab","在实验室里两人一组合作"]],
+    ["club","/klʌb/","n. 社团；俱乐部","🤝",["join the chess club","加入国际象棋社"],["start a reading club","创办读书社"]],
+    ["office","/ˈɒfɪs/","n. 办公室","🏢",["the head teacher's office","校长办公室"],["leave a message at the office","在办公室留言"]],
+    ["corridor","/ˈkɒrɪdɔː/","n. 走廊","🚶",["at the end of the corridor","在走廊尽头"],["walk along the corridor","沿着走廊走"]]
+  ],
+  "senior": [
+    ["campus","/ˈkæmpəs/","n. 校园","🏫",["a tour of the campus","校园参观活动"],["live on campus","住在校内"]],
+    ["facility","/fəˈsɪləti/","n. 设施；场所","🏟️",["a new sports facility","一座新体育设施"],["a research facility","一个研究场所"]],
+    ["auditorium","/ˌɔːdɪˈtɔːriəm/","n. 礼堂；观众厅","🎭",["the school auditorium","学校大礼堂"],["an auditorium with five hundred seats","一座有五百个座位的礼堂"]],
+    ["assembly","/əˈsembli/","n. 集会；早会","👥",["attend morning assembly","参加早会"],["speak at a school assembly","在全校集会上发言"]],
+    ["accessible","/əkˈsesəbəl/","adj. 可进入的；可使用的","♿",["accessible to wheelchair users","方便轮椅使用者通行"],["make the library more accessible","让更多人能方便地使用图书馆"]],
+    ["reception","/rɪˈsepʃən/","n. 接待处；接待","🛎️",["sign in at reception","在接待处登记"],["the reception desk","接待台"]]
+  ]
+}

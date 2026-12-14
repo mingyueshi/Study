@@ -1,0 +1,33 @@
+{
+  "primary": {
+    "happy": [["a happy smile","开心的笑容"],["I'm happy to see you.","见到你我很高兴。"]],
+    "sad": [["a sad song","一首伤感的歌"],["feel sad about leaving","因为要离开而难过"]],
+    "angry": [["get angry with a friend","生朋友的气"],["an angry face","一张生气的脸"]],
+    "tired": [["feel tired after school","放学后觉得累"],["too tired to play","累得玩不动"]],
+    "hungry": [["a hungry puppy","一只肚子饿的小狗"],["I'm getting hungry.","我开始饿了。"]],
+    "thirsty": [["feel thirsty after a run","跑完步觉得口渴"],["Are you still thirsty?","你还渴吗？"]],
+    "scared": [["scared of spiders","怕蜘蛛"],["too scared to speak","吓得说不出话"]],
+    "excited": [["excited about the school trip","为学校组织的旅行感到兴奋"],["too excited to sit still","兴奋得坐不住"]],
+    "worried": [["worried about my dog","担心我的小狗"],["You look worried.","你看起来很担心。"]],
+    "smile": [["smile at each other","相视一笑"],["a big smile","灿烂的笑容"]],
+    "laugh": [["laugh out loud","大声笑出来"],["make everyone laugh","逗得大家哈哈大笑"]],
+    "cry": [["start to cry","哭起来"],["cry for help","大声呼救"]],
+    "proud": [["proud of my little sister","为妹妹感到骄傲"],["a proud moment","值得自豪的时刻"]]
+  },
+  "junior": [
+    ["nervous","/ˈnɜːvəs/","adj. 紧张的","😬",["nervous about the exam","为考试紧张"],["a nervous laugh","紧张时发出的笑声"]],
+    ["lonely","/ˈləʊnli/","adj. 孤独的","🥺",["feel lonely at a new school","在新学校感到孤单"],["a lonely evening","一个孤单的夜晚"]],
+    ["bored","/bɔːd/","adj. 厌倦的；无聊的","🥱",["get bored on a long journey","长途旅行时觉得无聊"],["bored with the same game","玩腻了同一个游戏"]],
+    ["calm","/kɑːm/","adj. 平静的；镇定的","😌",["stay calm under pressure","在压力下保持镇定"],["a calm voice","平静的声音"]],
+    ["relaxed","/rɪˈlækst/","adj. 放松的；自在的","🛋️",["feel relaxed around friends","和朋友在一起时感到自在"],["a relaxed atmosphere","轻松的氛围"]],
+    ["upset","/ˌʌpˈset/","adj. 难过的；心烦的","😟",["upset about losing the game","因为输掉比赛而难过"],["Why are you so upset?","你怎么这么难过？"]]
+  ],
+  "senior": [
+    ["anxious","/ˈæŋkʃəs/","adj. 焦虑的；担忧的","😰",["anxious about the results","为结果担忧"],["an anxious wait","焦急的等待"]],
+    ["relief","/rɪˈliːf/","n. 宽慰；轻松","😮‍💨",["a sigh of relief","如释重负的一声叹息"],["much to my relief","令我大大松了一口气的是"]],
+    ["grateful","/ˈɡreɪtfl/","adj. 感激的","🙏",["grateful for your help","感谢你的帮助"],["feel grateful to my teacher","心里感激老师"]],
+    ["embarrassed","/ɪmˈbærəst/","adj. 尴尬的；不好意思的","😳",["an embarrassed smile","尴尬的微笑"],["too embarrassed to ask","不好意思开口问"]],
+    ["frustrated","/frʌˈstreɪtɪd/","adj. 沮丧的；懊恼的","😣",["frustrated by the delay","因耽搁而烦恼"],["get frustrated with myself","对自己感到懊恼"]],
+    ["confidence","/ˈkɒnfɪdəns/","n. 信心；自信","💪",["speak with confidence","自信地发言"],["gain confidence through practice","通过练习增强信心"]]
+  ]
+}

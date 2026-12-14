@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "insect": [["a tiny insect","一只小昆虫"],["watch insects in the grass","观察草丛里的昆虫"]],
+    "ant": [["a line of ants","一队蚂蚁"],["an ant carrying a crumb","搬着面包屑的蚂蚁"]],
+    "bee": [["a bee on a flower","花上的蜜蜂"],["the buzz of a bee","蜜蜂的嗡嗡声"]],
+    "butterfly": [["a butterfly with blue wings","一只蓝翅膀的蝴蝶"],["watch a butterfly land","看蝴蝶落下来"]],
+    "ladybug": [["count the spots on a ladybug","数瓢虫身上的斑点"],["a ladybug on my sleeve","我袖子上的一只瓢虫"]],
+    "grasshopper": [["a green grasshopper","一只绿色的蚱蜢"],["watch a grasshopper jump","看蚱蜢跳"]],
+    "spider": [["a spider in the corner","角落里的一只蜘蛛"],["a spider's web","一张蜘蛛网"]],
+    "worm": [["dig for worms","挖蚯蚓"],["a worm in the soil","泥土里的一条蚯蚓"]],
+    "snail": [["a snail's shell","蜗牛壳"],["follow a snail's trail","沿着蜗牛留下的痕迹找"]],
+    "dragonfly": [["a dragonfly above the pond","池塘上方的一只蜻蜓"],["draw a dragonfly's wings","画蜻蜓的翅膀"]],
+    "mosquito": [["a mosquito bite","蚊子叮的包"],["sleep under a mosquito net","睡在蚊帐里"]],
+    "firefly": [["a firefly in the dark","黑暗中的一只萤火虫"],["look for a firefly at night","夜里寻找萤火虫"]]
+  },
+  "junior": [
+    ["wing","/wɪŋ/","n. 翅膀","🦋",["spread its wings","展开翅膀"],["two pairs of wings","两对翅膀"]],
+    ["web","/web/","n. 蜘蛛网","🕸️",["spin a web","织网"],["drops of water on a web","网上的水珠"]],
+    ["honey","/ˈhʌni/","n. 蜂蜜","🍯",["a jar of honey","一罐蜂蜜"],["bees that make honey","酿蜜的蜜蜂"]],
+    ["silk","/sɪlk/","n. 丝；蚕丝","🧵",["a fine thread of silk","一根细丝"],["a scarf made of silk","一条蚕丝围巾"]],
+    ["caterpillar","/ˈkætəpɪlə/","n. 毛毛虫","🐛",["a striped caterpillar","一条有条纹的毛毛虫"],["a caterpillar eating a leaf","正在吃叶子的毛毛虫"]],
+    ["bite","/baɪt/","n. 叮咬；咬痕","🦟",["an insect bite","虫子叮的包"],["an itchy bite","发痒的叮咬处"]]
+  ],
+  "senior": [
+    ["colony","/ˈkɒləni/","n. 群体；群落","🐜",["a colony of ants","一群共同生活的蚂蚁"],["protect the whole colony","保护整个群体"]],
+    ["pollen","/ˈpɒlən/","n. 花粉","🌼",["collect pollen from flowers","从花朵上采集花粉"],["grains of pollen","一粒粒花粉"]],
+    ["nectar","/ˈnektə/","n. 花蜜","🌺",["feed on nectar","以花蜜为食"],["flowers rich in nectar","花蜜丰富的花朵"]],
+    ["predator","/ˈpredətə/","n. 捕食者；天敌","🦅",["a natural predator of insects","昆虫的一种天敌"],["hide from predators","躲避捕食者"]],
+    ["pollinate","/ˈpɒlɪneɪt/","v. 给植物授粉","🐝",["pollinate fruit trees","给果树授粉"],["insects that pollinate crops","为农作物授粉的昆虫"]],
+    ["camouflage","/ˈkæməflɑːʒ/","n. 伪装；保护色","🍃",["use leaves as camouflage","用树叶作伪装"],["an example of natural camouflage","自然伪装的一个例子"]]
+  ]
+}

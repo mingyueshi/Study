@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "ocean": [["the Pacific Ocean","太平洋"],["sail across the ocean","乘船横渡大洋"]],
+    "sea": [["by the sea","在海边"],["a drop of sea water","一滴海水"]],
+    "dolphin": [["a group of dolphins","一群海豚"],["a dolphin jumping out of the water","跃出水面的海豚"]],
+    "whale": [["a blue whale","一头蓝鲸"],["listen to whale songs","听鲸的歌声"]],
+    "shark": [["a shark's fin","鲨鱼的鳍"],["a picture of a shark","一张鲨鱼的图片"]],
+    "turtle": [["a baby sea turtle","一只小海龟"],["a turtle on the sand","沙滩上的一只海龟"]],
+    "crab": [["a crab under a rock","石头下面的一只螃蟹"],["walk sideways like a crab","像螃蟹一样横着走"]],
+    "jellyfish": [["a pink jellyfish","一只粉色水母"],["watch jellyfish float","看水母漂动"]],
+    "octopus": [["an octopus with eight arms","有八条腕的章鱼"],["draw an octopus","画一只章鱼"]],
+    "starfish": [["a starfish in a rock pool","岩石水洼里的一只海星"],["a starfish with five arms","有五条腕的海星"]],
+    "shell": [["a shell on the beach","沙滩上的一枚贝壳"],["a hard outer shell","坚硬的外壳"]],
+    "coral": [["a coral reef","一片珊瑚礁"],["bright red coral","鲜红的珊瑚"]]
+  },
+  "junior": [
+    ["beach","/biːtʃ/","n. 海滩","🏖️",["a quiet beach","一片安静的海滩"],["walk along the beach","沿着海滩散步"]],
+    ["coast","/kəʊst/","n. 海岸；沿海地区","🌊",["the east coast","东海岸"],["a village on the coast","海边的村庄"]],
+    ["dive","/daɪv/","v. 潜水；潜入水中","🤿",["dive below the surface","潜到水面以下"],["learn to dive","学潜水"]],
+    ["deep","/diːp/","adj. 深的","🐋",["deep water","深水"],["How deep is the sea?","海有多深？"]],
+    ["fin","/fɪn/","n. 鳍","🦈",["a fin above the water","露出水面的鳍"],["a pair of fins","一对鳍"]],
+    ["seal","/siːl/","n. 海豹","🦭",["a seal on the ice","冰面上的一只海豹"],["watch seals from a boat","在船上观察海豹"]]
+  ],
+  "senior": [
+    ["marine","/məˈriːn/","adj. 海洋的；海生的","🐬",["marine life","海洋生物"],["protect the marine environment","保护海洋环境"]],
+    ["tide","/taɪd/","n. 潮汐","🌊",["at low tide","在低潮时"],["wait for the tide to go out","等潮水退去"]],
+    ["current","/ˈkʌrənt/","n. 水流；洋流","🌀",["a warm ocean current","一股暖流"],["swim against the current","逆流游泳"]],
+    ["depth","/depθ/","n. 深度","📏",["measure the depth of the water","测量水深"],["at a depth of ten metres","在十米深处"]],
+    ["coastal","/ˈkəʊstəl/","adj. 沿海的；海岸的","🏝️",["coastal waters","近岸海域"],["a coastal fishing village","沿海渔村"]],
+    ["reef","/riːf/","n. 礁；礁石","🪸",["a barrier reef","一道堡礁"],["fish that live on the reef","生活在礁区的鱼"]]
+  ]
+}

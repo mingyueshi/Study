@@ -1,0 +1,33 @@
+{
+  "primary": {
+    "month": [["once a month","每月一次"],["at the end of the month","在月底"]],
+    "January": [["on the first of January","在一月一日"],["January is the first month.","一月是一年中的第一个月。"]],
+    "February": [["a cold February morning","二月一个寒冷的早晨"],["February is the shortest month.","二月是一年中最短的月份。"]],
+    "March": [["in early March","在三月初"],["Our team starts training in March.","我们队三月开始训练。"]],
+    "April": [["an April shower","四月的一场阵雨"],["My birthday is in April.","我的生日在四月。"]],
+    "May": [["a sunny day in May","五月里阳光明媚的一天"],["The roses open in May.","这些玫瑰五月开花。"]],
+    "June": [["the end of June","六月底"],["Sports day is in June.","运动会在六月举行。"]],
+    "July": [["last July","去年七月"],["We went camping in July.","我们七月去露营了。"]],
+    "August": [["the middle of August","八月中旬"],["Are you free in August?","你八月有空吗？"]],
+    "September": [["the first week of September","九月的第一周"],["School starts in September.","九月开学。"]],
+    "October": [["an October evening","十月的一个傍晚"],["We pick apples in October.","我们十月摘苹果。"]],
+    "November": [["by late November","到十一月下旬"],["The show opens in November.","这场表演十一月首演。"]],
+    "December": [["a December night","十二月的一个夜晚"],["December comes after November.","十一月过后是十二月。"]]
+  },
+  "junior": [
+    ["calendar","/ˈkælɪndə/","n. 日历","📆",["a wall calendar","挂历"],["mark the date on the calendar","在日历上标出日期"]],
+    ["date","/deɪt/","n. 日期","📅",["What's the date today?","今天是几月几日？"],["choose a date for the trip","选定出游日期"]],
+    ["holiday","/ˈhɒlədeɪ/","n. 假期；假日","🏖️",["a public holiday","公共假日"],["plan a holiday in July","计划七月去度假"]],
+    ["weekly","/ˈwiːkli/","adj. 每周的","🗓️",["a weekly meeting","每周例会"],["a weekly magazine","一本周刊"]],
+    ["monthly","/ˈmʌnθli/","adj. 每月的","🌙",["a monthly plan","月度计划"],["a monthly bus pass","公交月票"]],
+    ["term","/tɜːm/","n. 学期","🎒",["the autumn term","秋季学期"],["the last day of term","学期最后一天"]]
+  ],
+  "senior": [
+    ["annual","/ˈænjuəl/","adj. 每年的；一年一度的","📅",["an annual event","一年一度的活动"],["the annual report","年度报告"]],
+    ["lunar","/ˈluːnə/","adj. 月亮的；阴历的","🌕",["a lunar month","一个朔望月"],["the lunar calendar","阴历"]],
+    ["decade","/ˈdekeɪd/","n. 十年","🕰️",["over the past decade","在过去十年里"],["once a decade","每十年一次"]],
+    ["previous","/ˈpriːviəs/","adj. 先前的；上一个的","⏪",["the previous month","上个月"],["compared with the previous year","与上一年相比"]],
+    ["anniversary","/ˌænɪˈvɜːsəri/","n. 周年纪念日","🎉",["a wedding anniversary","结婚纪念日"],["celebrate the tenth anniversary","庆祝十周年"]],
+    ["postpone","/pəˈspəʊn/","v. 推迟；延期","⏩",["postpone the meeting until April","把会议推迟到四月"],["postpone a trip by one month","把旅行推迟一个月"]]
+  ]
+}

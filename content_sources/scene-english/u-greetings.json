@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "hello": [["Hello, everyone!","大家好！"],["Say hello to your dad for me.","替我向你爸爸问好。"]],
+    "hi": [["Hi, I'm Sam.","嗨，我叫萨姆。"],["Hi there!","嗨，你好！"]],
+    "goodbye": [["Goodbye for now!","回头见！"],["wave goodbye","挥手告别"]],
+    "please": [["Two tickets, please.","请给我两张票。"],["Please take a seat.","请坐。"]],
+    "thank you": [["Thank you for your help.","谢谢你帮忙。"],["No, thank you.","不用了，谢谢。"]],
+    "sorry": [["I'm sorry I'm late.","抱歉，我迟到了。"],["Sorry about the mess.","不好意思，这里有点乱。"]],
+    "excuse me": [["Excuse me, is this seat free?","请问，这个位子空着吗？"],["Excuse me, can I get past?","打扰一下，能让我过去吗？"]],
+    "welcome": [["Welcome to our school!","欢迎来到我们学校！"],["You're always welcome here.","这里随时欢迎你来。"]],
+    "good morning": [["Good morning, class!","同学们，早上好！"],["Say good morning to Grandma.","跟奶奶说声早上好。"]],
+    "good night": [["Good night, Mum!","妈妈，晚安！"],["Good night, sleep well.","晚安，睡个好觉。"]],
+    "how are you": [["How are you today?","你今天好吗？"],["Hi, Ben! How are you?","嗨，本！你好吗？"]],
+    "nice to meet you": [["It's nice to meet you, Anna.","安娜，很高兴认识你。"],["Nice to meet you too!","我也很高兴认识你！"]]
+  },
+  "junior": [
+    ["polite","/pəˈlaɪt/","adj. 有礼貌的","🙇",["be polite to guests","礼貌地对待客人"],["a polite reply","有礼貌的答复"]],
+    ["greet","/ɡriːt/","v. 问候；迎接","👋",["greet a visitor with a smile","微笑着迎接来访者"],["greet each other","互相问候"]],
+    ["introduce","/ˌɪntrəˈdjuːs/","v. 介绍","🤝",["introduce yourself to the class","向全班介绍自己"],["May I introduce my friend?","我可以介绍一下我的朋友吗？"]],
+    ["invite","/ɪnˈvaɪt/","v. 邀请","💌",["invite a friend over","请朋友来家里玩"],["invite someone to dinner","邀请某人吃晚饭"]],
+    ["reply","/rɪˈplaɪ/","v. 回答；答复","💬",["reply to a message","回复消息"],["Please reply by Friday.","请最迟在周五答复。"]],
+    ["thanks","/θæŋks/","interj. 谢谢","🙏",["Thanks a lot!","太感谢了！"],["Thanks for coming.","谢谢你来。"]]
+  ],
+  "senior": [
+    ["apologise","/əˈpɒlədʒaɪz/","v. 道歉","🙇",["apologise for the delay","为耽搁道歉"],["apologise to a friend","向朋友道歉"]],
+    ["appreciate","/əˈpriːʃieɪt/","v. 感激；欣赏","💐",["I really appreciate your help.","我非常感谢你的帮助。"],["appreciate someone's kindness","感激别人的好意"]],
+    ["compliment","/ˈkɒmplɪmənt/","n. 赞美；称赞","👏",["pay someone a compliment","称赞某人"],["accept a compliment gracefully","大方地接受赞美"]],
+    ["courtesy","/ˈkɜːtəsi/","n. 礼貌；礼节","🎩",["a common courtesy","一种常见的礼节"],["treat guests with courtesy","礼貌地接待客人"]],
+    ["respect","/rɪˈspekt/","n. 尊重；敬意","🤝",["show respect for others","尊重他人"],["earn the respect of others","赢得别人的尊重"]],
+    ["sincere","/sɪnˈsɪə/","adj. 真诚的","❤️",["a sincere apology","真诚的道歉"],["my sincere thanks","我衷心的感谢"]]
+  ]
+}

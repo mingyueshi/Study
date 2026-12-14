@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "picnic": [["have a picnic by the river","在河边野餐"],["a picnic blanket","一张野餐垫"]],
+    "tent": [["put up a tent","搭帐篷"],["take down the tent","拆下帐篷"]],
+    "camp": [["set up camp","扎营"],["camp by a lake","在湖边露营"]],
+    "campfire": [["sit round the campfire","围着篝火坐"],["sing campfire songs","唱篝火晚会的歌"]],
+    "flashlight": [["switch on a flashlight","打开手电筒"],["a flashlight in my pocket","我口袋里的手电筒"]],
+    "sleeping bag": [["roll up a sleeping bag","卷起睡袋"],["a warm sleeping bag","一个暖和的睡袋"]],
+    "marshmallow": [["a toasted marshmallow","一颗烤过的棉花糖"],["marshmallows in hot chocolate","热巧克力里的棉花糖"]],
+    "backpack": [["pack my backpack","收拾我的双肩包"],["carry a heavy backpack","背着沉重的背包"]],
+    "hike": [["hike through the woods","徒步穿过树林"],["hike up a hill","徒步上山"]],
+    "forest": [["the edge of the forest","森林边缘"],["a path through the forest","一条穿过森林的小路"]],
+    "river": [["a bend in the river","一处河湾"],["a bridge over the river","河上的一座桥"]],
+    "hill": [["the top of the hill","小山顶"],["roll down the hill","从山坡上滚下来"]]
+  },
+  "junior": [
+    ["path","/pɑːθ/","n. 小路；步道","🥾",["follow the path","沿着小路走"],["a narrow mountain path","狭窄的山间小路"]],
+    ["blanket","/ˈblæŋkɪt/","n. 毯子","🛏️",["spread out a blanket","铺开一条毯子"],["wrap up in a blanket","裹上毯子"]],
+    ["torch","/tɔːtʃ/","n. 手电筒","🔦",["shine a torch on the map","用手电筒照地图"],["a torch with fresh batteries","一支换了新电池的手电筒"]],
+    ["rope","/rəʊp/","n. 绳子","🪢",["a length of rope","一段绳子"],["tie a knot in the rope","在绳子上打个结"]],
+    ["outdoors","/ˌaʊtˈdɔːz/","adv. 在户外","🏞️",["eat outdoors","在户外吃饭"],["spend the weekend outdoors","在户外度周末"]],
+    ["campsite","/ˈkæmpsaɪt/","n. 露营地","⛺",["book a campsite","预订露营地"],["a campsite near the beach","海滩附近的营地"]]
+  ],
+  "senior": [
+    ["equipment","/ɪˈkwɪpmənt/","n. 装备；设备","🎒",["camping equipment","露营装备"],["check the equipment","检查装备"]],
+    ["shelter","/ˈʃeltə/","n. 遮蔽处；庇护","🛖",["take shelter from the rain","避雨"],["a temporary shelter","临时遮蔽处"]],
+    ["trail","/treɪl/","n. 小径；踪迹","🥾",["a marked hiking trail","设有路标的徒步小径"],["follow a trail of footprints","沿着一串脚印走"]],
+    ["compass","/ˈkʌmpəs/","n. 指南针","🧭",["read a compass","看懂指南针"],["a compass needle","指南针的指针"]],
+    ["portable","/ˈpɔːtəbəl/","adj. 便携的","🎒",["a portable lamp","一盏便携灯"],["a portable phone charger","一个便携式手机充电器"]],
+    ["wilderness","/ˈwɪldənəs/","n. 荒野；荒原","🏔️",["explore the wilderness","探索荒野"],["an area of untouched wilderness","一片原始荒野"]]
+  ]
+}

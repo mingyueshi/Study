@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "sweep": [["sweep the floor","扫地"],["sweep up the leaves","把树叶扫到一起"]],
+    "mop": [["mop the kitchen floor","拖厨房的地"],["mop up the water","把水擦干"]],
+    "tidy": [["tidy up your desk","整理书桌"],["keep the room tidy","保持房间整洁"]],
+    "make the bed": [["make the bed every morning","每天早晨整理床铺"],["help me make the bed","帮我铺床"]],
+    "wash the dishes": [["wash the dishes after dinner","晚饭后洗碗"],["take turns to wash the dishes","轮流洗碗"]],
+    "set the table": [["set the table for four","摆好四个人的餐具"],["Let's set the table together.","我们一起摆餐具吧。"]],
+    "take out the trash": [["take out the trash before school","上学前把垃圾带出去"],["Can you take out the trash?","你能倒一下垃圾吗？"]],
+    "water the plants": [["water the plants on the balcony","给阳台上的植物浇水"],["remember to water the plants","记得给植物浇水"]],
+    "fold the clothes": [["fold the clothes neatly","把衣服叠整齐"],["fold the clothes and put them away","叠好衣服并收起来"]],
+    "clean the room": [["clean the room together","一起打扫房间"],["It's time to clean the room.","该打扫房间了。"]],
+    "do housework": [["do housework at weekends","周末做家务"],["help Dad do housework","帮爸爸做家务"]],
+    "dust": [["dust the shelves","擦去架子上的灰尘"],["a layer of dust","一层灰"]]
+  },
+  "junior": [
+    ["laundry","/ˈlɔːndri/","n. 待洗或已洗的衣物","🧺",["do the laundry","洗衣服"],["hang out the laundry","把衣服晾出去"]],
+    ["rubbish","/ˈrʌbɪʃ/","n. 垃圾","🗑️",["a rubbish bin","垃圾桶"],["pick up rubbish","捡垃圾"]],
+    ["wipe","/waɪp/","v. 擦；抹","🧽",["wipe the table","擦桌子"],["wipe off the dirt","擦去污垢"]],
+    ["repair","/rɪˈpeə/","v. 修理","🔧",["repair a chair","修椅子"],["repair a broken toy","修理坏掉的玩具"]],
+    ["share","/ʃeə/","v. 分担；分享","🤝",["share the housework","分担家务"],["share a room","合住一个房间"]],
+    ["chore","/tʃɔː/","n. 家务活","🧹",["daily chores","日常家务"],["finish my chores","做完我的家务活"]]
+  ],
+  "senior": [
+    ["responsibility","/rɪˌspɒnsəˈbɪləti/","n. 责任","🏠",["take responsibility for the garden","承担打理花园的责任"],["a sense of responsibility","责任感"]],
+    ["allocate","/ˈæləkeɪt/","v. 分配；划拨","📋",["allocate tasks","分配任务"],["allocate time for cleaning","留出打扫的时间"]],
+    ["domestic","/dəˈmestɪk/","adj. 家庭的；家用的","🏡",["domestic duties","家务事"],["domestic appliances","家用电器"]],
+    ["efficient","/ɪˈfɪʃənt/","adj. 高效的","⚡",["an efficient way to clean","高效的清洁方法"],["make efficient use of space","充分利用空间"]],
+    ["maintain","/meɪnˈteɪn/","v. 保持；养护","🛠️",["maintain a tidy home","保持家里整洁"],["maintain the garden","打理花园"]],
+    ["distribute","/dɪˈstrɪbjuːt/","v. 分配；分发","📦",["distribute the work evenly","平均分配工作"],["distribute supplies","分发物资"]]
+  ]
+}

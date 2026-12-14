@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "subject": [["a difficult subject","一门难学的科目"],["What's your favourite subject?","你最喜欢哪门课？"]],
+    "Chinese": [["write Chinese characters","写汉字"],["read a story in Chinese","用中文读故事"]],
+    "English": [["speak English at home","在家说英语"],["an English picture book","一本英文绘本"]],
+    "maths": [["solve a maths problem","解一道数学题"],["a maths lesson on shapes","一节讲形状的数学课"]],
+    "music": [["listen to music","听音乐"],["sing in music class","在音乐课上唱歌"]],
+    "art": [["an art teacher","一位美术老师"],["show your work at an art exhibition","在画展上展示作品"]],
+    "PE": [["have PE on Friday","星期五上体育课"],["bring your PE kit","带好体育课要用的衣物"]],
+    "science": [["do a science experiment","做科学实验"],["a book about space science","一本关于空间科学的书"]],
+    "lesson": [["the first lesson of the day","当天第一节课"],["miss a lesson","缺一节课"]],
+    "homework": [["finish my homework","做完家庭作业"],["hand in your homework","交作业"]],
+    "timetable": [["check the timetable","查看课程表"],["a change to our timetable","我们课程表上的一处变动"]],
+    "test": [["take a spelling test","参加拼写测验"],["pass a maths test","通过数学测验"]]
+  },
+  "junior": [
+    ["history","/ˈhɪstri/","n. 历史；历史课","📜",["learn about local history","了解当地历史"],["a history lesson on ancient Egypt","一节讲古埃及的历史课"]],
+    ["geography","/dʒiˈɒɡrəfi/","n. 地理；地理课","🌎",["a geography textbook","一本地理课本"],["study rivers in geography","在地理课上学习河流知识"]],
+    ["physics","/ˈfɪzɪks/","n. 物理学；物理课","🧲",["a physics lab","一间物理实验室"],["the physics of sound","声音背后的物理原理"]],
+    ["chemistry","/ˈkemɪstri/","n. 化学；化学课","🧪",["a chemistry teacher","一位化学老师"],["study chemistry at school","在学校学化学"]],
+    ["biology","/baɪˈɒlədʒi/","n. 生物学；生物课","🌱",["a biology project on birds","一项关于鸟类的生物课题"],["the biology of plants","植物生物学"]],
+    ["revise","/rɪˈvaɪz/","v. 复习；修改","📝",["revise for an exam","复习备考"],["revise the first paragraph","修改第一段"]]
+  ],
+  "senior": [
+    ["literature","/ˈlɪtrətʃə/","n. 文学","📚",["study English literature","学习英国文学"],["a work of modern literature","一部现代文学作品"]],
+    ["economics","/ˌiːkəˈnɒmɪks/","n. 经济学","📊",["an introduction to economics","经济学入门"],["study economics at university","在大学学经济学"]],
+    ["research","/rɪˈsɜːtʃ/","n. 研究；调查","🔎",["do research on climate change","研究气候变化"],["present your research findings","展示研究成果"]],
+    ["evidence","/ˈevɪdəns/","n. 证据；依据","🔍",["look for evidence in the text","在文中寻找依据"],["support an argument with evidence","用证据支撑论点"]],
+    ["analyse","/ˈænəlaɪz/","v. 分析","📈",["analyse the survey results","分析调查结果"],["analyse a poem","分析一首诗"]],
+    ["assignment","/əˈsaɪnmənt/","n. 作业；任务","📄",["complete a group assignment","完成小组作业"],["submit an assignment online","在线提交作业"]]
+  ]
+}

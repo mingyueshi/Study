@@ -1,0 +1,33 @@
+{
+  "primary": {
+    "beef": [["roast beef","烤牛肉"],["beef and potato stew","土豆炖牛肉"]],
+    "chicken": [["chicken soup","鸡汤"],["a baby chicken","一只小鸡"]],
+    "noodles": [["a bowl of noodles","一碗面条"],["noodles with beef","牛肉面"]],
+    "soup": [["a cup of tomato soup","一杯番茄汤"],["make soup for lunch","午饭煮汤"]],
+    "vegetable": [["fresh vegetables","新鲜蔬菜"],["a vegetable salad","一份蔬菜沙拉"]],
+    "rice": [["a bowl of rice","一碗米饭"],["egg fried rice","蛋炒饭"]],
+    "fish": [["catch a fish","钓到一条鱼"],["fish and chips","炸鱼薯条"]],
+    "egg": [["a boiled egg","一个水煮蛋"],["crack an egg into a bowl","往碗里打个鸡蛋"]],
+    "chopsticks": [["a pair of chopsticks","一双筷子"],["eat with chopsticks","用筷子吃饭"]],
+    "bowl": [["fill a bowl with water","把碗装满水"],["a small soup bowl","一只小汤碗"]],
+    "fork": [["eat salad with a fork","用叉子吃沙拉"],["a fork beside the plate","盘子旁边的一把叉子"]],
+    "knife": [["a knife and fork","一副刀叉"],["a butter knife","一把黄油刀"]],
+    "spoon": [["a wooden spoon","一把木勺"],["stir the soup with a spoon","用勺子搅汤"]]
+  },
+  "junior": [
+    ["menu","/ˈmenjuː/","n. 菜单","📋",["look at the menu","看看菜单"],["a children's menu","一份儿童菜单"]],
+    ["dish","/dɪʃ/","n. 一道菜；碟子","🍛",["the main dish","主菜"],["a dish of olives","一碟橄榄"]],
+    ["meal","/miːl/","n. 一餐；饭","🍱",["a hot meal","一顿热饭"],["share a meal with friends","和朋友一起吃顿饭"]],
+    ["order","/ˈɔːdə/","v. 点餐；订购","🧾",["order some noodles","点些面条"],["order a pizza online","在网上订一个比萨"]],
+    ["salty","/ˈsɔːlti/","adj. 咸的","🧂",["a salty sauce","咸味酱汁"],["too salty for me","对我来说太咸"]],
+    ["taste","/teɪst/","v. 尝；尝起来","👅",["taste the soup","尝尝汤"],["taste a little sour","尝起来有点酸"]]
+  ],
+  "senior": [
+    ["ingredient","/ɪnˈɡriːdiənt/","n. 原料；配料","🍅",["the main ingredient","主要原料"],["mix the dry ingredients","混合干性原料"]],
+    ["nutrition","/njuːˈtrɪʃən/","n. 营养；营养学","🥗",["study human nutrition","研究人体营养学"],["read the nutrition label","阅读营养标签"]],
+    ["portion","/ˈpɔːʃən/","n. 一份；一客","🍽️",["a small portion of rice","一小份米饭"],["divide the cake into equal portions","把蛋糕分成大小相同的几份"]],
+    ["appetite","/ˈæpɪtaɪt/","n. 食欲；胃口","😋",["have a good appetite","胃口好"],["work up an appetite","活动一下让肚子饿起来"]],
+    ["cuisine","/kwɪˈziːn/","n. 菜系；烹饪风格","🍲",["try the local cuisine","品尝当地菜肴"],["traditional Chinese cuisine","传统中餐"]],
+    ["recipe","/ˈresəpi/","n. 食谱；烹饪方法","📖",["follow a recipe","照着食谱做菜"],["a recipe for pumpkin soup","南瓜汤的做法"]]
+  ]
+}

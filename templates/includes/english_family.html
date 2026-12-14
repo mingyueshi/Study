@@ -1,7 +1,7 @@
 {% load static %}
 <link rel="stylesheet" href="{% static 'english-family.css' %}?v=1">
 {% if kind == 'texts' or kind == 'words' %}
-<script src="{% static 'english-reading.js' %}?v=1" defer></script>
+<script src="{% static 'english-reading.js' %}?v=2" defer></script>
 <div id="english-reading-bar" class="ef-bar" data-owner="{{ request.user.pk|default:'guest' }}" data-reading-unit="{{ selected_unit.code }}" hidden>
   <div class="ef-controls" role="group" aria-label="随手跟读">
     <button type="button" data-skip="-1" title="向左键">上一{% if kind == 'texts' %}句{% else %}个{% endif %}</button>
@@ -18,7 +18,7 @@
 {% else %}
 <button type="button" data-family-open class="ef-start ef-primary" aria-haspopup="dialog" hidden>{{ label }}</button>
 {% endif %}
-<script src="{% static 'english-family.js' %}?v=1" defer></script>
+<script src="{% static 'english-family.js' %}?v=2" defer></script>
 <dialog id="english-family" class="ef-dialog" data-kind="{{ kind }}" aria-labelledby="ef-title">
   <div class="ef-sheet">
     <header>

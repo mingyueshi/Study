@@ -1,0 +1,36 @@
+{
+  "primary": {
+    "head": [["nod your head","点点头"],["shake your head","摇摇头"]],
+    "face": [["wash your face","洗脸"],["a smile on her face","她脸上的笑容"]],
+    "eye": [["close your eyes","闭上眼睛"],["my left eye","我的左眼"]],
+    "ear": [["cover your ears","捂住耳朵"],["whisper in my ear","在我耳边说悄悄话"]],
+    "nose": [["touch your nose","摸摸鼻子"],["a red nose","一个红鼻子"]],
+    "mouth": [["open your mouth wide","张大嘴巴"],["the corner of your mouth","你的嘴角"]],
+    "hand": [["put up your hand","举手"],["hold my hand","牵着我的手"]],
+    "arm": [["stretch out your arms","伸开双臂"],["carry a baby in your arms","怀里抱着宝宝"]],
+    "leg": [["stand on one leg","单腿站立"],["cross your legs","交叉双腿"]],
+    "foot": [["hop on one foot","单脚跳"],["my right foot","我的右脚"]],
+    "finger": [["point with your finger","用手指指一指"],["count on your fingers","掰着手指数数"]],
+    "body": [["move your body to the music","跟着音乐扭动身体"],["the human body","人体"]],
+    "tooth": [["a loose tooth","一颗松动的牙齿"],["lose a baby tooth","掉一颗乳牙"]],
+    "shoulder": [["look over your shoulder","回头看"],["a bag on my shoulder","我肩上的包"]],
+    "elbow": [["bend your elbow","弯曲胳膊肘"],["rest your elbows on the table","把双肘搁在桌上"]],
+    "knee": [["bend your knees","屈膝"],["a hole in the knee of my jeans","我的牛仔裤膝盖处的一个洞"]]
+  },
+  "junior": [
+    ["wrist","/rɪst/","n. 手腕","⌚",["wear a watch on your wrist","把手表戴在手腕上"],["turn your wrist","转动手腕"]],
+    ["ankle","/ˈæŋkəl/","n. 脚踝","🦶",["ankle socks","短袜"],["twist an ankle","扭伤脚踝"]],
+    ["neck","/nek/","n. 脖子","🧣",["a scarf around her neck","她脖子上围着的围巾"],["stretch your neck","伸长脖子"]],
+    ["back","/bæk/","n. 背部","🎒",["lie on your back","仰卧"],["carry a bag on your back","背着一个包"]],
+    ["thumb","/θʌm/","n. 拇指","👍",["give me a thumbs-up","向我竖起大拇指"],["between your thumb and finger","在拇指和另一根手指之间"]],
+    ["skin","/skɪn/","n. 皮肤","🖐️",["soft skin","柔软的皮肤"],["the skin on your hands","手上的皮肤"]]
+  ],
+  "senior": [
+    ["muscle","/ˈmʌsəl/","n. 肌肉","💪",["relax your muscles","放松肌肉"],["strong leg muscles","强健的腿部肌肉"]],
+    ["skeleton","/ˈskelɪtən/","n. 骨骼；骨架","💀",["the human skeleton","人体骨骼"],["a model of a dinosaur skeleton","恐龙骨架模型"]],
+    ["posture","/ˈpɒstʃə/","n. 姿势；体态","🧍",["good sitting posture","良好的坐姿"],["improve your posture","改善体态"]],
+    ["balance","/ˈbæləns/","n. 平衡","⚖️",["keep your balance","保持平衡"],["a sense of balance","平衡感"]],
+    ["flexible","/ˈfleksəbəl/","adj. 柔韧的；灵活的","🤸",["flexible joints","灵活的关节"],["keep your body flexible","保持身体柔韧"]],
+    ["coordination","/kəʊˌɔːdɪˈneɪʃən/","n. 协调；协调能力","🤹",["hand-eye coordination","手眼协调能力"],["improve physical coordination","提高身体协调能力"]]
+  ]
+}

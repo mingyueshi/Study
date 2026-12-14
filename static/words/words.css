@@ -113,3 +113,43 @@
 /* 深链高亮：从词以类聚跳转过来时目标词卡闪一下。 */
 @keyframes wordFlash { 0% { box-shadow: 0 0 0 0 rgba(47, 125, 79, .5); } 60% { box-shadow: 0 0 0 10px rgba(47, 125, 79, 0); } 100% { box-shadow: 0 0 0 0 rgba(47, 125, 79, 0); } }
 .words-shell .wcard.learned-flash { animation: wordFlash 1.6s ease; }
+
+/* 学段切换保留当前场景。每个词的两条搭配放在释义下方，便于对照。 */
+#words-stages:not([hidden]) {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px;
+  scroll-margin-top: var(--ef-offset, 98px);
+}
+#words-stages button {
+  min-height: 44px; padding: 6px 15px; border-radius: 12px; border: 1px solid var(--subject-line);
+  color: var(--subject-ink); background: var(--white); font-size: 17px; font-weight: 700;
+}
+#words-stages button span { margin-left: 7px; font-size: 15px; font-variant-numeric: tabular-nums; }
+#words-stages button:hover:enabled { border-color: var(--subject-ink); }
+#words-stages button[aria-pressed=true] { color: #fff; background: #22634c; border-color: #22634c; }
+#words-stages button:disabled { opacity: .55; }
+#words-stages #words-practice { margin-left: auto; background: #fff1cf; color: #754214; border-color: #e9c988; }
+.words-shell .wcard { container-type: inline-size; }
+.words-shell .scene-phrases { flex-direction: column; gap: 7px; }
+.words-shell #words-cards .scene-phrases .seclabel { margin: 0; color: var(--subject-ink); padding: 0; background: none; }
+.words-shell .word-pairs { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.words-shell .phrase {
+  display: flex; flex-direction: column; align-items: start; gap: 4px; min-width: 0;
+  padding: 10px 13px; border-radius: 12px; border: 1px solid #c9e0d5; background: #f1f8f4;
+  text-align: left; line-height: 1.5; overflow-wrap: anywhere;
+}
+.words-shell .phrase:hover { border-color: var(--subject-ink); }
+.words-shell .phrase b { font-size: 19px; color: #23553f; }
+.words-shell .phrase i { font-style: normal; font-size: 16px; color: #496057; }
+.words-shell .phrase mark {
+  color: inherit; background: none; text-decoration: underline .13em #dda644; text-underline-offset: .16em;
+}
+@container (max-width: 480px) {
+  .words-shell .word-pairs { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+}
+@media (max-width: 610px) {
+  #words-stages:not([hidden]) { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  #words-stages button { padding: 6px 3px; font-size: 16px; }
+  #words-stages button span { display: block; margin: 0; font-size: 14px; }
+  #words-stages #words-practice { grid-column: 1 / -1; width: 100%; }
+}
+@media print { #words-stages:not([hidden]) { display: none; } }

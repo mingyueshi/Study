@@ -1,0 +1,33 @@
+{
+  "primary": {
+    "bus": [["catch the school bus","赶上校车"],["sit at the back of the bus","坐在公交车后排"]],
+    "car": [["go by car","坐小汽车去"],["a car with four doors","一辆四门汽车"]],
+    "train": [["take a train to London","坐火车去伦敦"],["miss the last train","错过末班火车"]],
+    "plane": [["get on the plane","登机"],["a seat by the window on the plane","飞机上靠窗的座位"]],
+    "ship": [["a large cargo ship","一艘大货船"],["travel by ship","乘船旅行"]],
+    "boat": [["row a boat","划船"],["a boat on the lake","湖面上的一条小船"]],
+    "taxi": [["call a taxi","叫出租车"],["get out of the taxi","从出租车上下来"]],
+    "subway": [["take the subway to work","坐地铁上班"],["a subway station near here","这附近的地铁站"]],
+    "bike": [["ride a bike to school","骑自行车上学"],["lock your bike","锁好自行车"]],
+    "ride": [["ride a pony","骑小马"],["ride on a double-decker bus","乘双层公交车"]],
+    "on foot": [["go there on foot","步行去那里"],["ten minutes on foot","步行十分钟"]],
+    "traffic lights": [["wait at the traffic lights","在红绿灯前等候"],["The traffic lights turn green.","交通信号灯变绿了。"]],
+    "road": [["cross the road","过马路"],["a busy main road","一条繁忙的主干道"]]
+  },
+  "junior": [
+    ["passenger","/ˈpæsɪndʒə/","n. 乘客","🧳",["a passenger on the train","火车上的一位乘客"],["pick up passengers","接乘客"]],
+    ["platform","/ˈplætfɔːm/","n. 站台","🚉",["wait on the platform","在站台上等候"],["Which platform do we need?","我们该去哪个站台？"]],
+    ["underground","/ˈʌndəɡraʊnd/","n. 地铁","🚇",["take the underground","坐地铁"],["a map of the London Underground","伦敦地铁线路图"]],
+    ["journey","/ˈdʒɜːni/","n. 行程；旅途","🚆",["a long train journey","漫长的火车之旅"],["plan the return journey","规划返程"]],
+    ["wheel","/wiːl/","n. 车轮；方向盘","🛞",["a bike with two wheels","两轮自行车"],["hold the steering wheel","握住方向盘"]],
+    ["fare","/feə/","n. 车费；船费","🎫",["pay the bus fare","付公交车费"],["a reduced fare for children","儿童优惠票价"]]
+  ],
+  "senior": [
+    ["commute","/kəˈmjuːt/","v. 通勤","🚌",["commute by train","坐火车上下班"],["commute from the suburbs","从郊区通勤"]],
+    ["congestion","/kənˈdʒestʃən/","n. 拥堵","🚗",["traffic congestion","交通拥堵"],["reduce congestion during rush hour","缓解高峰时段的拥堵"]],
+    ["route","/ruːt/","n. 路线；航线","🗺️",["the quickest route home","回家最快的路线"],["a new bus route","一条新公交线路"]],
+    ["departure","/dɪˈpɑːtʃə/","n. 出发；离站","🛫",["check the departure time","查看出发时间"],["arrive an hour before departure","出发前一小时到达"]],
+    ["vehicle","/ˈviːəkl/","n. 车辆","🚙",["an electric vehicle","一辆电动车"],["a lane for emergency vehicles","应急车辆专用道"]],
+    ["transfer","/trænsˈfɜː/","v. 换乘；转乘","🔄",["transfer to another train","换乘另一班火车"],["transfer from a bus to the underground","从公交车换乘地铁"]]
+  ]
+}

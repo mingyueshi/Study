@@ -1,0 +1,36 @@
+{
+  "primary": {
+    "season": [["my favourite season","我最喜欢的季节"],["the rainy season","雨季"]],
+    "spring": [["in early spring","在初春"],["plant seeds in spring","春天播种"]],
+    "summer": [["the summer holidays","暑假"],["a hot summer night","一个炎热的夏夜"]],
+    "autumn": [["autumn leaves","秋天的树叶"],["pick apples in autumn","在秋天摘苹果"]],
+    "winter": [["a long winter","漫长的冬天"],["keep warm in winter","冬天注意保暖"]],
+    "weather": [["the weather forecast","天气预报"],["What's the weather like?","天气怎么样？"]],
+    "sunny": [["a bright sunny day","阳光明媚的一天"],["a sunny spot in the garden","花园里阳光充足的地方"]],
+    "rainy": [["a rainy afternoon","一个下雨的下午"],["stay indoors on rainy days","下雨天待在室内"]],
+    "cloudy": [["a cloudy sky","多云的天空"],["turn cloudy in the afternoon","下午转阴"]],
+    "windy": [["a windy night","一个刮大风的夜晚"],["too windy for a picnic","风太大，不适合野餐"]],
+    "snowy": [["a snowy morning","一个下雪的早晨"],["walk along a snowy path","沿着积雪的小路走"]],
+    "hot": [["a hot day at the beach","在海边度过的炎热一天"],["It's too hot to run.","天气太热了，不适合跑步。"]],
+    "cold": [["a cold wind","一阵寒风"],["feel cold outside","在外面觉得冷"]],
+    "warm": [["warm spring sunshine","春天温暖的阳光"],["wear warm clothes","穿暖和的衣服"]],
+    "cool": [["a cool breeze","一阵凉风"],["Your new bike looks cool!","你的新自行车看起来真酷！"]],
+    "kite": [["fly a kite","放风筝"],["hold the kite string","拉住风筝线"]]
+  },
+  "junior": [
+    ["thunder","/ˈθʌndə/","n. 雷；雷声","⛈️",["a clap of thunder","一声响雷"],["hear thunder in the distance","听见远处的雷声"]],
+    ["rain","/reɪn/","n. 雨；雨水","🌧️",["heavy rain","大雨"],["a drop of rain","一滴雨"]],
+    ["snow","/snəʊ/","n. 雪；积雪","🌨️",["play in the snow","在雪地里玩"],["clear the snow from the path","清除小路上的积雪"]],
+    ["wind","/wɪnd/","n. 风","🌬️",["a strong wind","一阵大风"],["ride against the wind","逆风骑车"]],
+    ["storm","/stɔːm/","n. 暴风雨","⛈️",["a sudden storm","一场突如其来的暴风雨"],["after the storm","暴风雨过后"]],
+    ["foggy","/ˈfɒɡi/","adj. 有雾的","🌫️",["a foggy morning","一个有雾的早晨"],["It's getting foggy.","起雾了。"]]
+  ],
+  "senior": [
+    ["climate","/ˈklaɪmət/","n. 气候","🌍",["a mild climate","温和的气候"],["study climate change","研究气候变化"]],
+    ["forecast","/ˈfɔːkɑːst/","v. 预测；预报","🌦️",["forecast heavy rain","预报有大雨"],["forecast changes in temperature","预测气温变化"]],
+    ["drought","/draʊt/","n. 干旱","🏜️",["a severe drought","一场严重的干旱"],["crops affected by drought","受干旱影响的庄稼"]],
+    ["humidity","/hjuːˈmɪdəti/","n. 湿度","💧",["high humidity","湿度高"],["measure the humidity in a room","测量室内湿度"]],
+    ["freezing","/ˈfriːzɪŋ/","adj. 极冷的；冰点的","🥶",["freezing weather","严寒天气"],["below freezing point","低于冰点"]],
+    ["seasonal","/ˈsiːzənəl/","adj. 季节性的；当季的","🍂",["seasonal changes in rainfall","降雨量的季节性变化"],["seasonal fruit and vegetables","时令果蔬"]]
+  ]
+}

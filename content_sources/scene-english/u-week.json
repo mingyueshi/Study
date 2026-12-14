@@ -1,0 +1,31 @@
+{
+  "primary": {
+    "week": [["once a week","每周一次"],["a week ago","一周前"]],
+    "Monday": [["every Monday after school","每周一放学后"],["See you next Monday!","下周一见！"]],
+    "Tuesday": [["every Tuesday afternoon","每周二下午"],["Our trip is on Tuesday.","我们星期二去旅行。"]],
+    "Wednesday": [["by Wednesday","最迟到星期三"],["We swim on Wednesdays.","我们每周三去游泳。"]],
+    "Thursday": [["last Thursday","上周四"],["Let's meet on Thursday.","我们星期四见面吧。"]],
+    "Friday": [["on Friday night","在星期五晚上"],["from Monday to Friday","从星期一到星期五"]],
+    "Saturday": [["this Saturday","这个星期六"],["a Saturday morning cartoon","一部星期六早上播的动画片"]],
+    "Sunday": [["on Sunday evening","在星期天傍晚"],["a big Sunday lunch","一顿丰盛的周日午餐"]],
+    "weekend": [["at the weekend","在周末"],["plans for the weekend","周末的计划"]],
+    "today": [["earlier today","今天早些时候"],["It's sunny today.","今天是晴天。"]],
+    "day": [["all day long","一整天"],["three times a day","一天三次"]]
+  },
+  "junior": [
+    ["weekday","/ˈwiːkdeɪ/","n. 工作日；周一到周五中的一天","📆",["on weekdays","在工作日"],["a weekday morning","一个工作日的早晨"]],
+    ["plan","/plæn/","v. 计划；安排","🗒️",["plan a day out","安排一天的出游"],["plan to visit Grandma","打算去看望外婆"]],
+    ["busy","/ˈbɪzi/","adj. 忙碌的","🏃",["a busy week","忙碌的一周"],["be busy with homework","忙着做家庭作业"]],
+    ["free","/friː/","adj. 有空的；空闲的","🛋️",["a free afternoon","一个空闲的下午"],["Are you free on Friday?","你星期五有空吗？"]],
+    ["twice","/twaɪs/","adv. 两次","✌️",["twice a week","每周两次"],["check the date twice","核对两遍日期"]],
+    ["arrange","/əˈreɪndʒ/","v. 安排；约定","📋",["arrange a meeting","安排一次会议"],["arrange to meet after school","约好放学后见面"]]
+  ],
+  "senior": [
+    ["schedule","/ˈʃedjuːl/","n. 日程表；进度安排","🗓️",["a weekly schedule","一周的日程表"],["finish ahead of schedule","提前完成"]],
+    ["commitment","/kəˈmɪtmənt/","n. 已答应的事；承诺","🤝",["a weekly commitment","每周固定要做的事"],["keep a commitment","信守承诺"]],
+    ["reschedule","/ˌriːˈʃedjuːl/","v. 重新安排时间","🔄",["reschedule the meeting for Tuesday","把会议改到星期二"],["reschedule a piano lesson","给钢琴课改时间"]],
+    ["availability","/əˌveɪləˈbɪləti/","n. 空闲时间；可用情况","📅",["check room availability","查询房间是否空着"],["confirm your availability for Friday","确认你周五是否有空"]],
+    ["deadline","/ˈdedlaɪn/","n. 截止时间","⏳",["meet a deadline","按期完成"],["extend the deadline by a week","把截止日期延后一周"]],
+    ["routine","/ruːˈtiːn/","n. 常规；例行活动","🔁",["a daily routine","日常作息"],["get back into a routine","恢复规律的生活"]]
+  ]
+}

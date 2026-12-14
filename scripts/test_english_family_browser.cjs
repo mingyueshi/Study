@@ -25,7 +25,7 @@ function speech() {
 }
 async function layout(page) {
   const overflow = await page.evaluate(() => [document.documentElement,
-    ...document.querySelectorAll('.ef-bar,.ef-dialog[open],.ef-stage,.ef-modes,.ef-form,.ef-move,.word-expressions,.word-talk,.word-turns')]
+    ...document.querySelectorAll('.ef-bar,.ef-dialog[open],.ef-stage,.ef-modes,.ef-form,.ef-move,.word-expressions,.word-talk,.word-turns,#words-stages,.scene-phrases,.word-pairs')]
     .filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.className || el.tagName));
   assert.deepEqual(overflow, [], page.url() + ' ' + overflow.join(', '));
 }
@@ -183,6 +183,70 @@ async function words(page, path) {
     assert.ok(await page.isEnabled(open));
   }
 }
+async function sceneStages(page) {
+  await page.goto(url('/words/'));
+  const cards = page.locator('#words-cards .wcard');
+  const stage = key => page.click('#words-stages [data-stage="' + key + '"]');
+  assert.equal(await cards.count(), 16);
+  assert.equal(await cards.locator('.word-pairs mark').count(), 32);
+  await stage('junior');
+  assert.equal(await cards.count(), 6);
+  await page.click('.ef-bar [data-skip="0"]');
+  assert.equal(await spoken(page), 'row');
+  await stage('senior');
+  assert.equal(await page.locator('.wcard.reading-selected').count(), 0);
+  // 从深链接进入后，手选的搭配优先于旧锚点。
+  await page.goto(url('/words/?word=projector'));
+  assert.equal(await cards.locator('[data-learn]').count(), 0);
+  const second = cards.nth(2).locator('.word-pairs button').nth(1);
+  await second.click();
+  const phrase = await second.getAttribute('data-say');
+  assert.equal(await spoken(page), phrase);
+  await page.click('#words-practice');
+  assert.equal(await read(page, 'question'), await second.locator('i').innerText());
+  assert.equal(await read(page, 'count'), '1 / 5');
+  await press(page, 'listen');
+  assert.equal(await spoken(page), phrase);
+  await press(page, 'reveal');
+  assert.equal(await read(page, 'answer'), phrase);
+  await layout(page);
+  await press(page, 'exit');
+  await page.click(open);
+  await mode(page, '听音拼写');
+  await press(page, 'listen');
+  assert.equal(await spoken(page), 'participate');
+  await press(page, 'exit');
+  await stage('all');
+  assert.equal(await cards.count(), 28);
+  assert.equal(await cards.locator('[data-learn]').count(), 16);
+  assert.equal(await cards.locator('.word-pairs mark').count(), 56);
+  await layout(page);
+  if (page.viewportSize().width >= 760) {
+    await page.fill('#words-search', 'encourage everyone to participate');
+    assert.equal(await cards.count(), 1);
+    await page.fill('#words-search', '鼓励每个人参与');
+    assert.equal(await cards.first().getAttribute('data-say-seq'), 'participate');
+    await stage('junior');
+    assert.ok(await page.isDisabled('#words-practice'));
+    await stage('senior');
+    await page.click('#words-play-btn');
+    assert.equal(await spoken(page), 'participate');
+    await page.click('#words-chips .chip[data-unit] >> nth=1');
+    assert.equal(await page.locator('.tts-playing').count(), 0);
+    assert.equal(await cards.count(), 6);
+    assert.equal(await page.inputValue('#words-search'), '');
+  } else {
+    await page.click('#reading-sidebar-collapse');
+    await page.locator('#words-chips .chip[data-unit]').nth(1).click();
+    await page.waitForFunction(() => {
+      const top = document.querySelector('#words-stages').getBoundingClientRect().top;
+      return top > document.querySelector('.ef-bar').getBoundingClientRect().bottom && top < innerHeight;
+    });
+  }
+  await page.goto(url('/words/?word=participate'));
+  assert.equal(await page.locator('.wcard.learned-flash').getAttribute('data-say-seq'), 'participate');
+  assert.equal(await page.getAttribute('#words-stages [aria-pressed=true]', 'data-stage'), 'senior');
+}
 async function expressions(page) {
   for (const [path, word, sample] of [
     [book + '?unit=4a-u2', 'dish', 'dry the dishes'],
@@ -271,6 +335,7 @@ async function examples(page) {
       await roleplay(page);
       await words(page, book);
       await words(page, '/words/');
+      await sceneStages(page);
       await expressions(page);
       await examples(page);
       await page.evaluate(() => { delete window.SpeechKit; });

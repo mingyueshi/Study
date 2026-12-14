@@ -1,0 +1,33 @@
+{
+  "primary": {
+    "town": [["the town centre","市中心"],["a small town by the sea","海边的一座小镇"]],
+    "hospital": [["visit a friend in hospital","去医院看望住院的朋友"],["a children's hospital","一家儿童医院"]],
+    "park": [["play in the park","在公园里玩"],["a bench by the park gate","公园门口的长椅"]],
+    "supermarket": [["go to the supermarket","去超市"],["a supermarket trolley","超市购物车"]],
+    "bookstore": [["a second-hand bookstore","一家二手书店"],["meet outside the bookstore","在书店外碰面"]],
+    "cinema": [["go to the cinema","去看电影"],["two cinema tickets","两张电影票"]],
+    "museum": [["a science museum","一座科学博物馆"],["a school visit to the museum","学校组织的博物馆参观活动"]],
+    "restaurant": [["a Chinese restaurant","一家中餐馆"],["book a table at a restaurant","在餐馆订位"]],
+    "post office": [["buy stamps at the post office","去邮局买邮票"],["the post office around the corner","拐角那边的邮局"]],
+    "police station": [["report a lost bag at the police station","去警察局报失背包"],["the road to the police station","去警察局的路"]],
+    "bus stop": [["wait at the bus stop","在公交车站等车"],["the nearest bus stop","最近的公交车站"]],
+    "zoo": [["a day at the zoo","在动物园玩的一天"],["the zoo entrance","动物园入口"]],
+    "bank": [["open a bank account","开一个银行账户"],["a bank on the high street","商业街上的一家银行"]]
+  },
+  "junior": [
+    ["market","/ˈmɑːkɪt/","n. 集市；市场","🛒",["a local food market","当地的食品市场"],["sell flowers at the market","在集市上卖花"]],
+    ["bakery","/ˈbeɪkəri/","n. 面包店","🥖",["fresh rolls from the bakery","面包店刚出炉的小面包"],["a bakery next to the station","车站旁的面包店"]],
+    ["theatre","/ˈθɪətə/","n. 剧院","🎭",["a seat at the front of the theatre","剧院前排的座位"],["go to the theatre","看戏"]],
+    ["bridge","/brɪdʒ/","n. 桥","🌉",["cross the bridge","过桥"],["an old stone bridge","一座古老的石桥"]],
+    ["centre","/ˈsentə/","n. 中心；活动中心","🏙️",["a sports centre","体育中心"],["in the centre of town","在城镇中心"]],
+    ["station","/ˈsteɪʃn/","n. 车站；站点","🚉",["a railway station","火车站"],["meet at the station entrance","在车站入口碰头"]]
+  ],
+  "senior": [
+    ["community","/kəˈmjuːnəti/","n. 社区；社群","🏘️",["a community garden","社区花园"],["serve the local community","为当地社区服务"]],
+    ["resident","/ˈrezɪdənt/","n. 居民","🙋",["local residents","当地居民"],["a meeting for residents","居民会议"]],
+    ["district","/ˈdɪstrɪkt/","n. 地区；城区","🗺️",["the shopping district","商业区"],["a quiet residential district","安静的住宅区"]],
+    ["urban","/ˈɜːbən/","adj. 城市的；城镇的","🌆",["urban development","城市发展"],["green spaces in urban areas","城区里的绿地"]],
+    ["architecture","/ˈɑːkɪtektʃə/","n. 建筑风格；建筑学","🏛️",["the architecture of the old town","老城区的建筑风格"],["study modern architecture","研究现代建筑"]],
+    ["pedestrian","/pəˈdestriən/","n. 行人","🚶",["a pedestrian zone","步行区"],["make streets safer for pedestrians","让街道对行人更安全"]]
+  ]
+}

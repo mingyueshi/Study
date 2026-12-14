@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "instrument": [["a musical instrument","一件乐器"],["learn to play an instrument","学演奏一种乐器"]],
+    "piano": [["play the piano","弹钢琴"],["a piano lesson","一节钢琴课"]],
+    "violin": [["a violin case","小提琴盒"],["practise the violin","练习拉小提琴"]],
+    "guitar": [["an electric guitar","一把电吉他"],["tune a guitar","给吉他调音"]],
+    "drum": [["beat the drum","敲鼓"],["a drum solo","一段鼓独奏"]],
+    "flute": [["play the flute","吹长笛"],["a silver flute","一支银色长笛"]],
+    "trumpet": [["a trumpet player","小号手"],["the sound of a trumpet","小号的声音"]],
+    "concert": [["go to a concert","去听音乐会"],["a school concert","学校音乐会"]],
+    "band": [["join a band","加入乐队"],["a rock band","一支摇滚乐队"]],
+    "stage": [["walk onto the stage","走上舞台"],["the front of the stage","舞台前沿"]],
+    "song": [["sing a song together","一起唱首歌"],["write a song for Mum","给妈妈写首歌"]],
+    "melody": [["a simple melody","简单的旋律"],["hum the melody","哼出曲调"]]
+  },
+  "junior": [
+    ["voice","/vɔɪs/","n. 嗓音；声音","🎤",["a clear singing voice","清亮的歌声"],["recognise her voice","听出她的声音"]],
+    ["beat","/biːt/","n. 节拍","🥁",["clap to the beat","跟着节拍鼓掌"],["a steady beat","稳定的节拍"]],
+    ["tune","/tjuːn/","n. 曲调；旋律","🎶",["a familiar tune","熟悉的曲调"],["play a tune on the piano","用钢琴弹一支曲子"]],
+    ["choir","/ˈkwaɪə/","n. 合唱团","🎙️",["sing in a choir","在合唱团唱歌"],["choir practice","合唱团排练"]],
+    ["audience","/ˈɔːdiəns/","n. 观众；听众","👥",["perform in front of an audience","在观众面前表演"],["a large audience","众多听众"]],
+    ["perform","/pəˈfɔːm/","v. 表演；演奏","🎭",["perform on stage","登台表演"],["perform a new song","演唱一首新歌"]]
+  ],
+  "senior": [
+    ["rhythm","/ˈrɪðəm/","n. 节奏","🪘",["follow the rhythm","跟着节奏"],["a change of rhythm","节奏的变化"]],
+    ["composer","/kəmˈpəʊzə/","n. 作曲家","🎼",["a classical composer","一位古典音乐作曲家"],["meet the composer of the piece","见见这首曲子的作曲者"]],
+    ["orchestra","/ˈɔːkɪstrə/","n. 管弦乐团","🎻",["conduct an orchestra","指挥管弦乐团"],["a youth orchestra","一支青少年管弦乐团"]],
+    ["rehearsal","/rɪˈhɜːsəl/","n. 排练；彩排","🎹",["a dress rehearsal","带妆彩排"],["attend the final rehearsal","参加最后一次排练"]],
+    ["harmony","/ˈhɑːməni/","n. 和声；协调","🎵",["sing in harmony","唱出和声"],["add harmony to a melody","给旋律配和声"]],
+    ["compose","/kəmˈpəʊz/","v. 作曲；创作","🖊️",["compose a piece of music","创作一首乐曲"],["compose music for a film","为电影作曲"]]
+  ]
+}

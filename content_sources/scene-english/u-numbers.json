@@ -1,0 +1,36 @@
+{
+  "primary": {
+    "one": [["one more time","再来一次"],["one by one","一个接一个"]],
+    "two": [["two pairs of socks","两双袜子"],["cut it in two","把它切成两半"]],
+    "three": [["three little pigs","三只小猪"],["count to three","数到三"]],
+    "four": [["the four seasons","四季"],["a table for four","一张四人桌"]],
+    "five": [["five minutes later","五分钟后"],["Give me five!","来击个掌！"]],
+    "six": [["six eggs in a box","盒子里的六个鸡蛋"],["at six in the morning","在早上六点"]],
+    "seven": [["seven days a week","一周七天"],["a seven-year-old boy","一个七岁的男孩"]],
+    "eight": [["eight legs","八条腿"],["a group of eight","一个八人小组"]],
+    "nine": [["A cat has nine lives.","猫有九条命。"],["half past nine","九点半"]],
+    "ten": [["count down from ten","从十开始倒数"],["ten out of ten","满分十分，得了十分"]],
+    "eleven": [["eleven players on a team","一支队里的十一名队员"],["turn eleven next month","下个月满十一岁"]],
+    "twelve": [["twelve months in a year","一年十二个月"],["a box of twelve pencils","一盒十二支铅笔"]],
+    "thirteen": [["thirteen years old","十三岁"],["open your book at page thirteen","把书翻到第十三页"]],
+    "fifteen": [["fifteen minutes before lunch","午饭前十五分钟"],["fifteen points","十五分"]],
+    "twenty": [["twenty students in our class","我们班的二十名学生"],["count in twos up to twenty","两个两个地数到二十"]],
+    "hundred": [["a hundred metres","一百米"],["two hundred people","两百人"]]
+  },
+  "junior": [
+    ["thousand","/ˈθaʊzənd/","num. 千","🔢",["a thousand steps","一千步"],["three thousand books","三千本书"]],
+    ["million","/ˈmɪljən/","num. 百万","💰",["one million people","一百万人"],["millions of stars","数百万颗星星"]],
+    ["half","/hɑːf/","n. 一半；半","🌗",["half an hour","半小时"],["half of the class","班里一半的同学"]],
+    ["double","/ˈdʌbəl/","v. 使加倍；翻倍","✌️",["double the number","把这个数翻一倍"],["double the amount of milk","把牛奶的量加倍"]],
+    ["total","/ˈtəʊtəl/","n. 总数；合计","🧮",["a total of thirty points","总共三十分"],["work out the total","算出总数"]],
+    ["even","/ˈiːvən/","adj. 偶数的；均等的","👯",["an even number","一个偶数"],["divide the class into even groups","把全班分成人数相同的小组"]]
+  ],
+  "senior": [
+    ["fraction","/ˈfrækʃən/","n. 分数；小部分","🍕",["write a decimal as a fraction","把小数写成分数"],["a fraction of a second","一眨眼的工夫"]],
+    ["percentage","/pəˈsentɪdʒ/","n. 百分比","📊",["calculate the percentage","计算百分比"],["a small percentage of students","一小部分学生"]],
+    ["average","/ˈævərɪdʒ/","n. 平均数；平均水平","📈",["work out the average","算出平均数"],["above the national average","高于全国平均水平"]],
+    ["ratio","/ˈreɪʃiəʊ/","n. 比；比率","⚖️",["a ratio of two to one","二比一的比例"],["the ratio of teachers to students","师生比"]],
+    ["estimate","/ˈestɪmeɪt/","v. 估算；估计","🤔",["estimate the cost of a trip","估算旅行费用"],["estimate the distance","估计距离"]],
+    ["sequence","/ˈsiːkwəns/","n. 数列；顺序","🔢",["a sequence of odd numbers","一个由奇数组成的数列"],["find the next term in the sequence","找出数列的下一项"]]
+  ]
+}

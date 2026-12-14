@@ -115,6 +115,10 @@
         hint: '开头是 ' + card.en.split(/\s+/)[0] + ' …'};
     }
     if (kind === 'words') {
+      if (card.headword) {
+        return {task: '用 ' + card.headword + ' 说出这组搭配', question: card.zh,
+          answer: card.en, hint: '开头是 ' + card.en.split(/\s+/)[0] + ' …'};
+      }
       const spelling = mode === 'spell';
       const english = mode === 'meaning';
       return {
@@ -226,12 +230,15 @@
     const firstLine = lines.find(line => line.story.id === storySelect.value);
     if (firstLine) readStory(lines, firstLine);
   });
+  function firstCard(items) {
+    const selected = items.findIndex(c => c.source?.matches('.reading-selected,.tts-playing'));
+    if (selected >= 0) return selected;
+    return Math.max(0, items.findIndex(c => c.source?.matches(':target,.learned-flash') || c.story?.matches(':target')));
+  }
   start.addEventListener('click', () => {
     cards = collect();
     if (!cards.length) return;
-    const selected = cards.findIndex(c => c.source?.matches('.reading-selected,.tts-playing'));
-    const linked = cards.findIndex(c => c.source?.matches(':target,.learned-flash') || c.story?.matches(':target'));
-    const first = Math.max(0, selected >= 0 ? selected : linked);
+    const first = firstCard(cards);
     if (document.querySelector('.tts-active')) window.TTS?.resetSequence();
     if (kind === 'texts') {
       storySelect.hidden = cards.every(card => card.story === cards[0].story);
@@ -248,6 +255,29 @@
     dialog.focus();
   });
   start.hidden = false;
+  // 搭配练习单独取当前画面里的短语，优先从刚点读的那一条开始。
+  const practice = document.getElementById('words-practice');
+  if (practice) {
+    practice.hidden = false;
+    practice.addEventListener('click', () => {
+      const words = collect().filter(c => c.source.querySelector('.word-pairs'));
+      if (!words.length) return;
+      const first = firstCard(words);
+      const groups = [...words.slice(first), ...words.slice(0, first)].map(word => {
+        const pairs = [...word.source.querySelectorAll('.word-pairs button')];
+        if (pairs[1]?.matches('.reading-selected-detail')) pairs.reverse();
+        return pairs.map(pair => ({headword: word.en, en: pair.dataset.say, zh: text(pair, 'i')}));
+      });
+      if (document.querySelector('.tts-active')) window.TTS?.resetSequence();
+      cards = groups.map(group => group[0]).concat(groups.flatMap(group => group.slice(1)));
+      modes.replaceChildren();
+      mode = 'pairs';
+      swap = false;
+      begin(cards.slice(0, 5));
+      dialog.showModal();
+      dialog.focus();
+    });
+  }
   listen.addEventListener('click', example);
   hint.addEventListener('click', () => {
     const question = questionFor(deck[index]);

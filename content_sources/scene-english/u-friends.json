@@ -1,0 +1,33 @@
+{
+  "primary": {
+    "friend": [["make new friends","交新朋友"],["a friend of mine","我的一位朋友"]],
+    "friendly": [["be friendly to new classmates","对新同学友好"],["a friendly smile","一个友好的微笑"]],
+    "boy": [["the boy in blue","穿蓝衣服的男孩"],["a boy from my class","我们班的一个男孩"]],
+    "girl": [["the girl with a ponytail","扎马尾的女孩"],["a group of girls","一群女孩"]],
+    "tall": [["as tall as my dad","和我爸爸一样高"],["How tall are you?","你有多高？"]],
+    "short": [["short curly hair","短卷发"],["too short to reach the shelf","个子太矮，够不到架子"]],
+    "strong": [["strong arms","强壮的手臂"],["grow big and strong","长得又高又壮"]],
+    "thin": [["a thin man with glasses","一个戴眼镜的瘦男人"],["a thin jacket","一件薄夹克"]],
+    "fat": [["a fat little cat","一只胖乎乎的小猫"],["a big fat bear","一头胖胖的大熊"]],
+    "quiet": [["keep quiet in the library","在图书馆里保持安静"],["a quiet place to read","一个安静的读书场所"]],
+    "hair": [["brush your hair","梳头发"],["tie your hair back","把头发扎到脑后"]],
+    "glasses": [["wear round glasses","戴圆框眼镜"],["take off my glasses","摘下我的眼镜"]],
+    "shoe": [["a pair of shoes","一双鞋"],["tie your shoes","系好鞋带"]]
+  },
+  "junior": [
+    ["classmate","/ˈklɑːsmeɪt/","n. 同班同学","🧑‍🎓",["meet my new classmates","见见我的新同学"],["sit beside a classmate","坐在一位同班同学旁边"]],
+    ["kind","/kaɪnd/","adj. 友善的；体贴的","🫶",["be kind to animals","善待动物"],["a kind thing to say","一句贴心的话"]],
+    ["shy","/ʃaɪ/","adj. 害羞的","☺️",["feel shy at first","起初觉得害羞"],["be shy around strangers","在陌生人面前害羞"]],
+    ["honest","/ˈɒnɪst/","adj. 诚实的；坦率的","🤝",["an honest answer","一个诚实的回答"],["be honest with your friends","对朋友坦诚"]],
+    ["curly","/ˈkɜːli/","adj. 卷曲的","🧑‍🦱",["long curly hair","长卷发"],["naturally curly hair","天生的卷发"]],
+    ["outgoing","/ˌaʊtˈɡəʊɪŋ/","adj. 外向的；爱交际的","😄",["an outgoing classmate","一位性格外向的同学"],["become more outgoing","变得更开朗"]]
+  ],
+  "senior": [
+    ["personality","/ˌpɜːsəˈnæləti/","n. 性格；个性","🎭",["a lively personality","活泼的性格"],["show your personality","展现你的个性"]],
+    ["appearance","/əˈpɪərəns/","n. 外表；相貌","🪞",["describe someone's appearance","描述某人的外貌"],["Don't judge people by their appearance.","不要以貌取人。"]],
+    ["generous","/ˈdʒenərəs/","adj. 慷慨的；大方的","🎁",["be generous with your time","舍得花时间帮助别人"],["a generous offer","一个慷慨的提议"]],
+    ["reliable","/rɪˈlaɪəbəl/","adj. 可靠的","🤝",["a reliable friend","一位靠得住的朋友"],["a reliable source of information","可靠的信息来源"]],
+    ["loyalty","/ˈlɔɪəlti/","n. 忠诚；忠心","🐕",["show loyalty to a friend","对朋友讲义气"],["earn the loyalty of a team","赢得团队的忠心"]],
+    ["considerate","/kənˈsɪdərət/","adj. 体贴的；替人着想的","💞",["be considerate of others","为别人着想"],["a considerate gesture","一个贴心的举动"]]
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "shape": [["in the shape of a star","呈星星的形状"],["change shape","改变形状"]],
+    "circle": [["draw a circle","画一个圆"],["sit in a circle","围成一圈坐"]],
+    "square": [["cut out a square","剪出一个正方形"],["a square table","一张方桌"]],
+    "triangle": [["a right triangle","直角三角形"],["the sides of a triangle","三角形的边"]],
+    "rectangle": [["draw a rectangle","画一个长方形"],["the area of a rectangle","长方形的面积"]],
+    "oval": [["an oval mirror","一面椭圆形的镜子"],["draw an oval","画一个椭圆"]],
+    "diamond": [["a diamond shape","菱形"],["a diamond pattern","菱形图案"]],
+    "heart": [["a paper heart","一颗纸做的爱心"],["draw a heart","画一个心形"]],
+    "cube": [["an ice cube","一块冰"],["the faces of a cube","正方体的面"]],
+    "cone": [["an ice cream cone","一个冰淇淋蛋筒"],["a traffic cone","一个交通锥"]],
+    "pyramid": [["a square pyramid","底面是正方形的四棱锥"],["build a pyramid of blocks","用积木搭一座金字塔"]],
+    "line": [["a straight line","一条直线"],["draw a line under the word","在单词下画一条线"]]
+  },
+  "junior": [
+    ["angle","/ˈæŋɡəl/","n. 角；角度","📐",["a right angle","直角"],["measure an angle","量角度"]],
+    ["side","/saɪd/","n. 边；侧面","🔺",["three equal sides","三条相等的边"],["on the other side","在另一边"]],
+    ["length","/leŋθ/","n. 长度","📏",["measure the length","测量长度"],["the same length","一样长"]],
+    ["width","/wɪdθ/","n. 宽度","↔️",["the width of the desk","书桌的宽度"],["double the width","把宽度加倍"]],
+    ["area","/ˈeəriə/","n. 面积；区域","🟩",["find the area","求面积"],["a play area","一块游戏区"]],
+    ["round","/raʊnd/","adj. 圆形的","⚪",["a round window","一扇圆窗"],["a round face","一张圆脸"]]
+  ],
+  "senior": [
+    ["parallel","/ˈpærəlel/","adj. 平行的","🛤️",["parallel lines","平行线"],["parallel to the ground","与地面平行"]],
+    ["surface","/ˈsɜːfɪs/","n. 表面","🪞",["surface area","表面积"],["a smooth surface","光滑的表面"]],
+    ["volume","/ˈvɒljuːm/","n. 体积；容积","📦",["calculate the volume","计算体积"],["the volume of water","水的体积"]],
+    ["dimension","/daɪˈmenʃən/","n. 维度；尺寸","🧊",["in three dimensions","在三维空间中"],["check the dimensions","核对尺寸"]],
+    ["proportion","/prəˈpɔːʃən/","n. 比例","⚖️",["in proportion to its size","与它的大小成比例"],["out of proportion","比例失调"]],
+    ["symmetry","/ˈsɪmətri/","n. 对称","🦋",["a line of symmetry","对称轴"],["the symmetry of a butterfly","蝴蝶的对称性"]]
+  ]
+}
