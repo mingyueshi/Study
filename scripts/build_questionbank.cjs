@@ -154,7 +154,10 @@ function chineseQuestions() {
 const stripPos = (zh) => zh.replace(/^[a-zA-Z]+(?:\s*&\s*[a-zA-Z]+)*\.\s*/, '') || zh;
 
 function englishQuestions() {
-  const units = ENGLISH.ENGLISH_UNITS || [];
+  // 已发布批次按原教材词池计算干扰项，教师补充词不参与这批题的抽样。
+  const units = ENGLISH.ENGLISH_UNITS.map(unit => ({
+    ...unit, words: unit.words.filter(word => word.tag !== 'review'),
+  }));
   const poolByBook = new Map();
   for (const unit of units) {
     const pool = poolByBook.get(unit.book) || [];

@@ -14,6 +14,11 @@ function w(en, ipa, zh, emoji, segments, memo) {
   return { en, ipa, zh, emoji: emoji || '', segments: segments || '', memo: memo || '' };
 }
 
+// 老师补充的复习词独立编排，搭配和对话放在 english-expressions 对应单元。
+function reviewWord(word, relations) {
+  return { ...word, tag: 'review', relations };
+}
+
 const ENGLISH_UNITS = [
   {
     id: '4a-u1', book: '四年级上册', name: 'Unit 1  I love sports', zh: '我爱运动', emoji: '⚽', color: '#4d96ff',
@@ -189,7 +194,7 @@ const ENGLISH_UNITS = [
     words: [
       w('wheel', '/wiːl/', 'n. 车轮', '🛞', 'wh|ee|l'),
       w('left', '/left/', 'adv. & n. 向左；左边', '⬅️', 'l|e|ft'),
-      w('straight', '/streɪt/', 'adv. 笔直地', '⬆️', 'str|ai|ght', 'straight 中的 igh 读 /aɪ/，整词不要逐字母拼读。'),
+      w('straight', '/streɪt/', 'adv. 笔直地', '⬆️', 'str|ai|ght', 'straight 中的 ai 读 /eɪ/，gh 不发音。整个词读 /streɪt/。'),
       w('library', '/ˈlaɪbrəri/', 'n. 图书室；图书馆', '📚', 'li|bra|ry'),
       w('centre', '/ˈsentə/', 'n. 中心', '🎯', 'cen|tre'),
       w('cinema', '/ˈsɪnəmə/', 'n. 电影院', '🎬', 'ci|ne|ma'),
@@ -208,6 +213,16 @@ const ENGLISH_UNITS = [
       w('careful', '/ˈkeəfəl/', 'adj. 谨慎的；小心的', '⚠️', 'care|ful'),
       w('be careful', '/biː ˈkeəfəl/', '当心；小心', '🚧', 'be|careful'),
       w('underground', '/ˈʌndəɡraʊnd/', 'adv. 在地（面）下；n. 地铁', '🚇', 'under|ground', 'under（在下面）+ ground（地面），就是在地底下。'),
+      reviewWord(w('right', '/raɪt/', 'adv. 向右', '➡️', 'r|igh|t', '伸出右手说 turn right，伸出左手说 turn left。'),
+        { opp: ['left'], group: ['straight', 'turn', 'cross'] }),
+      reviewWord(w('sports centre', '/ˈspɔːts ˌsentə/', 'n. 体育中心', '🏟️', 'sports|centre', '先读 sports，再读 centre。别漏掉 sports 末尾的 s，centre 是英式拼写。'),
+        { phrase: ['centre'], group: ['library', 'cinema', 'hospital'] }),
+      reviewWord(w('girl', '/ɡɜːl/', 'n. 女孩', '👧', 'g|ir|l', 'girl 和 bird 中的 ir 都读 /ɜː/。'),
+        { group: ['boy', 'woman', 'student'] }),
+      reviewWord(w('walk', '/wɔːk/', 'v. 走；步行', '🚶', 'w|al|k', '边走边说 walk。和 talk 一样，字母 l 不发音。'),
+        { group: ['step', 'cross', 'street'] }),
+      reviewWord(w('aunt', '/ɑːnt/', 'n. 姑母；姨母', '👩', 'au|nt', '爸爸的姐妹是姑姑，妈妈的姐妹是姨妈，英语都可以叫 aunt。'),
+        { group: ['uncle', 'woman', 'girl'] }),
     ],
   },
   {
@@ -2500,7 +2515,8 @@ ENGLISH_UNITS.forEach(unit => {
   });
 });
 
-const EN_ALL_WORDS = ENGLISH_UNITS.reduce((list, unit) => list.concat(unit.words), []);
+// 补充词可以关联原教材词，但不改变原教材的关联目标和跨册同形词定位。
+const EN_ALL_WORDS = ENGLISH_UNITS.flatMap(unit => unit.words.filter(word => word.tag !== 'review'));
 const EN_INDEX = new Map();
 EN_ALL_WORDS.forEach(word => {
   const bucket = EN_INDEX.get(word.en) || [];
@@ -2571,8 +2587,8 @@ function plainZh(zh) {
     .replace(/；(?:modal v|interj|n|v|adj|adv|prep|conj|det|pron)\.\s*/g, '；')
     .replace(/，(?:modal v|interj|n|v|adj|adv|prep|conj|det|pron)\.\s*/g, '，');
 }
-function resolveLink(source, en) {
-  const bucket = EN_INDEX.get(en);
+function resolveLink(source, en, local) {
+  const bucket = local ? [local] : EN_INDEX.get(en);
   if (bucket && bucket.length) {
     const same = bucket.filter(word => word.unitId === source.unitId);
     const target = same.length ? same[0] : bucket[0];
@@ -2584,6 +2600,15 @@ function resolveLink(source, en) {
 /* 第二步：优先采用单元编排；其余词使用通用规则。 */
 ENGLISH_UNITS.forEach(unit => {
   unit.words.forEach((word, index) => {
+    if (word.tag === 'review') {
+      word.phrases = [];
+      word.links = RELATION_ORDER.flatMap(type => (word.relations[type] || []).map(en => {
+        const local = unit.words.find(target => target.en === en);
+        return { type, ...resolveLink(word, en, local) };
+      }));
+      delete word.relations;
+      return;
+    }
     word.phrases = ENGLISH_PHRASES[word.en] || [];
     const curated = CURATED_WORD_LINKS[unit.id]?.[word.en];
     if (curated) {

@@ -64,7 +64,12 @@ def plain(value):
 def item_defaults(raw, module, source, kind, title, labels=None, image=None):
     labels = labels or LABELS
     summary = raw.get('zh') or raw.get('overview') or raw.get('goal') or ''
-    sections = [{'type': 'text', 'title': labels.get(k, k), 'text': plain(v)} for k, v in raw.items()
+    content = raw
+    if module.code == 'english' and kind == 'word' and raw.get('tag') == 'review':
+        # 教师补充词直接用教学分节。拆读另有按钮，单元和关联词定位只留在源数据中。
+        content = {'ipa': raw.get('ipa'), 'memo': raw.get('memo'),
+                   'related': [f"{link['en']} {link['zh']}" for link in raw.get('links', [])]}
+    sections = [{'type': 'text', 'title': labels.get(k, k), 'text': plain(v)} for k, v in content.items()
                 if k not in SKIP | {'title', 'en', 'idiom', 'zh', 'overview', 'goal'} and v]
     fig = raw.get('fig')
     if isinstance(fig, str) and fig.strip():

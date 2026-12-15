@@ -12,6 +12,7 @@
 | 数学、语文教材 | `math-data.js`、`knowledge-data.js`、图示与 `images/` | `make mathbook-data chinesebook-data` |
 | 图形运动实验室 | `geometry-lab.json`（图形顶点、实验手记和挑战目标，生成时校验） | `make study-topics-data` |
 | 英语教材、日常用语 | `english-data.js`、`english-word-links.json`、`english-daily-phrases.json` | 教材关联词由 Django 直接读取，教材快照导出也使用同一编排。运行 `node content_sources/test/test-english.js` 校验。日常用语将教材词卡与借物、购物、问路自编口语合并，修改后运行 `make phrases-data` 和 `.venv/bin/python manage.py test phrases` |
+| 英语复习补词 | 在单元末尾用 `reviewWord` 编排独立词卡和关联词，搭配与对话沿用下方单元文件。 | 按单元保留独立学习记录，不参与历史题库抽样，不沿用其他单元同形词的例子或词义绑定。新增词卡和单元编排须同步[基础包](../docs/local-development.md#基础包维护)。 |
 | 教材词卡拓展 | `english-expressions/<单元编号>.json`，按教材英文词头排列。`phrases` 放两条搭配或常用语，`dialogue` 放一来一回的两句台词，每条按 `[英文, 中文]` 保存。 | 单元页和学习页共用这份自编内容。Django 直接读文件，保留原有例子，受导入保护的词卡不追加。运行 `node content_sources/test/test-english.js` 校验，无需重新导入教材或生成日常用语题库。 |
 | 英语语法 | `grammar/`（原始知识点和巩固题），`grammar/topic-links.json`（专题总览、整章专题入口和速查笔记） | 原始知识点改后运行 `make grammar-data`。导航由 Django 读取，修改后运行 `.venv/bin/python manage.py test grammar`，保留知识点 ID 和题库关联 |
 | 英语代词 | `english-pronouns.json`（8 课词形、音标、双语例句、亲子活动与填空） | Django 直接读取并校验。保留各课 `id`，每个例句写一次目标词，音标字段不含斜线。改后运行 `.venv/bin/python manage.py test grammar.tests.PronounTopicTests` |

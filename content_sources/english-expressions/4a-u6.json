@@ -19,5 +19,10 @@
   "cross": {"phrases":[["cross the bridge","过桥"],["cross the river","过河"]],"dialogue":[["Do we need to cross the bridge?","我们要过桥吗？"],["No, the playground is on this side.","不用，游乐场就在这边。"]]},
   "careful": {"phrases":[["a careful look","仔细看一眼"],["a careful driver","一位谨慎的司机"]],"dialogue":[["Take a careful look at the picture.","仔细看一看这幅画。"],["Oh, there's a face in the clouds!","哇，云里藏着一张脸！"]]},
   "be careful": {"phrases":[["be careful on the stairs","上下楼梯要小心"],["be careful not to slip","小心别滑倒"]],"dialogue":[["Be careful not to slip on the ice.","小心别在冰上滑倒。"],["I'll hold your hand.","我会拉着你的手。"]]},
-  "underground": {"phrases":[["live underground","生活在地下"],["an underground station","一座地铁站"]],"dialogue":[["Which animals live underground?","哪些动物住在地下？"],["Moles do!","鼹鼠呀！"]]}
+  "underground": {"phrases":[["live underground","生活在地下"],["an underground station","一座地铁站"]],"dialogue":[["Which animals live underground?","哪些动物住在地下？"],["Moles do!","鼹鼠呀！"]]},
+  "right": {"phrases":[["turn right","向右转"],["on your right","在你的右边"]],"dialogue":[["Do I turn left at the library?","到图书馆要向左转吗？"],["No, turn right. The cinema is on your right.","不，向右转。电影院就在你的右边。"]]},
+  "sports centre": {"phrases":[["go to the sports centre","去体育中心"],["at the sports centre","在体育中心"]],"dialogue":[["How do I get to the sports centre?","去体育中心怎么走？"],["Go straight and turn right at the museum.","直走，到博物馆再向右转。"]]},
+  "girl": {"phrases":[["the girl in red","穿红衣服的女孩"],["the girl with a kite","拿着风筝的女孩"]],"dialogue":[["Who's the girl with a kite?","拿着风筝的女孩是谁？"],["She's my sister. Let's fly the kite with her!","她是我妹妹。我们和她一起放风筝吧！"]]},
+  "walk": {"phrases":[["walk to school","步行去上学"],["walk home","走路回家"]],"dialogue":[["Shall we walk to the library?","我们走路去图书馆好吗？"],["Sure! It's next to the supermarket.","好呀！图书馆就在超市旁边。"]]},
+  "aunt": {"phrases":[["visit my aunt","去看望我的姑姑"],["my aunt's house","我姨妈家"]],"dialogue":[["Where are you going tomorrow?","你明天要去哪儿？"],["I'm going to visit my aunt. She lives near the hospital.","我要去看望姑姑。她住在医院附近。"]]}
 }

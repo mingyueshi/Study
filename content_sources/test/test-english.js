@@ -67,8 +67,22 @@ for (const unit of ENGLISH_UNITS) {
     }
   }
 }
-ok(total === 310, '总词数应为 310，实际 ' + total);
+ok(total === 315, '总词数应为 315，实际 ' + total);
 ok(ENGLISH_WORDS.length === total, '练习索引导出数应与词卡数一致');
+
+const directions = ENGLISH_UNITS.find(unit => unit.id === '4a-u6').words;
+const review = ['straight', 'left', 'right', 'supermarket', 'library', 'cinema', 'hospital', 'sports centre',
+  'museum', 'woman', 'girl', 'tomorrow', 'walk', 'wish', 'aunt', 'careful'];
+for (const en of review) {
+  ok(directions.filter(word => word.en === en).length === 1, '四上第 6 单元复习词需有独立词卡：' + en);
+}
+ok(directions.length === 26 && directions.slice(21).every(word => word.tag === 'review'),
+  '四上第 6 单元的 5 张复习词卡应排在原有 21 张词卡之后');
+ok(directions.find(word => word.en === 'right')?.zh.includes('向右'), '问路时 right 表示向右');
+ok(directions.find(word => word.en === 'sports centre')?.zh.includes('体育中心'), 'sports centre 表示体育中心');
+const straight = directions.find(word => word.en === 'straight');
+ok(straight?.ipa === '/streɪt/' && straight.memo.includes('ai 读 /eɪ/') && straight.memo.includes('gh 不发音'),
+  'straight 的音标和发音提示应一致，ai 读 /eɪ/，gh 不发音');
 
 console.log('— 搭配和双人对话 —');
 const expressionKey = en => en.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();

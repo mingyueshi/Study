@@ -76,6 +76,32 @@ def knowledge_snapshot():
 
 
 class EnglishTextbookTests(PlatformFixture):
+    def test_review_word_keeps_its_own_unit_and_only_displays_teaching_content(self):
+        snapshot = english_snapshot()
+        snapshot['modules'][0]['data']['ENGLISH_UNITS'].append({
+            'id': '4a-u6', 'book': '四年级上册', 'name': 'Unit 6 Find your way',
+            'words': [{
+                'key': '4a-u6:right', 'unitId': '4a-u6', 'tag': 'review', 'en': 'right',
+                'ipa': '/raɪt/', 'zh': 'adv. 向右', 'memo': '伸出右手。',
+                'parts': [{'t': 'igh', 'd': '第 2段'}],
+                'links': [{'type': 'opp', 'en': 'left', 'zh': '向左', 'inBook': True, 'key': '4a-u6:left'}],
+            }],
+        })
+        import_snapshot(snapshot, publish=True)
+        import_snapshot(snapshot, publish=True)
+        item = ContentItem.objects.get(source_key='primary:english:4a-u6:4a-u6:right')
+        self.assertEqual(item.placements.get().unit.code, '4a-u6')
+        unit = self.client.get('/books/primary-english-first/?unit=4a-u6&tab=words')
+        self.assertContains(unit, 'data-say-seq="right"', count=1)
+        self.assertContains(unit, 'data-say="left"')
+        detail = self.client.get(f'/items/{item.pk}/')
+        for page in (unit, detail):
+            for text in ('向右', '/raɪt/', '伸出右手。', 'data-say="igh"', 'data-say="turn right"'):
+                self.assertContains(page, text)
+        self.assertContains(detail, 'left 向左')
+        for metadata in ('unitId', 'inBook', '4a-u6:left'):
+            self.assertNotContains(detail, metadata)
+
     def test_unit_and_detail_share_additional_expressions_without_altering_original_cards(self):
         snapshot = english_snapshot()
         original = [{'en': 'play sports', 'zh': '做运动'}]
