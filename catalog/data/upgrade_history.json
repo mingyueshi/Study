@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "e4be897c8dc9c22ca0ba455ca380d4419c5f0b69",
+      "date": "2026-12-16",
+      "title": "支持部署和备份恢复时自动升级英语教材，修复镜像登记"
+    },
+    {
       "revision": "ba27ff1df6eda7f1938d59cd52b620c3460e28c8",
       "date": "2026-12-15",
       "title": "补齐四上英语第六单元复习词卡并修正 straight 发音提示"
