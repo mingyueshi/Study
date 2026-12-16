@@ -82,10 +82,19 @@ if args[-1:] == ['deploy-backup']:
                 self.trace.unlink(missing_ok=True)
                 calls = self.docker_commands(self.run_make(action))
                 actions = [call[-1] for call in calls]
+                stop = next(i for i, call in enumerate(calls) if call == ['stop', 'app'])
+                self.assertLess(actions.index('preflight'), stop)
+                self.assertLess(stop, actions.index('deploy-backup'))
                 self.assertLess(actions.index('deploy-backup'), actions.index('prepare'))
                 start = next(i for i, call in enumerate(calls) if call[0] == 'up' and call[-1] == 'app' and '--wait' in call)
                 self.assertLess(actions.index('prepare'), start)
+                self.assertIn('--force-recreate', calls[start])
+                self.assertFalse(any('--force-recreate' in call for call in calls if call[-1] == 'db'))
                 self.assertTrue(any(call[-2:] == ['finish-deploy-backup', 'primary-test.tar.gz'] for call in calls[start + 1:]))
+
+    def test_preflight_conflict_keeps_app_running_without_backup_or_migration(self):
+        calls = self.docker_commands(self.run_make('update', fail='preflight', success=False))
+        self.assertFalse(any(c[0] == 'stop' or c[-1] in ('deploy-backup', 'prepare') for c in calls))
 
     def test_unsuccessful_deploy_or_empty_database_skips_cleanup(self):
         for fail in ('deploy-backup', 'prepare', '--no-build', ''):

@@ -12,9 +12,24 @@ import urllib.request
 import urllib.parse
 from uuid import uuid4
 
-from runtime import BASELINE_UPGRADE_SOURCES, ENGLISH_WORD_MARKS_BASELINE, HERITAGE_ANSWERS_BASELINE, digest
+from runtime import (BASELINE_UPGRADE_SOURCES, ENGLISH_UNIT6_BASELINE, ENGLISH_WORD_MARKS_BASELINE,
+                     HERITAGE_ANSWERS_BASELINE, STUDY_RECORDS_BASELINE, digest)
 
 ROOT = Path(__file__).resolve().parent.parent
+
+UNIT6_CHECK = """
+from catalog.models import Unit
+unit = Unit.objects.get(textbook_book__code='primary-english-first', code='4a-u6')
+cards = list(unit.placements.filter(item__kind='word').select_related('item').order_by('order'))
+assert [p.order for p in cards] == list(range(26))
+assert [p.item.title for p in cards[21:]] == ['right', 'sports centre', 'girl', 'walk', 'aunt']
+assert all(p.item.source_key == 'primary:english:4a-u6:4a-u6:' + p.item.title and p.item.status == 'published'
+           for p in cards[21:])
+straight = next(p.item for p in cards if p.item.title == 'straight')
+hint, = [section for section in straight.sections if section['title'] == '记忆提示']
+assert hint['text'] == straight.source_payload['memo'] == 'straight 中的 ai 读 /eɪ/，gh 不发音。整个词读 /streɪt/。'
+print([p.item_id.hex for p in cards])
+"""
 
 
 def run(*args, **kwargs):
@@ -30,6 +45,8 @@ def run(*args, **kwargs):
 def main():
     image_digest = digest()
     previous_digests = BASELINE_UPGRADE_SOURCES[image_digest]
+    if image_digest == ENGLISH_UNIT6_BASELINE:
+        assert STUDY_RECORDS_BASELINE in previous_digests, '第六单元教材必须能从站点原有版本升级'
     project = 'primary-smoke-' + uuid4().hex[:8]
     with socket.socket() as sock:
         sock.bind(('127.0.0.1', 0))
@@ -37,7 +54,9 @@ def main():
     with tempfile.TemporaryDirectory(prefix='primary-docker-test-') as scratch:
         envfile = Path(scratch) / '.env.production'
 
-        release_env = {**os.environ, 'XDG_STATE_HOME': scratch}
+        # 宿主机环境变量优先于 --env-file，强制所有命令使用本次随机项目和回环端口。
+        release_env = {**os.environ, 'XDG_STATE_HOME': scratch, 'COMPOSE_PROJECT_NAME': project,
+                       'PRIMARY_PORT': str(port), 'PRIMARY_BIND': '127.0.0.1'}
 
         def make(target, *args, **kwargs):
             return run('make', target, f'ENV_FILE={envfile}', *args, env=release_env, **kwargs)
@@ -45,7 +64,7 @@ def main():
         make('env', 'DOMAIN=study.test')
         envfile.write_text(envfile.read_text().replace('COMPOSE_PROJECT_NAME=primary-system',
                           f'COMPOSE_PROJECT_NAME={project}').replace('PRIMARY_PORT=8012', f'PRIMARY_PORT={port}'))
-        compose_env = {**os.environ, 'PRIMARY_ENV_FILE': str(envfile)}
+        compose_env = {**release_env, 'PRIMARY_ENV_FILE': str(envfile)}
 
         def compose(*args, **kwargs):
             return run('docker', 'compose', '--env-file', str(envfile), '-f', 'compose.yaml',
@@ -64,6 +83,7 @@ def main():
 
         try:
             make('deploy')
+            unit6_ids = shell(UNIT6_CHECK).splitlines()[-1] if image_digest == ENGLISH_UNIT6_BASELINE else None
             # 只在本次临时 PostgreSQL 集群的新测试库运行；不更改应用角色权限。
             compose('run', '--rm', '--no-deps', '-T', 'ops', 'python', '-c', """
 import os
@@ -128,7 +148,8 @@ response = client.post('/accounts/login/', {'username': user.username, 'password
 assert response.status_code == 302
 assert client.cookies['primary_sessionid']['secure']
 assert client.get('/me/', secure=True).status_code == 200
-Progress.objects.create(user=user, item=ContentItem.objects.first(), status='mastered', note='部署更新保留学习记录', revision=7)
+straight = ContentItem.objects.get(source_key='primary:english:4a-u6:4a-u6:straight')
+Progress.objects.create(user=user, item=straight, status='mastered', note='部署更新保留学习记录', revision=7)
 """)
             # 通过真正的 Gunicorn HTTP 入口检查代理协议、CSRF 和登录 Cookie。
             with request('/accounts/login/') as response:
@@ -184,14 +205,14 @@ Progress.objects.create(user=user, item=ContentItem.objects.first(), status='mas
             shell('from django.conf import settings; assert not settings.SECURE_SSL_REDIRECT')
             envfile.write_text(envfile.read_text().replace('PRIMARY_HTTPS=0', 'PRIMARY_HTTPS=1'))
             make('reload-config')
-            # 本次独立测试库中制造待执行的 choices 迁移，验证先拒绝快速替换，再单独迁移。
-            shell("from django.db import connection; from django.db.migrations.recorder import MigrationRecorder; MigrationRecorder(connection).record_unapplied('incentives', '0003_entertainment_category')")
+            # 只在本次独立测试库实际退回旧结构，保留完整的迁移依赖关系。
+            compose('exec', '-T', 'app', 'python', 'manage.py', 'migrate', 'incentives', '0003', '--noinput')
             app_id = container_id('app')
             try:
                 make('apply', capture_output=True)
                 raise AssertionError('待执行迁移未阻止快速更新')
-            except subprocess.CalledProcessError:
-                pass
+            except subprocess.CalledProcessError as exc:
+                assert '数据库有待执行迁移' in exc.stderr
             assert container_id('app') == app_id
             with request('/healthz/') as response:
                 assert response.status == 200
@@ -209,7 +230,21 @@ Progress.objects.create(user=user, item=ContentItem.objects.first(), status='mas
                 if previous_schema:
                     # 只在独立演练库退回旧结构，备份含待执行迁移和真实学习记录。
                     compose('exec', '-T', 'app', 'python', 'manage.py', 'migrate', *previous_schema, '--noinput')
-                backup_digest = previous_digests[0]
+                backup_digest = STUDY_RECORDS_BASELINE if unit6_ids is not None else previous_digests[0]
+                if unit6_ids is not None:
+                    # 只在本次独立演练库复现旧教材。保留 straight 的学习记录，更新与恢复都必须补齐教材。
+                    shell(UNIT6_CHECK + """
+from django.db import transaction
+from catalog.models import ContentItem
+with transaction.atomic():
+    added = [p.item_id for p in cards[21:]]
+    placements, _ = unit.placements.filter(item_id__in=added).delete()
+    items, _ = ContentItem.objects.filter(pk__in=added).delete()
+    assert placements == items == 5
+    hint['text'] = straight.source_payload['memo'] = 'straight 中的 igh 读 /aɪ/，整词不要逐字母拼读。'
+    ContentItem.objects.filter(pk=straight.pk).update(sections=straight.sections, source_payload=straight.source_payload)
+    assert unit.placements.filter(item__kind='word').count() == 21
+""")
                 shell(f"""
 import json
 from pathlib import Path
@@ -233,15 +268,28 @@ path.write_text(json.dumps(state))
             make('backup-import', f'FILE={imported}')
             backup = imported.name
             imported.unlink()
+            app_id = container_id('app')
             make('update', 'PULL=0')
+            assert container_id('app') != app_id and container_id('db') == db_id
+            published = run('docker', 'image', 'inspect', '--format', '{{.Id}}', f'{project}:local',
+                            capture_output=True).stdout.strip()
+            active = run('docker', 'container', 'inspect', '--format', '{{.Image}}', container_id('app'),
+                         capture_output=True).stdout.strip()
+            assert active == published, '完整更新未启用本次构建的镜像'
+            shell("from pathlib import Path; assert any(p.read_text() == 'deploy-ready' for p in Path('/backups').glob('*.origin'))")
             check = """
 from accounts.models import User
 from learning.models import Progress
 assert User.objects.filter(username='deploy_learner').count() == 1
-p = Progress.objects.get(user__username='deploy_learner')
+p = Progress.objects.get(user__username='deploy_learner', item__source_key='primary:english:4a-u6:4a-u6:straight')
 assert (p.status, p.note, p.revision) == ('mastered', '部署更新保留学习记录', 7)
 """
-            shell(check)
+            def check_upgrade():
+                shell(check)
+                if unit6_ids is not None:
+                    assert shell(UNIT6_CHECK).splitlines()[-1] == unit6_ids, '升级前后教材词卡身份或顺序变化'
+
+            check_upgrade()
             shell(f"""
 import json
 from pathlib import Path
@@ -250,10 +298,10 @@ assert state['ready'] and state['baseline_digest'] == {image_digest!r}
 """)
             shell("from learning.models import Progress; Progress.objects.filter(user__username='deploy_learner').update(note='恢复前的修改')")
             make('restore', f'BACKUP={backup}')
-            shell(check)
+            check_upgrade()
             make('down')
             make('start')
-            shell(check)
+            check_upgrade()
             make('stop')
             make('start')
             make('restart')

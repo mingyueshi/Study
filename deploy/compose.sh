@@ -58,7 +58,7 @@ wait_app() {
         return 1
     fi
 }
-wait_up() { ensure_db; wait_app; }
+wait_up() { ensure_db; wait_app "$@"; }
 capture_candidate() {
     expected_image=$(docker image inspect --format '{{.Id}}' "$image_ref") || expected_image=
 }
@@ -103,7 +103,8 @@ case "$action" in
             echo '更新中止，服务保持停止。请保留上方备份，修复后重跑 make update，或按部署文档恢复。' >&2
             exit 1
         fi
-        wait_up
+        # 同一平台镜像重新构建时索引 ID 可能改变，必须让应用容器使用本次发布的镜像。
+        wait_up --force-recreate
         compose ps
         echo '部署完成，健康检查已通过。'
         finish_release "$deploy_backup"

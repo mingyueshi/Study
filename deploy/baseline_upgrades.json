@@ -1,0 +1,16 @@
+[
+  {
+    "from": "ba8cb5f5401217e456e215b35301aefedc8954077bf1eecb45d7572b0c261554",
+    "to": "c44b3ebd3effe3969126f107788d44d3c13754054fe0ccb81d3db7bc38664ca0",
+    "add": [
+      "4081e17979cf45858806b9717f811493",
+      "71b2aa85924247fb9e009501fc76a6b7",
+      "7f83af1203814df7964314b2c9acfd03",
+      "98666ee7cbac49708de402f8550af70f",
+      "c0469e30699b41d2bbf3405ecbde7d0a"
+    ],
+    "memo": {
+      "530995b9e38649ddab46b684eeea9a58": "straight 中的 igh 读 /aɪ/，整词不要逐字母拼读。"
+    }
+  }
+]

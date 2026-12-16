@@ -19,7 +19,27 @@ import runtime
 class PublishedBaselineTests(unittest.TestCase):
     def test_published_manifest_has_an_explicit_upgrade_policy(self):
         self.assertIn(runtime.digest(), runtime.BASELINE_UPGRADE_SOURCES,
-                      '基础包清单已变更。核对数据与迁移后登记兼容来源；需要专用升级时登记空元组。')
+                      '基础包没有可验证的升级记录，请检查正式导出结果和 deploy/baseline_upgrades.json。')
+        self.assertEqual(runtime.digest(), runtime.UPGRADES[-1]['to'])
+
+    def test_only_forward_changes_since_the_deployed_release_are_combined(self):
+        from config.base_data import BaselineError
+        from config.baseline_upgrades import validate_history
+        first = runtime.UPGRADES[0]
+        self.assertEqual((first['from'], first['to']), (runtime.STUDY_RECORDS_BASELINE, runtime.ENGLISH_UNIT6_BASELINE))
+        self.assertEqual((len(first['add']), len(first['memo'])), (5, 1))
+        pk = first['add'][0]
+        second = {'from': first['to'], 'to': 'a' * 64, 'add': [], 'memo': {pk: '旧提示'}}
+        steps = [first, second]
+        validate_history(steps)
+        added, hints = runtime.textbook_changes(runtime.INITIAL_BASELINE, second['to'], steps)
+        self.assertEqual(added, set(first['add']))
+        self.assertEqual(set(hints), {pk, *first['memo']})
+        self.assertEqual(runtime.textbook_changes(first['to'], second['to'], steps), (set(), {pk: {'旧提示'}}))
+        for invalid in ([second], [first, first], [first, dict(second, to=first['from'])],
+                        [first, dict(second, add=[pk], memo={})]):
+            with self.assertRaises(BaselineError):
+                validate_history(invalid)
 
 
 class RuntimeTests(unittest.TestCase):
@@ -92,6 +112,14 @@ class RuntimeTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, '待执行迁移'):
             runtime.check_existing()
         self.assertEqual((self.current / 'deployment.json').read_bytes(), before)
+
+    def test_full_update_checks_migration_dependencies_even_without_a_package_change(self):
+        before = runtime.read_state()
+        self.manage.side_effect = RuntimeError('迁移依赖不完整')
+        with self.assertRaisesRegex(RuntimeError, '迁移依赖不完整'):
+            runtime.preflight(allow_baseline_upgrade=True)
+        self.manage.assert_called_once_with('check_deployment_database', '--allow-pending')
+        self.assertEqual(runtime.read_state(), before)
 
     def test_preview_and_index_never_backup_or_import(self):
         backup = self.mock(runtime, 'backup')
@@ -276,6 +304,62 @@ class RuntimeTests(unittest.TestCase):
         self.manage.assert_any_call('check_deployment_database')
         self.assertNotIn('restore_postgres_baseline', [call.args[0] for call in self.manage.call_args_list])
         self.assertEqual(self.databases['live']['note'], '学习记录')
+        self.assertEqual((self.current / 'reference-assets/source.txt').read_text(), '固定来源')
+
+    def test_textbook_updates_require_preflight_and_retry_before_advancing_digest(self):
+        source, target = runtime.STUDY_RECORDS_BASELINE, runtime.ENGLISH_UNIT6_BASELINE
+        previous, _ = self.use_legacy_baseline(source, target)
+        with self.assertRaisesRegex(RuntimeError, 'make update'):
+            runtime.check_existing()
+        self.manage.assert_not_called()
+        command = ('upgrade_textbook_baseline', '--from-digest', source)
+
+        def fail_check(*args, **kwargs):
+            if args == command:
+                raise RuntimeError('教材冲突')
+
+        self.manage.side_effect = fail_check
+        with self.assertRaisesRegex(RuntimeError, '教材冲突'):
+            runtime.preflight(allow_baseline_upgrade=True)
+        self.assertEqual(runtime.read_state(compatible=False), previous)
+
+        def fail_apply(*args, **kwargs):
+            if args == (*command, '--apply'):
+                raise RuntimeError('事务失败')
+
+        self.manage.side_effect = fail_apply
+        with self.assertRaisesRegex(RuntimeError, '事务失败'):
+            runtime.prepare()
+        self.assertEqual(runtime.read_state(compatible=False), {**previous, 'ready': False})
+        self.manage.side_effect = None
+        self.manage.reset_mock()
+        runtime.prepare()
+        commands = [call.args for call in self.manage.call_args_list]
+        self.assertLess(commands.index(command), commands.index(('migrate', '--noinput')))
+        self.assertLess(commands.index(('migrate', '--noinput')), commands.index((*command, '--apply')))
+        self.assertEqual(runtime.read_state()['baseline_digest'], target)
+        self.manage.reset_mock()
+        runtime.prepare()
+        self.assertFalse(any(c.args[0] == command[0] for c in self.manage.call_args_list))
+
+    def test_old_textbook_backup_is_upgraded_only_in_the_temporary_database(self):
+        source, target = runtime.STUDY_RECORDS_BASELINE, runtime.ENGLISH_UNIT6_BASELINE
+        previous, _ = self.use_legacy_baseline(source, target)
+        archive = self.backup()
+
+        def command(*args, database=None, **kwargs):
+            if args[0] == 'upgrade_textbook_baseline':
+                self.assertEqual(args[1:], ('--from-digest', source, '--apply'))
+                self.assertTrue(database.startswith(runtime.pg.STAGE_PREFIX))
+                self.databases[database]['words'] = 26
+
+        self.manage.side_effect = command
+        runtime.restore(archive.name, validate_only=True)
+        self.assertEqual(runtime.read_state(compatible=False), previous)
+        self.assertNotIn('words', self.databases['live'])
+        runtime.restore(archive.name)
+        self.assertEqual(self.databases['live']['words'], 26)
+        self.assertEqual(runtime.read_state()['baseline_digest'], target)
         self.assertEqual((self.current / 'reference-assets/source.txt').read_text(), '固定来源')
 
     def test_known_baseline_upgrade_preflight_rejects_unknown_migrations(self):

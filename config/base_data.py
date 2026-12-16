@@ -154,7 +154,7 @@ def migrations(database):
     ]
 
 
-def export_package(source_path, output, *, replace=False):
+def export_package(source_path, output, *, replace=False, after_replace=None):
     output = Path(output)
     if output.is_symlink():
         raise BaselineError("输出目录不能是符号链接。")
@@ -258,7 +258,11 @@ def export_package(source_path, output, *, replace=False):
             os.replace(output, old)
             try:
                 os.replace(stage, output)
+                if after_replace:
+                    after_replace(old, output)
             except BaseException:
+                if not stage.exists():
+                    os.replace(output, stage)
                 os.replace(old, output)
                 raise
             shutil.rmtree(old)

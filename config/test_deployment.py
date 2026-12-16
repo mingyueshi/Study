@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 from django.db import DatabaseError
 from django.db import models
+from django.db.migrations.exceptions import InconsistentMigrationHistory
 from django.core.management import call_command, CommandError
 from django.test import SimpleTestCase, override_settings
 
@@ -77,6 +78,19 @@ class PostgresBaselineValueTests(SimpleTestCase):
 
 
 class MigrationCompatibilityTests(SimpleTestCase):
+    @patch('catalog.management.commands.check_deployment_database.MigrationExecutor')
+    @patch('catalog.management.commands.check_deployment_database.connection')
+    def test_missing_dependency_blocks_both_update_modes(self, connection, executor):
+        connection.vendor = 'postgresql'
+        loader = executor.return_value.loader
+        loader.applied_migrations = {('app', '0002')}
+        loader.disk_migrations = {('app', '0001'), ('app', '0002')}
+        loader.check_consistent_history.side_effect = InconsistentMigrationHistory('missing 0001')
+        for allow in (False, True):
+            with self.assertRaisesRegex(CommandError, '迁移依赖不完整'):
+                call_command('check_deployment_database', allow_pending=allow)
+        executor.return_value.migration_plan.assert_not_called()
+
     @patch('catalog.management.commands.check_deployment_database.MigrationExecutor')
     @patch('catalog.management.commands.check_deployment_database.connection')
     def test_pending_migration_requires_explicit_migration_mode(self, connection, executor):

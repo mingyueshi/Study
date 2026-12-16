@@ -99,9 +99,14 @@ python3.12 bootstrap.py --skip-install --refresh-data
 ```sh
 .venv/bin/python manage.py export_base_data --replace
 .venv/bin/python manage.py verify_base_data
+make test-deploy
 ```
 
 `--replace` 只允许替换格式与文件白名单均通过的既有基础包，拒绝普通文件夹和符号链接。分片、清单或来源文件缺失／损坏会中止，不会跳过检查继续启动。导出的新目录可能包含内部业务证据，提交前应自行核对范围；本项目按个人自用保存这些基础内容。
+
+正式替换 `data/baseline` 时，导出命令会对比前后两份发布包。仅追加迁移登记、向既有单元添加英语复习词卡（`tag=review`）及一一对应的编排、只改已有英语词卡的记忆提示时，会自动追加 [部署升级记录](../deploy/baseline_upgrades.json)。纠正提示时允许后台自动更新修改时间，更新已有站点时只合并提示。记录包含前后完整摘要、新词卡 UUID 和被替换的旧提示。部署从校验过的新包读取实际内容。导出到其他目录或同一内容重复导出不会追加记录。
+
+发布时将基础包与对应升级记录一起核对、提交。遇到删项、改义、移动原编排、表结构或其他数据变化时，导出会提示无法自动登记。此时 `make test-deploy` 会报缺少升级路径，发布前需单独实现并验证相应升级。不要手填摘要跳过检查。已有站点的执行步骤见[一键更新](docker-deployment.md#一键更新)。
 
 现有已迁移数据库可只读核对内容：
 

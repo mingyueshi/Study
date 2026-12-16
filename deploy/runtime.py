@@ -21,22 +21,16 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = Path('/data')
 BACKUPS = Path('/backups')
 CURRENT = DATA / 'current'
-INITIAL_BASELINE = 'c5d6403fd728a87d3a1fb6b935f46550870e2320fb91ebf800f9608532c42233'
-REWARD_CATEGORY_BASELINE = 'cfeea1c9702fe60da4f7355c4079251e38a4dc119edee460c1bdd2e9e5846573'
-ENGLISH_WORD_MARKS_BASELINE = '10221986903bc3a0416910ff849062efd440de40502a9e1302c6d727826a350e'
-HERITAGE_ANSWERS_BASELINE = '9080d0e11576a52831f0a9ca0fb36a3cff0497851814cd9e42bdf18583c8c1e1'
-STUDY_RECORDS_BASELINE = 'ba8cb5f5401217e456e215b35301aefedc8954077bf1eecb45d7572b0c261554'
-ENGLISH_UNIT6_BASELINE = 'c44b3ebd3effe3969126f107788d44d3c13754054fe0ccb81d3db7bc38664ca0'
-BASELINE_UPGRADE_SOURCES = {
-    # 四上第六单元补词并修正 straight 的记忆提示，旧库单靠迁移无法同步。
-    ENGLISH_UNIT6_BASELINE: (),
-    # 以下清单只增加迁移登记，基础表定义和数据分片一致。
-    STUDY_RECORDS_BASELINE: (HERITAGE_ANSWERS_BASELINE, ENGLISH_WORD_MARKS_BASELINE, REWARD_CATEGORY_BASELINE, INITIAL_BASELINE),
-    REWARD_CATEGORY_BASELINE: (INITIAL_BASELINE,),
-    ENGLISH_WORD_MARKS_BASELINE: (REWARD_CATEGORY_BASELINE, INITIAL_BASELINE),
-    HERITAGE_ANSWERS_BASELINE: (ENGLISH_WORD_MARKS_BASELINE, REWARD_CATEGORY_BASELINE, INITIAL_BASELINE),
-}
 sys.path.insert(0, str(ROOT))
+from config.base_data import read_manifest
+from config.baseline_upgrades import (
+    INITIAL_BASELINE, REWARD_CATEGORY_BASELINE, ENGLISH_WORD_MARKS_BASELINE, HERITAGE_ANSWERS_BASELINE,
+    STUDY_RECORDS_BASELINE, load_history, textbook_changes, upgrade_sources,
+)
+
+ENGLISH_UNIT6_BASELINE = 'c44b3ebd3effe3969126f107788d44d3c13754054fe0ccb81d3db7bc38664ca0'
+UPGRADES = load_history()
+BASELINE_UPGRADE_SOURCES = upgrade_sources(UPGRADES)
 
 
 def manage(*args, directory=None, database=None):
@@ -49,7 +43,7 @@ def manage(*args, directory=None, database=None):
 
 
 def digest():
-    return json.loads((ROOT / 'data/baseline/manifest.json').read_text())['digest']
+    return read_manifest(ROOT / 'data/baseline')['digest']
 
 
 def read_state(directory=None, *, compatible=True, allow_baseline_upgrade=False):
@@ -66,7 +60,7 @@ def read_state(directory=None, *, compatible=True, allow_baseline_upgrade=False)
         if stored_digest != image_digest:
             if stored_digest not in BASELINE_UPGRADE_SOURCES.get(image_digest, ()):
                 raise RuntimeError(f'基础包身份已改变（部署 {str(stored_digest)[:12]}，镜像 {image_digest[:12]}），'
-                                   '停止自动更新；请先验证专用数据升级流程。')
+                                   '没有已验证的正向升级路径。请核对镜像版本与 deploy/baseline_upgrades.json。')
             if not allow_baseline_upgrade:
                 raise RuntimeError('基础包身份需要兼容升级，请运行 make update 或 make deploy 完成备份和迁移。')
     return state
@@ -104,14 +98,23 @@ def operation_lock():
             yield
 
 
+def upgrade_textbook(state, *, apply=False, database=None):
+    source, target = state['baseline_digest'], digest()
+    if source != target and any(textbook_changes(source, target, UPGRADES)):
+        manage('upgrade_textbook_baseline', '--from-digest', source,
+               *(['--apply'] if apply else []), database=database)
+
+
 def preflight(*, allow_baseline_upgrade=False):
     pg.validate_config()
     state = None
     if CURRENT.exists():
         state = read_state(allow_baseline_upgrade=allow_baseline_upgrade)
         check_identity(state)
-        if state['baseline_digest'] != digest():
+        if allow_baseline_upgrade:
+            # A code-only release may also introduce migrations. Check before stopping the app.
             manage('check_deployment_database', '--allow-pending')
+            upgrade_textbook(state)
     elif not pg.is_empty():
         raise RuntimeError('数据库非空但没有部署记录，拒绝接管或覆盖。')
     manage('check', '--deploy', '--fail-level', 'ERROR')
@@ -224,6 +227,9 @@ def prepare():
     manage('build_feihualing_index', '--if-needed')
     manage('check_deployment_database')
     manage('check')
+    if state is not None:
+        # Commit the content transaction last. A crash before write_state is safe to retry.
+        upgrade_textbook(state, apply=True)
     write_state(CURRENT, ready=True, identity=identity)
     print('PostgreSQL 部署数据已就绪。', flush=True)
 
@@ -397,6 +403,7 @@ def validated_backup(path):
                 # 兼容旧备份也可能缺少新迁移，先在临时库完成升级，再校验和发布。
                 manage('check_deployment_database', '--allow-pending', database=database)
                 manage('migrate', '--noinput', directory=stage, database=database)
+                upgrade_textbook(state, apply=True, database=database)
             manage('check_deployment_database', database=database)
             verify_assets(stage, database)
             yield stage, database, state

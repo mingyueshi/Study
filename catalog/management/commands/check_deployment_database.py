@@ -1,5 +1,6 @@
 from django.core.management.base import BaseCommand, CommandError
 from django.db import connection
+from django.db.migrations.exceptions import InconsistentMigrationHistory
 from django.db.migrations.executor import MigrationExecutor
 
 
@@ -17,6 +18,10 @@ class Command(BaseCommand):
         unknown = set(executor.loader.applied_migrations) - set(executor.loader.disk_migrations)
         if unknown:
             raise CommandError('数据库包含当前代码未知的迁移，请使用匹配的代码版本。')
+        try:
+            executor.loader.check_consistent_history(connection)
+        except InconsistentMigrationHistory as exc:
+            raise CommandError(f'数据库迁移依赖不完整，请核对迁移记录和备份。{exc}') from exc
         if not options['allow_pending'] and executor.migration_plan(executor.loader.graph.leaf_nodes()):
             raise CommandError('数据库有待执行迁移；快速更新已拒绝，请使用 make update，或构建后执行 make db-migrate。')
         self.stdout.write('PostgreSQL 迁移状态校验通过。')

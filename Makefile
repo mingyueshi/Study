@@ -197,7 +197,7 @@ test-content-sources: ## 校验教材与专题的文件源
 
 test-deploy: ## 部署脚本与生产配置回归测试（不操作 Docker 或日常库）
 	$(PYTHON) -m unittest discover -s deploy/tests -v
-	$(MANAGE) test config.test_deployment
+	$(MANAGE) test config.test_deployment config.test_baseline_diff catalog.test_textbook_upgrade
 
 test-docker: ## Docker 完整演练：初始化、更新保留记录、备份恢复、重建持久化（独立卷）
 	$(PYTHON) deploy/smoke.py
