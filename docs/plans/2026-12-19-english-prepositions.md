@@ -31,6 +31,8 @@ mingyueshi/Study 的 main 基线 6ebaa0b，工作区干净。全站只有两处�
 
 补充（2026-12-19，自验后）：用户看四上第六单元的词卡时问到，hospital 配 in、supermarket 配 at、museum 配 in，为什么一会儿 in 一会儿 on。实际是 in 和 at 的分工，课文里 go straight on to the museum 的 on 属于 straight。原页面只把门口、车站、红绿灯这类点算作 at，没讲大地方的 in 和 at。补了三处：地点的 at 卡加一句「博物馆、超市、医院这样的大地方，只说在那个地点、做那里的事时，也用 at」，例句换成 Mum is at the supermarket 和 Turn right at the hospital；易混对照加第四对「in the museum 还是 at the museum？」，分辨方法里列出超市、医院、商店、体育场和英式 in hospital；提醒加一条「Go straight on 里的 on」。
 
+补充二（2026-12-19，自验后）：首版和第一次补充已随 e8aa8c7 提交。之后用户要求补上「大型公共交通工具通常用介词 on」。原页面只在两句提醒里顺带列过 on the bus 和 in a car，没有讲分工。补了四处：地点 on 卡的规则加一句「坐公共汽车、火车、飞机，也说 on」；地点组加第五对「in the car 还是 on the bus？」；提醒加一条「大交通工具用 on，小车用 in」，带一句 I came on my bike.；选一选加两题（I read books on the train.、Mum is in the taxi.）。现在共十对对照、六句提醒、十二道选一选、90 个点读按钮。依据是牛津高阶 on 词条「表示交通方式」一义（on the plane、travel on the bus/tube/coach、I came on my bike）和 in 词条的 She got in her car。把轮船、地铁、出租车也照这个分法，是我自编的归纳：词条的例句只到公共汽车、地铁（tube）、长途汽车、飞机、自行车和小汽车，列入待复核。
+
 与计划不同之处：
 
 - 参考资料用了八个页面，逐个打开核对过原文。牛津高阶 in、on、at 三个词条对得上 in 2021、in March、in spring、in the morning／afternoon／evening、on Sunday、on May the first、on the evening of May the first、a picture on a wall、on the left／right、on the bus、on the phone、on TV、at 2 o'clock、at night、at the weekend（标为英式）、at home、at the airport；British Council 的时间介词页写明 on the weekend 在美式英语里更常见，地点介词页对得上 in a bigger space、on a surface、at 后接做某项活动的地方（at work、at school）和 in a car；牛津 time、end 词条对得上 on time、in time、in the end、at the end of，noon、midnight、door 词条对得上 at noon、at midnight、at the door。British Council 地点介词页第一次猜的地址是「页面不存在」，搜索后才找到；剑桥词典被机器人验证拦下，没有采用。
@@ -50,5 +52,6 @@ mingyueshi/Study 的 main 基线 6ebaa0b，工作区干净。全站只有两处�
 - 无头 Chromium 在隔离库（日常库的副本，8013 端口）上逐项通过，共 17 项：初始猫在盒子里、停在「年」；点三句话后猫落到桌子和门口，朗读文本、图的标题和选中态一起变；初始可见的 67 个点读按钮各自朗读自己的文本，另外 3 个嵌套图说法和 10 个「听完整句」由切换和作答两项覆盖；朗读失败给出提示，取消不提示；嵌套图四个按钮和框上的标签都能切换，只列当前一层；五个时段的颜色分组和点读；选一选选错划掉、选对揭晓、再练一次恢复原样并把焦点放回第一个选项、十道全部答对后庆祝一次、「重新做一遍」恢复十道；键盘 Tab 和回车可用；`#time` 深链接打开后时间一节在视口内；无脚本时四层说法全部列出、切换按钮不出现、答案直接可见；动效跟随系统时猫有 0.5 秒过渡，轻柔、关闭和系统减少动态时直接落位，页面内切换偏好立即生效；320～1440 九档宽度（320、390、560、640、760、880、900、1074、1440）无横向溢出、元素不出视口，900 以下隐藏悬浮翻页按钮，1440 宽时句子排在场景右侧（断点是 1180）；深色、暖色和大字号下无溢出；本页目录可收起、可换边、窄屏可展开，相关学习三处链接正确；学习广场英语分类、语法总览（九张卡）、语法初认识章页、口诀页各有一处入口；场景单词四个时间分块各有一处链接、时分秒分块没有，点击后落到时间一节，口诀里的链接能展开那条卡；无重复 ID。
 - 仓库已有的 `scripts/test_sidebar_layout_browser.cjs`（chromium）和 `scripts/test_english_family_browser.cjs`（chromium，1080×1920、1440×2560、390×844）通过。
 - 补充之后：`manage.py test grammar words catalog.tests learning.tests phrases --noinput` 207 项通过、3 项跳过，`node --test scripts/test_frontend.cjs` 78 项通过。17 项浏览器回归是补充之前跑的，没有整套重跑；补充之后只重启 8012 的本地服务，在只读页面上核对了点读按钮 84 个、新对照和新提醒各一处，并截图看了 1440 和 390 宽的新对照和 at 卡，无横向溢出。
+- 补充二之后：`manage.py test grammar.test_prepositions grammar.test_looking grammar.test_negation grammar.test_navigation catalog.tests` 68 项通过；全量 `manage.py test`（隔离库副本）1097 项通过、17 项跳过；`make test-frontend` 251 项通过。这次 17 项浏览器回归在隔离库上整套重跑并通过（按十对对照、十二道题更新了脚本里的计数）：初始可见的点读按钮 75 个，十二道全部答对后庆祝一次，相关学习四处链接，语法总览十一张卡。另截图看了新对照「in the car 还是 on the bus？」和 390 宽的整页。
 - 未验证：本机只有 Chromium，Safari 内核未测；语音用测试桩捕获文本，未实听；未做独立验收；未提交、推送或部署。8012 的局域网服务为加载新内容重启过两次，日常库没有被验证写入。
-- 待人工复核：例句和规则为自编，尤其是树上 in 和 on 的分辨方法、星期几加时段用 on、in the evening 和 at night 的分工、大地方 in 和 at 的分工。
+- 待人工复核：例句和规则为自编，尤其是树上 in 和 on 的分辨方法、星期几加时段用 on、in the evening 和 at night 的分工、大地方 in 和 at 的分工，以及大交通工具用 on、小车用 in 的分法（轮船、地铁、出租车是我按公共汽车、地铁、飞机类推的）。

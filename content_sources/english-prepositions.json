@@ -35,7 +35,7 @@
       },
       {
         "prep": "on", "label": "贴着……的表面",
-        "rule": "桌面、墙面、地面都是一个面。东西贴在面上，就用 on。",
+        "rule": "桌面、墙面、地面都是一个面。东西贴在面上，就用 on。坐公共汽车、火车、飞机，也说 on。",
         "examples": [
           {"before": "The cups are ", "word": "on", "after": " the table.", "zh": "杯子在桌子上。"},
           {"before": "There is a picture ", "word": "on", "after": " the wall.", "zh": "墙上有一幅画。"},
@@ -150,6 +150,12 @@
             "a": {"en": "in the museum", "zh": "人在博物馆里面", "sentence": {"before": "We spent an hour ", "word": "in", "after": " the museum.", "zh": "我们在博物馆里待了一个小时。"}},
             "b": {"en": "at the museum", "zh": "把博物馆当成一个地点", "sentence": {"before": "Go straight and turn left ", "word": "at", "after": " the museum.", "zh": "直走，到博物馆向左转。"}},
             "tip": "博物馆、超市、医院、商店、体育场这些地方两个都能用：想说人在里面，用 in；想说在那个地点、做那里的事，或者指路时把它当成路上的一个点，用 at。in the supermarket、at the hospital 同样都对。医院还有个英式说法 in hospital，指住院，不加 the。"
+          },
+          {
+            "id": "transport", "title": "in the car 还是 on the bus？",
+            "a": {"en": "in the car", "zh": "小汽车、出租车：坐进去，车门一关", "sentence": {"before": "Dad is ", "word": "in", "after": " the car.", "zh": "爸爸在小汽车里。"}},
+            "b": {"en": "on the bus", "zh": "公共汽车、火车、地铁、飞机：大家共坐的大交通工具", "sentence": {"before": "We are ", "word": "on", "after": " the bus.", "zh": "我们在公共汽车上。"}},
+            "tip": "自己或几个人坐的小车，坐进去，用 in：in the car、in a taxi。公共汽车、火车、地铁、飞机、轮船这些大家共坐的大交通工具，通常用 on。"
           }
         ]
       },
@@ -208,13 +214,16 @@
       {"en": "We have an English class ___ Monday morning.", "clue": "我们星期一早上有英语课。", "options": ["at", "on", "in"], "answer": "on", "why": "点明了星期一的早上，是具体某一天，用 on。"},
       {"en": "The apples ___ the tree are red.", "clue": "树上的苹果红了。", "options": ["in", "on", "at"], "answer": "on", "why": "苹果是树上长出来的，用 on。"},
       {"en": "She gets up early ___ the morning.", "clue": "她早上起得早。", "options": ["at", "in", "on"], "answer": "in", "why": "只说早上，没有点明哪一天，用 in。"},
-      {"en": "We can see many stars ___ night.", "clue": "夜里我们能看见很多星星。", "options": ["in", "on", "at"], "answer": "at", "why": "夜里习惯用 at，这是固定说法。"}
+      {"en": "We can see many stars ___ night.", "clue": "夜里我们能看见很多星星。", "options": ["in", "on", "at"], "answer": "at", "why": "夜里习惯用 at，这是固定说法。"},
+      {"en": "I read books ___ the train.", "clue": "我在火车上看书。", "options": ["on", "in", "at"], "answer": "on", "why": "火车是大家共坐的大交通工具，用 on。"},
+      {"en": "Mum is ___ the taxi.", "clue": "妈妈在出租车里。", "options": ["in", "on", "at"], "answer": "in", "why": "出租车是小车，坐进去，用 in。"}
     ]
   },
   "notes": [
     {"id": "activity-places", "title": "at home、at school、at work 是固定说法", "text": "说在家、在上学、在上班，习惯用 at：at home、at school、at work。"},
     {"id": "more-on", "title": "这几个也用 on", "text": "on the left（在左边）、on the right（在右边）、on the bus（在公交车上）、on TV（在电视上）。"},
     {"id": "more-in", "title": "这几个也用 in", "text": "in English（用英语）、in the picture（在照片里）、in a car（在小汽车里）。"},
+    {"id": "big-transport", "title": "大交通工具用 on，小车用 in", "text": "公共汽车、火车、地铁、飞机、轮船这些大家共坐的大交通工具，说「在…上」用 on：on the bus、on the train、on the plane。小汽车、出租车用 in：in the car、in a taxi。骑在上面的自行车也说 on：I came on my bike.（我骑自行车来的。）"},
     {"id": "straight-on", "title": "Go straight on 里的 on", "text": "指路时说 Go straight on.（一直走。）Go straight on to the museum. 里，on 跟着 straight，后面的 to the museum 说明去哪儿，并不是 on 和博物馆搭配。"},
     {"id": "there-be", "title": "there be 句型里的地点", "text": "说某处有某物，地点前照样选 in、on 或 at：There is a book on the desk.", "link": {"route": "grammar", "chapter": "be-verb", "anchor": "lesson-gr5-3", "label": "看 there be 句型"}}
   ],

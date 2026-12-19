@@ -28,18 +28,19 @@ class PrepositionsContentTests(SimpleTestCase):
         self.assertEqual([level['prep'] for level in topic['time']['zoom']], list(prepositions.ZOOM_PREPS))
         self.assertEqual([part['id'] for part in topic['time']['parts']], list(prepositions.PART_IDS))
         self.assertEqual([pair['id'] for group in topic['pairs']['groups'] for pair in group['items']],
-                         ['tree', 'wall', 'arrive', 'places', 'morning', 'evening-night', 'weekend', 'on-time', 'end'])
-        self.assertEqual(len(topic['quiz']['questions']), 10)
-        # 观察 3 句、两张卡各 3 句、嵌套图 4 个说法、时段 5 个、对照 8 个、易混 9 对各两个短语两句、选一选 10 句，都能点读。
-        self.assertContains(response, 'data-prep-say=', count=84)
+                         ['tree', 'wall', 'arrive', 'places', 'transport', 'morning', 'evening-night', 'weekend', 'on-time', 'end'])
+        self.assertEqual(len(topic['quiz']['questions']), 12)
+        # 观察 3 句、两张卡各 3 句、嵌套图 4 个说法、时段 5 个、对照 8 个、易混 10 对各两个短语两句、选一选 12 句，都能点读。
+        self.assertContains(response, 'data-prep-say=', count=90)
         self.assertContains(response, 'data-prep-say="Turn left at the end of the street."', count=1)
         self.assertContains(response, 'data-prep-say="Go straight and turn left at the museum."', count=1)
+        self.assertContains(response, 'data-prep-say="I read books on the train."', count=1)
         self.assertContains(response, 'data-prep-spot=', count=3)
         self.assertContains(response, 'data-prep-spot="box" data-prep-say="The cat is in the box." aria-pressed="true"', count=1)
         self.assertContains(response, 'data-prep-level=', count=4)
         self.assertContains(response, 'data-prep-frame=', count=4)
-        self.assertContains(response, 'data-prep-question', count=10)
-        self.assertContains(response, 'data-prep-option=', count=30)
+        self.assertContains(response, 'data-prep-question', count=12)
+        self.assertContains(response, 'data-prep-option=', count=36)
         self.assertEqual(topic['quiz']['questions'][0]['blank'], ('The cat is ', ' the box.'))
         for source in topic['sources']:
             self.assertContains(response, f'href="{source["url"]}"')
