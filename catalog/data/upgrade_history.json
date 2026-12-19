@@ -2,6 +2,16 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "fe33588a843a49a50954127f2e9d207268c33e53",
+      "date": "2026-12-19",
+      "title": "新增 go 出门指南专题，讲清 go、go to、go to the 的用法"
+    },
+    {
+      "revision": "7cb29babff5fd51ff0f633ac712e32b5f74633e8",
+      "date": "2026-12-19",
+      "title": "场景单词加入对应词、时间分块和高中以上学段，补充居家与校园常见词"
+    },
+    {
       "revision": "e4be897c8dc9c22ca0ba455ca380d4419c5f0b69",
       "date": "2026-12-16",
       "title": "支持部署和备份恢复时自动升级英语教材，修复镜像登记"
