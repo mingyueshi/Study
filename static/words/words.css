@@ -161,6 +161,8 @@
 .words-shell .cp-arrow { flex-shrink: 0; color: var(--green); font-size: 20px; font-weight: 800; }
 .words-shell .cp-more { min-height: 44px; margin-left: auto; padding: 6px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--green); font-size: 16px; font-weight: 650; white-space: nowrap; }
 .words-shell .cp-more:hover, .words-shell .cp-go:hover { background: var(--w-soft); }
+/* 词卡上的专题讲解链接沿用「更多」的外观。 */
+.words-shell a.cp-more { display: inline-flex; align-items: center; text-decoration: none; }
 
 /* 对照页和分块页：左右两词并排，点读整块；场景里有的词可回到词卡。没有可连读的词卡，收起跟读工具条。 */
 .words-shell.panel-view #english-reading-bar { display: none; }

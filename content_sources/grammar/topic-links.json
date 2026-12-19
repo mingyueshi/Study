@@ -11,6 +11,11 @@
       "sample": "an apple · some milk"
     },
     {
+      "route": "english-go",
+      "focus": "动词与介词搭配",
+      "sample": "go home · go to school · go to the school"
+    },
+    {
       "route": "pronouns",
       "focus": "代词",
       "sample": "I · me · mine"
@@ -63,7 +68,8 @@
     },
     "articles": {
       "topics": [
-        "english-shop"
+        "english-shop",
+        "english-go"
       ],
       "reference": "零冠词和 a / an / the 的特殊用法"
     },

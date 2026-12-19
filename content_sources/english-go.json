@@ -1,0 +1,108 @@
+{
+  "sources": {
+    "go": {"label": "牛津高阶词典 · go（动词）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/go_1"},
+    "school": {"label": "牛津高阶词典 · school（名词）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/school_1"},
+    "home": {"label": "牛津高阶词典 · home（副词）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/home_2"},
+    "foot": {"label": "牛津高阶词典 · foot（on foot）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/foot_1"}
+  },
+  "observe": {
+    "prompt": "三句都在说去哪儿。哪句没有 to？哪句多了 the？",
+    "examples": [
+      {"before": "I ", "word": "go home", "after": " at five.", "zh": "我五点回家。"},
+      {"before": "I ", "word": "go to school", "after": " at seven.", "zh": "我七点去上学。"},
+      {"before": "Mum ", "word": "goes to the school", "after": " at four.", "zh": "妈妈四点去学校。"}
+    ]
+  },
+  "demo": {
+    "title": "换个人去学校",
+    "options": [
+      {"id": "study", "label": "我去上学", "before": "I ", "word": "go to school", "after": " at seven.", "zh": "我七点去上学。", "rule": "想的是上学这件事，不加 the。"},
+      {"id": "visit", "label": "妈妈去学校送伞", "before": "Mum ", "word": "goes to the school", "after": " at four.", "zh": "妈妈四点去学校。", "rule": "想的是学校那个地方，加 the。"}
+    ],
+    "pair_title": "同一个地方，两种说法",
+    "pair_columns": ["去办那里的正事", "只是那个地方"],
+    "pairs": [
+      {"place": "school", "purpose": {"en": "go to school", "zh": "上学"}, "visit": {"en": "go to the school", "zh": "去学校那个地方"}},
+      {"place": "church", "purpose": {"en": "go to church", "zh": "做礼拜"}, "visit": {"en": "go to the church", "zh": "去教堂那个地方"}},
+      {"place": "hospital", "purpose": {"en": "go to hospital", "zh": "去看病"}, "visit": {"en": "go to the hospital", "zh": "去医院那个地方"}}
+    ],
+    "pair_note": "hospital 英式英语说 go to hospital，美式英语多说 go to the hospital。",
+    "more_title": "同样不加 the 的常用说法",
+    "more": [
+      {"en": "go to class", "zh": "上课"},
+      {"en": "go to bed", "zh": "睡觉"},
+      {"en": "go to work", "zh": "上班"},
+      {"en": "go to town", "zh": "进城"}
+    ]
+  },
+  "routes": [
+    {
+      "id": "adverb", "title": "直接跟，不加 to", "pattern": "go home",
+      "rule": "home、there、abroad 这些词自己就说了往哪儿去，前面不加 to。",
+      "examples": [
+        {"before": "Let's ", "word": "go home", "after": " together.", "zh": "我们一起回家吧。"},
+        {"before": "Don't ", "word": "go there", "after": " alone.", "zh": "别一个人去那里。"},
+        {"before": "They often ", "word": "go abroad", "after": " in summer.", "zh": "他们夏天常出国。"}
+      ],
+      "wrong": {"bad": "go to home、go to there", "good": "go home、go there"}
+    },
+    {
+      "id": "purpose", "title": "go to + 去办那里的正事", "pattern": "go to school",
+      "rule": "想的是那里要做的事，不是那栋楼，不加 the。",
+      "examples": [
+        {"before": "I ", "word": "go to school", "after": " at seven.", "zh": "我七点去上学。"},
+        {"before": "It's late. Let's ", "word": "go to bed", "after": ".", "zh": "天晚了，我们去睡觉吧。"},
+        {"before": "Dad ", "word": "goes to work", "after": " by bus.", "zh": "爸爸坐公交车上班。"}
+      ],
+      "wrong": {"bad": "go to the school（想说上学时）", "good": "go to school"}
+    },
+    {
+      "id": "place", "title": "go to the + 那个地方", "pattern": "go to the park",
+      "rule": "只是把那里当一个地方，和别的名词一样加 the、a 或 my；人名、地名前不加。",
+      "examples": [
+        {"before": "We ", "word": "go to the park", "after": " on Sundays.", "zh": "我们周日去公园。"},
+        {"before": "Let's ", "word": "go to the cinema", "after": ".", "zh": "我们去电影院吧。"},
+        {"before": "They ", "word": "went to Beijing", "after": " last year.", "zh": "他们去年去了北京。"}
+      ],
+      "wrong": {"bad": "go to park", "good": "go to the park"}
+    },
+    {
+      "id": "ing", "title": "直接跟动词 ing", "pattern": "go swimming",
+      "rule": "去做某项活动，不加 to 也不加 the。",
+      "examples": [
+        {"before": "Let's ", "word": "go swimming", "after": " this afternoon.", "zh": "我们今天下午去游泳吧。"},
+        {"before": "Grandpa ", "word": "goes fishing", "after": " every weekend.", "zh": "爷爷每周末去钓鱼。"},
+        {"before": "We ", "word": "went camping", "after": " by the lake.", "zh": "我们去湖边露营了。"}
+      ],
+      "wrong": {"bad": "go to swimming", "good": "go swimming"}
+    },
+    {
+      "id": "for-on", "title": "for / on + 一件事", "pattern": "go for a walk",
+      "rule": "for 后面是去做的一趟事，on 后面多是一次活动或一段旅行。",
+      "examples": [
+        {"before": "Let's ", "word": "go for a walk", "after": " after dinner.", "zh": "我们晚饭后去散步吧。"},
+        {"before": "They ", "word": "go on a trip", "after": " every summer.", "zh": "他们每年夏天去旅行。"},
+        {"before": "Shall we ", "word": "go on a picnic", "after": "?", "zh": "我们去野餐好吗？"}
+      ],
+      "wrong": {"bad": "go to a walk", "good": "go for a walk"}
+    },
+    {
+      "id": "by", "title": "by + 交通工具 / on foot", "pattern": "go by bus",
+      "rule": "by 后面直接跟交通工具，不加 a 或 the；走路固定说 on foot。",
+      "examples": [
+        {"before": "I go to school ", "word": "by bus", "after": ".", "zh": "我坐公交车上学。"},
+        {"before": "Shall we go ", "word": "by train or by plane", "after": "?", "zh": "我们坐火车还是坐飞机去？"},
+        {"before": "Let's ", "word": "go on foot", "after": ".", "zh": "我们走路去吧。"}
+      ],
+      "wrong": {"bad": "go by a bus、go by foot", "good": "go by bus、go on foot"}
+    }
+  ],
+  "notes": [
+    {"id": "forms", "title": "换个人、换个时间，说法不变", "text": "go 变成 goes 或 went，后面照旧：she goes to school、we went home、they went swimming。"},
+    {"id": "going-to", "title": "be going to 是另一回事", "text": "它表示打算，后面跟动词原形：I'm going to visit my grandma this weekend.", "link": {"route": "grammar", "chapter": "tenses", "anchor": "lesson-gr6-4", "label": "看时态里的 be going to"}}
+  ],
+  "links": [
+    {"route": "english-shop", "label": "英语小商店：a、an、the"},
+    {"route": "scenario-words", "word": "go to school", "label": "场景单词：go to school"}
+  ]
+}

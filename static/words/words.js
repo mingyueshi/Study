@@ -231,6 +231,7 @@
       `<div class="wmeta"><span class="ipa">${escapeHtml(word.ipa)}</span><span class="zh">${escapeHtml(word.zh || word.source_status || '')}</span></div></div></div>` +
       phrasesHTML(word) +
       counterpartHTML(word) +
+      (word.topic ? `<div class="wsec"><span class="seclabel">讲</span><a class="cp-more" href="${escapeHtml(word.topic.url)}">${escapeHtml(word.topic.label)} →</a></div>` : '') +
       (word.chinese_example ? `<p class="memo">例：${escapeHtml(word.chinese_example)}</p>` : '') +
       (parts ? `<div class="wsec"><span class="seclabel">记</span><span class="parts">${parts}</span></div>` : '') +
       (word.memo ? `<p class="memo">💡 ${escapeHtml(word.memo)}</p>` : '') +

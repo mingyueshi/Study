@@ -1161,6 +1161,18 @@ test('scenario cards expose the sequence text and announce a successful save', a
   assert.match(page.get('words-cards').innerHTML, /aria-pressed="true"/);
 });
 
+test('go phrase cards link to the topic that explains them', () => {
+  const topic = {url: '/english-go/?route=purpose', label: 'go 出门指南'};
+  const page = wordsPage(undefined, [
+    {id: '2', target_id: 'target-b', en: 'go to school', zh: '去上学', ipa: '', scenario: '2', topic},
+    {id: '3', target_id: 'target-c', en: 'dance', zh: '跳舞', ipa: '', scenario: '2'},
+  ]);
+  page.selectUnit('2');
+  const html = page.get('words-cards').innerHTML;
+  assert.match(html, /<span class="seclabel">讲<\/span><a class="cp-more" href="\/english-go\/\?route=purpose">go 出门指南 →<\/a>/);
+  assert.equal(html.match(/class="cp-more"/g)?.length, 1);
+});
+
 test('learning links focus the exact scenario target when two cards share a spelling', () => {
   const other = {id: '2', target_id: 'target-b', en: 'apple', zh: '苹果公司', ipa: '', scenario: '2'};
   const page = wordsPage(undefined, [other], '?target=target-b');

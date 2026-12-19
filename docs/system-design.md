@@ -175,6 +175,8 @@ lexicon拥有不可变中文正文版本及核对历史；words拥有目标采�
 自然计入题库卡；入口经 `seed_platform` 模块行挂英语学科，`ENTRIES` 摘要返回
 None。只读边界由测试兜底：GET 不得产生会话。
 
+语法总览下的各个英语专题各自读取 `content_sources/english-<专题>.json`，沿用同一只读边界。go 出门指南（2026-12-19，`/english-go/`）讲 go、go to、go to the 一系列：`grammar/go.py` 校验并拼好例句，页面只讲解和点读，`?demo=` 与 `?route=` 是深链接，不产生学习记录。入口在学习广场英语分类、语法总览、冠词章页和场景单词的 go to school、go to bed 词卡，后者由 `words/directory.py` 的 `TOPIC_LINKS` 按拼写挂链接。
+
 ## 不规则复数（2026-11-07）
 
 独立 `plurals` 应用承接语法专题里装不下的不规则复数词族：70 对词手工整理

@@ -10,7 +10,7 @@ from lexicon.importing import stage_manifest
 from lexicon.services import activate_release
 from lexicon.tests.helpers import row
 
-from .directory import scene_directory
+from .directory import add_topic_links, scene_directory
 from .models import LearningTarget, Scenario, ScenarioWord, WordProgress
 
 
@@ -37,6 +37,16 @@ class SceneDirectoryTests(SimpleTestCase):
         state = {'scenarios': [{'code': 'u-time', 'id': '1'}], 'words': []}
         topic, = scene_directory(state)
         self.assertEqual((topic['label'], [scene['id'] for scene in topic['scenes']], topic['blocks']), ('时间', ['1'], []))
+
+
+class TopicLinkTests(SimpleTestCase):
+    def test_only_go_phrases_link_to_the_topic_route_that_explains_them(self):
+        state = {'words': [{'en': 'go to school'}, {'en': 'Go to bed'}, {'en': 'dance'}]}
+        add_topic_links(state)
+        self.assertEqual([word.get('topic') for word in state['words']], [
+            {'url': '/english-go/?route=purpose', 'label': 'go 出门指南'},
+            {'url': '/english-go/?route=purpose', 'label': 'go 出门指南'}, None,
+        ])
 
 
 class ScenarioImportTests(TestCase):
@@ -267,6 +277,8 @@ class ScenarioPlayTests(TestCase):
         self.assertEqual([card['en'] for card in extensions if card['stage'] == 'college'],
                          ['juggle', 'stroll', 'crouch', 'tiptoe', 'savour', 'scramble'])
         self.assertTrue(all('learned' not in card and 'target_id' not in card for card in extensions))
+        # 测试库的词卡没有 go 的说法，不挂专题讲解链接。
+        self.assertTrue(all('topic' not in card for card in page.context['state']['words']))
         self.assertContains(page, 'data-sidebar-side="right"')
         self.assertContains(page, 'id="english-sidebar-toggle"')
         self.assertContains(page, 'data-tts-sequence="#words-cards"')

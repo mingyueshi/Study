@@ -24,6 +24,20 @@ TEXTBOOK_TIME_KEYS = (
     'primary:english:4a-u6:4a-u6:tomorrow',
 )
 
+# 场景里只给搭配，讲解放在专题页。按拼写挂链接，进专题后直接落到对应的那条路。
+TOPIC_LINKS = {
+    'go to school': ('english-go', 'purpose'),
+    'go to bed': ('english-go', 'purpose'),
+}
+
+
+def add_topic_links(state):
+    urls = {target: reverse(target[0], query={'route': target[1]}) for target in set(TOPIC_LINKS.values())}
+    for word in state['words']:
+        target = TOPIC_LINKS.get(word['en'].lower())
+        if target:
+            word['topic'] = {'url': urls[target], 'label': 'go 出门指南'}
+
 
 def textbook_entries():
     items = published_items().filter(kind='word', source_key__in=TEXTBOOK_TIME_KEYS)

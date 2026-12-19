@@ -10,7 +10,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 from . import services
 from .counterparts import add_counterparts
-from .directory import scene_directory, textbook_entries
+from .directory import add_topic_links, scene_directory, textbook_entries
 from .scene_materials import add_scene_materials
 from .time_blocks import attach as add_time_blocks, owned_scenes, sidebar_blocks
 
@@ -26,6 +26,7 @@ def page(request):
     add_counterparts(state)
     books = textbook_entries()
     add_time_blocks(state, books)
+    add_topic_links(state)
     state['textbook_words'] = list(books.values())
     groups = [{'id': group['id'], 'zh': group['zh'], 'emoji': group['emoji'], 'total': len(group['pairs'])}
               for group in state['counterparts']]
