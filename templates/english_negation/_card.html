@@ -1,0 +1,8 @@
+<article class="neg-card neg-{{ card.id }}" aria-labelledby="{{ prefix }}-{{ card.id }}">
+  <h3 id="{{ prefix }}-{{ card.id }}"><b lang="en">{{ card.word }}</b><span>{{ card.label }}</span></h3>
+  <p class="neg-rule">{{ card.rule }}</p>
+  <ul class="neg-examples">
+    {% for example in card.examples %}<li>{% include 'english_negation/_sentence.html' with example=example %}{% endfor %}
+  </ul>
+  <p class="neg-wrong"><b>常见错误</b><span class="neg-bad"><span aria-hidden="true">✗</span> <span lang="en">{{ card.wrong.bad }}</span></span><span class="neg-good"><span aria-hidden="true">✓</span> <span lang="en">{{ card.wrong.good }}</span></span></p>
+</article>

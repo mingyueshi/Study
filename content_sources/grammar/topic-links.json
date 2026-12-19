@@ -26,6 +26,11 @@
       "sample": "look at · see · watch · read"
     },
     {
+      "route": "english-negation",
+      "focus": "否定",
+      "sample": "don't like · isn't · no water"
+    },
+    {
       "route": "pronouns",
       "focus": "代词",
       "sample": "I · me · mine"
@@ -94,7 +99,8 @@
     },
     "be-verb": {
       "topics": [
-        "english-sentence-lab"
+        "english-sentence-lab",
+        "english-negation"
       ],
       "reference": "am / is / are、was / were、there be 与缩写"
     },
@@ -112,7 +118,8 @@
     },
     "sentences": {
       "topics": [
-        "english-sentence-lab"
+        "english-sentence-lab",
+        "english-negation"
       ],
       "reference": "特殊疑问句、祈使句、感叹句与简短回答"
     }

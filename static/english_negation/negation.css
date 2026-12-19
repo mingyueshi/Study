@@ -1,0 +1,262 @@
+/* don't、didn't、not、no 都是「不」：四个词各有一种颜色，整页一致；场景的配色写在类里。 */
+.neg {
+  --neg-dont: #3a6ea5; --neg-dont-soft: #e3ecf7; --neg-dont-line: #a6c0de;
+  --neg-didnt: #2a7f8a; --neg-didnt-soft: #e0f0f1; --neg-didnt-line: #9cc8cd;
+  --neg-not: #22634c; --neg-not-soft: #e2efe4; --neg-not-line: #a6c8b1;
+  --neg-no: #b3362f; --neg-no-soft: #fbe4e2; --neg-no-line: #e6a29d;
+  padding-block-start: .65rem;
+}
+.neg-dont { --neg-color: var(--neg-dont); --neg-soft: var(--neg-dont-soft); --neg-tint-line: var(--neg-dont-line); }
+.neg-didnt { --neg-color: var(--neg-didnt); --neg-soft: var(--neg-didnt-soft); --neg-tint-line: var(--neg-didnt-line); }
+.neg-not { --neg-color: var(--neg-not); --neg-soft: var(--neg-not-soft); --neg-tint-line: var(--neg-not-line); }
+.neg-no { --neg-color: var(--neg-no); --neg-soft: var(--neg-no-soft); --neg-tint-line: var(--neg-no-line); }
+
+.neg .english-topic-hero { --english-topic-hero-bg: var(--soft); margin-block-end: 1rem; }
+.neg :is(h2, h3) { text-wrap: balance; }
+.neg-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 258px; align-items: start; gap: clamp(.85rem, 2.1vw, 1.75rem); }
+.neg-reading { min-width: 0; }
+.neg [hidden] { display: none; }
+.neg-section { scroll-margin-block-start: 1rem; }
+.neg-section + .neg-section { margin-block-start: 1.9rem; }
+.neg-section > h2 { margin: 0 0 .55rem; font-size: clamp(23px, 2.2vw, 31px); }
+.neg-hint { margin: 0 0 .7rem; color: var(--muted); font-size: .9em; }
+.neg-intro { margin: 0 0 .6rem; }
+.neg-prompt { margin: 0 0 .7rem; font-weight: 650; }
+.neg-rule { margin: .55rem 0 0; font-weight: 650; }
+.neg-takeaway { margin: .8rem 0 0; padding: .6rem .8rem; border-left: 4px solid var(--green); border-radius: 0 .6rem .6rem 0; background: var(--soft); }
+.neg-vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* 例句和说法整体是按钮，点哪儿都能朗读；颜色跟着所在的词。 */
+.neg-sentence, .neg-phrase {
+  display: grid;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.45;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.neg-sentence { gap: .12rem; padding: .62rem .75rem; border-radius: .7rem; }
+.neg-sentence > [lang="en"] { font-size: clamp(19px, 1.7vw, 23px); }
+.neg-sentence strong { color: var(--neg-color, var(--green-dark)); text-decoration: underline; text-decoration-color: var(--neg-tint-line, var(--green)); text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.neg-zh { color: var(--muted); font-size: .9em; }
+.neg-phrase { gap: .04rem; padding: .36rem .55rem; border-inline-start: 4px solid var(--neg-tint-line, var(--line)); border-radius: .5rem; background: var(--paper); font-size: .96em; }
+.neg-phrase b { font-weight: 700; color: var(--neg-color, var(--green-dark)); }
+.neg-phrase i { color: var(--muted); font-style: normal; font-size: .86em; }
+.neg-sentence:hover, .neg-sentence[data-playing], .neg-phrase:hover, .neg-phrase[data-playing] { border-color: var(--neg-color, var(--green)); background: var(--neg-soft, var(--soft)); }
+
+/* 晚上的房间：门口的妈妈、窗外的月亮、床和中间的小安。阅读主题不转换 SVG 的 fill 和 stroke，用深浅底色上都看得清的中间色。 */
+.neg-observe { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; margin-bottom: .8rem; }
+.neg-scene { display: block; width: 100%; max-width: 640px; height: auto; border: 1px solid var(--line); border-radius: .8rem; background: var(--white); }
+.ns-floor { fill: none; stroke: #a9bbb0; stroke-width: 2.5; stroke-linecap: round; }
+.ns-door { fill: #d9a06e; stroke: #8a5a3b; stroke-width: 2; }
+.ns-door-panel { fill: none; stroke: #8a5a3b; stroke-width: 1.6; }
+.ns-knob { fill: #8a5a3b; }
+.ns-window { fill: #9fb9d9; stroke: #4a6a8a; stroke-width: 2.5; }
+.ns-window-bar { fill: none; stroke: #4a6a8a; stroke-width: 2; }
+.ns-moon { fill: #ffe9a8; }
+.ns-moon-cut { fill: #9fb9d9; }
+.ns-star, .ns-star-dot { fill: #fff3c4; }
+.ns-bed-leg, .ns-headboard { fill: #c98b5e; stroke: #8a5a3b; stroke-width: 2; }
+.ns-mattress { fill: #fff3e0; stroke: #c99570; stroke-width: 2; }
+.ns-blanket { fill: #8fc7dd; stroke: #3c769f; stroke-width: 2; }
+.ns-pillow { fill: #fffdf5; stroke: #c99570; stroke-width: 1.6; }
+.ns-mum-dress { fill: #b39cd0; stroke: #6f5a99; stroke-width: 2; stroke-linejoin: round; }
+.ns-mum-arm { fill: none; stroke: #b39cd0; stroke-width: 6; stroke-linecap: round; }
+.ns-mum-hand { fill: #fbd9b8; stroke: #c99570; stroke-width: 1.4; }
+.ns-mum-hair, .ns-mum-bun, .ns-mum-fringe { fill: #5b3d2a; }
+.ns-mum-face { fill: #fbd9b8; stroke: #c99570; stroke-width: 1.6; }
+.ns-mum-smile { fill: none; stroke: #a3553f; stroke-width: 1.5; stroke-linecap: round; }
+.ns-eye { fill: #233e37; }
+.ns-boy-leg { fill: none; stroke: #5f8fb0; stroke-width: 9; stroke-linecap: round; }
+.ns-boy-slipper { fill: #e8748a; stroke: #a33a4f; stroke-width: 1.6; }
+.ns-boy-top { fill: #7cc3b0; stroke: #2f7d6a; stroke-width: 2; stroke-linejoin: round; }
+.ns-boy-stripe { fill: none; stroke: #fff9e9; stroke-width: 2; }
+.ns-boy-arm { fill: none; stroke: #7cc3b0; stroke-width: 6; stroke-linecap: round; }
+.ns-boy-arm-cross { fill: none; stroke: #7cc3b0; stroke-width: 6.5; stroke-linecap: round; }
+.ns-boy-hand { fill: #fbd9b8; stroke: #c99570; stroke-width: 1.4; }
+.ns-boy-head, .ns-boy-fringe { fill: #5b3d2a; }
+.ns-boy-face { fill: #fbd9b8; stroke: #c99570; stroke-width: 1.6; }
+.ns-eye-white { fill: #fffdf5; stroke: #233e37; stroke-width: 1.4; }
+.ns-eye-pupil { fill: #233e37; }
+.ns-mouth-o, .ns-mouth-sad, .ns-mouth-flat, .ns-eye-shut { fill: none; stroke: #a3553f; stroke-width: 1.8; stroke-linecap: round; }
+.ns-eye-shut { stroke: #233e37; }
+.ns-mouth-open { fill: #a3553f; }
+.ns-shake { fill: none; stroke: #8a9a93; stroke-width: 2.2; stroke-linecap: round; }
+.ns-pillow-icon, .ns-bubble, .ns-bubble-dot { fill: #fffdf5; stroke: #c99570; stroke-width: 2; }
+.ns-bed-icon { fill: #fff3e0; stroke: #8a5a3b; stroke-width: 2; }
+.ns-bed-icon-head { fill: #c98b5e; stroke: #8a5a3b; stroke-width: 2; }
+.ns-bed-icon-leg { fill: #8a5a3b; }
+.ns-sun { fill: #ffd66b; stroke: #c9952b; stroke-width: 1.5; }
+.ns-sun-ray { fill: none; stroke: #c9952b; stroke-width: 1.6; stroke-linecap: round; }
+.ns-cross { fill: none; stroke: var(--neg-color); stroke-width: 3.5; stroke-linecap: round; }
+.ns-no-text { fill: var(--neg-color); font-size: 20px; font-weight: 800; }
+/* 四种状态只切换显示，不做动画。 */
+.ns-state { display: none; }
+.ns-state.is-on { display: block; }
+
+.neg-spots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; max-width: 640px; }
+.neg-spot {
+  display: grid;
+  gap: .2rem;
+  min-height: 44px;
+  padding: .6rem .75rem;
+  border: 1px solid var(--line);
+  border-inline-start: 5px solid var(--neg-tint-line);
+  border-radius: .7rem;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.neg-spot-head { display: flex; align-items: baseline; gap: .5em; margin-bottom: .1rem; color: var(--muted); font-size: .9em; }
+.neg-spot-head b { font-size: 1.25em; line-height: 1; color: var(--neg-color); }
+.neg-spot-en { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.35; }
+.neg-spot-en strong { color: var(--neg-color); }
+.neg-spot:hover, .neg-spot[data-playing] { border-color: var(--neg-color); }
+.neg-spot[aria-pressed="true"] { border-color: var(--neg-color); background: var(--neg-soft); }
+
+/* 四张卡：按宽度自动排。 */
+.neg-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); gap: .7rem; margin-top: .8rem; }
+.neg-card { padding: clamp(.75rem, 1.4vw, 1.05rem); border: 1px solid var(--line); border-top: 5px solid var(--neg-color); border-radius: .8rem; background: var(--white); }
+.neg-card > h3 { display: flex; align-items: baseline; gap: .5em; margin: 0 0 .5rem; font-size: clamp(18px, 1.6vw, 22px); }
+.neg-card > h3 b { font-size: 1.55em; line-height: 1; color: var(--neg-color); }
+.neg-examples { display: grid; gap: .5rem; margin: .75rem 0 0; padding: 0; list-style: none; }
+.neg-wrong { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .95rem; margin: .9rem 0 0; font-size: .94em; }
+.neg-wrong b { color: var(--muted); font-size: .88em; }
+.neg-bad { color: var(--orange); }
+.neg-bad > [aria-hidden] { color: var(--orange); }
+.neg-good { color: var(--green-dark); font-weight: 650; }
+.neg-bad > span, .neg-good > span { margin-inline-end: .32em; }
+
+/* 拆开看：缩写里的 n't 用 not 的颜色标出来。 */
+.neg-forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); gap: .5rem; max-width: 900px; margin: 0; padding: 0; list-style: none; }
+.neg-form {
+  display: grid;
+  gap: .1rem .5rem;
+  grid-template-columns: auto auto 1fr;
+  align-items: baseline;
+  min-height: 44px;
+  padding: .5rem .7rem;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--neg-tint-line);
+  border-radius: .6rem;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.neg-form [lang="en"] { font-size: 1.25em; }
+.neg-form b { color: var(--neg-color); }
+.neg-form u { color: var(--neg-not); font-weight: 800; text-decoration-color: var(--neg-not); text-decoration-thickness: 2px; text-underline-offset: .16em; }
+.neg-form-eq { color: var(--muted); }
+.neg-form i { grid-column: 1 / -1; color: var(--muted); font-style: normal; font-size: .86em; }
+.neg-form:hover, .neg-form[data-playing] { border-color: var(--neg-color); background: var(--neg-soft); }
+
+.neg-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); gap: .5rem; max-width: 860px; margin: 0; padding: 0; list-style: none; }
+
+.neg :is(.neg-options, .neg-answer-actions, .neg-quiz-tools) button {
+  min-height: 44px;
+  padding: .34rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--white);
+  color: var(--green-dark);
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.neg :is(.neg-options, .neg-answer-actions, .neg-quiz-tools) button:hover { border-color: var(--green); background: var(--soft); }
+.neg :is(.neg-spot, .neg-sentence, .neg-phrase, .neg-form):focus-visible,
+.neg :is(.neg-options, .neg-answer-actions, .neg-quiz-tools) button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+.neg-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .7rem; }
+.neg-pair { padding: .8rem .9rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--white); scroll-margin-block-start: 1rem; }
+.neg-pair h3 { margin: 0 0 .6rem; font-size: 1.05em; }
+.neg-pair-sides { display: grid; gap: .55rem; }
+.neg-pair-side { display: grid; gap: .3rem; padding-inline-start: .6rem; border-inline-start: 4px solid var(--neg-color); }
+.neg-tip { margin: .7rem 0 0; color: var(--muted); font-size: .93em; }
+
+/* 选一选：选项即时反馈，不写记录。 */
+.neg-quiz-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin-bottom: .7rem; }
+.neg-progress { margin: 0; color: var(--muted); font-size: .95em; }
+.neg-progress b { color: var(--green-dark); }
+.neg-quiz { display: grid; gap: .7rem; margin: 0; padding: 0; list-style: none; counter-reset: neg-question; }
+.neg-question { position: relative; padding: .85rem .95rem .85rem 3.2rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--white); counter-increment: neg-question; scroll-margin-block-start: 1rem; }
+.neg-question::before {
+  content: counter(neg-question);
+  position: absolute;
+  top: .85rem;
+  left: .95rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--green-dark);
+  font-size: .85em;
+  font-weight: 750;
+  line-height: 1.7rem;
+  text-align: center;
+}
+.neg-question[data-result="correct"]::before { content: "✓"; background: var(--green); color: var(--white); }
+.neg-question-en { margin: 0; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.5; }
+.neg-blank { display: inline-block; min-width: 3.2em; border-bottom: 2px solid var(--muted); color: var(--muted); line-height: 1.2; text-align: center; }
+.neg-question[data-result="correct"] .neg-blank { border-bottom-color: var(--green); color: var(--green-dark); font-weight: 750; }
+.neg-question-clue { margin: .1rem 0 .55rem; color: var(--muted); font-size: .92em; }
+.neg-options { display: flex; flex-wrap: wrap; gap: .5rem; }
+.neg-options button { min-width: 4.4em; font-size: 1.05em; }
+.neg-options button[aria-pressed="true"] { border-color: var(--green); background: var(--soft); box-shadow: inset 0 0 0 1px var(--green); }
+.neg-options button[data-wrong] { border-color: var(--orange); background: var(--card-tint); color: var(--orange); text-decoration: line-through; text-decoration-thickness: 1.5px; cursor: default; }
+.neg-options button[aria-disabled="true"]:not([data-wrong]) { cursor: default; }
+.neg-feedback { margin: .55rem 0 0; color: var(--orange); font-weight: 650; }
+.neg-question[data-result="correct"] .neg-feedback { color: var(--green-dark); }
+.neg-feedback:empty { margin: 0; }
+.neg-answer { margin-top: .6rem; padding: .6rem .8rem; border-inline-start: 4px solid var(--green); border-radius: 0 .6rem .6rem 0; background: var(--soft); }
+.neg-answer p { margin: 0 0 .4rem; }
+.neg-answer strong { color: var(--green-dark); }
+.neg-answer-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+.neg-notes { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.neg-notes h3 { margin: 0 0 .2rem; }
+.neg-notes p { margin: 0; }
+.neg-more { color: var(--green-dark); text-decoration: underline; text-underline-offset: .18em; white-space: nowrap; }
+.neg-audio-status { margin: .5rem 0 0; color: var(--orange); font-size: .9em; font-weight: 650; }
+.neg-audio-status:empty { margin: 0; }
+
+.neg-references { margin-block-start: 1.6rem; color: var(--muted); font-size: .9em; }
+.neg-references summary { display: flex; min-height: 44px; align-items: center; padding-block: .45rem; cursor: pointer; }
+.neg-references ul { margin: .3rem 0 0; padding-inline-start: 1.2rem; }
+.neg-references a { color: var(--green-dark); text-decoration: underline; text-underline-offset: .2em; }
+
+.neg-sidebar { padding: .55rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--white); }
+.neg-sidebar h2 { margin: .25rem .5rem; font-size: 1em; }
+.neg-sidebar nav + nav { padding-top: .4rem; border-top: 1px solid var(--line); }
+.neg-sidebar a { display: flex; min-height: 44px; align-items: center; gap: .35em; padding: .28rem .5rem; border-radius: .4rem; font-size: .95em; }
+.neg-sidebar a:hover, .neg-sidebar a[aria-current="location"] { background: var(--soft); color: var(--green-dark); }
+
+@media (min-width: 1180px) {
+  .neg-observe { grid-template-columns: minmax(0, 1.6fr) minmax(14rem, 1fr); align-items: center; }
+  .neg-spots { grid-template-columns: minmax(0, 1fr); max-width: none; }
+}
+
+/* 单列时右侧悬浮的翻页按钮会压住标题区的返回链接和「展开本页目录」，窄屏隐藏（与前几个专题相同）。 */
+@media (max-width: 899px) {
+  .neg-workspace { grid-template-columns: minmax(0, 1fr); }
+  body:has(.neg) .site-scroll-tools { display: none; }
+}
+@media (max-width: 560px) {
+  .neg-spots { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .neg-sidebar, .neg-quiz-tools { display: none !important; }
+  .neg-workspace { display: block !important; }
+  .neg-card, .neg-pair, .neg-question { break-inside: avoid; }
+}

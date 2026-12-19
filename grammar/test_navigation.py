@@ -3,6 +3,7 @@ import json
 from django.core.exceptions import ImproperlyConfigured
 from django.test import TestCase
 from django.urls import reverse
+from django.utils.html import escape
 
 from . import catalog, navigation
 
@@ -20,7 +21,8 @@ class GrammarNavigationTests(TestCase):
         self.assertNotContains(response, 'data-grammar-quiz')
         for topic in navigation.load_navigation()['directory']:
             with self.subTest(topic=topic['route']):
-                self.assertContains(response, topic['name'])
+                # 名称里的撇号在页面上会转义，按转义后的样子找。
+                self.assertContains(response, escape(topic['name']))
                 self.assertContains(response, f'href="{topic["url"]}"', count=1)
                 topic_page = self.client.get(topic['url'])
                 self.assertContains(topic_page, '返回英语语法', count=1)
@@ -34,10 +36,10 @@ class GrammarNavigationTests(TestCase):
             'nouns': ['english-shop', 'plurals'],
             'articles': ['english-shop', 'english-go'],
             'pronouns': ['pronouns'],
-            'be-verb': ['english-sentence-lab'],
+            'be-verb': ['english-sentence-lab', 'english-negation'],
             'tenses': ['english-timeline'],
             'adjectives': ['english-comparison'],
-            'sentences': ['english-sentence-lab'],
+            'sentences': ['english-sentence-lab', 'english-negation'],
         }
         for chapter_id, routes in expected.items():
             with self.subTest(chapter=chapter_id):

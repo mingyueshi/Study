@@ -9,6 +9,7 @@ from django.core.exceptions import ValidationError
 from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
+from django.utils.html import escape
 from .entry_registry import SPECIAL_ENTRIES
 from .importing import import_snapshot
 from .models import ContentItem, Grade, Module, Placement, Stage, Subject, Textbook, TextbookBook, TextbookEdition, Unit, \
@@ -263,7 +264,8 @@ class CatalogTests(PlatformFixture):
         """首页专题卡全部由 entry_registry.SPECIAL_ENTRIES 驱动，模板无逐卡硬编码。"""
         response = self.client.get('/')
         for spec in SPECIAL_ENTRIES:
-            self.assertContains(response, spec['name'])
+            # 名称里的撇号在页面上会转义，按转义后的样子找。
+            self.assertContains(response, escape(spec['name']))
             self.assertContains(response, reverse(spec['route']))
         # 专题卡按注册顺序殿后（数学公式压轴，与奥数挑战同属数学区）。
         self.assertEqual(response.context['entry_cards'][-1]['name'], '数学公式')

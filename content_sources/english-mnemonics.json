@@ -22,7 +22,7 @@
     {
       "id": "articles-quantity",
       "title": "冠词与数量",
-      "links": [{"route": "english-shop", "label": "去英语小商店点单"}],
+      "links": [{"route": "english-negation", "label": "到 don't、didn't、not、no 都是「不」看两种「没有」"}, {"route": "english-shop", "label": "去英语小商店点单"}],
       "cards": [
         {
           "id": "a-an",
@@ -156,7 +156,7 @@
     {
       "id": "verbs-questions",
       "title": "动词与问句",
-      "links": [{"route": "english-sentence-lab", "label": "到造句实验室变句型"}, {"route": "english-timeline", "label": "用时间线观看时态"}],
+      "links": [{"route": "english-negation", "label": "到 don't、didn't、not、no 都是「不」看看怎么说不"}, {"route": "english-sentence-lab", "label": "到造句实验室变句型"}, {"route": "english-timeline", "label": "用时间线观看时态"}],
       "cards": [
         {
           "id": "am-is-are",
