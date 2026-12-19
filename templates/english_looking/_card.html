@@ -1,0 +1,8 @@
+<article class="lk-card lk-{{ card.verb }}" aria-labelledby="{{ prefix }}-{{ card.verb }}">
+  <h3 id="{{ prefix }}-{{ card.verb }}"><b lang="en">{{ card.verb }}</b><span>{{ card.label }}</span></h3>
+  <p class="lk-rule">{{ card.rule }}</p>
+  <ul class="lk-examples">
+    {% for example in card.examples %}<li>{% include 'english_looking/_sentence.html' with example=example %}{% endfor %}
+  </ul>
+  <p class="lk-wrong"><b>常见错误</b><span class="lk-bad"><span aria-hidden="true">✗</span> {{ card.wrong.bad }}</span><span class="lk-good"><span aria-hidden="true">✓</span> {{ card.wrong.good }}</span></p>
+</article>

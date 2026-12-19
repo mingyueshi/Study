@@ -1,0 +1,232 @@
+/* look、see、watch 都是「看」：六个「看」的词各有一种颜色，整页一致；场景的配色写在类里。 */
+.lk {
+  --lk-look: #22634c; --lk-look-soft: #e2efe4; --lk-look-line: #a6c8b1;
+  --lk-see: #3a6ea5; --lk-see-soft: #e3ecf7; --lk-see-line: #a6c0de;
+  --lk-watch: #b75e2c; --lk-watch-soft: #fbe9dc; --lk-watch-line: #e5b699;
+  --lk-read: #6b5b95; --lk-read-soft: #ece8f4; --lk-read-line: #c2b8d9;
+  --lk-visit: #2a7f8a; --lk-visit-soft: #e0f0f1; --lk-visit-line: #9cc8cd;
+  --lk-stare: #a23b6b; --lk-stare-soft: #f7e4ec; --lk-stare-line: #dfb0c5;
+  padding-block-start: .65rem;
+}
+.lk-look { --lk-color: var(--lk-look); --lk-soft: var(--lk-look-soft); --lk-tint-line: var(--lk-look-line); }
+.lk-see { --lk-color: var(--lk-see); --lk-soft: var(--lk-see-soft); --lk-tint-line: var(--lk-see-line); }
+.lk-watch { --lk-color: var(--lk-watch); --lk-soft: var(--lk-watch-soft); --lk-tint-line: var(--lk-watch-line); }
+.lk-read { --lk-color: var(--lk-read); --lk-soft: var(--lk-read-soft); --lk-tint-line: var(--lk-read-line); }
+.lk-visit { --lk-color: var(--lk-visit); --lk-soft: var(--lk-visit-soft); --lk-tint-line: var(--lk-visit-line); }
+.lk-stare { --lk-color: var(--lk-stare); --lk-soft: var(--lk-stare-soft); --lk-tint-line: var(--lk-stare-line); }
+
+.lk .english-topic-hero { --english-topic-hero-bg: var(--soft); margin-block-end: 1rem; }
+.lk :is(h2, h3) { text-wrap: balance; }
+.lk-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 258px; align-items: start; gap: clamp(.85rem, 2.1vw, 1.75rem); }
+.lk-reading { min-width: 0; }
+.lk [hidden] { display: none; }
+.lk-section { scroll-margin-block-start: 1rem; }
+.lk-section + .lk-section { margin-block-start: 1.9rem; }
+.lk-section > h2 { margin: 0 0 .55rem; font-size: clamp(23px, 2.2vw, 31px); }
+.lk-hint { margin: 0 0 .7rem; color: var(--muted); font-size: .9em; }
+.lk-intro { margin: 0 0 .6rem; }
+.lk-prompt { margin: 0 0 .7rem; font-weight: 650; }
+.lk-rule { margin: .55rem 0 0; font-weight: 650; }
+.lk-takeaway { margin: .8rem 0 0; padding: .6rem .8rem; border-left: 4px solid var(--green); border-radius: 0 .6rem .6rem 0; background: var(--soft); }
+.lk-vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* 例句和说法整体是按钮，点哪儿都能朗读；颜色跟着所在的词。 */
+.lk-sentence, .lk-phrase {
+  display: grid;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.45;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.lk-sentence { gap: .12rem; padding: .62rem .75rem; border-radius: .7rem; }
+.lk-sentence > [lang="en"] { font-size: clamp(19px, 1.7vw, 23px); }
+.lk-sentence strong { color: var(--lk-color, var(--green-dark)); text-decoration: underline; text-decoration-color: var(--lk-tint-line, var(--green)); text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.lk-zh { color: var(--muted); font-size: .9em; }
+.lk-phrase { gap: .04rem; padding: .36rem .55rem; border-inline-start: 4px solid var(--lk-tint-line, var(--line)); border-radius: .5rem; background: var(--paper); font-size: .96em; }
+.lk-phrase b { font-weight: 700; color: var(--lk-color, var(--green-dark)); }
+.lk-phrase i { color: var(--muted); font-style: normal; font-size: .86em; }
+.lk-sentence:hover, .lk-sentence[data-playing], .lk-phrase:hover, .lk-phrase[data-playing] { border-color: var(--lk-color, var(--green)); background: var(--lk-soft, var(--soft)); }
+
+/* 谁在看、目光落在哪里：树上的鸟，小女孩和猫。阅读主题不转换 SVG 的 fill 和 stroke，用深浅底色上都看得清的中间色。 */
+.lk-observe { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; margin-bottom: .8rem; }
+.lk-scene { display: block; width: 100%; max-width: 640px; height: auto; border: 1px solid var(--line); border-radius: .8rem; background: var(--white); }
+.ls-floor { fill: none; stroke: #a9bbb0; stroke-width: 2.5; stroke-linecap: round; }
+.ls-trunk, .ls-branch { fill: none; stroke: #8a5e3d; stroke-linecap: round; }
+.ls-trunk { stroke-width: 14; }
+.ls-branch { stroke-width: 7; }
+.ls-crown { fill: #8cc08a; stroke: #4f8f5b; stroke-width: 2; }
+.ls-bird-body, .ls-bird-head { fill: #8dc8ef; stroke: #3c769f; stroke-width: 2; stroke-linejoin: round; }
+.ls-bird-tail { fill: #5fa8d6; stroke: #3c769f; stroke-width: 1.6; stroke-linejoin: round; }
+.ls-bird-wing { fill: none; stroke: #3c769f; stroke-width: 1.6; stroke-linecap: round; }
+.ls-bird-beak { fill: #e8a33d; stroke: #a47320; stroke-width: 1.4; stroke-linejoin: round; }
+.ls-bird-eye { fill: #233e37; }
+.ls-girl-dress { fill: #e8748a; stroke: #a33a4f; stroke-width: 2; stroke-linejoin: round; }
+.ls-girl-arm { fill: none; stroke: #c99570; stroke-width: 6; stroke-linecap: round; }
+.ls-girl-hair, .ls-girl-side, .ls-girl-fringe { fill: #6b4a2f; stroke: #4a3020; stroke-width: 1.6; stroke-linejoin: round; }
+.ls-girl-face { fill: #fbd9b8; stroke: #c99570; stroke-width: 1.6; }
+.ls-girl-eye { fill: #233e37; }
+.ls-girl-smile { fill: none; stroke: #a3553f; stroke-width: 1.5; stroke-linecap: round; }
+.ls-cat-body, .ls-cat-head, .ls-cat-ear { fill: #f0a35e; stroke: #8a4b24; stroke-width: 2; stroke-linejoin: round; }
+.ls-cat-ear-inner { fill: #e58a6a; }
+.ls-cat-stripe { fill: none; stroke: #cf7a3a; stroke-width: 2.2; stroke-linecap: round; }
+.ls-cat-tail { fill: none; stroke: #8a4b24; stroke-width: 7.5; stroke-linecap: round; }
+.ls-cat-tail-fill { fill: none; stroke: #f0a35e; stroke-width: 4; stroke-linecap: round; }
+.ls-cat-paw { fill: #fff3e0; stroke: #8a4b24; stroke-width: 1.6; }
+.ls-cat-eye { fill: #233e37; }
+.ls-cat-nose { fill: #b75e2c; }
+.ls-cat-line { fill: none; stroke: #8a4b24; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+/* 四道目光只切换显示，不做动画：look 是带箭头的虚线，see 是套住鸟的圆环，watch 是猫的目光加一只秒表，stare 是猫瞪大的眼睛加一条笔直的目光。 */
+.ls-sight { display: none; }
+.ls-sight.is-on { display: block; }
+.ls-sight-dash { fill: none; stroke: var(--lk-color); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 8 7; }
+.ls-arrow { fill: var(--lk-look); }
+.ls-sight-line { fill: none; stroke: var(--lk-color); stroke-width: 3; stroke-linecap: round; }
+.ls-halo { fill: var(--lk-see-soft); fill-opacity: .6; stroke: var(--lk-see); stroke-width: 2.5; stroke-dasharray: 5 4; }
+.ls-spark { fill: none; stroke: var(--lk-see); stroke-width: 2.5; stroke-linecap: round; }
+.ls-watch-face { fill: var(--lk-white, var(--white)); stroke: var(--lk-watch); stroke-width: 2.5; }
+.ls-watch-hand { fill: none; stroke: var(--lk-watch); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ls-eye { fill: #fffdf5; stroke: #233e37; stroke-width: 1.6; }
+.ls-eye-pupil { fill: #233e37; }
+.ls-eye-line { fill: none; stroke: #8a4b24; stroke-width: 1.6; stroke-linecap: round; }
+
+.lk-spots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; max-width: 640px; }
+.lk-spot {
+  display: grid;
+  gap: .2rem;
+  min-height: 44px;
+  padding: .6rem .75rem;
+  border: 1px solid var(--line);
+  border-inline-start: 5px solid var(--lk-tint-line);
+  border-radius: .7rem;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.lk-spot-head { display: flex; align-items: baseline; gap: .5em; margin-bottom: .1rem; color: var(--muted); font-size: .9em; }
+.lk-spot-head b { font-size: 1.25em; line-height: 1; color: var(--lk-color); }
+.lk-spot-en { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.35; }
+.lk-spot-en strong { color: var(--lk-color); }
+.lk-spot:hover, .lk-spot[data-playing] { border-color: var(--lk-color); }
+.lk-spot[aria-pressed="true"] { border-color: var(--lk-color); background: var(--lk-soft); }
+@media (min-width: 1180px) {
+  .lk-observe { grid-template-columns: minmax(0, 1.6fr) minmax(14rem, 1fr); align-items: center; }
+  .lk-spots { grid-template-columns: minmax(0, 1fr); max-width: none; }
+}
+
+/* 两组卡：三张主卡和另外三张，各按宽度自动排。 */
+.lk-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); gap: .7rem; margin-top: .8rem; }
+.lk-card { padding: clamp(.75rem, 1.4vw, 1.05rem); border: 1px solid var(--line); border-top: 5px solid var(--lk-color); border-radius: .8rem; background: var(--white); }
+.lk-card > h3 { display: flex; align-items: baseline; gap: .5em; margin: 0 0 .5rem; font-size: clamp(18px, 1.6vw, 22px); }
+.lk-card > h3 b { font-size: 1.55em; line-height: 1; color: var(--lk-color); }
+.lk-examples { display: grid; gap: .5rem; margin: .75rem 0 0; padding: 0; list-style: none; }
+.lk-wrong { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .95rem; margin: .9rem 0 0; font-size: .94em; }
+.lk-wrong b { color: var(--muted); font-size: .88em; }
+.lk-bad { color: var(--orange); }
+.lk-bad > [aria-hidden] { color: var(--orange); }
+.lk-good { color: var(--green-dark); font-weight: 650; }
+.lk-bad > span, .lk-good > span { margin-inline-end: .32em; }
+
+.lk-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); gap: .5rem; max-width: 860px; margin: 0; padding: 0; list-style: none; }
+
+.lk :is(.lk-options, .lk-answer-actions, .lk-quiz-tools) button {
+  min-height: 44px;
+  padding: .34rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--white);
+  color: var(--green-dark);
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.lk :is(.lk-options, .lk-answer-actions, .lk-quiz-tools) button:hover { border-color: var(--green); background: var(--soft); }
+.lk :is(.lk-spot, .lk-sentence, .lk-phrase):focus-visible,
+.lk :is(.lk-options, .lk-answer-actions, .lk-quiz-tools) button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+.lk-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .7rem; }
+.lk-pair { padding: .8rem .9rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--white); scroll-margin-block-start: 1rem; }
+.lk-pair h3 { margin: 0 0 .6rem; font-size: 1.05em; }
+.lk-pair-sides { display: grid; gap: .55rem; }
+.lk-pair-side { display: grid; gap: .3rem; padding-inline-start: .6rem; border-inline-start: 4px solid var(--lk-color); }
+.lk-tip { margin: .7rem 0 0; color: var(--muted); font-size: .93em; }
+
+/* 选一选：选项即时反馈，不写记录。 */
+.lk-quiz-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin-bottom: .7rem; }
+.lk-progress { margin: 0; color: var(--muted); font-size: .95em; }
+.lk-progress b { color: var(--green-dark); }
+.lk-quiz { display: grid; gap: .7rem; margin: 0; padding: 0; list-style: none; counter-reset: lk-question; }
+.lk-question { position: relative; padding: .85rem .95rem .85rem 3.2rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--white); counter-increment: lk-question; scroll-margin-block-start: 1rem; }
+.lk-question::before {
+  content: counter(lk-question);
+  position: absolute;
+  top: .85rem;
+  left: .95rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--green-dark);
+  font-size: .85em;
+  font-weight: 750;
+  line-height: 1.7rem;
+  text-align: center;
+}
+.lk-question[data-result="correct"]::before { content: "✓"; background: var(--green); color: var(--white); }
+.lk-question-en { margin: 0; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.5; }
+.lk-blank { display: inline-block; min-width: 3.2em; border-bottom: 2px solid var(--muted); color: var(--muted); line-height: 1.2; text-align: center; }
+.lk-question[data-result="correct"] .lk-blank { border-bottom-color: var(--green); color: var(--green-dark); font-weight: 750; }
+.lk-question-clue { margin: .1rem 0 .55rem; color: var(--muted); font-size: .92em; }
+.lk-options { display: flex; flex-wrap: wrap; gap: .5rem; }
+.lk-options button { min-width: 4.4em; font-size: 1.05em; }
+.lk-options button[aria-pressed="true"] { border-color: var(--green); background: var(--soft); box-shadow: inset 0 0 0 1px var(--green); }
+.lk-options button[data-wrong] { border-color: var(--orange); background: var(--card-tint); color: var(--orange); text-decoration: line-through; text-decoration-thickness: 1.5px; cursor: default; }
+.lk-options button[aria-disabled="true"]:not([data-wrong]) { cursor: default; }
+.lk-feedback { margin: .55rem 0 0; color: var(--orange); font-weight: 650; }
+.lk-question[data-result="correct"] .lk-feedback { color: var(--green-dark); }
+.lk-feedback:empty { margin: 0; }
+.lk-answer { margin-top: .6rem; padding: .6rem .8rem; border-inline-start: 4px solid var(--green); border-radius: 0 .6rem .6rem 0; background: var(--soft); }
+.lk-answer p { margin: 0 0 .4rem; }
+.lk-answer strong { color: var(--green-dark); }
+.lk-answer-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+.lk-notes { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.lk-notes h3 { margin: 0 0 .2rem; }
+.lk-notes p { margin: 0; }
+.lk-more { color: var(--green-dark); text-decoration: underline; text-underline-offset: .18em; white-space: nowrap; }
+.lk-audio-status { margin: .5rem 0 0; color: var(--orange); font-size: .9em; font-weight: 650; }
+.lk-audio-status:empty { margin: 0; }
+
+.lk-references { margin-block-start: 1.6rem; color: var(--muted); font-size: .9em; }
+.lk-references summary { display: flex; min-height: 44px; align-items: center; padding-block: .45rem; cursor: pointer; }
+.lk-references ul { margin: .3rem 0 0; padding-inline-start: 1.2rem; }
+.lk-references a { color: var(--green-dark); text-decoration: underline; text-underline-offset: .2em; }
+
+.lk-sidebar { padding: .55rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--white); }
+.lk-sidebar h2 { margin: .25rem .5rem; font-size: 1em; }
+.lk-sidebar nav + nav { padding-top: .4rem; border-top: 1px solid var(--line); }
+.lk-sidebar a { display: flex; min-height: 44px; align-items: center; gap: .35em; padding: .28rem .5rem; border-radius: .4rem; font-size: .95em; }
+.lk-sidebar a:hover, .lk-sidebar a[aria-current="location"] { background: var(--soft); color: var(--green-dark); }
+
+/* 单列时右侧悬浮的翻页按钮会压住标题区的返回链接和「展开本页目录」，窄屏隐藏（与前两个专题相同）。 */
+@media (max-width: 899px) {
+  .lk-workspace { grid-template-columns: minmax(0, 1fr); }
+  body:has(.lk) .site-scroll-tools { display: none; }
+}
+@media (max-width: 560px) {
+  .lk-spots { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .lk-sidebar, .lk-quiz-tools { display: none !important; }
+  .lk-workspace { display: block !important; }
+  .lk-card, .lk-pair, .lk-question { break-inside: avoid; }
+}

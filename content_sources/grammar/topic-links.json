@@ -21,6 +21,11 @@
       "sample": "in the box · on Monday · at seven"
     },
     {
+      "route": "english-looking",
+      "focus": "易混动词",
+      "sample": "look at · see · watch · read"
+    },
+    {
       "route": "pronouns",
       "focus": "代词",
       "sample": "I · me · mine"
@@ -62,7 +67,8 @@
   "chapters": {
     "basics": {
       "topics": [
-        "english-prepositions"
+        "english-prepositions",
+        "english-looking"
       ],
       "reference": "词性、主谓结构和四种句子用途"
     },

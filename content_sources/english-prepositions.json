@@ -221,6 +221,7 @@
   "links": [
     {"route": "english-mnemonics", "anchor": "time-prepositions", "label": "英语口诀：时间前选 at、on 还是 in？"},
     {"route": "scenario-words", "block": "time-day-parts", "label": "场景单词：时间表达"},
+    {"route": "english-looking", "label": "look、see、watch 都是「看」"},
     {"route": "english-go", "label": "go 出门指南"}
   ]
 }
