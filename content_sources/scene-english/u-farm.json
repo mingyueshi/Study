@@ -28,5 +28,13 @@
     ["livestock","/ˈlaɪvstɒk/","n. 牲畜","🐄",["raise livestock","饲养牲畜"],["provide shelter for livestock","给牲畜搭棚遮风避雨"]],
     ["yield","/jiːld/","n. 产量","📈",["increase crop yield","提高作物产量"],["the average yield per hectare","每公顷的平均产量"]],
     ["cultivate","/ˈkʌltɪveɪt/","v. 耕种；栽培","🌱",["cultivate the land","耕种土地"],["cultivate mushrooms indoors","在室内栽培蘑菇"]]
+  ],
+  "college": [
+    ["poultry","/ˈpəʊltri/","n. 家禽；禽肉","🐔",["poultry such as chickens and ducks","鸡鸭等家禽"],["a poultry farm","一个养鸡场"]],
+    ["hatch","/hætʃ/","v. 孵化；孵出","🐣",["eggs hatch after three weeks","蛋三周后孵化"],["hatch in the warm nest","在温暖的巢里孵出"]],
+    ["pasture","/ˈpɑːstʃə/","n. 牧场；草地","🐄",["cows graze in the pasture","奶牛在牧场吃草"],["a lush pasture by the river","河边一片茂盛的牧场"]],
+    ["plough","/plaʊ/","v. 犁（地）；耕地","🚜",["plough the field in spring","春天犁地"],["plough through the heavy soil","费力地犁过硬土"]],
+    ["sow","/səʊ/","v. 播种","🌱",["sow seeds in neat rows","把种子播成整齐的几行"],["sow wheat in autumn","秋天播种小麦"]],
+    ["reap","/riːp/","v. 收割；获得","🌾",["reap the wheat in summer","夏天收割小麦"],["reap a rich harvest","获得丰收"]]
   ]
 }

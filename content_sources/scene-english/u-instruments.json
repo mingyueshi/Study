@@ -28,5 +28,13 @@
     ["rehearsal","/rɪˈhɜːsəl/","n. 排练；彩排","🎹",["a dress rehearsal","带妆彩排"],["attend the final rehearsal","参加最后一次排练"]],
     ["harmony","/ˈhɑːməni/","n. 和声；协调","🎵",["sing in harmony","唱出和声"],["add harmony to a melody","给旋律配和声"]],
     ["compose","/kəmˈpəʊz/","v. 作曲；创作","🖊️",["compose a piece of music","创作一首乐曲"],["compose music for a film","为电影作曲"]]
+  ],
+  "college": [
+    ["chord","/kɔːd/","n. 和弦；和音","🎸",["strum a chord on the guitar","在吉他上扫一个和弦"],["play the first three chords of the song","弹出这首歌的前三个和弦"]],
+    ["tempo","/ˈtempəʊ/","n. 节拍；速度","🎵",["play at a slow tempo","用慢速演奏"],["increase the tempo of the march","加快进行曲的速度"]],
+    ["improvise","/ˈɪmprəvaɪz/","v. 即兴创作；临时凑成","🎷",["improvise a tune on the piano","在钢琴上即兴弹一段曲子"],["improvise when you forget the words","忘了词时就即兴发挥"]],
+    ["encore","/ˈɒŋkɔː/","n. 返场加演；再唱一个","👏",["the audience calls for an encore","观众喊着要再来一个"],["play an encore on the violin","用小提琴返场加演一曲"]],
+    ["symphony","/ˈsɪmfəni/","n. 交响乐；交响曲","🎻",["a symphony orchestra performs downtown","一支交响乐团在市中心演出"],["a symphony with four movements","一部有四个乐章的交响曲"]],
+    ["genre","/ˈʒɒnrə/","n. 流派；体裁","🎭",["a new genre of music","一种新的音乐流派"],["the fantasy genre","奇幻体裁"]]
   ]
 }

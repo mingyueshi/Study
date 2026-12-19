@@ -1092,36 +1092,59 @@ test('taps, voice changes, page exit and speech failures all release a paused br
   assert.equal(unsupported.fields['tts-sequence-stop'].disabled, true);
 });
 
-function wordsPage(fetch, extraWords = [], search = '') {
-  const elements = {};
+function wordsPage(fetch, extraWords = [], search = '', counterparts = [], blocks = [], textbook = []) {
+  const elements = {}, urls = [];
   const get = (id) => elements[id] || (elements[id] = element());
   const card = element(), focused = [], resets = [];
   get('words-cards').querySelector = (selector) => {
     focused.push(selector);
     return card;
   };
+  get('words-cards').getBoundingClientRect = () => ({ top: 0 });
   get('words-state').textContent = JSON.stringify({
     scenarios: [
-      { id: '1', name: 'Fruit', zh: '水果', color: '#fff', total: 1, learned: 0 },
-      { id: '2', name: 'Names', zh: '名字', color: '#fff', total: extraWords.length, learned: 0 },
+      { id: '1', name: 'Fruit', zh: '水果', color: '#fff', total: 1, learned: 0, topic: '食物与饮品' },
+      { id: '2', name: 'Names', zh: '名字', color: '#fff', total: extraWords.length, learned: 0, topic: '人物与健康' },
     ],
     words: [{ id: '1', target_id: 'target-a', revision: 0, chinese_version_id: null, presentation_revision: 0, en: 'apple', zh: '苹果', ipa: '', scenario: '1', learned: false }, ...extraWords],
+    counterparts, blocks, textbook_words: textbook,
   });
   const context = vm.createContext({
     document: { getElementById: get, cookie: '' },
-    window: { speechSynthesis: {}, TTS: { resetSequence: message => resets.push(message), speak() {} } }, fetch,
-    URLSearchParams, location: { search }, requestAnimationFrame: (callback) => callback(),
+    window: { speechSynthesis: {}, TTS: { resetSequence: message => resets.push(message), speak() {} }, scrollTo() {}, scrollY: 0 },
+    fetch, URLSearchParams, location: { search, pathname: '/words/' }, requestAnimationFrame: (callback) => callback(),
+    getComputedStyle: () => ({ getPropertyValue: () => '' }),
+    history: { replaceState: (state, title, url) => urls.push(url) },
   });
   run('words/words.js', context);
+  // 与浏览器一致：closest 只在选择器匹配时返回目标，其余返回 null。
+  // 与浏览器一致：closest 按选择器列表里的 data 属性匹配，匹配才返回目标，其余返回 null。
+  const has = (selector, button) => selector.split(',').some((part) => {
+    const name = part.trim().match(/^\[data-([a-z-]+)\]$/)?.[1];
+    return name && Object.hasOwn(button.dataset, name.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()));
+  });
+  const clickCard = (selector, button) => get('words-cards').handlers.click({
+    preventDefault() {}, target: { closest: (asked) => has(asked, button) && has(selector, button) ? button : null },
+  });
   return {
-    get, card, focused, resets,
+    get, card, focused, resets, urls, clickCard,
     selectUnit(unit) {
       get('words-chips').handlers.click({preventDefault() {}, target: {closest: () => ({dataset: {unit}})}});
     },
+    selectCounterpart(id) {
+      get('words-chips').handlers.click({preventDefault() {}, target: {closest: () => ({dataset: {counterpart: id}})}});
+    },
+    selectBlock(id) {
+      get('words-chips').handlers.click({preventDefault() {}, target: {closest: () => ({dataset: {block: id}})}});
+    },
+    openCounterpart(id) { clickCard('[data-open-counterpart]', { dataset: { openCounterpart: id } }); },
+    openBlock(id) { clickCard('[data-open-block]', { dataset: { openBlock: id } }); },
+    goToWord(id, from) { clickCard('[data-go]', { dataset: { go: id, from } }); },
+    openScene(id) { clickCard('[data-unit]', { dataset: { unit: id } }); },
     search(value) { get('words-search').value = value; get('words-search').handlers.input(); },
     async mark() {
       const button = { dataset: { learn: '1' } };
-      get('words-cards').handlers.click({ preventDefault() {}, target: { closest: () => button } });
+      clickCard('[data-learn]', button);
       assert.equal(button.disabled, true);
       assert.match(get('words-feedback').textContent, /正在保存/);
       await new Promise(setImmediate);
@@ -1201,6 +1224,133 @@ test('stale tab conflict keeps known state and requests refresh', async () => {
   await page.mark();
   assert.match(page.get('words-feedback').textContent, /其他页面更新/);
   assert.match(page.get('words-cards').innerHTML, /aria-pressed="false"/);
+});
+
+const counterpartMeat = {
+  id: 'animal-meat', zh: '动物和肉', emoji: '🥩', note: '猪、牛、羊的肉换一个词。', from: '动物', to: '肉',
+  pairs: [
+    { from: { en: 'pig', ipa: '/pɪɡ/', zh: 'n. 猪', emoji: '🐷' }, to: { en: 'pork', ipa: '/pɔːk/', zh: 'n. 猪肉', emoji: '🥩' } },
+    { from: { en: 'cow', ipa: '/kaʊ/', zh: 'n. 奶牛', emoji: '🐄' }, to: { en: 'beef', ipa: '/biːf/', zh: 'n. 牛肉', emoji: '🥩' } },
+  ],
+};
+const counterpartPig = { id: '2', target_id: 'target-b', revision: 0, chinese_version_id: null, presentation_revision: 0,
+  en: 'pig', zh: 'n. 猪', ipa: '/pɪɡ/', scenario: '2', learned: false,
+  counterparts: [{ group: 'animal-meat', label: '肉', side: counterpartMeat.pairs[0].to }] };
+
+test('scenario cards label the counterpart and open its group without joining the reading queue', () => {
+  const page = wordsPage(undefined, [counterpartPig], '', [counterpartMeat]);
+  page.selectUnit('2');
+  const row = page.get('words-cards').innerHTML;
+  assert.match(row, /class="seclabel">肉</);
+  assert.match(row, /data-say="pork"[^>]*><b>pork<\/b>/);
+  assert.match(row, /data-open-counterpart="animal-meat">2 组 →/);
+  assert.equal((row.match(/data-say-seq="/g) || []).length, 1);
+  page.openCounterpart('animal-meat');
+  const group = page.get('words-cards').innerHTML;
+  assert.match(group, /动物和肉/);
+  assert.equal((group.match(/class="cp-pair"/g) || []).length, 2);
+  assert.equal((group.match(/class="cp-say"/g) || []).length, 4);
+  assert.equal((group.match(/data-go="2"/g) || []).length, 1, '只有场景里有的 pig 能回到词卡');
+  assert.doesNotMatch(group, /data-say-seq=/);
+  assert.equal(page.get('words-play-btn').disabled, true);
+  assert.match(page.resets.at(-1), /不参加连读/);
+  assert.match(page.get('words-player-scope').textContent, /动物和肉/);
+  assert.equal(page.get('english-textbook-layout').classList.contains('panel-view'), true);
+  assert.deepEqual(page.urls, ['?counterpart=animal-meat']);
+  page.goToWord('2');
+  assert.match(page.get('words-cards').innerHTML, /data-say-seq="pig"/);
+  assert.doesNotMatch(page.get('words-cards').innerHTML, /cp-pair/);
+  assert.equal(page.get('english-textbook-layout').classList.contains('panel-view'), false);
+  assert.equal(page.get('words-play-btn').disabled, false);
+  assert.deepEqual(page.urls, ['?counterpart=animal-meat', '/words/']);
+  assert.deepEqual(page.focused.at(-1), '[data-word="2"]');
+});
+
+test('counterpart deep link, sidebar chip and search share one group and keep the not-found state', () => {
+  const linked = wordsPage(undefined, [], '?counterpart=animal-meat', [counterpartMeat]);
+  assert.equal((linked.get('words-cards').innerHTML.match(/class="cp-pair"/g) || []).length, 2);
+  assert.equal(linked.urls.length, 0, '深链进入不改写地址');
+
+  const page = wordsPage(undefined, [counterpartPig], '', [counterpartMeat]);
+  page.selectCounterpart('animal-meat');
+  assert.match(page.get('words-cards').innerHTML, /猪、牛、羊的肉换一个词。/);
+  page.search('pork');
+  const found = page.get('words-cards').innerHTML;
+  assert.match(found, /data-open-counterpart="animal-meat">🥩 动物和肉/);
+  assert.equal((found.match(/class="cp-pair"/g) || []).length, 1);
+  assert.doesNotMatch(found, /没找到/);
+  assert.equal(page.get('english-textbook-layout').classList.contains('panel-view'), false, '搜索结果恢复工具条');
+  page.search('pig');
+  assert.match(page.get('words-cards').innerHTML, /找到 1 个单词，对应词 1 条/);
+  page.search('zzz');
+  assert.match(page.get('words-cards').innerHTML, /没找到/);
+  page.search('');
+  assert.equal((page.get('words-cards').innerHTML.match(/class="cp-pair"/g) || []).length, 2, '清空搜索回到对照页');
+});
+
+const textbookYear = { id: 'book-year', en: 'year', zh: 'n. 年；年度', ipa: '/jɪə/', phrases: [['next year', '明年']], textbook_url: '/items/year/' };
+const timeBlocks = [{ id: 'time', zh: '时间', blocks: [
+  { id: 'time-ymd', zh: '年季月日', emoji: '📅', note: '一年四季、十二个月。', scenes: ['2'], counterparts: ['animal-meat'],
+    sections: [
+      { label: '年', words: [{ en: 'year', ipa: '/jɪə/', zh: 'n. 年；年度', emoji: '🗓️', card: 'book-year' }],
+        phrases: [{ en: 'next year', zh: '明年' }] },
+      { label: '日', words: [{ en: 'pig', ipa: '/pɪɡ/', zh: 'n. 猪', emoji: '🐷', card: '2' }], phrases: [] }] },
+  { id: 'time-parts', zh: '早中晚', emoji: '🌅', note: 'noon 前用 at。', scenes: [], counterparts: [],
+    sections: [{ label: '一天的时段', pairs: true, words: [{ en: 'morning', ipa: '/ˈmɔːnɪŋ/', zh: 'n. 早晨', card: null }],
+      phrases: [{ en: 'in the morning', zh: '在早上' }] }] },
+] }];
+
+test('time blocks list their sections and link back to scenes, textbook cards and counterpart groups', () => {
+  const page = wordsPage(undefined, [counterpartPig], '?block=time-ymd', [counterpartMeat], timeBlocks, [textbookYear]);
+  const block = page.get('words-cards').innerHTML;
+  assert.match(block, /<h2>年<\/h2>/);
+  assert.match(block, /<h2>日<\/h2>/);
+  assert.match(block, /data-say="year"[^>]*>/);
+  assert.match(block, /data-go="book-year" data-from="time-ymd"/, '教材词卡记下来自哪个分块');
+  assert.match(block, /data-say="next year"/);
+  assert.match(block, /data-unit="2"/, '相关场景回到场景视图');
+  assert.match(block, /data-open-counterpart="animal-meat"/, '相关对应组');
+  assert.doesNotMatch(block, /data-say-seq=/);
+  assert.equal(page.get('words-play-btn').disabled, true);
+  assert.match(page.resets.at(-1), /不参加连读/);
+  assert.match(page.get('words-player-scope').textContent, /年季月日/);
+  assert.equal(page.get('english-textbook-layout').classList.contains('panel-view'), true);
+  assert.equal(page.urls.length, 0, '深链进入不改写地址');
+  // 教材词卡不在场景里：单独成页，页头写明出处，工具条恢复。
+  page.goToWord('book-year', 'time-ymd');
+  const single = page.get('words-cards').innerHTML;
+  assert.match(single, /<span class="unit-cn">时间 <span aria-hidden="true">›<\/span><\/span> 年季月日/);
+  assert.match(single, /data-say-seq="year"/);
+  assert.equal(page.get('english-textbook-layout').classList.contains('panel-view'), false);
+  assert.deepEqual(page.urls, ['/words/']);
+  // 侧栏分块入口 → 分块里的相关场景 → 场景视图。
+  page.selectBlock('time-ymd');
+  assert.deepEqual(page.urls, ['/words/', '?block=time-ymd']);
+  page.openScene('2');
+  assert.match(page.get('words-cards').innerHTML, /data-say-seq="pig"/);
+  assert.deepEqual(page.urls, ['/words/', '?block=time-ymd', '/words/']);
+  // 逐词对应的小节一词对一语。
+  page.selectBlock('time-parts');
+  const pairs = page.get('words-cards').innerHTML;
+  assert.match(pairs, /data-say="morning"/);
+  assert.match(pairs, /data-say="in the morning"/);
+  assert.equal((pairs.match(/class="cp-pair"/g) || []).length, 1);
+});
+
+test('time blocks join search results and topic names still match scenes without a sidebar chip', () => {
+  const page = wordsPage(undefined, [counterpartPig], '', [counterpartMeat], timeBlocks, [textbookYear]);
+  page.search('year');
+  const found = page.get('words-cards').innerHTML;
+  assert.match(found, /data-open-block="time-ymd">📅 年季月日/);
+  assert.match(found, /data-say="next year"/);
+  page.openBlock('time-ymd');
+  assert.deepEqual(page.urls, ['?block=time-ymd']);
+  page.search('zzz');
+  assert.match(page.get('words-cards').innerHTML, /没找到/);
+  page.search('人物');
+  assert.match(page.get('words-cards').innerHTML, /找到 1 个单词/, '场景不在侧栏时仍按主题名搜到');
+  page.search('');
+  assert.equal((page.get('words-cards').innerHTML.match(/<h2>年<\/h2>/g) || []).length, 1, '清空搜索回到分块页');
 });
 
 test('chain hints are invalidated after a move, restart, conflict refresh or round end', async () => {

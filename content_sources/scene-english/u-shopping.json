@@ -28,5 +28,13 @@
     ["budget","/ˈbʌdʒɪt/","n. 预算","🧮",["set a shopping budget","制订购物预算"],["stay within the budget","不超出预算"]],
     ["purchase","/ˈpɜːtʃəs/","n. 购买；购买的物品","🛒",["proof of purchase","购物凭证"],["an online purchase","一次网购"]],
     ["afford","/əˈfɔːd/","v. 买得起；负担得起","👛",["afford a new computer","买得起新电脑"],["more than I can afford","超出我的承受能力"]]
+  ],
+  "college": [
+    ["bargain","/ˈbɑːɡən/","n. 便宜货；划算的买卖","🏷️",["a real bargain at half price","半价买到的真正便宜货"],["hunt for bargains in the sale","在打折时淘便宜货"]],
+    ["queue","/kjuː/","n. 排队等候的队伍","🧍",["stand in a queue at the checkout","在结账台排队"],["a queue stretching round the block","绕过街区的长队"]],
+    ["warranty","/ˈwɒrənti/","n. 保修单；保修期","🧾",["a two-year warranty on the new fridge","新冰箱的两年保修"],["keep the receipt for the warranty","保留收据以便保修"]],
+    ["voucher","/ˈvaʊtʃə/","n. 代金券；票券","🎟️",["a gift voucher for the bookstore","一张书店礼券"],["win a voucher for free ice cream","赢得一张免费冰淇淋代金券"]],
+    ["trolley","/ˈtrɒli/","n. 购物车；手推车（英式）","🛒",["push a trolley down the aisle","推着购物车走过货架通道"],["return the trolley to the entrance","把购物车推回到入口处"]],
+    ["deposit","/dɪˈpɒzɪt/","n. 押金；存款","💰",["pay a deposit to hire the bike","付押金租这辆自行车"],["get the deposit back at the end","最后取回押金"]]
   ]
 }

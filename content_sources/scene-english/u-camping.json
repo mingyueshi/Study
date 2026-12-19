@@ -28,5 +28,13 @@
     ["compass","/ˈkʌmpəs/","n. 指南针","🧭",["read a compass","看懂指南针"],["a compass needle","指南针的指针"]],
     ["portable","/ˈpɔːtəbəl/","adj. 便携的","🎒",["a portable lamp","一盏便携灯"],["a portable phone charger","一个便携式手机充电器"]],
     ["wilderness","/ˈwɪldənəs/","n. 荒野；荒原","🏔️",["explore the wilderness","探索荒野"],["an area of untouched wilderness","一片原始荒野"]]
+  ],
+  "college": [
+    ["hammock","/ˈhæmək/","n. 吊床","🏕️",["sleep in a hammock between two trees","睡在两棵树之间的吊床上"],["tie the hammock to a strong branch","把吊床系在结实的树枝上"]],
+    ["firewood","/ˈfaɪəwʊd/","n. 柴火；木柴","🪵",["gather firewood for the campfire","为篝火捡柴火"],["a pile of dry firewood","一堆干柴"]],
+    ["repellent","/rɪˈpelənt/","n. 驱虫剂；防水剂","🦟",["spray insect repellent before the hike","远足前喷驱虫剂"],["a mosquito repellent that smells of lemon","一种有柠檬味的驱蚊剂"]],
+    ["ranger","/ˈreɪndʒə/","n. 护林员；公园管理员","🌲",["ask the ranger about the trail","向护林员询问步道的情况"],["a park ranger checks the permits","一位公园管理员查验许可证"]],
+    ["durable","/ˈdjʊərəbəl/","adj. 耐用的；持久的","🎒",["a durable pair of hiking boots","一双耐穿的登山靴"],["durable tents for all weather","适合各种天气的耐用帐篷"]],
+    ["insulate","/ˈɪnsjəleɪt/","v. 使隔热；使绝缘；使隔离","🧥",["insulate the tent against the cold","给帐篷做防寒处理"],["insulate the wires with plastic","用塑料使电线绝缘"]]
   ]
 }

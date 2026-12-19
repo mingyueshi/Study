@@ -27,5 +27,13 @@
     ["availability","/əˌveɪləˈbɪləti/","n. 空闲时间；可用情况","📅",["check room availability","查询房间是否空着"],["confirm your availability for Friday","确认你周五是否有空"]],
     ["deadline","/ˈdedlaɪn/","n. 截止时间","⏳",["meet a deadline","按期完成"],["extend the deadline by a week","把截止日期延后一周"]],
     ["routine","/ruːˈtiːn/","n. 常规；例行活动","🔁",["a daily routine","日常作息"],["get back into a routine","恢复规律的生活"]]
+  ],
+  "college": [
+    ["agenda","/əˈdʒendə/","n. 议程；待办事项","📋",["put the picnic on the agenda for Saturday","把野餐列入周六的日程"],["a busy agenda this week","本周排得满满的日程"]],
+    ["slot","/slɒt/","n. 时段；空位","⏳",["a free slot on Tuesday afternoon","周二下午的一个空闲时段"],["book a slot at the dentist's","预约一个看牙医的时段"]],
+    ["consecutive","/kənˈsekjətɪv/","adj. 连续的","📅",["rain for three consecutive days","连续三天下雨"],["consecutive weekends at home","连续几个周末待在家里"]],
+    ["recurring","/rɪˈkɜːrɪŋ/","adj. 反复出现的；周期性的","🔁",["a recurring appointment on Mondays","每周一固定的预约"],["recurring dreams about flying","反复出现的飞行梦"]],
+    ["overlap","/ˌəʊvəˈlæp/","v. 部分重叠；交叠","🗓️",["the two lessons overlap on Friday","这两节课在周五有重叠"],["my holiday overlaps with yours","我的假期和你的有一段重合"]],
+    ["weeknight","/ˈwiːknaɪt/","n. 工作日的晚上","🌙",["stay in on a weeknight","工作日的晚上待在家里"],["go to bed early on weeknights","工作日的晚上早点睡"]]
   ]
 }

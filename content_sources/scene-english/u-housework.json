@@ -19,7 +19,17 @@
     ["wipe","/waɪp/","v. 擦；抹","🧽",["wipe the table","擦桌子"],["wipe off the dirt","擦去污垢"]],
     ["repair","/rɪˈpeə/","v. 修理","🔧",["repair a chair","修椅子"],["repair a broken toy","修理坏掉的玩具"]],
     ["share","/ʃeə/","v. 分担；分享","🤝",["share the housework","分担家务"],["share a room","合住一个房间"]],
-    ["chore","/tʃɔː/","n. 家务活","🧹",["daily chores","日常家务"],["finish my chores","做完我的家务活"]]
+    ["chore","/tʃɔː/","n. 家务活","🧹",["daily chores","日常家务"],["finish my chores","做完我的家务活"]],
+    ["broom","/bruːm/","n. 扫帚","🧹",["sweep the floor with a broom","用扫帚扫地"],["a broom in the corner","墙角的一把扫帚"]],
+    ["dustpan","/ˈdʌstpæn/","n. 簸箕","🧹",["sweep the dust into the dustpan","把灰尘扫进簸箕"],["a dustpan and brush","一套簸箕和小刷子"]],
+    ["bucket","/ˈbʌkɪt/","n. 水桶；吊桶","🪣",["fill a bucket with warm water","给水桶装满温水"],["carry the bucket to the garden","把水桶提到花园"]],
+    ["sponge","/spʌndʒ/","n. 海绵","🧽",["wipe the counter with a sponge","用海绵擦操作台"],["a fresh sponge for the dishes","一块洗餐具的新海绵"]],
+    ["hanger","/ˈhæŋə/","n. 衣架","🪝",["put the shirt on a hanger","把衬衫挂上衣架"],["a wire hanger","一个铁丝衣架"]],
+    ["iron","/ˈaɪən/","n. 熨斗；铁","🔥",["unplug the iron","拔掉熨斗的插头"],["press the collar with the iron","用熨斗熨衣领"]],
+    ["vacuum","/ˈvækjuːm/","n. 吸尘器；真空","🤖",["vacuum the carpet","用吸尘器吸地毯"],["the vacuum is in the hall cupboard","吸尘器在门厅的橱柜里"]],
+    ["rag","/ræɡ/","n. 抹布；破布","🧻",["wipe the table with a damp rag","用湿抹布擦桌子"],["an old rag for polishing shoes","擦鞋用的一块旧抹布"]],
+    ["dryer","/ˈdraɪə/","n. 烘干机；干燥剂","🧺",["put the towels in the dryer","把毛巾放进烘干机"],["a tumble dryer","一台滚筒烘干机"]],
+    ["bin","/bɪn/","n. 垃圾箱；箱","🗑️",["empty the bin","倒垃圾"],["throw the wrapper in the bin","把包装纸扔进垃圾箱"]]
   ],
   "senior": [
     ["responsibility","/rɪˌspɒnsəˈbɪləti/","n. 责任","🏠",["take responsibility for the garden","承担打理花园的责任"],["a sense of responsibility","责任感"]],
@@ -28,5 +38,19 @@
     ["efficient","/ɪˈfɪʃənt/","adj. 高效的","⚡",["an efficient way to clean","高效的清洁方法"],["make efficient use of space","充分利用空间"]],
     ["maintain","/meɪnˈteɪn/","v. 保持；养护","🛠️",["maintain a tidy home","保持家里整洁"],["maintain the garden","打理花园"]],
     ["distribute","/dɪˈstrɪbjuːt/","v. 分配；分发","📦",["distribute the work evenly","平均分配工作"],["distribute supplies","分发物资"]]
+  ],
+  "college": [
+    ["scrub","/skrʌb/","v. 擦洗；刷洗","🧽",["scrub the pan","刷洗平底锅"],["scrub the floor","擦洗地板"]],
+    ["polish","/ˈpɒlɪʃ/","v. 擦亮；抛光","🪟",["polish the mirror","把镜子擦亮"],["polish the wooden table","给木桌上光"]],
+    ["bleach","/bliːtʃ/","n. 漂白剂","🧴",["dilute the bleach","稀释漂白剂"],["bleach the white shirts","漂白白衬衫"]],
+    ["disinfect","/ˌdɪsɪnˈfekt/","v. 消毒；杀菌","🧴",["disinfect the worktop","给操作台消毒"],["disinfect the cut","给伤口消毒"]],
+    ["clutter","/ˈklʌtə/","n. 杂乱；凌乱的东西","🧺",["clear the clutter from the desk","清理书桌上的杂物"],["a life free of clutter","没有杂物堆积的生活"]],
+    ["grease","/ɡriːs/","n. 油脂；动物油脂","🍳",["cut through the grease","把油污去掉"],["grease on the cooker","炉灶上的油污"]],
+    ["detergent","/dɪˈtɜːdʒənt/","n. 洗涤剂；洗衣液","🧴",["a capful of detergent","一盖洗涤剂"],["a gentle detergent for wool","一种洗羊毛的温和洗涤剂"]],
+    ["peg","/peɡ/","n. 晾衣夹；挂钩","🧷",["secure the towels with pegs","用夹子夹住毛巾"],["a bag of clothes pegs","一袋晾衣夹"]],
+    ["lint","/lɪnt/","n. 毛絮；线头","🧺",["remove the lint from the filter","清理过滤器上的毛絮"],["lint on a dark sweater","深色毛衣上的毛絮"]],
+    ["duster","/ˈdʌstə/","n. 掸子；除尘掸","🪶",["wipe the shelves with a duster","用掸子掸架子"],["a feather duster","一把羽毛掸子"]],
+    ["stain","/steɪn/","n. 污渍","🍷",["get the stain out of the tablecloth","把桌布上的污渍洗掉"],["a coffee stain","一块咖啡渍"]],
+    ["squeegee","/ˈskwiːdʒiː/","n. 刮水器；橡皮滚轴","🚿",["wipe the glass with a squeegee","用刮水器刮玻璃"],["a squeegee for the shower door","一个刮淋浴门水珠的刮水器"]]
   ]
 }

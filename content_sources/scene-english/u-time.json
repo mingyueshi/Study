@@ -28,5 +28,13 @@
     ["duration","/djuˈreɪʃn/","n. 持续时间","🕰️",["the duration of the flight","飞行时长"],["record the duration of each call","记录每次通话的时长"]],
     ["span","/spæn/","n. 一段时间；持续时间","📏",["a short attention span","注意力集中的时间很短"],["in the span of a week","在一周时间内"]],
     ["interval","/ˈɪntəvl/","n. 间隔；幕间休息","⏱️",["at regular intervals","每隔固定的时间"],["during the interval","在幕间休息时"]]
+  ],
+  "college": [
+    ["fortnight","/ˈfɔːtnaɪt/","n. 两星期","📆",["see my cousins once a fortnight","每两星期见一次表兄弟姐妹"],["a fortnight before the holiday","假期前的两星期"]],
+    ["dusk","/dʌsk/","n. 黄昏","🌆",["fireflies come out at dusk","萤火虫在黄昏时出来"],["the sky turns orange at dusk","黄昏时天空变成橙色"]],
+    ["snooze","/snuːz/","v. 小睡；打盹","😴",["snooze on the sofa after lunch","午饭后在沙发上打个盹"],["snooze for ten minutes on the train","在火车上小睡十分钟"]],
+    ["insomnia","/ɪnˈsɒmniə/","n. 失眠","🛌",["suffer from insomnia before a test","考试前失眠"],["a cure for insomnia","失眠的疗法"]],
+    ["procrastinate","/prəˈkræstɪneɪt/","v. 拖延；耽搁","🐌",["procrastinate instead of doing homework","拖着不做作业"],["procrastinate until the last minute","拖到最后一分钟"]],
+    ["elapse","/ɪˈlæps/","v. （时间）流逝；过去","⏳",["several hours elapse before anyone notices","几个小时过去了才有人发现"],["weeks elapse between the two exams","两次考试之间隔着几个星期"]]
   ]
 }

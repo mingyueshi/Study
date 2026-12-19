@@ -29,5 +29,13 @@
     ["technique","/tekˈniːk/","n. 技巧；技术","🎾",["improve your swimming technique","改进游泳技术"],["a useful breathing technique","一种实用的呼吸技巧"]],
     ["tournament","/ˈtʊənəmənt/","n. 锦标赛；联赛","🏟️",["enter a tennis tournament","报名参加网球锦标赛"],["host an international tournament","举办国际赛事"]],
     ["qualify","/ˈkwɒlɪfaɪ/","v. 取得资格；晋级","🏅",["qualify for the final","晋级决赛"],["qualify as a coach","取得教练资格"]]
+  ],
+  "college": [
+    ["referee","/ˌrefəˈriː/","n. 裁判","🦺",["the referee blows the whistle","裁判吹响哨子"],["argue with the referee about the goal","为这个进球和裁判争辩"]],
+    ["penalty","/ˈpenəlti/","n. 点球；处罚","⚽",["score from the penalty spot","罚点球得分"],["a penalty for a late tackle","因铲球过晚而被判罚"]],
+    ["substitute","/ˈsʌbstɪtjuːt/","n. 替补队员；代替者","🔄",["come on as a substitute in the second half","下半场作为替补上场"],["a substitute for the injured goalkeeper","受伤守门员的替补"]],
+    ["amateur","/ˈæmətə/","n. 业余爱好者；业余运动员","🎾",["an amateur who plays for fun","为乐趣打球的业余爱好者"],["an amateur photographer","一位业余摄影师"]],
+    ["stamina","/ˈstæmɪnə/","n. 耐力；持久力","🏃",["build up stamina by running","通过跑步增强耐力"],["the stamina to finish the race","完成比赛的耐力"]],
+    ["spectator","/spekˈteɪtə/","n. 观众；旁观者","🎟️",["thousands of spectators fill the stands","数千名观众坐满了看台"],["a noisy spectator","一个吵闹的观众"]]
   ]
 }

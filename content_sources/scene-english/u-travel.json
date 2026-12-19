@@ -28,5 +28,13 @@
     ["itinerary","/ɪˈtɪnərəri/","n. 旅行日程","📋",["plan an itinerary","规划行程"],["a detailed itinerary","一份详细的行程表"]],
     ["explore","/ɪkˈsplɔː/","v. 探索；探讨","🧭",["explore the city on foot","步行探索这座城市"],["explore different cultures","探索不同的文化"]],
     ["border","/ˈbɔːdə/","n. 边界；国界","🛂",["cross the border","穿越边境"],["a border town","一座边境小镇"]]
+  ],
+  "college": [
+    ["visa","/ˈviːzə/","n. 签证","🛂",["apply for a visa before the trip","出行前申请签证"],["show the passport and visa at the border","在边境出示护照和签证"]],
+    ["hostel","/ˈhɒsəl/","n. 青年旅舍","🛏️",["stay in a hostel near the station","住在车站附近的青年旅舍"],["a cheap hostel with shared kitchens","一家带共用厨房的便宜旅舍"]],
+    ["currency","/ˈkʌrənsi/","n. 货币；通货","💱",["exchange money into the local currency","把钱兑换成当地货币"],["a strong currency","一种坚挺的货币"]],
+    ["stopover","/ˈstɒpəʊvə/","n. 中途停留","✈️",["a stopover in Shanghai","在上海中途停留"],["a two-day stopover on the way home","回家路上两天的中途停留"]],
+    ["immigration","/ˌɪmɪˈɡreɪʃən/","n. 边检；移民","🛃",["queue at immigration control","在边检排队"],["an immigration officer checks the passport","边检人员查验护照"]],
+    ["backpacker","/ˈbækpækə/","n. 背包客","🎒",["a backpacker travelling on a small budget","一个花很少钱旅行的背包客"],["a hostel full of backpackers","一家住满背包客的旅舍"]]
   ]
 }

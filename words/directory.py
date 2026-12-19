@@ -18,17 +18,15 @@ SCENE_TOPICS = {
     '观察与比较': ('colours', 'numbers', 'shapes', 'opposites'),
 }
 
-# 场景引用固定目标，教材引用发布源键，避免按拼写选中同形异义词。
-TIME_ENTRIES = {
-    '年': 'primary:english:4a-u1:4a-u1:year',
-    '月': '03781c89-d8eb-4acc-8932-05ef4351a0dc',
-    '今天': '4b33a5ef-112d-4bc1-83ac-bee44d0c5d09',
-    '明天': 'primary:english:4a-u6:4a-u6:tomorrow',
-}
+# 教材另有的两个时间词按发布源键取，避免按拼写选中同形异义词；场景里已有的词不重复取。
+TEXTBOOK_TIME_KEYS = (
+    'primary:english:4a-u1:4a-u1:year',
+    'primary:english:4a-u6:4a-u6:tomorrow',
+)
 
 
 def textbook_entries():
-    items = published_items().filter(kind='word', source_key__in=TIME_ENTRIES.values())
+    items = published_items().filter(kind='word', source_key__in=TEXTBOOK_TIME_KEYS)
     resolver = LessonResolver(items)
     entries = {}
     for item in items:
@@ -48,20 +46,24 @@ def textbook_entries():
     return entries
 
 
-def scene_directory(state, books):
+def scene_directory(state, blocks=None, hidden=()):
+    """blocks 按主题名提供分块入口；hidden 里的场景由分块页进入，不在侧栏重复列出。
+    同时给每个场景标上所属主题，搜索按主题匹配时不依赖侧栏里有没有它的按钮。"""
+    blocks = blocks or {}
     by_code = {scene['code']: scene for scene in state['scenarios']}
-    entries = {word['target_id']: word for word in state['words'] if word['zh']}
-    entries.update(books)
-    shortcuts = [
-        {'label': label, 'word': entries[key]}
-        for label, key in TIME_ENTRIES.items() if key in entries
-    ]
+    topic_of = {f'u-{code}': label for label, codes in SCENE_TOPICS.items() for code in codes}
+    for scene in state['scenarios']:
+        scene['topic'] = topic_of.get(scene['code'], '其他场景')
     topics = []
     for label, codes in SCENE_TOPICS.items():
-        scenes = [by_code.pop(f'u-{code}') for code in codes if f'u-{code}' in by_code]
-        words = shortcuts if label == '时间' else []
-        if scenes or words:
-            topics.append({'label': label, 'scenes': scenes, 'shortcuts': words})
+        scenes = []
+        for code in codes:
+            scene = by_code.pop(f'u-{code}', None)
+            if scene and f'u-{code}' not in hidden:
+                scenes.append(scene)
+        entries = blocks.get(label, [])
+        if scenes or entries:
+            topics.append({'label': label, 'scenes': scenes, 'blocks': entries})
     if by_code:
-        topics.append({'label': '其他场景', 'scenes': list(by_code.values())})
+        topics.append({'label': '其他场景', 'scenes': list(by_code.values()), 'blocks': []})
     return topics

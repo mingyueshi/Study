@@ -28,5 +28,13 @@
     ["contain","/kənˈteɪn/","v. 含有；容纳","📦",["contain vitamins","含有维生素"],["contain no added sugar","不含添加糖"]],
     ["supply","/səˈplaɪ/","n. 供应；供给","🛒",["the food supply","食品供应"],["in short supply","供应不足"]],
     ["sustainable","/səˈsteɪnəbəl/","adj. 可持续的","♻️",["sustainable farming","可持续农业"],["sustainable development","可持续发展"]]
+  ],
+  "college": [
+    ["greenhouse","/ˈɡriːnhaʊs/","n. 温室；大棚","🌱",["tomatoes ripen in the greenhouse","番茄在温室里成熟"],["grow cucumbers in a greenhouse","在大棚里种黄瓜"]],
+    ["fertiliser","/ˈfɜːtɪlaɪzə/","n. 肥料","🌾",["spread fertiliser over the field","给田地施肥"],["a bag of natural fertiliser","一袋天然肥料"]],
+    ["pesticide","/ˈpestɪsaɪd/","n. 杀虫剂；农药","🐛",["wash off pesticide before eating","吃之前洗掉农药残留"],["farmers use less pesticide now","农民现在用更少的农药"]],
+    ["sprout","/spraʊt/","v. 发芽；抽枝","🌱",["beans sprout within a week","豆子一周内发芽"],["buds sprout on the branches in spring","春天枝头抽出嫩芽"]],
+    ["vitamin","/ˈvɪtəmɪn/","n. 维生素","💊",["spinach is full of vitamins","菠菜富含维生素"],["a vitamin supplement in winter","冬天服用的维生素补充剂"]],
+    ["compost","/ˈkɒmpɒst/","n. 堆肥；混合肥料","🌿",["make compost from vegetable peelings","用菜叶果皮做堆肥"],["a compost heap at the bottom of the garden","花园尽头的堆肥堆"]]
   ]
 }

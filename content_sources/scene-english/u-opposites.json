@@ -28,5 +28,13 @@
     ["negative","/ˈneɡətɪv/","adj. 消极的；负的","➖",["a negative effect","负面影响"],["a negative number","负数"]],
     ["temporary","/ˈtemprəri/","adj. 暂时的；临时的","⏱️",["a temporary job","一份临时工作"],["a temporary solution","权宜之计"]],
     ["permanent","/ˈpɜːmənənt/","adj. 永久的；长期的","♾️",["a permanent home","固定的家"],["a permanent change","永久性的改变"]]
+  ],
+  "college": [
+    ["optimistic","/ˌɒptɪˈmɪstɪk/","adj. 乐观的","☀️",["optimistic about the result","对结果很乐观"],["an optimistic outlook","乐观的看法"]],
+    ["pessimistic","/ˌpesɪˈmɪstɪk/","adj. 悲观的","🌧️",["pessimistic about the weather","对天气不抱希望"],["a pessimistic view of the future","对未来的悲观看法"]],
+    ["shallow","/ˈʃæləʊ/","adj. 浅的；肤浅的","🏖️",["paddle in the shallow end","在浅水区蹚水"],["a shallow dish","一个浅盘"]],
+    ["profound","/prəˈfaʊnd/","adj. 深刻的；深切的","🌊",["a profound effect on the town","对小镇的深远影响"],["a profound silence","一种深深的寂静"]],
+    ["arrogant","/ˈærəɡənt/","adj. 傲慢的；自大的","😤",["an arrogant winner","一个傲慢的获胜者"],["sound arrogant when boasting","自吹自擂时显得很傲慢"]],
+    ["humble","/ˈhʌmbl/","adj. 谦虚的；简陋的","🙏",["a humble winner who thanks the team","一个感谢团队的谦虚获胜者"],["remain humble after success","成功后依然谦虚"]]
   ]
 }

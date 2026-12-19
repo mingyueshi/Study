@@ -28,5 +28,13 @@
     ["resemble","/rɪˈzembəl/","v. 像；与……相似","🪞",["resemble your father","长得像你的父亲"],["closely resemble each other","彼此非常相像"]],
     ["upbringing","/ˈʌpˌbrɪŋɪŋ/","n. 家庭教育；成长经历","🌱",["a strict upbringing","严格的家教"],["talk about your upbringing","谈谈你的成长经历"]],
     ["independent","/ˌɪndɪˈpendənt/","adj. 独立的；自主的","🦅",["become more independent","变得更加独立"],["make independent decisions","独立作决定"]]
+  ],
+  "college": [
+    ["sibling","/ˈsɪblɪŋ/","n. 兄弟姐妹","👫",["a younger sibling at the same school","在同一所学校的弟弟或妹妹"],["how many siblings do you have?","你有几个兄弟姐妹？"]],
+    ["guardian","/ˈɡɑːdiən/","n. 监护人；保护者","🛡️",["a parent or guardian signs the form","由父母或监护人在表格上签字"],["the guardian of the young king","年幼国王的监护人"]],
+    ["descendant","/dɪˈsendənt/","n. 后代；后裔","🌳",["a descendant of the first settlers","最早那批移民的后代"],["the descendants of a noble family","一个贵族家庭的后裔"]],
+    ["offspring","/ˈɒfsprɪŋ/","n. 子女；后代","👶",["feed the offspring until they can fly","喂幼鸟直到它们会飞"],["the offspring of two musicians","两位音乐家的子女"]],
+    ["maternal","/məˈtɜːnəl/","adj. 母亲的；母系的","👩",["my maternal grandmother","我的外祖母"],["maternal instincts","母性的本能"]],
+    ["paternal","/pəˈtɜːnəl/","adj. 父亲的；父系的","👨",["my paternal grandfather","我的祖父"],["paternal ancestors from the north","来自北方的父系祖先"]]
   ]
 }

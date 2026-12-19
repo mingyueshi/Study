@@ -18,7 +18,19 @@
     ["balcony","/ˈbælkəni/","n. 阳台","🌇",["grow flowers on the balcony","在阳台上种花"],["a balcony overlooking the sea","一个能俯瞰大海的阳台"]],
     ["curtain","/ˈkɜːtən/","n. 窗帘；帘子","🪟",["draw the curtains at night","晚上拉上窗帘"],["a shower curtain","一幅浴帘"]],
     ["cupboard","/ˈkʌbəd/","n. 橱柜","🚪",["put the cups in the cupboard","把杯子放进橱柜"],["an empty kitchen cupboard","一个空的厨房橱柜"]],
-    ["neighbour","/ˈneɪbə/","n. 邻居","🏘️",["our next-door neighbour","我们的隔壁邻居"],["say hello to the neighbours","和邻居们打招呼"]]
+    ["neighbour","/ˈneɪbə/","n. 邻居","🏘️",["our next-door neighbour","我们的隔壁邻居"],["say hello to the neighbours","和邻居们打招呼"]],
+    ["lamp","/læmp/","n. 台灯；灯","💡",["switch on the desk lamp","打开台灯"],["a lamp beside the bed","床头的一盏灯"]],
+    ["pillow","/ˈpɪləʊ/","n. 枕头","😴",["fluff up the pillow","把枕头拍松"],["a soft pillow on the bed","床上的一个软枕头"]],
+    ["wardrobe","/ˈwɔːdrəʊb/","n. 衣柜","🚪",["hang the coat in the wardrobe","把外套挂进衣柜"],["a wardrobe with sliding doors","一个带推拉门的衣柜"]],
+    ["bookshelf","/ˈbʊkʃelf/","n. 书架","📚",["line the books up on the bookshelf","把书在书架上排整齐"],["a bookshelf full of comics","一个摆满漫画书的书架"]],
+    ["drawer","/drɔː/","n. 抽屉","🗄️",["open the bottom drawer","拉开最下面的抽屉"],["socks in the top drawer","最上层抽屉里的袜子"]],
+    ["rug","/rʌɡ/","n. 小地毯","🟫",["wipe your feet on the rug","在地垫上擦擦脚"],["a rug in front of the fire","壁炉前的一块小地毯"]],
+    ["kettle","/ˈketəl/","n. 水壶；电水壶","🫖",["put the kettle on for tea","烧壶水泡茶"],["wait for the kettle to boil","等水壶烧开"]],
+    ["plate","/pleɪt/","n. 盘子","🍽️",["put the plates on the table","把盘子摆上桌"],["a clean plate for each guest","给每位客人一个干净盘子"]],
+    ["cup","/kʌp/","n. 杯子；一杯的量","☕",["a cup of hot chocolate","一杯热巧克力"],["wash the cups after breakfast","早饭后洗杯子"]],
+    ["oven","/ˈʌvən/","n. 烤箱；炉子","🍞",["preheat the oven","预热烤箱"],["bread baking in the oven","在烤箱里烤着的面包"]],
+    ["stool","/stuːl/","n. 凳子","🪑",["stand on a stool to reach the shelf","站在凳子上够架子"],["a stool by the kitchen counter","厨房操作台旁的一张凳子"]],
+    ["cushion","/ˈkʊʃən/","n. 靠垫；软垫","🛋️",["fluff the cushions on the sofa","把沙发上的靠垫拍松"],["a cushion for the hard chair","给硬椅子加的坐垫"]]
   ],
   "senior": [
     ["residential","/ˌrezɪˈdenʃəl/","adj. 住宅的；居住的","🏘️",["a quiet residential area","一个安静的住宅区"],["a residential building","一栋住宅楼"]],
@@ -27,5 +39,25 @@
     ["renovate","/ˈrenəveɪt/","v. 翻新；整修","🛠️",["renovate an old house","翻新老房子"],["renovate the kitchen","重新装修厨房"]],
     ["layout","/ˈleɪaʊt/","n. 布局；布置","🗺️",["plan the layout of a room","规划房间的布局"],["an open-plan layout","开放式布局"]],
     ["spacious","/ˈspeɪʃəs/","adj. 宽敞的","🏠",["a spacious dining room","宽敞的餐厅"],["make a small flat feel spacious","让小公寓显得宽敞"]]
+  ],
+  "college": [
+    ["mortgage","/ˈmɔːɡɪdʒ/","n. 按揭贷款","🏦",["pay off the mortgage","还清按揭贷款"],["a mortgage on the flat","这套公寓的按揭贷款"]],
+    ["tenant","/ˈtenənt/","n. 房客；租户","🧑",["a tenant who pays the rent on time","按时交房租的房客"],["the tenant of the ground-floor flat","一楼公寓的租户"]],
+    ["landlord","/ˈlændlɔːd/","n. 房东；地主","🏠",["tell the landlord about the broken window","把窗户坏了的事告诉房东"],["a landlord who fixes things quickly","一个很快修东西的房东"]],
+    ["furnish","/ˈfɜːnɪʃ/","v. 布置家具；配备","🛋️",["furnish the flat with second-hand chairs","用二手椅子给公寓配家具"],["furnish a room in bright colours","用明亮的色彩布置房间"]],
+    ["dwelling","/ˈdwelɪŋ/","n. 住所；住宅","🏡",["a three-storey dwelling","一栋三层的住宅"],["a cave dwelling","一处洞穴居所"]],
+    ["cosy","/ˈkəʊzi/","adj. 舒适温馨的","🕯️",["a cosy room with a soft rug","一个铺着软地毯的温馨房间"],["a cosy corner for reading","一个适合读书的舒适角落"]],
+    ["socket","/ˈsɒkɪt/","n. 插座；插口","🔌",["plug the charger into the socket","把充电器插到插座上"],["a socket by the bed","床边的一个插座"]],
+    ["plug","/plʌɡ/","n. 插头；塞子","🔌",["pull the plug out of the wall","把插头从墙上拔下来"],["put the plug in the sink","堵上洗手池的排水塞"]],
+    ["charger","/ˈtʃɑːdʒə/","n. 充电器","🔋",["borrow a phone charger","借一个手机充电器"],["a charger for the camera","相机充电器"]],
+    ["remote","/rɪˈməʊt/","n. 遥控器","📺",["pass the remote","把遥控器递过来"],["the remote is under the sofa","遥控器在沙发底下"]],
+    ["switch","/swɪtʃ/","n. 开关","🔘",["turn off the light switch","关掉电灯开关"],["flip the switch by the door","按下门边的开关"]],
+    ["microwave","/ˈmaɪkrəweɪv/","n. 微波炉","📻",["heat the soup in the microwave","用微波炉热汤"],["a microwave above the stove","炉灶上方的一台微波炉"]],
+    ["toaster","/ˈtəʊstə/","n. 烤面包机","🍞",["a toaster that browns evenly","一台烤得均匀的面包机"],["bread popping out of the toaster","从面包机里弹出来的面包"]],
+    ["blender","/ˈblendə/","n. 搅拌机","🥤",["make a smoothie in the blender","用搅拌机做果昔"],["a blender for soups and sauces","一台做汤和酱的搅拌机"]],
+    ["dishwasher","/ˈdɪʃwɒʃə/","n. 洗碗机","🍽️",["load the dishwasher after dinner","晚饭后把碗碟装进洗碗机"],["empty the dishwasher","把洗碗机里的碗碟拿出来"]],
+    ["humidifier","/hjuːˈmɪdɪfaɪə/","n. 加湿器","💨",["fill the humidifier with water","给加湿器加水"],["a humidifier in the dry bedroom","干燥卧室里的一台加湿器"]],
+    ["air-conditioning","/ˈeəkəndɪʃənɪŋ/","n. 空调；空气调节","❄️",["turn on the air-conditioning","打开空调"],["a room with central air-conditioning","一个有中央空调的房间"]],
+    ["freezer","/ˈfriːzə/","n. 冰柜；冷冻室","🧊",["fetch the ice cream from the freezer","从冷冻室拿冰淇淋"],["a freezer full of frozen peas","一个装满冷冻豌豆的冰柜"]]
   ]
 }

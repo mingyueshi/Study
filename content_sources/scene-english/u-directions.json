@@ -28,5 +28,13 @@
     ["navigate","/ˈnævɪɡeɪt/","v. 导航；辨别方向","🧭",["navigate by the stars","靠星星辨别方向"],["navigate the city on foot","步行在城里认路"]],
     ["shortcut","/ˈʃɔːtkʌt/","n. 近路；捷径","⚡",["take a shortcut through the park","穿过公园抄近路"],["find a shortcut to the station","找到去车站的近路"]],
     ["distance","/ˈdɪstəns/","n. 距离；远处","📏",["within walking distance","在步行可达的范围内"],["see the hills in the distance","看见远处的山丘"]]
+  ],
+  "college": [
+    ["intersection","/ˌɪntəˈsekʃən/","n. 十字路口；交叉点","🚦",["turn left at the second intersection","在第二个十字路口左转"],["a busy intersection with traffic lights","一个有红绿灯的繁忙十字路口"]],
+    ["detour","/ˈdiːtʊə/","n. 绕行的路；迂回","🚧",["make a detour around the flooded road","绕开被淹的道路"],["a detour to see the old bridge","绕道去看那座古桥"]],
+    ["adjacent","/əˈdʒeɪsənt/","adj. 邻近的；毗连的","📍",["a library adjacent to the park","毗邻公园的一座图书馆"],["rooms adjacent to the entrance","入口旁边的几个房间"]],
+    ["latitude","/ˈlætɪtjuːd/","n. 纬度","🌐",["the latitude of the equator is zero","赤道的纬度是零度"],["find the latitude on a map","在地图上找出纬度"]],
+    ["longitude","/ˈlɒndʒɪtjuːd/","n. 经度","🌐",["the longitude of the observatory","天文台的经度"],["lines of longitude run from pole to pole","经线从北极连到南极"]],
+    ["signpost","/ˈsaɪnpəʊst/","n. 路标；指示牌","🪧",["follow the signpost to the museum","跟着路标去博物馆"],["a signpost pointing up the hill","一个指向上山的路标"]]
   ]
 }

@@ -190,11 +190,14 @@ async function sceneStages(page) {
   assert.equal(await cards.count(), 16);
   assert.equal(await cards.locator('.word-pairs mark').count(), 32);
   await stage('junior');
-  assert.equal(await cards.count(), 6);
+  assert.equal(await cards.count(), 18);
   await page.click('.ef-bar [data-skip="0"]');
   assert.equal(await spoken(page), 'row');
   await stage('senior');
   assert.equal(await page.locator('.wcard.reading-selected').count(), 0);
+  await stage('college');
+  assert.equal(await cards.count(), 18);
+  assert.equal(await cards.locator('[data-learn]').count(), 0);
   // 从深链接进入后，手选的搭配优先于旧锚点。
   await page.goto(url('/words/?word=projector'));
   assert.equal(await cards.locator('[data-learn]').count(), 0);
@@ -217,9 +220,9 @@ async function sceneStages(page) {
   assert.equal(await spoken(page), 'participate');
   await press(page, 'exit');
   await stage('all');
-  assert.equal(await cards.count(), 28);
+  assert.equal(await cards.count(), 58);
   assert.equal(await cards.locator('[data-learn]').count(), 16);
-  assert.equal(await cards.locator('.word-pairs mark').count(), 56);
+  assert.equal(await cards.locator('.word-pairs mark').count(), 116);
   await layout(page);
   if (page.viewportSize().width >= 760) {
     await page.fill('#words-search', 'encourage everyone to participate');

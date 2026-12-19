@@ -1,4 +1,4 @@
-"""场景教学材料只随页面提供。初高中拓展不创建词典义项或掌握目标。"""
+"""场景教学材料只随页面提供。初中、高中、高中以上拓展不创建词典义项或掌握目标。"""
 import json
 
 from django.conf import settings
@@ -8,6 +8,8 @@ from .directory import SCENE_TOPICS
 
 SOURCE = settings.BASE_DIR / 'content_sources' / 'scene-english'
 SCENES = {f'u-{code}' for codes in SCENE_TOPICS.values() for code in codes}
+# 学段顺序即页面上「全部」里的排列顺序。
+STAGES = ('junior', 'senior', 'college')
 
 
 def add_scene_materials(state):
@@ -21,7 +23,7 @@ def add_scene_materials(state):
             continue
         material = json.loads((SOURCE / f'{code}.json').read_text(encoding='utf-8'))
         primary[unit['id']] = material['primary']
-        for stage in ('junior', 'senior'):
+        for stage in STAGES:
             for en, ipa, zh, emoji, *pairs in material[stage]:
                 extensions.append({
                     'id': f'{code}-{en}', 'scenario': unit['id'], 'stage': stage,

@@ -28,5 +28,13 @@
     ["universe","/ˈjuːnɪvɜːs/","n. 宇宙","🌌",["the age of the universe","宇宙的年龄"],["explore the universe","探索宇宙"]],
     ["solar","/ˈsəʊlə/","adj. 太阳的","☀️",["the solar system","太阳系"],["a solar eclipse","一次日食"]],
     ["galaxy","/ˈɡæləksi/","n. 星系","🌌",["a distant galaxy","遥远的星系"],["the centre of our galaxy","我们所在星系的中心"]]
+  ],
+  "college": [
+    ["eclipse","/ɪˈklɪps/","n. 日食；月食","🌑",["watch a solar eclipse through special glasses","戴专用眼镜观看日食"],["a lunar eclipse lasts a few hours","月食持续几个小时"]],
+    ["constellation","/ˌkɒnstəˈleɪʃən/","n. 星座；星群","⭐",["find a constellation in the winter sky","在冬夜的天空里找到一个星座"],["the stars of a constellation form a pattern","星座里的星星构成一个图案"]],
+    ["horizon","/həˈraɪzən/","n. 地平线","🌅",["the sun sinks below the horizon","太阳落到地平线以下"],["a ship on the horizon","地平线上的一艘船"]],
+    ["asteroid","/ˈæstərɔɪd/","n. 小行星","☄️",["an asteroid orbits the sun","一颗小行星绕太阳运行"],["an asteroid made of rock and metal","一颗由岩石和金属构成的小行星"]],
+    ["nebula","/ˈnebjələ/","n. 星云","🌌",["a nebula is a cloud of gas and dust","星云是气体和尘埃组成的云"],["stars are born inside a nebula","恒星在星云中诞生"]],
+    ["supernova","/ˈsuːpənəʊvə/","n. 超新星","💥",["a supernova shines for weeks","一颗超新星会亮上几个星期"],["the remains of a supernova","一颗超新星的残骸"]]
   ]
 }

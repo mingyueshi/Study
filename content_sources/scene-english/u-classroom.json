@@ -23,7 +23,19 @@
     ["shelf","/ʃelf/","n. 架子；搁板","📚",["on the top shelf","在架子最上层"],["a shelf full of books","摆满书的架子"]],
     ["partner","/ˈpɑːtnə/","n. 同伴；搭档","👫",["work with a partner","和同伴合作"],["change partners","换搭档"]],
     ["answer","/ˈɑːnsə/","v. 回答","🙋",["answer a question","回答问题"],["answer in English","用英语回答"]],
-    ["repeat","/rɪˈpiːt/","v. 重复","🔁",["repeat after me","跟我读"],["repeat the last sentence","重复最后一句"]]
+    ["repeat","/rɪˈpiːt/","v. 重复","🔁",["repeat after me","跟我读"],["repeat the last sentence","重复最后一句"]],
+    ["whiteboard","/ˈwaɪtbɔːd/","n. 白板","⬜",["write the date on the whiteboard","把日期写在白板上"],["wipe the whiteboard clean","把白板擦干净"]],
+    ["textbook","/ˈtekstbʊk/","n. 教科书；课本","📖",["open the textbook at page ten","把课本翻到第十页"],["a textbook full of pictures","一本满是插图的课本"]],
+    ["class","/klɑːs/","n. 班级；课；全班同学","🧑‍🎓",["the class reads together every morning","全班每天早晨一起朗读"],["in Class Two, Grade Five","在五年级二班"]],
+    ["question","/ˈkwestʃən/","n. 问题；疑问","❓",["ask a question about the homework","就作业提一个问题"],["a difficult question to answer","一个难回答的问题"]],
+    ["example","/ɪɡˈzɑːmpəl/","n. 例子；榜样","📌",["give an example of a verb","举一个动词的例子"],["set a good example for younger pupils","为低年级同学树立好榜样"]],
+    ["mistake","/mɪˈsteɪk/","n. 错误","❌",["correct the mistakes in red","用红笔改正错误"],["learn from a mistake","从错误中学习"]],
+    ["raise","/reɪz/","v. 举起；筹集","✋",["raise your hand before speaking","发言前先举手"],["raise money for the school trip","为学校出游筹款"]],
+    ["bell","/bel/","n. 钟；铃","🔔",["the bell rings for the break","下课铃响了"],["be in your seat before the bell","铃响前坐到座位上"]],
+    ["note","/nəʊt/","n. 笔记；便条","📝",["take notes during the lesson","课上做笔记"],["a note passed under the desk","课桌下传的一张纸条"]],
+    ["duty","/ˈdjuːti/","n. 值日；职责","📋",["be on duty to clean the board","值日擦黑板"],["the duty roster on the wall","墙上的值日表"]],
+    ["grade","/ɡreɪd/","n. 成绩；年级","💯",["get a good grade in maths","数学取得好成绩"],["the pupils in Grade Four","四年级的学生"]],
+    ["break","/breɪk/","n. 课间休息；间歇","⏸️",["play tag during the break","课间玩捉人游戏"],["a ten-minute break between lessons","两节课之间十分钟的课间休息"]]
   ],
   "senior": [
     ["projector","/prəˈdʒektə/","n. 投影仪","📽️",["connect a laptop to the projector","把笔记本电脑接到投影仪上"],["adjust the projector","调节投影仪"]],
@@ -32,5 +44,25 @@
     ["illustrate","/ˈɪləstreɪt/","v. 举例说明；给……配图","🎨",["illustrate a point with an example","举例说明一个观点"],["illustrate a story","给故事配图"]],
     ["feedback","/ˈfiːdbæk/","n. 反馈意见","📝",["give feedback on a speech","对演讲给出反馈"],["ask for detailed feedback","征求详细意见"]],
     ["concentrate","/ˈkɒnsəntreɪt/","v. 集中注意力","🎯",["concentrate on the task","专心完成任务"],["find it hard to concentrate","觉得很难集中注意力"]]
+  ],
+  "college": [
+    ["seminar","/ˈsemɪnɑː/","n. 研讨课；研讨会","🧑‍🏫",["attend a seminar on study skills","参加一堂学习方法的研讨课"],["lead a seminar on local history","主持一场关于本地历史的研讨课"]],
+    ["curriculum","/kəˈrɪkjələm/","n. 课程；课程体系","📚",["the school curriculum covers art and music","学校课程包括美术和音乐"],["add coding to the curriculum","把编程加进课程"]],
+    ["syllabus","/ˈsɪləbəs/","n. 教学大纲","📋",["follow the syllabus step by step","按教学大纲一步一步来"],["the syllabus for this term","这学期的教学大纲"]],
+    ["tutorial","/tjuːˈtɔːriəl/","n. 辅导课；教程","🧑‍🎓",["an online maths tutorial","一节在线数学辅导课"],["watch a tutorial before the test","考试前看一个教程"]],
+    ["aptitude","/ˈæptɪtjuːd/","n. 天资；才能","💡",["an aptitude for languages","语言天赋"],["show an aptitude for maths","表现出数学才能"]],
+    ["comprehension","/ˌkɒmprɪˈhenʃən/","n. 理解；理解力","🧠",["reading comprehension exercises","阅读理解练习"],["a story beyond their comprehension","一个他们理解不了的故事"]],
+    ["monitor","/ˈmɒnɪtə/","n. 班长；显示器","🎖️",["the class monitor collects the homework","班长收作业"],["a monitor who helps new pupils","一位帮助新同学的班长"]],
+    ["prize","/praɪz/","n. 奖品；奖赏","🏆",["win a prize for the best project","以最佳课题获奖"],["a book as a prize for reading","作为阅读奖励的一本书"]],
+    ["sticker","/ˈstɪkə/","n. 贴纸","⭐",["a gold star sticker on the page","书页上的一颗金星贴纸"],["collect stickers in a notebook","在笔记本里收集贴纸"]],
+    ["careful","/ˈkeəfəl/","adj. 仔细的；小心的","🧐",["be careful with the scissors","小心使用剪刀"],["a careful check of the answers","仔细检查答案"]],
+    ["neat","/niːt/","adj. 整洁的；工整的","✨",["keep the desk neat","保持课桌整洁"],["a neat row of books on the shelf","书架上整齐的一排书"]],
+    ["praise","/preɪz/","v. 表扬；称赞","👏",["praise the class for hard work","表扬全班努力"],["win praise for a tidy desk","因课桌整洁受到表扬"]],
+    ["podium","/ˈpəʊdiəm/","n. 讲台；领奖台","🎤",["stand at the podium to speak","站在讲台上发言"],["a laptop on the podium","讲台上的一台笔记本电脑"]],
+    ["announcement","/əˈnaʊnsmənt/","n. 通知；广播","📣",["an announcement over the loudspeaker","喇叭里的一条通知"],["make an announcement after assembly","晨会后发布一条通知"]],
+    ["whisper","/ˈwɪspə/","v. 低语；小声说","🤫",["whisper the answer to a deskmate","把答案小声告诉同桌"],["a whisper in the back row","后排的一声低语"]],
+    ["discipline","/ˈdɪsəplɪn/","n. 纪律；自律","📏",["classroom discipline","课堂纪律"],["self-discipline in study","学习上的自律"]],
+    ["register","/ˈredʒɪstə/","n. 点名册；登记簿","📋",["take the register every morning","每天早晨点名"],["sign the register at the office","在办公室签到"]],
+    ["attendance","/əˈtendəns/","n. 出勤；出席","✅",["perfect attendance for a term","整学期全勤"],["check attendance before class","课前查看出勤情况"]]
   ]
 }

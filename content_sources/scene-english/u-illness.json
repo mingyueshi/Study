@@ -28,5 +28,13 @@
     ["treatment","/ˈtriːtmənt/","n. 治疗；处理","🩺",["receive medical treatment","接受治疗"],["the cost of treatment","治疗费用"]],
     ["examination","/ɪɡˌzæmɪˈneɪʃən/","n. 检查；检验","🩻",["a physical examination","身体检查"],["the results of the examination","检查结果"]],
     ["insurance","/ɪnˈʃʊərəns/","n. 保险","🛡️",["health insurance","医疗保险"],["an insurance card","一张保险卡"]]
+  ],
+  "college": [
+    ["diagnosis","/ˌdaɪəɡˈnəʊsɪs/","n. 诊断","🩺",["an early diagnosis saves lives","早期诊断能挽救生命"],["wait for the diagnosis","等待诊断结果"]],
+    ["chronic","/ˈkrɒnɪk/","adj. 慢性的；长期的","🩹",["a chronic cough that lasts months","持续数月的慢性咳嗽"],["chronic pain in the knee","膝盖的慢性疼痛"]],
+    ["antibiotic","/ˌæntibaɪˈɒtɪk/","n. 抗生素","💊",["finish the course of antibiotics","服完整个疗程的抗生素"],["an antibiotic for the infection","治疗感染的抗生素"]],
+    ["allergy","/ˈælədʒi/","n. 过敏；过敏症","🤧",["an allergy to peanuts","花生过敏"],["a pollen allergy in spring","春天的花粉过敏"]],
+    ["vaccine","/ˈvæksiːn/","n. 疫苗","💉",["the flu vaccine every autumn","每年秋天的流感疫苗"],["a vaccine given before travel","出行前接种的疫苗"]],
+    ["fatigue","/fəˈtiːɡ/","n. 疲劳；劳累","😴",["suffer from fatigue after the race","比赛后感到疲惫"],["a sign of fatigue","疲劳的迹象"]]
   ]
 }

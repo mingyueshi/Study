@@ -28,5 +28,13 @@
     ["welfare","/ˈwelfeə/","n. 福祉；福利","💗",["animal welfare","动物福利"],["improve the welfare of pets","改善宠物的生活条件"]],
     ["abandon","/əˈbændən/","v. 遗弃；放弃","💔",["never abandon a pet","绝不遗弃宠物"],["abandon a plan","放弃计划"]],
     ["affection","/əˈfekʃən/","n. 喜爱；关爱","🥰",["show affection for a pet","表达对宠物的喜爱"],["a sign of affection","表示亲昵的举动"]]
+  ],
+  "college": [
+    ["domesticate","/dəˈmestɪkeɪt/","v. 驯养；驯化","🐕",["domesticate wolves over thousands of years","用几千年把狼驯化"],["domesticate cats to catch mice","驯养猫来捉老鼠"]],
+    ["groom","/ɡruːm/","v. 给（动物）刷洗；打扮","🪮",["groom the pony before the show","表演前给小马刷洗打扮"],["groom a long-haired cat","给长毛猫梳毛"]],
+    ["kennel","/ˈkenəl/","n. 狗窝；犬舍","🏠",["the dog sleeps in its kennel","狗睡在狗窝里"],["a wooden kennel by the gate","门边的一个木狗窝"]],
+    ["stray","/streɪ/","n. 流浪动物；走失的动物","🐕",["take in a stray","收留一只流浪动物"],["a stray looking for food","一只正在找食物的流浪动物"]],
+    ["purr","/pɜː/","v. （猫）发出呼噜声","🐱",["cats purr when they feel safe","猫感到安全时会发出呼噜声"],["purr softly on the sofa","在沙发上轻轻打呼噜"]],
+    ["litter","/ˈlɪtə/","n. 一窝幼崽；猫砂","🐱",["a litter of six kittens","一窝六只小猫"],["change the litter tray","更换猫砂盆里的猫砂"]]
   ]
 }

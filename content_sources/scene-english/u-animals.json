@@ -29,5 +29,13 @@
     ["migration","/maɪˈɡreɪʃən/","n. 迁徙","🦆",["bird migration","鸟类迁徙"],["follow a migration route","沿着迁徙路线行进"]],
     ["survive","/səˈvaɪv/","v. 生存；挺过","🌱",["survive a harsh winter","熬过严冬"],["survive in the wild","在野外生存"]],
     ["conservation","/ˌkɒnsəˈveɪʃən/","n. 自然保护","🐼",["wildlife conservation","野生动物保护"],["support a conservation project","支持一个自然保护项目"]]
+  ],
+  "college": [
+    ["herbivore","/ˈhɜːbɪvɔː/","n. 食草动物","🦒",["a herbivore that eats only plants","只吃植物的食草动物"],["herbivores such as cows and rabbits","牛和兔子等食草动物"]],
+    ["carnivore","/ˈkɑːnɪvɔː/","n. 食肉动物","🦁",["a carnivore that hunts at night","夜间捕猎的食肉动物"],["lions and tigers are carnivores","狮和虎是食肉动物"]],
+    ["nocturnal","/nɒkˈtɜːnəl/","adj. 夜间活动的；夜行的","🦇",["nocturnal animals sleep by day","夜行动物白天睡觉"],["the owl is a nocturnal hunter","猫头鹰是夜间的猎手"]],
+    ["hibernate","/ˈhaɪbəneɪt/","v. 冬眠；蛰伏","🐻‍❄️",["bears hibernate all winter","熊整个冬天冬眠"],["hedgehogs hibernate in piles of leaves","刺猬在落叶堆里冬眠"]],
+    ["extinct","/ɪkˈstɪŋkt/","adj. 灭绝的；绝迹的","🦕",["dinosaurs became extinct long ago","恐龙很久以前就灭绝了"],["save animals from becoming extinct","拯救动物免于灭绝"]],
+    ["ecosystem","/ˈiːkəʊsɪstəm/","n. 生态系统","🌍",["a forest ecosystem full of life","充满生机的森林生态系统"],["protect the ecosystem of the lake","保护湖泊的生态系统"]]
   ]
 }

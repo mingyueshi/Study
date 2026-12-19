@@ -28,5 +28,13 @@
     ["moisture","/ˈmɔɪstʃə/","n. 水分；湿气","💦",["moisture in the soil","土壤中的水分"],["help plants retain moisture","帮助植物保持水分"]],
     ["growth","/ɡrəʊθ/","n. 生长；发育","🌲",["a period of rapid growth","快速生长期"],["record the growth of a bean plant","记录豆苗的生长"]],
     ["mineral","/ˈmɪnərəl/","n. 矿物质","🪨",["water and minerals","水分和矿物质"],["soil rich in minerals","富含矿物质的土壤"]]
+  ],
+  "college": [
+    ["photosynthesis","/ˌfəʊtəʊˈsɪnθəsɪs/","n. 光合作用","🌿",["photosynthesis turns light into food","光合作用把光变成养分"],["leaves carry out photosynthesis","叶子进行光合作用"]],
+    ["germinate","/ˈdʒɜːmɪneɪt/","v. 发芽；萌芽","🌱",["seeds germinate in damp soil","种子在潮湿的土壤里发芽"],["germinate after a few days","几天后发芽"]],
+    ["deciduous","/dɪˈsɪdʒuəs/","adj. 落叶的","🍂",["deciduous trees lose their leaves in autumn","落叶树秋天掉叶子"],["a deciduous forest","一片落叶林"]],
+    ["shrub","/ʃrʌb/","n. 灌木","🌿",["a flowering shrub by the path","小路旁一丛开花的灌木"],["trim the shrubs into shapes","把灌木修剪成造型"]],
+    ["petal","/ˈpetəl/","n. 花瓣","🌸",["a petal falls from the rose","一片花瓣从玫瑰上落下"],["soft petals after the rain","雨后柔软的花瓣"]],
+    ["trunk","/trʌŋk/","n. 树干；象鼻；后备箱","🌳",["the trunk of an old oak","一棵老橡树的树干"],["an elephant picks up food with its trunk","大象用鼻子卷起食物"]]
   ]
 }

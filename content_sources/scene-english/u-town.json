@@ -29,5 +29,13 @@
     ["urban","/ˈɜːbən/","adj. 城市的；城镇的","🌆",["urban development","城市发展"],["green spaces in urban areas","城区里的绿地"]],
     ["architecture","/ˈɑːkɪtektʃə/","n. 建筑风格；建筑学","🏛️",["the architecture of the old town","老城区的建筑风格"],["study modern architecture","研究现代建筑"]],
     ["pedestrian","/pəˈdestriən/","n. 行人","🚶",["a pedestrian zone","步行区"],["make streets safer for pedestrians","让街道对行人更安全"]]
+  ],
+  "college": [
+    ["pharmacy","/ˈfɑːməsi/","n. 药房；药店","💊",["collect the medicine at the pharmacy","到药房取药"],["a pharmacy open all night","一家通宵营业的药店"]],
+    ["laundrette","/lɒnˈdret/","n. 自助洗衣店","🧺",["wash the duvet at the laundrette","把羽绒被拿到自助洗衣店洗"],["a laundrette next to the bakery","面包店旁边的一家自助洗衣店"]],
+    ["suburb","/ˈsʌbɜːb/","n. 郊区；市郊","🏘️",["a quiet suburb with good schools","一个有好学校的安静郊区"],["travel from the suburb to the city centre","从郊区到市中心"]],
+    ["infrastructure","/ˈɪnfrəstrʌktʃə/","n. 基础设施","🏗️",["spend money on roads and other infrastructure","花钱修路和其他基础设施"],["the town's ageing infrastructure","这座城镇老化的基础设施"]],
+    ["gallery","/ˈɡæləri/","n. 美术馆；画廊","🖼️",["an art gallery by the park","公园旁的一家美术馆"],["visit the gallery on a rainy day","下雨天去逛画廊"]],
+    ["pavement","/ˈpeɪvmənt/","n. 人行道（英式）","🚶",["walk on the pavement, not the road","走人行道，不要走车道"],["draw chalk pictures on the pavement","在人行道上用粉笔画画"]]
   ]
 }

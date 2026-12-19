@@ -19,7 +19,13 @@
     ["bath","/bɑːθ/","n. 盆浴；浴缸","🛁",["have a warm bath","洗个温水澡"],["fill the bath with water","把浴缸放满水"]],
     ["wet","/wet/","adj. 湿的","💦",["a wet floor","湿漉漉的地板"],["get your hair wet","把头发弄湿"]],
     ["dry","/draɪ/","v. 擦干；弄干","☀️",["dry your hands on a towel","用毛巾擦干手"],["let your hair dry naturally","让头发自然干"]],
-    ["basin","/ˈbeɪsn/","n. 盆；洗脸盆","🚰",["a basin of warm water","一盆温水"],["fill the basin halfway","把脸盆装半盆水"]]
+    ["basin","/ˈbeɪsn/","n. 盆；洗脸盆","🚰",["a basin of warm water","一盆温水"],["fill the basin halfway","把脸盆装半盆水"]],
+    ["razor","/ˈreɪzə/","n. 剃须刀；剃刀","🪒",["a sharp razor on the sink","洗手池上的一把剃须刀"],["a razor with three blades","一把三刀片剃须刀"]],
+    ["hairdryer","/ˈheədraɪə/","n. 吹风机","💨",["dry your hair with a hairdryer","用吹风机把头发吹干"],["a hairdryer in the hotel bathroom","酒店卫生间里的一台吹风机"]],
+    ["slipper","/ˈslɪpə/","n. 拖鞋","🩴",["put on warm slippers","穿上保暖拖鞋"],["a pair of slippers by the bed","床边的一双拖鞋"]],
+    ["bathrobe","/ˈbɑːθrəʊb/","n. 浴袍","🧖",["wrap up in a bathrobe","裹上浴袍"],["a fluffy bathrobe","一件毛茸茸的浴袍"]],
+    ["sunscreen","/ˈsʌnskriːn/","n. 防晒霜","🧴",["put on sunscreen before going out","出门前涂防晒霜"],["a bottle of sunscreen","一瓶防晒霜"]],
+    ["pipe","/paɪp/","n. 管子；管道","🚰",["water drips from a pipe","水从管子里滴下来"],["the pipes under the sink","洗手池下面的水管"]]
   ],
   "senior": [
     ["hygiene","/ˈhaɪdʒiːn/","n. 卫生；清洁","🧼",["personal hygiene","个人卫生"],["good hygiene habits","良好的卫生习惯"]],
@@ -28,5 +34,21 @@
     ["leak","/liːk/","n. 漏水；漏水处","🚰",["a leak under the sink","洗手池下面的漏水处"],["fix a leak in the pipe","修好水管漏水的地方"]],
     ["absorb","/əbˈzɔːb/","v. 吸收","🧽",["absorb water quickly","快速吸水"],["a mat that absorbs moisture","一块能吸潮的垫子"]],
     ["slippery","/ˈslɪpəri/","adj. 滑的；容易打滑的","⚠️",["slippery bathroom tiles","容易打滑的浴室地砖"],["The floor is slippery when wet.","地板湿了会很滑。"]]
+  ],
+  "college": [
+    ["sanitation","/ˌsænɪˈteɪʃən/","n. 卫生（设施）；公共卫生","🚻",["good sanitation stops disease","良好的卫生设施能防止疾病"],["improve sanitation in the village","改善村里的卫生条件"]],
+    ["sterilise","/ˈsterəlaɪz/","v. 消毒；杀菌","🧼",["sterilise the baby's bottle","给婴儿奶瓶消毒"],["sterilise the tweezers","给镊子消毒"]],
+    ["lather","/ˈlɑːðə/","n. （肥皂水的）泡沫","🧼",["work up a rich lather","搓出厚厚的泡沫"],["a lather of shampoo","洗发水搓出的泡沫"]],
+    ["limescale","/ˈlaɪmskeɪl/","n. 水垢","🚿",["remove limescale from the tap","除掉水龙头上的水垢"],["limescale around the drain","排水口周围的水垢"]],
+    ["mould","/məʊld/","n. 霉菌；霉斑","🦠",["scrub the mould off the tiles","刷掉瓷砖上的霉斑"],["mould grows in damp corners","霉菌在潮湿的角落里生长"]],
+    ["faucet","/ˈfɔːsɪt/","n. 水龙头（美式）","🚰",["turn the faucet clockwise","把水龙头顺时针拧"],["a dripping faucet","一个滴水的水龙头"]],
+    ["mouthwash","/ˈmaʊθwɒʃ/","n. 漱口水","🧴",["rinse with mouthwash","用漱口水漱口"],["a bottle of mint mouthwash","一瓶薄荷味漱口水"]],
+    ["floss","/flɒs/","n. 牙线","🦷",["clean between the teeth with floss","用牙线清洁牙缝"],["a box of dental floss","一盒牙线"]],
+    ["deodorant","/diˈəʊdərənt/","n. 除臭剂","🧴",["a stick of deodorant","一瓶棒状除臭剂"],["unscented deodorant","无香型除臭剂"]],
+    ["conditioner","/kənˈdɪʃənə/","n. 护发素；调节器","🧴",["rinse out the conditioner","把护发素冲干净"],["a bottle of hair conditioner","一瓶护发素"]],
+    ["moisturiser","/ˈmɔɪstʃəraɪzə/","n. 润肤霜；保湿霜","🧴",["apply moisturiser after washing","洗完后涂润肤霜"],["a jar of hand moisturiser","一罐护手润肤霜"]],
+    ["plunger","/ˈplʌndʒə/","n. 搋子；活塞","🪠",["use a plunger to clear the toilet","用搋子疏通马桶"],["a plunger in the cupboard","橱柜里的一把搋子"]],
+    ["dispenser","/dɪˈspensə/","n. 给皂器；分配器","🧴",["a soap dispenser above the sink","洗手池上方的一个给皂器"],["press the dispenser twice","按两下给皂器"]],
+    ["loo","/luː/","n. 厕所（英式口语）","🚻",["May I use the loo?","我可以用一下厕所吗？"],["the loo is at the top of the stairs","厕所在楼梯顶端"]]
   ]
 }

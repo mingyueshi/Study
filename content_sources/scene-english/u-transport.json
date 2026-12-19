@@ -29,5 +29,13 @@
     ["departure","/dɪˈpɑːtʃə/","n. 出发；离站","🛫",["check the departure time","查看出发时间"],["arrive an hour before departure","出发前一小时到达"]],
     ["vehicle","/ˈviːəkl/","n. 车辆","🚙",["an electric vehicle","一辆电动车"],["a lane for emergency vehicles","应急车辆专用道"]],
     ["transfer","/trænsˈfɜː/","v. 换乘；转乘","🔄",["transfer to another train","换乘另一班火车"],["transfer from a bus to the underground","从公交车换乘地铁"]]
+  ],
+  "college": [
+    ["ferry","/ˈferi/","n. 渡轮；摆渡","⛴️",["take the ferry across the harbour","乘渡轮横渡海港"],["the last ferry leaves at ten","末班渡轮十点开"]],
+    ["tram","/træm/","n. 有轨电车","🚋",["catch the tram to the market","乘有轨电车去市场"],["a tram gliding down the street","一辆沿街行驶的有轨电车"]],
+    ["accelerate","/əkˈseləreɪt/","v. 加速；加快","🏎️",["accelerate down the motorway","沿高速公路加速行驶"],["the car accelerates smoothly","汽车平稳地加速"]],
+    ["carriage","/ˈkærɪdʒ/","n. （火车）车厢；马车","🚃",["find the right carriage on the train","找到火车上对应的车厢"],["a first-class carriage","一节头等车厢"]],
+    ["lane","/leɪn/","n. 车道；小巷","🛣️",["a bus lane along the main road","主干道旁的公交车道"],["cycle in the bike lane","在自行车道上骑车"]],
+    ["brake","/breɪk/","n. 刹车；制动器","🚗",["press the brake gently","轻轻踩刹车"],["check the brakes before a long journey","长途出行前检查刹车"]]
   ]
 }

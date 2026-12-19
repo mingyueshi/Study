@@ -28,5 +28,13 @@
     ["predator","/ˈpredətə/","n. 捕食者；天敌","🦅",["a natural predator of insects","昆虫的一种天敌"],["hide from predators","躲避捕食者"]],
     ["pollinate","/ˈpɒlɪneɪt/","v. 给植物授粉","🐝",["pollinate fruit trees","给果树授粉"],["insects that pollinate crops","为农作物授粉的昆虫"]],
     ["camouflage","/ˈkæməflɑːʒ/","n. 伪装；保护色","🍃",["use leaves as camouflage","用树叶作伪装"],["an example of natural camouflage","自然伪装的一个例子"]]
+  ],
+  "college": [
+    ["metamorphosis","/ˌmetəˈmɔːfəsɪs/","n. 变态发育；变形","🐛",["the metamorphosis of a caterpillar into a butterfly","毛毛虫变成蝴蝶的变态发育"],["undergo metamorphosis in the cocoon","在茧中经历变态发育"]],
+    ["larva","/ˈlɑːvə/","n. 幼虫","🐛",["the larva of a mosquito floats in water","蚊子的幼虫浮在水里"],["a larva that feeds on leaves","以树叶为食的幼虫"]],
+    ["pupa","/ˈpjuːpə/","n. 蛹","🐛",["the pupa hangs from a branch","蛹挂在树枝上"],["a pupa inside a silken cocoon","丝茧里的蛹"]],
+    ["swarm","/swɔːm/","n. 蜂群；一大群","🐝",["a swarm of bees settles in the tree","一群蜜蜂落在树上"],["a swarm of ants carrying leaves","一群搬着叶子的蚂蚁"]],
+    ["sting","/stɪŋ/","n. 螫针；刺痛","🐝",["a bee sting that swells up","肿起来的蜜蜂蜇伤"],["the sting of a wasp","黄蜂的蜇刺"]],
+    ["antenna","/ænˈtenə/","n. 触角；天线","📡",["the antenna of a butterfly","蝴蝶的触角"],["a radio antenna on the roof","屋顶上的无线电天线"]]
   ]
 }

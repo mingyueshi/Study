@@ -17,7 +17,19 @@
     ["lab","/læb/","n. 实验室","🔬",["a science lab","科学实验室"],["work in pairs in the lab","在实验室里两人一组合作"]],
     ["club","/klʌb/","n. 社团；俱乐部","🤝",["join the chess club","加入国际象棋社"],["start a reading club","创办读书社"]],
     ["office","/ˈɒfɪs/","n. 办公室","🏢",["the head teacher's office","校长办公室"],["leave a message at the office","在办公室留言"]],
-    ["corridor","/ˈkɒrɪdɔː/","n. 走廊","🚶",["at the end of the corridor","在走廊尽头"],["walk along the corridor","沿着走廊走"]]
+    ["corridor","/ˈkɒrɪdɔː/","n. 走廊","🚶",["at the end of the corridor","在走廊尽头"],["walk along the corridor","沿着走廊走"]],
+    ["restroom","/ˈrestruːm/","n. 洗手间（美式）","🚻",["ask to go to the restroom","请求去洗手间"],["a restroom near the library","图书馆附近的洗手间"]],
+    ["flag","/flæɡ/","n. 旗；旗帜","🚩",["raise the flag on Monday morning","周一早晨升旗"],["wave a small flag at sports day","运动会那天挥舞小旗"]],
+    ["flagpole","/ˈflæɡpəʊl/","n. 旗杆","🏴",["a tall flagpole by the gate","校门旁一根高高的旗杆"],["the flag rises up the flagpole","国旗沿旗杆升起"]],
+    ["noticeboard","/ˈnəʊtɪsbɔːd/","n. 布告栏；公告板","🗒️",["pin a drawing on the noticeboard","把一幅画钉在布告栏上"],["the match results on the noticeboard","布告栏上的比赛结果"]],
+    ["track","/træk/","n. 跑道；轨道；足迹","🏃",["run four laps of the track","沿跑道跑四圈"],["a running track with eight lanes","一条有八条跑道的跑道"]],
+    ["court","/kɔːt/","n. 球场；法院","🏀",["a basketball court behind the school","学校后面的篮球场"],["practise on the tennis court","在网球场练习"]],
+    ["lift","/lɪft/","n. 电梯（英式）；搭便车","🛗",["take the lift to the fifth floor","乘电梯到五楼"],["a lift home after school","放学后搭车回家"]],
+    ["sign","/saɪn/","n. 标志；指示牌","🪧",["a sign on the library door","图书馆门上的标牌"],["sign your name on the list","在名单上签名"]],
+    ["principal","/ˈprɪnsəpəl/","n. 校长","🧑‍💼",["the principal's office","校长办公室"],["the principal speaks at assembly","校长在全校集会上讲话"]],
+    ["student","/ˈstjuːdənt/","n. 学生","🎒",["a student from Class Two","二班的一名学生"],["the student council meets on Fridays","学生会每周五开会"]],
+    ["activity","/ækˈtɪvəti/","n. 活动","🎯",["an after-school activity","一项课外活动"],["a fun activity for the whole class","一个全班一起玩的有趣活动"]],
+    ["competition","/ˌkɒmpəˈtɪʃən/","n. 比赛；竞赛","🥇",["win the singing competition","赢得唱歌比赛"],["a handwriting competition","一场书法比赛"]]
   ],
   "senior": [
     ["campus","/ˈkæmpəs/","n. 校园","🏫",["a tour of the campus","校园参观活动"],["live on campus","住在校内"]],
@@ -26,5 +38,25 @@
     ["assembly","/əˈsembli/","n. 集会；早会","👥",["attend morning assembly","参加早会"],["speak at a school assembly","在全校集会上发言"]],
     ["accessible","/əkˈsesəbəl/","adj. 可进入的；可使用的","♿",["accessible to wheelchair users","方便轮椅使用者通行"],["make the library more accessible","让更多人能方便地使用图书馆"]],
     ["reception","/rɪˈsepʃən/","n. 接待处；接待","🛎️",["sign in at reception","在接待处登记"],["the reception desk","接待台"]]
+  ],
+  "college": [
+    ["dormitory","/ˈdɔːmətri/","n. 学生宿舍","🛏️",["a dormitory with eight beds","一间有八张床的宿舍"],["tidy the dormitory before inspection","检查前把宿舍收拾好"]],
+    ["lecture","/ˈlektʃə/","n. 讲座；讲课","🧑‍🏫",["attend a lecture on robots","听一场关于机器人的讲座"],["give a lecture to the whole school","给全校做一场讲座"]],
+    ["laboratory","/ləˈbɒrətri/","n. 实验室","🔬",["a science laboratory with microscopes","一间配有显微镜的科学实验室"],["the laboratory rules","实验室规则"]],
+    ["locker","/ˈlɒkə/","n. 储物柜","🗄️",["keep your coat in your locker","把外套放在储物柜里"],["a locker near the gym","体育馆旁边的储物柜"]],
+    ["courtyard","/ˈkɔːtjɑːd/","n. 庭院；院子","🏛️",["eat lunch in the courtyard","在院子里吃午饭"],["a courtyard between the two buildings","两栋楼之间的庭院"]],
+    ["observatory","/əbˈzɜːvətri/","n. 天文台","🌌",["look at the stars from the observatory","从天文台观察星星"],["the school observatory on the roof","楼顶上的学校天文台"]],
+    ["headteacher","/ˌhedˈtiːtʃə/","n. 校长（英式）","🧑‍🏫",["wait outside the headteacher's room","在校长室外等候"],["ask the headteacher for a day off","向校长请一天假"]],
+    ["staff","/stɑːf/","n. 教职工；全体员工","👥",["the school staff","学校教职工"],["a staff meeting after class","课后的一次教职工会议"]],
+    ["security","/sɪˈkjʊərəti/","n. 保安；安全","🛡️",["a security guard at the gate","校门口的一名保安"],["security cameras in the corridors","走廊里的监控摄像头"]],
+    ["cafeteria","/ˌkæfəˈtɪəriə/","n. 自助餐厅","🍱",["the school cafeteria","学校自助餐厅"],["queue in the cafeteria at noon","中午在自助餐厅排队"]],
+    ["fountain","/ˈfaʊntɪn/","n. 饮水器；喷泉","⛲",["a drinking fountain outside the gym","体育馆外面的饮水器"],["a drink from the fountain","喝一口饮水器里的水"]],
+    ["statue","/ˈstætʃuː/","n. 雕像","🗿",["a statue of a famous teacher","一位名师的雕像"],["take photos beside the statue","在雕像旁边拍照"]],
+    ["motto","/ˈmɒtəʊ/","n. 校训；格言","📜",["the school motto on the wall","墙上的校训"],["a family motto","家训"]],
+    ["badge","/bædʒ/","n. 徽章；校徽","🎖️",["a school badge on the uniform","校服上的校徽"],["earn a merit badge","获得一枚奖励徽章"]],
+    ["anthem","/ˈænθəm/","n. 国歌；赞歌","🎶",["the national anthem","国歌"],["stand up for the anthem","奏国歌时起立"]],
+    ["semester","/sɪˈestə/","n. 学期（尤指美式用法）","📆",["the new semester starts in September","新学期九月开始"],["a semester abroad","一个学期的海外学习"]],
+    ["graduate","/ˈɡrædʒueɪt/","v. 毕业","🎓",["graduate from primary school in June","六月从小学毕业"],["graduate with top marks","以优异成绩毕业"]],
+    ["scholarship","/ˈskɒləʃɪp/","n. 奖学金","🏅",["win a scholarship to university","获得大学奖学金"],["apply for a scholarship","申请奖学金"]]
   ]
 }

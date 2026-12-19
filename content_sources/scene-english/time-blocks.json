@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "topics": [
+    {
+      "id": "time",
+      "zh": "时间",
+      "blocks": [
+        {
+          "id": "time-year-month-day",
+          "zh": "年季月日",
+          "emoji": "📅",
+          "note": "一年四季、十二个月；几月几日用序数词读，May 1st 读作 May the first。",
+          "sections": [
+            {"label": "年", "words": ["year"], "phrases": [
+              {"en": "all year round", "zh": "一年到头"},
+              {"en": "last year", "zh": "去年"},
+              {"en": "next year", "zh": "明年"}]},
+            {"label": "季", "words": ["season", "spring", "summer", "autumn", "winter"], "phrases": [
+              {"en": "in spring", "zh": "在春天"},
+              {"en": "four seasons", "zh": "四季"},
+              {"en": "summer holidays", "zh": "暑假"}]},
+            {"label": "月", "words": ["month", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], "phrases": [
+              {"en": "in May", "zh": "在五月"},
+              {"en": "last July", "zh": "去年七月"},
+              {"en": "next month", "zh": "下个月"}]},
+            {"label": "日", "words": ["day", "today", "tomorrow",
+              {"en": "yesterday", "ipa": "/ˈjestədeɪ/", "zh": "adv. & n. 昨天", "emoji": "📆"},
+              {"en": "date", "ipa": "/deɪt/", "zh": "n. 日期", "emoji": "🗓️"}], "phrases": [
+              {"en": "every day", "zh": "每天"},
+              {"form": "May 1st", "en": "May the first", "zh": "五月一日"},
+              {"en": "the day after tomorrow", "zh": "后天"}]}
+          ],
+          "scenes": ["u-months", "u-seasons", "u-festivals"],
+          "counterparts": ["number-ordinal"]
+        },
+        {
+          "id": "time-hour-minute-second",
+          "zh": "时分秒",
+          "emoji": "⏰",
+          "note": "先说几点，再说几分；past 是「过」，to 是「差」。",
+          "sections": [
+            {"label": "单位", "words": [
+              {"en": "hour", "ipa": "/ˈaʊə/", "zh": "n. 小时", "emoji": "⏳"},
+              {"en": "minute", "ipa": "/ˈmɪnɪt/", "zh": "n. 分钟", "emoji": "⏱️"},
+              {"en": "second", "ipa": "/ˈsekənd/", "zh": "n. 秒", "emoji": "⏲️"},
+              "o'clock", "time", "clock"], "phrases": [
+              {"en": "half an hour", "zh": "半小时"},
+              {"en": "in a minute", "zh": "马上；一会儿"},
+              {"en": "Wait a second.", "zh": "等一下。"}]},
+            {"label": "读法", "words": [], "phrases": [
+              {"form": "7:00", "en": "seven o'clock", "zh": "七点整"},
+              {"form": "7:15", "en": "seven fifteen", "zh": "七点十五"},
+              {"form": "7:15", "en": "a quarter past seven", "zh": "七点过一刻"},
+              {"form": "7:30", "en": "seven thirty", "zh": "七点三十"},
+              {"form": "7:30", "en": "half past seven", "zh": "七点半"},
+              {"form": "7:45", "en": "seven forty-five", "zh": "七点四十五"},
+              {"form": "7:45", "en": "a quarter to eight", "zh": "差一刻八点"}]}
+          ],
+          "scenes": ["u-time"],
+          "counterparts": []
+        },
+        {
+          "id": "time-week",
+          "zh": "星期",
+          "emoji": "🗓️",
+          "note": "星期名首字母大写；「在星期几」用 on。",
+          "sections": [
+            {"label": "一周七天", "words": ["week", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "phrases": [
+              {"en": "on Monday", "zh": "在星期一"},
+              {"en": "from Monday to Friday", "zh": "从周一到周五"},
+              {"en": "a week ago", "zh": "一周前"}]},
+            {"label": "工作日和周末", "words": [
+              {"en": "weekday", "ipa": "/ˈwiːkdeɪ/", "zh": "n. 工作日", "emoji": "📆"},
+              "weekend", "day", "today"], "phrases": [
+              {"en": "at the weekend", "zh": "在周末"},
+              {"en": "this Saturday", "zh": "这个星期六"},
+              {"en": "next Monday", "zh": "下周一"}]}
+          ],
+          "scenes": ["u-week"],
+          "counterparts": []
+        },
+        {
+          "id": "time-day-parts",
+          "zh": "早中晚",
+          "emoji": "🌅",
+          "note": "morning、afternoon、evening 前用 in；noon、night、midnight 前用 at。",
+          "sections": [
+            {"label": "一天的时段", "pairs": true,
+             "words": ["morning", {"en": "noon", "ipa": "/nuːn/", "zh": "n. 中午；正午", "emoji": "☀️"}, "afternoon", "evening", "night",
+               {"en": "midnight", "ipa": "/ˈmɪdnaɪt/", "zh": "n. 午夜", "emoji": "🌃"}],
+             "phrases": [
+              {"en": "in the morning", "zh": "在早上"},
+              {"en": "at noon", "zh": "在中午"},
+              {"en": "in the afternoon", "zh": "在下午"},
+              {"en": "in the evening", "zh": "在晚上"},
+              {"en": "at night", "zh": "在夜里"},
+              {"en": "at midnight", "zh": "在午夜"}]}
+          ],
+          "scenes": ["u-time"],
+          "counterparts": []
+        },
+        {
+          "id": "time-expressions",
+          "zh": "常见表达",
+          "emoji": "💬",
+          "note": "问几点用 What time，问星期用 What day，问日期用 What's the date。",
+          "sections": [
+            {"label": "问几点", "words": [], "phrases": [
+              {"en": "What time is it?", "zh": "几点了？"},
+              {"en": "It's seven o'clock.", "zh": "七点。"},
+              {"en": "What time do you get up?", "zh": "你几点起床？"},
+              {"en": "At seven.", "zh": "七点。"},
+              {"en": "It's time for school.", "zh": "该上学了。"}]},
+            {"label": "问星期", "words": [], "phrases": [
+              {"en": "What day is it today?", "zh": "今天星期几？"},
+              {"en": "It's Monday.", "zh": "今天星期一。"},
+              {"en": "We have maths on Tuesday.", "zh": "我们星期二有数学课。"}]},
+            {"label": "问日期", "words": [], "phrases": [
+              {"en": "What's the date today?", "zh": "今天几月几日？"},
+              {"en": "It's May 1st.", "zh": "今天是五月一日。"},
+              {"en": "When is your birthday?", "zh": "你的生日是什么时候？"},
+              {"en": "It's in January.", "zh": "在一月。"}]},
+            {"label": "以前和以后", "words": [], "phrases": [
+              {"en": "the day before yesterday", "zh": "前天"},
+              {"en": "yesterday", "zh": "昨天"},
+              {"en": "today", "zh": "今天"},
+              {"en": "tomorrow", "zh": "明天"},
+              {"en": "last week", "zh": "上周"},
+              {"en": "this week", "zh": "这周"},
+              {"en": "next week", "zh": "下周"},
+              {"en": "next month", "zh": "下个月"},
+              {"en": "next year", "zh": "明年"}]},
+            {"label": "见面和告别", "words": [], "phrases": [
+              {"en": "See you tomorrow!", "zh": "明天见！"},
+              {"en": "See you next Monday!", "zh": "下周一见！"},
+              {"en": "See you later!", "zh": "回头见！"},
+              {"en": "Have a nice weekend!", "zh": "周末愉快！"},
+              {"en": "Happy New Year!", "zh": "新年快乐！"}]}
+          ],
+          "scenes": [],
+          "counterparts": []
+        }
+      ]
+    }
+  ]
+}

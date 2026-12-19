@@ -106,7 +106,7 @@ ENTRIES = {
         'route_name': 'scenario-words',
         'tag': '开始认词 →',
         'headline': '场景单词已开始',
-        'blurb': '46 个生活场景，从小学到高中选学 1,129 个词。点读常用搭配，轮流看中文说英语，还能标记已掌握的小学词。',
+        'blurb': '46 个生活场景，从小学到高中以上选学 1,569 个词。点读常用搭配，轮流看中文说英语，还能标记已掌握的小学词。',
         'button': '进入场景单词',
         'learning_summary': _words_summary,
         'recent': _words_recent,

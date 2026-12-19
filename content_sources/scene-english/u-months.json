@@ -29,5 +29,13 @@
     ["previous","/ˈpriːviəs/","adj. 先前的；上一个的","⏪",["the previous month","上个月"],["compared with the previous year","与上一年相比"]],
     ["anniversary","/ˌænɪˈvɜːsəri/","n. 周年纪念日","🎉",["a wedding anniversary","结婚纪念日"],["celebrate the tenth anniversary","庆祝十周年"]],
     ["postpone","/pəˈspəʊn/","v. 推迟；延期","⏩",["postpone the meeting until April","把会议推迟到四月"],["postpone a trip by one month","把旅行推迟一个月"]]
+  ],
+  "college": [
+    ["quarterly","/ˈkwɔːtəli/","adj. 每季度的","📆",["a quarterly report on sales","每季度一次的销售报告"],["quarterly meetings with the teachers","每季度和老师开一次会"]],
+    ["solstice","/ˈsɒlstɪs/","n. 至日（夏至或冬至）","☀️",["the summer solstice is the longest day","夏至是白昼最长的一天"],["celebrate the winter solstice with dumplings","吃饺子庆祝冬至"]],
+    ["equinox","/ˈiːkwɪnɒks/","n. 春分；秋分","🌗",["the spring equinox falls in March","春分在三月"],["day and night are equal at the equinox","春分和秋分时昼夜等长"]],
+    ["millennium","/mɪˈleniəm/","n. 千年；千禧年","🎉",["the new millennium began in 2000","新千年从 2000 年开始"],["a millennium-old temple","一座有一千年历史的寺庙"]],
+    ["chronological","/ˌkrɒnəˈlɒdʒɪkəl/","adj. 按时间顺序的","📜",["list the kings in chronological order","按时间顺序列出历代国王"],["a chronological account of the town","小镇按年代编写的沿革"]],
+    ["epoch","/ˈiːpɒk/","n. 时代；纪元","⏳",["the dawn of a new epoch","新纪元的开端"],["a peaceful epoch in history","历史上一个和平的时代"]]
   ]
 }

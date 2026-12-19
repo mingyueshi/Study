@@ -28,5 +28,13 @@
     ["artificial","/ˌɑːtɪˈfɪʃəl/","adj. 人工的；人造的","🧪",["artificial colours","人工色素"],["an artificial sweetener","一种人造甜味剂"]],
     ["packaging","/ˈpækɪdʒɪŋ/","n. 包装材料；包装","📦",["recyclable packaging","可回收包装"],["reduce plastic packaging","减少塑料包装"]],
     ["consume","/kənˈsjuːm/","v. 吃；喝；消耗","🍽️",["consume less sugar","少吃糖"],["the amount of juice we consume","我们喝掉的果汁量"]]
+  ],
+  "college": [
+    ["caffeine","/ˈkæfiːn/","n. 咖啡因","☕",["too much caffeine at night","晚上摄入太多咖啡因"],["a drink with no caffeine","一杯不含咖啡因的饮料"]],
+    ["preservative","/prɪˈzɜːvətɪv/","n. 防腐剂","🧪",["a snack with no preservatives","不含防腐剂的零食"],["avoid foods with added preservatives","避免吃加了防腐剂的食品"]],
+    ["carbonated","/ˈkɑːbəneɪtɪd/","adj. 碳酸的；含气的","🥤",["a carbonated drink full of bubbles","一杯满是气泡的碳酸饮料"],["carbonated water with lemon","加柠檬的气泡水"]],
+    ["gluten","/ˈɡluːtən/","n. 麸质；面筋","🌾",["bread contains gluten","面包含有麸质"],["a gluten-free cake","一个无麸质蛋糕"]],
+    ["crave","/kreɪv/","v. 渴望；很想得到","🍫",["crave something sweet after dinner","晚饭后很想吃点甜的"],["crave a cold drink on a hot day","热天很想喝一杯冷饮"]],
+    ["sugary","/ˈʃʊɡəri/","adj. 含糖的；太甜的","🍭",["a sugary drink before bed","睡前喝含糖饮料"],["sugary snacks between meals","两餐之间的高糖零食"]]
   ]
 }

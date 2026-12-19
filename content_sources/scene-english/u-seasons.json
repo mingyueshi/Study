@@ -32,5 +32,13 @@
     ["humidity","/hjuːˈmɪdəti/","n. 湿度","💧",["high humidity","湿度高"],["measure the humidity in a room","测量室内湿度"]],
     ["freezing","/ˈfriːzɪŋ/","adj. 极冷的；冰点的","🥶",["freezing weather","严寒天气"],["below freezing point","低于冰点"]],
     ["seasonal","/ˈsiːzənəl/","adj. 季节性的；当季的","🍂",["seasonal changes in rainfall","降雨量的季节性变化"],["seasonal fruit and vegetables","时令果蔬"]]
+  ],
+  "college": [
+    ["drizzle","/ˈdrɪzəl/","n. 毛毛细雨","🌦️",["a light drizzle all morning","整个上午下着毛毛雨"],["walk home in the drizzle","冒着毛毛雨走回家"]],
+    ["hail","/heɪl/","n. 冰雹","🌨️",["hail bounced off the pavement","冰雹砸在人行道上弹起来"],["a shower of hail in summer","夏天的一场冰雹"]],
+    ["blizzard","/ˈblɪzəd/","n. 暴风雪","❄️",["get caught in a blizzard","遇上暴风雪"],["a blizzard blocked the roads","暴风雪封住了道路"]],
+    ["overcast","/ˌəʊvəˈkɑːst/","adj. 阴天的；多云的","☁️",["an overcast morning with no sunshine","一个没有阳光的阴天早晨"],["the sky stays overcast all day","天空整天阴沉沉的"]],
+    ["downpour","/ˈdaʊnpɔː/","n. 倾盆大雨","🌧️",["get soaked in a sudden downpour","被一阵突如其来的倾盆大雨浇透"],["a heavy downpour flooded the street","一场大雨让街道积水"]],
+    ["heatwave","/ˈhiːtweɪv/","n. 热浪；酷暑期","🥵",["stay indoors during the heatwave","热浪来袭时待在室内"],["a heatwave lasting two weeks","持续两周的酷热"]]
   ]
 }

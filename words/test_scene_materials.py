@@ -2,7 +2,11 @@ import json
 
 from django.test import SimpleTestCase
 
-from .scene_materials import SCENES, SOURCE, add_scene_materials
+from .scene_materials import SCENES, SOURCE, STAGES, add_scene_materials
+
+
+def material(code):
+    return json.loads((SOURCE / f'{code}.json').read_text(encoding='utf-8'))
 
 
 class SceneMaterialsTests(SimpleTestCase):
@@ -11,12 +15,25 @@ class SceneMaterialsTests(SimpleTestCase):
         state = {'scenarios': [{'code': code, 'id': str(index)} for index, code in enumerate(SCENES)], 'words': []}
         add_scene_materials(state)
         cards = state['extensions']
-        self.assertEqual(len(cards), len(SCENES) * 12)
+        self.assertEqual(len(cards), sum(len(material(code)[stage]) for code in SCENES for stage in STAGES))
+        self.assertEqual({card['stage'] for card in cards}, set(STAGES))
         self.assertEqual(len({card['id'] for card in cards}), len(cards))
         for card in cards:
             self.assertNotIn('target_id', card)
             self.assertNotIn('learned', card)
             self.assertEqual(len(card['phrases']), 2)
+
+    def test_each_stage_has_at_least_six_words_and_only_expanded_scenes_go_beyond(self):
+        # 居家生活和校园学习的八个场景补了常见词。
+        expanded = {'u-home', 'u-bathroom', 'u-clothes', 'u-housework',
+                    'u-classroom', 'u-schoolbag', 'u-school', 'u-subjects'}
+        for code in SCENES:
+            self.assertEqual(len(material(code)['senior']), 6, code)
+            for stage in ('junior', 'college'):
+                size = len(material(code)[stage])
+                self.assertGreaterEqual(size, 6, f'{code} {stage}')
+                self.assertLessEqual(size, 18, f'{code} {stage}')
+                self.assertEqual(size > 6, code in expanded, f'{code} {stage}')
 
     def test_original_pairs_require_the_selected_target_version_and_scene(self):
         target, version = json.loads((SOURCE / 'targets.json').read_text(encoding='utf-8'))['classroom']

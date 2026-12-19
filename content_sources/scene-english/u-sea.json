@@ -28,5 +28,13 @@
     ["depth","/depθ/","n. 深度","📏",["measure the depth of the water","测量水深"],["at a depth of ten metres","在十米深处"]],
     ["coastal","/ˈkəʊstəl/","adj. 沿海的；海岸的","🏝️",["coastal waters","近岸海域"],["a coastal fishing village","沿海渔村"]],
     ["reef","/riːf/","n. 礁；礁石","🪸",["a barrier reef","一道堡礁"],["fish that live on the reef","生活在礁区的鱼"]]
+  ],
+  "college": [
+    ["plankton","/ˈplæŋktən/","n. 浮游生物","🦐",["plankton drift with the currents","浮游生物随洋流漂动"],["tiny plankton feed the whales","微小的浮游生物是鲸鱼的食物"]],
+    ["estuary","/ˈestʃuəri/","n. 河口；河口湾","🏞️",["birds gather at the estuary","鸟儿聚集在河口"],["the estuary of the Yangtze River","长江口"]],
+    ["crustacean","/krʌˈsteɪʃən/","n. 甲壳类动物","🦀",["a crustacean with ten legs","有十条腿的甲壳类动物"],["crabs and lobsters are crustaceans","蟹和龙虾是甲壳类动物"]],
+    ["mollusc","/ˈmɒləsk/","n. 软体动物","🐚",["an octopus is a mollusc","章鱼是软体动物"],["a mollusc with a spiral shell","带螺旋形贝壳的软体动物"]],
+    ["typhoon","/taɪˈfuːn/","n. 台风","🌀",["a typhoon approaches the coast","台风逼近海岸"],["classes stop during the typhoon","台风期间停课"]],
+    ["submarine","/ˈsʌbməriːn/","n. 潜艇","⚓",["a submarine dives beneath the waves","潜艇潜到海浪之下"],["a yellow submarine","一艘黄色潜艇"]]
   ]
 }

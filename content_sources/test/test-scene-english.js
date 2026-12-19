@@ -26,17 +26,23 @@ function pairs(en, items, code) {
     phrases.set(normalized, key);
   }
 }
+// 高中以上每个场景 6 词；居家生活和校园学习的场景补充常见词，初中和高中以上最多 18 词。
+const expanded = new Set(['u-home', 'u-bathroom', 'u-clothes', 'u-housework',
+  'u-classroom', 'u-schoolbag', 'u-school', 'u-subjects']);
+const limit = (id, level) => level !== 'senior' && expanded.has(id) ? 18 : 6;
 check(units.length, '没有可检查的场景');
 for (const {id, words} of units) {
   const file = path.join(root, id + '.json');
   if (!fs.existsSync(file)) { check(false, id + ' 缺少文件'); continue; }
   const data = JSON.parse(fs.readFileSync(file, 'utf8'));
-  check(Object.keys(data).sort().join() === 'junior,primary,senior', id + ' 分级结构');
+  check(Object.keys(data).sort().join() === 'college,junior,primary,senior', id + ' 分级结构');
   check(Object.keys(data.primary).length === words.length, id + ' 原词数');
   for (const w of words) pairs(w.en, data.primary[w.en], id);
-  for (const level of ['junior', 'senior']) {
-    check(Array.isArray(data[level]) && data[level].length === 6, id + ' ' + level + ' 需要六词');
-    for (const [en, ipa, zh, emoji, ...items] of data[level]) {
+  if (expanded.has(id)) check((Array.isArray(data.junior) ? data.junior.length : 0) > 6 && (Array.isArray(data.college) ? data.college.length : 0) > 6, id + ' 缺少补充的常见词');
+  for (const level of ['junior', 'senior', 'college']) {
+    const rows = Array.isArray(data[level]) ? data[level] : [];
+    check(rows.length >= 6 && rows.length <= limit(id, level), id + ' ' + level + ' 需要 6 到 ' + limit(id, level) + ' 词');
+    for (const [en, ipa, zh, emoji, ...items] of rows) {
       check(/^[a-z]+(?:-[a-z]+)*$/.test(en) && !heads.has(en), id + ' 新词拼写或重复 ' + en);
       heads.add(en);
       check(typeof emoji === 'string' && /\p{Extended_Pictographic}/u.test(emoji) && emoji.length <= 10, id + ' 图示 ' + en);

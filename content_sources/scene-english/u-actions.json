@@ -28,5 +28,13 @@
     ["bend","/bend/","v. 弯曲；弯腰","🙇",["bend your knees slightly","双膝微屈"],["bend down to tie a shoelace","弯腰系鞋带"]],
     ["drag","/dræɡ/","v. 拖动；拖拽","🛷",["drag a suitcase upstairs","把箱子拖上楼"],["drag a file into a folder","把文件拖进文件夹"]],
     ["rotate","/rəʊˈteɪt/","v. 旋转；轮换","🔄",["rotate the picture clockwise","顺时针旋转图片"],["rotate the roles each week","每周轮换角色"]]
+  ],
+  "college": [
+    ["juggle","/ˈdʒʌɡəl/","v. 玩杂耍；同时应付","🤹",["juggle three balls at once","同时抛接三个球"],["juggle homework and football","兼顾作业和足球"]],
+    ["stroll","/strəʊl/","v. 散步；溜达","🚶",["stroll along the river","沿着河边散步"],["stroll home in the evening","傍晚溜达着回家"]],
+    ["crouch","/kraʊtʃ/","v. 蹲下；俯身","🧎",["crouch down to tie a shoelace","蹲下来系鞋带"],["crouch behind the wall","蹲在墙后面"]],
+    ["tiptoe","/ˈtɪptəʊ/","v. 踮着脚走","🩰",["tiptoe past the sleeping baby","踮着脚走过熟睡的婴儿"],["tiptoe downstairs for a snack","踮着脚下楼找点心"]],
+    ["savour","/ˈseɪvə/","v. 品味；享用","🍲",["savour every bite of the cake","细细品味每一口蛋糕"],["savour the quiet morning","享受安静的早晨"]],
+    ["scramble","/ˈskræməl/","v. 快速攀爬；争先恐后","🧗",["scramble up the steep hill","爬上陡峭的小山"],["scramble for the best seats","争抢最好的座位"]]
   ]
 }

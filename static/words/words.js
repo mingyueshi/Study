@@ -8,6 +8,10 @@
   const state = JSON.parse(stateEl.textContent);
   let curUnit = state.scenarios[0] ? state.scenarios[0].id : null;
   let curWord = null;
+  let curGroup = null;
+  let curBlock = null;
+  // 教材词卡不在场景里，单独成页；记下从哪个分块来，页头才有出处。
+  let selectedFrom = {topic: '', label: '教材词卡'};
   let query = '';
 
   const $ = (id) => document.getElementById(id);
@@ -15,7 +19,7 @@
         searchEl = $('words-search'), playBtn = $('words-play-btn'), feedbackEl = $('words-feedback'), scopeEl = $('words-player-scope');
 
   const stages = $('words-stages'), practice = $('words-practice');
-  const stageLabels = {primary: '小学', junior: '初中', senior: '高中', all: '全部'};
+  const stageLabels = {primary: '小学', junior: '初中', senior: '高中', college: '高中以上', all: '全部'};
   const stageOf = word => word.stage || 'primary';
   const sceneWords = state.words.concat(state.extensions || []);
   const allWords = sceneWords.concat(state.textbook_words || []);
@@ -25,12 +29,26 @@
   const units = new Map(state.scenarios.map((unit) => [unit.id, unit]));
   const wordsInUnit = new Map(state.scenarios.map(unit => [unit.id, []]));
   for (const word of sceneWords) wordsInUnit.get(word.scenario)?.push(word);
-  const unitButtons = new Map(), wordButtons = new Map();
+  const unitButtons = new Map();
   for (const button of chipsEl.querySelectorAll('.chip')) {
     if (button.dataset.unit) unitButtons.set(button.dataset.unit, button);
-    else wordButtons.set(button.dataset.shortcut, button);
   }
-  const topicOf = (button) => button?.closest('details').dataset.topic || '';
+  // 对应词：侧栏分组与对照页共用服务端下发的一份数据；原词按拼写找回词卡。
+  const groups = state.counterparts || [];
+  const GROUPS = new Map(groups.map((group) => [group.id, group]));
+  const groupButtons = new Map([...chipsEl.querySelectorAll('[data-counterpart]')].map((button) => [button.dataset.counterpart, button]));
+  // 同一拼写下释义不一致（同形不同义）时不链接，避免回到错的词卡。
+  const sceneByEn = new Map();
+  for (const word of state.words) {
+    const key = word.en.toLowerCase();
+    const seen = sceneByEn.get(key);
+    if (!seen) sceneByEn.set(key, word);
+    else if (seen.zh !== word.zh) sceneByEn.set(key, null);
+  }
+  for (const [key, word] of sceneByEn) if (!word) sceneByEn.delete(key);
+  // 时间分块：服务端已把已有词回填到词卡；新词没有 card。
+  const BLOCKS = new Map((state.blocks || []).flatMap((topic) => topic.blocks.map((block) => [block.id, {...block, topic: topic.zh}])));
+  const blockButtons = new Map([...chipsEl.querySelectorAll('[data-block]')].map((button) => [button.dataset.block, button]));
   let activeButton = null;
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (ch) => (
     {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
@@ -123,6 +141,80 @@
     return `<div class="wsec scene-phrases"><span class="seclabel">常用搭配</span><div class="word-pairs">${pairs.join('')}</div></div>`;
   }
 
+  function sideHTML(side, card, from) {
+    return `<div class="cp-side"><button class="cp-say" type="button" data-say="${escapeHtml(side.en)}" aria-label="朗读 ${escapeHtml(side.en)}">` +
+      `<span class="cp-word">${side.emoji ? `<span class="cp-emoji" aria-hidden="true">${escapeHtml(side.emoji)}</span>` : ''}<b lang="en">${escapeHtml(side.en)}</b>` +
+      `${side.tag ? `<em class="cp-tag">${escapeHtml(side.tag)}</em>` : ''}</span>` +
+      `${side.ipa ? `<i class="cp-ipa">${escapeHtml(side.ipa)}</i>` : ''}${side.zh ? `<i class="cp-zh">${escapeHtml(side.zh)}</i>` : ''}</button>` +
+      (card ? `<button class="cp-go" type="button" data-go="${escapeHtml(card)}"${from ? ` data-from="${escapeHtml(from)}"` : ''} aria-label="看 ${escapeHtml(side.en)} 的词卡">看词卡 ↗</button>` : '') +
+      `</div>`;
+  }
+
+  function pairHTML(pair) {
+    return `<article class="cp-pair">${sideHTML(pair.from, sceneByEn.get(pair.from.en.toLowerCase())?.id)}<span class="cp-arrow" aria-hidden="true">→</span>${sideHTML(pair.to, sceneByEn.get(pair.to.en.toLowerCase())?.id)}` +
+      (pair.note ? `<p class="cp-note">${escapeHtml(pair.note)}</p>` : '') + '</article>';
+  }
+
+  function phraseHTML(phrase) {
+    return `<button class="tb-phrase" type="button" data-say="${escapeHtml(phrase.en)}" aria-label="朗读 ${escapeHtml(phrase.en)}">` +
+      `${phrase.form ? `<em class="cp-tag">${escapeHtml(phrase.form)}</em>` : ''}<b lang="en">${escapeHtml(phrase.en)}</b><i>${escapeHtml(phrase.zh)}</i></button>`;
+  }
+
+  function sectionHTML(section, block) {
+    const word = (item) => sideHTML(item, item.card, block.id);
+    // pairs 的小节一词对一语（早中晚配 in／at），其余先列词再列表达。
+    if (section.pairs) {
+      return `<section class="tb-section"><h2>${escapeHtml(section.label)}</h2><div class="cp-grid">${section.words.map((item, index) =>
+        `<article class="cp-pair">${word(item)}<span class="cp-arrow" aria-hidden="true">→</span><div class="cp-side">${phraseHTML(section.phrases[index])}</div></article>`).join('')}</div></section>`;
+    }
+    const words = section.words.map(word).join(''), phrases = section.phrases.map(phraseHTML).join('');
+    return `<section class="tb-section"><h2>${escapeHtml(section.label)}</h2>` +
+      (words ? `<div class="tb-words">${words}</div>` : '') + (phrases ? `<div class="tb-phrases">${phrases}</div>` : '') + '</section>';
+  }
+
+  function blockHTML(block) {
+    const words = block.sections.reduce((sum, section) => sum + section.words.length, 0);
+    const phrases = block.sections.reduce((sum, section) => sum + section.phrases.length, 0);
+    const related = [
+      ...block.scenes.map((id) => units.get(id)).filter(Boolean).map((unit) =>
+        `<button class="tb-link" type="button" data-unit="${unit.id}"><span class="chip-emoji" aria-hidden="true">${escapeHtml(unit.emoji)}</span>${escapeHtml(unit.zh)}<span class="tb-count">${unit.learned}/${unit.total}</span></button>`),
+      ...block.counterparts.map((id) => GROUPS.get(id)).filter(Boolean).map((group) =>
+        `<button class="tb-link" type="button" data-open-counterpart="${escapeHtml(group.id)}"><span class="chip-emoji" aria-hidden="true">${escapeHtml(group.emoji)}</span>${escapeHtml(group.zh)}<span class="tb-count">${group.pairs.length} 组</span></button>`),
+    ];
+    return `<div class="unit-head"><span class="unit-emoji" aria-hidden="true">${escapeHtml(block.emoji)}</span><h1>${escapeHtml(block.zh)}</h1>` +
+      `<p class="unit-progress">${[words && `${words} 词`, phrases && `${phrases} 条表达`].filter(Boolean).join(' · ')}</p></div>` +
+      `<p class="cp-rule">${escapeHtml(block.note)}</p>` + block.sections.map((section) => sectionHTML(section, block)).join('') +
+      (related.length ? `<div class="tb-related"><span class="tb-related-label">相关</span>${related.join('')}</div>` : '');
+  }
+
+  function groupHTML(group) {
+    return `<div class="unit-head"><span class="unit-emoji" aria-hidden="true">${escapeHtml(group.emoji)}</span>` +
+      `<h1>${escapeHtml(group.zh)}</h1><p class="unit-progress">${group.pairs.length} 组</p></div>` +
+      `<p class="cp-rule">${escapeHtml(group.note)}</p><div class="cp-grid">${group.pairs.map(pairHTML).join('')}</div>`;
+  }
+
+  function hitsHTML(hits) {
+    return hits.map(({group, pairs}) => `<section class="cp-hit" aria-label="${escapeHtml(group.zh)}">` +
+      `<button class="cp-open" type="button" data-open-counterpart="${escapeHtml(group.id)}">${escapeHtml(group.emoji)} ${escapeHtml(group.zh)}` +
+      `<span>全部 ${group.pairs.length} 组 →</span></button><div class="cp-grid">${pairs.map(pairHTML).join('')}</div></section>`).join('');
+  }
+
+  function blockHitsHTML(hits) {
+    return hits.map(({block, words, phrases}) => `<section class="cp-hit" aria-label="${escapeHtml(block.zh)}">` +
+      `<button class="cp-open" type="button" data-open-block="${escapeHtml(block.id)}">${escapeHtml(block.emoji)} ${escapeHtml(block.zh)}` +
+      `<span>全部 →</span></button>` + (words.length ? `<div class="tb-words">${words.map((item) => sideHTML(item, item.card, block.id)).join('')}</div>` : '') +
+      (phrases.length ? `<div class="tb-phrases">${phrases.map(phraseHTML).join('')}</div>` : '') + '</section>').join('');
+  }
+
+  function counterpartHTML(word) {
+    return (word.counterparts || []).map(({group, label, side}) => `<div class="wsec counterpart"><span class="seclabel">${escapeHtml(label)}</span>` +
+      `<span class="rels"><span class="cp-arrow" aria-hidden="true">→</span>` +
+      `<button class="rel" type="button" data-say="${escapeHtml(side.en)}" aria-label="朗读 ${escapeHtml(side.en)}"><b>${escapeHtml(side.en)}</b>` +
+      `${side.tag || side.ipa ? `<i class="rel-ipa">${escapeHtml([side.tag, side.ipa].filter(Boolean).join(' '))}</i>` : ''}` +
+      `<i class="rel-zh">${escapeHtml(side.zh)}</i></button>` +
+      `<button class="cp-more" type="button" data-open-counterpart="${escapeHtml(group)}">${GROUPS.get(group).pairs.length} 组 →</button></span></div>`).join('');
+  }
+
   function cardHTML(word, showUnitTag) {
     const unit = units.get(word.scenario) || {};
     const parts = (word.segments || []).map((part) =>
@@ -138,6 +230,7 @@
       `<div class="winfo"><div class="wline"><h2 class="word"><button class="word-select" type="button" data-reading-select aria-pressed="false" aria-label="选中单词 ${escapeHtml(word.en)}">${escapeHtml(word.en)}</button></h2><button class="say" type="button" data-say="${escapeHtml(word.en)}" aria-label="朗读 ${escapeHtml(word.en)}">🔊</button></div>` +
       `<div class="wmeta"><span class="ipa">${escapeHtml(word.ipa)}</span><span class="zh">${escapeHtml(word.zh || word.source_status || '')}</span></div></div></div>` +
       phrasesHTML(word) +
+      counterpartHTML(word) +
       (word.chinese_example ? `<p class="memo">例：${escapeHtml(word.chinese_example)}</p>` : '') +
       (parts ? `<div class="wsec"><span class="seclabel">记</span><span class="parts">${parts}</span></div>` : '') +
       (word.memo ? `<p class="memo">💡 ${escapeHtml(word.memo)}</p>` : '') +
@@ -153,18 +246,48 @@
     return word.en.toLowerCase().includes(query) || (word.zh || '').includes(query) ||
            word.phrases?.some(([en, zh]) => en.toLowerCase().includes(query) || zh.includes(query)) ||
            (unit.zh || '').includes(query) || (unit.name || '').toLowerCase().includes(query) ||
-           topicOf(unitButtons.get(unit.id) || wordButtons.get(word.id)).includes(query);
+           (unit.topic || '').includes(query);
+  }
+
+  function matchPair(group, pair) {
+    const texts = [group.zh, group.from, group.to, ...[pair.from, pair.to].flatMap((side) => [side.en, side.zh, side.tag || ''])];
+    return texts.some((value) => value.toLowerCase().includes(query));
+  }
+
+  function matchBlock(block) {
+    const words = [], phrases = [];
+    // 命中分块名、主题名或小节名时整节列出，否则只列命中的词和表达。
+    const whole = [block.zh, block.topic].some((value) => value.toLowerCase().includes(query));
+    for (const section of block.sections) {
+      if (whole || section.label.includes(query)) {
+        words.push(...section.words);
+        phrases.push(...section.phrases);
+        continue;
+      }
+      const match = (item) => [item.en, item.zh, item.form].some((value) => (value || '').toLowerCase().includes(query));
+      words.push(...section.words.filter(match));
+      phrases.push(...section.phrases.filter(match));
+    }
+    return words.length || phrases.length ? {block, words, phrases} : null;
   }
 
   function render() {
     const searching = Boolean(query);
     const unit = units.get(curUnit);
     const selected = WORDS_BY_ID.get(curWord);
+    // 对照页和分块页只在既不搜索也未选中单词时呈现，工具条按这个状态收起。
+    const group = !searching && !selected && GROUPS.get(curGroup);
+    const block = !searching && !selected && !group && BLOCKS.get(curBlock);
+    const panel = group || block;
+    document.getElementById('english-textbook-layout')?.classList.toggle('panel-view', Boolean(panel));
+    const hits = searching ? groups.map((item) => ({group: item, pairs: item.pairs.filter((pair) => matchPair(item, pair))}))
+      .filter((hit) => hit.pairs.length) : [];
+    const blockHits = searching ? [...BLOCKS.values()].map(matchBlock).filter(Boolean) : [];
     const candidates = searching ? allWords.filter(matchSearch)
-      : selected ? [selected] : wordsInUnit.get(curUnit) || [];
+      : selected ? [selected] : panel ? [] : wordsInUnit.get(curUnit) || [];
     const visible = selected && !searching ? candidates : candidates.filter(atStage);
     if (stages) {
-      stages.hidden = !searching && !!selected;
+      stages.hidden = !searching && (!!selected || !!panel);
       for (const button of stages.querySelectorAll('[data-stage]')) {
         const key = button.dataset.stage;
         const count = key === 'all' ? candidates.length : candidates.filter(w => stageOf(w) === key).length;
@@ -175,25 +298,34 @@
     }
     if (practice) practice.disabled = !visible.some(word => word.phrases?.length);
     // 重画词卡前使旧队列与回调失效，场景和搜索都从新范围开始。
-    window.TTS?.resetSequence?.(visible.length ? '准备好了，点击开始连读。' : '暂时没有可连读的单词，试着换个搜索词。');
+    window.TTS?.resetSequence?.(panel ? '这里只点词朗读，不参加连读。'
+      : visible.length ? '准备好了，点击开始连读。' : '暂时没有可连读的单词，试着换个搜索词。');
 
     activeButton?.removeAttribute('aria-current');
-    activeButton = searching ? null : selected ? wordButtons.get(curWord) : unitButtons.get(curUnit);
+    activeButton = searching || selected ? null
+      : group ? groupButtons.get(curGroup) : block ? blockButtons.get(curBlock) : unitButtons.get(curUnit);
     activeButton?.setAttribute('aria-current', 'true');
 
     let scope;
     if (searching) {
-      const hits = visible.length;
-      scope = `搜索结果 · ${hits} 词`;
-      cardsEl.innerHTML = hits
-        ? `<p class="search-head">找到 ${hits} 个单词</p><div class="wgrid">${visible.map((w) => cardHTML(w, true)).join('')}</div>`
+      const found = visible.length;
+      const pairs = hits.reduce((sum, hit) => sum + hit.pairs.length, 0);
+      const themed = blockHits.reduce((sum, hit) => sum + hit.words.length + hit.phrases.length, 0);
+      scope = `搜索结果 · ${found} 词`;
+      cardsEl.innerHTML = hitsHTML(hits) + blockHitsHTML(blockHits) + (found
+        ? `<p class="search-head">找到 ${found} 个单词${pairs ? `，对应词 ${pairs} 条` : ''}${themed ? `，时间主题 ${themed} 条` : ''}</p><div class="wgrid">${visible.map((w) => cardHTML(w, true)).join('')}</div>`
         : candidates.length ? '<div class="empty">这个学段没有匹配的词，选「全部」看看其他学段。</div>'
-          : '<div class="empty">🐤 没找到，换个词试试？</div>';
+          : pairs || themed ? '' : '<div class="empty">🐤 没找到，换个词试试？</div>');
     } else if (selected) {
-      const label = activeButton.querySelector('.chip-name').textContent;
       scope = selected.en;
-      cardsEl.innerHTML = `<div class="unit-head"><h1><span class="unit-cn">${escapeHtml(topicOf(activeButton))} <span aria-hidden="true">›</span></span> ${escapeHtml(label)}</h1></div>` +
+      cardsEl.innerHTML = `<div class="unit-head"><h1>${selectedFrom.topic ? `<span class="unit-cn">${escapeHtml(selectedFrom.topic)} <span aria-hidden="true">›</span></span> ` : ''}${escapeHtml(selectedFrom.label)}</h1></div>` +
         `<div class="wgrid">${cardHTML(selected, true)}</div>`;
+    } else if (group) {
+      scope = `${group.emoji || ''} ${group.zh}`.trim();
+      cardsEl.innerHTML = groupHTML(group);
+    } else if (block) {
+      scope = `${block.emoji || ''} ${block.zh}`.trim();
+      cardsEl.innerHTML = blockHTML(block);
     } else if (unit) {
       scope = `${unit.emoji || ''} ${unit.zh} · ${visible.length} 词`.trim();
       const progress = stage === 'primary' || stage === 'all'
@@ -219,7 +351,121 @@
     render();
   });
 
+  function syncUrl() {
+    // 只在进出对照页、分块页时改写地址，普通场景切换保持原地址不动。
+    const wanted = {counterpart: curGroup, block: curBlock};
+    if (Object.keys(wanted).every((key) => (params.get(key) || null) === (wanted[key] || null))) return;
+    for (const [key, value] of Object.entries(wanted)) value ? params.set(key, value) : params.delete(key);
+    history.replaceState(null, '', params.toString() ? `?${params}` : location.pathname);
+  }
+
+  function revealTop() {
+    // 对照页从主区顶部开始，避开吸顶的随手跟读工具条。
+    const offset = parseFloat(getComputedStyle(cardsEl.parentElement).getPropertyValue('--ef-offset')) || 0;
+    window.scrollTo({ top: cardsEl.getBoundingClientRect().top + window.scrollY - Math.max(24, offset) });
+  }
+
+  function revealWord(word) {
+    curGroup = null;
+    curBlock = null;
+    curWord = null;
+    curUnit = word.scenario;
+    stage = stageOf(word);
+    query = '';
+    searchEl.value = '';
+    showFeedback('');
+    syncUrl();
+    updateDirectory();
+    render();
+    activeButton?.closest('details')?.setAttribute('open', '');
+    requestAnimationFrame(() => {
+      const card = cardsEl.querySelector(`[data-word="${word.id}"]`);
+      if (card) {
+        card.classList.add('learned-flash');
+        card.scrollIntoView({ block: 'center' });
+      }
+    });
+  }
+
+  function revealCard(id, from) {
+    const word = WORDS_BY_ID.get(id);
+    if (!word) return;
+    if (units.has(word.scenario)) {
+      revealWord(word);
+      return;
+    }
+    // 教材词卡不在场景里，单独成页。
+    const block = BLOCKS.get(from);
+    selectedFrom = block ? {topic: block.topic, label: block.zh} : {topic: '', label: '教材词卡'};
+    curGroup = null;
+    curBlock = null;
+    curWord = word.id;
+    curUnit = null;
+    stage = stageOf(word);
+    query = '';
+    searchEl.value = '';
+    showFeedback('');
+    syncUrl();
+    updateDirectory();
+    render();
+    revealTop();
+  }
+
+  function selectChip(chip, inCards = false) {
+    curGroup = chip.dataset.counterpart || null;
+    curBlock = chip.dataset.block || null;
+    curWord = null;
+    if (chip.dataset.unit) curUnit = chip.dataset.unit;
+    const panel = curGroup || curBlock;
+    if (!chip.dataset.unit && !panel) return;
+    if (chip.dataset.unit && !wordsInUnit.get(curUnit).some(atStage)) {
+      stage = 'primary';
+      updateDirectory();
+    }
+    query = '';
+    searchEl.value = '';
+    showFeedback('');
+    syncUrl();
+    render();
+    if (!inCards && window.innerWidth < 760) {
+      $('reading-sidebar-collapse').click();
+      cardsEl.focus({preventScroll: true});
+      // 先让工具条根据新的可用宽度和书签位置完成换行。
+      requestAnimationFrame(() => requestAnimationFrame(panel ? revealTop : revealStart));
+    } else if (panel) {
+      revealTop();
+    } else {
+      revealStart();
+    }
+  }
+
   cardsEl.addEventListener('click', (event) => {
+    const open = event.target.closest('[data-open-counterpart], [data-open-block]');
+    if (open) {
+      event.preventDefault();
+      curGroup = open.dataset.openCounterpart || null;
+      curBlock = open.dataset.openBlock || null;
+      curWord = null;
+      query = '';
+      searchEl.value = '';
+      showFeedback('');
+      syncUrl();
+      render();
+      revealTop();
+      return;
+    }
+    const unit = event.target.closest('[data-unit]');
+    if (unit) {
+      event.preventDefault();
+      selectChip(unit, true);
+      return;
+    }
+    const go = event.target.closest('[data-go]');
+    if (go) {
+      event.preventDefault();
+      revealCard(go.dataset.go, go.dataset.from);
+      return;
+    }
     const learnButton = event.target.closest('[data-learn]');
     if (!learnButton) return;
     event.preventDefault();
@@ -229,27 +475,10 @@
   });
 
   chipsEl.addEventListener('click', (event) => {
-    const chip = event.target.closest('[data-unit], [data-shortcut]');
+    const chip = event.target.closest('[data-unit], [data-counterpart], [data-block]');
     if (!chip) return;
     event.preventDefault();
-    curWord = chip.dataset.shortcut || null;
-    curUnit = chip.dataset.unit || WORDS_BY_ID.get(curWord)?.scenario || null;
-    if (!curWord && !wordsInUnit.get(curUnit).some(atStage)) {
-      stage = 'primary';
-      updateDirectory();
-    }
-    query = '';
-    searchEl.value = '';
-    showFeedback('');
-    render();
-    if (window.innerWidth < 760) {
-      $('reading-sidebar-collapse').click();
-      cardsEl.focus({preventScroll: true});
-      // 先让工具条根据新的可用宽度和书签位置完成换行。
-      requestAnimationFrame(() => requestAnimationFrame(revealStart));
-    } else {
-      revealStart();
-    }
+    selectChip(chip);
   });
 
   function revealStart() {
@@ -274,6 +503,8 @@
   if (hit) stage = stageOf(hit);
   if (hit?.textbook_url) curWord = hit.id;
   else if (hit) curUnit = hit.scenario;
+  else if (GROUPS.has(params.get('counterpart'))) curGroup = params.get('counterpart');
+  else if (BLOCKS.has(params.get('block'))) curBlock = params.get('block');
   updateDirectory();
   render();
   if (activeButton) activeButton.closest('details').open = true;

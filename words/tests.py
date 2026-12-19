@@ -10,7 +10,7 @@ from lexicon.importing import stage_manifest
 from lexicon.services import activate_release
 from lexicon.tests.helpers import row
 
-from .directory import TIME_ENTRIES, scene_directory
+from .directory import scene_directory
 from .models import LearningTarget, Scenario, ScenarioWord, WordProgress
 
 
@@ -22,17 +22,21 @@ def word_row(en, ipa, zh):
 
 
 class SceneDirectoryTests(SimpleTestCase):
-    def test_time_shortcuts_use_available_selected_content(self):
-        state = {'scenarios': [], 'words': [
-            {'target_id': TIME_ENTRIES['今天'], 'en': 'today', 'zh': '今天'},
-            {'target_id': TIME_ENTRIES['月'], 'en': 'month', 'zh': ''},
-            {'target_id': 'another-sense', 'en': 'month', 'zh': '另一个义项'},
-        ]}
-        books = {TIME_ENTRIES['年']: {'en': 'year'}, TIME_ENTRIES['明天']: {'en': 'tomorrow'}}
-        topic, = scene_directory(state, books)
-        self.assertEqual(topic['label'], '时间')
-        self.assertEqual([(link['label'], link['word']['en']) for link in topic['shortcuts']],
-                         [('年', 'year'), ('今天', 'today'), ('明天', 'tomorrow')])
+    def test_topics_list_blocks_hide_owned_scenes_and_label_every_scene(self):
+        state = {'scenarios': [{'code': 'u-time', 'id': '1'}, {'code': 'u-week', 'id': '2'}, {'code': 'custom', 'id': '3'}],
+                 'words': []}
+        blocks = {'时间': [{'id': 'time-day-parts', 'zh': '早中晚', 'emoji': '🌅'}]}
+        topics = scene_directory(state, blocks=blocks, hidden={'u-time'})
+        self.assertEqual([(topic['label'], [scene['id'] for scene in topic['scenes']],
+                           [block['id'] for block in topic['blocks']]) for topic in topics],
+                         [('时间', ['2'], ['time-day-parts']), ('其他场景', ['3'], [])])
+        # 搜索按主题匹配时用这个标注，不再依赖侧栏里有没有这个场景的按钮。
+        self.assertEqual([scene['topic'] for scene in state['scenarios']], ['时间', '时间', '其他场景'])
+
+    def test_scenes_stay_in_the_sidebar_until_a_block_lists_them(self):
+        state = {'scenarios': [{'code': 'u-time', 'id': '1'}], 'words': []}
+        topic, = scene_directory(state)
+        self.assertEqual((topic['label'], [scene['id'] for scene in topic['scenes']], topic['blocks']), ('时间', ['1'], []))
 
 
 class ScenarioImportTests(TestCase):
@@ -241,8 +245,10 @@ class ScenarioPlayTests(TestCase):
         topics = response.context['topics']
         self.assertEqual(
             [(topic['label'], [scene['id'] for scene in topic['scenes']]) for topic in topics],
-            [('活动与爱好', [str(self.scenario.pk)]), ('其他场景', [str(extra.pk)])],
+            # 时间主题在侧栏只有分块入口，测试库里没有时间场景。
+            [('时间', []), ('活动与爱好', [str(self.scenario.pk)]), ('其他场景', [str(extra.pk)])],
         )
+        self.assertEqual(len(response.context['topics'][0]['blocks']), 5)
         self.assertNotContains(response, 'data-shortcut=')
         self.assertContains(response, 'data-unit=', count=2)
 
@@ -253,6 +259,14 @@ class ScenarioPlayTests(TestCase):
         page = enforced.get('/words/')
         self.assertEqual(page.status_code, 200)
         self.assertContains(page, 'words-state')
+        # 学段栏依次是小学、初中、高中、高中以上、全部；拓展词没有掌握字段。
+        self.assertContains(page, 'data-stage="college">高中以上<span></span></button>')
+        self.assertContains(page, 'data-stage=', count=5)
+        extensions = page.context['state']['extensions']
+        self.assertEqual(len(extensions), 18)
+        self.assertEqual([card['en'] for card in extensions if card['stage'] == 'college'],
+                         ['juggle', 'stroll', 'crouch', 'tiptoe', 'savour', 'scramble'])
+        self.assertTrue(all('learned' not in card and 'target_id' not in card for card in extensions))
         self.assertContains(page, 'data-sidebar-side="right"')
         self.assertContains(page, 'id="english-sidebar-toggle"')
         self.assertContains(page, 'data-tts-sequence="#words-cards"')

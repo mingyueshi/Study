@@ -9,8 +9,10 @@ from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_POST
 
 from . import services
+from .counterparts import add_counterparts
 from .directory import scene_directory, textbook_entries
 from .scene_materials import add_scene_materials
+from .time_blocks import attach as add_time_blocks, owned_scenes, sidebar_blocks
 
 MAX_BODY = 2000
 
@@ -21,9 +23,16 @@ MAX_BODY = 2000
 def page(request):
     state = services.state_payload(services.owner_filter(request))
     add_scene_materials(state)
+    add_counterparts(state)
     books = textbook_entries()
+    add_time_blocks(state, books)
     state['textbook_words'] = list(books.values())
-    return render(request, 'words/play.html', {'state': state, 'topics': scene_directory(state, books)})
+    groups = [{'id': group['id'], 'zh': group['zh'], 'emoji': group['emoji'], 'total': len(group['pairs'])}
+              for group in state['counterparts']]
+    return render(request, 'words/play.html', {
+        'state': state, 'counterpart_groups': groups,
+        'topics': scene_directory(state, blocks=sidebar_blocks(), hidden=owned_scenes()),
+    })
 
 
 @never_cache

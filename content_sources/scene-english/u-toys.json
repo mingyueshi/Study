@@ -28,5 +28,13 @@
     ["assemble","/əˈsembəl/","v. 组装","🧱",["assemble a model","组装模型"],["easy to assemble","容易组装"]],
     ["cooperate","/kəʊˈɒpəreɪt/","v. 合作；配合","🤝",["cooperate with teammates","与队友合作"],["cooperate to solve a problem","合作解决问题"]],
     ["virtual","/ˈvɜːtʃuəl/","adj. 虚拟的","🥽",["a virtual world","一个虚拟世界"],["virtual reality","虚拟现实"]]
+  ],
+  "college": [
+    ["jigsaw","/ˈdʒɪɡsɔː/","n. 拼图玩具","🧩",["finish a jigsaw with a thousand pieces","拼好一幅一千块的拼图"],["a jigsaw of a snowy village","一幅雪中小村的拼图"]],
+    ["trampoline","/ˈtræmpəliːn/","n. 蹦床","🤸",["bounce on the trampoline","在蹦床上弹跳"],["a trampoline in the back garden","后花园里的一张蹦床"]],
+    ["carousel","/ˌkærəˈsel/","n. 旋转木马","🎠",["ride the carousel at the fair","在游乐场骑旋转木马"],["a carousel with painted horses","一列画着彩马的旋转木马"]],
+    ["arcade","/ɑːˈkeɪd/","n. 游戏厅；拱廊","🕹️",["play video games at the arcade","在游戏厅玩电子游戏"],["an arcade full of flashing machines","一家满是闪烁机器的游戏厅"]],
+    ["origami","/ˌɒrɪˈɡɑːmi/","n. 折纸；折纸艺术","🕊️",["fold a crane using origami","用折纸折一只鹤"],["an origami workshop for children","一个儿童折纸工作坊"]],
+    ["prototype","/ˈprəʊtətaɪp/","n. 原型；样品","🧩",["build a prototype of the new toy","做一个新玩具的原型"],["a working prototype of the robot","一个能运转的机器人原型"]]
   ]
 }

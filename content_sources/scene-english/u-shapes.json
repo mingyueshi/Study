@@ -28,5 +28,13 @@
     ["dimension","/daɪˈmenʃən/","n. 维度；尺寸","🧊",["in three dimensions","在三维空间中"],["check the dimensions","核对尺寸"]],
     ["proportion","/prəˈpɔːʃən/","n. 比例","⚖️",["in proportion to its size","与它的大小成比例"],["out of proportion","比例失调"]],
     ["symmetry","/ˈsɪmətri/","n. 对称","🦋",["a line of symmetry","对称轴"],["the symmetry of a butterfly","蝴蝶的对称性"]]
+  ],
+  "college": [
+    ["diameter","/daɪˈæmɪtə/","n. 直径","📐",["the diameter of the circle","这个圆的直径"],["measure the diameter of the plate","测量盘子的直径"]],
+    ["radius","/ˈreɪdiəs/","n. 半径","📐",["the radius is half the diameter","半径是直径的一半"],["draw a circle with a radius of five centimetres","画一个半径五厘米的圆"]],
+    ["perimeter","/pəˈrɪmɪtə/","n. 周长；周边","📐",["work out the perimeter of the field","算出这块地的周长"],["walk the perimeter of the camp","绕营地四周走一圈"]],
+    ["cylinder","/ˈsɪlɪndə/","n. 圆柱体；圆筒","🥫",["a tin can is shaped like a cylinder","锡罐的形状像一个圆柱体"],["a cylinder has two circular ends","圆柱体有两个圆形的端面"]],
+    ["sphere","/sfɪə/","n. 球体","🔮",["the earth is not a perfect sphere","地球不是一个完美的球体"],["roll the clay into a sphere","把黏土搓成一个球"]],
+    ["polygon","/ˈpɒlɪɡən/","n. 多边形","🔹",["a hexagon is a polygon with six sides","六边形是有六条边的多边形"],["draw a polygon on the grid","在方格纸上画一个多边形"]]
   ]
 }

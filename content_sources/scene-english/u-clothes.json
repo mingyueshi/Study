@@ -24,7 +24,15 @@
     ["sleeve","/sliːv/","n. 袖子","👕",["roll up your sleeves","卷起袖子"],["a stain on my sleeve","我袖子上的一块污渍"]],
     ["size","/saɪz/","n. 尺码","📏",["try a smaller size","试试小一号的"],["What size do you wear?","你穿多大码？"]],
     ["fit","/fɪt/","v. 合身；合脚","👗",["These jeans fit well.","这条牛仔裤很合身。"],["Do the shoes still fit?","这双鞋还合脚吗？"]],
-    ["match","/mætʃ/","v. 与……相配","🧦",["a tie to match the shirt","和衬衫相配的领带"],["These socks don't match.","这两只袜子不成对。"]]
+    ["match","/mætʃ/","v. 与……相配","🧦",["a tie to match the shirt","和衬衫相配的领带"],["These socks don't match.","这两只袜子不成对。"]],
+    ["pyjamas","/pəˈdʒɑːməz/","n. 睡衣（套装）","🌙",["change into pyjamas","换上睡衣"],["a new pair of pyjamas","一套新睡衣"]],
+    ["underwear","/ˈʌndəweə/","n. 内衣；内裤","🩲",["pack warm underwear","带上保暖内衣"],["cotton underwear","棉质内衣"]],
+    ["belt","/belt/","n. 皮带；腰带","👖",["a leather belt","一条皮带"],["wear a belt with the new trousers","给新裤子配一条腰带"]],
+    ["tie","/taɪ/","n. 领带","🎀",["wear a tie to the ceremony","打领带参加典礼"],["a striped tie","一条条纹领带"]],
+    ["zip","/zɪp/","n. 拉链","🤐",["pull the zip up","拉上拉链"],["a jacket with a broken zip","一件拉链坏了的夹克"]],
+    ["hoodie","/ˈhʊdi/","n. 连帽衫；连帽卫衣","👕",["throw on a hoodie","随手套上一件连帽衫"],["a hoodie with a front pocket","一件前面带口袋的连帽衫"]],
+    ["sandal","/ˈsændəl/","n. 凉鞋","👡",["wear sandals at the beach","在海滩上穿凉鞋"],["a pair of leather sandals","一双皮凉鞋"]],
+    ["swimsuit","/ˈswɪmsuːt/","n. 泳衣","🩱",["pack a swimsuit for the trip","旅行时带上泳衣"],["a one-piece swimsuit","一件连体泳衣"]]
   ],
   "senior": [
     ["fabric","/ˈfæbrɪk/","n. 面料","🧵",["choose fabric for a dress","挑选连衣裙面料"],["a sample of the fabric","一块面料小样"]],
@@ -33,5 +41,19 @@
     ["formal","/ˈfɔːml/","adj. 正式的","👔",["formal dress for a concert","音乐会穿的正装"],["a formal occasion","正式场合"]],
     ["alter","/ˈɔːltə/","v. 修改衣服的尺寸或款式","🪡",["alter a pair of trousers","改一条长裤"],["alter the length of a skirt","修改裙长"]],
     ["waterproof","/ˈwɔːtəpruːf/","adj. 防水的","🌧️",["a waterproof jacket","防水夹克"],["check that the seams are waterproof","检查接缝是否防水"]]
+  ],
+  "college": [
+    ["garment","/ˈɡɑːmənt/","n. （一件）衣服","🧵",["a delicate garment","一件精细的衣物"],["wash each garment separately","把每件衣服分开洗"]],
+    ["outfit","/ˈaʊtfɪt/","n. 一套服装；全套装备","👗",["choose an outfit for the party","为聚会挑一套衣服"],["a warm outfit for the snow","一套保暖的雪天服装"]],
+    ["accessory","/əkˈsesəri/","n. 配饰；附件","💍",["a scarf as an accessory","作为配饰的围巾"],["an accessory such as a watch","手表之类的配饰"]],
+    ["fasten","/ˈfɑːsən/","v. 系牢；扣好","🧷",["fasten the buttons","扣好扣子"],["fasten the strap","系牢带子"]],
+    ["shrink","/ʃrɪŋk/","v. 缩水；缩小","🌀",["wool sweaters shrink in hot water","羊毛衫遇热水会缩水"],["shrink two sizes in the wash","洗后缩了两个尺码"]],
+    ["crease","/kriːs/","n. 折痕；皱褶","👔",["iron out the creases","熨平折痕"],["a crease in the trousers","裤子上的折痕"]],
+    ["cuff","/kʌf/","n. 袖口；裤脚翻边","🧵",["fold back the cuffs","把袖口翻折起来"],["a shirt with frayed cuffs","一件袖口磨破的衬衫"]],
+    ["hem","/hem/","n. （衣服的）下摆；卷边","🧵",["take up the hem of the dress","把连衣裙的下摆改短"],["a skirt with a scalloped hem","一条扇贝形下摆的裙子"]],
+    ["lining","/ˈlaɪnɪŋ/","n. 衬里；内衬","🧵",["a coat with a fur lining","一件毛皮衬里的大衣"],["tear the lining of the jacket","夹克的衬里撕破了"]],
+    ["buckle","/ˈbʌkəl/","n. 搭扣；扣环","🧷",["do up the buckle","扣好搭扣"],["a belt with a brass buckle","一条带黄铜扣环的腰带"]],
+    ["drawstring","/ˈdrɔːstrɪŋ/","n. 抽绳；拉绳","🩱",["pull the drawstring tight","把抽绳拉紧"],["trousers with a drawstring","一条带抽绳的裤子"]],
+    ["denim","/ˈdenɪm/","n. 牛仔布；斜纹棉布","👖",["a denim jacket","一件牛仔外套"],["stiff denim","硬挺的牛仔布"]]
   ]
 }

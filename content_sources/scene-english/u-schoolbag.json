@@ -19,7 +19,19 @@
     ["glue","/ɡluː/","n. 胶水","📎",["a bottle of glue","一瓶胶水"],["let the glue dry","等胶水干透"]],
     ["scissors","/ˈsɪzəz/","n. 剪刀","✂️",["a pair of scissors","一把剪刀"],["cut out a star with scissors","用剪刀剪出一颗星星"]],
     ["dictionary","/ˈdɪkʃənəri/","n. 词典","📖",["look up a word in a dictionary","在词典里查单词"],["an online dictionary","一本在线词典"]],
-    ["folder","/ˈfəʊldə/","n. 文件夹","📁",["keep worksheets in a folder","把练习单放在文件夹里"],["label each folder","给每个文件夹贴标签"]]
+    ["folder","/ˈfəʊldə/","n. 文件夹","📁",["keep worksheets in a folder","把练习单放在文件夹里"],["label each folder","给每个文件夹贴标签"]],
+    ["sharpener","/ˈʃɑːpənə/","n. 卷笔刀；磨具","✏️",["a pencil sharpener with a lid","一个带盖的卷笔刀"],["empty the sharpener into the bin","把卷笔刀里的碎屑倒进垃圾桶"]],
+    ["rubber","/ˈrʌbə/","n. 橡皮（英式）；橡胶","◻️",["erase the pencil marks with a rubber","用橡皮擦掉铅笔印"],["a rubber shaped like a strawberry","一块草莓形状的橡皮"]],
+    ["marker","/ˈmɑːkə/","n. 记号笔；白板笔","🖊️",["a marker for the whiteboard","一支白板笔"],["draw a poster with markers","用记号笔画海报"]],
+    ["clip","/klɪp/","n. 回形针；夹子","📎",["hold the pages with a paper clip","用回形针把纸页夹住"],["a box of coloured clips","一盒彩色回形针"]],
+    ["case","/keɪs/","n. 盒；箱；情况","📦",["a pencil case with two zips","一个有两条拉链的文具盒"],["keep glasses in a case","把眼镜放在眼镜盒里"]],
+    ["strap","/stræp/","n. 背带；带子","🪢",["adjust the shoulder straps","调整肩带"],["a strap with a buckle","一条带搭扣的带子"]],
+    ["tag","/tæɡ/","n. 标签；名牌","🪪",["a name tag on the schoolbag","书包上的名牌"],["write your name on the tag","在标签上写下名字"]],
+    ["lunchbox","/ˈlʌntʃbɒks/","n. 午餐盒","🥪",["pack a lunchbox the night before","前一天晚上装好午餐盒"],["an empty lunchbox after lunch","午饭后空掉的午餐盒"]],
+    ["bottle","/ˈbɒtəl/","n. 瓶子","🫙",["a refillable water bottle","一个可重复灌装的水瓶"],["a bottle of glue on the desk","课桌上的一瓶胶水"]],
+    ["umbrella","/ʌmˈbrelə/","n. 雨伞","☔",["a folding umbrella in the schoolbag","书包里的一把折叠伞"],["share an umbrella with a friend","和朋友共撑一把伞"]],
+    ["wallet","/ˈwɒlɪt/","n. 钱包","👛",["keep the library card in a wallet","把借书卡放在钱包里"],["a small wallet with a zip","一个带拉链的小钱包"]],
+    ["diary","/ˈdaɪəri/","n. 日记；日记本","📔",["keep a diary in English","用英语写日记"],["lock the diary with a tiny key","用一把小钥匙锁上日记本"]]
   ],
   "senior": [
     ["stationery","/ˈsteɪʃənəri/","n. 文具","✏️",["a stationery shop","一家文具店"],["stock up on stationery","备足文具"]],
@@ -28,5 +40,25 @@
     ["highlighter","/ˈhaɪlaɪtə/","n. 荧光笔","🖍️",["mark key words with a highlighter","用荧光笔标出关键词"],["a set of highlighters","一套荧光笔"]],
     ["organise","/ˈɔːɡənaɪz/","v. 整理；安排","🗂️",["organise notes by topic","按主题整理笔记"],["organise a book swap","组织一次换书活动"]],
     ["essential","/ɪˈsenʃəl/","adj. 必不可少的","⭐",["essential school supplies","必备学习用品"],["essential for fieldwork","野外考察必不可少的"]]
+  ],
+  "college": [
+    ["stapler","/ˈsteɪplə/","n. 订书机","🖇️",["borrow the stapler from the teacher","向老师借订书机"],["a stapler and some paper clips","一个订书机和几个回形针"]],
+    ["protractor","/prəˈtræktə/","n. 量角器","📐",["measure the angle with a protractor","用量角器量角"],["a ruler and a protractor in the pencil case","铅笔盒里的一把尺子和一个量角器"]],
+    ["encyclopedia","/ɪnˌsaɪkləˈpiːdiə/","n. 百科全书","📚",["look it up in an encyclopedia","在百科全书里查一查"],["a children's encyclopedia with pictures","一本带图的儿童百科全书"]],
+    ["thesaurus","/θɪˈsɔːrəs/","n. 同义词词典","📖",["find a stronger word in a thesaurus","在同义词词典里找一个更有力的词"],["a thesaurus of English synonyms","一本英语同义词词典"]],
+    ["calligraphy","/kəˈlɪɡrəfi/","n. 书法","🖌️",["practise calligraphy with a brush","用毛笔练书法"],["a piece of Chinese calligraphy","一幅中国书法作品"]],
+    ["annotate","/ˈænəteɪt/","v. 给…作注释","✍️",["annotate the poem in the margins","在页边给这首诗作注释"],["annotate the map with place names","在地图上标注地名"]],
+    ["ballpoint","/ˈbɔːlpɔɪnt/","n. 圆珠笔","🖋️",["a blue ballpoint pen","一支蓝色圆珠笔"],["a ballpoint that writes smoothly","一支书写流畅的圆珠笔"]],
+    ["felt-tip","/ˈfelttɪp/","n. 水彩笔；毡头笔","🖍️",["a set of felt-tip pens","一套水彩笔"],["draw with a wide felt-tip","用粗头水彩笔画画"]],
+    ["correction","/kəˈrekʃən/","n. 订正；修正","🩹",["correction tape for mistakes","改正错误的修正带"],["a bottle of correction fluid","一瓶修正液"]],
+    ["binder","/ˈbaɪndə/","n. 活页夹；装订机","🗂️",["a ring binder for worksheets","一个装学习单的活页夹"],["slide the notes into the binder","把笔记插进活页夹"]],
+    ["pouch","/paʊtʃ/","n. 笔袋；小袋","👝",["a pencil pouch with a zip","一个带拉链的笔袋"],["keep spare pens in a pouch","把备用笔放在笔袋里"]],
+    ["label","/ˈleɪbəl/","n. 标签","🏷️",["stick a label on the notebook","在笔记本上贴标签"],["write neatly on each label","在每个标签上写工整"]],
+    ["handkerchief","/ˈhæŋkətʃɪf/","n. 手帕","🧣",["fold a handkerchief into a square","把手帕折成方形"],["a cotton handkerchief","一块棉手帕"]],
+    ["flask","/flɑːsk/","n. 保温瓶；烧瓶","🍶",["a flask of warm water","一瓶温水"],["fill the flask before school","上学前灌满保温瓶"]],
+    ["bookmark","/ˈbʊkmɑːk/","n. 书签","🔖",["use a ribbon as a bookmark","用丝带当书签"],["make a bookmark from card","用卡纸做书签"]],
+    ["paint","/peɪnt/","n. 颜料；油漆","🎨",["mix red and yellow paint","把红色和黄色颜料混合"],["a set of poster paints","一套广告颜料"]],
+    ["paintbrush","/ˈpeɪntbrʌʃ/","n. 画笔；漆刷","🖌️",["rinse the paintbrush after use","用完清洗画笔"],["a thin paintbrush for details","一支画细节的细画笔"]],
+    ["keyring","/ˈkiːrɪŋ/","n. 钥匙圈；钥匙扣","🔑",["a panda keyring on the schoolbag","书包上的熊猫钥匙圈"],["jingle the keys on a keyring","让钥匙圈上的钥匙叮当作响"]]
   ]
 }

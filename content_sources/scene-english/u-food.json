@@ -29,5 +29,13 @@
     ["appetite","/ˈæpɪtaɪt/","n. 食欲；胃口","😋",["have a good appetite","胃口好"],["work up an appetite","活动一下让肚子饿起来"]],
     ["cuisine","/kwɪˈziːn/","n. 菜系；烹饪风格","🍲",["try the local cuisine","品尝当地菜肴"],["traditional Chinese cuisine","传统中餐"]],
     ["recipe","/ˈresəpi/","n. 食谱；烹饪方法","📖",["follow a recipe","照着食谱做菜"],["a recipe for pumpkin soup","南瓜汤的做法"]]
+  ],
+  "college": [
+    ["vegetarian","/ˌvedʒəˈteəriən/","n. 素食者；食草动物","🥗",["a vegetarian who never eats meat","从不吃肉的素食者"],["cook a vegetarian meal","做一顿素食"]],
+    ["calorie","/ˈkæləri/","n. 卡路里（热量单位）","🔥",["count the calories in a biscuit","计算一块饼干的热量"],["a low-calorie lunch","一顿低热量的午餐"]],
+    ["spice","/spaɪs/","n. 香料；调味品","🌶️",["add spice to the soup","给汤加香料"],["a spice market with piles of pepper","堆满胡椒的香料市场"]],
+    ["staple","/ˈsteɪpəl/","n. 主食；主要产品","🍚",["rice is a staple food here","大米是这里的主食"],["a staple of the local diet","当地饮食的主食"]],
+    ["simmer","/ˈsɪmə/","v. 用文火慢煮","🍲",["simmer the soup for an hour","把汤用文火炖一个小时"],["leave the stew to simmer","让炖菜慢慢煨着"]],
+    ["leftover","/ˈleftəʊvə/","n. 剩菜；残留物","🍱",["eat the leftovers for lunch","把剩菜当午饭吃"],["leftover rice for fried rice","用剩米饭做炒饭"]]
   ]
 }

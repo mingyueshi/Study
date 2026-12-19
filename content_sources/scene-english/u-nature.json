@@ -28,5 +28,13 @@
     ["resource","/rɪˈzɔːs/","n. 资源","💧",["natural resources","自然资源"],["a valuable resource","宝贵的资源"]],
     ["region","/ˈriːdʒən/","n. 地区；区域","🗺️",["a mountainous region","山区"],["in the northern region","在北部地区"]],
     ["threaten","/ˈθretən/","v. 威胁；危及","⚠️",["threaten the environment","威胁环境"],["threaten wildlife","危及野生动植物"]]
+  ],
+  "college": [
+    ["terrain","/təˈreɪn/","n. 地形；地势","⛰️",["rocky terrain slows the hikers","多岩石的地形让远足者放慢脚步"],["a map of the terrain","一张地形图"]],
+    ["plateau","/ˈplætəʊ/","n. 高原","🏔️",["the plateau is cold and dry","高原又冷又干燥"],["climb from the valley to the plateau","从山谷爬上高原"]],
+    ["glacier","/ˈɡlæsiə/","n. 冰川","🧊",["the glacier moves a few metres a year","冰川每年移动几米"],["meltwater from the glacier","冰川融水"]],
+    ["canyon","/ˈkænjən/","n. 峡谷","🏜️",["a river carved the canyon","河流刻出了这道峡谷"],["stand at the edge of the canyon","站在峡谷边缘"]],
+    ["summit","/ˈsʌmɪt/","n. 山顶；峰会","🏔️",["reach the summit before noon","中午前到达山顶"],["a summit meeting of world leaders","一次世界各国领导人的峰会"]],
+    ["magma","/ˈmæɡmə/","n. 岩浆","🌋",["magma rises inside the volcano","岩浆在火山内部上升"],["magma cools into hard rock","岩浆冷却成坚硬的岩石"]]
   ]
 }

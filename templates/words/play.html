@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% load static %}{% block title %}场景单词 · 乐学堂{% endblock %}
-{% block content %}<link rel="stylesheet" href="{% static 'words/words.css' %}?v=7"><link rel="stylesheet" href="{% static 'english-study.css' %}?v=12"><script src="{% static 'english-study.js' %}?v=4" defer></script><script src="{% static 'speech.js' %}" defer></script><script src="{% static 'tts.js' %}?v=10" defer></script><script src="{% static 'reading-focus.js' %}?v=3" defer></script>{{ state|json_script:"words-state" }}
+{% block content %}<link rel="stylesheet" href="{% static 'words/words.css' %}?v=9"><link rel="stylesheet" href="{% static 'english-study.css' %}?v=12"><script src="{% static 'english-study.js' %}?v=4" defer></script><script src="{% static 'speech.js' %}" defer></script><script src="{% static 'tts.js' %}?v=10" defer></script><script src="{% static 'reading-focus.js' %}?v=3" defer></script>{{ state|json_script:"words-state" }}
 <div class="study-skin"><div class="study-shell words-shell english-library-layout" id="english-textbook-layout" data-sidebar-side="right">
   <aside class="english-sidebar" aria-label="场景学习控制与目录">
     {% include 'includes/tts_player.html' with player_mode='scenario' %}
@@ -13,8 +13,8 @@
           <details class="scene-group" data-topic="{{ topic.label }}">
             <summary>{{ topic.label }}</summary>
             <ul>
-              {% for entry in topic.shortcuts %}
-              <li><button class="chip" type="button" data-shortcut="{{ entry.word.id }}"><span class="chip-name">{{ entry.label }}</span><span class="chip-en" lang="en">{{ entry.word.en }}</span></button></li>
+              {% for block in topic.blocks %}
+              <li><button class="chip" type="button" data-block="{{ block.id }}"><span class="chip-emoji" aria-hidden="true">{{ block.emoji }}</span><span class="chip-name">{{ block.zh }}</span></button></li>
               {% endfor %}
               {% for scene in topic.scenes %}
               <li><button class="chip" type="button" data-unit="{{ scene.id }}"><span class="chip-emoji" aria-hidden="true">{{ scene.emoji }}</span><span class="chip-name">{{ scene.zh }}</span><span class="chip-num{% if scene.total and scene.total == scene.learned %} full{% endif %}" aria-label="已掌握 {{ scene.learned }}，共 {{ scene.total }} 词">{{ scene.learned }}/{{ scene.total }}</span></button></li>
@@ -22,6 +22,14 @@
             </ul>
           </details>
           {% endfor %}
+          {% if counterpart_groups %}
+          <details class="scene-group" data-topic="对应词">
+            <summary>对应词</summary>
+            <ul>
+              {% for group in counterpart_groups %}<li><button class="chip" type="button" data-counterpart="{{ group.id }}"><span class="chip-emoji" aria-hidden="true">{{ group.emoji }}</span><span class="chip-name">{{ group.zh }}</span><span class="chip-num" aria-label="{{ group.total }} 组对应">{{ group.total }}</span></button></li>{% endfor %}
+            </ul>
+          </details>
+          {% endif %}
         </nav>
       </section>
     </div>
@@ -33,6 +41,7 @@
       <button type="button" data-stage="primary">小学<span></span></button>
       <button type="button" data-stage="junior">初中<span></span></button>
       <button type="button" data-stage="senior">高中<span></span></button>
+      <button type="button" data-stage="college">高中以上<span></span></button>
       <button type="button" data-stage="all">全部<span></span></button>
       <button type="button" id="words-practice" aria-haspopup="dialog" hidden>练搭配</button>
     </div>
@@ -41,5 +50,5 @@
     <div id="words-cards" tabindex="-1"></div>
   </section>
 </div></div>
-<script src="{% static 'words/words.js' %}?v=8" defer></script>
+<script src="{% static 'words/words.js' %}?v=10" defer></script>
 {% endblock %}

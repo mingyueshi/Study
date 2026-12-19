@@ -19,7 +19,19 @@
     ["physics","/ˈfɪzɪks/","n. 物理学；物理课","🧲",["a physics lab","一间物理实验室"],["the physics of sound","声音背后的物理原理"]],
     ["chemistry","/ˈkemɪstri/","n. 化学；化学课","🧪",["a chemistry teacher","一位化学老师"],["study chemistry at school","在学校学化学"]],
     ["biology","/baɪˈɒlədʒi/","n. 生物学；生物课","🌱",["a biology project on birds","一项关于鸟类的生物课题"],["the biology of plants","植物生物学"]],
-    ["revise","/rɪˈvaɪz/","v. 复习；修改","📝",["revise for an exam","复习备考"],["revise the first paragraph","修改第一段"]]
+    ["revise","/rɪˈvaɪz/","v. 复习；修改","📝",["revise for an exam","复习备考"],["revise the first paragraph","修改第一段"]],
+    ["algebra","/ˈældʒɪbrə/","n. 代数","🔢",["learn algebra in junior high","在初中学习代数"],["an algebra problem with two unknowns","一道有两个未知数的代数题"]],
+    ["handwriting","/ˈhændraɪtɪŋ/","n. 书写；笔迹","✍️",["practise handwriting every morning","每天早上练字"],["neat handwriting in the exercise book","练习本上工整的字迹"]],
+    ["computing","/kəmˈpjuːtɪŋ/","n. 计算机（课程）；计算","💻",["a computing lesson in the lab","机房里的一节计算机课"],["learn computing from an early age","从小学习计算机"]],
+    ["word","/wɜːd/","n. 单词；话语","🔤",["copy the new words into a notebook","把生词抄到笔记本上"],["spell a long word","拼写一个长单词"]],
+    ["sentence","/ˈsentəns/","n. 句子","💬",["write a sentence with five words","写一个五个词的句子"],["read the first sentence aloud","大声读第一个句子"]],
+    ["grammar","/ˈɡræmə/","n. 语法","📖",["learn one grammar rule at a time","一次学一条语法规则"],["a grammar mistake in the essay","作文里的一个语法错误"]],
+    ["vocabulary","/vəˈkæbjələri/","n. 词汇；词汇量","📚",["build vocabulary by reading","通过阅读积累词汇"],["a vocabulary list for the test","考试用的词汇表"]],
+    ["spelling","/ˈspelɪŋ/","n. 拼写","🆎",["spelling practice every Friday","每周五的拼写练习"],["make a spelling mistake","犯一个拼写错误"]],
+    ["plus","/plʌs/","prep. 加；加上","➕",["two plus two is four","二加二等于四"],["the price plus tax","含税的价格"]],
+    ["minus","/ˈmaɪnəs/","prep. 减；零下","➖",["ten minus three is seven","十减三等于七"],["the temperature is minus five","气温是零下五度"]],
+    ["exam","/ɪɡˈzæm/","n. 考试","📝",["revise for the final exam","为期末考试复习"],["pass the exam with a high mark","以高分通过考试"]],
+    ["experiment","/ɪkˈsperɪmənt/","n. 实验","🧪",["do an experiment with magnets","做一次磁铁实验"],["a science experiment that fizzes","一个冒泡的科学实验"]]
   ],
   "senior": [
     ["literature","/ˈlɪtrətʃə/","n. 文学","📚",["study English literature","学习英国文学"],["a work of modern literature","一部现代文学作品"]],
@@ -28,5 +40,25 @@
     ["evidence","/ˈevɪdəns/","n. 证据；依据","🔍",["look for evidence in the text","在文中寻找依据"],["support an argument with evidence","用证据支撑论点"]],
     ["analyse","/ˈænəlaɪz/","v. 分析","📈",["analyse the survey results","分析调查结果"],["analyse a poem","分析一首诗"]],
     ["assignment","/əˈsaɪnmənt/","n. 作业；任务","📄",["complete a group assignment","完成小组作业"],["submit an assignment online","在线提交作业"]]
+  ],
+  "college": [
+    ["philosophy","/fɪˈlɒsəfi/","n. 哲学","🤔",["study philosophy at university","在大学学习哲学"],["an introduction to philosophy","哲学入门课"]],
+    ["psychology","/saɪˈkɒlədʒi/","n. 心理学","🧠",["a psychology lesson about memory","一节关于记忆的心理学课"],["child psychology","儿童心理学"]],
+    ["engineering","/ˌendʒɪˈnɪərɪŋ/","n. 工程学","⚙️",["study engineering at college","在大学学习工程学"],["electrical engineering","电气工程"]],
+    ["statistics","/stəˈtɪstɪks/","n. 统计学；统计数字","📊",["statistics show that more girls play chess","统计数字表明更多女孩下国际象棋"],["a course in statistics","一门统计学课程"]],
+    ["geometry","/dʒiˈɒmətri/","n. 几何学","📐",["learn geometry in middle school","在中学学习几何"],["a geometry problem about triangles","一道关于三角形的几何题"]],
+    ["astronomy","/əˈstrɒnəmi/","n. 天文学","🌌",["astronomy is the study of stars","天文学是研究星星的学科"],["a book on astronomy","一本天文学的书"]],
+    ["recite","/rɪˈsaɪt/","v. 背诵；朗诵","🗣️",["recite the poem to the class","给全班背诵这首诗"],["recite the words from memory","凭记忆背诵这些单词"]],
+    ["dictation","/dɪkˈteɪʃən/","n. 听写","👂",["dictation at the start of the lesson","课开始时的听写"],["get full marks in dictation","听写得满分"]],
+    ["memorise","/ˈmeməraɪz/","v. 记住；熟记","🧠",["memorise the periodic table","背元素周期表"],["memorise facts for the quiz","为小测验记住知识点"]],
+    ["preview","/ˈpriːvjuː/","v. 预习；预览","🖥️",["preview the text before class","课前预习课文"],["preview the slides before the talk","讲话前预览幻灯片"]],
+    ["presentation","/ˌprezənˈteɪʃən/","n. 展示；演讲","📽️",["give a presentation on dinosaurs","做一场关于恐龙的展示"],["prepare slides for the presentation","为展示准备幻灯片"]],
+    ["equation","/ɪˈkweɪʒən/","n. 方程；等式","🧮",["solve the equation step by step","一步一步解方程"],["a simple equation with two unknowns","一个有两个未知数的简单方程"]],
+    ["formula","/ˈfɔːmjələ/","n. 公式；配方","📐",["remember the formula for the area","记住面积公式"],["a formula written on the board","写在黑板上的公式"]],
+    ["compulsory","/kəmˈpʌlsəri/","adj. 必修的；义务的","✅",["compulsory education for nine years","九年义务教育"],["a compulsory subject for everyone","每个人都必修的科目"]],
+    ["major","/ˈmeɪdʒə/","n. 专业；主修课程","🎓",["a major in computer science","计算机科学专业"],["choose a major at college","在大学选择专业"]],
+    ["fluent","/ˈfluːənt/","adj. 流利的；熟练的","🗣️",["fluent in three languages","能流利说三种语言"],["speak fluent English after years of practice","多年练习后说一口流利的英语"]],
+    ["multiply","/ˈmʌltɪplaɪ/","v. 乘；成倍增加","✖️",["multiply six by seven","六乘以七"],["multiply the length by the width","长乘以宽"]],
+    ["divide","/dɪˈvaɪd/","v. 除；分开","➗",["divide twelve by three","十二除以三"],["divide the class into groups","把全班分成小组"]]
   ]
 }

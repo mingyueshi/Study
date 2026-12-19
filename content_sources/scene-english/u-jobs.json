@@ -28,5 +28,13 @@
     ["qualification","/ˌkwɒlɪfɪˈkeɪʃən/","n. 资格；资历","📜",["a teaching qualification","教师资格"],["gain professional qualifications","取得专业资格"]],
     ["salary","/ˈsæləri/","n. 薪水","💰",["a starting salary","起薪"],["earn a monthly salary","每月领工资"]],
     ["profession","/prəˈfeʃən/","n. 职业；行业","🧑‍⚕️",["enter the teaching profession","从事教育工作"],["a doctor by profession","职业是医生"]]
+  ],
+  "college": [
+    ["entrepreneur","/ˌɒntrəprəˈnɜː/","n. 企业家；创业者","💼",["a young entrepreneur with a new app","一位开发了新应用的年轻创业者"],["become an entrepreneur after college","大学毕业后创业"]],
+    ["freelancer","/ˈfriːlɑːnsə/","n. 自由职业者","💻",["work as a freelancer from home","在家做自由职业者"],["a freelancer who designs websites","一位设计网站的自由职业者"]],
+    ["architect","/ˈɑːkɪtekt/","n. 建筑师","🏛️",["the architect who designed the bridge","设计这座桥的建筑师"],["train as an architect","接受建筑师培训"]],
+    ["accountant","/əˈkaʊntənt/","n. 会计；会计师","🧮",["an accountant checks the figures","会计核对数字"],["hire an accountant for the shop","为商店雇一名会计"]],
+    ["psychologist","/saɪˈkɒlədʒɪst/","n. 心理学家；心理医生","🧠",["a psychologist who studies memory","研究记忆的心理学家"],["a school psychologist helps with worries","学校心理老师帮助疏解烦恼"]],
+    ["recruit","/rɪˈkruːt/","v. 招募；招聘","📢",["recruit volunteers for the fair","为义卖会招募志愿者"],["recruit new members for the club","为社团招新成员"]]
   ]
 }

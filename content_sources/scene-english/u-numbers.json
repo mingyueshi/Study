@@ -32,5 +32,13 @@
     ["ratio","/ˈreɪʃiəʊ/","n. 比；比率","⚖️",["a ratio of two to one","二比一的比例"],["the ratio of teachers to students","师生比"]],
     ["estimate","/ˈestɪmeɪt/","v. 估算；估计","🤔",["estimate the cost of a trip","估算旅行费用"],["estimate the distance","估计距离"]],
     ["sequence","/ˈsiːkwəns/","n. 数列；顺序","🔢",["a sequence of odd numbers","一个由奇数组成的数列"],["find the next term in the sequence","找出数列的下一项"]]
+  ],
+  "college": [
+    ["billion","/ˈbɪljən/","n. 十亿","🔢",["a population of over a billion","超过十亿的人口"],["billions of stars","数十亿颗星星"]],
+    ["dozen","/ˈdʌzən/","n. 一打；十二个","🥚",["buy a dozen eggs","买一打鸡蛋"],["dozens of balloons at the party","聚会上的几十个气球"]],
+    ["digit","/ˈdɪdʒɪt/","n. 数字（0 到 9）；数位","🔢",["the number 345 has three digits","345 是一个三位数"],["write each digit clearly","把每个数字写清楚"]],
+    ["decimal","/ˈdesɪməl/","n. 小数；十进制","🔢",["round the decimal to two places","把小数保留两位"],["the decimal point","小数点"]],
+    ["odd","/ɒd/","adj. 奇数的；奇怪的","🔢",["seven is an odd number","七是奇数"],["an odd number of chairs around the table","桌子周围单数把椅子"]],
+    ["probability","/ˌprɒbəˈbɪləti/","n. 概率；可能性","🎲",["the probability of rolling a six","掷出六点的概率"],["a high probability of rain","下雨的可能性很大"]]
   ]
 }

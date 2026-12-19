@@ -147,9 +147,70 @@
   .words-shell .word-pairs { grid-template-columns: minmax(0, 1fr); gap: 7px; }
 }
 @media (max-width: 610px) {
-  #words-stages:not([hidden]) { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  #words-stages button { padding: 6px 3px; font-size: 16px; }
+  /* 五个学段排成三加二，末行两个撑满；「练搭配」单独一行。 */
+  #words-stages:not([hidden]) { gap: 6px; }
+  #words-stages [data-stage] { flex: 1 1 28%; padding: 6px 3px; font-size: 16px; }
   #words-stages button span { display: block; margin: 0; font-size: 14px; }
-  #words-stages #words-practice { grid-column: 1 / -1; width: 100%; }
+  #words-stages #words-practice { flex: 1 1 100%; margin-left: 0; }
 }
 @media print { #words-stages:not([hidden]) { display: none; } }
+
+/* 对应词：词卡上的对应行沿用「联」的芯片，标签换暖色并带方向箭头。 */
+.words-shell .counterpart .seclabel { color: #754214; background: #fff1cf; }
+.words-shell .counterpart .rels { align-items: center; }
+.words-shell .cp-arrow { flex-shrink: 0; color: var(--green); font-size: 20px; font-weight: 800; }
+.words-shell .cp-more { min-height: 44px; margin-left: auto; padding: 6px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--green); font-size: 16px; font-weight: 650; white-space: nowrap; }
+.words-shell .cp-more:hover, .words-shell .cp-go:hover { background: var(--w-soft); }
+
+/* 对照页和分块页：左右两词并排，点读整块；场景里有的词可回到词卡。没有可连读的词卡，收起跟读工具条。 */
+.words-shell.panel-view #english-reading-bar { display: none; }
+.words-shell .cp-rule { margin: 0 0 16px; padding: 10px 14px; border-left: 4px solid #dda644; border-radius: 0 12px 12px 0; background: #fff8e8; color: #655638; font-size: 17px; line-height: 1.7; }
+.words-shell .cp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 14px; }
+.words-shell .cp-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; min-width: 0; padding: 12px; border: 1px solid var(--w-line); border-radius: 18px; background: var(--white); }
+.words-shell .cp-pair .cp-arrow { font-size: 24px; }
+.words-shell .cp-side { min-width: 0; }
+.words-shell .cp-say { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #d9e1cf; border-radius: 12px; background: #f9fbf5; color: var(--ink); text-align: left; overflow-wrap: anywhere; }
+.words-shell .cp-say:hover { border-color: #a8c28c; background: #eff5e5; }
+.words-shell .cp-word { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.words-shell .cp-emoji { font-size: 26px; line-height: 1.1; }
+.words-shell .cp-say b { font-size: 22px; font-weight: 800; }
+.words-shell .cp-tag { padding: 1px 7px; border-radius: 999px; background: #fff1cf; color: #754214; font-size: 15px; font-style: normal; font-weight: 750; }
+.words-shell .cp-say i { font-style: normal; }
+.words-shell .cp-ipa { color: #57517d; font-size: 16px; font-weight: 650; }
+.words-shell .cp-zh { color: #33404d; font-size: 16px; }
+.words-shell .cp-go { display: block; margin: 4px 0 0 auto; min-height: 36px; padding: 4px 8px; border: 0; border-radius: 8px; background: transparent; color: var(--green); font-size: 15px; font-weight: 650; }
+.words-shell .cp-pair .cp-note { grid-column: 1 / -1; margin: 0; color: #655638; font-size: 15px; line-height: 1.5; }
+.words-shell .cp-hit + .search-head, .words-shell .cp-hit + .wgrid { margin-top: 18px; }
+.words-shell .cp-open { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin-bottom: 10px; padding: 8px 14px; border: 1px solid #e9c988; border-radius: 12px; background: #fff1cf; color: #754214; font-size: 17px; font-weight: 750; text-align: left; }
+.words-shell .cp-open span { margin-left: auto; font-size: 16px; font-weight: 650; }
+@media (max-width: 480px) {
+  .words-shell .cp-pair { gap: 6px; padding: 10px 8px; }
+  .words-shell .cp-say { padding: 8px; }
+  .words-shell .cp-say b { font-size: 19px; }
+  .words-shell .cp-emoji { font-size: 22px; }
+  .words-shell .cp-ipa, .words-shell .cp-zh { font-size: 15px; }
+  .words-shell .cp-more { padding-inline: 6px; }
+}
+
+/* 时间分块页：每节先列词再列表达；早中晚逐词对应，沿用对照页的成对排法。 */
+.words-shell .tb-section + .tb-section { margin-top: 22px; }
+.words-shell .tb-section h2 { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border-radius: 8px; background: #edf3e5; color: var(--green); font-size: 17px; font-weight: 750; }
+.words-shell .tb-words { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.words-shell .tb-phrases { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 10px; margin-top: 10px; }
+.words-shell .tb-section h2 + .tb-phrases, .words-shell .cp-hit .tb-phrases { margin-top: 0; }
+.words-shell .cp-hit .tb-words + .tb-phrases { margin-top: 10px; }
+.words-shell .tb-phrase { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 48px; padding: 10px 12px; border: 1px solid #c9e0d5; border-radius: 12px; background: #f1f8f4; text-align: left; overflow-wrap: anywhere; }
+.words-shell .tb-phrase:hover { border-color: var(--subject-ink); }
+.words-shell .tb-phrase b { font-size: 19px; font-weight: 800; color: #23553f; }
+.words-shell .tb-phrase i { font-style: normal; font-size: 16px; color: #496057; }
+.words-shell .cp-side .tb-phrase { width: 100%; }
+.words-shell .tb-related { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 24px; padding-top: 16px; border-top: 1px dashed var(--w-line); }
+.words-shell .tb-related-label { color: var(--muted); font-size: 16px; }
+.words-shell .tb-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--w-line); border-radius: 10px; background: var(--white); color: var(--ink); font-size: 16px; font-weight: 650; }
+.words-shell .tb-link:hover { border-color: #a8c28c; background: var(--w-soft); }
+.words-shell .tb-count { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) {
+  .words-shell .tb-words { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .words-shell .tb-phrase { padding: 8px 10px; }
+  .words-shell .tb-phrase b { font-size: 17px; }
+}
