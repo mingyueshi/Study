@@ -180,6 +180,8 @@
         `<button class="tb-link" type="button" data-unit="${unit.id}"><span class="chip-emoji" aria-hidden="true">${escapeHtml(unit.emoji)}</span>${escapeHtml(unit.zh)}<span class="tb-count">${unit.learned}/${unit.total}</span></button>`),
       ...block.counterparts.map((id) => GROUPS.get(id)).filter(Boolean).map((group) =>
         `<button class="tb-link" type="button" data-open-counterpart="${escapeHtml(group.id)}"><span class="chip-emoji" aria-hidden="true">${escapeHtml(group.emoji)}</span>${escapeHtml(group.zh)}<span class="tb-count">${group.pairs.length} 组</span></button>`),
+      // 时间分块的专题讲解链接沿用「相关」的外观。
+      ...(block.topic_link ? [`<a class="tb-link" href="${escapeHtml(block.topic_link.url)}">${escapeHtml(block.topic_link.label)} →</a>`] : []),
     ];
     return `<div class="unit-head"><span class="unit-emoji" aria-hidden="true">${escapeHtml(block.emoji)}</span><h1>${escapeHtml(block.zh)}</h1>` +
       `<p class="unit-progress">${[words && `${words} 词`, phrases && `${phrases} 条表达`].filter(Boolean).join(' · ')}</p></div>` +

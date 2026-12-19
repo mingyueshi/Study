@@ -48,6 +48,19 @@ class TopicLinkTests(SimpleTestCase):
             {'url': '/english-go/?route=purpose', 'label': 'go 出门指南'}, None,
         ])
 
+    def test_time_blocks_link_to_the_time_section_of_the_preposition_topic(self):
+        state = {'words': [], 'blocks': [
+            {'blocks': [{'id': 'time-week'}, {'id': 'time-day-parts'}]},
+            {'blocks': [{'id': 'time-hour-minute-second'}]},
+        ]}
+        add_topic_links(state)
+        linked = [block for topic in state['blocks'] for block in topic['blocks'] if 'topic_link' in block]
+        self.assertEqual([block['id'] for block in linked], ['time-week', 'time-day-parts'])
+        self.assertTrue(all(block['topic_link'] == {'url': '/english-prepositions/#time', 'label': 'in、on、at 时空指南'}
+                            for block in linked))
+        # 分块的 topic 字段留给所属主题名，前端搜索靠它。
+        self.assertTrue(all('topic' not in block for topic in state['blocks'] for block in topic['blocks']))
+
 
 class ScenarioImportTests(TestCase):
     """场景导入：46 场景 577 词位全部挂接词典词条，幂等。"""
@@ -279,6 +292,10 @@ class ScenarioPlayTests(TestCase):
         self.assertTrue(all('learned' not in card and 'target_id' not in card for card in extensions))
         # 测试库的词卡没有 go 的说法，不挂专题讲解链接。
         self.assertTrue(all('topic' not in card for card in page.context['state']['words']))
+        # 四个时间分块都挂到 in、on、at 专题的时间一节，时分秒分块不挂。
+        blocks = [block for topic in page.context['state']['blocks'] for block in topic['blocks']]
+        self.assertEqual(sorted(block['id'] for block in blocks if 'topic_link' in block),
+                         ['time-day-parts', 'time-expressions', 'time-week', 'time-year-month-day'])
         self.assertContains(page, 'data-sidebar-side="right"')
         self.assertContains(page, 'id="english-sidebar-toggle"')
         self.assertContains(page, 'data-tts-sequence="#words-cards"')

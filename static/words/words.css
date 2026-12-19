@@ -210,6 +210,7 @@
 .words-shell .tb-related-label { color: var(--muted); font-size: 16px; }
 .words-shell .tb-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--w-line); border-radius: 10px; background: var(--white); color: var(--ink); font-size: 16px; font-weight: 650; }
 .words-shell .tb-link:hover { border-color: #a8c28c; background: var(--w-soft); }
+.words-shell a.tb-link { text-decoration: none; }
 .words-shell .tb-count { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
 @media (max-width: 480px) {
   .words-shell .tb-words { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }

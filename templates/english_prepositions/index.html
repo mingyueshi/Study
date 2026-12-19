@@ -1,0 +1,268 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}in、on、at 时空指南 · 乐学堂{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'english_prepositions/prepositions.css' %}?v=1">
+<script src="{% static 'speech.js' %}" defer></script>
+<script src="{% static 'english_prepositions/prepositions.js' %}?v=1" defer></script>
+<div class="prep" data-prep>
+  {% include 'grammar/_topic_hero.html' with title='in、on、at 时空指南' intro='都在说「在……」。看后面跟的是一个点、一个面，还是一大片，再选 in、on 还是 at。时间和地点都是这样。' only %}
+  <div class="prep-workspace" data-sidebar-layout=".prep-sidebar" data-sidebar-width="258px" data-sidebar-breakpoint="900" data-sidebar-label="本页目录">
+    <div class="prep-reading">
+      <noscript><p>启用 JavaScript 后可以让猫走动、听例句读音，并在选一选里即时核对。</p></noscript>
+      <p class="prep-hint">点英语句子可以听读音。</p>
+
+      <section class="prep-section" id="observe" aria-labelledby="observe-title">
+        <h2 id="observe-title">{{ observe.title }}</h2>
+        <p class="prep-prompt">{{ observe.prompt }}</p>
+        {# 猫夹在盒子的后壁和前壁之间：进盒子时下半身被前壁挡住。宽屏时三句话排在场景右侧。#}
+        <div class="prep-observe">
+        <svg class="prep-scene" viewBox="0 0 480 216" role="img" aria-labelledby="prep-scene-label" data-prep-scene>
+          <title id="prep-scene-label">{{ observe.examples.0.zh }}</title>
+          <path class="ps-floor" d="M14 204H466"/>
+          <rect class="ps-door-frame" x="366" y="32" width="88" height="172" rx="5"/>
+          <rect class="ps-door" x="374" y="40" width="72" height="164"/>
+          <circle class="ps-knob" cx="438" cy="128" r="4.5"/>
+          <path class="ps-box-back" d="M60 130 140 130 154 118 74 118Z"/>
+          <path class="ps-box-flap" d="M60 130 74 118 60 96 46 110Z"/>
+          <path class="ps-box-flap" d="M140 130 154 118 168 96 154 110Z"/>
+          <g class="ps-cat" data-prep-cat>
+            <path class="ps-cat-tail" d="M16 -9C29 -7 35 -13 34 -24"/>
+            <path class="ps-cat-tail-fill" d="M16 -9C29 -7 35 -13 34 -24"/>
+            <ellipse class="ps-cat-body" cx="0" cy="-17" rx="19" ry="16"/>
+            <path class="ps-cat-stripe" d="M7 -29Q12 -25 9 -20M13 -26Q17 -22 15 -18"/>
+            <ellipse class="ps-cat-paw" cx="-8" cy="-3.5" rx="7" ry="3.6"/>
+            <ellipse class="ps-cat-paw" cx="8" cy="-3.5" rx="7" ry="3.6"/>
+            <path class="ps-cat-ear" d="M-14 -53-11 -69-2 -57Z"/>
+            <path class="ps-cat-ear" d="M14 -53 11 -69 2 -57Z"/>
+            <circle class="ps-cat-head" cx="0" cy="-44" r="16"/>
+            <path class="ps-cat-ear-inner" d="M-11.5 -55.5-10.3 -64.5-4.6 -57.6Z"/>
+            <path class="ps-cat-ear-inner" d="M11.5 -55.5 10.3 -64.5 4.6 -57.6Z"/>
+            <path class="ps-cat-stripe" d="M-6 -58.5v4M0 -60v4.5M6 -58.5v4"/>
+            <circle class="ps-cat-eye" cx="-6" cy="-46" r="2.2"/>
+            <circle class="ps-cat-eye" cx="6" cy="-46" r="2.2"/>
+            <path class="ps-cat-nose" d="M-2.6 -39.5h5.2L0 -36.2Z"/>
+            <path class="ps-cat-line" d="M0 -36.2v1.9m0 0q-3-2.6-5-.8m5 .8q3-2.6 5-.8M-14 -40h-12M-13.5 -36-25 -33.5M14 -40h12M13.5 -36 25 -33.5"/>
+          </g>
+          <path class="ps-box-front" d="M60 130 140 130 148 204 52 204Z"/>
+          <path class="ps-box-tape" d="M100 130 104 204"/>
+          <rect class="ps-table-top" x="192" y="126" width="104" height="12" rx="3"/>
+          <rect class="ps-table-leg" x="204" y="138" width="9" height="66" rx="2"/>
+          <rect class="ps-table-leg" x="275" y="138" width="9" height="66" rx="2"/>
+        </svg>
+        <div class="prep-spots" role="group" aria-label="猫在哪儿" data-prep-spots>
+          {% for example in observe.examples %}
+          <button type="button" class="prep-spot prep-{{ example.word }}" data-prep-spot="{{ example.spot }}" data-prep-say="{{ example.en }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="朗读 {{ example.en }}，猫走到{{ example.zh }}">
+            <span class="prep-spot-head"><b lang="en">{{ example.word }}</b><span>{{ example.gist }}</span></span>
+            <span lang="en" class="prep-spot-en">{{ example.before }}<strong>{{ example.word }}</strong>{{ example.after }}</span>
+            <span class="prep-zh">{{ example.zh }}</span>
+          </button>
+          {% endfor %}
+        </div>
+        </div>
+        <p class="prep-takeaway">{{ observe.takeaway }}</p>
+        <p class="prep-audio-status" data-prep-audio role="status"></p>
+      </section>
+
+      <section class="prep-section" id="place" aria-labelledby="place-title">
+        <h2 id="place-title">{{ place.title }}</h2>
+        <p class="prep-intro">{{ place.intro }}</p>
+        <div class="prep-cards">
+          {% for card in place.cards %}
+          <article class="prep-card prep-{{ card.prep }}" aria-labelledby="place-{{ card.prep }}">
+            <h3 id="place-{{ card.prep }}"><b lang="en">{{ card.prep }}</b><span>{{ card.label }}</span></h3>
+            <p class="prep-rule">{{ card.rule }}</p>
+            <ul class="prep-examples">
+              {% for example in card.examples %}<li>{% include 'english_prepositions/_sentence.html' with example=example %}{% endfor %}
+            </ul>
+            <p class="prep-wrong"><b>常见错误</b><span class="prep-bad"><span aria-hidden="true">✗</span> {{ card.wrong.bad }}</span><span class="prep-good"><span aria-hidden="true">✓</span> {{ card.wrong.good }}</span></p>
+          </article>
+          {% endfor %}
+        </div>
+        <p class="prep-audio-status" data-prep-audio role="status"></p>
+      </section>
+
+      <section class="prep-section" id="time" aria-labelledby="time-title">
+        <h2 id="time-title">{{ time.title }}</h2>
+        <p class="prep-intro">{{ time.intro }}</p>
+        <p class="prep-rhyme">{{ time.rhyme.text }} <a class="prep-more" href="{{ time.rhyme.link.url }}">{{ time.rhyme.link.label }} <span aria-hidden="true">→</span></a></p>
+
+        <h3>{{ time.zoom_title }}</h3>
+        {# 切换按钮只在有脚本时出现；无脚本时四层说法全部列出。#}
+        <div class="prep-levels" role="group" aria-label="从年看到时刻" data-prep-levels hidden>
+          {% for level in time.zoom %}
+          <button type="button" class="prep-{{ level.prep }}" data-prep-level="{{ level.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="prep-level-detail">{{ level.label }}</button>
+          {% endfor %}
+        </div>
+        {# 四层框从外到内是年、月、星期几、时刻；框上的标签可以点选，最后是一面七点的钟。#}
+        <div class="prep-zoom" aria-hidden="true" data-prep-zoom>
+          <div class="prep-frame prep-{{ time.zoom.0.prep }} is-current" data-prep-frame="{{ time.zoom.0.id }}">
+            <span class="prep-frame-head" data-prep-frame-label="{{ time.zoom.0.id }}"><span>{{ time.zoom.0.frame }}</span><b lang="en">{{ time.zoom.0.phrase }}</b></span>
+            <div class="prep-frame prep-{{ time.zoom.1.prep }}" data-prep-frame="{{ time.zoom.1.id }}">
+              <span class="prep-frame-head" data-prep-frame-label="{{ time.zoom.1.id }}"><span>{{ time.zoom.1.frame }}</span><b lang="en">{{ time.zoom.1.phrase }}</b></span>
+              <div class="prep-frame prep-{{ time.zoom.2.prep }}" data-prep-frame="{{ time.zoom.2.id }}">
+                <span class="prep-frame-head" data-prep-frame-label="{{ time.zoom.2.id }}"><span>{{ time.zoom.2.frame }}</span><b lang="en">{{ time.zoom.2.phrase }}</b></span>
+                <div class="prep-frame prep-{{ time.zoom.3.prep }}" data-prep-frame="{{ time.zoom.3.id }}">
+                  <span class="prep-frame-head" data-prep-frame-label="{{ time.zoom.3.id }}"><span>{{ time.zoom.3.frame }}</span><b lang="en">{{ time.zoom.3.phrase }}</b></span>
+                  <svg class="prep-clock" viewBox="0 0 80 80" focusable="false">
+                    <circle class="pc-face" cx="40" cy="40" r="33"/>
+                    <path class="pc-tick" d="M40 12v5M40 63v5M12 40h5M63 40h5M20.2 20.2l3.5 3.5M56.3 56.3l3.5 3.5M20.2 59.8l3.5-3.5M56.3 23.7l3.5-3.5"/>
+                    <path class="pc-hand" d="M40 40V17"/>
+                    <path class="pc-hand pc-hand-hour" d="M40 40 30.5 56.5"/>
+                    <circle class="pc-pin" cx="40" cy="40" r="3"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <ul class="prep-level-detail" id="prep-level-detail" aria-live="polite" data-prep-level-panels>
+          {% for level in time.zoom %}
+          <li class="prep-level prep-{{ level.prep }}" data-prep-level-panel="{{ level.id }}">
+            <button type="button" class="prep-phrase prep-phrase-big" data-prep-say="{{ level.phrase }}" aria-label="朗读 {{ level.phrase }}"><b lang="en">{{ level.phrase }}</b><i>{{ level.zh }}</i></button>
+            <p class="prep-rule">{{ level.rule }}</p>
+          </li>
+          {% endfor %}
+        </ul>
+
+        <h3>{{ time.parts_title }}</h3>
+        <div class="prep-band" role="group" aria-label="一天的五个时段" data-prep-band>
+          {% for part in time.parts %}
+          <button type="button" class="prep-segment prep-{{ part.prep }}" data-prep-say="{{ part.phrase }}" aria-label="朗读 {{ part.phrase }}，{{ part.zh }}">
+            <span class="prep-segment-emoji" aria-hidden="true">{{ part.emoji }}</span>
+            <span class="prep-segment-label">{{ part.label }}</span>
+            <b lang="en">{{ part.phrase }}</b>
+          </button>
+          {% endfor %}
+        </div>
+        <p class="prep-note">{{ time.parts_note }}</p>
+
+        <h3>{{ time.shift_title }}</h3>
+        <div class="prep-table-wrap">
+          <table class="prep-table">
+            <thead><tr><th scope="col">{{ time.shift_columns.0 }}</th><th scope="col"><span class="prep-vh">换成</span></th><th scope="col">{{ time.shift_columns.1 }}</th></tr></thead>
+            <tbody>
+              {% for row in time.shift %}
+              <tr>
+                <td>{% include 'english_prepositions/_phrase.html' with phrase=row.plain %}</td>
+                <td class="prep-shift-arrow" aria-hidden="true">→</td>
+                <td>{% include 'english_prepositions/_phrase.html' with phrase=row.dated %}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="prep-note">{{ time.shift_note }}</p>
+        <p class="prep-audio-status" data-prep-audio role="status"></p>
+
+        <div class="prep-cards">
+          {% for card in time.cards %}
+          <article class="prep-card prep-{{ card.prep }}" aria-labelledby="time-{{ card.prep }}">
+            <h3 id="time-{{ card.prep }}"><b lang="en">{{ card.prep }}</b><span>{{ card.label }}</span></h3>
+            <p class="prep-rule">{{ card.rule }}</p>
+            <ul class="prep-examples">
+              {% for example in card.examples %}<li>{% include 'english_prepositions/_sentence.html' with example=example %}{% endfor %}
+            </ul>
+            <p class="prep-wrong"><b>常见错误</b><span class="prep-bad"><span aria-hidden="true">✗</span> {{ card.wrong.bad }}</span><span class="prep-good"><span aria-hidden="true">✓</span> {{ card.wrong.good }}</span></p>
+          </article>
+          {% endfor %}
+        </div>
+        <p class="prep-audio-status" data-prep-audio role="status"></p>
+      </section>
+
+      <section class="prep-section" id="pairs" aria-labelledby="pairs-title">
+        <h2 id="pairs-title">{{ pairs.title }}</h2>
+        <p class="prep-intro">{{ pairs.intro }}</p>
+        {% for group in pairs.groups %}
+        <h3>{{ group.title }}</h3>
+        <div class="prep-pairs">
+          {% for pair in group.items %}
+          <article class="prep-pair" id="pair-{{ pair.id }}" aria-labelledby="pair-{{ pair.id }}-title">
+            <h4 id="pair-{{ pair.id }}-title">{{ pair.title }}</h4>
+            <div class="prep-pair-sides">
+              {% for side in pair.sides %}
+              <div class="prep-pair-side prep-{{ side.prep }}">
+                {% include 'english_prepositions/_phrase.html' with phrase=side %}
+                {% include 'english_prepositions/_sentence.html' with example=side.sentence %}
+              </div>
+              {% endfor %}
+            </div>
+            <p class="prep-tip">{{ pair.tip }}</p>
+          </article>
+          {% endfor %}
+        </div>
+        {% endfor %}
+        <p class="prep-audio-status" data-prep-audio role="status"></p>
+      </section>
+
+      <section class="prep-section" id="quiz" aria-labelledby="quiz-title" data-prep-quiz>
+        <h2 id="quiz-title">{{ quiz.title }}</h2>
+        <p class="prep-intro">{{ quiz.intro }}</p>
+        <div class="prep-quiz-tools">
+          <p class="prep-progress" data-prep-progress hidden>已答对 <b>0</b>／{{ quiz.questions|length }}</p>
+          <button type="button" class="prep-tool" data-prep-reset hidden>重新做一遍</button>
+        </div>
+        <ol class="prep-quiz">
+          {% for question in quiz.questions %}
+          <li class="prep-question" data-prep-question data-answer="{{ question.answer }}">
+            <p class="prep-question-en" lang="en">{{ question.blank.0 }}<span class="prep-blank" data-prep-blank><span class="prep-vh">空位</span><span aria-hidden="true">___</span></span>{{ question.blank.1 }}</p>
+            <p class="prep-question-clue">{{ question.clue }}</p>
+            <div class="prep-options" role="group" aria-label="选一个介词">
+              {% for option in question.options %}
+              <button type="button" data-prep-option="{{ option }}" aria-pressed="false" lang="en">{{ option }}</button>
+              {% endfor %}
+            </div>
+            <p class="prep-feedback" data-prep-feedback role="status"></p>
+            <div class="prep-answer" data-prep-answer hidden>
+              <p><strong lang="en">{{ question.sentence }}</strong></p>
+              <p>{{ question.why }}</p>
+              <div class="prep-answer-actions">
+                <button type="button" class="prep-tool" data-prep-say="{{ question.sentence }}">听完整句</button>
+                <button type="button" class="prep-tool" data-prep-retry>再练一次</button>
+              </div>
+            </div>
+            <noscript><p class="prep-answer"><strong>答案</strong> <span lang="en">{{ question.answer }}</span>。{{ question.why }}</p></noscript>
+          </li>
+          {% endfor %}
+        </ol>
+        <p class="prep-audio-status" data-prep-audio role="status"></p>
+      </section>
+
+      <section class="prep-section" id="notes" aria-labelledby="notes-title">
+        <h2 id="notes-title">几句提醒</h2>
+        <ul class="prep-notes">
+          {% for note in notes %}
+          <li>
+            <h3>{{ note.title }}</h3>
+            <p>{{ note.text }}{% if note.link %} <a class="prep-more" href="{{ note.link.url }}">{{ note.link.label }} <span aria-hidden="true">→</span></a>{% endif %}</p>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <details class="prep-references">
+        <summary>参考资料（需联网）</summary>
+        <ul>{% for source in sources %}<li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.label }} <span aria-hidden="true">↗</span></a></li>{% endfor %}</ul>
+      </details>
+    </div>
+
+    <aside class="prep-sidebar">
+      <nav aria-label="本页目录">
+        <h2>本页目录</h2>
+        <a href="#observe">{{ observe.title }}</a>
+        <a href="#place">{{ place.title }}</a>
+        <a href="#time">{{ time.title }}</a>
+        <a href="#pairs">{{ pairs.title }}</a>
+        <a href="#quiz">{{ quiz.title }}</a>
+        <a href="#notes">几句提醒</a>
+      </nav>
+      {% if links %}
+      <nav aria-label="相关学习">
+        <h2>相关学习</h2>
+        {% for link in links %}<a href="{{ link.url }}">{{ link.label }} <span aria-hidden="true">→</span></a>{% endfor %}
+      </nav>
+      {% endif %}
+    </aside>
+  </div>
+</div>
+{% endblock %}

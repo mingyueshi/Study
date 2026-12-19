@@ -30,6 +30,9 @@ TOPIC_LINKS = {
     'go to bed': ('english-go', 'purpose'),
 }
 
+# 时间分块只给一句提示，选词的讲解放在专题页的时间一节。按分块 ID 挂链接。
+BLOCK_TOPIC_LINKS = frozenset({'time-year-month-day', 'time-week', 'time-day-parts', 'time-expressions'})
+
 
 def add_topic_links(state):
     urls = {target: reverse(target[0], query={'route': target[1]}) for target in set(TOPIC_LINKS.values())}
@@ -37,6 +40,12 @@ def add_topic_links(state):
         target = TOPIC_LINKS.get(word['en'].lower())
         if target:
             word['topic'] = {'url': urls[target], 'label': 'go 出门指南'}
+    url = reverse('english-prepositions') + '#time'
+    for topic in state.get('blocks', []):
+        for block in topic['blocks']:
+            # 分块的 topic 字段留给所属主题名（搜索用），讲解链接另起名字。
+            if block['id'] in BLOCK_TOPIC_LINKS:
+                block['topic_link'] = {'url': url, 'label': 'in、on、at 时空指南'}
 
 
 def textbook_entries():

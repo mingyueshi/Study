@@ -177,6 +177,8 @@ None。只读边界由测试兜底：GET 不得产生会话。
 
 语法总览下的各个英语专题各自读取 `content_sources/english-<专题>.json`，沿用同一只读边界。go 出门指南（2026-12-19，`/english-go/`）讲 go、go to、go to the 一系列：`grammar/go.py` 校验并拼好例句，页面只讲解和点读，`?demo=` 与 `?route=` 是深链接，不产生学习记录。入口在学习广场英语分类、语法总览、冠词章页和场景单词的 go to school、go to bed 词卡，后者由 `words/directory.py` 的 `TOPIC_LINKS` 按拼写挂链接。
 
+in、on、at 时空指南（2026-12-19，`/english-prepositions/`）讲介词 in、on、at 的地点和时间两套用法：`grammar/prepositions.py` 校验内容源，页面有场景演示、嵌套图、时段色带、易混对照和十道页面内即时反馈的选一选，都不写记录，各节用锚点深链接。入口在学习广场英语分类、语法总览、语法初认识章页、英语口诀的「易混词与搭配」组和场景单词的四个时间分块，后者由 `words/directory.py` 的 `BLOCK_TOPIC_LINKS` 挂 `topic_link`（分块的 `topic` 字段留给所属主题名，前端搜索在用）。
+
 ## 不规则复数（2026-11-07）
 
 独立 `plurals` 应用承接语法专题里装不下的不规则复数词族：70 对词手工整理

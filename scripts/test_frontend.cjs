@@ -1173,6 +1173,21 @@ test('go phrase cards link to the topic that explains them', () => {
   assert.equal(html.match(/class="cp-more"/g)?.length, 1);
 });
 
+test('time blocks link to the topic that explains in, on and at', () => {
+  const topicLink = {url: '/english-prepositions/#time', label: 'in、on、at 时空指南'};
+  const blocks = [{id: 'time', zh: '时间', blocks: [
+    {id: 'time-week', zh: '星期', emoji: '📅', note: '「在星期几」用 on。', topic_link: topicLink, scenes: [], counterparts: [],
+      sections: [{label: '一周七天', words: [], phrases: []}]},
+    {id: 'time-clock', zh: '时分秒', emoji: '⏰', note: '先说几点。', scenes: [], counterparts: [],
+      sections: [{label: '单位', words: [], phrases: []}]},
+  ]}];
+  const page = wordsPage(undefined, [], '?block=time-week', [], blocks);
+  assert.match(page.get('words-cards').innerHTML,
+    /<div class="tb-related"><span class="tb-related-label">相关<\/span><a class="tb-link" href="\/english-prepositions\/#time">in、on、at 时空指南 →<\/a><\/div>/);
+  page.selectBlock('time-clock');
+  assert.doesNotMatch(page.get('words-cards').innerHTML, /class="tb-link"/, '没有相关内容的分块不出「相关」一栏');
+});
+
 test('learning links focus the exact scenario target when two cards share a spelling', () => {
   const other = {id: '2', target_id: 'target-b', en: 'apple', zh: '苹果公司', ipa: '', scenario: '2'};
   const page = wordsPage(undefined, [other], '?target=target-b');

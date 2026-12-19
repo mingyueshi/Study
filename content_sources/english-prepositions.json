@@ -1,0 +1,226 @@
+{
+  "sources": {
+    "in": {"label": "牛津高阶词典 · in（介词）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/in_1"},
+    "on": {"label": "牛津高阶词典 · on（介词）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/on_1"},
+    "at": {"label": "牛津高阶词典 · at（介词）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/at_1"},
+    "time": {"label": "British Council · 时间介词 at、in 和 on", "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2-grammar/prepositions-of-time-at-in-on"},
+    "place": {"label": "British Council · 地点介词 in、on 和 at", "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/prepositions-place"},
+    "tree": {"label": "牛津高阶词典 · tree（名词，搭配列出 in a/the tree、on a/the tree）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/tree_1"},
+    "idioms": {"label": "牛津高阶词典 · time（on time、in time）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/time_1"},
+    "end": {"label": "牛津高阶词典 · end（in the end、at the end of）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/end_1"}
+  },
+  "observe": {
+    "title": "先看三句话",
+    "prompt": "三句都在说猫在哪儿。点一句话，看猫走到哪里，再听听怎么读。",
+    "takeaway": "猫在盒子里面用 in，贴着桌面用 on，在门口这个点用 at。说时间也是这三样。",
+    "examples": [
+      {"spot": "box", "before": "The cat is ", "word": "in", "after": " the box.", "zh": "猫在盒子里。", "gist": "在里面"},
+      {"spot": "table", "before": "The cat is ", "word": "on", "after": " the table.", "zh": "猫在桌子上。", "gist": "贴着表面"},
+      {"spot": "door", "before": "The cat is ", "word": "at", "after": " the door.", "zh": "猫在门口。", "gist": "对着一个点"}
+    ]
+  },
+  "place": {
+    "title": "说地点：东西在哪儿",
+    "intro": "看东西和那个地方是什么关系：在里面，贴着表面，还是对着一个点。",
+    "cards": [
+      {
+        "prep": "in", "label": "在……里面",
+        "rule": "盒子、房间、城市、国家，都是一个范围。东西落在范围里面，就用 in。",
+        "examples": [
+          {"before": "The pens are ", "word": "in", "after": " the pencil box.", "zh": "钢笔在铅笔盒里。"},
+          {"before": "We read books ", "word": "in", "after": " the library.", "zh": "我们在图书馆看书。"},
+          {"before": "My uncle lives ", "word": "in", "after": " Shanghai.", "zh": "我叔叔住在上海。"}
+        ],
+        "wrong": {"bad": "The book is on the bag.（想说在书包里时）", "good": "in the bag"}
+      },
+      {
+        "prep": "on", "label": "贴着……的表面",
+        "rule": "桌面、墙面、地面都是一个面。东西贴在面上，就用 on。",
+        "examples": [
+          {"before": "The cups are ", "word": "on", "after": " the table.", "zh": "杯子在桌子上。"},
+          {"before": "There is a picture ", "word": "on", "after": " the wall.", "zh": "墙上有一幅画。"},
+          {"before": "Don't sit ", "word": "on", "after": " the floor.", "zh": "别坐在地上。"}
+        ],
+        "wrong": {"bad": "The cup is in the table.（想说在桌上时）", "good": "on the table"}
+      },
+      {
+        "prep": "at", "label": "对着一个点",
+        "rule": "门口、车站、红绿灯，都当成地图上的一个点。博物馆、超市、医院这样的大地方，只说在那个地点、做那里的事时，也用 at。",
+        "examples": [
+          {"before": "I'll wait for you ", "word": "at", "after": " the school gate.", "zh": "我在校门口等你。"},
+          {"before": "Mum is ", "word": "at", "after": " the supermarket.", "zh": "妈妈在超市。"},
+          {"before": "Turn right ", "word": "at", "after": " the hospital.", "zh": "在医院那里右转。"}
+        ],
+        "wrong": {"bad": "in the bus stop（想说在车站时）", "good": "at the bus stop"}
+      }
+    ]
+  },
+  "time": {
+    "title": "说时间：事情在什么时候",
+    "intro": "还是这三样：一大段时间像一片范围，用 in；某一天像落在一条线上，用 on；某个时刻是一个点，用 at。",
+    "rhyme": {
+      "text": "几点找 at，哪天找 on。月、年、季节，常用 in。",
+      "link": {"route": "english-mnemonics", "anchor": "time-prepositions", "label": "看口诀里的这条"}
+    },
+    "zoom_title": "从一年一路看到某一刻",
+    "zoom": [
+      {"id": "year", "label": "年", "frame": "2026 年", "phrase": "in 2026", "zh": "在 2026 年", "rule": "一年是一大段时间，用 in。"},
+      {"id": "month", "label": "月", "frame": "五月", "phrase": "in May", "zh": "在五月", "rule": "月也是一大段时间，还是用 in。"},
+      {"id": "day", "label": "星期几", "frame": "星期一", "phrase": "on Monday", "zh": "在星期一", "rule": "具体到某一天，换成 on。"},
+      {"id": "clock", "label": "时刻", "frame": "7:00", "phrase": "at seven", "zh": "在七点", "rule": "具体到几点，是一个点，用 at。"}
+    ],
+    "parts_title": "一天的五个时段",
+    "parts": [
+      {"id": "morning", "label": "早上", "emoji": "🌅", "phrase": "in the morning", "zh": "在早上"},
+      {"id": "noon", "label": "中午", "emoji": "☀️", "phrase": "at noon", "zh": "在中午"},
+      {"id": "afternoon", "label": "下午", "emoji": "⛅", "phrase": "in the afternoon", "zh": "在下午"},
+      {"id": "evening", "label": "晚上", "emoji": "🌆", "phrase": "in the evening", "zh": "在晚上"},
+      {"id": "night", "label": "夜里", "emoji": "🌙", "phrase": "at night", "zh": "在夜里"}
+    ],
+    "parts_note": "早、下午、晚上是一大段时间，用 in；中午、夜里习惯说成一个点，用 at。午夜说 at midnight。",
+    "shift_title": "点明了哪一天，in 换成 on",
+    "shift_columns": ["只说时段", "点明哪一天"],
+    "shift": [
+      {"plain": {"en": "in the morning", "zh": "在早上"}, "dated": {"en": "on Sunday morning", "zh": "在星期天早上"}},
+      {"plain": {"en": "in the afternoon", "zh": "在下午"}, "dated": {"en": "on Saturday afternoon", "zh": "在星期六下午"}},
+      {"plain": {"en": "in the evening", "zh": "在晚上"}, "dated": {"en": "on Friday evening", "zh": "在星期五晚上"}},
+      {"plain": {"en": "at night", "zh": "在夜里"}, "dated": {"en": "on Saturday night", "zh": "在星期六夜里"}}
+    ],
+    "shift_note": "时段前面加上了星期几或日期，整件事就落在具体的一天，用 on。",
+    "cards": [
+      {
+        "prep": "in", "label": "一大段时间",
+        "rule": "年、月、季节，以及早上、下午、晚上这样的时段，前面用 in。",
+        "examples": [
+          {"before": "I was born ", "word": "in", "after": " 2016.", "zh": "我出生在 2016 年。"},
+          {"before": "My birthday is ", "word": "in", "after": " May.", "zh": "我的生日在五月。"},
+          {"before": "We often swim ", "word": "in", "after": " summer.", "zh": "我们夏天常游泳。"}
+        ],
+        "wrong": {"bad": "at the morning（想说在早上时）", "good": "in the morning"}
+      },
+      {
+        "prep": "on", "label": "具体某一天",
+        "rule": "星期几、几月几日，或者某一天的早上、下午、晚上，前面用 on。",
+        "examples": [
+          {"before": "We have maths ", "word": "on", "after": " Tuesday.", "zh": "我们星期二有数学课。"},
+          {"before": "The school trip is ", "word": "on", "after": " May 1st.", "zh": "春游在五月一日。"},
+          {"before": "I get up late ", "word": "on", "after": " Sunday morning.", "zh": "星期天早上我起得晚。"}
+        ],
+        "wrong": {"bad": "in Monday、in Sunday morning", "good": "on Monday、on Sunday morning"}
+      },
+      {
+        "prep": "at", "label": "一个时刻",
+        "rule": "几点几分是一个点，前面用 at；noon 和 night 前面也习惯用 at。",
+        "examples": [
+          {"before": "I get up ", "word": "at", "after": " six thirty.", "zh": "我六点半起床。"},
+          {"before": "Let's meet ", "word": "at", "after": " noon.", "zh": "我们中午见吧。"},
+          {"before": "We can see the stars ", "word": "at", "after": " night.", "zh": "夜里我们能看见星星。"}
+        ],
+        "wrong": {"bad": "in seven o'clock、in night", "good": "at seven o'clock、at night"}
+      }
+    ]
+  },
+  "pairs": {
+    "title": "容易混的几对",
+    "intro": "中文意思差不多，英文里却是两回事。看清差在哪里，再选前面的词。",
+    "groups": [
+      {
+        "title": "地点",
+        "items": [
+          {
+            "id": "tree", "title": "树上：in the tree 还是 on the tree？",
+            "a": {"en": "in the tree", "zh": "鸟、风筝落在树里", "sentence": {"before": "Look! A bird is ", "word": "in", "after": " the tree.", "zh": "看！树上有一只鸟。"}},
+            "b": {"en": "on the tree", "zh": "苹果、叶子长在树上", "sentence": {"before": "The apples ", "word": "on", "after": " the tree are red.", "zh": "树上的苹果红了。"}},
+            "tip": "外来的东西待在树枝间，用 in；树上长出来的，用 on。"
+          },
+          {
+            "id": "wall", "title": "墙上：in the wall 还是 on the wall？",
+            "a": {"en": "in the wall", "zh": "窗、门嵌在墙里", "sentence": {"before": "There is a window ", "word": "in", "after": " the wall.", "zh": "墙上有一扇窗。"}},
+            "b": {"en": "on the wall", "zh": "画、黑板贴在墙面", "sentence": {"before": "Our photos are ", "word": "on", "after": " the wall.", "zh": "我们的照片挂在墙上。"}},
+            "tip": "嵌在墙里、成了墙的一部分，用 in；贴在墙面上的，用 on。"
+          },
+          {
+            "id": "arrive", "title": "arrive in 还是 arrive at？",
+            "a": {"en": "arrive in", "zh": "到大地方", "sentence": {"before": "We arrived ", "word": "in", "after": " Beijing yesterday.", "zh": "我们昨天到了北京。"}},
+            "b": {"en": "arrive at", "zh": "到小地方", "sentence": {"before": "We arrived ", "word": "at", "after": " the station early.", "zh": "我们很早就到了车站。"}},
+            "tip": "城市、国家这样的大地方用 in；车站、机场、学校这样的具体地点用 at。"
+          },
+          {
+            "id": "places", "title": "in the museum 还是 at the museum？",
+            "a": {"en": "in the museum", "zh": "人在博物馆里面", "sentence": {"before": "We spent an hour ", "word": "in", "after": " the museum.", "zh": "我们在博物馆里待了一个小时。"}},
+            "b": {"en": "at the museum", "zh": "把博物馆当成一个地点", "sentence": {"before": "Go straight and turn left ", "word": "at", "after": " the museum.", "zh": "直走，到博物馆向左转。"}},
+            "tip": "博物馆、超市、医院、商店、体育场这些地方两个都能用：想说人在里面，用 in；想说在那个地点、做那里的事，或者指路时把它当成路上的一个点，用 at。in the supermarket、at the hospital 同样都对。医院还有个英式说法 in hospital，指住院，不加 the。"
+          }
+        ]
+      },
+      {
+        "title": "时间",
+        "items": [
+          {
+            "id": "morning", "title": "in the morning 还是 on Sunday morning？",
+            "a": {"en": "in the morning", "zh": "只说早上", "sentence": {"before": "I read English ", "word": "in", "after": " the morning.", "zh": "我早上读英语。"}},
+            "b": {"en": "on Sunday morning", "zh": "点明了星期天早上", "sentence": {"before": "I play football ", "word": "on", "after": " Sunday morning.", "zh": "我星期天早上踢足球。"}},
+            "tip": "只说时段，用 in；前面加了星期几或日期，就用 on。"
+          },
+          {
+            "id": "evening-night", "title": "in the evening 还是 at night？",
+            "a": {"en": "in the evening", "zh": "傍晚到睡觉前的晚上", "sentence": {"before": "We take a walk ", "word": "in", "after": " the evening.", "zh": "我们晚上散步。"}},
+            "b": {"en": "at night", "zh": "夜里，天黑着的时候", "sentence": {"before": "Bats come out ", "word": "at", "after": " night.", "zh": "蝙蝠夜里出来。"}},
+            "tip": "中文都说「晚上」。天刚黑那阵子是 evening，用 in；深夜和天黑着的整段是 night，用 at。"
+          },
+          {
+            "id": "weekend", "title": "at the weekend 还是 on the weekend？",
+            "a": {"en": "at the weekend", "zh": "在周末（英式）", "sentence": {"before": "We go to the park ", "word": "at", "after": " the weekend.", "zh": "周末我们去公园。"}},
+            "b": {"en": "on the weekend", "zh": "在周末（美式）", "sentence": {"before": "What do you do ", "word": "on", "after": " the weekend?", "zh": "你周末做什么？"}},
+            "tip": "英式英语多说 at the weekend，美式英语多说 on the weekend。两种都对，只是别写成 in the weekend。"
+          }
+        ]
+      },
+      {
+        "title": "再进一步",
+        "items": [
+          {
+            "id": "on-time", "title": "on time 还是 in time？",
+            "a": {"en": "on time", "zh": "准时，不早也不晚", "sentence": {"before": "The train arrived ", "word": "on", "after": " time.", "zh": "火车准点到达。"}},
+            "b": {"en": "in time", "zh": "来得及，赶得上", "sentence": {"before": "We got there ", "word": "in", "after": " time for dinner.", "zh": "我们及时赶到，没错过晚饭。"}},
+            "tip": "on time 看的是钟点，正好是约定的那个时间；in time 看的是截止，还来得及。"
+          },
+          {
+            "id": "end", "title": "in the end 还是 at the end of？",
+            "a": {"en": "in the end", "zh": "最后，最终", "sentence": {"before": "We took the bus ", "word": "in", "after": " the end.", "zh": "最后我们还是坐了公交车。"}},
+            "b": {"en": "at the end of", "zh": "在……的末尾", "sentence": {"before": "Turn left ", "word": "at", "after": " the end of the street.", "zh": "在街的尽头向左转。"}},
+            "tip": "in the end 说的是最后的结果，后面不接名词；at the end of 说的是某件事、某条路的末尾，后面要接名词。"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": {
+    "title": "选一选：in、on 还是 at？",
+    "intro": "每句只有一个空。选对了会告诉你为什么，选错了可以再试。",
+    "questions": [
+      {"en": "The cat is ___ the box.", "clue": "猫在盒子里。", "options": ["on", "in", "at"], "answer": "in", "why": "在盒子里面，用 in。"},
+      {"en": "There is a lamp ___ the desk.", "clue": "桌上有一盏台灯。", "options": ["in", "on", "at"], "answer": "on", "why": "台灯贴着桌面，用 on。"},
+      {"en": "I'll wait for you ___ the school gate.", "clue": "我在校门口等你。", "options": ["at", "in", "on"], "answer": "at", "why": "校门口是一个点，用 at。"},
+      {"en": "The bird is ___ the tree.", "clue": "鸟在树上。", "options": ["on", "at", "in"], "answer": "in", "why": "鸟是落在树枝间的，用 in。树上长出来的果子才用 on。"},
+      {"en": "I usually get up ___ six.", "clue": "我通常六点起床。", "options": ["in", "at", "on"], "answer": "at", "why": "六点是一个时刻，用 at。"},
+      {"en": "My birthday is ___ April.", "clue": "我的生日在四月。", "options": ["on", "in", "at"], "answer": "in", "why": "四月是一大段时间，用 in。"},
+      {"en": "We have an English class ___ Monday morning.", "clue": "我们星期一早上有英语课。", "options": ["at", "on", "in"], "answer": "on", "why": "点明了星期一的早上，是具体某一天，用 on。"},
+      {"en": "The apples ___ the tree are red.", "clue": "树上的苹果红了。", "options": ["in", "on", "at"], "answer": "on", "why": "苹果是树上长出来的，用 on。"},
+      {"en": "She gets up early ___ the morning.", "clue": "她早上起得早。", "options": ["at", "in", "on"], "answer": "in", "why": "只说早上，没有点明哪一天，用 in。"},
+      {"en": "We can see many stars ___ night.", "clue": "夜里我们能看见很多星星。", "options": ["in", "on", "at"], "answer": "at", "why": "夜里习惯用 at，这是固定说法。"}
+    ]
+  },
+  "notes": [
+    {"id": "activity-places", "title": "at home、at school、at work 是固定说法", "text": "说在家、在上学、在上班，习惯用 at：at home、at school、at work。"},
+    {"id": "more-on", "title": "这几个也用 on", "text": "on the left（在左边）、on the right（在右边）、on the bus（在公交车上）、on TV（在电视上）。"},
+    {"id": "more-in", "title": "这几个也用 in", "text": "in English（用英语）、in the picture（在照片里）、in a car（在小汽车里）。"},
+    {"id": "straight-on", "title": "Go straight on 里的 on", "text": "指路时说 Go straight on.（一直走。）Go straight on to the museum. 里，on 跟着 straight，后面的 to the museum 说明去哪儿，并不是 on 和博物馆搭配。"},
+    {"id": "there-be", "title": "there be 句型里的地点", "text": "说某处有某物，地点前照样选 in、on 或 at：There is a book on the desk.", "link": {"route": "grammar", "chapter": "be-verb", "anchor": "lesson-gr5-3", "label": "看 there be 句型"}}
+  ],
+  "links": [
+    {"route": "english-mnemonics", "anchor": "time-prepositions", "label": "英语口诀：时间前选 at、on 还是 in？"},
+    {"route": "scenario-words", "block": "time-day-parts", "label": "场景单词：时间表达"},
+    {"route": "english-go", "label": "go 出门指南"}
+  ]
+}
