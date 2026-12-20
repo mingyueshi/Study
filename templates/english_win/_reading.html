@@ -1,0 +1,36 @@
+<section class="sp-section" id="reading" aria-labelledby="reading-title">
+  <h2 id="reading-title">玲玲最后赢了吗？</h2>
+  <div class="match-reading" data-sp-unit>
+    <figure>
+      {% include 'english_speaking/_photo.html' with photo=reading.photo %}
+      <figcaption>舞蹈演出实景 <a class="sp-credit" href="#credit-dance">照片来源</a></figcaption>
+    </figure>
+    <article class="sp-win">
+      <header><h3>四下第三单元《最棒的舞者》</h3><a class="sp-more" href="{{ reading.url }}">读原文 →</a></header>
+      <p>上台前，玲玲对 Amy 说</p>
+      {% include 'english_speaking/_sentence.html' with example=reading.speech %}
+      <p>表演结束，主持人宣布</p>
+      <button type="button" class="sp-sentence" data-sp-say="{{ reading.ending.en }}">
+        <span lang="en">{{ reading.ending.en }}</span><span class="sp-zh">{{ reading.ending.zh }}</span>
+        {% include 'english_speaking/_speaker.html' %}
+      </button>
+      <details class="sp-compare">
+        <summary>{{ reading.question }}</summary>
+        <p class="sp-tip">{{ reading.tip }}</p>
+        <p>自编复述</p>
+        {% include 'english_speaking/_sentence.html' with example=reading.retell %}
+      </details>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </article>
+  </div>
+  <h3>再去课本词卡里找一对反义词</h3>
+  <div class="match-words">
+    {% for card in reading.cards %}
+    <div data-sp-unit class="sp-{{ card.family }}">
+      {% include 'english_speaking/_sentence.html' with example=card %}
+      <a class="sp-more" href="{{ card.url }}">{{ card.unit }} · 看 {{ card.word }} 词卡 →</a>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+    {% endfor %}
+  </div>
+</section>

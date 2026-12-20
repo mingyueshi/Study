@@ -1,0 +1,72 @@
+{
+  "intro": "听一段英文，替记分员选出正确的比分。先看清左右两边的名字，播报员可能先说右边。照片展示运动场景，队名、选手和战报都是自编的。",
+  "tip": "听到 eleven to eight，就有了两边的得分。听到 by four，只知道相差 4 分。再找出哪一方得了多少分，就能算出另一方的得分。",
+  "items": [
+    {
+      "id": "soccer", "label": "足球", "prompt": "终场哨响，记分牌上是哪一个比分？",
+      "subject": "Reds", "opponent": "Blues", "points": 2, "margin": 0, "reverse": false,
+      "before": "The Reds and the Blues ", "word": "tied", "after": ", two to two.",
+      "zh": "红队和蓝队打成了二比二。",
+      "wrong": [
+        {"score": [2, 1], "hint": "再听 tied。比赛结束时，两队进的球一样多吗？"},
+        {"score": [1, 1], "hint": "你听出了平局。再听听每一队进了几个球。"}
+      ],
+      "why": "tied 说明双方打平了。two to two 里，第一个 two 是红队的进球数，第二个 two 是蓝队的。"
+    },
+    {
+      "id": "pingpong", "label": "乒乓球", "prompt": "第一局结束，Amy 在左，Ben 在右。两人各得几分？",
+      "subject": "Ben", "opponent": "Amy", "points": 11, "margin": 3, "reverse": true,
+      "before": "Ben ", "word": "beat", "after": " Amy eleven to eight in the first game.",
+      "zh": "第一局，Ben 以十一比八战胜了 Amy。",
+      "wrong": [
+        {"score": [11, 8], "hint": "beat 前面的那个人赢了。听听他的名字在记分牌哪边。"},
+        {"score": [9, 11], "hint": "你找对了获胜的人。eleven 后面读的是 eight 还是 nine？"}
+      ],
+      "why": "Ben beat Amy 先说赢的人。Ben 得了 11 分，但他的名字在右边，所以 11 也要写在右边。"
+    },
+    {
+      "id": "tennis", "label": "网球", "prompt": "第一盘结束，Mia 和 Leo 各赢了几局？",
+      "subject": "Mia", "opponent": "Leo", "points": 6, "margin": 2, "reverse": false,
+      "before": "Mia ", "word": "won", "after": " the first set against Leo, six games to four.",
+      "zh": "Mia 对阵 Leo，以六比四赢得了第一盘。",
+      "wrong": [
+        {"score": [4, 6], "hint": "听听 won 前面是谁。哪一边的局数应该更多？"},
+        {"score": [6, 3], "hint": "Mia 的局数对了。再听 to 后面的数字，那是 Leo 赢的局数。"}
+      ],
+      "why": "won 后面的 the first set 是赢下的第一盘。网球一盘里有好几局，这里用 games 数局，Mia 赢了 6 局，Leo 赢了 4 局。"
+    },
+    {
+      "id": "hockey", "label": "冰球", "prompt": "终场时，狼队和狐狸队各进了几个球？",
+      "subject": "Wolves", "opponent": "Foxes", "points": 1, "margin": 2, "reverse": false,
+      "before": "The Wolves scored one goal. They ", "word": "lost", "after": " to the Foxes by two goals.",
+      "zh": "狼队进了一球。他们以两球之差输给了狐狸队。",
+      "wrong": [
+        {"score": [1, 2], "hint": "by two goals 说的是两队相差几个球。比较一下 1 和 2，差几个？"},
+        {"score": [3, 1], "hint": "两球的差距对了。They 指前一句的狼队，lost to 表示谁输给了谁？"}
+      ],
+      "why": "狼队进了 1 球，输了 2 球。狐狸队比狼队多进 2 球，1 + 2 = 3。"
+    },
+    {
+      "id": "volleyball", "label": "排球", "prompt": "第一局结束，鹰队和熊队各得几分？",
+      "subject": "Hawks", "opponent": "Bears", "points": 25, "margin": 4, "reverse": false,
+      "before": "The Hawks scored twenty-five points and ", "word": "beat", "after": " the Bears by four points.",
+      "zh": "鹰队得了二十五分，以四分的优势战胜了熊队。",
+      "wrong": [
+        {"score": [21, 25], "hint": "这两支队确实相差 4 分。得 25 分的是 beat 前面的队，还是后面的队？"},
+        {"score": [25, 23], "hint": "算一算 25 和 23 相差几分，再听一遍 by 后面的数字。"}
+      ],
+      "why": "beat the Bears by four points 表示鹰队比熊队多得了 4 分。已知获胜方的得分，往回减，25 − 4 = 21。"
+    },
+    {
+      "id": "basketball", "label": "篮球", "prompt": "老虎队在左，狮子队在右。终场比分是多少？",
+      "subject": "Lions", "opponent": "Tigers", "points": 40, "margin": 5, "reverse": true,
+      "before": "The Lions scored forty points. They ", "word": "lost", "after": " to the Tigers by five points.",
+      "zh": "狮子队得了四十分。他们以五分之差输给了老虎队。",
+      "wrong": [
+        {"score": [35, 40], "hint": "狮子队输了，老虎队的得分应该比 40 多还是少？"},
+        {"score": [40, 45], "hint": "这两个数字算对了。再看队名，战报先说的狮子队在记分牌的哪边？"}
+      ],
+      "why": "狮子队输了 5 分，老虎队得了 40 + 5 = 45 分。先听到 40，却要把它记在右边的 Lions 名下。"
+    }
+  ]
+}

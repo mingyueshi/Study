@@ -1,0 +1,256 @@
+{
+  "title": "你能听懂赛况、说清胜负吗？",
+  "intro": "比赛情境和比分都是自编的，照片只展示相关场景。先看谁在说话、比赛有没有结束，再选词。改错只换画线的词。听辨可以重听，也可以展开原文。",
+  "fill": [
+    {
+      "id": "cup", "target": "pair-object",
+      "en": "Can our team ___ the cup this year?", "answer": "win",
+      "clue": "赛季刚开始。你想知道今年我们队能不能捧回奖杯。",
+      "hints": {
+        "beat": "看看后面的 the cup。奖杯是争取拿到的奖项，换成对手的名字才适合这里的 beat。",
+        "won": "赢得奖杯这个意思对了。问句开头已经有 Can，后面的动词还要变成过去式吗？"
+      },
+      "why": "win the cup 表示夺冠。同一场决赛中，奖杯用 win，击败另一支队伍用 beat。Can 后面用动词原形。"
+    },
+    {
+      "id": "checkers",
+      "en": "Nora always ___ me at checkers.", "answer": "beats",
+      "clue": "每次和 Nora 下西洋跳棋，我都输给她。",
+      "hints": {
+        "wins": "空格后面是 me。要说 Nora 赢了我，找能直接接对手的动词。",
+        "beat": "动词的意思对了。现在说的是平常每次都这样，主语 Nora 只有一个人。"
+      },
+      "why": "Nora beats me 是 Nora 赢了我。at checkers 说明比的是什么。这里讲平常的情况，第三人称单数用 beats。"
+    },
+    {
+      "id": "margin", "target": "pair-result",
+      "en": "We ___ by two points yesterday.", "answer": "lost",
+      "clue": "昨天篮球赛结束时，我们得了 46 分，对手得了 48 分。",
+      "hints": {
+        "won": "比分确实差两分。我们拿到的是 46 分，想想较少的那一方怎么说。",
+        "lose": "判断胜负对了。yesterday 把时间放在昨天，试试换成过去式。"
+      },
+      "why": "48 减 46 等于 2。我们得分少，说 lost by two points（输了两分）。对手会说 won by two points（赢了两分）。"
+    },
+    {
+      "id": "point",
+      "en": "If we ___, each team gets one point.", "answer": "tie",
+      "clue": "班级联赛的规则是胜队积 3 分，负队积 0 分，两队打平各积 1 分。",
+      "hints": {
+        "win": "按这里的联赛规则，如果我们取胜，我们和对手能都拿到 1 分吗？",
+        "ties": "打平这个意思对了。主语是 we，想想一般现在时的动词要不要加 s。"
+      },
+      "why": "两队打平时可以说 We tie。each team 是每支队，所以后半句用 gets。这里的 one point 是联赛积分。"
+    },
+    {
+      "id": "lead", "target": "pair-time",
+      "en": "We're ___ by one goal, but there are ten minutes left.", "answer": "winning",
+      "clue": "足球赛还剩十分钟，我们 2 比 1 领先。你正给朋友报比分。",
+      "hints": {
+        "losing": "我们进了两个球，对方进了一个。站在进球多的这边想一想。",
+        "won": "比赛还有十分钟。We're 是 We are 的缩写，想想哪个形式能说出眼下的情况。"
+      },
+      "why": "We're winning by one goal 表示我们目前领先一球。终场时如果还领先一球，就可以说 We won by one goal."
+    },
+    {
+      "id": "faster", "target": "pair-record",
+      "en": "Can I ___ my old record this Saturday?", "answer": "beat",
+      "clue": "你上次跑 400 米用了 72 秒，这次想突破个人纪录，跑进 72 秒。",
+      "hints": {
+        "win": "win 可以接比赛或奖品。这里的 my old record 是想超越的旧成绩。",
+        "tie": "再跑一次 72 秒才是追平。你想跑得更快，看看哪个词表示超过。"
+      },
+      "why": "beat my old record 表示打破我原来的纪录。用 71 秒跑完就能打破纪录，即使另有人跑得更快。"
+    },
+    {
+      "id": "rarely", "target": "pair-sides",
+      "en": "Max rarely ___ to his sister these days.", "answer": "loses",
+      "clue": "Max 最近进步很快，已经很少输给姐姐了。",
+      "hints": {
+        "beats": "beat 可以直接接对手。空格后面已经有 to，而且这里要说的是输给姐姐。",
+        "lose": "lose to 的搭配选对了。看主语 Max，表示近期的习惯时，动词怎样变化？"
+      },
+      "why": "lose to someone 表示输给某人。Max 是第三人称单数，所以用 loses。rarely 表示很少。"
+    },
+    {
+      "id": "equalizer", "target": "pair-level",
+      "en": "That basket ___ the game at sixty!", "answer": "ties",
+      "clue": "解说员正在直播。刚才两队得分是 58 比 60，落后的一队投进两分球。",
+      "hints": {
+        "wins": "58 加 2 正好是 60。比较两队现在的分数，有一队已经获胜了吗？",
+        "tie": "意思选对了。解说员用一般现在时讲眼前这一球，主语 That basket 是单数。"
+      },
+      "why": "tie the game 表示把比分扳平。That basket 指刚才投进的这一球，所以用 ties。at sixty 说的是双方各得 60 分。"
+    },
+    {
+      "id": "quiz",
+      "en": "The first person to answer correctly ___ a prize.", "answer": "wins",
+      "clue": "你正在给新同学讲抢答规则。每轮第一个答对的人能得到一份奖品。",
+      "hints": {
+        "beats": "a prize 是答对后得到的东西。想想哪个动词能表示赢得奖品。",
+        "win": "找一找谁拿奖。主语的中心词是 person，表示一个人。"
+      },
+      "why": "win a prize 是获奖。to answer correctly 说明这个人做了什么，主语仍是 The first person，所以用 wins。"
+    },
+    {
+      "id": "lions",
+      "en": "We're ___ the Lions by five points right now.", "answer": "beating",
+      "clue": "你们正和狮队打篮球，目前你们得了 35 分，狮队得了 30 分。",
+      "hints": {
+        "winning": "领先的方向对了。看看空格后面直接跟着的是对手 the Lions，还是比赛 the game。",
+        "beat": "对手可以直接跟在 beat 后面。right now 提醒你这是进行中的赛况，注意前面的 are。"
+      },
+      "why": "We're beating the Lions 表示我们现在领先狮队。by five points 说明领先五分。省去对手也可以说 We're winning by five points."
+    },
+    {
+      "id": "question",
+      "en": "Did you ___ to the Tigers again?", "answer": "lose",
+      "clue": "上次你们输给了虎队。这次比赛结束后，朋友问你们是不是又输了。",
+      "hints": {
+        "lost": "过去的时间已经由 Did 表示了。回到主语 you 后面，动词该用什么形式？",
+        "beat": "直接说战胜虎队可以用 beat the Tigers。这里有 to，朋友想问的是你们是否又输了。"
+      },
+      "why": "Did you lose to ...? 是问你们是否输给了某个对手。回答时可以说 Yes, we lost to them again."
+    },
+    {
+      "id": "finish",
+      "en": "Both runners finished in exactly ten seconds, ___ for first place.", "answer": "tying",
+      "clue": "短跑计时结果完全相同，两位跑在最前面的选手并列第一。请用逗号后的短语补充这个结果。",
+      "hints": {
+        "winning": "直接说获得第一名可以用 winning first place。这里有 for，而且两人名次相同。",
+        "ties": "前半句已经有了 finished。想在逗号后用一个短语补充结果，试试这个动词的 -ing 形式。"
+      },
+      "why": "tie for first place 表示并列第一。这里用 tying for first place 补充说明两人同时到达的结果。tie 加 -ing 时把 ie 换成 y。"
+    }
+  ],
+  "fix": [
+    {
+      "id": "pingpong", "photo": "pingpong",
+      "en": "Sam ___ Leo at table tennis last Saturday.", "wrong": "won", "answer": "beat",
+      "clue": "上周六的乒乓球比赛中，Sam 战胜了 Leo。",
+      "hints": {
+        "won": "Leo 是对手的名字。要让这个人名直接跟在动词后面，看看表示战胜对手的词。",
+        "beats": "这个动词能接 Leo。再看看 last Saturday，应该用哪种词形？"
+      },
+      "why": "beat 的原形和过去式拼写相同。last Saturday 告诉我们，本句的 beat 是过去式。也可以把目光移到比赛上，说 Sam won the match."
+    },
+    {
+      "id": "dance", "photo": "dance",
+      "en": "Our class ___ first prize in the dance contest last May.", "wrong": "beat", "answer": "won",
+      "clue": "去年五月，我们班在舞蹈比赛中拿了一等奖。",
+      "hints": {
+        "beat": "first prize 是奖项。要是空格后面换成另一个班，才适合用 beat 说我们战胜了谁。",
+        "wins": "说获奖的动词选对了。比赛在去年五月，动词需要换成过去式。"
+      },
+      "why": "win first prize 表示获得一等奖。这里有 last May，所以用过去式 won。in the dance contest 说明在哪场比赛中获奖。"
+    },
+    {
+      "id": "volleyball", "photo": "volleyball",
+      "en": "We're ___ the third set by three points.", "wrong": "lost", "answer": "losing",
+      "clue": "排球比赛第三局正在进行。你们 15 分，对手 18 分。",
+      "hints": {
+        "lost": "第三局还没结束。We're 中的 are 后面还需要什么形式来表示目前的赛况？",
+        "winning": "三分是分差。看看我们这一边是 15 分还是 18 分，再判断谁领先。"
+      },
+      "why": "the third set 是第三局。We're losing 表示我们暂时落后，by three points 说明落后三分。lose 变成 losing 时先去掉词尾的 e。"
+    },
+    {
+      "id": "hockey", "photo": "hockey", "target": "pair-object",
+      "en": "The Sharks are ___ the Ducks three to one.", "wrong": "winning", "answer": "beating",
+      "clue": "冰球比赛正在进行，鲨鱼队 3 比 1 领先鸭队。解说员要把两队都说出来。",
+      "hints": {
+        "winning": "the Ducks 是对手。可以说 The Sharks are winning，但要直接接对手的名字，动词得换一个。",
+        "beat": "动词选对了。are 后面要用能说明比赛还在进行的形式。"
+      },
+      "why": "The Sharks are beating the Ducks 说鲨鱼队目前占上风。three to one 在这句话里先报鲨鱼队的 3 球，再报鸭队的 1 球。"
+    },
+    {
+      "id": "swim", "photo": "swim",
+      "en": "Two swimmers ___ for second place in yesterday's final.", "wrong": "won", "answer": "tied",
+      "clue": "昨天游泳决赛，冠军先触壁，随后两位选手的官方成绩相同，共同获得第二名。",
+      "hints": {
+        "won": "这里有 for second place。想想表示两位选手共享这个名次的搭配。",
+        "tie": "共享名次的搭配选对了。yesterday's final 指昨天的决赛，要用过去式。"
+      },
+      "why": "tied for second place 就是并列第二。打平也可能发生在争夺第二名的选手之间，第一名仍只有一人。"
+    },
+    {
+      "id": "trophy", "photo": "trophy", "target": "pair-sides",
+      "en": "We ___ to the Eagles in the final last night.", "wrong": "beat", "answer": "lost",
+      "clue": "昨晚决赛的冠军奖杯由鹰队捧走。你代表另一支参加决赛的队伍说这句话。",
+      "hints": {
+        "beat": "鹰队是获胜的一方。要用 beat，可以让 the Eagles 做主语，再直接接 us。",
+        "lose": "lose to 能表示输给谁。看看 last night，把输球这件事放到过去。"
+      },
+      "why": "我们说 We lost to the Eagles. 换成鹰队作主语，同一场决赛可以说 The Eagles beat us."
+    }
+  ],
+  "listen": [
+    {
+      "id": "soccer", "photo": "soccer", "target": "pair-level",
+      "sentence": "The two soccer teams tied at three goals each.",
+      "clue": "两支足球队最后各进了几个球？",
+      "answer": "两队各进三球，打成平局。",
+      "hints": {
+        "两队一共进了三球，一队险胜。": "再听末尾的 each，它表示每一队都进了三个球。把双方的进球数加起来，一共是几个？",
+        "其中一队以三球优势取胜。": "留意 tied 这个词。表示双方得分相同时，还有一队能领先三球吗？"
+      },
+      "why": "tied 说明两队打平，three goals each 表示各进三球，所以比分是 3 比 3，全场一共进了六球。"
+    },
+    {
+      "id": "tennis", "photo": "tennis", "target": "pair-sides",
+      "sentence": "My little brother finally beat me at tennis.",
+      "clue": "这回赢球的是谁？",
+      "answer": "弟弟终于在网球比赛中赢了我。",
+      "hints": {
+        "我终于在网球比赛中赢了弟弟。": "听听谁出现在 beat 前面。这里 me 是被战胜的那个人。",
+        "我和弟弟终于一起赢了一场网球双打。": "如果两人是一队，可能听到 my little brother and I。这里 beat 后面接的是 me。"
+      },
+      "why": "My little brother 是主语，指我的弟弟。me 是他战胜的对手，finally 表示弟弟终于做到了。"
+    },
+    {
+      "id": "race", "photo": "race", "target": "pair-record",
+      "sentence": "I won the race but missed the school record by one second.",
+      "clue": "这次赛跑的名次和纪录分别怎么样？",
+      "answer": "我跑了第一，离校纪录还差一秒。",
+      "hints": {
+        "我跑了第一，还把校纪录提高了一秒。": "认真听 but 后面的 missed。它表示离目标还差一点。",
+        "我比第一名慢了一秒，拿了第二。": "先听 I won the race 确认名次。后面的 one second 是和哪一个成绩比？"
+      },
+      "why": "won the race 说明我在这场比赛中跑得最快。missed the school record by one second 表示我比校纪录慢了一秒。"
+    },
+    {
+      "id": "basketball", "photo": "basketball", "target": "pair-result",
+      "sentence": "We lost to the Falcons by just three points.",
+      "clue": "听听谁的分数少，相差几分。",
+      "answer": "我们输给了猎鹰队，只差三分。",
+      "hints": {
+        "我们赢了猎鹰队，优势只有三分。": "开头是 We lost。谁输掉了这场比赛？",
+        "我们输给了猎鹰队，全场只得了三分。": "听听 three points 前面有没有 by。这个词提醒你关注两队之间的差距。"
+      },
+      "why": "lost to the Falcons 说出输给了谁，by just three points 说出只差三分。只凭这句话推不出双方各得了多少分。"
+    },
+    {
+      "id": "chess", "photo": "chess",
+      "sentence": "Four players tied for first place in the chess tournament.",
+      "clue": "比赛结束后，积分榜最上面有几位棋手？",
+      "answer": "四名棋手在国际象棋比赛中并列第一。",
+      "hints": {
+        "两名棋手下了四盘和棋。": "four 修饰的是 players。再听听后面说的是一盘棋的结果，还是整场比赛的名次。",
+        "四名棋手并列第四。": "four players 说有几个人，for 后面的 first place 才说他们排在第几名。"
+      },
+      "why": "four players 是四名棋手，tied for first place 说明他们共享第一名。这里说的是比赛排名，无法知道他们各自有几盘和棋。"
+    },
+    {
+      "id": "medal", "photo": "medal", "target": "pair-time",
+      "sentence": "We were behind at first, but we won the gold medal in the end.",
+      "clue": "这支队伍一路领先吗？最后拿到了什么？",
+      "answer": "我们起初落后，最后拿到了金牌。",
+      "hints": {
+        "我们一路领先，最后拿到了金牌。": "注意开头的 behind。它说出了这支队伍起初所处的位置。",
+        "我们起初领先，最后与金牌失之交臂。": "再听 but 后面的 won the gold medal。最终拿到金牌了吗？"
+      },
+      "why": "at first 说起初，were behind 表示当时落后。in the end 说最后，won the gold medal 说明他们后来反超，拿到了金牌。"
+    }
+  ]
+}

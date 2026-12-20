@@ -1,0 +1,84 @@
+.sp-win { --sp-color: #155f4a; --sp-soft: #e1f4ec; --sp-tint-line: #75bfa5; }
+.sp-beat { --sp-color: #2e5c97; --sp-soft: #e5effd; --sp-tint-line: #92b9e9; }
+.sp-lose { --sp-color: #98461d; --sp-soft: #fceddf; --sp-tint-line: #e8af81; }
+.sp-tie { --sp-color: #804296; --sp-soft: #f2e9f7; --sp-tint-line: #be9bd2; }
+.sp-card > .sp-photo:is([data-photo="scoreboard"], [data-photo="trophy"]) img,
+.sp-pair-side .sp-photo[data-photo="medal"] img { object-fit: contain; background: var(--paper); }
+.sp-one-photo .sp-photo img { max-height: 24rem; object-fit: contain; background: var(--soft); }
+
+.match-layout, .match-reading, .match-words {
+  display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  gap: clamp(.9rem, 2cqi, 1.7rem); align-items: start;
+}
+:is(.match-layout, .match-reading) figure { margin: 0; }
+:is(.match-layout, .match-reading) figcaption {
+  display: flex; flex-wrap: wrap; gap: .6em; justify-content: space-between;
+  align-items: center; color: var(--muted); font-size: .92em; margin-top: .35em;
+}
+:is(.match-layout, .match-reading) .sp-credit { margin: 0; }
+.match-layout .sp-photo img {
+  height: clamp(12rem, 18.5cqi, 19rem); object-fit: cover; border-radius: .8rem .8rem 0 0;
+}
+/* 记分牌始终保持深色底。队服颜色与队名、视角标记一同使用。 */
+.match-board {
+  --reading-board: #142b39;
+  --reading-board-ink: #f9fcf9;
+  --reading-board-accent: #acf2c7;
+  --reading-board-rule: #ffffff38;
+  --reading-board-button: #ffffff12;
+  background: var(--reading-board); color: var(--reading-board-ink);
+  border-radius: 0 0 .8rem .8rem; padding: .75rem 1rem 1rem;
+}
+.match-head { display: flex; justify-content: space-between; align-items: center; font-size: .88em; }
+.match-head b { display: flex; align-items: center; gap: .4em; color: var(--reading-board-accent); }
+.match-head b::before { content: ''; width: .5em; height: .5em; background: currentColor; border-radius: 50%; }
+.match-teams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: .65rem; }
+.match-team + .match-team { border-left: 1px solid var(--reading-board-rule); }
+.match-name, .match-points { display: flex; justify-content: center; align-items: center; gap: .45rem; }
+.match-name { font-weight: 650; }
+.match-name svg { height: 1.5em; width: auto; }
+.match-name span { font-weight: 500; font-size: .95em; }
+.match-team[data-us] .match-name { color: var(--reading-board-accent); }
+.match-points { gap: clamp(.6rem, 1.2cqi, 1.2rem); margin-top: .3rem; }
+.match-points b {
+  font: 750 clamp(3rem, 5.5cqi, 4.6rem)/1.1 ui-monospace, monospace;
+  letter-spacing: 0; font-variant-numeric: tabular-nums;
+}
+.match-points button {
+  width: 2.5rem; height: 2.5rem; min-width: 44px; min-height: 44px;
+  border: 1px solid var(--reading-board-rule); border-radius: .6rem;
+  color: var(--reading-board-ink); background: var(--reading-board-button);
+  font-size: 1.25rem; cursor: pointer; padding: 0;
+}
+.match-points button:is(:hover, :focus-visible):enabled { color: var(--reading-board); background: var(--reading-board-accent); }
+.match-points button:disabled { cursor: default; opacity: .4; }
+.match-controls { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; }
+.match-controls .sp-switch { margin: 0; }
+.match-controls .sp-switch:last-child { margin-left: auto; }
+.match-controls [data-score-reset] { color: var(--muted); }
+.match-commentary h3, .match-reading h3 { font-size: 1.17em; margin: .8rem 0 .55rem; }
+.match-commentary [data-ending] + [data-ending] { margin-top: .55rem; }
+.match-commentary article p, .match-reading p { margin: .6rem 0 0; }
+.match-reading .sp-photo img { object-fit: contain; max-height: 23rem; background: var(--soft); }
+.match-reading header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4em; }
+.match-reading header h3 { margin: 0; }
+.match-reading p:not(.sp-tip) { font-size: .95em; color: var(--muted); margin-bottom: .35em; }
+.match-words { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@container (max-width: 56em) {
+  .match-layout, .match-reading { grid-template-columns: minmax(0, 1fr); }
+  .match-layout .sp-photo img { height: 40cqi; }
+  .match-reading .sp-photo img { max-height: 46cqi; }
+}
+@container (max-width: 43em) {
+  .sp-card > .sp-photo:is([data-photo="trophy"], [data-photo="scoreboard"]) img { aspect-ratio: auto; max-height: 15rem; }
+}
+@container (max-width: 720px) {
+  html[data-reading-size="large"] .word-overview table { font-size: .92em; }
+  .word-overview .overview-pos { min-width: 4em; }
+  .word-overview .overview-meaning { min-width: 4.85em; text-wrap: balance; }
+  .word-overview .overview-example { min-width: 6em; }
+  .word-overview .overview-word { gap: .1em .2em; }
+  .word-overview .overview-word b { font-size: 1.13em; }
+}
+html[data-reading-theme="dark"] .sp :is(.sp-win, .sp-beat, .sp-lose, .sp-tie) { --sp-soft: var(--soft); }
+html[data-reading-theme="dark"] [data-sp-filter]:not([data-sp-filter="all"])[aria-pressed="true"] { color: #fff; }

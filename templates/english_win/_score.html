@@ -1,0 +1,64 @@
+<section class="sp-section" id="score" aria-labelledby="score-title" data-numbers="{{ score.numbers|join:',' }}">
+  <h2 id="score-title">换个视角报比分</h2>
+  <p class="sp-intro">{{ score.intro }}</p>
+  <div class="match-layout">
+    <figure>
+      {% include 'english_speaking/_photo.html' with photo=score.photo priority=True %}
+      <div class="match-board" hidden data-score-board>
+        <div class="match-head">
+          <span>模拟足球友谊赛</span>
+          <b data-score-phase>比赛中</b>
+        </div>
+        <div class="match-teams">
+          {% for team in score.teams %}
+          <div class="match-team" data-team="{{ team.id }}" data-name="{{ team.name }}" data-en="{{ team.en }}">
+            <div class="match-name">
+              <svg viewBox="0 0 52 48" width="36" height="34" aria-hidden="true" data-reading-preserve>
+                <path d="M14 3 2 12l6 11 6-3v25h24V20l6 3 6-11L38 3l-6-1q-6 9-12 0Z" fill="{{ team.color }}" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M15 27h22M15 32h22" stroke="white" stroke-width="2"/>
+              </svg>
+              {{ team.name }} <span lang="en">{{ team.en }}</span>
+            </div>
+            <div class="match-points">
+              <button type="button" data-score-delta="-1" aria-label="{{ team.name }}减一球">−</button>
+              <b data-score-value>{{ team.goals }}</b>
+              <button type="button" data-score-delta="1" aria-label="{{ team.name }}加一球">＋</button>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <figcaption>足球实景，比分为模拟数据 <a class="sp-credit" href="#credit-soccer">照片来源</a></figcaption>
+    </figure>
+    <div class="match-commentary" data-sp-unit>
+      <div class="match-controls" hidden data-score-controls>
+        <div class="sp-switch" role="group" aria-label="比赛阶段">
+          <button type="button" data-phase="live" aria-pressed="true">比赛中</button>
+          <button type="button" data-phase="final" aria-pressed="false">终场后</button>
+        </div>
+        <div class="sp-switch" role="group" aria-label="报比分的队伍">
+          {% for team in score.teams %}<button type="button" data-side="{{ team.id }}" aria-pressed="{{ forloop.first|yesno:'true,false' }}">我是{{ team.name }}</button>{% endfor %}
+        </div>
+        <div class="sp-switch"><button type="button" data-score-reset>重置</button></div>
+      </div>
+      <p class="sp-vh" role="status" data-score-status></p>
+      {% for state in score.states %}
+      <article data-result="{{ state.id }}">
+        <h3><noscript>{{ state.demo }} · </noscript>{{ state.title }}</h3>
+        {% for line in state.lines %}
+        <div class="sp-{{ line.family }}" data-ending="{{ line.pattern.after }}" data-translation="{{ line.pattern.zh }}">
+          <button type="button" class="sp-sentence" data-sp-say="{{ line.en }}">
+            <span lang="en">{{ line.before }}<strong>{{ line.word }}</strong><span data-tail>{{ line.after }}</span></span>
+            <span class="sp-zh">{{ line.zh }}</span>
+            {% include 'english_speaking/_speaker.html' %}
+          </button>
+        </div>
+        {% endfor %}
+        <p>{{ state.tip }}</p>
+      </article>
+      {% endfor %}
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+  </div>
+  <p class="sp-takeaway" hidden data-score-challenge>{{ score.challenge }}</p>
+</section>

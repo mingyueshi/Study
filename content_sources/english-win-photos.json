@@ -1,0 +1,119 @@
+{
+  "soccer": {
+    "file": "soccer.jpg",
+    "alt": "足球赛中，穿亮绿色球衣的守门员正侧身扑球，几名球员围在门前。",
+    "caption": "守门员扑向了球。只看这一瞬间，能知道哪支队最后赢了吗？",
+    "author": "PattayaPatrol",
+    "url": "https://commons.wikimedia.org/wiki/File:DFC_5336_A_tense_moment_as_a_striker_fires_a_shot_on_goal_while_the_goalkeeper_dives_to_make_the_save_during_a_nighttime_amateur_soccer_match.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "basketball": {
+    "file": "basketball.jpg",
+    "alt": "篮球场上，深色球衣的 11 号队员单手上篮，白衣队员伸手防守。",
+    "caption": "想象你是场边的解说员。中场休息时说谁领先，和终场后说谁获胜，动词要怎么变？",
+    "author": "TonyTheTiger",
+    "url": "https://commons.wikimedia.org/wiki/File:20130103_Nik_Stauskas_layup.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "tennis": {
+    "file": "tennis.jpg",
+    "alt": "一名穿红色上衣、白色短裤的网球选手在红土球场上挥拍。",
+    "caption": "想象你和这位选手打了一场网球。说到输赢时，想把哪一方放在句首？",
+    "author": "Yann Caradec",
+    "url": "https://commons.wikimedia.org/wiki/File:Rafael_Nadal_Forehand.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "chess": {
+    "file": "chess.jpg",
+    "alt": "国际象棋棋盘上摆着木制棋子，近处能看到白方的王、后、象和马。",
+    "caption": "棋局结束后，一个人问你赢了什么，另一个人问你赢了谁。两次回答有什么不同？",
+    "author": "Aaaatu",
+    "url": "https://commons.wikimedia.org/wiki/File:Chess_pieces_close_up.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "race": {
+    "file": "race.jpg",
+    "alt": "运动会上，穿蓝色运动服的同学握着黄色接力棒向前跑，跑道旁站着加油的同学。",
+    "caption": "跑得比自己上一次快，就一定能赢得这场接力赛吗？",
+    "author": "褒忠國中 雲端網 / HUANG CHUNG YI",
+    "url": "https://commons.wikimedia.org/wiki/File:Students_at_a_relay_race_at_the_sports_day_of_Baozhong_Junior_High_School_20121102.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "swim": {
+    "file": "swim.jpg",
+    "alt": "泳池里，游泳者把一条手臂抬出水面，指尖挂着水珠。",
+    "caption": "游得比自己以前快，和游得比同场的其他人都快，分别说明什么？",
+    "author": "Schwimmschule Steiner / © Dominik Krawczyk - FujiUser",
+    "url": "https://commons.wikimedia.org/wiki/File:Front_cawl_stroke_training.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "medal": {
+    "file": "medal.jpg",
+    "alt": "衬着红色绒布的木盒里放着一枚系有黄色绶带的金牌。",
+    "caption": "指一指这枚金牌。想说自己赢得了它，该把什么词放在 a gold medal 前面？",
+    "author": "National Museum of Australia",
+    "url": "https://commons.wikimedia.org/wiki/File:1998_Commonwealth_Games_gold_medal,_National_Museum_of_Australia.jpg",
+    "license": "CC BY 3.0 AU",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/au/"
+  },
+  "trophy": {
+    "file": "trophy.jpg",
+    "alt": "展柜里摆着一座系着红色缎带的银色奖杯，旁边陈列着红色球衣。",
+    "caption": "想象你们队在决赛中捧起了这座奖杯。说赢得奖杯和战胜对手时，分别用哪个动词？",
+    "author": "FYI2023",
+    "url": "https://commons.wikimedia.org/wiki/File:FA_Cup_trophy_displayed_in_Liverpool_museum.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "dance": {
+    "file": "dance.jpg",
+    "alt": "舞台灯光下，舞者们排成一行，有的屈身，有的伸展手臂。",
+    "caption": "表演结束，主持人要宣布比赛结果了。怎样用英语告诉朋友哪一组得了一等奖？",
+    "author": "Giordano Dance Chicago in the only way around is through, choreographed by Joshua Blake Carter with concept and structure by Nan Giordano.",
+    "url": "https://commons.wikimedia.org/wiki/File:GDC_onlywayaround.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "pingpong": {
+    "file": "pingpong.jpg",
+    "alt": "乒乓球台前，选手俯下身，红色球拍旁有一颗白色的球。",
+    "caption": "假设这名选手输掉一局。说输了哪一局、输给谁，动词后面分别接什么？",
+    "author": "Pierre-Yves Beaudouin / Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Mondial_Ping_-_Gatien-Saive_-_28.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "volleyball": {
+    "file": "volleyball.jpg",
+    "alt": "排球场上，一名黄衣队员跃起扣球，球网另一侧的队员举起双臂拦网。",
+    "caption": "假设一局的比分是 25 比 23。换到球网的另一边，分差会变吗？",
+    "author": "Fernando Frazão/Agência Brasil",
+    "url": "https://commons.wikimedia.org/wiki/File:Brasil_vence_a_Fran%C3%A7a_no_v%C3%B4lei_masculino_1037987-15.08.2016_ffz-6369.jpg",
+    "license": "CC BY 3.0 BR",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/br/"
+  },
+  "hockey": {
+    "file": "hockey.jpg",
+    "alt": "冰球门前，一名白衣球员手握球杆，守门员跪在冰面上。",
+    "caption": "赛场上一方刚进了一球。还需要知道哪些信息，才能判断谁领先？",
+    "author": "Elliot Lowe",
+    "url": "https://commons.wikimedia.org/wiki/File:Peter_Mueller_shootout_goal.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "scoreboard": {
+    "file": "scoreboard.jpg",
+    "alt": "冰球记分牌上，BRUINS 和 TIGERS 队名下各有一个 3，中间显示 4:03，SHOTS 一栏是 44 和 21。",
+    "caption": "看两边的队名，再看时钟。两队此刻打成几比几？比赛已经结束了吗？",
+    "author": "Sarah Connors",
+    "url": "https://commons.wikimedia.org/wiki/File:American_Hockey_League_ERI_5695_(5528600480).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  }
+}

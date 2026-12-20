@@ -1,0 +1,21 @@
+{% extends 'grammar/_verb_topic.html' %}
+{% load static %}
+{% block verb_title %}win、beat、lose、tie，谁赢了谁？{% endblock %}
+{% block verb_hero %}
+  {% include 'grammar/_topic_hero.html' with title="win、beat、lose、tie，谁赢了谁？" intro="赢了比赛，说 We won the game. 赢了对手，为什么要说 We beat them? 用一块记分牌，换两支队伍的口吻讲讲看。" only %}
+{% endblock %}
+{% block activity_styles %}
+<link rel="stylesheet" href="{% static 'english_win/win.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'english_win/reports.css' %}?v=1">
+{% endblock %}
+{% block activity_scripts %}
+<script src="{% static 'english_win/score.js' %}?v=1" defer></script>
+<script src="{% static 'english_win/reports.js' %}?v=1" defer></script>
+{% endblock %}
+{% block observation %}{% include 'english_win/_score.html' %}{% endblock %}
+{% block cards_heading %}说比赛、对手和名次{% endblock %}
+{% block activity %}{% include 'english_win/_reports.html' %}{% endblock %}
+{% block textbook %}{% include 'english_win/_reading.html' %}{% endblock %}
+{% block observation_link %}<a href="#score">换个视角报比分</a>{% endblock %}
+{% block activity_link %}<a href="#reports">听战报，选比分</a>{% endblock %}
+{% block textbook_link %}<a href="#reading">玲玲最后赢了吗</a>{% endblock %}

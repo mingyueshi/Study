@@ -1,0 +1,207 @@
+{
+  "cards": [
+    {
+      "id": "win", "photo": "trophy", "label": "赢了什么？",
+      "overview": {"ipa": "wɪn", "meaning": "获胜，赢得", "usage": "可单独用，也可接比赛、奖品或头衔"},
+      "rule": "看见奖杯，想想是谁赢了决赛。说赢得决赛用 win the final，说赢得奖杯用 win the trophy。",
+      "note": "win 的过去式和过去分词都是 won，读 /wʌn/，和数字 one 同音。点读下面的 We won one game. 连着听到的两个 /wʌn/，前一个表示“赢了”，后一个表示“一”。",
+      "examples": [
+        {"before": "Do you think we can ", "word": "win", "after": " the final?", "zh": "你觉得我们能赢得决赛吗？"},
+        {"before": "The first person to reach the finish line ", "word": "wins", "after": ".", "zh": "第一个到达终点的人获胜。"},
+        {"before": "We ", "word": "won", "after": " one game.", "zh": "我们赢了一场比赛。"},
+        {"before": "Look at the score! We're ", "word": "winning", "after": "!", "zh": "快看比分！我们正领先呢！"}
+      ],
+      "wrong": {"bad": "We winned the game.", "good": "We won the game."}
+    },
+    {
+      "id": "beat", "photo": "tennis", "label": "战胜了谁？",
+      "overview": {"ipa": "biːt", "meaning": "击败，超过", "usage": "接对手，也可以接要超越的纪录"},
+      "rule": "隔着球网的那个人是你的对手。想说“我打败了他”，用 I beat him. 如果说赢了这场球，可以说 I won the match.",
+      "note": "原形和过去式都是 beat。I beat him yesterday. 里的 yesterday 告诉你比赛已经结束。过去分词是 beaten，如 I've beaten him twice.",
+      "examples": [
+        {"before": "Can you ", "word": "beat", "after": " me at tennis?", "zh": "打网球你能赢我吗？"},
+        {"before": "Eva often ", "word": "beats", "after": " her brother at chess.", "zh": "Eva 下国际象棋经常赢她哥哥。"},
+        {"before": "I ", "word": "beat", "after": " him yesterday.", "zh": "昨天我赢了他。"},
+        {"before": "You're ", "word": "beating", "after": " me by three points!", "zh": "你现在领先我三分！"}
+      ],
+      "wrong": {"bad": "I won him at tennis.", "good": "I beat him at tennis."}
+    },
+    {
+      "id": "lose", "photo": "pingpong", "label": "输了哪场，输给谁？",
+      "overview": {"ipa": "luːz", "meaning": "输掉，失去", "usage": "接比赛，指出对手时用 lose to"},
+      "rule": "输掉一局说 lose a game。要说输给谁，在对手前加 to。I lost to Sam. 说的是 Sam 赢了我。",
+      "note": "lose 结尾是 /z/，过去式和过去分词都是 lost。lose my keys 是把钥匙弄丢。若说 I lost my friend.，别人可能以为你失去了一位朋友。",
+      "examples": [
+        {"before": "Sometimes we ", "word": "lose", "after": " a game.", "zh": "有时候我们会输掉一场比赛。"},
+        {"before": "When Sam ", "word": "loses", "after": ", he tries again.", "zh": "Sam 输了就再试一次。"},
+        {"before": "I ", "word": "lost", "after": " to my sister in the final.", "zh": "决赛中我输给了姐姐。"},
+        {"before": "We're ", "word": "losing", "after": " by just one point.", "zh": "我们现在只落后一分。"}
+      ],
+      "wrong": {"bad": "I lost the game by my sister.", "good": "I lost the game to my sister."}
+    },
+    {
+      "id": "tie", "photo": "scoreboard", "label": "现在打平，还是最终打平？",
+      "overview": {"ipa": "taɪ", "meaning": "打平，并列", "usage": "tie the game 追平，tie for first 并列第一"},
+      "rule": "放大记分牌。队名下方是 3 比 3，SHOTS 下的 44 和 21 是射门次数。加时赛还剩 4 分 03 秒，可以说 The teams are tied. 想知道最后的结果，展开词卡看看。",
+      "note": "2011 年 3 月 11 日这场冰球赛，加时结束时仍是 3 比 3。点球决胜后，Bruins 以 4 比 3 获胜。tie the game 指追平比分。tie 的过去式和过去分词都是 tied，变为 tying 时把 ie 换成 y 再加 ing。",
+      "examples": [
+        {"before": "It's three to three. Will the teams ", "word": "tie", "after": "?", "zh": "现在是三比三。两队最后会打平吗？"},
+        {"before": "That goal ", "word": "ties", "after": " the game!", "zh": "这个进球把比分扳平了！"},
+        {"before": "The two runners ", "word": "tied", "after": " for first place.", "zh": "两名跑步选手并列第一。"},
+        {"before": "How about ", "word": "tying", "after": " the score before halftime?", "zh": "咱们争取在半场结束前扳平比分，怎么样？"}
+      ],
+      "wrong": {"bad": "We tieed for first place.", "good": "We tied for first place."}
+    }
+  ],
+  "score": {
+    "intro": "先看起始比分，红队 2 比 1 领先。假如你是红队队员，终场哨响之前能说 We won 吗？",
+    "challenge": "重置到 2 比 1，给蓝队加一球扳平，再加一球反超。切到终场后，分别用两队的口吻说出结果。",
+    "states": [
+      {
+        "id": "live-ahead", "title": "暂时领先", "tip": "比赛还在进行，先用 winning 说自己领先。想点出落后的是哪一队，可以用 beating。",
+        "lines": [
+          {"before": "We're ", "word": "winning", "after": " by {margin}.", "zh": "我们现在领先{margin}。"},
+          {"before": "We're ", "word": "beating", "after": " {team} {score}.", "zh": "我们现在以 {score} 领先{team}。"}
+        ]
+      },
+      {
+        "id": "live-behind", "title": "暂时落后", "tip": "看到 losing，别急着宣布谁输了。比赛还没结束，落后的一方还有机会追平。",
+        "lines": [
+          {"before": "We're ", "word": "losing", "after": " to {team}.", "zh": "我们现在落后于{team}。"},
+          {"before": "We're ", "word": "losing", "after": " by {margin}.", "zh": "我们落后{margin}。"}
+        ]
+      },
+      {
+        "id": "live-even", "title": "现在同分", "tip": "We're tied 说的是眼下的状态。at 后面报出双方相同的得分，with 后面说和谁同分。",
+        "lines": [
+          {"before": "We're ", "word": "tied", "after": " at {equal}.", "zh": "我们双方现在各得 {equal} 分。"},
+          {"before": "We're ", "word": "tied", "after": " with {team}.", "zh": "我们现在和{team}同分。"}
+        ]
+      },
+      {
+        "id": "final-ahead", "title": "我们赢了", "tip": "won the game 说赢得比赛，beat 后面接对手。比分先报胜方进球数，by 后面只说净胜几球。",
+        "lines": [
+          {"before": "We ", "word": "won", "after": " the game.", "zh": "我们赢得了比赛。"},
+          {"before": "We ", "word": "beat", "after": " {team} {score}.", "zh": "我们以 {score} 击败了{team}。"},
+          {"before": "We ", "word": "won", "after": " by {margin}.", "zh": "我们赢了{margin}。"}
+        ]
+      },
+      {
+        "id": "final-behind", "title": "我们输了", "tip": "lost the game 说输掉比赛。把对手放在 to 后面，输几球放在 by 后面。",
+        "lines": [
+          {"before": "We ", "word": "lost", "after": " the game.", "zh": "我们输掉了比赛。"},
+          {"before": "We ", "word": "lost", "after": " to {team}.", "zh": "我们输给了{team}。"},
+          {"before": "We ", "word": "lost", "after": " by {margin}.", "zh": "我们输了{margin}。"}
+        ]
+      },
+      {
+        "id": "final-even", "title": "双方打平", "tip": "这是一场允许平局的友谊赛。终场时双方得分相同，换到哪一队的视角都没有赢家。",
+        "lines": [
+          {"before": "We ", "word": "tied", "after": " with {team}.", "zh": "我们和{team}打成了平局。"},
+          {"before": "Neither team ", "word": "won", "after": ".", "zh": "两队都没赢。"}
+        ]
+      }
+    ]
+  },
+  "pairs": [
+    {
+      "id": "object", "label": "赢下比赛和击败对手", "title": "同一盘棋，怎样说赢了比赛，怎样说赢了对手？",
+      "a": {"id": "win", "photo": "chess", "en": "won the game", "zh": "赢了这盘棋", "sentence": {"before": "Mia ", "word": "won", "after": " the game.", "zh": "Mia 赢了这盘棋。"}},
+      "b": {"id": "beat", "photo": "chess", "en": "beat Leo", "zh": "赢了 Leo", "sentence": {"before": "Mia ", "word": "beat", "after": " Leo.", "zh": "Mia 战胜了 Leo。"}},
+      "tip": "想回答 What did Mia win? 可以说 The game. 回答 Who did Mia beat? 就说 Leo. 同一盘棋，换一个问题，动词后面跟的内容也变了。"
+    },
+    {
+      "id": "sides", "label": "换个角度说", "title": "把 Mia 换到句首，怎么说才能让赢家不变？",
+      "a": {"id": "beat", "photo": "tennis", "en": "beat Mia", "zh": "击败 Mia", "sentence": {"before": "Leo ", "word": "beat", "after": " Mia in the final.", "zh": "Leo 在决赛中战胜了 Mia。"}},
+      "b": {"id": "lose", "photo": "tennis", "en": "lost to Leo", "zh": "输给 Leo", "sentence": {"before": "Mia ", "word": "lost", "after": " to Leo in the final.", "zh": "Mia 在决赛中输给了 Leo。"}},
+      "tip": "这场网球决赛的赢家一直是 Leo。第一句从赢家讲，第二句从输的一方讲。改说 lost to 时，要把两个人的位置对调。"
+    },
+    {
+      "id": "result", "label": "比分和分差", "title": "比分是 25 比 23，为什么两队都说 two？",
+      "a": {"id": "win", "photo": "volleyball", "en": "won by two points", "zh": "赢了两分", "sentence": {"before": "The Reds ", "word": "won", "after": " by two points.", "zh": "红队赢了两分。"}},
+      "b": {"id": "lose", "photo": "volleyball", "en": "lost by two points", "zh": "输了两分", "sentence": {"before": "The Blues ", "word": "lost", "after": " by two points.", "zh": "蓝队输了两分。"}},
+      "tip": "假设这局排球红队得 25 分，蓝队得 23 分。两队相差 25 − 23 = 2 分。听到 by two points 只知道分差，还得知道一队的得分才能算出完整比分。"
+    },
+    {
+      "id": "level", "label": "追平和反超", "title": "还差一球时，下一次进球就能赢吗？",
+      "a": {"id": "tie", "photo": "soccer", "en": "tied the game", "zh": "扳平了比分", "sentence": {"before": "A goal in the last minute ", "word": "tied", "after": " the game.", "zh": "最后一分钟的进球扳平了比分。"}},
+      "b": {"id": "win", "photo": "soccer", "en": "won the game", "zh": "赢得了比赛", "sentence": {"before": "We ", "word": "won", "after": " the game in extra time.", "zh": "我们在加时赛中赢了比赛。"}},
+      "tip": "想象一场要决出胜负的淘汰赛。我们从 0 比 1 追到 1 比 1，常规时间结束。进入加时赛后再进一球，最终以 2 比 1 获胜。"
+    },
+    {
+      "id": "time", "label": "领先和获胜", "title": "半场时说 winning，终场后一定能说 won 吗？",
+      "a": {"id": "win", "photo": "basketball", "en": "were winning", "zh": "当时领先", "sentence": {"before": "We were ", "word": "winning", "after": " at halftime.", "zh": "半场结束时我们领先。"}},
+      "b": {"id": "win", "photo": "basketball", "en": "won in the end", "zh": "最终获胜", "sentence": {"before": "The other team ", "word": "won", "after": " in the end.", "zh": "最终对方获胜了。"}},
+      "tip": "两句话可以同时为真。were winning 把你带回中场休息时的比分，won 才告诉你整场比赛的结果。"
+    },
+    {
+      "id": "record", "label": "个人纪录和名次", "title": "刷新个人纪录，一定能拿金牌吗？",
+      "a": {"id": "beat", "photo": "swim", "en": "beat my personal best", "zh": "刷新个人最好成绩", "sentence": {"before": "I ", "word": "beat", "after": " my personal best.", "zh": "我刷新了自己的最好成绩。"}},
+      "b": {"id": "win", "photo": "medal", "en": "won the gold medal", "zh": "赢得了金牌", "sentence": {"before": "My teammate ", "word": "won", "after": " the gold medal.", "zh": "我的队友赢得了金牌。"}},
+      "tip": "假设我上次游了 40 秒，这次游了 38 秒，而队友只用了 36 秒并拿到第一。我超过了以往的自己，队友赢得了金牌。"
+    }
+  ],
+  "phrases": [
+    {"id": "win", "en": "win a race", "zh": "赢得赛跑"},
+    {"id": "win", "en": "win first prize", "zh": "获得一等奖"},
+    {"id": "win", "en": "win a gold medal", "zh": "赢得金牌"},
+    {"id": "win", "en": "win by one point", "zh": "以一分之差取胜"},
+    {"id": "beat", "en": "beat the other team", "zh": "战胜对方队伍"},
+    {"id": "beat", "en": "beat me at chess", "zh": "下国际象棋赢我"},
+    {"id": "beat", "en": "beat the record", "zh": "打破纪录"},
+    {"id": "beat", "en": "beat the clock", "zh": "抢在规定时间前完成"},
+    {"id": "lose", "en": "lose a game", "zh": "输掉一场比赛"},
+    {"id": "lose", "en": "lose to a friend", "zh": "输给朋友"},
+    {"id": "lose", "en": "lose by two goals", "zh": "以两球之差落败"},
+    {"id": "lose", "en": "lose the lead", "zh": "失去领先优势"},
+    {"id": "tie", "en": "tie the score", "zh": "把比分追平"},
+    {"id": "tie", "en": "tie for first place", "zh": "并列第一"},
+    {"id": "tie", "en": "tie with another team", "zh": "和另一队打平"},
+    {"id": "tie", "en": "be tied at halftime", "zh": "半场结束时打成平手"}
+  ],
+  "reading": {
+    "anchor": "dialogue-6e5576d9-f470-4b41-9270-f83c3bdc71f8",
+    "speech": {"before": "Yes. Everyone's wearing beautiful clothes. But I'm not. I can't ", "word": "win", "after": ".", "zh": "是呀。别人都穿着漂亮的演出服，我没有，我赢不了。"},
+    "ending": {"en": "The best dancer is... Lingling!", "zh": "最棒的舞者是——Lingling！"},
+    "question": "玲玲说 I can't win. 她最后输了吗？",
+    "tip": "玲玲上台前担心自己的演出服，觉得自己赢不了。听完主持人公布的名字，就知道她赢了。课文只说 win，也能听懂她想赢的是这场比赛。",
+    "retell": {"before": "Lingling ", "word": "won", "after": " the dance contest.", "zh": "玲玲赢得了舞蹈比赛。"},
+    "cards": [
+      {"unit": "四下第三单元", "anchor": "w-82c002d9-60be-4226-9fc5-5b328ccfac76", "before": "", "word": "win", "after": " the game", "zh": "赢得比赛"},
+      {"unit": "四上第一单元", "anchor": "w-096c4791-0810-49e3-addd-12f8e800b622", "before": "", "word": "lose", "after": " the game", "zh": "输掉比赛"}
+    ]
+  },
+  "extensions": [
+    {
+      "title": "beat 什么时候变成 beaten？",
+      "text": "先说谁战胜了谁，一般过去时用 beat。把落败的一方放到句首，用 was 或 were 加过去分词 beaten，就可以从另一方讲同一场比赛。by 后面接人时，指出是谁赢了他们。",
+      "examples": [
+        {"en": "The Tigers beat the Lions in the final.", "zh": "老虎队在决赛中击败了狮子队。"},
+        {"en": "The Lions were beaten by the Tigers in the final.", "zh": "狮子队在决赛中被老虎队击败了。"}
+      ]
+    },
+    {
+      "title": "英文解说里听到 draw，也能表示平局吗？",
+      "text": "同一场足球友谊赛，听美国解说可能听到 a tie，听英国解说常听到 a draw。这里两个词都是名词。draw 也能作动词，过去式是 drew。",
+      "examples": [
+        {"en": "The game ended in a tie.", "zh": "这场比赛以平局收场。"},
+        {"en": "The match ended in a draw.", "zh": "这场比赛以平局结束。"}
+      ]
+    }
+  ],
+  "links": [
+    {"route": "english-comparison", "anchor": "compare", "label": "动手比一比，学比较级"},
+    {"route": "english-timeline", "label": "把赛况放到时间线上"},
+    {"route": "english-speaking", "anchor": "sports", "label": "运动会上怎么开口"},
+    {"route": "english-mnemonics", "anchor": "confusing-usage", "label": "易混词与搭配口诀"}
+  ],
+  "sources": [
+    {"label": "Providence Bruins · 照片中冰球赛的赛后报道", "url": "https://www.oursportscentral.com/services/releases/p-bruins-tame-sound-tigers-4-3/n-4165074"},
+    {"label": "剑桥语法 · win 和 beat 后面接什么", "url": "https://dictionary.cambridge.org/grammar/british-grammar/beat-or-win"},
+    {"label": "剑桥词典 · win 的词形与搭配", "url": "https://dictionary.cambridge.org/dictionary/english/win"},
+    {"label": "剑桥词典 · beat 和 beaten", "url": "https://dictionary.cambridge.org/dictionary/english/beat"},
+    {"label": "剑桥学习词典 · lose 和 lose to", "url": "https://dictionary.cambridge.org/us/dictionary/learner-english/lose"},
+    {"label": "剑桥词典 · tie 和 tie for first place", "url": "https://dictionary.cambridge.org/us/dictionary/english/tie"},
+    {"label": "剑桥学习词典 · draw 表示打平", "url": "https://dictionary.cambridge.org/us/dictionary/learner-english/draw"}
+  ]
+}

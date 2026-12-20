@@ -1,0 +1,53 @@
+<section class="sp-section win-reports" id="reports" aria-labelledby="reports-title">
+  <h2 id="reports-title">听战报，选比分</h2>
+  <p class="sp-intro" data-report-intro hidden>{{ reports.intro }}</p>
+  <noscript><p class="sp-intro">读英文，按左右两边的名字核对比分。照片展示运动场景，队名、选手和战报都是自编的。</p></noscript>
+  <div class="sp-switch" data-report-scenes role="group" aria-label="选择运动项目" hidden>
+    {% for item in reports.items %}
+    <button type="button" data-report-scene="{{ item.id }}" aria-controls="reports-{{ item.id }}">{{ item.label }}<span hidden> ✓</span></button>
+    {% endfor %}
+  </div>
+  {% for item in reports.items %}
+  <article id="reports-{{ item.id }}" data-report-panel="{{ item.id }}" aria-label="{{ item.label }}战报" data-sp-unit>
+    <figure>
+      {% include 'english_speaking/_photo.html' with photo=item.photo %}
+      <figcaption>{{ item.label }}实景 <a class="sp-credit" href="#credit-{{ item.id }}">照片来源</a></figcaption>
+    </figure>
+    <div>
+      <p class="sp-prompt" id="report-prompt-{{ item.id }}">{{ item.prompt }}</p>
+      <div data-report-try hidden>
+        <div class="sp-switch report-listen">
+          <button type="button" data-report-listen data-sp-say="{{ item.en }}">{% include 'english_speaking/_speaker.html' %}听英文战报</button>
+          <details data-report-script>
+            <summary>看原文</summary>
+            <p lang="en">{{ item.en }}</p>
+          </details>
+        </div>
+        <div class="sp-switch report-picks" role="group" aria-labelledby="report-prompt-{{ item.id }}">
+          {% for choice in item.choices %}
+          <button type="button" data-report-pick="{{ choice.score|join:'-' }}" data-hint="{{ choice.hint }}"
+                  aria-label="{{ item.players.0 }} {{ choice.score.0 }} 比 {{ choice.score.1 }} {{ item.players.1 }}">
+            <span lang="en">{{ item.players.0 }}</span>
+            <b>{{ choice.score.0 }} : {{ choice.score.1 }}</b>
+            <span lang="en">{{ item.players.1 }}</span>
+          </button>
+          {% endfor %}
+        </div>
+        <p role="status" data-report-feedback></p>
+      </div>
+      <div data-report-answer class="sp-{{ item.family }}">
+        <p class="report-score"><span lang="en">{{ item.players.0 }}</span><b>{{ item.score.0 }} : {{ item.score.1 }}</b><span lang="en">{{ item.players.1 }}</span></p>
+        {% include 'english_speaking/_sentence.html' with example=item %}
+        <p>{{ item.why }}</p>
+      </div>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+  </article>
+  {% endfor %}
+  <div class="sp-switch report-progress" data-report-actions hidden>
+    <span role="status">已选对 <b data-report-count>0</b> / {{ reports.items|length }} 场</span>
+    <button type="button" data-report-next>下一场 →</button>
+    <button type="button" data-report-reset>全部重来</button>
+  </div>
+  <p class="sp-takeaway" data-report-tip>{{ reports.tip }}</p>
+</section>

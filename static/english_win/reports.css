@@ -1,0 +1,37 @@
+[data-report-panel] {
+  display: grid; grid-template-columns: 39% minmax(0, 1fr); gap: clamp(.9rem, 2cqi, 1.6rem);
+  align-items: center; scroll-margin-top: 1rem;
+}
+[data-report-panel]:not([hidden]) + [data-report-panel] { margin-top: 1rem; }
+[data-report-panel="basketball"] { grid-template-columns: min(39%, 15.3rem) minmax(0, 1fr); }
+.win-reports figure { margin: 0; }
+.win-reports figure img { object-fit: contain; max-height: 23rem; background: var(--soft); }
+.win-reports figcaption { display: flex; flex-wrap: wrap; gap: .3em .65em; align-items: center; margin-top: .35rem; }
+.win-reports .sp-prompt { text-wrap: balance; }
+.report-listen { align-items: center; gap: .3em .8em; }
+.report-listen button { gap: .45em; }
+.report-listen button[data-playing] { background: var(--soft); border-color: var(--green); }
+.report-listen summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--green-dark); text-decoration: underline; text-underline-offset: .2em; }
+.report-listen details[open] { flex-basis: 100%; }
+.report-listen p { margin: 0; font-weight: 600; }
+.report-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
+.report-picks button, .report-score {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  gap: .45em; padding: .6em .3em; text-align: center;
+}
+.report-picks button[data-wrong] { color: var(--orange); border-color: currentColor; }
+.report-picks button[data-wrong] b { text-decoration: line-through; }
+.report-picks b, .report-score b { font-variant-numeric: tabular-nums; font-size: 1.35em; white-space: nowrap; }
+.report-score { margin: 0 0 .5em; background: var(--soft); color: var(--green-dark); font-weight: 650; border-radius: .6rem; }
+[data-report-feedback] { margin: .5em 0 0; font-weight: 600; color: var(--orange); }
+[data-report-feedback]:empty { margin: 0; }
+[data-report-answer] > p:last-child { margin: .6em 0 0; }
+.report-progress { margin: .7rem 0 0; align-items: center; }
+.report-progress span { color: var(--muted); margin-right: auto; }
+.report-progress b { font-size: 1.12em; color: var(--green-dark); }
+.report-progress [data-report-next] { background: var(--green-dark); color: var(--white); }
+@container (max-width: 75em) {
+  .report-picks { grid-template-columns: minmax(0, 1fr); }
+  .report-picks button { padding-block: .35em; }
+  [data-report-scenes] button { padding-inline: .55em; }
+}
