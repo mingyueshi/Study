@@ -1,4 +1,4 @@
-"""四词专题中共用的例句、照片、词卡、搭配与回看锚点。"""
+"""动词专题中共用的例句、照片、词卡、搭配与回看锚点。"""
 import json
 import re
 
@@ -65,7 +65,7 @@ class VerbTopic:
         return photos[key]
 
     def cards(self, items, photos):
-        self.require(tuple(card.get('id') for card in self.list(items, '词卡', 4)) == self.words, '词卡应与四个动词对应')
+        self.require(tuple(card.get('id') for card in self.list(items, '词卡')) == self.words, '词卡应与本课动词一一对应')
         cards = []
         for card in items:
             word = card['id']

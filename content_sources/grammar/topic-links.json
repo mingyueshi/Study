@@ -26,6 +26,11 @@
       "sample": "look at · see · watch · read"
     },
     {
+      "route": "english-senses",
+      "focus": "感官系动词",
+      "sample": "looks soft · sounds great · tastes like honey"
+    },
+    {
       "route": "english-wear",
       "focus": "穿戴动作与状态",
       "sample": "put it on · wear a hat · take it off · get dressed"
@@ -97,7 +102,8 @@
         "english-speaking",
         "english-bring",
         "english-borrow",
-        "english-wear"
+        "english-wear",
+        "english-senses"
       ],
       "reference": "词性、主谓结构和四种句子用途"
     },
@@ -136,7 +142,8 @@
     },
     "adjectives": {
       "topics": [
-        "english-comparison"
+        "english-comparison",
+        "english-senses"
       ],
       "reference": "形容词的位置和不规则词形补充"
     },

@@ -1,0 +1,110 @@
+{
+  "apple": {
+    "file": "apple.jpg",
+    "alt": "桌上的银色果碗里盛着红苹果，果皮上有几处亮光。",
+    "caption": "能从照片里看出苹果甜不甜吗？",
+    "author": "George E. Koronaios",
+    "url": "https://commons.wikimedia.org/wiki/File:Red_apples_in_a_silver_bowl.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "bread": {
+    "file": "bread.jpg",
+    "alt": "圆面包切开了，金黄的外皮包着浅色的面包心，旁边有些碎屑。",
+    "caption": "掰开外皮和按一下面包心，手上的感觉一样吗？",
+    "author": "Nutrition, Food Safety & Health",
+    "url": "https://commons.wikimedia.org/wiki/File:Sliced_loaf_of_sourdough_bread.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "cloud": {
+    "file": "cloud.jpg",
+    "alt": "树林上方的蓝天中飘着几朵白云，左边的一朵很大。",
+    "caption": "左边那朵白云让你想起了什么？",
+    "author": "Kr-val",
+    "url": "https://commons.wikimedia.org/wiki/File:Cumulus_humilis_sweden_2009.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "bell": {
+    "file": "bell.jpg",
+    "alt": "一把黄铜手摇铃，深棕色的木柄朝向左上方。",
+    "caption": "想象摇动手柄时发出的铃声。",
+    "author": "The wholesaler of fotogenlampor.se",
+    "url": "https://commons.wikimedia.org/wiki/File:Handringklocka.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "rose": {
+    "file": "rose.jpg",
+    "alt": "深绿的叶子间，一朵红玫瑰层层展开。",
+    "caption": "从远处能看见花色，凑近了还能闻到什么？",
+    "author": "Drsssuresh1961",
+    "url": "https://commons.wikimedia.org/wiki/File:Garden_red_rose.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "soup": {
+    "file": "soup.jpg",
+    "alt": "一只深绿色宽边碗里盛着橙红色的番茄汤。",
+    "caption": "先说说汤的颜色。想知道咸淡，还需要做什么？",
+    "author": "Stu Spivack",
+    "url": "https://commons.wikimedia.org/wiki/File:Tomato_soup.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "scarf": {
+    "file": "scarf.jpg",
+    "alt": "一位年轻女子围着浅蓝色的厚围巾，正在大笑。",
+    "caption": "看看围巾上的绒毛，想象摸起来的手感。",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "url": "https://commons.wikimedia.org/wiki/File:Young_woman_laughing_in_a_blue_scarf,_Quebec_City.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "lemon": {
+    "file": "lemon.jpg",
+    "alt": "左边是一个黄柠檬，右边半个柠檬露出了浅黄色的果肉。",
+    "caption": "看见切开的柠檬，你会想到什么味道？",
+    "author": "Evan-Amos",
+    "url": "https://commons.wikimedia.org/wiki/File:Lemon-Whole-Split.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "piano": {
+    "file": "piano.jpg",
+    "alt": "音乐厅的木地板上摆着一架黑色三角钢琴，琴凳就在琴键前方。",
+    "caption": "看见的是琴键。想知道音色，还得听一听。",
+    "author": "Reinhold Möller (Ermell)",
+    "url": "https://commons.wikimedia.org/wiki/File:Kissingen_Steinway_Regentenbau_0417RM0593.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "stone": {
+    "file": "stone.jpg",
+    "alt": "浅色平面上摆着五颗石子，一颗细长，旁边有一颗扁圆的灰色石子。",
+    "caption": "石子的形状能看见，凉不凉要怎么判断？",
+    "author": "Tim Green",
+    "url": "https://commons.wikimedia.org/wiki/File:Five_Pebbles.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "snow": {
+    "file": "snow.jpg",
+    "alt": "一个穿粉色外套的孩子用戴着灰手套的双手捧着雪。",
+    "caption": "手套上白白的雪，看起来像什么？",
+    "author": "Shixart1985",
+    "url": "https://commons.wikimedia.org/wiki/File:Child_holds_a_snowball_while_wearing_a_pink_winter_jacket_during_a_snow-covered_day_in_a_park.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "ice-cream": {
+    "file": "ice-cream.jpg",
+    "alt": "透明的碗里装着几球冰激凌，可以看见深色的小碎块。",
+    "caption": "这些冰激凌看起来像雪吗？",
+    "author": "Geoffreyrabbit",
+    "url": "https://commons.wikimedia.org/wiki/File:A_bowl_of_Ice_cream.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+}

@@ -1,0 +1,69 @@
+.sp-look { --sp-color: #205d9a; --sp-soft: #e4effa; --sp-tint-line: #99bee5; }
+.sp-sound { --sp-color: #755196; --sp-soft: #f3eafa; --sp-tint-line: #c9acd8; }
+.sp-smell { --sp-color: #21644c; --sp-soft: #e4f3e8; --sp-tint-line: #91c9aa; }
+.sp-taste { --sp-color: #9e421f; --sp-soft: #ffeede; --sp-tint-line: #eead78; }
+.sp-feel { --sp-color: #963f60; --sp-soft: #fbe8ee; --sp-tint-line: #da9fb5; }
+.sp-photo[data-photo="cloud"] img { object-position: left center; }
+.sp-photo:is([data-photo="lemon"], [data-photo="bell"], [data-photo="stone"]) img { object-fit: contain; background: #fff; }
+.sense-record, .senses-reading {
+  display: grid; grid-template-columns: 39% minmax(0, 1fr); gap: clamp(.8rem, 2.1cqi, 1.6rem);
+  align-items: start; scroll-margin-top: 1rem;
+}
+.sense-record:not([hidden]) + .sense-record, [data-sense-clue]:not([hidden]) + [data-sense-clue] { margin-top: 1rem; }
+:is(.sense-record, .senses-reading) figure { margin: 0; }
+:is(.sense-record, .senses-reading) figcaption { margin-top: .45rem; font-size: .9em; color: var(--muted); }
+:is(.sense-record, .senses-reading) .sp-credit { font-size: inherit; margin-right: 0; }
+.sense-record img { aspect-ratio: 1.7; object-fit: cover; }
+.sense-steps, .sense-record .sp-picks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.sense-steps button { padding-inline: .15em; gap: .35em; }
+.sense-steps span {
+  display: grid; place-items: center; border-radius: 50%; font-size: .9em; width: 1.5em; height: 1.5em;
+  background: var(--soft); color: var(--green-dark);
+}
+.sense-steps [data-done] span { background: #fbe49b; color: #30482c; }
+.sense-record .sp-prompt { font-size: 1.1em; font-weight: 500; line-height: 1.6; }
+.sense-record .sp-picks button { padding-inline: .1em; min-width: 0; font-size: 1.1em; }
+.sense-record .sp-cloze { margin-block: .65em; }
+[data-sense-hint] { margin: .65rem 0 0; }
+[data-sense-hint]:empty { margin: 0; }
+[data-sense-answer] > p { margin: .7rem 0; }
+[data-sense-next] { margin-left: auto; }
+.senses-lab { display: inline-flex; align-items: center; min-height: 44px; margin-top: .4rem; }
+.senses-pictures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.senses-pictures img { aspect-ratio: .85; object-fit: cover; }
+.senses-reading article + article { padding-top: .75em; margin-top: .75em; border-top: 1px solid var(--line); }
+.senses-reading h3 { font-size: 1.1em; margin: 0; }
+.senses-reading h3 + p { margin: .2em 0 .55em; color: var(--muted); font-size: .92em; }
+
+@container (min-width: 54em) {
+  .sp-cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .sp-card { grid-column: span 2; }
+  .sp-card:nth-last-child(-n+2) { grid-column: span 3; }
+  .sp-card:nth-last-child(-n+2) > .sp-photo img { aspect-ratio: 2.5; }
+}
+@container (max-width: 54em) {
+  .sp-cards { grid-template-columns: minmax(0, 1fr); }
+  .sp-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-content: start; column-gap: .8rem; }
+  .sp-card > .sp-photo { grid-column: 1; grid-row: 1 / 4; align-self: start; }
+  .sp-card :is(details, .sp-audio-status, [data-sp-return]) { grid-column: 1 / -1; }
+  .sp-card > .sp-photo img { aspect-ratio: 1.25; }
+  .sense-record { grid-template-columns: 32% minmax(0, 1fr); }
+  .sense-record img { aspect-ratio: .9; }
+  .sense-steps button { flex-direction: column; gap: .22em; font-size: .88em; }
+  .sense-record .sp-picks { gap: .28rem; }
+  .sense-record .sp-picks button { font-size: .94em; }
+  .sense-record .sp-stage { padding: .75rem; }
+  .senses-pictures { grid-template-columns: 1fr; }
+  .senses-pictures img { aspect-ratio: 1.55; }
+  .senses-reading { grid-template-columns: 33% minmax(0, 1fr); }
+}
+@container (max-width: 720px) {
+  html[data-reading-size="large"] .word-overview table { font-size: .92em; }
+  .word-overview .overview-example { min-width: 6.5em; }
+  .word-overview .overview-meaning { min-width: 4.5em; }
+  .word-overview .overview-word { gap: .1em .2em; }
+  .word-overview .overview-word b { font-size: 1.15em; }
+}
+html[data-reading-theme="dark"] .sp :is(.sp-look, .sp-sound, .sp-smell, .sp-taste, .sp-feel) { --sp-soft: var(--soft); }
+html[data-reading-theme="dark"] [data-sp-filter]:not([data-sp-filter="all"])[aria-pressed="true"] { color: #fff; }
+html[data-reading-theme="dark"] [data-sense-actions] button { color: var(--green-dark); }

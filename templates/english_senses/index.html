@@ -1,0 +1,24 @@
+{% extends 'grammar/_verb_topic.html' %}
+{% load static %}
+{% block verb_title %}look、sound、smell、taste、feel，五感怎么说？{% endblock %}
+{% block verb_hero %}
+  {% include 'grammar/_topic_hero.html' with title="look、sound、smell、taste、feel，五感怎么说？" intro="只看照片，能确定苹果甜吗？同一个苹果，眼睛、耳朵、鼻子、舌头和手指会告诉你不同的事。" only %}
+{% endblock %}
+{% block activity_styles %}
+<link rel="stylesheet" href="{% static 'english_senses/senses.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'english_senses/like.css' %}?v=1">
+{% endblock %}
+{% block activity_scripts %}
+<script src="{% static 'english_senses/senses.js' %}?v=1" defer></script>
+<script src="{% static 'english_senses/like.js' %}?v=1" defer></script>
+{% endblock %}
+{% block observation %}{% include 'english_senses/_observe.html' %}{% endblock %}
+{% block cards_heading %}五个词，什么时候说感受，什么时候说动作？{% endblock %}
+{% block activity %}{% include 'english_senses/_like.html' %}{% endblock %}
+{% block textbook %}{% include 'english_senses/_reading.html' %}{% endblock %}
+{% block after_extensions %}
+  <a class="sp-more senses-lab" href="{{ sound_lab.url }}">去声音实验，听两个音再说一说 →</a>
+{% endblock %}
+{% block observation_link %}<a href="#observe">找出感官线索</a>{% endblock %}
+{% block activity_link %}<a href="#like">要加 like 吗</a>{% endblock %}
+{% block textbook_link %}<a href="#reading">回到两篇课文</a>{% endblock %}

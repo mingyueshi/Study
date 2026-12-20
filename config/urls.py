@@ -20,7 +20,7 @@ from learning import views as learning
 from lexicon import views as lexicon
 from lexicon import pages as dictionary
 from config.health import health
-from grammar import borrow, bring, comparison, go, looking, mnemonics, negation, prepositions, pronouns, sentence_lab, shop, speaking, timeline, wear
+from grammar import borrow, bring, comparison, go, looking, mnemonics, negation, prepositions, pronouns, senses, sentence_lab, shop, speaking, timeline, wear
 
 admin.site.site_header = settings.NOVA_ADMIN_BRANDING['name']
 admin.site.site_title = '乐学堂后台'
@@ -81,6 +81,7 @@ urlpatterns = [
     path('english-go/', go.index, name='english-go'),
     path('english-prepositions/', prepositions.index, name='english-prepositions'),
     path('english-looking/', looking.index, name='english-looking'),
+    path('english-senses/', senses.index, name='english-senses'),
     path('english-wear/', wear.index, name='english-wear'),
     path('english-borrow/', borrow.index, name='english-borrow'),
     path('english-bring/', bring.index, name='english-bring'),

@@ -1,9 +1,9 @@
-/* 两个四词专题用同一套错题操作。按题目 ID 核对回看后保留的作答和焦点。 */
+/* 动词专题用同一套错题操作。按题目 ID 核对回看后保留的作答和焦点。 */
 'use strict';
 
 const assert = require('node:assert/strict');
 
-async function quiz(page, mistakes, alternatePair) {
+async function quiz(page, mistakes, alternatePair, total = 24) {
   const card = page.locator('[data-sp-question]:visible');
   const choose = () => card.locator('[data-sp-option][data-hint=""]').click();
   await page.click('[data-sp-kind=listen]');
@@ -15,7 +15,7 @@ async function quiz(page, mistakes, alternatePair) {
   await page.evaluate(() => { window.failure = null; });
   await page.click('[data-sp-kind=fill]');
   const seen = new Set();
-  for (let i = 0; i < 24; i++) {
+  for (let i = 0; i < total; i++) {
     const id = await card.getAttribute('data-sp-question');
     seen.add(id);
     if (mistakes.includes(id)) {
@@ -44,20 +44,20 @@ async function quiz(page, mistakes, alternatePair) {
     }
     await choose();
     assert.ok(await card.locator('[data-sp-answer]').isVisible());
-    if (i < 23) await page.click('[data-sp-next]');
+    if (i < total - 1) await page.click('[data-sp-next]');
   }
-  assert.equal(seen.size, 24);
-  assert.match(await page.innerText('[data-sp-complete]'), /24 道全部完成/);
-  assert.match(await page.innerText('[data-sp-stats]'), /首次答对 21 · 已订正 3/);
+  assert.equal(seen.size, total);
+  assert.match(await page.innerText('[data-sp-complete]'), new RegExp(total + ' 道全部完成'));
+  assert.match(await page.innerText('[data-sp-stats]'), new RegExp('首次答对 ' + (total - mistakes.length) + ' · 已订正 ' + mistakes.length));
   await page.click('[data-sp-missed]');
-  assert.match(await page.innerText('[data-sp-progress]'), /0 \/ 3/);
+  assert.match(await page.innerText('[data-sp-progress]'), new RegExp('0 / ' + mistakes.length));
   await choose();
   await page.click('[data-sp-all]');
-  assert.match(await page.innerText('[data-sp-progress]'), /24 \/ 24/);
+  assert.match(await page.innerText('[data-sp-progress]'), new RegExp(total + ' / ' + total));
   await card.locator('[data-sp-retry]').click();
-  assert.match(await page.innerText('[data-sp-stats]'), /首次答对 20 · 已订正 3/);
+  assert.match(await page.innerText('[data-sp-stats]'), new RegExp('首次答对 ' + (total - mistakes.length - 1) + ' · 已订正 ' + mistakes.length));
   await page.click('[data-sp-reset]');
-  assert.match(await page.innerText('[data-sp-progress]'), /0 \/ 24/);
+  assert.match(await page.innerText('[data-sp-progress]'), new RegExp('0 / ' + total));
 }
 
 module.exports = {quiz};

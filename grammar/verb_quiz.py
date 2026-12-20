@@ -1,10 +1,14 @@
-"""四词辨析共用三类练习。各专题单独校验容易产生歧义的选项。"""
+"""动词辨析共用三类练习。各专题单独校验容易产生歧义的选项。"""
 import re
 from collections import Counter
 
 from django.core.exceptions import ImproperlyConfigured
 
-GROUPS = (('fill', '选词填空', 12), ('fix', '实景改错', 6), ('listen', '听句辨意', 6))
+
+def _groups(size):
+    # 每个词六题，一半用来填空，其余平分给改错和听辨。
+    half = size * 3
+    return (('fill', '选词填空', half), ('fix', '实景改错', (half + 1) // 2), ('listen', '听句辨意', half // 2))
 
 
 def _check(condition, message):
@@ -70,7 +74,7 @@ def _validate(data, photos, family, verb, pairs, check_options):
     _check(isinstance(data, dict) and _chinese(data.get('title')) and _chinese(data.get('intro')),
            '缺少标题或说明')
     groups, questions, ids = [], [], set()
-    for kind, label, count in GROUPS:
+    for kind, label, count in _groups(len(words)):
         rows = data.get(kind)
         _check(isinstance(rows, list) and len(rows) == count, f'{label} 需要 {count} 题')
         batch = []
@@ -80,7 +84,7 @@ def _validate(data, photos, family, verb, pairs, check_options):
                    f'{label} 题目 ID 缺失或重复')
             ids.add(name)
             batch.append(_question(row, kind, photos, position, family, verb, reviews, check_options))
-        _check({item['family'] for item in batch} == words, f'{label} 要覆盖四个动词')
+        _check({item['family'] for item in batch} == words, f'{label} 要覆盖本课全部动词')
         groups.append({'kind': kind, 'label': label, 'questions': batch})
         questions.extend(batch)
     _check(len({q['sentence'] for q in questions}) == len(questions), '出现重复例句')

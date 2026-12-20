@@ -1,0 +1,317 @@
+{
+  "title": "从哪条线索知道的？",
+  "intro": "读情境，想想说话人是怎么知道的，再选动词。改错只换画线的词。听辨可以重听，答对后再看照片，试着把听到的话说一遍。",
+  "fill": [
+    {
+      "id": "window", "target": "pair-evidence",
+      "en": "Those apples ___ fresh.", "answer": "look",
+      "clue": "隔着商店的玻璃窗，你只能看到苹果红亮的外皮。说说它们给你的第一印象。",
+      "hints": {
+        "taste": "咬一口才知道吃起来怎么样。你还在橱窗外呢。",
+        "smell": "隔着玻璃，你还没闻到果香。想想现在能用哪种感官。"
+      },
+      "why": "透过玻璃看外表，选 look。those apples 是复数，后面直接用 look。fresh 说的是苹果显得很新鲜。"
+    },
+    {
+      "id": "phone", "target": "pair-voice",
+      "en": "Mia ___ sleepy on the phone.", "answer": "sounds",
+      "clue": "电话那头，Mia 说话慢吞吞的，还打了个哈欠。你从她的声音猜她困了。",
+      "hints": {
+        "looks": "你没有看到她的脸。哪一个词能说明判断来自她的声音？",
+        "feels": "Mia feels sleepy 说的是她自己觉得困。这里是你根据听到的声音在猜。"
+      },
+      "why": "sounds sleepy 表示听起来很困。换成视频通话，看到她揉眼睛，也可以说 Mia looks sleepy."
+    },
+    {
+      "id": "bakery", "target": "pair-aroma",
+      "en": "I can ___ fresh bread from here.", "answer": "smell",
+      "clue": "你还没走进面包店，一股刚烤好的面包香就飘到了街口。",
+      "hints": {
+        "taste": "你还没吃到面包。想一想，风把什么送到了街口？",
+        "smelled": "感官选对了。can 后面要用动词原形，smelled 是过去式。"
+      },
+      "why": "香气飘过来，鼻子闻到了，用 I can smell。这里的主语 I 是闻到香气的人，fresh bread 是闻到了什么。"
+    },
+    {
+      "id": "salt", "target": "pair-aroma",
+      "en": "This soup ___ too salty.", "answer": "tastes",
+      "clue": "喝下第一口汤，你才发现盐放多了。说说入口的滋味。",
+      "hints": {
+        "smells": "smells 说闻到的气味。你是喝了一口才知道的。",
+        "looks": "looks 说看到的样子。题目里哪一个动作让你知道盐放多了？"
+      },
+      "why": "喝进嘴里尝出太咸了，选 tastes。salty 形容汤的味道，too 表示咸过头了。"
+    },
+    {
+      "id": "desk", "target": "pair-touch",
+      "en": "The desk ___ smooth under my fingers.", "answer": "feels",
+      "clue": "闭上眼睛，用指尖轻轻划过桌面，一点儿也不扎手。",
+      "hints": {
+        "looks": "如果只观察桌面，可以说 looks smooth。现在你闭着眼睛呢。",
+        "sounds": "指尖划过去可能也有声音，这里说的是皮肤接触到桌面的感觉。"
+      },
+      "why": "under my fingers 提醒你，线索在指尖。The desk feels smooth. 说的是桌子摸起来很光滑。"
+    },
+    {
+      "id": "moon",
+      "en": "What are you ___ at?", "answer": "looking",
+      "clue": "朋友仰着头，眼睛一直盯着夜空。你想问他正在看什么。",
+      "hints": {
+        "look": "这里有 are，问的是眼下正在做的动作。想想 look 的 -ing 形式。",
+        "feeling": "问感受可以说 What are you feeling? 这里还保留了句尾的 at。"
+      },
+      "why": "look at 表示把目光投向某处。问“你在看什么”保留 at，回答可以说 I'm looking at the moon."
+    },
+    {
+      "id": "drum",
+      "en": "The drum ___ much louder yesterday.", "answer": "sounded",
+      "clue": "今天和昨天在同一个座位听演出。回想昨天，鼓声响得多了。",
+      "hints": {
+        "looked": "louder 比较声音的大小。鼓的外观能告诉你敲起来有多响吗？",
+        "sounds": "声音这条线索找对了。yesterday 提醒你说的是昨天。"
+      },
+      "why": "昨天听起来更响，用 sounded louder。much 放在比较级 louder 前面，意思是“响得多”。"
+    },
+    {
+      "id": "garden",
+      "en": "The garden ___ sweet after the rain last night.", "answer": "smelled",
+      "clue": "昨晚雨停了，你经过花园，空气里弥漫着一股甜香。",
+      "hints": {
+        "tasted": "空气里飘来的是花香。你没有把花放进嘴里。",
+        "smells": "是闻到了香味。再看 last night，该把动词变成什么形式？"
+      },
+      "why": "sweet 既能形容味道甜，也能形容气味香甜。说昨晚花园闻起来很香，用 smelled sweet。"
+    },
+    {
+      "id": "chef", "target": "pair-sample",
+      "en": "The chef is ___ the soup.", "answer": "tasting",
+      "clue": "厨师正在用小勺尝汤，想知道还要不要加盐。",
+      "hints": {
+        "smelling": "用鼻子闻香气可以选 smelling。厨师已经把一勺汤送进嘴里了。",
+        "tastes": "The soup tastes good. 说汤的味道。这里是厨师正在做一个动作，前面有 is。"
+      },
+      "why": "人主动尝东西时，taste 后面可以直接接食物。正在尝汤就说 is tasting the soup。"
+    },
+    {
+      "id": "better", "target": "pair-mood",
+      "en": "How are you ___ today?", "answer": "feeling",
+      "clue": "朋友昨天不舒服。你想问他今天自己感觉怎么样，他回答“好多了”。",
+      "hints": {
+        "felt": "felt 可以说昨天怎么样。这里有 are，问的是今天的状况。",
+        "sounding": "听他说话可以判断嗓音如何。这里要听他自己说身体舒不舒服。"
+      },
+      "why": "How are you feeling? 可以问对方当下的身体状况或心情。回答可以说 I'm feeling much better."
+    },
+    {
+      "id": "hill",
+      "en": "Yesterday the houses ___ tiny from the hilltop.", "answer": "looked",
+      "clue": "昨天站在山顶往下看，山脚下的房屋显得特别小。",
+      "hints": {
+        "felt": "你站在远处，只能用眼睛观察房屋的大小。",
+        "look": "houses 虽然是复数，但这里讲的是昨天看见的景象。"
+      },
+      "why": "从山顶看到的样子，用 looked。tiny 表示很小，房子本身的大小并没有变。"
+    },
+    {
+      "id": "alarm",
+      "en": "Why is the alarm still ___?", "answer": "sounding",
+      "clue": "你听见一阵持续的警报声。问问同伴，警报器怎么还在响？",
+      "hints": {
+        "sounds": "The alarm sounds. 可以表示警报响起。空格前已有 is 和 still，要说它此刻还在响。",
+        "looking": "looking 可以说某人正在看东西。这里传来的是声音。"
+      },
+      "why": "sound 也可以表示发出声音。is still sounding 说警报声此刻还在持续，这里不用在后面加形容词。"
+    },
+    {
+      "id": "flowers",
+      "en": "Max is ___ the flowers one by one.", "answer": "smelling",
+      "clue": "Max 把鼻子凑到花朵旁边，一朵接一朵地闻。",
+      "hints": {
+        "tasting": "这里他用的是鼻子。换成 tasting 就成了把花放进嘴里尝。",
+        "smells": "Max smells the flowers. 可以说他闻花。现在空位前已有 is，要说正在做什么。"
+      },
+      "why": "is smelling the flowers 描述主动闻花的动作。换成 The flowers smell sweet. 就是说花闻起来香甜。"
+    },
+    {
+      "id": "tea",
+      "en": "Can you ___ the lemon in this tea?", "answer": "taste",
+      "clue": "调茶师给你喝了一小口茶，想知道你能不能尝出里面有柠檬。",
+      "hints": {
+        "smell": "问能不能闻到柠檬香可以选 smell。这次要说的是喝进嘴里的味道。",
+        "tasted": "选对了感官。can you 后面用动词原形，试试把过去式变回来。"
+      },
+      "why": "taste the lemon 可以表示尝出柠檬味。Can you taste ...? 就是在问“你尝得出来吗？”"
+    },
+    {
+      "id": "stage", "target": "pair-mood",
+      "en": "I ___ nervous before yesterday's show.", "answer": "felt",
+      "clue": "你回想昨天上台前的心情。虽然说话很镇定，心里却很紧张。",
+      "hints": {
+        "sounded": "sounded nervous 会让人以为从声音里听出了紧张。你说话时很镇定。",
+        "feel": "感觉选对了。讲昨天演出前的事，feel 要换成过去式。"
+      },
+      "why": "说自己心里紧张，用 feel nervous。feel 的过去式是不规则的 felt。"
+    }
+  ],
+  "fix": [
+    {
+      "id": "cloud", "photo": "cloud",
+      "en": "That cloud ___ like cotton.", "wrong": "feels", "answer": "looks",
+      "clue": "仰头望着天上的白云，把它的样子比作一团棉花。",
+      "hints": {
+        "feels": "feels like cotton 是摸起来像棉花。地面上的你能伸手摸到云吗？",
+        "look": "用眼睛判断，方向对了。主语 That cloud 只有一朵，动词末尾要加什么？"
+      },
+      "why": "说外观相似，用 looks like。cotton 是名词。换成形容词 fluffy，就直接说 That cloud looks fluffy."
+    },
+    {
+      "id": "bell", "photo": "bell",
+      "en": "Does the bell ___ like a bird?", "wrong": "sounds", "answer": "sound",
+      "clue": "同伴说铃声很特别。你想问那声音像不像鸟叫。",
+      "hints": {
+        "sounds": "把 The bell sounds ... 改成以 Does 开头的疑问句，实义动词要变回原形。",
+        "look": "look like a bird 会问外形像不像鸟。你要问的是铃声。"
+      },
+      "why": "问听起来像什么，用 Does the bell sound like ...? 这里的 a bird 指让你联想到的声音来源。"
+    },
+    {
+      "id": "bread", "photo": "bread", "target": "pair-aroma",
+      "en": "The bread ___ wonderful!", "wrong": "tastes", "answer": "smells",
+      "clue": "面包刚出炉，香气扑鼻。还没吃到，你先夸一夸这股香气。",
+      "hints": {
+        "tastes": "tastes wonderful 会让人以为你已经吃过了。你最先注意到的是什么？",
+        "smell": "是用鼻子闻到的。这里 bread 是不可数名词，动词按单数变化。"
+      },
+      "why": "闻到面包香，用 smells wonderful。咬一口，觉得很好吃，可以接着说 It tastes wonderful, too!"
+    },
+    {
+      "id": "apple", "photo": "apple", "target": "pair-evidence",
+      "en": "The apple ___ sour when I bit into it.", "wrong": "looked", "answer": "tasted",
+      "clue": "苹果的颜色很诱人，昨天咬了一口才发现它酸得让人皱眉。",
+      "hints": {
+        "looked": "looked 说的是看上去的样子。哪一个动作让你知道它是酸的？",
+        "tastes": "找对感觉了。bit 是 bite 的过去式，前面也要说那一口尝起来怎么样。"
+      },
+      "why": "咬下去才尝出酸味，用 tasted sour。taste 以 e 结尾，过去式只加 d。"
+    },
+    {
+      "id": "stone", "photo": "stone", "target": "pair-touch",
+      "en": "These stones ___ smooth.", "wrong": "feels", "answer": "feel",
+      "clue": "几颗小石子装在布袋里。你把手伸进袋子，没看见它们，却摸出了光滑的表面。",
+      "hints": {
+        "feels": "This stone feels smooth. 说的是一颗石子。这里的 These stones 有几颗？",
+        "look": "照片上能看到石子，但句子说的是手伸进布袋时的感受。"
+      },
+      "why": "用手摸出来的光滑，选 feel。主语 These stones 是复数，一般现在时用动词原形。"
+    },
+    {
+      "id": "snow", "photo": "snow", "target": "pair-evidence",
+      "en": "The snow in your hands ___ like ice cream.", "wrong": "looks", "answer": "looked",
+      "clue": "回想昨天同伴捧起雪的那一刻。你站在旁边，觉得那捧雪看上去像冰激凌。",
+      "hints": {
+        "looks": "根据样子打比方，感官选对了。还记得这是昨天看见的吗？",
+        "tasted": "这里用眼睛观察就够了。tasted like ice cream 说的是吃起来的味道。"
+      },
+      "why": "昨天看上去像冰激凌，用 looked like ice cream。这句话只比较外观，没说雪的味道。"
+    },
+    {
+      "id": "keys", "photo": "piano",
+      "en": "The piano ___ out of tune.", "wrong": "looks", "answer": "sounds",
+      "clue": "今天刚弹了几个音，你就听出这架钢琴跑调了。告诉朋友你现在的判断。",
+      "hints": {
+        "looks": "只看琴键很难判断音准。你是听了几个音才发现的。",
+        "sound": "音准靠耳朵判断。主语 The piano 是一架钢琴，动词要用第三人称单数。"
+      },
+      "why": "out of tune 表示音不准。sounds out of tune 表示听起来跑调了。"
+    },
+    {
+      "id": "lemon", "photo": "lemon",
+      "en": "Lemons usually ___ sour.", "wrong": "tastes", "answer": "taste",
+      "clue": "你在给没吃过柠檬的小朋友介绍柠檬吃起来一般是什么滋味。",
+      "hints": {
+        "tastes": "一个柠檬可以说 A lemon tastes sour. 这里开头是复数 Lemons。",
+        "smell": "要说的是吃起来的滋味。smell 说的是鼻子闻到的气味。"
+      },
+      "why": "这里的 Lemons 泛指柠檬，用复数。usually 说明一般情况，后面仍然用 taste。"
+    }
+  ],
+  "listen": [
+    {
+      "id": "piano", "photo": "piano", "target": "pair-voice",
+      "sentence": "You sounded nervous when you sang by the piano.",
+      "clue": "同伴回忆刚才的表演。听清他是根据什么作出判断的。",
+      "answer": "你在钢琴旁唱歌时，声音听起来有点紧张。",
+      "hints": {
+        "你在钢琴旁唱歌时，样子看起来有点紧张。": "外表给人的印象要用 looked。你听到的是这个词吗？",
+        "你在钢琴旁唱歌时，自己心里觉得有点紧张。": "自己心里的感觉可以用 felt。听听同伴是怎样知道的。"
+      },
+      "why": "sounded nervous 说的是从歌声中听出了紧张。by the piano 说明唱歌的位置。"
+    },
+    {
+      "id": "ice-cream", "photo": "ice-cream", "target": "pair-sample",
+      "sentence": "This ice cream tastes like coffee.",
+      "clue": "听听说话人拿什么和什么作比较。",
+      "answer": "这个冰激凌吃起来像咖啡。",
+      "hints": {
+        "这杯咖啡喝起来像冰激凌。": "先听主语。开口说的是 This ice cream 还是 This coffee？",
+        "这个冰激凌闻起来像咖啡。": "闻起来像会用 smells like。再听一次 like 前面的词。"
+      },
+      "why": "This ice cream 是正在品尝的食物，tastes like coffee 说它尝起来像咖啡。"
+    },
+    {
+      "id": "roses", "photo": "rose",
+      "sentence": "I could smell the rose before I saw it.",
+      "clue": "注意 before，哪件事先发生？",
+      "answer": "我还没看见玫瑰，就闻到了花香。",
+      "hints": {
+        "我先看到了玫瑰，后来才闻到花香。": "再听 before 前面的部分。说话人先闻到，还是先看到？",
+        "我看到了玫瑰，却一直闻不到花香。": "could smell 说明闻得到。你听见否定的词了吗？"
+      },
+      "why": "could smell 表示当时能闻到。before I saw it 把闻到花香的时间定在看见玫瑰之前。"
+    },
+    {
+      "id": "scarf", "photo": "scarf", "target": "pair-touch",
+      "sentence": "This scarf feels soft against my neck.",
+      "clue": "留意围巾接触到身体的哪个部位。",
+      "answer": "这条围巾贴在我脖子上，感觉很柔软。",
+      "hints": {
+        "这条围巾看上去很柔软，我还没围过。": "听听动词和句尾的 against my neck。围巾有没有碰到皮肤？",
+        "我用手摸了摸围巾，觉得很柔软。": "手摸也能感觉到柔软，但原句最后提到的是哪一个部位？"
+      },
+      "why": "feels soft 说触感很柔软。against my neck 表示围巾贴着我的脖子。"
+    },
+    {
+      "id": "onion", "photo": "soup", "target": "pair-aroma",
+      "sentence": "The soup smells like onions.",
+      "clue": "说话人发现汤里有一股特别的味道。他是怎么知道的？",
+      "answer": "这碗汤闻起来有股洋葱味。",
+      "hints": {
+        "这碗汤喝起来有股洋葱味。": "喝进嘴里尝到会说 tastes。再听听 like 前的词。",
+        "洋葱闻起来有股汤的味道。": "先出现的是 The soup。like 后面才是让人联想到的东西。"
+      },
+      "why": "smells like onions 说闻起来像洋葱。单凭这句话还不能断定汤里一定加了洋葱。"
+    },
+    {
+      "id": "smaller", "photo": "bell",
+      "sentence": "The bell looks smaller in the photo than it really is.",
+      "clue": "对比照片和实物。听听哪一个显得小。",
+      "answer": "照片里的手摇铃看上去比实物小。",
+      "hints": {
+        "照片里的手摇铃看上去比实物大。": "再听听比较级。smaller 和 bigger 哪一个表示更小？",
+        "铃声听起来比原来轻了。": "in the photo 指向照片。听清是 looks 还是 sounds。"
+      },
+      "why": "looks smaller 是看上去更小。than it really is 引出比较的另一边，也就是手摇铃的实际大小。"
+    },
+    {
+      "id": "gloves", "photo": "snow",
+      "sentence": "My hands felt cold even with my gloves on.",
+      "clue": "留意 even 和句末的 on。说话人当时戴着手套吗？",
+      "answer": "即使戴着手套，我的手当时还是觉得冷。",
+      "hints": {
+        "我摘了手套以后，手才开始觉得冷。": "with my gloves on 说明那时还戴着手套。",
+        "我一戴上手套，就觉得手暖和了。": "注意 felt 后面的形容词。说话人当时是冷还是暖？"
+      },
+      "why": "felt cold 描述当时的体感。even with my gloves on 说明尽管手套还戴着，手却依然很冷。"
+    }
+  ]
+}

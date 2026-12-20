@@ -1,0 +1,43 @@
+<section class="sp-section senses-like" id="like" aria-labelledby="like-title">
+  <h2 id="like-title">换个说法，要加 <span lang="en">like</span> 吗？</h2>
+  <p class="sp-intro" data-like-intro hidden>{{ like.intro }}</p>
+  <noscript><p class="sp-intro">比较每张照片旁的两句话。哪句说特点，哪句打比方？</p></noscript>
+  <div class="sp-switch" role="group" aria-label="选择练习对象" data-like-scenes hidden>
+    {% for scene in like.scenes %}
+    <button type="button" data-like-scene="{{ scene.id }}" aria-controls="like-{{ scene.id }}">{{ scene.label }}</button>
+    {% endfor %}
+  </div>
+  {% for scene in like.scenes %}
+  <article class="sp-{{ scene.family }}" id="like-{{ scene.id }}" data-like-panel="{{ scene.id }}" data-sp-unit aria-label="{{ scene.label }}">
+    <figure>
+      {% include 'english_speaking/_photo.html' with photo=scene.photo %}
+      <figcaption>{{ scene.photo.caption }} <a href="#credit-{{ scene.id }}" class="sp-credit">照片来源</a></figcaption>
+    </figure>
+    <div>
+      {% for row in scene.rows %}
+      <div data-like-row="{{ row.kind }}">
+        <div data-like-try hidden>
+          <p lang="en" id="like-{{ scene.id }}-{{ row.kind }}">{{ row.before }}<span class="like-blank" aria-hidden="true"></span><span class="sp-vh" lang="zh">空格</span> {{ row.ending }}.</p>
+          <div class="sp-switch" role="group" aria-labelledby="like-{{ scene.id }}-{{ row.kind }}">
+            <button type="button" data-like-pick="direct">直接接</button>
+            <button type="button" data-like-pick="like">加 <span lang="en">like</span></button>
+          </div>
+        </div>
+        <div data-like-answer>
+          {% include 'english_speaking/_sentence.html' with example=row %}
+        </div>
+        <p role="status" data-like-hint
+           {% if row.kind == 'adj' %}data-error="{{ row.ending }} 是形容词。说它怎么样，试试直接接。"
+           {% else %}data-error="{{ row.ending }} 说的是另一种事物。想说“像它”，试试加 like。"{% endif %}></p>
+      </div>
+      {% endfor %}
+      <div class="sp-switch like-progress" data-like-actions hidden>
+        <span role="status">已拼对 <b data-like-count>0</b> / 2 句</span>
+        <button type="button" data-like-reset>本组重来</button>
+      </div>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+  </article>
+  {% endfor %}
+  <p class="sp-takeaway">{{ like.tip }}</p>
+</section>

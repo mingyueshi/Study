@@ -1,0 +1,203 @@
+{
+  "scenes": [
+    {
+      "id": "apple", "label": "红苹果", "caption": "从碗里选一个红苹果。先看照片，再读一个孩子拿起它之后的记录。",
+      "steps": [
+        {"label": "第一眼", "clue": "还没碰到苹果，我就发现果皮上有一小块亮光。", "before": "The apple ", "word": "looks", "after": " shiny.", "zh": "这个苹果看起来亮亮的。", "why": "照片能让你看到反光。只凭这点，还不能说苹果吃起来甜。"},
+        {"label": "拿起来", "clue": "指尖沿着果皮滑过去，一点也不扎手。", "before": "The skin ", "word": "feels", "after": " smooth.", "zh": "果皮摸起来很光滑。", "why": "光滑也能用眼睛判断。这次有指尖滑过的线索，所以说的是手感。"},
+        {"label": "凑近些", "clue": "还没咬，鼻子已经闻到一股甜香。", "before": "The apple ", "word": "smells", "after": " sweet.", "zh": "这个苹果闻起来香甜。", "why": "sweet 可以描述香气，也可以描述口味。此时还没入口。"},
+        {"label": "咬一口", "clue": "咔嚓！连坐在旁边的朋友都听见了。", "before": "The crunch ", "word": "sounds", "after": " loud.", "zh": "这声咔嚓听起来很响。", "why": "这句的主语换成了 the crunch，也就是咬下去发出的咔嚓声。"},
+        {"label": "细细品", "clue": "舌尖先尝到一丝酸，和刚才闻到的甜香不太一样。", "before": "The apple ", "word": "tastes", "after": " a little sour.", "zh": "这个苹果尝起来有点酸。", "why": "尝过才知道口味。闻着甜、吃着酸可以同时成立。"}
+      ]
+    },
+    {
+      "id": "bread", "label": "一块面包", "caption": "面包出炉后，放凉切开。跟着面包师的记录，想想他是怎么判断的。",
+      "steps": [
+        {"label": "看表面", "clue": "隔着橱窗，能看到面包烤出了金黄的外皮。", "before": "The crust ", "word": "looks", "after": " golden.", "zh": "面包皮看起来金黄金黄的。", "why": "隔着玻璃也能看见颜色，golden 描述面包皮的样子。"},
+        {"label": "打开门", "clue": "一开门，一股新烤面包的香气就飘了出来。", "before": "The bread ", "word": "smells", "after": " wonderful.", "zh": "这面包闻起来真香。", "why": "面包还没入口，吸引你的是飘过来的香气。"},
+        {"label": "掰开时", "clue": "我掰开面包。安静的店里传来一声清脆的咔嚓。", "before": "The crack ", "word": "sounds", "after": " sharp.", "zh": "这声咔嚓听起来很清脆。", "why": "这里的 sharp 形容声音短促清晰，不是在说刀刃锋利。"},
+        {"label": "轻轻按", "clue": "我用手指按了一下面包中间，蓬松的部分陷了下去。", "before": "The bread ", "word": "feels", "after": " soft inside.", "zh": "面包里面摸起来很软。", "why": "手指按下去才感受到里面很软。这次的线索来自触摸。"},
+        {"label": "尝一片", "clue": "我吃了一小片，嘴里有淡淡的咸味。", "before": "The bread ", "word": "tastes", "after": " slightly salty.", "zh": "这面包尝起来有点咸。", "why": "slightly 表示程度轻。说出嘴里尝到的咸味，用 tastes。"}
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "hint": "looks 说的是眼睛看到的样子。记录里还有哪条线索？",
+      "id": "look", "photo": "cloud", "label": "从外表判断",
+      "overview": {"ipa": "lʊk", "meaning": "看起来", "usage": "根据看到的样子作判断"},
+      "rule": "云在天上，你没有摸到它。说云看起来软绵绵的，用 look 接 soft。",
+      "note": "The cloud looks soft. 说云的样子。I look at the cloud. 说我把目光投向云，at 后面是看的对象。",
+      "examples": [
+        {"before": "Those clouds ", "word": "look", "after": " soft.", "zh": "那些云看起来软绵绵的。"},
+        {"before": "This one ", "word": "looks", "after": " like a rabbit.", "zh": "这一朵看起来像只兔子。"},
+        {"before": "The sky ", "word": "looked", "after": " dark an hour ago.", "zh": "一小时前，天空看起来很暗。"},
+        {"before": "I'm ", "word": "looking", "after": " at the clouds.", "zh": "我正在看云。"}
+      ],
+      "wrong": {"bad": "Those clouds look softly.", "good": "Those clouds look soft."}
+    },
+    {
+      "hint": "sounds 说的是听到的声音。这里是耳朵告诉你的吗？",
+      "id": "sound", "photo": "piano", "label": "从声音或话语判断",
+      "overview": {"ipa": "saʊnd", "meaning": "听起来", "usage": "描述声音，也能评价听到的主意"},
+      "rule": "听过琴声，能说它听起来怎么样。听朋友讲完计划，也可以用 That sounds great! 表示赞同。",
+      "note": "sound 也能表示发出声音。The alarm is sounding. 说警报正在响，和 The alarm sounds loud. 说警报声很响，用法不同。",
+      "examples": [
+        {"before": "These notes ", "word": "sound", "after": " beautiful together.", "zh": "这几个音一起弹真好听。"},
+        {"before": "Your idea ", "word": "sounds", "after": " great!", "zh": "你的主意听起来真不错！"},
+        {"before": "His voice ", "word": "sounded", "after": " familiar.", "zh": "他的声音听起来很熟悉。"},
+        {"before": "The alarm is ", "word": "sounding", "after": " now.", "zh": "警报现在正在响。"}
+      ],
+      "wrong": {"bad": "That sounds like great!", "good": "That sounds great!"}
+    },
+    {
+      "hint": "smells 说的是气味。找找有没有鼻子闻到的线索。",
+      "id": "smell", "photo": "rose", "label": "鼻子闻到的气味",
+      "overview": {"ipa": "smel", "meaning": "闻起来", "usage": "让发出气味的东西作主语"},
+      "rule": "说花闻起来香，花作主语。说一个人正在闻花，人作主语，花放在动词后面。",
+      "note": "smell 的过去式可以写 smelled，英式英语也常见 smelt。闻到某种气味还可以说 I can smell smoke.",
+      "examples": [
+        {"before": "The roses ", "word": "smell", "after": " sweet.", "zh": "玫瑰闻起来有股甜香。"},
+        {"before": "My soap ", "word": "smells", "after": " like roses.", "zh": "我的肥皂闻起来像玫瑰。"},
+        {"before": "The kitchen ", "word": "smelled", "after": " of fresh bread.", "zh": "厨房里有股新鲜面包的香气。"},
+        {"before": "Mia is ", "word": "smelling", "after": " a rose.", "zh": "Mia 正在闻一朵玫瑰。"}
+      ],
+      "wrong": {"bad": "This rose smell sweet.", "good": "This rose smells sweet."}
+    },
+    {
+      "hint": "tastes 说的是入口的味道。留意记录里写的是哪种感受。",
+      "id": "taste", "photo": "lemon", "label": "入口后的味道",
+      "overview": {"ipa": "teɪst", "meaning": "尝起来", "usage": "描述食物或饮料入口后的味道"},
+      "rule": "要说柠檬尝起来酸，让柠檬作主语，后面接形容词 sour。换成人作主语，taste 还可以表示品尝。",
+      "note": "问口味可以说 How does it taste? 想问味道像什么，可以说 What does it taste like? 两句都有 does，后面用原形。",
+      "examples": [
+        {"before": "Lemons ", "word": "taste", "after": " sour.", "zh": "柠檬尝起来酸酸的。"},
+        {"before": "This drink ", "word": "tastes", "after": " like lemon juice.", "zh": "这杯饮料尝起来像柠檬汁。"},
+        {"before": "The soup ", "word": "tasted", "after": " a bit salty.", "zh": "那碗汤尝起来有点咸。"},
+        {"before": "The cook is ", "word": "tasting", "after": " the soup.", "zh": "厨师正在尝汤。"}
+      ],
+      "wrong": {"bad": "Does it tastes sour?", "good": "Does it taste sour?"}
+    },
+    {
+      "hint": "feels 在这里说手感。记录里描述的是手指碰到的感觉吗？",
+      "id": "feel", "photo": "stone", "label": "手感、身体和心情",
+      "overview": {"ipa": "fiːl", "meaning": "摸起来，感到", "usage": "物作主语说手感，人作主语说感受"},
+      "rule": "石头摸起来凉，说的是手感。我觉得冷，说的是身体感受。紧张、兴奋也能用 feel 表达。",
+      "note": "feel 的过去式和过去分词都是 felt。说眼下的身体状况，I feel better. 和 I'm feeling better. 都可以。",
+      "examples": [
+        {"before": "The stones ", "word": "feel", "after": " cool.", "zh": "这些石子摸起来凉凉的。"},
+        {"before": "This towel ", "word": "feels", "after": " damp.", "zh": "这条毛巾摸起来潮潮的。"},
+        {"before": "I ", "word": "felt", "after": " nervous before the show.", "zh": "演出前我感到紧张。"},
+        {"before": "How are you ", "word": "feeling", "after": " today?", "zh": "你今天感觉怎么样？"}
+      ],
+      "wrong": {"bad": "I feeled tired yesterday.", "good": "I felt tired yesterday."}
+    }
+  ],
+  "pairs": [
+    {
+      "id": "evidence", "label": "看过和尝过", "title": "苹果看起来熟了，吃起来一定甜吗？",
+      "a": {"id": "look", "photo": "apple", "en": "looks ripe", "zh": "看上去熟了", "sentence": {"before": "This apple ", "word": "looks", "after": " ripe.", "zh": "这个苹果看起来熟了。"}},
+      "b": {"id": "taste", "photo": "apple", "en": "tastes sour", "zh": "吃起来酸", "sentence": {"before": "It ", "word": "tastes", "after": " sour.", "zh": "它吃起来是酸的。"}},
+      "tip": "第一句是看外表得出的印象。第二句补充了尝过之后的发现。即使两个人说的是同一个苹果，这两句也不矛盾。"
+    },
+    {
+      "id": "aroma", "label": "鼻子和舌头", "title": "都说 good，哪句话说的是汤的口味？",
+      "a": {"id": "smell", "photo": "soup", "en": "smells good", "zh": "闻着香", "sentence": {"before": "The soup ", "word": "smells", "after": " good.", "zh": "汤闻起来很香。"}},
+      "b": {"id": "taste", "photo": "soup", "en": "tastes good", "zh": "喝着香", "sentence": {"before": "The soup ", "word": "tastes", "after": " good.", "zh": "汤喝起来很美味。"}},
+      "tip": "如果是你自己在描述这碗汤，闻到香气就能说第一句。第二句是你喝了一口后的评价。good 描述的是汤。"
+    },
+    {
+      "id": "voice", "label": "眼睛和耳朵", "title": "只看钢琴照片，哪句话还需要听过琴声才能说？",
+      "a": {"id": "look", "photo": "piano", "en": "looks heavy", "zh": "看上去很重", "sentence": {"before": "The piano ", "word": "looks", "after": " heavy.", "zh": "钢琴看起来很重。"}},
+      "b": {"id": "sound", "photo": "piano", "en": "sounds bright", "zh": "听上去很明亮", "sentence": {"before": "The piano ", "word": "sounds", "after": " bright.", "zh": "钢琴的音色听起来很明亮。"}},
+      "tip": "heavy 是从外形推测的分量。bright 在这里形容音色，琴身是黑色的，琴声依然可以很明亮。"
+    },
+    {
+      "id": "touch", "label": "眼睛和手指", "title": "同样说 soft，哪句话多了一条触摸的线索？",
+      "a": {"id": "look", "photo": "scarf", "en": "looks soft", "zh": "看着柔软", "sentence": {"before": "That scarf ", "word": "looks", "after": " soft.", "zh": "那条围巾看上去很软。"}},
+      "b": {"id": "feel", "photo": "scarf", "en": "feels soft", "zh": "摸着柔软", "sentence": {"before": "It ", "word": "feels", "after": " soft.", "zh": "它摸起来很软。"}},
+      "tip": "形容词 soft 没变，判断的依据变了。看到毛茸茸的表面用 looks，说手指实际碰到的触感用 feels。"
+    },
+    {
+      "id": "sample", "label": "汤和厨师", "title": "是谁在尝？谁尝起来咸？",
+      "a": {"id": "taste", "photo": "soup", "en": "tastes salty", "zh": "尝起来咸", "sentence": {"before": "The soup ", "word": "tastes", "after": " salty.", "zh": "汤尝起来很咸。"}},
+      "b": {"id": "taste", "photo": "soup", "en": "tasting the soup", "zh": "正在尝汤", "sentence": {"before": "The chef is ", "word": "tasting", "after": " the soup.", "zh": "厨师正在尝汤。"}},
+      "tip": "第一句里 salty 描述汤的味道，tastes 是系动词。第二句里厨师做出品尝的动作，the soup 是被品尝的对象，这时可以用进行时。"
+    },
+    {
+      "id": "mood", "label": "猜测和自述", "title": "演出前打电话，谁最清楚自己紧不紧张？",
+      "a": {"id": "sound", "photo": "piano", "en": "sound nervous", "zh": "听上去紧张", "sentence": {"before": "You ", "word": "sound", "after": " nervous.", "zh": "听你的声音，你好像很紧张。"}},
+      "b": {"id": "feel", "photo": "piano", "en": "feel excited", "zh": "感到兴奋", "sentence": {"before": "Actually, I ", "word": "feel", "after": " excited!", "zh": "其实我很兴奋！"}},
+      "tip": "朋友听到你语速变快，用 sound 说出他的猜测。你知道自己的感受，用 feel 说出心情。这里的 feel 和手摸东西无关。"
+    }
+  ],
+  "phrases": [
+    {"id": "look", "en": "look tired", "zh": "看起来累"},
+    {"id": "look", "en": "look fresh", "zh": "看起来新鲜"},
+    {"id": "look", "en": "look like a star", "zh": "看起来像星星"},
+    {"id": "look", "en": "look at the sky", "zh": "看天空"},
+    {"id": "sound", "en": "sound good", "zh": "听起来不错"},
+    {"id": "sound", "en": "sound familiar", "zh": "听起来耳熟"},
+    {"id": "sound", "en": "sound like rain", "zh": "听起来像雨声"},
+    {"id": "sound", "en": "sound the alarm", "zh": "拉响警报"},
+    {"id": "smell", "en": "smell sweet", "zh": "闻起来香甜"},
+    {"id": "smell", "en": "smell fresh", "zh": "闻起来清新"},
+    {"id": "smell", "en": "smell like mint", "zh": "闻起来像薄荷"},
+    {"id": "smell", "en": "smell smoke", "zh": "闻到烟味"},
+    {"id": "taste", "en": "taste sour", "zh": "尝起来酸"},
+    {"id": "taste", "en": "taste bitter", "zh": "尝起来苦"},
+    {"id": "taste", "en": "taste like honey", "zh": "尝起来像蜂蜜"},
+    {"id": "taste", "en": "taste the sauce", "zh": "尝尝酱汁"},
+    {"id": "feel", "en": "feel cold", "zh": "觉得冷"},
+    {"id": "feel", "en": "feel better", "zh": "感觉好些"},
+    {"id": "feel", "en": "feel proud", "zh": "感到自豪"},
+    {"id": "feel", "en": "feel like silk", "zh": "摸起来像丝绸"}
+  ],
+  "reading": [
+    {
+      "id": "4a-u3-d3", "speaker": "孩子",
+      "before": "Does it ", "word": "taste", "after": " like ice cream?", "zh": "它尝起来像冰激凌吗？",
+      "question": "孩子问的是外形还是味道？为什么用 taste？",
+      "tip": "孩子好奇雪的味道像不像冰激凌。like 引出拿来作比较的食物，前面的 Does 已经和 it 对应，后面用原形 taste。"
+    },
+    {
+      "id": "4b-u2-d2", "speaker": "Amy",
+      "before": "Dear Lingling, thank you. I'm ", "word": "feeling", "after": " better now.", "zh": "亲爱的 Lingling，谢谢你，我现在感觉好多了。",
+      "question": "Amy 在摸什么东西吗？better 是和什么时候比？",
+      "tip": "Amy 之前生病了。她在信里说自己现在比之前舒服些了。这里 feeling 说的是身体状况，better 是 well 的比较级。"
+    }
+  ],
+  "extensions": [
+    {
+      "title": "feel like 后面还可以接动作",
+      "text": "第一句的主语是毯子，like 后面是羊毛，比较的是手感。第二句的主语是人，feel like doing something 表示想做某事。换成否定，I don't feel like going out. 就是“我不想出门”。",
+      "examples": [
+        {"en": "This blanket feels like wool.", "zh": "这条毯子摸起来像羊毛。"},
+        {"en": "I feel like taking a walk.", "zh": "我想去散散步。"}
+      ]
+    },
+    {
+      "title": "两个音，哪个更高？哪个更响？",
+      "text": "higher 比的是音调，louder 比的是响度。在声音实验里，先只调振动快慢，再只调振动幅度。听完两个音，选一句说出差别。",
+      "examples": [
+        {"en": "The second note sounds higher.", "zh": "第二个音听起来更高。"},
+        {"en": "The second note sounds louder.", "zh": "第二个音听起来更响。"}
+      ]
+    }
+  ],
+  "links": [
+    {"route": "science-lab", "anchor": "lesson-su4-5", "label": "声音实验，听听音调和响度"},
+    {"route": "english-looking", "label": "look、see 和 watch 怎么分"},
+    {"route": "grammar", "query": {"chapter": "adjectives"}, "label": "形容词放在哪里"},
+    {"route": "english-mnemonics", "anchor": "confusing-usage", "label": "易混词与搭配口诀"}
+  ],
+  "sources": [
+    {"label": "英国文化教育协会 · 系动词与形容词", "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/link-verbs"},
+    {"label": "英国文化教育协会 · 状态与动作", "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/stative-verbs"},
+    {"label": "剑桥语法 · look 和 look like", "url": "https://dictionary.cambridge.org/grammar/british-grammar/look"},
+    {"label": "剑桥词典 · sound", "url": "https://dictionary.cambridge.org/dictionary/english/sound"},
+    {"label": "剑桥词典 · smell", "url": "https://dictionary.cambridge.org/dictionary/english/smell"},
+    {"label": "剑桥词典 · taste", "url": "https://dictionary.cambridge.org/dictionary/english/taste"},
+    {"label": "剑桥词典 · feel", "url": "https://dictionary.cambridge.org/dictionary/english/feel"}
+  ]
+}

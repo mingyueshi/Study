@@ -1,0 +1,27 @@
+<section class="sp-section" id="reading" aria-labelledby="reading-title">
+  <h2 id="reading-title">回到课文，谁在说自己的感受？</h2>
+  <div class="senses-reading">
+    <div class="senses-pictures">
+      {% for photo in reading_photos %}
+      <figure>
+        {% include 'english_speaking/_photo.html' with photo=photo %}
+        <figcaption>{{ photo.caption }} <a class="sp-credit" href="#credit-{{ photo.id }}">照片来源</a></figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    <div>
+      {% for line in reading %}
+      <article data-sp-unit class="sp-{{ line.example.family }}">
+        <h3>{{ line.unit }}《{{ line.title }}》</h3>
+        <p>课文原句 · {{ line.speaker }} · <a class="sp-more" href="{{ line.url }}">回到课文 →</a></p>
+        {% include 'english_speaking/_sentence.html' with example=line.example %}
+        <p class="sp-audio-status" data-sp-audio role="status"></p>
+        <details class="sp-compare">
+          <summary>{{ line.question }}</summary>
+          <p class="sp-tip">{{ line.tip }}</p>
+        </details>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

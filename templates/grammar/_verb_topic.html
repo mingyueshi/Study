@@ -19,7 +19,7 @@
   <div class="sp-workspace" data-sidebar-layout=".sp-sidebar" data-sidebar-width="258px" data-sidebar-breakpoint="900" data-sidebar-label="本页目录">
     <div class="sp-reading">
       <noscript><p>可以直接阅读图文和核对答案。启用 JavaScript 后还能点读、变换句子和重练错题。</p></noscript>
-      {% include 'grammar/_word_overview.html' with prefix='sp' title='四词速查' %}
+      {% include 'grammar/_word_overview.html' with prefix='sp' title=overview_title|default:'四词速查' %}
 
       {% block observation %}{% endblock %}
 
@@ -52,6 +52,7 @@
       {% include 'english_speaking/_quiz.html' %}
 
       {% include 'grammar/_word_extensions.html' with prefix='sp' %}
+      {% block after_extensions %}{% endblock %}
 
       <a href="#quiz" data-sp-return hidden>返回刚才的题目 ↓</a>
       <details class="sp-references">
@@ -69,9 +70,9 @@
     <aside class="sp-sidebar">
       <nav aria-label="本页目录">
         <h2>本页目录</h2>
-        <a href="#overview">四词速查</a>
+        <a href="#overview">{{ overview_title|default:'四词速查' }}</a>
         {% block observation_link %}{% endblock %}
-        <a href="#words">四个词的用法</a>
+        <a href="#words">{{ words_title|default:'四个词的用法' }}</a>
         {% block activity_link %}{% endblock %}
         <a href="#pairs">六组对照</a>
         <a href="#phrases">常用搭配</a>

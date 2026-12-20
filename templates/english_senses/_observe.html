@@ -1,0 +1,51 @@
+<section class="sp-section senses-observe" id="observe" aria-labelledby="observe-title">
+  <h2 id="observe-title">同一样东西，五条线索</h2>
+  <p class="sp-intro">先说说从照片能看出什么。再读每条记录，选出最能说明判断依据的动词。</p>
+  <div class="sp-switch" role="group" aria-label="选择观察对象" data-sense-items hidden>
+    {% for scene in scenes %}
+    <button type="button" data-sense-item="{{ scene.id }}" aria-controls="observe-{{ scene.id }}">{{ scene.label }}</button>
+    {% endfor %}
+  </div>
+  {% for scene in scenes %}
+  <article class="sense-record" id="observe-{{ scene.id }}" aria-label="{{ scene.label }}" data-sense-record="{{ scene.id }}" data-sp-unit>
+    <figure>
+      {% include 'english_speaking/_photo.html' with photo=scene.photo priority=forloop.first %}
+      <figcaption>{{ scene.caption }} <a class="sp-credit" href="#credit-{{ scene.id }}">照片来源</a></figcaption>
+    </figure>
+    <div>
+      <div class="sp-switch sense-steps" role="group" aria-label="选择观察记录" data-sense-steps hidden>
+        {% for step in scene.steps %}
+        <button type="button" data-sense-step aria-controls="{{ scene.id }}-{{ forloop.counter }}">
+          <span>{{ forloop.counter }}</span>{{ step.label }}
+        </button>
+        {% endfor %}
+      </div>
+      {% for step in scene.steps %}
+      <div class="sp-stage" id="{{ scene.id }}-{{ forloop.counter }}" data-sense-clue="{{ step.example.family }}">
+        <noscript><h3>{{ step.label }}</h3></noscript>
+        <p class="sp-prompt">{{ step.clue }}</p>
+        <div data-sense-try hidden>
+          <p class="sp-cloze" lang="en">{{ step.example.before }}<strong>_____</strong>{{ step.example.after }}</p>
+          <div class="sp-switch sp-picks" role="group" aria-label="根据线索补全句子">
+            {% for card in words.cards %}
+            <button type="button" lang="en" data-sense-pick="{{ card.id }}" data-hint="{{ card.hint }}">{{ card.forms.1.1 }}</button>
+            {% endfor %}
+          </div>
+          <p data-sense-hint role="status"></p>
+        </div>
+        <div data-sense-answer class="sp-{{ step.example.family }}">
+          {% include 'english_speaking/_sentence.html' with example=step.example %}
+          <p>{{ step.why }}</p>
+          <div class="sp-switch" data-sense-actions hidden>
+            <button type="button" data-sense-again>再试一次</button>
+            <button type="button" data-sense-next>{% if not forloop.last %}下一条线索{% elif not forloop.parentloop.last %}换成面包{% else %}回到苹果{% endif %} →</button>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+  </article>
+  {% endfor %}
+  <p class="sp-takeaway">读一读 <span lang="en">The water feels cold.</span> 水有什么特点？<b lang="en">cold</b> 说的是水很凉，把主语和它的特点连起来的 <b lang="en">feels</b> 就是系动词。</p>
+</section>
