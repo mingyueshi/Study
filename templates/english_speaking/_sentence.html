@@ -1,0 +1,5 @@
+<button type="button" class="sp-sentence" data-sp-say="{{ example.en }}" aria-label="朗读 {{ example.en }} {{ example.zh }}">
+  <span lang="en">{{ example.before }}<strong>{{ example.word }}</strong>{{ example.after }}</span>
+  <span class="sp-zh">{{ example.zh }}</span>
+  {% include 'english_speaking/_speaker.html' %}
+</button>

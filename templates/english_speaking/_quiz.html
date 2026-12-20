@@ -1,0 +1,85 @@
+{% load static %}
+<section class="sp-section" id="quiz" aria-labelledby="quiz-title" data-sp-quiz>
+  <h2 id="quiz-title">{{ quiz.title }}</h2>
+  <p class="sp-intro">{{ quiz.intro }}</p>
+  <div class="spq-board" hidden>
+    <div class="spq-kinds" role="group" aria-label="选择题型">
+      {% for group in quiz.groups %}
+      <button type="button" data-sp-kind="{{ group.kind }}">{{ group.label }} <small></small></button>
+      {% endfor %}
+    </div>
+    <div class="spq-meter">
+      <span data-sp-progress></span>
+      <span data-sp-stats></span>
+      <progress max="{{ quiz.questions|length }}" value="0" aria-label="本轮完成进度"></progress>
+    </div>
+    {% for group in quiz.groups %}{% for q in group.questions %}
+    <article class="spq-question sp-{{ q.family }}" aria-labelledby="spq-{{ q.id }}" data-sp-question="{{ q.id }}" data-kind="{{ q.kind }}" data-answer="{{ q.answer }}" data-sp-unit hidden>
+      <h3 id="spq-{{ q.id }}" tabindex="-1"><span data-sp-number></span>{{ group.label }}</h3>
+      <div class="spq-layout">
+        {% if q.image %}
+        <figure{% if q.kind == 'listen' %} data-sp-reveal hidden{% endif %}>
+          {% include 'english_speaking/_photo.html' with photo=q.image %}
+          <figcaption>{{ q.image.caption }} <a href="#credit-{{ q.photo }}">照片来源</a></figcaption>
+        </figure>
+        {% endif %}
+        <div class="spq-task">
+          {% if q.kind == 'listen' %}
+          <div class="spq-audio" data-sp-before>
+            <button type="button" data-sp-listen data-sp-say="{{ q.sentence }}">听英文句子</button>
+            <details data-sp-transcript><summary>看原文</summary><p lang="en">{{ q.sentence }}</p></details>
+          </div>
+          {% else %}
+          <p class="spq-sentence" lang="en">{% if q.wrong %}<span class="spq-wrong-label" lang="zh" data-sp-before>待改</span>{% endif %}{{ q.blank.0 }}<span data-sp-before>{% if q.wrong %}<u>{{ q.wrong }}</u>{% else %}<span class="sp-vh" lang="zh">空位</span><span aria-hidden="true">___</span>{% endif %}</span><strong data-sp-reveal hidden>{{ q.answer }}</strong>{{ q.blank.1 }}</p>
+          {% endif %}
+          <p{% if q.kind != 'fill' %} data-sp-before{% endif %}>{{ q.clue }}</p>
+          <div class="spq-options" role="group" aria-label="{% if q.kind == 'listen' %}选择听到的意思{% elif q.wrong %}选择正确的写法{% else %}选择合适的词{% endif %}">
+            {% for choice in q.choices %}
+            <button type="button" data-sp-option="{{ choice.word }}" data-hint="{{ choice.hint }}"{% if q.kind != 'listen' %} lang="en"{% endif %}>{{ choice.word }}</button>
+            {% endfor %}
+          </div>
+          <p class="spq-feedback" data-sp-feedback role="status"></p>
+          <div class="spq-answer" data-sp-answer data-sp-reveal hidden>
+            {% if q.kind == 'listen' %}<p class="spq-sentence" lang="en">{{ q.sentence }}</p>{% endif %}
+            <p>{{ q.why }}</p>
+            <div class="spq-actions">
+              <button type="button" data-sp-say="{{ q.sentence }}">听完整句</button>
+              <button type="button" data-sp-retry>再练一次</button>
+            </div>
+          </div>
+          <p class="sp-audio-status" data-sp-audio role="status"></p>
+          <a href="#{{ q.target }}" data-sp-review>回看相关讲解 ↑</a>
+        </div>
+      </div>
+    </article>
+    {% endfor %}{% endfor %}
+    <p data-sp-complete role="status"></p>
+    <div class="spq-tools">
+      <button type="button" data-sp-prev>上一题</button>
+      <button type="button" data-sp-next>下一题</button>
+      <button type="button" data-sp-missed hidden>只练错题</button>
+      <button type="button" data-sp-all hidden>回到全部</button>
+      <button type="button" data-sp-reset>重新做一遍</button>
+    </div>
+  </div>
+  <noscript>
+    <p>先自己试一试，再展开答案。改错题找出画线处的正确写法，听辨题可以直接读英文。</p>
+    <ol>
+      {% for q in quiz.questions %}
+      <li>
+        {% if q.image and q.kind != 'listen' %}<img loading="lazy" src="{% static q.image.src %}" alt="{{ q.image.alt }}">{% endif %}
+        <p lang="en">{% if q.kind == 'listen' %}{{ q.sentence }}{% elif q.wrong %}<span class="spq-wrong-label" lang="zh">待改</span>{{ q.blank.0 }}<u>{{ q.wrong }}</u>{{ q.blank.1 }}{% else %}{{ q.en }}{% endif %}</p>
+        <p>{{ q.clue }}</p>
+        <p{% if q.kind != 'listen' %} lang="en"{% endif %}>{% for choice in q.choices %}{{ choice.word }}{% if not forloop.last %} / {% endif %}{% endfor %}</p>
+        <details>
+          <summary>核对答案</summary>
+          <p><strong lang="en">{{ q.sentence }}</strong></p>
+          {% if q.kind == 'listen' %}<p>{{ q.answer }}</p>{% endif %}
+          <p>{{ q.why }}</p>
+          <a href="#{{ q.target }}">回看相关讲解</a>
+        </details>
+      </li>
+      {% endfor %}
+    </ol>
+  </noscript>
+</section>

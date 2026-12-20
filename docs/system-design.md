@@ -181,6 +181,8 @@ in、on、at 时空指南（`/english-prepositions/`）由 `grammar/prepositions
 
 look、see、watch 都是「看」（`/english-looking/`）由 `grammar/looking.py` 加载[课程和照片清单](../content_sources/README.md#英语动词辨析)，`looking_growth.py` 和 `looking_quiz.py` 校验课文活动与三组练习。模板提供可直接阅读的图文和答案，脚本负责按原图坐标找动物、切换目光、对照生长阶段、点读和订正。全部题与错题的状态分别保存在当前页面，回看用锚点原地展开相应词卡或对照，返回后恢复题目焦点。无写入接口，不保存学习记录。保留原有入口与锚点，新增 `#find`、`#growth`，从用法提醒可到时空指南的 `#pair-tree`。
 
+say、tell、speak、talk 都是「说」（`/english-speaking/`）由 `grammar/speaking.py` 读取[课程和照片清单](../content_sources/README.md#英语说话动词)，`speaking_relay.py` 准备指令和转达句，`speaking_quiz.py` 校验练习、反馈与回看目标。模板提供无脚本图文与答案，脚本负责点读、场景切换、拼句、接读和错题重练。仅在本页暂存作答，不录音，不写学习记录。
+
 don't、didn't、not、no 都是「不」（`/english-negation/`）从[否定句课程源](../content_sources/README.md#英语否定句)读取数据。`grammar/negation.py` 校验否定词形、问答、对照、标牌和实景清单。`negation_builder.py` 生成篮球场的十五组句子，`negation_quiz.py` 组装三类练习并校验错项与回看目标。原页面入口和锚点保留，新增两杯问答、换人称与时间、分角色读四下课文。点读使用站内语音工具，听辨失败可读原文。全部题和错题轮只在本页分别保存进度，回看后恢复原题焦点，不写学习记录。专题标题中撇号按 HTML 转义匹配。
 
 ## 不规则复数（2026-11-07）

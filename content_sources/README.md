@@ -23,6 +23,7 @@
 | go 出门指南 | [搭配、实景、拼句与练习](#go-出门指南) | Django 直接校验四个文件。保留 `demo` 与 `route` 深链接，练习和订正只保留在当前页面。 |
 | in、on、at 时空指南 | [课程、实景、演示与练习](#英文时空指南) | Django 直接读取四个文件。保留原有章节和对照锚点，练习只保留本轮状态。 |
 | look、see、watch 都是「看」 | [课程、照片、活动与练习](#英语动词辨析) | Django 直接读取并校验。三个找动物场景、四道目光、小种子活动、六张动词卡、六组对照、十八条搭配、二十四道题和三组用法提醒 |
+| say、tell、speak、talk 都是「说」 | [课程、照片、传话与练习](#英语说话动词) | Django 直接读取并校验。校运会四个场景、四张词卡、九组传话、六组对照、十六条搭配、课文和二十四题 |
 | don't、didn't、not、no 都是「不」 | [课程、实景与活动](#英语否定句) | Django 直接读取并校验。十四张照片、两杯问答、四种表情、四张词卡、篮球场变句、八个缩写、七组对照、十六条日常说法、课文和二十四题 |
 | 作文坊 | `writing-data.js` | `make writing-data` |
 | 积分兑换奖励 | `rewards.json`（版本 2，22 项，五类分类，50～5000 积分）；`rewards-activities.json`、`rewards-device-time.json` 保留旧活动和设备时长目录 | 先迁移，再用 `.venv/bin/python manage.py import_rewards --dry-run` 预览，去掉 `--dry-run` 导入并补齐空白分类；可用 `--retire-source` 下架未修改的旧项目，已有同名配置保留，见 [奖励目录维护](../incentives/data/README.md) |
@@ -197,6 +198,17 @@
 ### 中国省份文化
 
 `geo-map/province-culture-data.js` 按 34 个原省级行政区代码维护简称别称、特产、民俗技艺、代表景观、观察问题与来源索引。照片在对应档案或条目的 `photo` 字段维护，实物与民俗照片随 `geo-map/assets/province/culture/` 发布。行政区、地图和中心参考点复用原文件；页面为 `geo-map/province-culture.html`，发布入口 `/geography/province-culture/`，旧 `/geography/atlas/province-culture.html` 继续跳转。先运行 `node content_sources/test/test-province-culture.js`，再按[图谱说明](geo-map/README.md)生成与验证。
+
+## 英语说话动词
+
+`/english-speaking/` 直接读取四份文件。修改字段先补对应模块的结构校验，无需生成数据。
+
+- [主课](english-speaking.json)由 `grammar/speaking.py` 校验。例句由 `before`、`word`、`after` 拼接，高亮的词形要与对应动词一致。对话中 speak to 和 talk to 都可以用，保留电话场景的两种表达。课文按[四下第二单元](english-data.js)的 `4b-u2-d1` 核对中英文。
+- [照片清单](english-speaking-photos.json)按 ID 对应[本地 JPG](../static/english_speaking/photos/)，保留替代文字、观察提示、作者、出处和许可。页面用 `#credit-<ID>` 定位。换图时核对手机上的接力棒、教练、书页和交谈者。
+- [传话接力](english-speaking-relay.json)由 `grammar/speaking_relay.py` 校验。动作、人称、肯否同时用于原话和转达。图书馆用 `not to`，另外两组用 `to`。
+- [练习](english-speaking-quiz.json)由 `grammar/speaking_quiz.py` 校验。四个动词各六题，每题两条独立的错项提示。填空和实景改错不把 speak 和 talk 同时列为选项。回看指向 `#word-<ID>` 或 `#pair-<ID>`，核对目标能解释相应句子。
+
+保留 `#sports`、`#words`、`#relay`、`#pairs`、`#phrases`、`#reading`、`#quiz`。用 `.venv/bin/python manage.py test grammar.test_speaking grammar.test_speaking_relay grammar.test_speaking_quiz grammar.test_navigation` 检查内容和入口。浏览器测试见[回归检查](../docs/local-development.md#回归检查)。
 
 ## 英语否定句
 

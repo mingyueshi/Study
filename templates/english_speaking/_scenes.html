@@ -1,0 +1,39 @@
+<section class="sp-section" id="sports" aria-labelledby="sports-title">
+  <h2 id="sports-title">校运会现场，你会怎么说？</h2>
+  <div class="sp-switch sp-stops" role="group" aria-label="选择校运会场景" data-sp-stops hidden>
+    {% for scene in scenes %}
+    <button type="button" data-sp-stop="{{ scene.photo.id }}" aria-controls="scene-{{ scene.photo.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+      <span aria-hidden="true">{{ forloop.counter }}</span>{{ scene.label }}
+    </button>
+    {% endfor %}
+  </div>
+  {% for scene in scenes %}
+  <article class="sp-scene sp-{{ scene.word }}" id="scene-{{ scene.photo.id }}" data-sp-unit data-sp-scene="{{ scene.word }}" aria-label="{{ scene.label }}">
+    <figure>
+      {% include 'english_speaking/_photo.html' with photo=scene.photo priority=forloop.first %}
+      <figcaption>{{ scene.photo.caption }} <a class="sp-credit" href="#credit-{{ scene.photo.id }}">照片来源</a></figcaption>
+    </figure>
+    <div class="sp-stage">
+      <p class="sp-prompt">{{ scene.prompt }}</p>
+      <div data-sp-attempt hidden>
+        <p class="sp-cloze" lang="en">{{ scene.before }}<strong>___</strong>{{ scene.after }}</p>
+        <div class="sp-switch sp-picks" role="group" aria-label="选词补全句子">
+          {% for option in scene.choices %}
+          <button type="button" lang="en" data-sp-pick="{{ option }}">{{ option }}</button>
+          {% endfor %}
+        </div>
+        <div role="status"><p data-sp-hint hidden>{{ scene.hint }}</p></div>
+      </div>
+      <div data-sp-solution>
+        {% include 'english_speaking/_sentence.html' with example=scene %}
+        <p>{{ scene.tip }}</p>
+        <div class="sp-switch" data-sp-actions hidden>
+          <button type="button" data-sp-again>再试一次</button>
+          <button type="button" data-sp-next-scene>换个场景 →</button>
+        </div>
+      </div>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+  </article>
+  {% endfor %}
+</section>

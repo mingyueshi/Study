@@ -1,0 +1,250 @@
+{
+  "title": "换个场景，你会怎么说？",
+  "intro": "先读句子，再选词。改错时换掉画线的词。听辨时可以反复听，听不清就展开原文。",
+  "fill": [
+    {
+      "id": "hello", "target": "pair-message",
+      "en": "Please ___ hello to Mia for me.", "answer": "say",
+      "clue": "请替我向米娅问好。",
+      "hints": {
+        "tell": "用 tell 传话，可以说 tell Mia。这里先出现的是打招呼的话 hello。",
+        "says": "动词选对了。用 Please 开头请别人做事，后面要用动词原形。"
+      },
+      "why": "说一声 hello，用 say hello。再接 to Mia，就知道这声问候送给谁了。"
+    },
+    {
+      "id": "name", "target": "pair-message",
+      "en": "Can you ___ me your name?", "answer": "tell",
+      "clue": "你能告诉我你的名字吗？",
+      "hints": {
+        "say": "用 say 可以说 say your name。这里空位后紧跟着听话的人 me。",
+        "talk": "要说和我聊天，可以说 talk to me。这里要把名字告诉我。"
+      },
+      "why": "tell 后面先放听话的人 me，再放要告诉我的内容 your name。"
+    },
+    {
+      "id": "hobbies",
+      "en": "Let's ___ about our hobbies.", "answer": "talk",
+      "clue": "我们聊聊各自的爱好吧。",
+      "hints": {
+        "tell": "如果想请朋友介绍爱好，可以说 Tell me about your hobbies. 这里是邀请大家一起聊。",
+        "talks": "找到“聊”了。Let's 后面用动词原形，再看看词尾。"
+      },
+      "why": "talk about 后面接聊天的话题。这里的话题是 our hobbies。"
+    },
+    {
+      "id": "home", "target": "pair-language",
+      "en": "Do you ___ English at home?", "answer": "speak",
+      "clue": "你在家说英语吗？",
+      "hints": {
+        "say": "say 可以接说出口的具体内容，比如 say hello。这里问在家用哪种语言。",
+        "speaks": "问句已经有了 Do，you 后面要用动词原形。"
+      },
+      "why": "speak English 是“说英语”。换成 talk about English，意思就变成“聊聊英语”了。"
+    },
+    {
+      "id": "start",
+      "en": "Before each race, the coach ___, \"Ready, set, go!\"", "answer": "says",
+      "clue": "每次比赛前，教练都说“各就位，预备，跑！”",
+      "hints": {
+        "say": "每次都这样说。the coach 是一位教练，动词要跟着变。",
+        "tells": "引号里是教练喊出的原话，空位后没有接听话的人。"
+      },
+      "why": "引出原话可以用 say。主语是一位教练，说平常的习惯时用 says。"
+    },
+    {
+      "id": "jokes",
+      "en": "My little brother often ___ us jokes.", "answer": "tells",
+      "clue": "弟弟常常给我们讲笑话。",
+      "hints": {
+        "says": "us 是听笑话的人。想想“给我们讲故事”用哪个动词。",
+        "tell": "“讲笑话”选对了。经常讲笑话的是弟弟一个人，再看看词尾。"
+      },
+      "why": "讲笑话用 tell jokes。弟弟经常讲给我们听，就说 he often tells us jokes。"
+    },
+    {
+      "id": "french", "target": "pair-language",
+      "en": "My sister ___ French very well.", "answer": "speaks",
+      "clue": "我姐姐法语说得很好。",
+      "hints": {
+        "says": "French 是一种语言。想想“会说英语”时，English 前面放哪个动词。",
+        "speak": "说语言的动词找对了。主语 My sister 可以换成 she，词尾还差一点。"
+      },
+      "why": "把 I speak French 的 I 换成 she，动词就要变成 speaks。"
+    },
+    {
+      "id": "trip",
+      "en": "We ___ about the trip on the bus yesterday.", "answer": "talked",
+      "clue": "昨天我们在公交车上聊起了那次旅行。",
+      "hints": {
+        "talk": "聊旅行这个话题用 talk about 很合适。再看看 yesterday 提醒了你什么。",
+        "told": "told us about the trip 是“给我们讲那次旅行的事”。这里是大家一起聊。"
+      },
+      "why": "talk about the trip 是“聊那次旅行”。事情发生在昨天，talk 要加 ed。"
+    },
+    {
+      "id": "silent", "target": "pair-story",
+      "en": "Mum didn't ___ a word.", "answer": "say",
+      "clue": "妈妈一句话也没说。",
+      "hints": {
+        "said": "didn't 已经表示过去了。想一想 said 的原形是什么。",
+        "tell": "讲故事会用 tell a story。这里是连一个字都没说出口。"
+      },
+      "why": "说一个字用 say a word。加上 didn't，say 仍用原形。"
+    },
+    {
+      "id": "time", "target": "pair-past",
+      "en": "Ella ___ me the start time yesterday.", "answer": "told",
+      "clue": "昨天埃拉告诉了我开始时间。",
+      "hints": {
+        "said": "said 可以引出埃拉的原话。这里空位后先写听话的人 me，再写消息。",
+        "tells": "“告诉我”用 tell 没错。句末的 yesterday 说明事情已经发生了。"
+      },
+      "why": "tell me the start time 是“告诉我开始时间”。说昨天的事，要把 tell 换成 told。"
+    },
+    {
+      "id": "break", "target": "pair-chat",
+      "en": "Look! The children are ___ to each other.", "answer": "talking",
+      "clue": "看！孩子们正在互相交谈。",
+      "hints": {
+        "saying": "用 saying 可以接着写说出的内容。这里想表达孩子们正在交谈。",
+        "talk": "are 在这里和后面的动词一起表示“正在做”。看看哪一个词尾是 ing。"
+      },
+      "why": "talk to each other 是“互相交谈”。加上 are，把 talk 变成 talking。这里用 speaking 也可以。"
+    },
+    {
+      "id": "louder",
+      "en": "Could you ___ a little louder, please?", "answer": "speak",
+      "clue": "请你说话大声一点，好吗？",
+      "hints": {
+        "tell": "tell 常用来传递消息。这里听不清，希望对方提高音量。",
+        "speaking": "Could you 后面接动词原形。看看哪个选项去掉了 ing。"
+      },
+      "why": "speak louder 是“说话大声些”。用 Could you 开口请求，后面用 speak。"
+    }
+  ],
+  "fix": [
+    {
+      "id": "wave", "photo": "wave",
+      "en": "I ___ goodbye to my friends yesterday.", "wrong": "say", "answer": "said",
+      "clue": "昨天，我向朋友们道别。画线的词该怎么改？",
+      "hints": {
+        "say": "道别用 say goodbye。再读句末的 yesterday，这声“再见”是什么时候说的？",
+        "told": "told 可以接听话的人。这里先写说出口的 goodbye，再用 to 引出朋友们。"
+      },
+      "why": "say goodbye to my friends 是“向朋友们道别”。说昨天的事，用 say 的过去式 said。"
+    },
+    {
+      "id": "class", "photo": "class", "target": "pair-language",
+      "en": "Lina can ___ two languages.", "wrong": "speaks", "answer": "speak",
+      "clue": "莉娜会说两种语言。画线的词该怎么改？",
+      "hints": {
+        "speaks": "Lina speaks 说得通。现在多了 can，后面的动词要恢复原形。",
+        "say": "two languages 是两种语言，想想自己会说哪种语言时用什么词。"
+      },
+      "why": "用 can 表示“会”，后面跟原形。换成 I、Lina 或 they，都用 can speak。"
+    },
+    {
+      "id": "story", "photo": "story", "target": "pair-story",
+      "en": "Our teacher ___ us a story every Friday.", "wrong": "says", "answer": "tells",
+      "clue": "每个星期五，老师都给我们讲一个故事。换掉画线的词。",
+      "hints": {
+        "says": "一个故事有开头也有结尾。“讲故事”和“说一个字”的动词一样吗？",
+        "tell": "“讲故事”的动词找到了。Our teacher 指一位老师，说平常的习惯时别忘了词尾。"
+      },
+      "why": "tell a story 是“讲故事”。加上听故事的人，说 tell us a story。一位老师每周都讲，所以用 tells。"
+    },
+    {
+      "id": "team", "photo": "team",
+      "en": "The players are ___ about today's game.", "wrong": "talked", "answer": "talking",
+      "clue": "队员们正在聊今天的比赛。换掉画线的词。",
+      "hints": {
+        "talked": "用 talked 讲过去的事，可以说 The players talked about the game. 这里要说正在发生的事。",
+        "talk": "已经找到“聊”的意思了。are 后面要用哪个形式表示“正在聊”？"
+      },
+      "why": "比赛是话题。talk about 表示“谈论”，are talking about 表示“正在谈论”。"
+    },
+    {
+      "id": "coach", "photo": "coach", "target": "pair-order",
+      "en": "The coach ___ us to warm up yesterday.", "wrong": "said", "answer": "told",
+      "clue": "昨天，教练让我们热身。换掉画线的词。",
+      "hints": {
+        "said": "如果直接引出原话，可以用 said。这里后面紧跟 us，再接要做的事。",
+        "tells": "tells us to warm up 适合说平时的事。这里说的是昨天的事。"
+      },
+      "why": "“让某人做某事”用 tell 加人再加 to 和动作。教练昨天说的，所以用 told us to warm up。"
+    },
+    {
+      "id": "stage", "photo": "stage",
+      "en": "Benjamin ___ on stage last Monday.", "wrong": "speaks", "answer": "spoke",
+      "clue": "上周一，本杰明在台上发了言。换掉画线的词。",
+      "hints": {
+        "speaks": "speaks 可以说平时的事。last Monday 是已经过去的上周一。",
+        "said": "要用 said，可以接着写他说了哪句话。这里只介绍他上台发言。"
+      },
+      "why": "上台发言可以说 speak on stage。说过去的事，speak 要变成 spoke。"
+    }
+  ],
+  "listen": [
+    {
+      "id": "race", "photo": "race", "target": "pair-past",
+      "sentence": "The runner said, \"I'm ready!\"",
+      "clue": "运动员说了什么？", "answer": "运动员说自己准备好了。",
+      "hints": {
+        "运动员问大家准备好了吗。": "听听 ready 前面是 I'm 还是 Are you。谁在说自己准备好了？",
+        "运动员叫大家准备好。": "叫别人准备好，可以说 Get ready! 再听一遍引号里的第一个词。"
+      },
+      "why": "said 引出运动员的原话。I'm ready! 是在说“我准备好了！”"
+    },
+    {
+      "id": "phone", "photo": "phone", "target": "pair-chat",
+      "sentence": "Dad is talking to my teacher on the phone.",
+      "clue": "爸爸在做什么？", "answer": "爸爸正在和我的老师通电话。",
+      "hints": {
+        "爸爸正在电话里聊我的老师。": "老师是谈论的话题时会听到 about my teacher。留意 teacher 前面的小词。",
+        "爸爸正在和我通电话。": "my teacher 是“我的老师”。再听一遍 talking to 后面接的是谁。"
+      },
+      "why": "talk to my teacher 是“和我的老师交谈”。on the phone 告诉我们他们在通电话。"
+    },
+    {
+      "id": "gate", "photo": "gate", "target": "pair-order",
+      "sentence": "Lily told me to wait at the gate.",
+      "clue": "谁让谁在门口等？", "answer": "莉莉让我在门口等。",
+      "hints": {
+        "我让莉莉在门口等。": "听听 Lily 在 told 前面还是后面。谁先开口传话？",
+        "莉莉告诉我她在门口等。": "told me 后面紧跟 to wait，留意要等的人是谁。"
+      },
+      "why": "Lily 是开口的人，told me to wait 是“让我等”。at the gate 指在门口。"
+    },
+    {
+      "id": "cheer", "photo": "cheer",
+      "sentence": "We all said, \"Thank you, Coach!\"",
+      "clue": "大家对谁说了什么？", "answer": "大家一起向教练道谢。",
+      "hints": {
+        "教练向大家道谢。": "留意 said 前面的 We all。谁在一起说这句话？",
+        "大家一起给教练加油。": "给人加油时常听到 Go! 再听一遍，这里喊的是哪一句？"
+      },
+      "why": "We all said 是“我们都说”。听到 Thank you, Coach!，就知道大家在感谢教练。"
+    },
+    {
+      "id": "library", "photo": "library",
+      "sentence": "Please speak quietly in the library.",
+      "clue": "在图书馆，听到的提醒是什么？", "answer": "请小声说话。",
+      "hints": {
+        "请不要说话。": "禁止说话常能听到 Don't 或 No talking。这里听听 speak 后面的词。",
+        "请慢一点说。": "慢一点说可以用 slowly。再听一遍，是 slowly 还是 quietly？"
+      },
+      "why": "speak quietly 是“小声说话”。quietly 提醒我们把音量放低。"
+    },
+    {
+      "id": "friends", "photo": "friends", "target": "pair-language",
+      "sentence": "We often talk about English after school.",
+      "clue": "放学后，我们常做什么？", "answer": "我们常聊英语这个话题。",
+      "hints": {
+        "我们常用英语聊天。": "用英语聊天可以说 talk in English。留意 English 前面是 in 还是 about。",
+        "我们常上英语课。": "上英语课可以说 have an English class。听听 often 后面跟的是哪个动词。"
+      },
+      "why": "听到 talk about English，英语是话题。听到 talk in English，英语是聊天用的语言。"
+    }
+  ]
+}

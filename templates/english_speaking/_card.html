@@ -1,0 +1,21 @@
+<article class="sp-card sp-{{ card.id }}" data-sp-unit aria-labelledby="{{ prefix }}-{{ card.id }}">
+  <h3 id="{{ prefix }}-{{ card.id }}"><b lang="en">{{ card.word }}</b><span>{{ card.label }}</span></h3>
+  {% include 'english_speaking/_photo.html' with photo=card.photo %}
+  <p class="sp-rule">{{ card.rule }}</p>
+  {% include 'english_speaking/_sentence.html' with example=card.examples.0 %}
+  <details class="sp-card-extra">
+    <summary>听词形，看例句和纠错</summary>
+    <div class="sp-forms">
+      {% for label, form in card.forms %}
+      <button type="button" data-sp-say="{{ form }}" aria-label="朗读{{ label }} {{ form }}"><span>{{ label }}</span><b lang="en">{{ form }}</b></button>
+      {% endfor %}
+    </div>
+    <p class="sp-note">{{ card.note }}</p>
+    <ul class="sp-examples">
+      {% for example in card.examples|slice:'1:' %}<li>{% include 'english_speaking/_sentence.html' with example=example %}</li>{% endfor %}
+    </ul>
+    <p class="sp-wrong"><b>常见错误</b><span class="sp-bad"><span aria-hidden="true">✗</span> <span lang="en">{{ card.wrong.bad }}</span></span><span class="sp-good"><span aria-hidden="true">✓</span> <span lang="en">{{ card.wrong.good }}</span></span></p>
+    <a class="sp-credit" href="#credit-{{ card.photo.id }}">照片来源</a>
+  </details>
+  <p class="sp-audio-status" data-sp-audio role="status"></p>
+</article>

@@ -1,0 +1,34 @@
+{
+  "prompt": "先听李老师的原话，再用 tell 的过去式转达。换个人听，看看 to 跟在谁后面。",
+  "people": {"us": "我们", "me": "我", "the team": "全队"},
+  "hints": {
+    "verb": "said 可以引出原话。这次要转达指令，先找 tell 的过去式。",
+    "person": "told 后面紧跟听话的人。找一找原话里 said to 后面的是谁。",
+    "to": "接下来要说“做什么”，在动作前加上 to。",
+    "not to": "原话里有 Don't，转达“别做”时，把 not 放在 to 前面。",
+    "action": "最后补上原话里的动作，动词用原形。"
+  },
+  "scenes": {
+    "gate": {
+      "label": "集合",
+      "action": "meet at the gate",
+      "zh": "到校门口集合",
+      "negative": false,
+      "why": "原话里是 said to 加人。转达时，told 后面直接跟人，to 放在 meet 前面。"
+    },
+    "coach": {
+      "label": "热身",
+      "action": "warm up first",
+      "zh": "先热身",
+      "negative": false,
+      "why": "先说 told 和听话的人，再说 to warm up first。warm up 表示“热身”。"
+    },
+    "library": {
+      "label": "图书馆",
+      "action": "run in the library",
+      "zh": "在图书馆里跑",
+      "negative": true,
+      "why": "原话里的 Don't run 变成了 not to run。少了 not，意思就反过来了。"
+    }
+  }
+}

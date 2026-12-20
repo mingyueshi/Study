@@ -26,6 +26,11 @@
       "sample": "look at · see · watch · read"
     },
     {
+      "route": "english-speaking",
+      "focus": "表达与交流",
+      "sample": "say hello · tell me · speak English · talk about"
+    },
+    {
       "route": "english-negation",
       "focus": "否定",
       "sample": "don't like · isn't · no water"
@@ -73,7 +78,8 @@
     "basics": {
       "topics": [
         "english-prepositions",
-        "english-looking"
+        "english-looking",
+        "english-speaking"
       ],
       "reference": "词性、主谓结构和四种句子用途"
     },

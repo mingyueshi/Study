@@ -154,6 +154,9 @@ make test-frontend
 
 ```sh
 node scripts/test_sidebar_layout_browser.cjs http://127.0.0.1:8012 chromium
+node scripts/test_english_speaking_browser.cjs http://127.0.0.1:8012 chromium
+node scripts/test_english_speaking_browser.cjs http://127.0.0.1:8012 webkit
+node scripts/test_english_speaking_browser.cjs http://127.0.0.1:8012 firefox
 node scripts/test_english_negation_browser.cjs http://127.0.0.1:8012 chromium
 node scripts/test_english_negation_browser.cjs http://127.0.0.1:8012 webkit
 node scripts/test_english_negation_browser.cjs http://127.0.0.1:8012 firefox

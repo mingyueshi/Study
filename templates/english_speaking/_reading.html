@@ -1,0 +1,24 @@
+<section class="sp-section" id="reading" aria-labelledby="reading-title">
+  <h2 id="reading-title">接着唱《心情歌谣》</h2>
+  <p class="sp-intro">四年级下册第二单元节选。先听第一句，再试着接出下一句。
+    <a class="sp-more" href="{% url 'collection' code='primary-english-second' %}?unit=4b-u2&amp;tab=texts">读整首歌谣 →</a>
+  </p>
+  <div class="sp-chant">
+    {% for line in reading %}
+    <div class="sp-verse sp-{{ line.word }}" data-sp-unit>
+      {% include 'english_speaking/_photo.html' with photo=line.photo %}
+      <button type="button" class="sp-sentence" data-sp-say="{{ line.mood }}" aria-label="朗读 {{ line.mood }}">
+        <span lang="en">{{ line.mood }}</span><span class="sp-zh">{{ line.meaning }}</span>
+        {% include 'english_speaking/_speaker.html' %}
+      </button>
+      <button type="button" class="sp-guess" data-sp-guess hidden>{{ line.zh }}<span>点开听下一句</span></button>
+      <div data-sp-line>
+        {% include 'english_speaking/_sentence.html' with example=line %}
+        <p>{{ line.tip }}</p>
+        <div class="sp-switch" hidden><button type="button" data-sp-recite>遮住再试</button></div>
+      </div>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+    {% endfor %}
+  </div>
+</section>

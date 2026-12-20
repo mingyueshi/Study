@@ -1,0 +1,70 @@
+<section class="sp-section sp-relay" id="relay" aria-labelledby="relay-title" data-sp-unit>
+  <h2 id="relay-title">传话接力，<span lang="en">to</span> 放在哪儿？</h2>
+  <p class="sp-intro">{{ relay.prompt }}</p>
+  {{ relay.activity|json_script:"sp-relay-data" }}
+  <div class="relay-layout">
+    <div class="relay-scene">
+      {% for scene in relay.scenes %}
+        <figure data-relay-photo="{{ scene.id }}"{% if not forloop.first %} hidden{% endif %}>
+          {% include 'english_speaking/_photo.html' with photo=scene.photo %}
+          <figcaption>{{ scene.photo.caption }} <a href="#credit-{{ scene.id }}">照片来源</a></figcaption>
+        </figure>
+      {% endfor %}
+      <div data-relay-controls hidden>
+        <div class="relay-row" role="group" aria-labelledby="relay-scene">
+          <b id="relay-scene">选情境</b>
+          {% for scene in relay.scenes %}
+          <label><input type="radio" name="relay-scene" value="{{ scene.id }}"{% if forloop.first %} checked{% endif %}><span>{{ scene.label }}</span></label>
+          {% endfor %}
+        </div>
+        <div class="relay-row" role="group" aria-labelledby="relay-person">
+          <b id="relay-person">对谁说</b>
+          {% for who, name in relay.people %}
+          <label><input type="radio" name="relay-person" value="{{ who }}" aria-label="{{ who }}，{{ name }}"{% if forloop.first %} checked{% endif %}><span lang="en">{{ who }}</span></label>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="relay-task">
+      {% with pair=relay.activity.frames.gate.pairs.us %}
+      <h3>原话</h3>
+      <div class="sp-say" data-relay-direct aria-live="polite" aria-atomic="true">
+        {% include 'english_speaking/_sentence.html' with example=pair.direct %}
+      </div>
+      <h3>转达<span data-relay-instruction hidden> · 按顺序点词块</span></h3>
+      <div class="relay-blank" data-relay-blank hidden>
+        <span lang="en" data-relay-line aria-live="polite" aria-atomic="true"></span>
+        <span class="sp-zh"></span>
+      </div>
+      <div class="sp-tell" data-relay-report>
+        {% include 'english_speaking/_sentence.html' with example=pair.report %}
+      </div>
+      {% endwith %}
+      <div class="relay-tiles" role="group" aria-label="选词传话" data-relay-tiles hidden></div>
+      <div class="sp-switch" data-relay-actions hidden>
+        <button type="button" data-relay-undo disabled>撤销上一步</button>
+        <button type="button" data-relay-hint>给个提示</button>
+        <button type="button" data-relay-retry hidden>再拼一次</button>
+      </div>
+      <p data-relay-feedback role="status"></p>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+  </div>
+  <noscript>
+    <details class="relay-examples">
+      <summary>换个听话的人，对照原话和转达</summary>
+      {% for frame in relay.activity.frames.values %}
+      <ul>
+        {% for pair in frame.pairs.values %}
+        <li>
+          <span lang="en">{{ pair.direct.before }}<strong>{{ pair.direct.word }}</strong>{{ pair.direct.after }}</span>
+          <span lang="en">{{ pair.report.before }}<strong>{{ pair.report.word }}</strong>{{ pair.report.after }}</span>
+          {{ pair.report.zh }}
+        </li>
+        {% endfor %}
+      </ul>
+      <p>{{ frame.why }}</p>
+      {% endfor %}
+    </details>
+  </noscript>
+</section>

@@ -1,0 +1,146 @@
+{
+  "scenes": [
+    {
+      "photo": "race", "label": "跑道边", "prompt": "队友正拿着接力棒向前冲！你喊了什么？",
+      "before": "I ", "word": "say", "after": ", \"Go, team, go!\"", "zh": "我喊道：“队友们，加油！”",
+      "other": "tell", "hint": "引号里是你的原话。这里没有在 tell 后面接听话人。", "tip": "引号里是你喊出的原话。用 say 把它引出来。"
+    },
+    {
+      "photo": "coach", "label": "教练传话", "prompt": "教练知道几点开赛，想请你转告全队。",
+      "before": "Please ", "word": "tell", "after": " our team the start time.", "zh": "请告诉队员们几点开赛。",
+      "other": "say", "hint": "our team 是听消息的人，不能直接跟在 say 后面。", "tip": "谁要听消息？先放 our team，再接要告诉大家的事 the start time。"
+    },
+    {
+      "photo": "stage", "label": "上台发言", "prompt": "主持人问你会说哪种语言。用英语回答吧。",
+      "before": "I can ", "word": "speak", "after": " English.", "zh": "我会说英语。",
+      "other": "say", "hint": "say hello 指说出 hello。这里问你会用哪种语言，要用另一个词。", "tip": "English 在这里是你会说的语言。也可以换成 Chinese 或 French。"
+    },
+    {
+      "photo": "team", "label": "赛后聊天", "prompt": "球赛结束了，约队友聊聊刚才的表现。",
+      "before": "Let's ", "word": "talk", "after": " about the game.", "zh": "咱们聊聊这场比赛吧。",
+      "other": "tell", "hint": "要用 tell 转告消息，通常还得说清楚告诉谁。这里只是邀请大家聊聊。", "tip": "用 talk about 引出想聊的话题。把 the game 换成 our next game 试试。"
+    }
+  ],
+  "cards": [
+    {
+      "id": "say", "photo": "wave", "label": "说了什么？",
+      "rule": "先说出内容。要加上听话人，可以用 to 引出来。",
+      "note": "听一听元音怎么变。say 读 /seɪ/，said 读 /sed/。",
+      "examples": [
+        {"before": "I ", "word": "say", "after": " hello to my friends.", "zh": "我向朋友们打招呼。"},
+        {"before": "She ", "word": "says", "after": ", \"I'm ready!\"", "zh": "她说：“我准备好了！”"},
+        {"before": "He ", "word": "said", "after": " sorry to me.", "zh": "他向我道了歉。"},
+        {"before": "What are you ", "word": "saying", "after": "?", "zh": "你在说什么？"}
+      ],
+      "wrong": {"bad": "She said me hello.", "good": "She said hello to me."}
+    },
+    {
+      "id": "tell", "photo": "story", "label": "告诉谁？",
+      "rule": "告诉某人一件事，常把人紧跟在 tell 后面。讲故事也用 tell。",
+      "note": "tell a story 和 tell the truth 都可以省去听话人。",
+      "examples": [
+        {"before": "Can you ", "word": "tell", "after": " us a story?", "zh": "你能给我们讲个故事吗？"},
+        {"before": "Mum ", "word": "tells", "after": " me a joke.", "zh": "妈妈给我讲了个笑话。"},
+        {"before": "Dad ", "word": "told", "after": " me to wait.", "zh": "爸爸叫我等一等。"},
+        {"before": "I'm ", "word": "telling", "after": " the truth.", "zh": "我说的是实话。"}
+      ],
+      "wrong": {"bad": "Please tell to me your name.", "good": "Please tell me your name."}
+    },
+    {
+      "id": "speak", "photo": "class", "label": "会说哪种语言？",
+      "rule": "说某种语言，直接接语言名。上台发言、开口说话也常用 speak。",
+      "note": "过去式 spoke 中间的元音变了。跟读 speak 和 spoke。",
+      "examples": [
+        {"before": "I ", "word": "speak", "after": " Chinese and English.", "zh": "我会说中文和英语。"},
+        {"before": "My sister ", "word": "speaks", "after": " two languages.", "zh": "我姐姐会说两种语言。"},
+        {"before": "Ben ", "word": "spoke", "after": " at the school meeting.", "zh": "本在学校集会上发了言。"},
+        {"before": "Please listen when I'm ", "word": "speaking", "after": ".", "zh": "我说话的时候，请听一听。"}
+      ],
+      "wrong": {"bad": "Can you talk two languages?", "good": "Can you speak two languages?"}
+    },
+    {
+      "id": "talk", "photo": "friends", "label": "和谁聊？聊什么？",
+      "rule": "talk to 或 talk with 后接人，talk about 后接话题。",
+      "note": "也能用 speak to 表示跟某人说话。听听下方「打电话」里两种说法的语气。",
+      "examples": [
+        {"before": "I ", "word": "talk", "after": " to my friend after school.", "zh": "放学后我和朋友聊天。"},
+        {"before": "Sam ", "word": "talks", "after": " about his dog.", "zh": "萨姆聊起了他的狗。"},
+        {"before": "We ", "word": "talked", "after": " about the game.", "zh": "我们聊了那场比赛。"},
+        {"before": "Who are you ", "word": "talking", "after": " with?", "zh": "你在和谁聊天？"}
+      ],
+      "wrong": {"bad": "We talked our friends.", "good": "We talked with our friends."}
+    }
+  ],
+  "pairs": [
+    {
+      "id": "message", "label": "打招呼", "title": "都对她说，her 放在哪里？",
+      "a": {"id": "say", "photo": "wave", "en": "say hello to her", "zh": "向她打招呼", "sentence": {"before": "Please ", "word": "say", "after": " hello to her.", "zh": "请向她问好。"}},
+      "b": {"id": "tell", "photo": "wave", "en": "tell her the news", "zh": "告诉她消息", "sentence": {"before": "Please ", "word": "tell", "after": " her the news.", "zh": "请把消息告诉她。"}},
+      "tip": "say 后面是说出的 hello，听话人跟在 to 后面。tell 后面先放 her，再放消息 the news。"
+    },
+    {
+      "id": "order", "label": "传指令", "title": "一句集合口令，怎么转达给别人？",
+      "a": {"id": "say", "photo": "gate", "en": "said to us", "zh": "对我们说", "sentence": {"before": "Mr Li ", "word": "said", "after": " to us, \"Meet at the gate.\"", "zh": "李老师对我们说：“在门口集合。”"}},
+      "b": {"id": "tell", "photo": "gate", "en": "told us to meet", "zh": "叫我们集合", "sentence": {"before": "Mr Li ", "word": "told", "after": " us to meet at the gate.", "zh": "李老师叫我们在门口集合。"}},
+      "tip": "还原当时的话，用 said to us 加引号。转达要做的事，用 told us to 加动作。提醒别做某事，就用 told us not to 加动作。"
+    },
+    {
+      "id": "language", "label": "说英语", "title": "在用英语，还是在聊英语？",
+      "a": {"id": "speak", "photo": "class", "en": "speak English", "zh": "用英语说", "sentence": {"before": "We ", "word": "speak", "after": " English in class.", "zh": "在课堂上，我们用英语交谈。"}},
+      "b": {"id": "talk", "photo": "class", "en": "talk about English", "zh": "聊英语这个话题", "sentence": {"before": "We ", "word": "talk", "after": " about English in class.", "zh": "在课堂上，我们聊起了英语。"}},
+      "tip": "第一句告诉你说话用的语言。第二句只告诉你聊的内容，即使用中文讨论英语作业也算。"
+    },
+    {
+      "id": "chat", "label": "打电话", "title": "电话里找艾米，两种问法都行吗？",
+      "a": {"id": "speak", "photo": "phone", "en": "speak to Amy", "zh": "和艾米通话", "sentence": {"before": "Can I ", "word": "speak", "after": " to Amy?", "zh": "能让艾米听电话吗？"}},
+      "b": {"id": "talk", "photo": "phone", "en": "talk to Amy", "zh": "和艾米聊聊", "sentence": {"before": "Can I ", "word": "talk", "after": " to Amy?", "zh": "我能跟艾米聊聊吗？"}},
+      "tip": "两句都可以。speak to 和 talk to 都能表示跟某人说话。第一句听起来更正式，第二句更像朋友间的口气。"
+    },
+    {
+      "id": "story", "label": "讲故事", "title": "讲一个故事，读出一个词，动词一样吗？",
+      "a": {"id": "tell", "photo": "story", "en": "tell a story", "zh": "讲故事", "sentence": {"before": "Can you ", "word": "tell", "after": " a story?", "zh": "你能讲个故事吗？"}},
+      "b": {"id": "say", "photo": "class", "en": "say this word", "zh": "说出这个词", "sentence": {"before": "Can you ", "word": "say", "after": " this word?", "zh": "你能把这个词读出来吗？"}},
+      "tip": "讲故事、讲笑话、说实话，常搭配 tell，听众可以不说出来。要读出这个词本身，用 say。"
+    },
+    {
+      "id": "past", "label": "回忆比赛", "title": "昨天赢了！想想当时的原话和后来传来的消息。",
+      "a": {"id": "say", "photo": "cheer", "en": "said", "zh": "说了", "sentence": {"before": "Amy ", "word": "said", "after": ", \"We won!\"", "zh": "艾米说：“我们赢了！”"}},
+      "b": {"id": "tell", "photo": "cheer", "en": "told me", "zh": "告诉了我", "sentence": {"before": "Amy ", "word": "told", "after": " me we won.", "zh": "艾米告诉我，我们赢了。"}},
+      "tip": "回忆当时的话，say 变成 said，tell 变成 told。第二句还交代了听消息的人 me。"
+    }
+  ],
+  "phrases": [
+    {"id": "say", "en": "say hello to Tom", "zh": "跟汤姆打招呼"},
+    {"id": "say", "en": "say thank you", "zh": "说声谢谢"},
+    {"id": "say", "en": "say sorry to Mum", "zh": "向妈妈道歉"},
+    {"id": "say", "en": "say it again", "zh": "再说一遍"},
+    {"id": "tell", "en": "tell me your name", "zh": "告诉我你的名字"},
+    {"id": "tell", "en": "tell a joke", "zh": "讲个笑话"},
+    {"id": "tell", "en": "tell the truth", "zh": "说实话"},
+    {"id": "tell", "en": "tell us to wait", "zh": "叫我们等一等"},
+    {"id": "speak", "en": "speak Chinese", "zh": "说中文"},
+    {"id": "speak", "en": "speak slowly", "zh": "慢慢说"},
+    {"id": "speak", "en": "speak up", "zh": "大点声说"},
+    {"id": "speak", "en": "speak in public", "zh": "当众发言"},
+    {"id": "talk", "en": "talk to a friend", "zh": "和朋友聊聊"},
+    {"id": "talk", "en": "talk about sports", "zh": "聊体育"},
+    {"id": "talk", "en": "talk with Dad", "zh": "和爸爸谈谈"},
+    {"id": "talk", "en": "talk on the phone", "zh": "在电话里交谈"}
+  ],
+  "reading": [
+    {"photo": "friends", "mood": "I feel sad.", "meaning": "我很难过。", "before": "I cry and ", "word": "talk", "after": " to a friend.", "zh": "我哭一场，再和朋友聊聊。", "tip": "a friend 是愿意听你说话的人。试试把 a friend 换成 my sister。"},
+    {"photo": "cheer", "mood": "I feel excited.", "meaning": "我很兴奋。", "before": "I jump and ", "word": "say", "after": ", 'Hooray!'", "zh": "我跳起来喊「太好啦！」", "tip": "Hooray! 就是喊出的原话。还可以换成 We won!"}
+  ],
+  "links": [
+    {"route": "english-mnemonics", "label": "say 和 tell 的口诀", "anchor": "say-tell"},
+    {"route": "english-looking", "label": "英语里的「看」"},
+    {"route": "english-negation", "label": "英语里的「不」"},
+    {"route": "phrases", "label": "日常用语"}
+  ],
+  "sources": [
+    {"label": "剑桥英语语法 · Say or tell?", "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/say-and-tell"},
+    {"label": "剑桥英语语法 · Speak or talk?", "url": "https://dictionary.cambridge.org/grammar/british-grammar/speak-or-talk"},
+    {"label": "剑桥词典 · say 的发音", "url": "https://dictionary.cambridge.org/pronunciation/english/say"},
+    {"label": "剑桥词典 · said 的发音", "url": "https://dictionary.cambridge.org/pronunciation/english/said"}
+  ]
+}

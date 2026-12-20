@@ -1,0 +1,40 @@
+<section class="sp-section" id="pairs" aria-labelledby="pairs-title">
+  <h2 id="pairs-title">换个说法，意思变了吗？</h2>
+  <p class="sp-intro">选一组对照，点读两边的句子。先说说你的发现，再展开核对。</p>
+  <nav class="sp-switch" data-sp-pairs aria-label="选择一组对照" hidden>
+    {% for pair in pairs.items %}<a href="#pair-{{ pair.id }}">{{ pair.label }}</a>{% endfor %}
+    <button data-sp-all-pairs type="button" aria-pressed="false">全部展开</button>
+  </nav>
+  <div class="sp-pairs">
+    {% for pair in pairs.items %}
+    <article class="sp-pair" id="pair-{{ pair.id }}" data-sp-unit aria-labelledby="pair-{{ pair.id }}-title">
+      <h3 id="pair-{{ pair.id }}-title">{{ pair.title }}</h3>
+      {% if pair.shared_photo %}
+      <div class="sp-one-photo">
+        <figure>
+          {% include 'english_speaking/_photo.html' with photo=pair.shared_photo %}
+          <figcaption>{{ pair.shared_photo.caption }}</figcaption>
+        </figure>
+      {% endif %}
+      <div class="sp-pair-sides">
+        {% for side in pair.sides %}
+        <div class="sp-pair-side sp-{{ side.id }}">
+          {% if not pair.shared_photo %}{% include 'english_speaking/_photo.html' with photo=side.photo %}{% endif %}
+          {% include 'english_speaking/_phrase.html' with phrase=side %}
+          {% include 'english_speaking/_sentence.html' with example=side.sentence %}
+        </div>
+        {% endfor %}
+      </div>
+      {% if pair.shared_photo %}</div>{% endif %}
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+      <details class="sp-compare">
+        <summary>说说区别，再核对</summary>
+        <p class="sp-tip">{{ pair.tip }}</p>
+        {% for side in pair.sides %}{% if forloop.first or side.photo.id != pair.sides.0.photo.id %}
+        <a href="#credit-{{ side.photo.id }}" class="sp-credit">{{ side.en }} 配图来源</a>
+        {% endif %}{% endfor %}
+      </details>
+    </article>
+    {% endfor %}
+  </div>
+</section>

@@ -32,7 +32,7 @@ class GrammarNavigationTests(TestCase):
 
     def test_chapter_handoffs_link_once_to_each_entire_topic(self):
         expected = {
-            'basics': ['english-prepositions', 'english-looking'],
+            'basics': ['english-prepositions', 'english-looking', 'english-speaking'],
             'nouns': ['english-shop', 'plurals'],
             'articles': ['english-shop', 'english-go'],
             'pronouns': ['pronouns'],
