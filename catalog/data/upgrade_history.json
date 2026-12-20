@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "1a69dbc310d03fc19972f248dbb2e89c284a8de5",
+      "date": "2026-12-20",
+      "title": "新增英语指路专题、往返地图和实景路线复述"
+    },
+    {
       "revision": "3d231e0781b78972bef792932d39fda308e2e0be",
       "date": "2026-12-20",
       "title": "新增英语整理和清洁专题、互动书桌及实景工具问答"
