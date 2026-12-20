@@ -1,0 +1,77 @@
+<section class="sp-section" id="trips" aria-labelledby="trips-title">
+  <div class="trip-heading">
+    <h2 id="trips-title">同一条路，换个人说</h2>
+    <div class="sp-switch" data-trips role="group" aria-label="选择要送的东西" hidden>
+      {% for trip in trips %}
+      <button type="button" data-trip-select="{{ trip.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ trip.label }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  {% for trip in trips %}
+  <article data-trip="{{ trip.id }}" aria-label="{{ trip.label }}">
+    <p class="sp-intro">{{ trip.plan }}</p>
+    <div class="trip-map">
+      {% for side in trip.sides %}
+      <div class="trip-place">
+        {% include 'english_speaking/_photo.html' with photo=side.photo priority=forloop.parentloop.first %}
+        <button type="button" data-trip-side="{{ side.photo.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" hidden>
+          <b>{{ side.place }}</b>
+          <span>{{ side.person }}<span class="trip-active">在说话</span></span>
+        </button>
+        <noscript>{{ side.place }} · {{ side.person }}</noscript>
+      </div>
+      {% if forloop.first %}
+      <div class="trip-path" aria-label="{{ trip.object }}从{{ trip.sides.0.place }}送到{{ trip.sides.1.place }}" role="img">
+        <svg class="trip-cargo" width="56" height="50" viewBox="0 0 56 50" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4">
+          {% if trip.id == 'book' %}
+          <g stroke="#23664f">
+            <path fill="#fff5d9" d="M7 11h40v33H12q-5 0-5-5Z"/>
+            <path fill="#78d1ac" d="M14 5h35v30H13q-6 0-6 5V12q0-7 7-7Z"/>
+            <path d="M15 6v28M14 40h33"/>
+            <path fill="#fff5d9" d="M22 12h20v9H22Z"/>
+            <path fill="#eea457" stroke="#8c511e" d="M32 35h8v13l-4-3-4 3Z"/>
+          </g>
+          {% else %}
+          <g stroke="#974b31">
+            <path fill="#ffdc91" d="M7 26h42v16H7z"/><path d="M7 35h42M3 43h50"/>
+            <path fill="#fff1cd" d="M7 22q0-6 6-6h30q6 0 6 6v7q-5 6-10-1-6 7-11 0-6 7-11 0-6 7-10 1Z"/>
+            <path d="M28 10v6"/><path fill="#ffb046" d="M28 1q8 9 0 9-7 0 0-9Z"/>
+          </g>
+          {% endif %}
+        </svg>
+        <svg class="trip-arrow" aria-hidden="true" viewBox="0 0 100 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12h90m-10-9 12 9-12 9"/>
+        </svg>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+    {% for side in trip.sides %}
+    <div class="trip-task sp-{{ side.example.family }}" data-trip-task="{{ side.photo.id }}" data-sp-unit>
+      <div class="trip-who">{{ side.person }}在{{ side.place }}说</div>
+      <div data-trip-gap hidden>
+        <p lang="en">{{ side.example.before }}<span>___</span>{{ side.example.after }}</p>
+        <div class="sp-switch" role="group" aria-label="补全这句话">
+          <button type="button" data-trip-pick="bring" lang="en">bring</button>
+          <button type="button" data-trip-pick="take" lang="en">take</button>
+        </div>
+        <div role="status"><p data-trip-hint hidden>{{ side.hint }}</p></div>
+      </div>
+      <div data-trip-answer="{{ side.example.family }}">
+        {% include 'english_speaking/_sentence.html' with example=side.example %}
+        <p>{{ side.why }}</p>
+        <div class="sp-switch" hidden>
+          <button type="button" data-trip-again>再试一次</button>
+          <button type="button" data-trip-change>换到{% if forloop.first %}{{ trip.sides.1.place }}{% else %}{{ trip.sides.0.place }}{% endif %}说</button>
+        </div>
+      </div>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+    {% endfor %}
+    <div class="trip-foot">
+      <span>路线不变。换到另一边，听听那个人怎么说。</span>
+      <div>{% for side in trip.sides %}<a class="sp-credit" href="#credit-{{ side.photo.id }}">{{ side.place }}照片来源</a>{% endfor %}</div>
+    </div>
+  </article>
+  {% endfor %}
+</section>

@@ -1,0 +1,36 @@
+<section class="sp-section" id="reading" aria-labelledby="reading-title" data-sp-unit>
+  <h2 id="reading-title">{{ reading.title }}</h2>
+  <p class="sp-intro">四年级上册第三单元《三亚的「雪天」》节选。听听旁白是怎么讲的。
+    <a class="sp-more" href="{% url 'collection' code='primary-english-first' %}?unit=4a-u3&amp;tab=texts">读完整故事 →</a>
+  </p>
+  <ol class="snow-lines">
+    {% for line in reading.lines %}
+    <li class="sp-take">
+      {% include 'english_speaking/_photo.html' with photo=line.photo %}
+      <div><b>{{ forloop.counter }} · {{ line.role }}</b> <a class="sp-credit" href="#credit-{{ line.photo.id }}">照片来源</a></div>
+      <button type="button" class="sp-sentence" data-sp-say="{{ line.en }}" aria-label="朗读 {{ line.en }}">
+        <span lang="en">{{ line.en }}</span><span class="sp-zh">{{ line.zh }}</span>
+        {% include 'english_speaking/_speaker.html' %}
+      </button>
+    </li>
+    {% endfor %}
+  </ol>
+  <div class="snow-reply sp-bring">
+    <h3>试着续写一句</h3>
+    <p>现在你是收到雪的孩子。换掉旁白里的 <b lang="en">takes</b>，说说刘飞把雪带给了谁。</p>
+    <div data-snow-try hidden>
+      <p lang="en">{{ reading.reply.before }}___{{ reading.reply.after }}</p>
+      <div class="sp-switch">
+        <button type="button" data-snow-pick="brings" lang="en">brings</button>
+        <button type="button" data-snow-pick="takes" lang="en">takes</button>
+      </div>
+      <div role="status"><p data-snow-hint hidden>想想孩子们站在哪里。雪正往我们这边来，应该说“带来”还是“带去”？</p></div>
+    </div>
+    <div data-snow-answer>
+      {% include 'english_speaking/_sentence.html' with example=reading.reply %}
+      <p>{{ reading.tip }}</p>
+      <div class="sp-switch" hidden><button type="button" data-snow-retry>遮住再说</button></div>
+    </div>
+  </div>
+  <p class="sp-audio-status" data-sp-audio role="status"></p>
+</section>

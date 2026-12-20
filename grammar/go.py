@@ -11,9 +11,13 @@ from django.views.decorators.http import require_safe
 
 from .go_builder import prepare_builder
 from .go_practice import prepare_practice
+from .word_overview import overview_row, prepare_extensions
 
 DATA_PATH = Path(__file__).resolve().parents[1] / 'content_sources' / 'english-go.json'
 PHOTO_PATH = DATA_PATH.with_name('english-go-photos.json')
+GO_FORMS = {
+    'go': '动词原形', 'goes': '第三人称单数', 'went': '过去式', 'gone': '过去分词', 'going': '现在分词',
+}
 DEMO_IDS = ('study', 'visit')
 ROUTE_IDS = ('adverb', 'purpose', 'place', 'ing', 'for-on', 'by')
 GO_PHRASE = re.compile(r'^(go|goes|went|by)\b')
@@ -41,6 +45,21 @@ def _list(value, location, minimum=1):
 
 def _ids(items, expected, message):
     _require([item.get('id') for item in items] == list(expected), message)
+
+
+def _overview(items):
+    rows = _list(items, '词形速查')
+    _ids(rows, GO_FORMS, '词形速查需依次列出 go、goes、went、gone、going')
+    prepared = []
+    for item in rows:
+        word = item['id']
+        row = overview_row(item, word, pos='v. ' + GO_FORMS[word])
+        sentence = row['example']['en']
+        forms = [token for token in re.findall(r'\b[a-z]+\b', sentence.lower()) if token in GO_FORMS]
+        _require(sentence.isascii() and forms == [word],
+                 f'词形速查的例句应只出现一次 {word}')
+        prepared.append(row)
+    return prepared
 
 
 def _sentence(item, location):
@@ -167,6 +186,7 @@ def prepare_topic(data):
               'link': _link(note['link'], f'提醒「{note["id"]}」') if 'link' in note else None} for note in notes]
     links = [_link(link, '相关学习') for link in _list(data.get('links'), '相关学习')]
     return {
+        'overview': _overview(data.get('overview')), 'extensions': prepare_extensions(data.get('extensions')),
         'sources': list(sources.values()), 'observe': observe, 'demo': demo, 'photos': photos, 'reading': reading,
         'routes': prepared, 'notes': notes, 'links': links,
         'builder': prepare_builder(photos), 'practice': prepare_practice(photos, prepared),

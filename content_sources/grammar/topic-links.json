@@ -26,6 +26,11 @@
       "sample": "look at · see · watch · read"
     },
     {
+      "route": "english-bring",
+      "focus": "方向与动作",
+      "sample": "bring it here · take it there · carry a bag · fetch a ball"
+    },
+    {
       "route": "english-speaking",
       "focus": "表达与交流",
       "sample": "say hello · tell me · speak English · talk about"
@@ -79,7 +84,8 @@
       "topics": [
         "english-prepositions",
         "english-looking",
-        "english-speaking"
+        "english-speaking",
+        "english-bring"
       ],
       "reference": "词性、主谓结构和四种句子用途"
     },

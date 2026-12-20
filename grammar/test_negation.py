@@ -16,6 +16,21 @@ def broken(mutate):
 
 
 class NegationContentTests(SimpleTestCase):
+    def test_overview_distinguishes_form_and_function(self):
+        rows = self.client.get(reverse('english-negation')).context['overview']
+        self.assertEqual([(row['word'], row['ipa'], row['pos']) for row in rows], [
+            ("don't", 'doʊnt', '助动词否定缩写'), ("didn't", 'ˈdɪd.ənt', '助动词否定缩写'),
+            ('not', 'nɑːt', 'adv. 副词'), ('no', 'noʊ', '限定词、感叹词'),
+        ])
+        self.assertEqual([row['example']['en'] for row in rows[:2]],
+                         ["I don't eat fish.", "I didn't eat fish yesterday."])
+        for row in rows:
+            self.assertEqual(negation._negators(row['example']['en']), [row['word']])
+            if row['word'] in negation.FULL:
+                self.assertIn(negation.FULL[row['word']], row['usage'])
+        self._rejects(lambda d: d['words']['cards'][1]['overview'].update(pair='person'), '概览应引用')
+        self._rejects(lambda d: d['words']['cards'][2]['overview'].update(usage=''), '概览')
+
     def test_topic_renders_each_part_and_stays_read_only(self):
         url = reverse('english-negation')
         response = self.client.get(url)
@@ -32,9 +47,10 @@ class NegationContentTests(SimpleTestCase):
         self.assertEqual(len(topic['phrases']['items']), 16)
         for item in topic['quiz']['questions']:
             self.assertContains(response, f'id="{item["target"]}"', count=1)
+        forms = response.content.decode().split('id="forms"', 1)[1].split('</section>', 1)[0]
         for short, full in negation.FULL.items():
             for text in (short, full):
-                self.assertContains(response, f'data-neg-say="{escape(text)}"', count=1)
+                self.assertEqual(forms.count(f'data-neg-say="{escape(text)}"'), 1)
         for card in topic['words']['cards']:
             for example in card['examples']:
                 self.assertContains(response, f'data-neg-say="{escape(example["en"])}"')

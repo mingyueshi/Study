@@ -1,0 +1,19 @@
+<section id="extensions" class="{{ prefix }}-section word-extensions" aria-labelledby="extensions-title">
+  <h2 id="extensions-title">拓展用法</h2>
+  {% for item in extensions %}
+  <article data-{{ prefix }}-unit>
+    <h3>{{ item.title }}</h3>
+    <div class="extension-examples">
+      {% for example in item.examples %}
+      <button type="button" data-{{ prefix }}-say="{{ example.en }}">
+        <b lang="en">{{ example.en }}</b>
+        {% include 'english_speaking/_speaker.html' %}
+        <span>{{ example.zh }}</span>
+      </button>
+      {% endfor %}
+    </div>
+    <p>{{ item.text }}</p>
+    <p class="{{ prefix }}-audio-status" data-{{ prefix }}-audio role="status"></p>
+  </article>
+  {% endfor %}
+</section>

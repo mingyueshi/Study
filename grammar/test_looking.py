@@ -16,6 +16,26 @@ def broken(mutate):
 
 
 class LookingContentTests(SimpleTestCase):
+    def test_overview_distinguishes_read_and_its_past_tense(self):
+        response = self.client.get(reverse('english-looking'))
+        rows = response.context['overview']
+        self.assertEqual([(row['word'], row['ipa'], row['past']) for row in rows], [
+            ('look', 'lʊk', 'looked'), ('see', 'siː', 'saw'), ('watch', 'wɑːtʃ', 'watched'),
+            ('read', 'riːd', 'read'), ('visit', 'ˈvɪz.ɪt', 'visited'), ('stare', 'ster', 'stared'),
+        ])
+        for row in rows:
+            self.assertEqual(row['example']['verb'], row['word'])
+        read = rows[3]
+        self.assertEqual(read['past_ipa'], 'red')
+        table = response.content.decode().split('id="overview"', 1)[1].split('</table>', 1)[0]
+        self.assertEqual(table.count('data-lk-say="read"'), 1)
+        self.assertIn(f'data-lk-say="{read["past_say"]}"', table)
+        self.assertIn('/red/', table)
+        self.assertContains(response, read['past_zh'])
+        self._rejects(lambda d: d['more']['cards'][0]['overview'].update(past_say='I read every day.'), 'read 的过去式')
+        self._rejects(lambda d: d['more']['cards'][0]['overview'].update(past_ipa='riːd'), 'read 的过去式')
+        self._rejects(lambda d: d['verbs']['cards'][0]['overview'].update(pair='tv-film'), '概览应引用')
+
     def test_topic_renders_each_part_and_stays_read_only(self):
         url = reverse('english-looking')
         response = self.client.get(url)

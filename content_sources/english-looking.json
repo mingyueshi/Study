@@ -7,7 +7,10 @@
     "visit": {"label": "牛津高阶词典 · visit（动词）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/visit_1"},
     "stare": {"label": "牛津高阶词典 · stare（动词）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/stare_1"},
     "contrast": {"label": "剑桥英语语法 · look at、see 和 watch 的区别", "url": "https://dictionary.cambridge.org/grammar/british-grammar/look-see-or-watch"},
-    "doctor": {"label": "剑桥词典 · see a doctor", "url": "https://dictionary.cambridge.org/dictionary/english/see-a-doctor"}
+    "doctor": {"label": "剑桥词典 · see a doctor", "url": "https://dictionary.cambridge.org/dictionary/english/see-a-doctor"},
+    "read-sounds": {"label": "剑桥词典 · read 原形和过去式的读音", "url": "https://dictionary.cambridge.org/pronunciation/english/read"},
+    "see-action": {"label": "剑桥英语语法 · 看见整个动作与正在发生的动作", "url": "https://dictionary.cambridge.org/uk/grammar/british-grammar/hear-see-etc-object-infinitive-or-ing"},
+    "watch-over": {"label": "剑桥词典 · watch over", "url": "https://dictionary.cambridge.org/dictionary/english/watch-over"}
   },
   "find": {
     "title": "你看见它了吗？",
@@ -58,6 +61,7 @@
       {
         "verb": "look",
         "label": "朝……看",
+        "overview": {"ipa": "lʊk", "usage": "要说朝哪里看，用 look at", "pair": "look-see"},
         "rule": "想让同学把目光移到黑板上，用 look at。只想提醒一声，单说 Look! 就可以。",
         "examples": [
           {"before": "", "word": "Look at", "after": " the blackboard.", "zh": "看黑板。"},
@@ -71,6 +75,7 @@
       {
         "verb": "see",
         "label": "看见",
+        "overview": {"ipa": "siː", "usage": "说看见的结果，后面直接接人或物", "pair": "look-see"},
         "rule": "说自己看见了什么，常用 can see。有时没刻意找，也会突然看见一只鸟。",
         "examples": [
           {"before": "I can ", "word": "see", "after": " a bird in the tree.", "zh": "我看见树上有一只鸟。"},
@@ -84,6 +89,7 @@
       {
         "verb": "watch",
         "label": "留心看",
+        "overview": {"ipa": "wɑːtʃ", "usage": "看一段过程，比如看比赛或电视", "pair": "tv-film"},
         "rule": "球传给了谁？接下来谁会射门？留心观察一段过程，就用 watch。",
         "examples": [
           {"before": "We ", "word": "watched", "after": " a football game on TV.", "zh": "我们在电视上看了一场足球赛。"},
@@ -102,6 +108,10 @@
       {
         "verb": "read",
         "label": "阅读",
+        "overview": {
+          "ipa": "riːd", "usage": "读懂文字或地图上的符号", "pair": "map",
+          "past_ipa": "red", "past_say": "I read it yesterday.", "past_zh": "我昨天就读过了。"
+        },
         "rule": "读懂书里的文字、报纸上的新闻或地图上的符号，用 read。",
         "examples": [
           {"before": "I ", "word": "read", "after": " books before bed.", "zh": "我睡前看书。"},
@@ -114,6 +124,7 @@
       {
         "verb": "visit",
         "label": "看望、参观",
+        "overview": {"ipa": "ˈvɪz.ɪt", "usage": "专程去看，直接接人或地点", "pair": "visit-see"},
         "rule": "专程去看望亲友或参观一个地方，用 visit。后面直接接人或地点。",
         "examples": [
           {"before": "I ", "word": "visited", "after": " the museum last month.", "zh": "上个月我去参观了博物馆。"},
@@ -126,6 +137,7 @@
       {
         "verb": "stare",
         "label": "盯着看",
+        "overview": {"ipa": "ster", "usage": "目光久久不移，常用 stare at", "pair": "watch-stare"},
         "rule": "目光长时间停在一个人或东西上，常说 stare at。一直盯着别人看会让人不自在。",
         "examples": [
           {"before": "The cat is ", "word": "staring at", "after": " me.", "zh": "那只猫正盯着我。"},
@@ -180,7 +192,7 @@
           "verb": "see",
           "photo": "bird",
           "en": "see the bird",
-          "zh": "说能否看见鸟",
+          "zh": "看见那只鸟",
           "sentence": {"before": "I couldn't ", "word": "see", "after": " the bird at first.", "zh": "起初我没看见那只鸟。"}
         },
         "tip": "朝树看了，也可能没看见鸟。反过来，鸟突然飞过，没特意找也能看见。"
@@ -416,6 +428,24 @@
       "compare": [
         {"before": "", "word": "Look at", "after": " the bird in the tree.", "zh": "看树上的那只鸟。"},
         {"before": "I can ", "word": "see", "after": " a bird in the tree.", "zh": "我能看见树上有一只鸟。"}
+      ]
+    }
+  ],
+  "extensions": [
+    {
+      "title": "你看见小鸟飞过了河，还是正在飞？",
+      "text": "在 saw the bird 后面接动词原形 fly，强调看到了飞过河的整个动作。换成 flying，镜头就停在途中。只听第二句，还不知道小鸟有没有飞到对岸。",
+      "examples": [
+        {"en": "I saw the bird fly across the river.", "zh": "我看见那只鸟飞过了河。"},
+        {"en": "I saw the bird flying across the river.", "zh": "我看见那只鸟正在飞过河面。"}
+      ]
+    },
+    {
+      "title": "加上 over，多了哪一层意思？",
+      "text": "看小鸟学飞，可以用 watch 说自己在观察。鸟妈妈守在一旁，随时准备保护小鸟，用 watch over 更能说出这份照料。",
+      "examples": [
+        {"en": "We watched the chicks flap their wings.", "zh": "我们看着雏鸟拍打翅膀。"},
+        {"en": "The mother bird watched over her chicks.", "zh": "鸟妈妈守护着自己的雏鸟。"}
       ]
     }
   ],

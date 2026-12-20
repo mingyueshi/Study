@@ -17,6 +17,28 @@ def broken(mutate):
 
 
 class PrepositionsContentTests(SimpleTestCase):
+    def test_overview_reuses_the_location_and_time_examples(self):
+        topic = prepositions.load_topic()
+        rows = topic['overview']
+        self.assertEqual([(row['word'], row['ipa'], row['example']['en'], row['time_example']['en'])
+                          for row in rows], [
+            ('in', 'ɪn', 'in the box', 'in May'),
+            ('on', 'ɑːn', 'on the box', 'on Monday'),
+            ('at', 'æt', 'at the door', 'at seven'),
+        ])
+        self.assertEqual(len(topic['extensions']), 2)
+        changed = broken(lambda d: d['overview'][1].update(spot='table'))
+        self.assertEqual(prepositions.prepare_topic(changed)['overview'][1]['example'],
+                         {'en': 'on the table', 'zh': '在桌面上'})
+
+    def test_overview_rejects_mismatched_prepositions_and_missing_references(self):
+        self._rejects(lambda d: d['overview'].reverse(), '介词速查需依次')
+        self._rejects(lambda d: d['overview'][0].update(level='day'), '搭配都应使用 in')
+        self._rejects(lambda d: d['overview'][1].update(spot='door'), '搭配都应使用 on')
+        self._rejects(lambda d: d['overview'][2].update(spot='unknown'), '观察位置或时间层级不存在')
+        self._rejects(lambda d: d['time']['zoom'][2].update(zh='Monday'), '时间搭配缺中文释义')
+        self._rejects(lambda d: d['extensions'][0]['examples'].pop(), '进阶拓展')
+
     def test_topic_renders_each_part_and_stays_read_only(self):
         url = reverse('english-prepositions')
         response = self.client.get(url)

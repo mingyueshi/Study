@@ -1,0 +1,250 @@
+{
+  "title": "换个地方，还会选吗？",
+  "intro": "先看谁在说话、东西往哪儿走，再想想要强调怎样拿，还是去取回来。改错时换掉画线的词，听辨时可以重听或展开原文。",
+  "fill": [
+    {
+      "id": "here", "target": "pair-direction",
+      "en": "Please ___ the ball here.", "answer": "bring",
+      "clue": "我站在球门边，朝远处的队友喊：“请把球带到我这儿来！”",
+      "hints": {
+        "take": "想一想 here 在谁脚下。球正朝喊话的人移动。",
+        "brings": "方向找对了。这里用 Please 请队友做事，后面接动词原形。"
+      },
+      "why": "here 就是我站的地方。球从队友那里来到我这里，用 bring。"
+    },
+    {
+      "id": "away", "target": "pair-direction",
+      "en": "Please ___ these cups to the garden.", "answer": "take",
+      "clue": "爸爸和我都在厨房。他留在厨房，让我把杯子带到花园去。",
+      "hints": {
+        "bring": "爸爸说话时站在厨房，花园里没有人在叫你把杯子带过来。",
+        "taking": "带到别处去的方向找对了。请别人做事时，Please 后面直接接动词原形。"
+      },
+      "why": "杯子要离开两人所在的厨房，去另一个地方。爸爸说 take these cups to the garden。"
+    },
+    {
+      "id": "arms", "target": "pair-hands",
+      "en": "I can ___ my little sister in my arms.", "answer": "carry",
+      "clue": "妹妹走累了。我能抱着她走，想说清楚我是怎么抱她的。",
+      "hints": {
+        "fetch": "妹妹已经在身边，想想哪个词更能说出双臂抱着走的动作。",
+        "carries": "can 已经表示“能”。跟在 can 后面的动词用原形。"
+      },
+      "why": "in my arms 表示“在我怀里”。carry my little sister 表示抱着妹妹走。"
+    },
+    {
+      "id": "towel", "target": "pair-roundtrip",
+      "en": "Can you ___ me a towel from upstairs?", "answer": "fetch",
+      "clue": "我们都在楼下。你能上楼去拿条毛巾，再回到这里给我吗？",
+      "hints": {
+        "take": "毛巾还在楼上。你需要先离开这里，再拿着毛巾回来。",
+        "fetches": "来回的路线想对了。Can you 后面要跟动词原形。"
+      },
+      "why": "从楼下出发，到楼上拿毛巾，再回到楼下。一个 fetch 就能说清这趟来回。"
+    },
+    {
+      "id": "picnic", "target": "pair-meeting",
+      "en": "Can you ___ some fruit when you come to our picnic?", "answer": "bring",
+      "clue": "我邀请你明天来参加我们的野餐。我也会在场，希望你带些水果来。",
+      "hints": {
+        "take": "留意 come to our picnic。我把咱们明天要见面的地方当成了“这里”。",
+        "brought": "brought 用来讲过去的事。这里是用 Can you 发出请求，后面要用原形。"
+      },
+      "why": "我们明天都会去野餐地点。站在相约见面的地点想，朋友带水果来，就用 bring。"
+    },
+    {
+      "id": "note", "target": "pair-past",
+      "en": "Ben ___ the note away yesterday.", "answer": "took",
+      "clue": "昨天，本从我这里把纸条拿走了。",
+      "hints": {
+        "take": "away 说明拿走了。再看看 yesterday，事情发生在什么时候？",
+        "brought": "brought 是“带来了”。这里的 away 提醒你，纸条离开了我。"
+      },
+      "why": "拿走是 take away。说昨天的事，take 变成 took。"
+    },
+    {
+      "id": "flowers", "target": "pair-past",
+      "en": "Mia ___ me some flowers when she came to see me yesterday.", "answer": "brought",
+      "clue": "昨天米娅来看我，给我带来了一些花。我是收花的人。",
+      "hints": {
+        "brings": "花是朝我这边来的。看看 came 和 yesterday，应该用什么时态？",
+        "took": "我是收到花的人。米娅 came to see me，花也跟着来到了我这里。"
+      },
+      "why": "从收花的我这里看，米娅把花带来了。bring 的过去式是 brought。"
+    },
+    {
+      "id": "school", "target": "pair-direction",
+      "en": "Dad ___ my brother to school every morning.", "answer": "takes",
+      "clue": "从家门口往外看，爸爸每天早上都送弟弟去学校。",
+      "hints": {
+        "brings": "我在家里，看着他们出发。要是我在学校门口等他们，才更像是“带来”。",
+        "take": "出发的方向找对了。Dad 是一个人，讲每天早上都做的事，记得看词尾。"
+      },
+      "why": "从家里送弟弟去学校，可以用 take。每天送人的是 Dad，所以说 Dad takes。"
+    },
+    {
+      "id": "pouch", "target": "word-carry",
+      "en": "A mother kangaroo ___ her baby in her pouch.", "answer": "carries",
+      "clue": "袋鼠妈妈用育儿袋兜着宝宝活动。这是它的生活习性。",
+      "hints": {
+        "carry": "一只袋鼠妈妈相当于 she。说平常的习惯，carry 的 y 要先变成 i，再加 es。",
+        "fetches": "宝宝就在育儿袋里，不需要先去别处把它接回来。"
+      },
+      "why": "in her pouch 说明怎样带着宝宝。主语是一只袋鼠妈妈，carry 变成 carries。"
+    },
+    {
+      "id": "paper", "target": "pair-load",
+      "en": "Our dog ___ the newspaper for us every morning.", "answer": "fetches",
+      "clue": "每天早上，小狗都跑出门去取报纸，再叼回来交给我们。哪个词说出了这一来一回？",
+      "hints": {
+        "carries": "carries 可以说狗叼着报纸走。这里还想让人听出它先跑去取，再回来。",
+        "fetch": "狗去取再回来，这个意思对了。Our dog 是一只狗，讲它每天做的事，词尾还要加 es。"
+      },
+      "why": "fetch 说出了出去取再回来。讲小狗每天的习惯，fetch 变成 fetches。"
+    },
+    {
+      "id": "basket", "target": "pair-load",
+      "en": "I'm ___ the basket with one hand.", "answer": "carrying",
+      "clue": "篮子已经在我手里了。我正用一只手提着它走，重点是手上怎么拿。",
+      "hints": {
+        "fetching": "fetching 强调正在去取。这里篮子已经在手里了，还特意说了 with one hand。",
+        "carry": "I'm 是 I am。这里想说“正在提着走”，需要哪个带 ing 的词？"
+      },
+      "why": "with one hand 说明提篮子的方式。说“正提着走”时，carry 保留 y，直接加 ing。"
+    },
+    {
+      "id": "scarf", "target": "word-fetch",
+      "en": "I ___ my scarf from my room a minute ago.", "answer": "fetched",
+      "clue": "一分钟前，我回房间取了围巾，又回到门口。",
+      "hints": {
+        "fetch": "路线对了。a minute ago 告诉你，这件事已经做完了。",
+        "fetches": "fetches 可以讲 he 或 she 平常的习惯。看看主语 I 和时间 a minute ago。"
+      },
+      "why": "回房取来围巾用 fetch my scarf。事情已经发生，fetch 直接加 ed。"
+    }
+  ],
+  "fix": [
+    {
+      "id": "schoolbag", "photo": "schoolbag",
+      "en": "Look! The students are ___ their schoolbags.", "wrong": "carry", "answer": "carrying",
+      "clue": "看！这些同学正背着书包走。画线的词要怎么改？",
+      "hints": {
+        "carry": "The students carry 可以说平时背书包。句子里已经有了 are，这里要说“正在背着”。",
+        "carried": "carried 可以讲过去背了什么。这里的 Look! 请你看正在发生的动作。"
+      },
+      "why": "用 are carrying 表示同学们正在背着书包。carry 加 ing 时保留 y。"
+    },
+    {
+      "id": "dog", "photo": "dog", "target": "pair-load",
+      "en": "My dog loves to ___ the ball.", "wrong": "fetches", "answer": "fetch",
+      "clue": "小狗喜欢跑去把我扔出的球叼回来。换掉画线的词，说出这整个来回。",
+      "hints": {
+        "fetches": "单说 My dog fetches 可以。这里多了 loves to，to 后面跟动词原形。",
+        "carry": "carry the ball 只强调叼着球走。哪个词还能告诉你小狗跑出去取球，又回到你面前？"
+      },
+      "why": "loves to 后面接原形。fetch the ball 表示跑去取球再把球带回来。"
+    },
+    {
+      "id": "library", "photo": "library", "target": "pair-direction",
+      "en": "Please ___ these books to the library.", "wrong": "takes", "answer": "take",
+      "clue": "老师和你都在教室。老师要留在这里，请你把书带去图书馆。",
+      "hints": {
+        "takes": "书要带去别处，方向没错。请你做事时，Please 后面直接接动词原形。",
+        "bring": "照片里是书要送到的地方。想想老师发出请求时，人还在哪里？"
+      },
+      "why": "老师在教室，书要从老师这里送到图书馆。站在老师的位置说，用 take。"
+    },
+    {
+      "id": "water", "photo": "water", "target": "word-fetch",
+      "en": "We ___ two buckets of water yesterday.", "wrong": "fetch", "answer": "fetched",
+      "clue": "昨天，我们去打水，挑了两桶水回来。画线的词要怎么改？",
+      "hints": {
+        "fetch": "去打水再回来可以用 fetch。句末的 yesterday 还提醒你要改哪里？",
+        "fetches": "fetches 适合讲一个人平常做的事。这里是我们，而且发生在昨天。"
+      },
+      "why": "取两桶水回来用 fetch two buckets of water。昨天去取了水，就说 fetched。"
+    },
+    {
+      "id": "boxes", "photo": "boxes", "target": "word-carry",
+      "en": "We ___ the big box by hand yesterday.", "wrong": "carry", "answer": "carried",
+      "clue": "昨天我们一起用手搬了这个大箱子。请换掉画线的词。",
+      "hints": {
+        "carry": "by hand 说的是用手搬。再看看 yesterday，想想怎样表示搬完了。",
+        "carrying": "carrying 表示正在搬时，前面需要有 are 或 were。这里要用一个词讲昨天的事。"
+      },
+      "why": "by hand 说出搬运方式。说过去的事，carry 要把 y 变成 i 再加 ed，写成 carried。"
+    },
+    {
+      "id": "cake", "photo": "cake", "target": "pair-past",
+      "en": "Tom ___ this cake here yesterday.", "wrong": "brings", "answer": "brought",
+      "clue": "昨天汤姆把这个蛋糕带到了我这里。画线的词要怎么改？",
+      "hints": {
+        "brings": "方向是朝我这里来。句末的 yesterday 说明动作已经发生了。",
+        "bring": "Tom 是一个人，而且说的是昨天的事。这里要找 bring 的过去式。"
+      },
+      "why": "带到这里来用 bring。说汤姆昨天做的事，换成过去式 brought。"
+    }
+  ],
+  "listen": [
+    {
+      "id": "party", "photo": "party", "target": "pair-meeting",
+      "sentence": "Please bring the cake to my birthday party.",
+      "clue": "小寿星请朋友做什么？", "answer": "请朋友把蛋糕带到生日会上来。",
+      "hints": {
+        "请朋友把蛋糕从生日会上带走。": "听听是 to my birthday party 还是 from my birthday party。蛋糕往哪里走？",
+        "请朋友把吉他带到生日会上来。": "再听一下 bring 后面是 the cake 还是 the guitar。"
+      },
+      "why": "小寿星会在生日会上和朋友见面，所以说 bring the cake，请朋友带蛋糕来。"
+    },
+    {
+      "id": "kitchen", "photo": "kitchen", "target": "pair-roundtrip",
+      "sentence": "Could you fetch a spoon from the kitchen for me?",
+      "clue": "对方希望你怎么做？", "answer": "去厨房拿把勺子回来。",
+      "hints": {
+        "把一把勺子送到厨房去。": "from the kitchen 说的是从厨房取。勺子要往哪个方向走？",
+        "去厨房拿个杯子回来。": "路线听对了。听一听 a 后面是 spoon 还是 cup。"
+      },
+      "why": "fetch 表示去取回来。a spoon 是一把勺子，from the kitchen 交代去哪里取。"
+    },
+    {
+      "id": "parcel", "photo": "parcel", "target": "word-take",
+      "sentence": "I'll take this parcel to the post office.",
+      "clue": "纸箱装好东西、封好口后，说话的人准备做什么？", "answer": "把这个包裹送到邮局去。",
+      "hints": {
+        "到邮局取回一个包裹。": "留意 this parcel 和 to the post office。包裹要送到哪里？",
+        "把这个包裹送到学校去。": "听听最后的地点。post office 是邮局，学校是 school。"
+      },
+      "why": "take this parcel to the post office 表示把这个包裹从这里带到邮局去。"
+    },
+    {
+      "id": "books", "photo": "books", "target": "pair-hands",
+      "sentence": "Sam carried the books in both arms.",
+      "clue": "桌上的书是萨姆搬来的。他怎样拿书？", "answer": "用两条胳膊抱着书走。",
+      "hints": {
+        "把书放进包里背着走。": "注意 in 后面的词。听到的是 arms 还是 a bag？",
+        "只用一只手拿着书走。": "both 说的是两边。再听听萨姆用的是身体的哪个部位。"
+      },
+      "why": "carried 是 carry 的过去式，in both arms 说清了他用两条胳膊抱着书。"
+    },
+    {
+      "id": "classroom", "photo": "classroom", "target": "word-bring",
+      "sentence": "Please bring your notebooks here after lunch.",
+      "clue": "老师在教室里等大家。听听老师的要求。", "answer": "午饭后把笔记本带到老师这里来。",
+      "hints": {
+        "午饭前把笔记本带到老师这里来。": "听听 lunch 前面是 after 还是 before。它们说的是不同的时间。",
+        "午饭后把笔记本从老师这里拿走。": "听听 bring 和 here。想想笔记本是朝老师走，还是离开老师。"
+      },
+      "why": "bring your notebooks here 是把笔记本带到这里来。after lunch 表示午饭后。"
+    },
+    {
+      "id": "snow", "photo": "snow", "target": "word-take",
+      "sentence": "Liu Fei takes the snow to the children's home.",
+      "clue": "四年级上册《三亚的「雪天」》里，刘飞做了什么？", "answer": "刘飞把雪带到了儿童之家。",
+      "hints": {
+        "刘飞从儿童之家取回了雪。": "听听 the children's home 前面是 to 还是 from。儿童之家是出发地还是目的地？",
+        "刘飞把孩子们带去看雪。": "听听 takes 后面紧跟的是 the snow 还是 the children。谁或什么在移动？"
+      },
+      "why": "课文用 takes the snow to 描述刘飞带着雪去儿童之家。把视角换到等雪的孩子们那里，就能说她把雪带来了。"
+    }
+  ]
+}

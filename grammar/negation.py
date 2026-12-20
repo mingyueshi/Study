@@ -11,12 +11,14 @@ from django.urls import NoReverseMatch, reverse
 from django.views.decorators.http import require_safe
 
 from .negation_builder import prepare_builder
+from .word_overview import overview_row, prepare_extensions
 
 DATA_PATH = Path(__file__).resolve().parents[1] / 'content_sources' / 'english-negation.json'
 PHOTO_PATH = DATA_PATH.with_name('english-negation-photos.json')
 # 四个主角的卡片和画面 ID 不带撇号，写法单独列。
 WORDS = ('dont', 'didnt', 'not', 'no')
 SPELLING = {'dont': "don't", 'didnt': "didn't", 'not': 'not', 'no': 'no'}
+POS = {'dont': '助动词否定缩写', 'didnt': '助动词否定缩写', 'not': 'adv. 副词', 'no': '限定词、感叹词'}
 VIEWS = ('not', 'dont', 'didnt', 'no')
 # 句子里算作「说不」的词形，以及它属于哪个主角；缩写的完整形式。
 FAMILY = {
@@ -113,6 +115,22 @@ def _cards(items, photos):
     _require([card.get('id') for card in cards] == list(WORDS),
              f'四个词的几张卡需依次是 {"、".join(SPELLING.values())}')
     return [_card(card, word_id, photos) for card, word_id in zip(cards, WORDS)]
+
+
+def _overview(cards, pairs):
+    # 保留主语和时间线索，避免把 didn't 本身理解成“昨天”。
+    examples = {(pair['id'], side['sentence']['word'].lower()): side['sentence']
+                for pair in pairs for side in pair['sides']}
+    rows = []
+    for card in cards:
+        key, word = card['id'], card['word']
+        info = card.get('overview')
+        _require(_fields(info, 'pair') and (info['pair'], word) in examples, f'{word} 的概览应引用对应的对照例句')
+        row = overview_row(info, word, pos=POS[key], example=examples[info['pair'], word], key=key)
+        if word in FULL:
+            row['usage'] = f'{FULL[word]} 的缩写，{row["usage"]}'
+        rows.append(row)
+    return rows
 
 
 def _phrase(item, location):
@@ -262,7 +280,8 @@ def prepare_topic(data):
     _require({item['id'] for item in phrase_items} == set(WORDS), f'常用说法应覆盖 {"、".join(SPELLING.values())}')
     pairs = data.get('pairs')
     _require(_fields(pairs, 'title', 'intro'), '对照一节缺标题或说明')
-    used = {'cups', 'observe', 'words', 'builder', 'forms', 'phrases', 'pairs', 'quiz', 'reading', 'notes'}
+    used = {'overview', 'cups', 'observe', 'words', 'builder', 'forms', 'phrases', 'pairs', 'quiz', 'reading',
+            'notes', 'extensions'}
     pair_items = [_pair(item, used, photos) for item in _list(pairs.get('items'), '易混对照', 2)]
     quiz = data.get('quiz')
     _require(_fields(quiz, 'title', 'intro'), '选一选缺标题或说明')
@@ -280,12 +299,15 @@ def prepare_topic(data):
     practice = prepare_quiz({**quiz, 'questions': questions}, photos)
     anchors = {f'word-{word}' for word in WORDS} | {f'pair-{pair["id"]}' for pair in pair_items}
     _require(all(q['target'] in anchors for q in practice['questions']), '回看目标不存在')
+    cards = _cards(words.get('cards'), photos)
     return {
         'sources': list(sources.values()),
         'photos': photos,
+        'overview': _overview(cards, pair_items),
+        'extensions': prepare_extensions(data.get('extensions')),
         'cups': _cups(data.get('cups'), pair_items),
         'observe': {**observe, 'examples': examples},
-        'words': {**words, 'cards': _cards(words.get('cards'), photos)},
+        'words': {**words, 'cards': cards},
         'builder': prepare_builder(photos),
         # stem 是缩写里 n't 前面的部分，页面把 n't 标出来，说明它都来自 not。
         'forms': {**forms, 'items': [{**item, 'family': FAMILY[item['short']], 'stem': item['short'][:-3]}

@@ -135,7 +135,7 @@ make test-deploy
 | 改动 | 怎样确认结果 |
 |---|---|
 | 课程与素材 | 按[课程文件源](../content_sources/README.md)或应用的维护说明运行对应校验和生成命令，核对引用、素材与旧链接。跨专题时可用 `make test-content-sources`。 |
-| 页面与共享组件 | 在浏览器打开实际使用该组件的页面，用真实长度的中文内容检查宽屏、竖屏和窄屏。先看元素尺寸、溢出和遮挡，需要判断构图、裁切或还原度时再截图。按改动试用键盘、筛选、详情返回、表单和批量操作，检查加载、空结果与失败后的恢复。 |
+| 页面与共享组件 | 在浏览器打开实际使用该组件的页面，用真实长度的中文内容按[界面验收范围](../AGENTS.md#验证与交付)检查布局。先看元素尺寸、溢出和遮挡，需要判断构图、裁切或还原度时再截图。按改动试用键盘、筛选、详情返回、表单和批量操作，检查加载、空结果与失败后的恢复。 |
 | 账号与权限 | 用普通测试账号操作自己的记录，再访问另一个账号的受限记录。对涉及的列表、详情、下载、导出和批量操作分别核对可见范围、拒绝结果和数据是否被改动。 |
 | 作答、进度与积分 | 用目标数据库引擎和普通权限验证成功、失败及安全重试。按风险模拟重复提交、并发写入或过期版本，核对实际作答记录、进度和积分流水。 |
 | 导入与迁移 | 在隔离库用有代表性的旧数据演练升级和失败恢复，检查锁表影响、人工修订与历史记录。批量任务核对中断续跑后的缺漏和重复。涉及备份时分别验证数据库与资料文件能恢复。 |
@@ -154,6 +154,12 @@ make test-frontend
 
 ```sh
 node scripts/test_sidebar_layout_browser.cjs http://127.0.0.1:8012 chromium
+node scripts/test_english_overviews_browser.cjs http://127.0.0.1:8012 chromium
+node scripts/test_english_overviews_browser.cjs http://127.0.0.1:8012 webkit
+node scripts/test_english_overviews_browser.cjs http://127.0.0.1:8012 firefox
+node scripts/test_english_bring_browser.cjs http://127.0.0.1:8012 chromium
+node scripts/test_english_bring_browser.cjs http://127.0.0.1:8012 webkit
+node scripts/test_english_bring_browser.cjs http://127.0.0.1:8012 firefox
 node scripts/test_english_speaking_browser.cjs http://127.0.0.1:8012 chromium
 node scripts/test_english_speaking_browser.cjs http://127.0.0.1:8012 webkit
 node scripts/test_english_speaking_browser.cjs http://127.0.0.1:8012 firefox

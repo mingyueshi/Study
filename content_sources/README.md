@@ -23,6 +23,7 @@
 | go 出门指南 | [搭配、实景、拼句与练习](#go-出门指南) | Django 直接校验四个文件。保留 `demo` 与 `route` 深链接，练习和订正只保留在当前页面。 |
 | in、on、at 时空指南 | [课程、实景、演示与练习](#英文时空指南) | Django 直接读取四个文件。保留原有章节和对照锚点，练习只保留本轮状态。 |
 | look、see、watch 都是「看」 | [课程、照片、活动与练习](#英语动词辨析) | Django 直接读取并校验。三个找动物场景、四道目光、小种子活动、六张动词卡、六组对照、十八条搭配、二十四道题和三组用法提醒 |
+| bring、take、carry、fetch 都是「拿」吗？ | [课程、照片、路线与练习](#英语拿取动词) | Django 直接读取并校验。两条送物路线、四张词卡、三组取物任务、六组对照、十六条搭配、课文和二十四题 |
 | say、tell、speak、talk 都是「说」 | [课程、照片、传话与练习](#英语说话动词) | Django 直接读取并校验。校运会四个场景、四张词卡、九组传话、六组对照、十六条搭配、课文和二十四题 |
 | don't、didn't、not、no 都是「不」 | [课程、实景与活动](#英语否定句) | Django 直接读取并校验。十四张照片、两杯问答、四种表情、四张词卡、篮球场变句、八个缩写、七组对照、十六条日常说法、课文和二十四题 |
 | 作文坊 | `writing-data.js` | `make writing-data` |
@@ -198,6 +199,28 @@
 ### 中国省份文化
 
 `geo-map/province-culture-data.js` 按 34 个原省级行政区代码维护简称别称、特产、民俗技艺、代表景观、观察问题与来源索引。照片在对应档案或条目的 `photo` 字段维护，实物与民俗照片随 `geo-map/assets/province/culture/` 发布。行政区、地图和中心参考点复用原文件；页面为 `geo-map/province-culture.html`，发布入口 `/geography/province-culture/`，旧 `/geography/atlas/province-culture.html` 继续跳转。先运行 `node content_sources/test/test-province-culture.js`，再按[图谱说明](geo-map/README.md)生成与验证。
+
+## 英语专题速查与拓展
+
+介词、go、看、说、拿、否定六个专题的开篇速查表和拓展例句由 [word_overview.py](../grammar/word_overview.py) 校验，Django 直接渲染。保留目录的 `#overview` 和 `#extensions`。模板沿用各页的朗读事件和错误提示，点读只发送英文。
+
+- 速查表含美式音标 `ipa`（不带斜线）、本课释义、词性、用法和双语例子。`english-prepositions.json` 的 `overview` 用 `spot` 和 `level` 分别取观察句与时间层级的搭配。`english-go.json` 按五种词形排列，每个 `example` 含对应的词形。
+- 看与否定在词卡的 `overview.pair` 引用对照组。看的释义沿用词卡标签，短语取自对照组，read 的过去式另标 `past_ipa`，用带时间线索的 `past_say` 整句点读并显示 `past_zh`。否定直接读完整对照句，缩写全称取自 `FULL`。说与拿的过去式来自词形表，搭配取自该词的首条 `phrases`。
+- 每份主课的 `extensions` 目前有两组拓展。每组一个问题 `title`、两条不同的 `examples`（`en` 与 `zh`）和一段解释 `text`。可按主题需要引入词义变化、句法和语义范围，和原课文、题库分开维护。补充参考资料时更新同一文件的 `sources`。
+
+## 英语拿取动词
+
+`/english-bring/` 直接加载四份内容。变更字段时先补校验，无需生成数据。
+
+- [主课](english-bring.json)由 `grammar/bring.py` 校验。开篇和课外对照的字段见[速查与拓展](#英语专题速查与拓展)。
+- 送书和送蛋糕的两位说话人共用同一条路线，依次从出发点和收件处说话。约定见面地点也可以成为 bring 的参照点。课文只引用[四上第三单元](english-data.js)的 `4a-u3-d3` 三句原文，孩子视角的补写单列为 `reply`。
+- [照片清单](english-bring-photos.json)按 ID 关联[十二张实景](../static/english_bring/photos/)，保留替代文字、观察说明、作者、原图页及许可。使用 `#credit-<ID>` 定位。换图时注意书架、生日布置、小狗嘴里的球、扁担两端的桶是否完整。
+- [去取与搬运](english-bring-route.json)由 `grammar/bring_route.py` 校验。小狗捡球、挑水、取书分别从全程和负重回程观察。保留 `#route-dog`、`#route-water`、`#route-books`。
+- [练习](english-bring-quiz.json)由 `grammar/bring_quiz.py` 校验。区别说话位置、目的地、搬运方式和往返全程，不能把同一件事的不同描述简单判错。错题回看指向对应的 `#word-<ID>` 或 `#pair-<ID>`。
+
+保留 `#trips`、`#words`、`#route`、`#pairs`、`#phrases`、`#reading` 和 `#quiz`。用 `.venv/bin/python manage.py test grammar.test_bring grammar.test_bring_route grammar.test_bring_quiz grammar.test_navigation` 检查课程与入口。
+
+本专题和[英语说话动词](#英语说话动词)共用 `grammar/verb_topic.py` 的例句、照片、搭配和词形校验，`grammar/verb_quiz.py` 处理三类练习。两页均用 `templates/grammar/_verb_topic.html`、`english_speaking` 下的通用组件和点读、练习脚本。改动这些文件后回归两页，见[回归检查](../docs/local-development.md#回归检查)。
 
 ## 英语说话动词
 

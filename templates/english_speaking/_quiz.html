@@ -1,5 +1,5 @@
 {% load static %}
-<section class="sp-section" id="quiz" aria-labelledby="quiz-title" data-sp-quiz>
+<section class="sp-section" id="quiz" aria-labelledby="quiz-title" data-sp-quiz="{{ quiz.key|default:'speaking-quiz' }}">
   <h2 id="quiz-title">{{ quiz.title }}</h2>
   <p class="sp-intro">{{ quiz.intro }}</p>
   <div class="spq-board" hidden>

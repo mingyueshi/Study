@@ -1,0 +1,193 @@
+{
+  "trips": [
+    {
+      "id": "book", "label": "送一本书", "object": "书", "plan": "书从教室送到图书馆。谁在请你帮忙？",
+      "sides": [
+        {
+          "place": "教室", "person": "老师",
+          "sentence": {"before": "Please ", "word": "take", "after": " the book to the library.", "zh": "请把书带到图书馆去。"},
+          "hint": "老师和书都在教室。送完书，你会离老师更近，还是更远？",
+          "why": "老师留在教室，看着你把书带去另一个地方，用 take。"
+        },
+        {
+          "place": "图书馆", "person": "图书管理员",
+          "sentence": {"before": "Please ", "word": "bring", "after": " the book here.", "zh": "请把书带到我这里来。"},
+          "hint": "管理员正在图书馆等你。here 指的是书要送到的地方。",
+          "why": "管理员站在收书的地方。书朝说话人这边来，用 bring。"
+        }
+      ]
+    },
+    {
+      "id": "cake", "label": "送一个蛋糕", "object": "蛋糕", "plan": "蛋糕从厨房送到生日会。想想说话的人在哪一边。",
+      "sides": [
+        {
+          "place": "厨房", "person": "爸爸",
+          "sentence": {"before": "Can you ", "word": "take", "after": " the cake to the party?", "zh": "你能把蛋糕带到生日会上去吗？"},
+          "hint": "爸爸还要留在厨房。蛋糕要从他身边送走。",
+          "why": "爸爸在厨房，看着你把蛋糕带去生日会，用 take。"
+        },
+        {
+          "place": "生日会", "person": "小寿星",
+          "sentence": {"before": "Can you ", "word": "bring", "after": " the cake here?", "zh": "你能把蛋糕带到这里来吗？"},
+          "hint": "小寿星在生日会上等蛋糕。你要把蛋糕送到说话人身边。",
+          "why": "小寿星在生日会上接蛋糕，从这里看，蛋糕是带来的，用 bring。"
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "bring", "photo": "cake", "label": "带到这边来",
+      "overview": {"ipa": "brɪŋ", "meaning": "带来，拿来", "usage": "朝说话人或听话人这边来"},
+      "rule": "朝我、你或我们约好见面的地方带来，常用 bring。",
+      "note": "bring 的过去式是 brought。少了 r 的 bought 是 buy 的过去式，意思是“买了”。",
+      "examples": [
+        {"before": "Please ", "word": "bring", "after": " me the cake.", "zh": "请把蛋糕给我带来。"},
+        {"before": "Dad ", "word": "brings", "after": " us fresh bread.", "zh": "爸爸给我们带来新鲜面包。"},
+        {"before": "I ", "word": "brought", "after": " you a gift.", "zh": "我给你带了件礼物。"},
+        {"before": "What are you ", "word": "bringing", "after": " to our picnic?", "zh": "你要带什么来参加我们的野餐？"}
+      ],
+      "wrong": {"bad": "I bringed you a gift.", "good": "I brought you a gift."}
+    },
+    {
+      "id": "take", "photo": "books", "label": "带到别处去",
+      "overview": {"ipa": "teɪk", "meaning": "带去，拿走", "usage": "从这里带到别处去"},
+      "rule": "从这里把东西带去别处、送人去另一个地方，常用 take。",
+      "note": "看清 take 后面跟的词。take a book 是拿一本书，take a photo 是拍照，take a bus 是乘公交车。",
+      "examples": [
+        {"before": "Please ", "word": "take", "after": " these books upstairs.", "zh": "请把这些书拿到楼上去。"},
+        {"before": "Mum ", "word": "takes", "after": " me to school.", "zh": "妈妈送我去上学。"},
+        {"before": "Ben ", "word": "took", "after": " the box home.", "zh": "本把箱子带回了家。"},
+        {"before": "I'm ", "word": "taking", "after": " my dog to the park.", "zh": "我正带着小狗去公园。"}
+      ],
+      "wrong": {"bad": "Ben taked the box home.", "good": "Ben took the box home."}
+    },
+    {
+      "id": "carry", "photo": "schoolbag", "label": "怎么拿着走？",
+      "overview": {"ipa": "ˈker.i", "meaning": "提，背，搬", "usage": "强调怎么拿，比如用双手抱着"},
+      "rule": "手里提着、怀里抱着、背上背着，都可以用 carry。",
+      "note": "carry 变成 carries 和 carried 时，y 变 i。加上 ing 时保留 y，写成 carrying。",
+      "examples": [
+        {"before": "I ", "word": "carry", "after": " my schoolbag on my back.", "zh": "我把书包背在背上。"},
+        {"before": "She ", "word": "carries", "after": " the baby in her arms.", "zh": "她把宝宝抱在怀里。"},
+        {"before": "We ", "word": "carried", "after": " the box together.", "zh": "我们一起抬了那个箱子。"},
+        {"before": "He is ", "word": "carrying", "after": " two bags.", "zh": "他正提着两个包。"}
+      ],
+      "wrong": {"bad": "She carrys a bag.", "good": "She carries a bag."}
+    },
+    {
+      "id": "fetch", "photo": "dog", "label": "去取再带回",
+      "overview": {"ipa": "fetʃ", "meaning": "取回，接回", "usage": "去取东西或接人，再回来"},
+      "rule": "东西在别处，跑一趟把它取回来。一个 fetch 就能说出这个来回。",
+      "note": "fetch 也能说去接人。日常对话里也常用 go and get 表示去取。",
+      "examples": [
+        {"before": "Can you ", "word": "fetch", "after": " the ball?", "zh": "你能去把球捡回来吗？"},
+        {"before": "My dog ", "word": "fetches", "after": " a stick.", "zh": "我的狗跑去把树枝叼了回来。"},
+        {"before": "I ", "word": "fetched", "after": " my coat from upstairs.", "zh": "我上楼取回了外套。"},
+        {"before": "Dad is ", "word": "fetching", "after": " water.", "zh": "爸爸正在打水。"}
+      ],
+      "wrong": {"bad": "My dog fetchs a stick.", "good": "My dog fetches a stick."}
+    }
+  ],
+  "pairs": [
+    {
+      "id": "direction", "label": "送到哪儿", "title": "here 和 there，书要往哪边走？",
+      "a": {"id": "bring", "photo": "books", "en": "bring it here", "zh": "带到这里来", "sentence": {"before": "Please ", "word": "bring", "after": " the book here.", "zh": "请把书带到这里来。"}},
+      "b": {"id": "take", "photo": "books", "en": "take it there", "zh": "带到那里去", "sentence": {"before": "Please ", "word": "take", "after": " the book there.", "zh": "请把书带到那里去。"}},
+      "tip": "第一句，书送到说话人身边。第二句，说话人指向别处，请你把书送过去。here 和 there 前都不用加 to。"
+    },
+    {
+      "id": "meeting", "label": "约好见面", "title": "生日会还没开始，为什么也能说 bring？",
+      "a": {"id": "bring", "photo": "party", "en": "bring it to my party", "zh": "主人邀请你带来", "sentence": {"before": "Can you ", "word": "bring", "after": " a game to my party?", "zh": "你能带个游戏来参加我的生日会吗？"}},
+      "b": {"id": "take", "photo": "kitchen", "en": "take it to the party", "zh": "留在家里的人嘱咐你带去", "sentence": {"before": "Don't forget to ", "word": "take", "after": " the game to the party.", "zh": "别忘了把游戏带到生日会上去。"}},
+      "tip": "打电话邀请朋友时，可以站在明天大家要见面的地方想，用 bring。留在家里的人从家里看你出门，常用 take。两句话的目的地可以相同。"
+    },
+    {
+      "id": "hands", "label": "搬箱子", "title": "同一个箱子，想说怎么搬，还是搬到哪里？",
+      "a": {"id": "carry", "photo": "boxes", "en": "carry a box", "zh": "用手搬着箱子", "sentence": {"before": "I ", "word": "carry", "after": " the box with both hands.", "zh": "我用双手搬着箱子。"}},
+      "b": {"id": "take", "photo": "boxes", "en": "take a box outside", "zh": "把箱子搬到外面去", "sentence": {"before": "I ", "word": "take", "after": " the box outside.", "zh": "我把箱子搬到外面去。"}},
+      "tip": "这两句可以说同一次搬箱子。想说双手怎么用力，选 carry。想交代从屋里送到屋外，选 take。也可以说 carry the box outside。"
+    },
+    {
+      "id": "roundtrip", "label": "去取回来", "title": "书在楼上，还是已经拿在手里？",
+      "a": {"id": "fetch", "photo": "library", "en": "fetch my book", "zh": "去取回我的书", "sentence": {"before": "Can you ", "word": "fetch", "after": " my book from upstairs?", "zh": "你能上楼把我的书拿回来吗？"}},
+      "b": {"id": "bring", "photo": "books", "en": "bring me my book", "zh": "把我的书送来", "sentence": {"before": "Can you ", "word": "bring", "after": " me my book?", "zh": "你能把我的书带给我吗？"}},
+      "tip": "fetch 把先去找书、再带回来的过程都说了出来。bring 只说书要送到我这里，听话人可能已经拿着书，也可能还得去取。"
+    },
+    {
+      "id": "load", "label": "打水", "title": "去打水的整个来回，和路上挑水的那一段",
+      "a": {"id": "fetch", "photo": "water", "en": "fetch water", "zh": "去打水回来", "sentence": {"before": "I ", "word": "fetch", "after": " water every morning.", "zh": "我每天早晨都去打水。"}},
+      "b": {"id": "carry", "photo": "water", "en": "carry water", "zh": "挑着水走", "sentence": {"before": "I ", "word": "carry", "after": " water in two buckets.", "zh": "我用两个桶挑水。"}},
+      "tip": "想象一条路线。离开家、装水、回到家，整趟可以用 fetch。镜头拉近，只看路上挑着两桶水，用 carry。"
+    },
+    {
+      "id": "past", "label": "昨天送礼物", "title": "昨天的包裹，谁送来，谁带走？",
+      "a": {"id": "bring", "photo": "parcel", "en": "brought me a parcel", "zh": "给我送来了包裹", "sentence": {"before": "Dad ", "word": "brought", "after": " me a parcel yesterday.", "zh": "昨天爸爸给我送来了一个包裹。"}},
+      "b": {"id": "take", "photo": "parcel", "en": "took it to Grandma", "zh": "把它带去给奶奶", "sentence": {"before": "I ", "word": "took", "after": " it to Grandma.", "zh": "我把它带去给奶奶了。"}},
+      "tip": "包裹先到我手里，再从我身边去奶奶那儿。回忆昨天，bring 变成 brought，take 变成 took。"
+    }
+  ],
+  "phrases": [
+    {"id": "bring", "en": "bring it here", "zh": "把它拿到这里来"},
+    {"id": "bring", "en": "bring me some water", "zh": "给我带点水来"},
+    {"id": "bring", "en": "bring a friend along", "zh": "带一位朋友一起来"},
+    {"id": "bring", "en": "bring it back", "zh": "把它带回来"},
+    {"id": "take", "en": "take it there", "zh": "把它带到那边去"},
+    {"id": "take", "en": "take the box home", "zh": "把箱子带回家"},
+    {"id": "take", "en": "take me to school", "zh": "送我去上学"},
+    {"id": "take", "en": "take it away", "zh": "把它拿走"},
+    {"id": "carry", "en": "carry a bag", "zh": "提着包"},
+    {"id": "carry", "en": "carry a baby", "zh": "抱着宝宝"},
+    {"id": "carry", "en": "carry a heavy box", "zh": "搬重箱子"},
+    {"id": "carry", "en": "carry it on your back", "zh": "把它背在背上"},
+    {"id": "fetch", "en": "fetch the ball", "zh": "去把球捡回来"},
+    {"id": "fetch", "en": "fetch some water", "zh": "去打点水回来"},
+    {"id": "fetch", "en": "fetch my coat", "zh": "去取回我的外套"},
+    {"id": "fetch", "en": "fetch Dad from the station", "zh": "去车站接爸爸回来"}
+  ],
+  "reading": {
+    "title": "同一箱雪，换成孩子来说",
+    "lines": [
+      {"role": "旁白", "en": "Two days later, Liu Fei gets a big box.", "zh": "两天后，刘飞收到一个大箱子。"},
+      {"role": "旁白", "en": "Liu Fei takes the snow to the children's home.", "zh": "刘飞把雪带到了儿童之家。"},
+      {"role": "孩子", "en": "Look! Real snow!", "zh": "看！真的雪！"}
+    ],
+    "reply": {"before": "Liu Fei ", "word": "brings", "after": " the snow to us!", "zh": "刘飞把雪带给我们啦！"},
+    "tip": "旁白跟着刘飞，讲她把雪送去儿童之家。孩子们站在儿童之家，看到雪朝自己这边来。两句说的都是同一趟送雪。"
+  },
+  "links": [
+    {"route": "english-mnemonics", "label": "bring 和 take 的口诀", "anchor": "bring-take"},
+    {"route": "english-go", "label": "go 出门指南"},
+    {"route": "english-prepositions", "label": "地点和方向"},
+    {"route": "english-speaking", "label": "英语里的「说」"}
+  ],
+  "extensions": [
+    {
+      "title": "同一个变化，谁让它发生？",
+      "text": "说什么引起了变化，用“原因 + bring about + 变化”。只说变化在何时何地发生，把变化放在主语位置，后面接 take place。表示“发生”时不用被动语态。",
+      "examples": [
+        {"en": "The new coach brought about a big change.", "zh": "新教练带来了一次很大的变化。"},
+        {"en": "A big change took place last summer.", "zh": "去年夏天发生了一次很大的变化。"}
+      ]
+    },
+    {
+      "title": "carry 后面换一个词，实验有什么不同？",
+      "text": "carry out an experiment 表示开展实验。实验已经开始，中途停了一下再接着做，可以说 carry on with the experiment。",
+      "examples": [
+        {"en": "We carried out an experiment in class.", "zh": "我们在课上做了一项实验。"},
+        {"en": "After lunch, we carried on with the experiment.", "zh": "午饭后，我们继续做那项实验。"}
+      ]
+    }
+  ],
+  "sources": [
+    {"label": "剑桥英语语法 · Bring, take and fetch", "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/bring-take-and-fetch"},
+    {"label": "剑桥词典 · bring 的读音和用法", "url": "https://dictionary.cambridge.org/dictionary/english/bring"},
+    {"label": "剑桥词典 · take 的读音", "url": "https://dictionary.cambridge.org/pronunciation/english/take"},
+    {"label": "剑桥词典 · carry 的读音和用法", "url": "https://dictionary.cambridge.org/dictionary/english/carry"},
+    {"label": "剑桥词典 · fetch 的读音", "url": "https://dictionary.cambridge.org/pronunciation/english/fetch"},
+    {"label": "剑桥词典 · bring about", "url": "https://dictionary.cambridge.org/dictionary/english/bring-about"},
+    {"label": "剑桥词典 · take place", "url": "https://dictionary.cambridge.org/dictionary/english/take-place"},
+    {"label": "剑桥词典 · carry out", "url": "https://dictionary.cambridge.org/dictionary/english/carry-out"},
+    {"label": "剑桥词典 · carry on", "url": "https://dictionary.cambridge.org/dictionary/learner-english/carry-on"}
+  ]
+}

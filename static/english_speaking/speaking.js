@@ -107,8 +107,10 @@
       stops[next].scrollIntoView({block: 'nearest'});
     });
   });
-  root.querySelector('[data-sp-stops]').hidden = false;
-  visit(0);
+  if (scenes.length) {
+    root.querySelector('[data-sp-stops]').hidden = false;
+    visit(0);
+  }
 
   for (const verse of root.querySelectorAll('.sp-verse')) {
     const guess = verse.querySelector('[data-sp-guess]');

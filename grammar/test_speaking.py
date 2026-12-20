@@ -10,6 +10,25 @@ from . import speaking
 
 
 class SpeakingContentTests(SimpleTestCase):
+    def test_opening_overview_and_extra_examples_are_readable(self):
+        response = self.client.get(reverse('english-speaking'))
+        topic = response.context
+        rows = topic['overview']
+        self.assertEqual([(r['word'], r['ipa'], r['past']) for r in rows], [
+            ('say', 'seɪ', 'said'), ('tell', 'tel', 'told'),
+            ('speak', 'spiːk', 'spoke'), ('talk', 'tɑːk', 'talked'),
+        ])
+        for row in rows:
+            self.assertEqual(row['example']['id'], row['word'])
+            self.assertIn(row['example'], topic['phrases'])
+        html = response.content.decode()
+        self.assertLess(html.index('id="overview"'), html.index('id="sports"'))
+        self.assertEqual(len(topic['extensions']), 2)
+        for item in topic['extensions']:
+            for example in item['examples']:
+                self.assertContains(response, f'data-sp-say="{escape(example["en"])}"')
+                self.assertContains(response, escape(example['zh']))
+
     def test_read_only_page_scenes_cards_and_review_targets(self):
         url = reverse('english-speaking')
         response = self.client.get(url)
@@ -62,6 +81,10 @@ class SpeakingContentTests(SimpleTestCase):
 
     def test_rejects_mixed_forms_unmatched_scenes_and_broken_links(self):
         for change, error in [
+            (lambda d: d['cards'][1]['overview'].pop('ipa'), '概览'),
+            (lambda d: d['extensions'][0].update(title=''), '进阶拓展'),
+            (lambda d: d['extensions'][1]['examples'][0].update(zh=''), '双语例句'),
+            (lambda d: d['extensions'][0].update(examples=[d['extensions'][0]['examples'][0]] * 2), '双语例句'),
             (lambda d: d['scenes'][0].update(other='say'), '选项'),
             (lambda d: d['scenes'][2].update(other='talk'), '选项'),
             (lambda d: d['scenes'][0].update(photo='coach'), '独立照片'),

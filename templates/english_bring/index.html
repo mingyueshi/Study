@@ -1,0 +1,25 @@
+{% extends 'grammar/_verb_topic.html' %}
+{% load static %}
+{% block verb_title %}bring、take、carry、fetch 都是「拿」吗？{% endblock %}
+{% block verb_hero %}
+  {% include 'grammar/_topic_hero.html' with title="bring、take、carry、fetch 都是「拿」吗？" intro="看方向，想想谁在说话。再看怎么拿，有没有去取一趟。" only %}
+{% endblock %}
+{% block activity_styles %}
+<link rel="stylesheet" href="{% static 'english_bring/bring.css' %}?v=3">
+<link rel="stylesheet" href="{% static 'english_bring/route.css' %}?v=1">
+{% endblock %}
+{% block activity_scripts %}
+<script src="{% static 'english_bring/bring.js' %}?v=1" defer></script>
+<script src="{% static 'english_bring/route.js' %}?v=1" defer></script>
+{% endblock %}
+{% block observation %}
+  {% include 'english_bring/_trips.html' %}
+{% endblock %}
+{% block cards_heading %}四个词，各自在说什么？{% endblock %}
+{% block activity %}{% include 'english_bring/_route.html' %}{% endblock %}
+{% block textbook %}{% include 'english_bring/_reading.html' %}{% endblock %}
+{% block observation_link %}
+  <a href="#trips">换个位置说</a>
+{% endblock %}
+{% block activity_link %}<a href="#route">去取还是拿着走</a>{% endblock %}
+{% block textbook_link %}<a href="#reading">三亚的「雪天」</a>{% endblock %}

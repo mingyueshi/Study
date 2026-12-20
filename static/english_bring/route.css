@@ -1,0 +1,39 @@
+.br-route { container-type: inline-size; }
+.br-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; align-items: start; }
+.br-panel + .br-panel { margin-top: .8rem; }
+.br-panel figure { margin: 0; }
+.br-panel img { aspect-ratio: 1.42; object-fit: cover; }
+.br-panel [data-photo="dog"] img { object-position: center bottom; }
+.br-panel figcaption { margin-top: .35rem; color: var(--muted); font-size: .9em; }
+.br-panel .sp-credit { font-size: inherit; margin: 0; }
+.br-map { position: relative; background: var(--soft); border-radius: .8rem; padding: .65em .35em; }
+.br-locations, .br-markers { display: grid; grid-template-columns: 1fr minmax(4.8em, 1fr) 1fr; align-items: center; justify-items: center; text-align: center; }
+.br-locations > b { align-self: start; padding-top: .15em; line-height: 1.35; }
+.br-path { display: grid; width: 100%; font-weight: 650; line-height: 1.45; font-size: .9em; color: var(--muted); }
+.br-go { padding-bottom: .2em; border-bottom: 2px dashed currentColor; }
+.br-back { padding-top: .2em; border-top: 2px dashed currentColor; margin-top: .35em; }
+.br-panel:not([data-step="0"]) .br-go { border-bottom-style: solid; color: var(--green-dark); }
+.br-panel[data-step="2"] .br-back { border-top-style: solid; color: var(--green-dark); }
+.br-markers { position: absolute; inset: auto .35em .6em; pointer-events: none; }
+.br-markers span { grid-row: 1; border: 1px solid var(--green-dark); border-radius: .45em; padding: .1em .3em; font-weight: 650; font-size: .84em; }
+.br-actor { grid-column: 1; background: var(--green-dark); color: var(--white); }
+.br-item { grid-column: 3; background: var(--white); color: var(--green-dark); }
+.br-panel[data-step="1"] .br-actor { grid-column: 3; }
+.br-panel[data-step="2"] .br-item { grid-column: 1; }
+.br-panel:not([data-step="0"]) .br-actor { transform: translateX(-.95em); }
+.br-panel:not([data-step="0"]) .br-item { transform: translateX(1.35em); }
+.br-panel :is(h3, p):not(.sp-audio-status) { margin: .5rem 0; }
+.br-panel :is(h3, .br-question):focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.br-panel h3 { font-size: 1.07em; }
+.br-question b { display: block; color: var(--green-dark); }
+.br-picks button { min-width: 5em; font-size: 1.08em; }
+.br-picks [aria-disabled] { text-decoration: line-through; color: var(--muted); }
+.br-answer + .br-answer { margin-top: .5rem; }
+.br-answer b { font-size: .92em; color: var(--green-dark); }
+.br-answer .sp-sentence { margin-top: .2em; }
+@container (min-width: 42em) {
+  .br-panel { grid-template-columns: minmax(0, .88fr) minmax(0, 1fr); gap: 1.2rem; }
+}
+@container (max-width: 28em) {
+  .br-panel img { aspect-ratio: 1.65; }
+}

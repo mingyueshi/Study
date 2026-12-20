@@ -72,7 +72,7 @@
     }
     if (count === total && !round.celebrated) {
       round.celebrated = true;
-      window.StudyEffects?.celebrate?.({key: 'speaking-quiz', target: root});
+      window.StudyEffects?.celebrate?.({key: root.dataset.spQuiz || 'speaking-quiz', target: root});
     }
   }
 

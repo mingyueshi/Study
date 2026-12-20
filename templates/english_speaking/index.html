@@ -1,84 +1,14 @@
-{% extends 'base.html' %}
+{% extends 'grammar/_verb_topic.html' %}
 {% load static %}
-{% block title %}say、tell、speak、talk 都是「说」 · 乐学堂{% endblock %}
-{% block content %}
-<link rel="stylesheet" href="{% static 'english_speaking/speaking.css' %}?v=1">
-<link rel="stylesheet" href="{% static 'english_speaking/relay.css' %}?v=1">
-<link rel="stylesheet" href="{% static 'english_speaking/quiz.css' %}?v=1">
-<script src="{% static 'speech.js' %}" defer></script>
-<script src="{% static 'english_speaking/speaking.js' %}?v=1" defer></script>
-<script src="{% static 'english_speaking/relay.js' %}?v=1" defer></script>
-<script src="{% static 'english_speaking/quiz.js' %}?v=1" defer></script>
-<div class="sp" data-sp>
+{% block verb_title %}say、tell、speak、talk 都是「说」{% endblock %}
+{% block verb_hero %}
   {% include 'grammar/_topic_hero.html' with title="say、tell、speak、talk 都是「说」" intro='“说声你好”“告诉我”“说英语”“聊比赛”，各用哪个词？' only %}
-  <dialog class="sp-viewer" aria-label="看大图" data-sp-viewer>
-    <form method="dialog"><p></p><button type="submit" autofocus>关闭</button></form>
-    <div class="sp-viewer-frame"></div>
-  </dialog>
-  <div class="sp-workspace" data-sidebar-layout=".sp-sidebar" data-sidebar-width="258px" data-sidebar-breakpoint="900" data-sidebar-label="本页目录">
-    <div class="sp-reading">
-      <noscript><p>可以直接阅读图文和核对答案。启用 JavaScript 后还能点读、变换句子和重练错题。</p></noscript>
-      {% include 'english_speaking/_scenes.html' %}
-
-      <section class="sp-section" id="words" aria-labelledby="words-title">
-        <h2 id="words-title">四个词，听听后面跟什么</h2>
-        <p class="sp-intro">点句子听一遍。展开词卡，还能听词形、读例句、找出常见错误。</p>
-        <div class="sp-cards">
-          {% for card in words.cards %}{% include 'english_speaking/_card.html' with card=card prefix='word' %}{% endfor %}
-        </div>
-      </section>
-
-      {% include 'english_speaking/_relay.html' %}
-
-      {% include 'english_speaking/_pairs.html' %}
-      <section class="sp-section" id="phrases" aria-labelledby="phrases-title">
-        <h2 id="phrases-title">把常用搭配一起读</h2>
-        <p class="sp-intro">选一个词，遮住中文试着说意思。点一下就能听发音、看答案。</p>
-        <div class="sp-switch" data-sp-filters hidden>
-          <button type="button" data-sp-filter="all" aria-pressed="true">全部</button>
-          {% for card in words.cards %}<button type="button" lang="en" class="sp-{{ card.id }}" data-sp-filter="{{ card.id }}" aria-pressed="false">{{ card.word }}</button>{% endfor %}
-          <button type="button" data-sp-cover aria-pressed="false">遮住中文</button>
-        </div>
-        <ul class="sp-chips">
-          {% for item in phrases %}<li data-sp-chip="{{ item.id }}">{% include 'english_speaking/_phrase.html' with phrase=item %}</li>{% endfor %}
-        </ul>
-        <p class="sp-audio-status" data-sp-audio role="status"></p>
-      </section>
-
-      {% include 'english_speaking/_reading.html' %}
-      {% include 'english_speaking/_quiz.html' %}
-
-      <a class="sp-return" href="#quiz" data-sp-return hidden>返回刚才的题目 ↓</a>
-      <details class="sp-references">
-        <summary>参考资料与照片出处（外链需联网）</summary>
-        <ul>{% for source in sources %}<li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.label }} <span aria-hidden="true">↗</span></a></li>{% endfor %}</ul>
-        <h3>实景照片</h3>
-        <ul>
-          {% for id, photo in photos.items %}
-          <li id="credit-{{ id }}"><a href="{{ photo.url }}" target="_blank" rel="noopener noreferrer">{{ photo.alt }} ↗</a> · {{ photo.author }} · <a href="{{ photo.license_url }}" target="_blank" rel="noopener noreferrer">{{ photo.license }}</a></li>
-          {% endfor %}
-        </ul>
-      </details>
-    </div>
-
-    <aside class="sp-sidebar">
-      <nav aria-label="本页目录">
-        <h2>本页目录</h2>
-        <a href="#sports">校运会现场</a>
-        <a href="#words">四个词的用法</a>
-        <a href="#relay">传话接力</a>
-        <a href="#pairs">六组对照</a>
-        <a href="#phrases">常用搭配</a>
-        <a href="#reading">心情歌谣</a>
-        <a href="#quiz">选词、改错和听辨</a>
-      </nav>
-      {% if links %}
-      <nav aria-label="相关学习">
-        <h2>相关学习</h2>
-        {% for link in links %}<a href="{{ link.url }}">{{ link.label }} <span aria-hidden="true">→</span></a>{% endfor %}
-      </nav>
-      {% endif %}
-    </aside>
-  </div>
-</div>
 {% endblock %}
+{% block activity_styles %}<link rel="stylesheet" href="{% static 'english_speaking/relay.css' %}?v=1">{% endblock %}
+{% block activity_scripts %}<script src="{% static 'english_speaking/relay.js' %}?v=1" defer></script>{% endblock %}
+{% block observation %}{% include 'english_speaking/_scenes.html' %}{% endblock %}
+{% block activity %}{% include 'english_speaking/_relay.html' %}{% endblock %}
+{% block textbook %}{% include 'english_speaking/_reading.html' %}{% endblock %}
+{% block observation_link %}<a href="#sports">校运会现场</a>{% endblock %}
+{% block activity_link %}<a href="#relay">传话接力</a>{% endblock %}
+{% block textbook_link %}<a href="#reading">心情歌谣</a>{% endblock %}

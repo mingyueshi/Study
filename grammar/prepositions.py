@@ -12,6 +12,7 @@ from django.views.decorators.http import require_safe
 
 from .preposition_labs import prepare_labs
 from .preposition_quiz import prepare_quiz
+from .word_overview import overview_row, prepare_extensions
 
 DATA_PATH = Path(__file__).resolve().parents[1] / 'content_sources' / 'english-prepositions.json'
 PREPS = ('in', 'on', 'at')
@@ -82,6 +83,28 @@ def _phrase(item, location):
     _require(_fields(item, 'en', 'zh') and item['en'].isascii() and item['en'] == item['en'].strip()
              and len(_preps(item['en'])) == 1, f'{location}的短语应只含 in、on、at 中的一个')
     return {**item, 'prep': _preps(item['en'])[0]}
+
+
+def _overview(items, examples, zoom):
+    """地点搭配取自苏苏的观察句，时间搭配取自相应的日历层级。"""
+    rows = _list(items, '介词速查')
+    _ids(rows, PREPS, '介词速查需依次列出 in、on、at')
+    spots = {item['spot']: item for item in examples}
+    levels = {item['id']: item for item in zoom}
+    prepared = []
+    for item in rows:
+        prep = item['id']
+        _require(_fields(item, 'spot', 'level') and item['spot'] in spots and item['level'] in levels,
+                 f'{prep} 速查的观察位置或时间层级不存在')
+        spot, level = spots[item['spot']], levels[item['level']]
+        _require(spot['word'] == level['prep'] == prep and _preps(level['phrase']) == [prep],
+                 f'{prep} 速查的地点和时间搭配都应使用 {prep}')
+        _require(re.search(r'[\u4e00-\u9fff]', level['zh']), f'{prep} 速查的时间搭配缺中文释义')
+        place = {'en': prep + spot['after'].removesuffix('.'), 'zh': '在' + spot['target']}
+        row = overview_row(item, prep, pos='prep. 介词', example=place)
+        row['time_example'] = {'en': level['phrase'], 'zh': level['zh']}
+        prepared.append(row)
+    return prepared
 
 
 def _card(card, prep, section):
@@ -261,6 +284,7 @@ def prepare_topic(data):
     time = data.get('time')
     _require(_fields(time, 'title', 'intro', 'zoom_title', 'parts_title', 'parts_note', 'shift_title', 'shift_note')
              and _fields(time.get('rhyme'), 'text'), '时间一节缺标题或说明')
+    zoom = _zoom(time.get('zoom'))
     columns = time.get('shift_columns')
     _require(isinstance(columns, list) and len(columns) == 2 and all(map(_text, columns)),
              '点明哪一天的对照缺两个列名')
@@ -275,13 +299,15 @@ def prepare_topic(data):
         _claim_id(note['id'], used)
         notes.append({**note, 'link': _link(note['link'], f'提醒「{note["id"]}」') if 'link' in note else None})
     return {
+        'overview': _overview(data.get('overview'), examples, zoom),
+        'extensions': prepare_extensions(data.get('extensions')),
         'sources': list(sources.values()), 'photos': photos,
         'journey': _journey(data.get('journey'), photos),
         'observe': {**observe, 'examples': examples},
         'place': {**place, 'cards': _cards(place.get('cards'), '地点')},
         'time': {**time, 'shift_columns': columns, 'no_prep': _no_prep(time.get('no_prep')),
                  'rhyme': {**time['rhyme'], 'link': _link(time['rhyme']['link'], '时间口诀')},
-                 'zoom': _zoom(time.get('zoom')), 'parts': _parts(time.get('parts')),
+                 'zoom': zoom, 'parts': _parts(time.get('parts')),
                  'shift': _shift(time.get('shift')), 'cards': _cards(time.get('cards'), '时间')},
         'pairs': {**pairs, 'groups': groups},
         'quiz': prepare_quiz(photos, targets),

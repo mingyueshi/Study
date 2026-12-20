@@ -1,0 +1,57 @@
+<section class="sp-section br-route" id="route" aria-labelledby="route-title">
+  <h2 id="route-title">去取，还是拿着走？</h2>
+  <p class="sp-intro">{{ route.intro }}</p>
+  <div class="sp-switch" role="group" aria-label="选择取物任务" data-route-scenes hidden>
+    {% for scene in route.scenes %}
+    <button type="button" data-route-scene="{{ scene.id }}" aria-controls="route-{{ scene.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ scene.label }}</button>
+    {% endfor %}
+  </div>
+  {% for scene in route.scenes %}
+  <article id="route-{{ scene.id }}" class="br-panel" data-route-panel="{{ scene.id }}" data-step="2" data-sp-unit aria-label="{{ scene.label }}">
+    <figure>
+      {% include 'english_speaking/_photo.html' with photo=scene.photo %}
+      <figcaption>{{ scene.photo.caption }} <a class="sp-credit" href="#credit-{{ scene.photo.id }}">照片来源</a></figcaption>
+    </figure>
+    <div>
+      <div class="br-map" aria-label="从{{ scene.start }}到{{ scene.end }}，把{{ scene.item }}带回{{ scene.start }}" role="img">
+        <div class="br-locations" aria-hidden="true">
+          <b>{{ scene.start }}</b>
+          <div class="br-path">
+            <span class="br-go">{{ scene.go }} <span>→</span></span>
+            <span class="br-back"><span>←</span> {{ scene.back }}</span>
+          </div>
+          <b>{{ scene.end }}</b>
+        </div>
+        <div class="br-markers" aria-hidden="true">
+          <span class="br-actor">{{ scene.actor }}</span>
+          <span class="br-item">{{ scene.item }}</span>
+        </div>
+      </div>
+      <div data-route-task hidden>
+        {% for step in scene.steps %}
+        <p class="br-question" tabindex="-1" data-route-question="{{ step.verb }}" data-hint="{{ step.hint }}">
+          <b>{% if forloop.first %}出发前{% else %}已到{{ scene.end }}，再看回程{% endif %}</b> {{ step.question }}
+        </p>
+        {% endfor %}
+        <div class="sp-switch br-picks" role="group" aria-label="选出最能突出这一步的动词">
+          <button type="button" data-route-pick="carry" lang="en">carry</button>
+          <button type="button" data-route-pick="fetch" lang="en">fetch</button>
+        </div>
+        <p data-route-feedback role="status"></p>
+      </div>
+      <div data-route-summary>
+        <h3 tabindex="-1">回到{{ scene.start }}，两种说法都试试</h3>
+        {% for step in scene.steps %}
+        <div class="br-answer sp-{{ step.verb }}">
+          <b>{% if forloop.first %}看全程{% else %}看回程{% endif %} · <span lang="en">{{ step.verb }}</span></b>
+          {% include 'english_speaking/_sentence.html' with example=step.sentence %}
+        </div>
+        {% endfor %}
+        <p>{{ scene.tip }}</p>
+        <div class="sp-switch" hidden><button type="button" data-route-replay>再走一遍</button></div>
+      </div>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+  </article>
+  {% endfor %}
+</section>

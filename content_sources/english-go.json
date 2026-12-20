@@ -1,6 +1,8 @@
 {
   "sources": {
     "go": {"label": "牛津高阶词典 · go（动词）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/go_1"},
+    "forms": {"label": "剑桥词典 · go 的读音、词形和表示变化的用法", "url": "https://dictionary.cambridge.org/dictionary/english/go"},
+    "gone": {"label": "剑桥英语语法 · been 和 gone", "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/been-or-gone"},
     "school": {"label": "牛津高阶词典 · school（名词）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/school_1"},
     "home": {"label": "牛津高阶词典 · home（副词）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/home_2"},
     "foot": {"label": "牛津高阶词典 · foot（on foot）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/foot_1"},
@@ -9,6 +11,51 @@
     "travel": {"label": "剑桥英语语法 · by 和出行方式", "url": "https://dictionary.cambridge.org/grammar/british-grammar/by"},
     "going": {"label": "剑桥英语语法 · going to 后面接什么", "url": "https://dictionary.cambridge.org/grammar/british-grammar/going-to"}
   },
+  "overview": [
+    {
+      "id": "go", "ipa": "ɡoʊ", "meaning": "去，走",
+      "usage": "说平常的事，I、you、we、they 后用 go。",
+      "example": {"en": "I go home by bus.", "zh": "我坐公交车回家。"}
+    },
+    {
+      "id": "goes", "ipa": "ɡoʊz", "meaning": "去，走",
+      "usage": "说平常的事，主语是 he、she、it 或单个人名时用 goes。",
+      "example": {"en": "She goes home by bus.", "zh": "她坐公交车回家。"}
+    },
+    {
+      "id": "went", "ipa": "went", "meaning": "去了",
+      "usage": "说过去的事，各种人称都用 went。",
+      "example": {"en": "She went home by bus.", "zh": "她坐公交车回家了。"}
+    },
+    {
+      "id": "gone", "ipa": "ɡɑːn", "meaning": "已经去了",
+      "usage": "和 have 或 has 连用，常指人已离开，还没回来。",
+      "example": {"en": "She has gone home.", "zh": "她已经回家了。"}
+    },
+    {
+      "id": "going", "ipa": "ˈɡoʊ.ɪŋ", "meaning": "正在去",
+      "usage": "和 am、is、are 连用，可以说正在去哪里。",
+      "example": {"en": "She is going home.", "zh": "她正在回家的路上。"}
+    }
+  ],
+  "extensions": [
+    {
+      "title": "去了图书馆，人回来了吗？",
+      "text": "你正找米娅，听到 has gone to，通常表示她还没回来。讲她去过哪些地方，用 has been to，表示那一趟已经结束。",
+      "examples": [
+        {"en": "Mia has gone to the library.", "zh": "米娅去图书馆了，还没回来。"},
+        {"en": "Mia has been to the library.", "zh": "米娅去过图书馆。"}
+      ]
+    },
+    {
+      "title": "说 went quiet，大家去了哪里？",
+      "text": "看 went 后面跟的词。to the library 说明去哪里，形容词 quiet 说明孩子们变得怎么样。第二句里的 go 作连系动词，表示状态变化。牛奶变质也可以说 go bad。",
+      "examples": [
+        {"en": "The children went to the library.", "zh": "孩子们去了图书馆。"},
+        {"en": "The children went quiet.", "zh": "孩子们安静了下来。"}
+      ]
+    }
+  ],
   "observe": {
     "title": "一天里，三次出发",
     "prompt": "点图听一听。哪句没有 to，哪句多了 the？",

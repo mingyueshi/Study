@@ -3,6 +3,7 @@
 {% block title %}in、on、at 时空指南 · 乐学堂{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'english_prepositions/prepositions.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'grammar/word-overview.css' %}?v=1">
 <script src="{% static 'speech.js' %}" defer></script>
 <script src="{% static 'english_prepositions/prepositions.js' %}?v=2" defer></script>
 <link rel="stylesheet" href="{% static 'english_prepositions/labs.css' %}?v=1">
@@ -14,6 +15,8 @@
   <div class="prep-workspace" data-sidebar-layout=".prep-sidebar" data-sidebar-width="258px" data-sidebar-breakpoint="900" data-sidebar-label="本页目录">
     <div class="prep-reading">
       <noscript><p>下方可以直接阅读例句和答案。启用 JavaScript 后还能点读、移动小猫和练习。</p></noscript>
+      {% include 'grammar/_word_overview.html' with prefix='prep' title='介词速查' %}
+
       {% include 'english_prepositions/_observe.html' %}
 
       <section class="prep-section" id="place" aria-labelledby="place-title">
@@ -188,6 +191,8 @@
         </ul>
       </section>
 
+      {% include 'grammar/_word_extensions.html' with prefix='prep' %}
+
       <details class="prep-references">
         <summary>语法资料与照片署名（外链需联网）</summary>
         <h3>实景照片</h3>
@@ -204,6 +209,7 @@
     <aside class="prep-sidebar">
       <nav aria-label="本页目录">
         <h2>本页目录</h2>
+        <a href="#overview">介词速查</a>
         <a href="#observe">{{ observe.title }}</a>
         <a href="#place">{{ place.title }}</a>
         <a href="#lab-map">地图和交通工具</a>
@@ -214,6 +220,7 @@
         <a href="#quiz">{{ quiz.title }}</a>
         <a href="#journey">{{ journey.title }}</a>
         <a href="#notes">几句提醒</a>
+        <a href="#extensions">拓展用法</a>
       </nav>
       {% if links %}
       <nav aria-label="相关学习">

@@ -10,6 +10,20 @@ from . import go
 
 
 class GoContentTests(SimpleTestCase):
+    def test_overview_distinguishes_the_five_forms_of_go(self):
+        topic = go.load_topic()
+        self.assertEqual([(row['word'], row['ipa']) for row in topic['overview']], [
+            ('go', 'ɡoʊ'), ('goes', 'ɡoʊz'), ('went', 'went'), ('gone', 'ɡɑːn'), ('going', 'ˈɡoʊ.ɪŋ'),
+        ])
+        went, gone = topic['overview'][2:4]
+        self.assertIn('过去式', went['pos'])
+        self.assertIn('过去分词', gone['pos'])
+        self.assertIn('has gone', gone['example']['en'])
+        self.assertEqual(len(topic['extensions']), 2)
+        gone_example, been_example = topic['extensions'][0]['examples']
+        self.assertIn('has gone to', gone_example['en'])
+        self.assertEqual(gone_example['en'].replace('gone', 'been'), been_example['en'])
+
     def test_topic_renders_sentences_and_honours_deep_links(self):
         url = reverse('english-go')
         response = self.client.get(url)
@@ -57,6 +71,11 @@ class GoContentTests(SimpleTestCase):
     def test_observations_and_contrasts_are_validated(self):
         data = json.loads(go.DATA_PATH.read_text(encoding='utf-8'))
         for keys, value, message in [
+            (('overview', 1, 'id'), 'go', '词形速查需依次'),
+            (('overview', 2, 'example', 'en'), 'She has gone home.', '只出现一次 went'),
+            (('overview', 3, 'example', 'en'), 'He went home and she has gone home.', '只出现一次 gone'),
+            (('overview', 4, 'ipa'), '/going/', '美式音标'),
+            (('extensions', 0, 'examples', 0, 'zh'), '', '进阶拓展'),
             (('observe', 'examples', 0, 'photo'), 'unknown', '引用的照片不存在'),
             (('demo', 'options', 1, 'before'), 'They ', '同一主语和句尾'),
             (('routes', 0, 'compare', 1, 'en'), 'go home', '两个不同的英文说法'),

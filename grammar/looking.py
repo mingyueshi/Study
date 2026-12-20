@@ -12,6 +12,7 @@ from django.views.decorators.http import require_safe
 
 from .looking_growth import prepare_growth
 from .looking_quiz import prepare_quiz
+from .word_overview import overview_row, prepare_extensions
 
 DATA_PATH = Path(__file__).resolve().parents[1] / 'content_sources' / 'english-looking.json'
 PHOTO_PATH = DATA_PATH.with_name('english-looking-photos.json')
@@ -142,6 +143,28 @@ def _cards(items, section, expected, photos):
     return [_card(card, verb, section, photos) for card, verb in zip(cards, expected)]
 
 
+def _overview(cards, pairs):
+    phrases = {(pair['id'], side['verb']): side for pair in pairs for side in pair['sides']}
+    rows = []
+    for card in cards:
+        verb = card['verb']
+        info = card.get('overview')
+        _require(_fields(info, 'pair') and (info['pair'], verb) in phrases, f'{verb} 的概览应引用对应的对照短语')
+        row = overview_row({**info, 'meaning': card['label']}, verb, pos='v. 动词',
+                           example=phrases[info['pair'], verb])
+        if verb == 'read':
+            # read 的过去式与原形同拼写，用有过去时间线索的整句点读。
+            _require(_fields(info, 'past_say', 'past_zh') and info['ipa'] == 'riːd' and info.get('past_ipa') == 'red'
+                     and info['past_say'].isascii() and _mentions(info['past_say']) == [('read', 'read')]
+                     and 'yesterday' in WORD.findall(info['past_say'].lower())
+                     and '昨天' in info['past_zh'], 'read 的过去式需要不同的读音和带昨天的双语例句')
+            row.update(past=verb, past_ipa=info['past_ipa'], past_say=info['past_say'], past_zh=info['past_zh'])
+        else:
+            row['past'] = VERBS[verb][2]
+        rows.append(row)
+    return rows
+
+
 def _phrase(item, location):
     _require(_fields(item, 'verb', 'en', 'zh') and item['verb'] in VERBS and item['en'].isascii()
              and item['en'] == item['en'].strip() and [owner for owner, _ in _mentions(item['en'])] == [item['verb']],
@@ -224,7 +247,7 @@ def prepare_topic(data):
     _require({item['verb'] for item in items} == set(VERBS), f'常用说法应覆盖 {"、".join(VERBS)}')
     pairs = data.get('pairs')
     _require(_fields(pairs, 'title', 'intro'), '对照一节缺标题或说明')
-    used = set()
+    used = {'overview', 'extensions'}
     pair_items = [_pair(item, used, photos) for item in _list(pairs.get('items'), '易混对照', 2)]
     quiz = data.get('quiz')
     _require(_fields(quiz, 'title', 'intro'), '选一选缺标题或说明')
@@ -239,11 +262,15 @@ def prepare_topic(data):
         contrast = _list(note.get('compare'), f'提醒「{note["id"]}」', 2)
         notes.append({**note, 'compare': [_sentence(ex, note['id']) for ex in contrast],
                       'link': _link(note['link'], f'提醒「{note["id"]}」') if 'link' in note else None})
+    main_cards = _cards(verbs.get('cards'), '三张卡', MAIN_VERBS, photos)
+    more_cards = _cards(more.get('cards'), '另外三张卡', MORE_VERBS, photos)
     return {
         'sources': list(sources.values()), 'photos': photos, 'find': find,
+        'overview': _overview(main_cards + more_cards, pair_items),
+        'extensions': prepare_extensions(data.get('extensions')),
         'observe': {**observe, 'examples': examples},
-        'verbs': {**verbs, 'cards': _cards(verbs.get('cards'), '三张卡', MAIN_VERBS, photos)},
-        'more': {**more, 'cards': _cards(more.get('cards'), '另外三张卡', MORE_VERBS, photos)},
+        'verbs': {**verbs, 'cards': main_cards},
+        'more': {**more, 'cards': more_cards},
         'phrases': {**phrases, 'items': items},
         'pairs': {**pairs, 'items': pair_items},
         'growth': prepare_growth(photos),

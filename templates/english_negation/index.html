@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="{% static 'english_negation/negation.css' %}?v=2">
 <link rel="stylesheet" href="{% static 'english_negation/builder.css' %}?v=1">
 <link rel="stylesheet" href="{% static 'english_negation/quiz.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'grammar/word-overview.css' %}?v=1">
 <script src="{% static 'speech.js' %}" defer></script>
 <script src="{% static 'english_negation/negation.js' %}?v=2" defer></script>
 <script src="{% static 'english_negation/builder.js' %}?v=1" defer></script>
@@ -18,6 +19,8 @@
   <div class="neg-workspace" data-sidebar-layout=".neg-sidebar" data-sidebar-width="258px" data-sidebar-breakpoint="900" data-sidebar-label="本页目录">
     <div class="neg-reading">
       <noscript><p>可以直接阅读图文和核对答案。启用 JavaScript 后还能点读、变换句子和重练错题。</p></noscript>
+      {% include 'grammar/_word_overview.html' with prefix='neg' title='否定词速查' %}
+
       {% include 'english_negation/_cups.html' %}
 
       <section class="neg-section" id="observe" aria-labelledby="observe-title">
@@ -121,6 +124,8 @@
         </ul>
       </section>
 
+      {% include 'grammar/_word_extensions.html' with prefix='neg' %}
+
       <a class="neg-return" href="#quiz" data-neg-return hidden>返回刚才的题目 ↓</a>
       <details class="neg-references">
         <summary>参考资料与照片出处（外链需联网）</summary>
@@ -137,6 +142,7 @@
     <aside class="neg-sidebar">
       <nav aria-label="本页目录">
         <h2>本页目录</h2>
+        <a href="#overview">否定词速查</a>
         <a href="#cups">看图选 no 和 not</a>
         <a href="#observe">{{ observe.title }}</a>
         <a href="#words">四个词的用法</a>
@@ -147,6 +153,7 @@
         <a href="#reading">小鸡学本领</a>
         <a href="#quiz">{{ quiz.title }}</a>
         <a href="#notes">提醒和标牌</a>
+        <a href="#extensions">拓展用法</a>
       </nav>
       {% if links %}
       <nav aria-label="相关学习">

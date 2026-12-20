@@ -24,6 +24,7 @@
   "cards": [
     {
       "id": "say", "photo": "wave", "label": "说了什么？",
+      "overview": {"ipa": "seɪ", "meaning": "说，说出", "usage": "接说话内容，用 to 引出听话人"},
       "rule": "先说出内容。要加上听话人，可以用 to 引出来。",
       "note": "听一听元音怎么变。say 读 /seɪ/，said 读 /sed/。",
       "examples": [
@@ -36,6 +37,7 @@
     },
     {
       "id": "tell", "photo": "story", "label": "告诉谁？",
+      "overview": {"ipa": "tel", "meaning": "告诉，讲述", "usage": "告诉某人一件事，先接人再接事"},
       "rule": "告诉某人一件事，常把人紧跟在 tell 后面。讲故事也用 tell。",
       "note": "tell a story 和 tell the truth 都可以省去听话人。",
       "examples": [
@@ -48,6 +50,7 @@
     },
     {
       "id": "speak", "photo": "class", "label": "会说哪种语言？",
+      "overview": {"ipa": "spiːk", "meaning": "说，发言", "usage": "说某种语言，直接接语言名"},
       "rule": "说某种语言，直接接语言名。上台发言、开口说话也常用 speak。",
       "note": "过去式 spoke 中间的元音变了。跟读 speak 和 spoke。",
       "examples": [
@@ -60,6 +63,7 @@
     },
     {
       "id": "talk", "photo": "friends", "label": "和谁聊？聊什么？",
+      "overview": {"ipa": "tɑːk", "meaning": "交谈，聊", "usage": "用 to 或 with 接人，用 about 接话题"},
       "rule": "talk to 或 talk with 后接人，talk about 后接话题。",
       "note": "也能用 speak to 表示跟某人说话。听听下方「打电话」里两种说法的语气。",
       "examples": [
@@ -137,10 +141,34 @@
     {"route": "english-negation", "label": "英语里的「不」"},
     {"route": "phrases", "label": "日常用语"}
   ],
+  "extensions": [
+    {
+      "title": "tell 后面跟着人，就一定是“告诉”吗？",
+      "text": "看句尾的 apart。tell the twins 是把事情告诉双胞胎，tell the twins apart 是分辨谁是谁。把 the twins 换成 them，仍然说 tell them apart。",
+      "examples": [
+        {"en": "Can you tell the twins the news?", "zh": "你能把这个消息告诉那对双胞胎吗？"},
+        {"en": "Can you tell the twins apart?", "zh": "你能分清那对双胞胎吗？"}
+      ]
+    },
+    {
+      "title": "speak up 是要提高音量，还是要表明态度？",
+      "text": "听不清对方的话，可以请对方 speak up。有人受到不公平的对待时，speak up for someone 表示站出来替那个人说话。",
+      "examples": [
+        {"en": "Could you speak up? I can't hear you.", "zh": "你能大点声吗？我听不清。"},
+        {"en": "Mia spoke up for her teammate.", "zh": "米娅站出来为队友说话。"}
+      ]
+    }
+  ],
   "sources": [
     {"label": "剑桥英语语法 · Say or tell?", "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/say-and-tell"},
     {"label": "剑桥英语语法 · Speak or talk?", "url": "https://dictionary.cambridge.org/grammar/british-grammar/speak-or-talk"},
     {"label": "剑桥词典 · say 的发音", "url": "https://dictionary.cambridge.org/pronunciation/english/say"},
-    {"label": "剑桥词典 · said 的发音", "url": "https://dictionary.cambridge.org/pronunciation/english/said"}
+    {"label": "剑桥词典 · said 的发音", "url": "https://dictionary.cambridge.org/pronunciation/english/said"},
+    {"label": "剑桥词典 · tell 的发音", "url": "https://dictionary.cambridge.org/pronunciation/english/tell"},
+    {"label": "剑桥词典 · speak 的发音", "url": "https://dictionary.cambridge.org/pronunciation/english/speak"},
+    {"label": "剑桥词典 · talk 的发音", "url": "https://dictionary.cambridge.org/pronunciation/english/talk"},
+    {"label": "剑桥词典 · tell apart", "url": "https://dictionary.cambridge.org/dictionary/english/tell-apart"},
+    {"label": "剑桥词典 · speak up", "url": "https://dictionary.cambridge.org/us/dictionary/learner-english/speak-up"},
+    {"label": "剑桥词典 · speak up for", "url": "https://dictionary.cambridge.org/dictionary/english/speak-out-up"}
   ]
 }

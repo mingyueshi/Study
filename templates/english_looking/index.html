@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="{% static 'english_looking/looking.css' %}?v=3">
 <link rel="stylesheet" href="{% static 'english_looking/growth.css' %}?v=1">
 <link rel="stylesheet" href="{% static 'english_looking/quiz.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'grammar/word-overview.css' %}?v=1">
 <script src="{% static 'speech.js' %}" defer></script>
 <script src="{% static 'english_looking/looking.js' %}?v=2" defer></script>
 <script src="{% static 'english_looking/find.js' %}?v=1" defer></script>
@@ -19,6 +20,8 @@
   <div class="lk-workspace" data-sidebar-layout=".lk-sidebar" data-sidebar-width="258px" data-sidebar-breakpoint="900" data-sidebar-label="本页目录">
     <div class="lk-reading">
       <noscript><p>启用 JavaScript 后可以找动物、点读和切换视线。下面可以直接阅读并核对答案。</p></noscript>
+      {% include 'grammar/_word_overview.html' with prefix='lk' title='六词速查' %}
+
       {% include 'english_looking/_find.html' %}
 
       <section class="lk-section" id="observe" aria-labelledby="observe-title">
@@ -93,6 +96,8 @@
         </ul>
       </section>
 
+      {% include 'grammar/_word_extensions.html' with prefix='lk' %}
+
       <a class="lk-return" href="#quiz" data-lk-return hidden>返回刚才的题目 ↓</a>
       <details class="lk-references">
         <summary>参考资料与照片出处</summary>
@@ -109,6 +114,7 @@
     <aside class="lk-sidebar">
       <nav aria-label="本页目录">
         <h2>本页目录</h2>
+        <a href="#overview">六词速查</a>
         <a href="#find">实景找动物</a>
         <a href="#observe">{{ observe.title }}</a>
         <a href="#growth">看小种子长大</a>
@@ -118,6 +124,7 @@
         <a href="#phrases">常用搭配</a>
         <a href="#quiz">{{ quiz.title }}</a>
         <a href="#notes">换个说法</a>
+        <a href="#extensions">拓展用法</a>
       </nav>
       <nav aria-label="相关学习">
         <h2>相关学习</h2>

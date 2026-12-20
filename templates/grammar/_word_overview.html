@@ -1,0 +1,60 @@
+<section id="overview" class="{{ prefix }}-section word-overview" aria-labelledby="overview-title">
+  <div class="overview-heading">
+    <h2 id="overview-title">{{ title }}</h2>
+    <p>{% if overview.0.past %}点单词、过去式或搭配听发音。{% else %}点英文听发音。{% endif %}</p>
+  </div>
+  <table aria-labelledby="overview-title">
+    <thead>
+      <tr>
+        <th scope="col">单词<span>与</span><span>美式音标</span></th>
+        <th scope="col">词性{% if prefix == 'go' or prefix == 'neg' %}<span>与</span><span>形式</span>{% endif %}</th>
+        <th scope="col">本课意思</th>
+        <th scope="col">怎么用</th>
+        {% if overview.0.time_example %}
+          <th scope="col">地点搭配</th>
+          <th scope="col">时间搭配</th>
+        {% else %}
+          <th scope="col">{% if overview.0.past %}常用搭配{% else %}常用说法{% endif %}</th>
+          {% if overview.0.past %}<th scope="col">过去式</th>{% endif %}
+        {% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in overview %}
+      <tr class="{{ prefix }}-{{ row.id }}">
+        <th scope="row">
+          <button type="button" class="overview-word" data-{{ prefix }}-say="{{ row.word }}" aria-label="朗读单词 {{ row.word }}">
+            <b lang="en">{{ row.word }}</b> {% include 'english_speaking/_speaker.html' %}
+            <span class="overview-ipa" lang="en-US">/{{ row.ipa }}/</span>
+          </button>
+        </th>
+        <td class="overview-pos">{{ row.pos }}</td>
+        <td class="overview-meaning">{{ row.meaning }}</td>
+        <td class="overview-use">{{ row.usage }}</td>
+        <td class="overview-example">
+          {% include 'grammar/_overview_example.html' with example=row.example %}
+        </td>
+        {% if row.time_example %}
+        <td class="overview-time">
+          {% include 'grammar/_overview_example.html' with example=row.time_example %}
+        </td>
+        {% elif row.past %}
+        <td class="overview-past">
+          <button type="button" data-{{ prefix }}-say="{{ row.past_say|default:row.past }}" aria-label="朗读过去式 {{ row.past }}{% if row.past_say %}，{{ row.past_say }}{% endif %}">
+            <span aria-hidden="true">过去式</span><b lang="en">{{ row.past }}</b>
+            {% if row.past_ipa %}<span class="overview-ipa" lang="en-US">/{{ row.past_ipa }}/</span>{% endif %}
+          </button>
+        </td>
+        {% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% for row in overview %}{% if row.past_say %}
+  <p class="overview-note">
+    {{ row.word }} 的过去式拼写不变，读作 /{{ row.past_ipa }}/。放进句子听一听。
+    <button type="button" data-{{ prefix }}-say="{{ row.past_say }}"><b lang="en">{{ row.past_say }}</b> {{ row.past_zh }}</button>
+  </p>
+  {% endif %}{% endfor %}
+  <p class="{{ prefix }}-audio-status" data-{{ prefix }}-audio role="status"></p>
+</section>

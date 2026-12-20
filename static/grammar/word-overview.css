@@ -1,0 +1,110 @@
+/* 各课继续用词卡里的配色和点读控件。 */
+.word-overview, .word-extensions { container-type: inline-size; }
+.word-overview tr {
+  --word-color: var(--sp-color, var(--lk-color, var(--neg-color, var(--prep-color, var(--green-dark)))));
+  --word-line: var(--sp-tint-line, var(--lk-tint-line, var(--neg-tint-line, var(--prep-tint-line, var(--green)))));
+  --word-soft: var(--sp-soft, var(--lk-soft, var(--neg-soft, var(--prep-soft, var(--soft)))));
+}
+.overview-heading { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; margin-bottom: .6rem; }
+.overview-heading h2 { margin: 0; font-size: clamp(23px, 2.2vw, 31px); }
+.overview-heading p { margin: 0; color: var(--muted); font-size: .9em; }
+.word-overview table {
+  width: 100%; border: 1px solid var(--line); border-spacing: 0; border-collapse: separate;
+  border-radius: .8rem; overflow: hidden; background: var(--white); text-align: start;
+}
+.word-overview :is(th, td) { text-align: start; padding: .45rem clamp(.35rem, .95cqi, .75rem); line-height: 1.45; }
+.word-overview thead th { background: var(--soft); font-size: .93em; color: var(--green-dark); white-space: nowrap; padding-block: .65rem; }
+.word-overview tbody :is(th, td) { border-top: 1px solid var(--line); }
+.word-overview tbody th { border-inline-start: 4px solid var(--word-line); }
+.word-overview button {
+  display: block; padding: .25rem; min-height: 44px; border: 0; border-radius: .45rem;
+  font: inherit; text-align: start; line-height: 1.36; cursor: pointer; background: transparent; color: var(--ink);
+}
+.word-overview button:is(:hover, [data-playing]) { background: var(--word-soft); }
+.word-overview .overview-word { display: grid; grid-template-columns: auto auto; align-items: center; gap: .08rem .4rem; }
+.overview-word b { font-size: 1.27em; color: var(--word-color); }
+.overview-ipa { grid-column: 1 / -1; font-family: "Arial", sans-serif; font-weight: 400; font-size: .94em; color: var(--muted); white-space: nowrap; }
+.overview-past, .overview-word { white-space: nowrap; }
+.overview-pos, .overview-meaning, .overview-use { text-wrap: pretty; }
+.overview-pos { min-width: 4.3em; }
+.prep-section .overview-pos { white-space: nowrap; }
+.overview-meaning { min-width: 5.5em; font-weight: 650; }
+.overview-use { width: 31%; font-size: .95em; }
+.overview-example { min-width: 7.5em; }
+.overview-time { min-width: 6em; }
+.word-overview :is(.overview-time, .overview-example) button { overflow-wrap: normal; text-wrap: balance; }
+.overview-pos, :is(.overview-example, .overview-time) span, .overview-past span { color: var(--muted); font-size: .89em; }
+:is(.overview-example, .overview-time) span { display: block; }
+.overview-past [aria-hidden] { display: none; }
+.overview-past .overview-ipa { display: block; }
+html[data-reading-theme="dark"] .word-overview tr { --word-soft: var(--soft); }
+html[data-reading-theme="dark"] .overview-word b { color: color-mix(in srgb, var(--word-color) 52%, var(--ink)); }
+
+@container (max-width: 44em) {
+  .word-overview thead th span:first-child { display: none; }
+  .word-overview thead th span:last-child { display: block; }
+  .word-overview :is(th, td) { padding-inline: .28em; }
+  .word-overview button { padding-inline: .08em; }
+  .word-overview .overview-word { padding-left: .22em; }
+  .go-section .overview-pos, .neg-section .overview-pos { min-width: 5.7em; text-wrap: balance; }
+  .go-section .overview-meaning { min-width: 5.6em; }
+  .prep-section .overview-example { min-width: 6.4em; }
+}
+@container (max-width: 36em) {
+  .word-overview table { font-size: .94em; }
+  .word-overview :is(th, td) { padding-inline: .2em; }
+  .word-overview .overview-word { gap: .1em .2em; }
+  .overview-word b { font-size: 1.14em; }
+  .overview-meaning { min-width: 4.6em; }
+  .overview-example { min-width: 6.5em; }
+  .overview-time { min-width: 5.4em; }
+}
+@container (max-width: 30em) {
+  .word-overview table, .word-overview tbody { display: block; }
+  .word-overview thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .word-overview tbody tr {
+    display: grid; grid-template-columns: 6.2em minmax(0, 1fr);
+    grid-template-areas: "word pos" "word meaning" "past usage" "past phrase";
+    padding: .55rem .75rem; gap: .15rem .7rem; border-inline-start: 4px solid var(--word-line);
+  }
+  .word-overview tr + tr { border-top: 1px solid var(--line); }
+  .word-overview tbody :is(td, th) { padding: 0; border: 0; white-space: normal; min-width: 0; }
+  .word-overview tbody th { grid-area: word; }
+  .overview-pos { grid-area: pos; }
+  .overview-meaning { grid-area: meaning; }
+  .overview-use { grid-area: usage; width: auto; }
+  .overview-example { grid-area: phrase; }
+  .overview-past, .overview-time { grid-area: past; }
+  .overview-past [aria-hidden] { display: block; }
+  .word-overview button { padding-inline: 0; }
+  .overview-example b, .overview-past b { font-size: .95em; }
+}
+@container (min-width: 27em) and (max-width: 30em) {
+  .word-overview tbody tr {
+    grid-template-columns: 5.8em minmax(0, 1fr) 7.4em;
+    grid-template-areas: "word pos past" "word meaning past" "usage usage phrase";
+    align-items: center;
+  }
+}
+@container (max-width: 24em) {
+  .word-overview tbody tr { grid-template-columns: 5.2em minmax(0, 1fr); padding: .55rem; column-gap: .5rem; }
+}
+
+.overview-note { margin: .55rem 0 0; font-size: .94em; }
+.word-overview .overview-note button { display: inline-block; color: var(--green-dark); background: var(--soft); padding-inline: .55rem; }
+.overview-note b { margin-inline-end: .4em; }
+.word-extensions article + article { margin-top: 1.2rem; }
+.word-extensions article h3 { margin: 0 0 .55rem; font-size: 1.07em; }
+.word-extensions article > p:first-of-type { margin: .55rem 0 0; line-height: 1.65; }
+.extension-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+.extension-examples button {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .18rem .6rem; align-content: start;
+  padding: .7rem .85rem; font: inherit; text-align: start; line-height: 1.45; cursor: pointer;
+  color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: .65rem;
+}
+.extension-examples button:is(:hover, [data-playing]) { background: var(--soft); border-color: var(--green); }
+.extension-examples span { grid-column: 1 / -1; color: var(--muted); font-size: .94em; }
+.extension-examples svg { margin-top: .17em; color: var(--green-dark); }
+@container (max-width: 31em) {
+  .extension-examples { grid-template-columns: 1fr; }
+}

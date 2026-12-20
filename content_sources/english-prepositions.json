@@ -3,6 +3,9 @@
     "in": {"label": "牛津高阶词典 · in（介词）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/in_1"},
     "on": {"label": "牛津高阶词典 · on（介词）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/on_1"},
     "at": {"label": "牛津高阶词典 · at（介词）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/at_1"},
+    "at-sounds": {"label": "剑桥词典 · at 的强读和弱读", "url": "https://dictionary.cambridge.org/pronunciation/english/at"},
+    "duration": {"label": "剑桥词典 · in 表示过多久或花多久", "url": "https://dictionary.cambridge.org/dictionary/english/in"},
+    "adjectives": {"label": "British Council · 形容词和介词的搭配", "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/adjectives-prepositions"},
     "time": {
       "label": "British Council · 时间介词 at、in 和 on",
       "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2-grammar/prepositions-of-time-at-in-on"
@@ -16,6 +19,41 @@
     "arrival": {"label": "剑桥英语语法 · arrive 表达目的地", "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/at-in-and-to-movement"},
     "punctual": {"label": "剑桥英语语法 · 准时与及时", "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/time"}
   },
+  "overview": [
+    {
+      "id": "in", "ipa": "ɪn", "meaning": "在……里",
+      "usage": "在一个范围内。用于年、月、季节或上午等时段。",
+      "spot": "box", "level": "month"
+    },
+    {
+      "id": "on", "ipa": "ɑːn", "meaning": "在……上",
+      "usage": "接触某个表面。用于具体某天或那天的某个时段。",
+      "spot": "lid", "level": "day"
+    },
+    {
+      "id": "at", "ipa": "æt", "meaning": "在……处",
+      "usage": "指具体地点或时刻。句中常弱读为 /ət/。",
+      "spot": "door", "level": "clock"
+    }
+  ],
+  "extensions": [
+    {
+      "title": "in ten minutes 是十分钟后，还是用了十分钟？",
+      "text": "看这十分钟从哪儿算起。等比赛开始，从现在往后数十分钟。说跑完比赛花了多久，就从起跑算到冲线。",
+      "examples": [
+        {"en": "The race starts in ten minutes.", "zh": "比赛十分钟后开始。"},
+        {"en": "Mia finished the race in ten minutes.", "zh": "米娅用十分钟跑完了比赛。"}
+      ]
+    },
+    {
+      "title": "同样是画画，为什么一处用 in，一处用 at？",
+      "text": "看前面的形容词。interested in 说兴趣，good at 说本领。介词后面要把“画画”当作一件事来说，就用 draw 的动名词形式 drawing。",
+      "examples": [
+        {"en": "Mia is interested in drawing.", "zh": "米娅对画画感兴趣。"},
+        {"en": "Mia is good at drawing.", "zh": "米娅擅长画画。"}
+      ]
+    }
+  ],
   "observe": {
     "title": "苏苏藏在哪儿？",
     "prompt": "点一句看苏苏移动。比一比箱里和箱盖上。",

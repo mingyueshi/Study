@@ -14,7 +14,13 @@
     "ox-no-excl": {"label": "牛津高阶词典 · no（感叹词）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/no_1"},
     "cam-no": {"label": "剑桥英语语法 · no 和 not", "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/no-or-not"},
     "cam-contractions": {"label": "剑桥英语语法 · 常见缩写", "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/contractions/"},
-    "cam-not": {"label": "剑桥英语语法 · not 的位置", "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/not"}
+    "cam-not": {"label": "剑桥英语语法 · not 的位置", "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/not"},
+    "dont-sound": {"label": "剑桥词典 · don't 的读音", "url": "https://dictionary.cambridge.org/pronunciation/english/don-t"},
+    "didnt-sound": {"label": "剑桥词典 · didn't 的读音", "url": "https://dictionary.cambridge.org/pronunciation/english/didn-t"},
+    "not-adverb": {"label": "剑桥词典 · not（副词）", "url": "https://dictionary.cambridge.org/dictionary/english/not"},
+    "not-all": {"label": "剑桥英语语法 · not all", "url": "https://dictionary.cambridge.org/grammar/british-grammar/all"},
+    "none": {"label": "剑桥英语语法 · no、none 和 none of", "url": "https://dictionary.cambridge.org/grammar/british-grammar/none/"},
+    "no-longer": {"label": "剑桥英语语法 · no longer 和 not any longer", "url": "https://dictionary.cambridge.org/grammar/british-grammar/no-longer-not-any-longer"}
   },
   "observe": {
     "title": "睡前的四句“不”",
@@ -35,6 +41,7 @@
         "id": "dont",
         "word": "don't",
         "label": "平时不做、别做",
+        "overview": {"ipa": "doʊnt", "meaning": "不做，别做", "usage": "后接动词原形。说习惯时，he、she、it 用 doesn’t", "pair": "dont-didnt"},
         "rule": "说平时的习惯或喜好，I、you、we、they 用 don’t，he、she、it 或一个人的名字用 doesn’t。叫别人别做某事，用 Don’t 加动词原形。",
         "examples": [
           {"before": "I ", "word": "don't", "after": " like fish.", "zh": "我不喜欢鱼。"},
@@ -50,6 +57,7 @@
         "id": "didnt",
         "word": "didn't",
         "label": "过去没做",
+        "overview": {"ipa": "ˈdɪd.ənt", "meaning": "过去没做", "usage": "did 已表示过去，后接动词原形", "pair": "dont-didnt"},
         "rule": "说过去没有做某件事，主语换成谁都用 didn’t。did 已经表示过去，后面的 went 要换回 go。",
         "examples": [
           {"before": "I ", "word": "didn't", "after": " go to school yesterday.", "zh": "我昨天没去上学。"},
@@ -64,6 +72,7 @@
         "id": "not",
         "word": "not",
         "label": "不是、不能",
+        "overview": {"ipa": "nɑːt", "meaning": "不，没", "usage": "常放在 be 动词或助动词后，否定后面的内容", "pair": "no-not"},
         "rule": "说“不是”时，把 not 放在 am、is、are、was 或 were 后。说“不能”时，can 和 not 通常合写成 cannot，缩写成 can’t。",
         "examples": [
           {"before": "This is ", "word": "not", "after": " my bag.", "zh": "这不是我的书包。"},
@@ -79,6 +88,7 @@
         "id": "no",
         "word": "no",
         "label": "不、没有、禁止",
+        "overview": {"ipa": "noʊ", "meaning": "没有，不", "usage": "名词前表示没有，也可单独回答问题", "pair": "no-not"},
         "rule": "标牌上的 No swimming 表示禁止游泳。回答问题时，No 可以单独用。放在名词前，no 还可以表示“没有”。",
         "examples": [
           {"before": "", "word": "No", "after": " swimming.", "zh": "禁止游泳。"},
@@ -311,6 +321,24 @@
       "title": "想把整句话改成否定句",
       "text": "先找 be 或 can。遇到 like、go 这样的动词，再看人称和时间，选择 don’t、doesn’t 或 didn’t。",
       "link": {"route": "grammar", "query": {"chapter": "sentences"}, "anchor": "lesson-gr8-1", "label": "看语法速查的「肯定句变否定句」"}
+    }
+  ],
+  "extensions": [
+    {
+      "title": "“没全进”和“全没进”差几球？",
+      "text": "投五次，进了三球，可以说 not all，意思是至少有一球没进。换成 none of，就能确定进球数是零。只听到 not all，能算出到底进了几球吗？",
+      "examples": [
+        {"en": "Not all of my shots went in.", "zh": "我的投篮没全进。"},
+        {"en": "None of my shots went in.", "zh": "我的投篮一个也没进。"}
+      ]
+    },
+    {
+      "title": "以前常打球，现在不打了，怎么说？",
+      "text": "要说一个习惯已经结束，可以把 no longer 放在动作前，也可以用 don’t 否定动作，再把 any longer 放到句尾。两句意思相同，第一句更正式。",
+      "examples": [
+        {"en": "I no longer play basketball after school.", "zh": "我放学后不再打篮球了。"},
+        {"en": "I don't play basketball after school any longer.", "zh": "我放学后不再打篮球了。"}
+      ]
     }
   ],
   "links": [
