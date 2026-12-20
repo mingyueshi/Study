@@ -1,0 +1,110 @@
+{
+  "cat": {
+    "file": "cat.jpg",
+    "alt": "一根粗树干斜穿过茂密的枝叶，一只猫只露出了半张脸。",
+    "caption": "你先看到了猫的耳朵，还是眼睛？",
+    "author": "James Glen",
+    "url": "https://commons.wikimedia.org/wiki/File:Cat_Hiding_In_Vegetation_(230644353).jpeg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "bird": {
+    "file": "bird.jpg",
+    "alt": "绿色的灌木丛里停着一只灰白色胸脯、棕色翅膀的小鸟。",
+    "caption": "在一片片绿叶之间找找小鸟的身影。",
+    "author": "BeanieAll",
+    "url": "https://commons.wikimedia.org/wiki/File:Small_bird_in_bush.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "frog": {
+    "file": "frog.jpg",
+    "alt": "枯叶和松针散落在地上，一只棕绿相间的青蛙混在其中。",
+    "caption": "哪片“叶子”长着眼睛和后腿？",
+    "author": "Pacific Southwest Region 5",
+    "url": "https://commons.wikimedia.org/wiki/File:Hiding_in_Plain_Sight_(8551569617).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "bag": {
+    "file": "bag.jpg",
+    "alt": "一个带黑色肩带和拉链的红色双肩书包靠在墙边。",
+    "caption": "翻遍书包找钥匙，和到处找书包，英语怎么区分？",
+    "author": "Gamingforfun365",
+    "url": "https://commons.wikimedia.org/wiki/File:School_bag_backpack.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "keys": {
+    "file": "keys.jpg",
+    "alt": "一串大小不同的金属钥匙放在深色布料上，钥匙圈上挂着蓝色的小牌。",
+    "caption": "找了十分钟和十分钟后找到了，意思一样吗？",
+    "author": "Pittigrilli",
+    "url": "https://commons.wikimedia.org/wiki/File:Various_keys_on_keyring.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "drawer": {
+    "file": "drawer.jpg",
+    "alt": "深色木桌的抽屉上有一个圆形把手，上方有个钥匙孔。",
+    "caption": "翻抽屉找眼镜，哪个词表示你翻过的地方？",
+    "author": "Eric Polk",
+    "url": "https://commons.wikimedia.org/wiki/File:Greene_and_Greene_-_desk_-_drawers_detail_-_HTN.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "glasses": {
+    "file": "glasses.jpg",
+    "alt": "一副紫框眼镜放在摊开的书上。",
+    "caption": "如果你一直在找这副眼镜，现在看到它，可以怎么说？",
+    "author": "Shixart1985",
+    "url": "https://commons.wikimedia.org/wiki/File:Purple_reading_glasses_are_placed_on_an_open_book_showcasing_detailed_definitions_and_text.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "field": {
+    "file": "field.jpg",
+    "alt": "绿色足球场上画着白线，球门后面挂着深绿色的网。",
+    "caption": "在球场上找球，你会先搜哪一块地方？",
+    "author": "Football (Soccer) Field in Tyresö.jpg from Wikimedia Commons by Jonatan Svensson Glad",
+    "url": "https://commons.wikimedia.org/wiki/File:Football_(Soccer)_Field_in_Tyres%C3%B6.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "ball": {
+    "file": "ball.jpg",
+    "alt": "一个白色足球，球面上有蓝色和亮绿色的花纹。",
+    "caption": "你本来在找眼镜，却意外发现了这个足球。该用哪个动词？",
+    "author": "Luiz09",
+    "url": "https://commons.wikimedia.org/wiki/File:Bola_de_futebol_de_campo.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "blue-dress": {
+    "file": "blue-dress.jpg",
+    "alt": "商店橱窗里陈列着一条亮蓝色连衣裙，旁边有绿色的枝叶。",
+    "caption": "你正在找这条蓝色连衣裙。朋友问你在找什么，你怎么回答？",
+    "author": "Allen81",
+    "url": "https://commons.wikimedia.org/wiki/File:Blue_dress_in_shop_window,_Asheville_NC_2008.jpg?uselang=en",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "timetable": {
+    "file": "timetable.jpg",
+    "alt": "车站的电子时刻表分成两栏，左边列出发车时间，右边列出到达时间。",
+    "caption": "找到时刻表后，怎样查清火车几点开？",
+    "author": "JIP",
+    "url": "https://commons.wikimedia.org/wiki/File:Train_schedule_display_at_Tampere_railway_station.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "library": {
+    "file": "library.jpg",
+    "alt": "图书馆的白色书架旁有一台检索电脑，台子上竖着写着 search。",
+    "caption": "找到检索台上的 search 了吗？你想查的是一本书，还是今天谁值班？",
+    "author": "G. Edward Johnson",
+    "url": "https://commons.wikimedia.org/wiki/File:Downtown_Tulsa_library_interior_shelves_Tulsa_OK_2025-10-23_12-35-16_1.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+}

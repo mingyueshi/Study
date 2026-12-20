@@ -1,0 +1,55 @@
+<section class="sp-section find-search" id="search" aria-labelledby="search-title">
+  <h2 id="search-title">搜哪里，找什么？</h2>
+  <p class="sp-intro" data-search-intro hidden>{{ search.intro }}</p>
+  <noscript><p class="sp-intro">对照两张照片和三句话。哪一句只说了搜查范围？哪一句只说了要找的东西？</p></noscript>
+  <div class="sp-switch" role="group" aria-label="选择一组照片" data-search-scenes hidden>
+    {% for scene in search.scenes %}
+    <button type="button" data-search-scene="{{ scene.id }}" aria-controls="search-{{ scene.id }}">{{ scene.place.zh }}与{{ scene.target.zh }}</button>
+    {% endfor %}
+  </div>
+  {% for scene in search.scenes %}
+  <article class="sp-search" id="search-{{ scene.id }}" data-search-panel="{{ scene.id }}" data-sp-unit aria-label="{{ scene.place.zh }}与{{ scene.target.zh }}">
+    <div class="search-photos">
+      <figure>
+        {% include 'english_speaking/_photo.html' with photo=scene.place.photo %}
+        <figcaption>搜哪里？<b>{{ scene.place.zh }}</b> <a href="#credit-{{ scene.place.photo.id }}" class="sp-credit">照片来源</a></figcaption>
+      </figure>
+      <figure>
+        {% include 'english_speaking/_photo.html' with photo=scene.target.photo %}
+        <figcaption>找什么？<b>{{ scene.target.zh }}</b> <a href="#credit-{{ scene.target.photo.id }}" class="sp-credit">照片来源</a></figcaption>
+      </figure>
+    </div>
+    <div data-search-game hidden>
+      <div class="sp-switch search-tasks" role="group" aria-label="选择这次要说的内容">
+        {% for row in scene.lines %}
+        <button type="button" data-search-task="{{ row.kind }}" data-search-parts="{{ row.parts }}" data-zh="{{ row.zh }}">{{ row.label }}</button>
+        {% endfor %}
+      </div>
+      <p class="sp-prompt" data-search-prompt></p>
+      <p class="search-sentence" lang="en" aria-live="polite">{{ scene.start }} <strong data-search-words></strong>.</p>
+      <div class="sp-switch search-blocks" role="group" aria-label="点词块拼句子">
+        {% for key, block in scene.blocks.items %}
+        <button type="button" data-search-pick="{{ key }}" lang="en">{{ block }}</button>
+        {% endfor %}
+      </div>
+      <div class="sp-switch search-actions">
+        <button type="button" data-search-check>核对句子</button>
+        <button type="button" data-search-undo>撤回一词</button>
+        <button type="button" data-search-clear>清空</button>
+      </div>
+      <p data-search-hint role="status"></p>
+      <div class="sp-switch search-progress">
+        <span role="status">已拼对 <b data-search-count>0</b> / {{ scene.lines|length }} 句</span>
+        <button type="button" data-search-reset>本组重来</button>
+      </div>
+    </div>
+    <div class="search-answers">
+      {% for row in scene.lines %}
+      <div data-search-answer="{{ row.kind }}">{% include 'english_speaking/_sentence.html' with example=row %}</div>
+      {% endfor %}
+    </div>
+    <p class="sp-audio-status" data-sp-audio role="status"></p>
+  </article>
+  {% endfor %}
+  <p class="sp-takeaway">{{ search.tip }}</p>
+</section>

@@ -33,7 +33,7 @@ class GrammarNavigationTests(TestCase):
     def test_chapter_handoffs_link_once_to_each_entire_topic(self):
         expected = {
             'basics': ['english-prepositions', 'english-looking', 'english-speaking', 'english-bring', 'english-borrow',
-                       'english-wear', 'english-senses'],
+                       'english-wear', 'english-senses', 'english-find'],
             'nouns': ['english-shop', 'plurals'],
             'articles': ['english-shop', 'english-go'],
             'pronouns': ['pronouns'],

@@ -1,0 +1,36 @@
+{
+  "intro": "看一组照片，试着把同一件事说三遍。按任务选词块，点一下放进句子，再点一下取出来。",
+  "tip": "search 后面直接接翻查的范围，for 后面接想找到的目标。两者都说时，先说搜了哪里，再用 for 引出要找的东西。这三种说法都没交代最后找到没有。",
+  "scenes": [
+    {
+      "id": "bag", "subject": "I",
+      "place": {"en": "my bag", "zh": "书包"},
+      "target": {"en": "my keys", "zh": "钥匙"},
+      "lines": {
+        "place": "我翻查了自己的书包。",
+        "target": "我找过我的钥匙。",
+        "both": "我翻查了自己的书包，想找出我的钥匙。"
+      }
+    },
+    {
+      "id": "drawer", "subject": "I",
+      "place": {"en": "the drawer", "zh": "抽屉"},
+      "target": {"en": "my glasses", "zh": "眼镜"},
+      "lines": {
+        "place": "我翻查了那个抽屉。",
+        "target": "我找过我的眼镜。",
+        "both": "我翻查了那个抽屉，想找出我的眼镜。"
+      }
+    },
+    {
+      "id": "field", "subject": "We",
+      "place": {"en": "the field", "zh": "球场"},
+      "target": {"en": "the ball", "zh": "足球"},
+      "lines": {
+        "place": "我们在球场上仔细搜寻过。",
+        "target": "我们找过那只足球。",
+        "both": "我们在球场上仔细搜寻过，想找到那只足球。"
+      }
+    }
+  ]
+}

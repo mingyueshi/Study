@@ -1,0 +1,72 @@
+{% load l10n %}
+<section class="sp-section" id="trail" aria-labelledby="trail-title">
+  <h2 id="trail-title">藏在哪里？在照片里找动物</h2>
+  <p class="sp-intro" data-trail-intro hidden>点出动物的位置，也可以打开九宫格选区域。找到以后，翻开观察记录，再说一句新发现。</p>
+  <div class="sp-switch" data-trail-items role="group" aria-label="选择动物" hidden>
+    {% for scene in trail %}
+    <button type="button" data-trail-item="{{ scene.id }}" aria-controls="trail-{{ scene.id }}">{{ scene.label }}</button>
+    {% endfor %}
+  </div>
+  {% for scene in trail %}
+  <article class="find-trail" id="trail-{{ scene.id }}" aria-label="找{{ scene.label }}" data-trail-scene="{{ scene.id }}" data-sp-unit>
+    <figure>
+      <div class="trail-frame">
+        {% include 'english_speaking/_photo.html' with photo=scene.photo priority=forloop.first %}
+        <button type="button" data-trail-aim hidden aria-label="点出{{ scene.label }}的位置，按回车键用九宫格选择"></button>
+        <div data-trail-grid role="group" aria-label="选择{{ scene.label }}所在的区域" hidden></div>
+        <span data-trail-ring hidden style="left:{{ scene.box.0|unlocalize }}%;top:{{ scene.box.1|unlocalize }}%;width:{{ scene.box.2|unlocalize }}%;height:{{ scene.box.3|unlocalize }}%"></span>
+      </div>
+      <figcaption>
+        <div class="sp-switch" data-trail-tools hidden>
+          <button type="button" data-trail-tiles aria-pressed="false">九宫格</button>
+          <button type="button" data-trail-help="{{ scene.hint }}">给点提示</button>
+          <button type="button" data-trail-solve hidden>标出位置</button>
+          <button type="button" data-trail-reset hidden>重新找</button>
+        </div>
+        <a class="sp-credit" href="#credit-{{ scene.id }}">照片来源</a>
+      </figcaption>
+    </figure>
+    <div class="trail-notes">
+      <div class="sp-look-for">
+        <h3>正在找</h3>
+        {% include 'english_speaking/_sentence.html' with example=scene.seek %}
+        <p data-trail-feedback role="status"></p>
+      </div>
+      <div data-trail-preview hidden>
+        <h3>找到以后，你会怎么说？</h3>
+        <p lang="en">I _____ the {{ scene.id }}!</p>
+        <h3>{{ scene.question }}</h3>
+        <p>先找出{{ scene.label }}，再翻开观察记录查答案。</p>
+      </div>
+      <div class="sp-find" data-trail-found>
+        <h3>找到了</h3>
+        {% include 'english_speaking/_sentence.html' with example=scene.found %}
+        <p>{{ scene.location }}</p>
+      </div>
+      <div class="sp-find-out" data-trail-investigate>
+        <h3>{{ scene.question }}</h3>
+        <div class="sp-switch" data-trail-open hidden>
+          <button type="button">翻开观察记录 →</button>
+        </div>
+        <div data-trail-fact>
+          <p><b>自编记录</b>　{{ scene.note }}</p>
+          <div class="sp-switch" role="group" aria-label="{{ scene.question }}" data-trail-options hidden>
+            {% for option in scene.options %}
+            <button type="button" data-trail-choice="{% if option == scene.answer %}yes{% else %}no{% endif %}">{{ option }}</button>
+            {% endfor %}
+          </div>
+          <p data-trail-check role="status"></p>
+          <div data-trail-line>
+            {% include 'english_speaking/_sentence.html' with example=scene.fact %}
+          </div>
+          <div class="sp-switch" data-trail-actions hidden>
+            <button type="button" data-trail-next>{% if forloop.last %}回到第一张{% else %}下一张照片{% endif %} →</button>
+          </div>
+        </div>
+      </div>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+  </article>
+  {% endfor %}
+  <p class="sp-takeaway">找了很久也可能没找到。试着把两件事连起来说 <span lang="en">I looked for it, but I couldn't find it.</span></p>
+</section>

@@ -1,0 +1,66 @@
+.sp-look-for { --sp-color: #305e95; --sp-soft: #e6f0fb; --sp-tint-line: #9abde1; }
+.sp-find { --sp-color: #18694e; --sp-soft: #e2f2e9; --sp-tint-line: #82c3a4; }
+.sp-find-out { --sp-color: #764692; --sp-soft: #f2e9fa; --sp-tint-line: #c6a5db; }
+.sp-search { --sp-color: #9c4717; --sp-soft: #fff0dc; --sp-tint-line: #e8b678; }
+.sp-photo:is([data-photo="bag"], [data-photo="ball"]) img { object-fit: contain; background: var(--paper); }
+.find-trail {
+  display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  align-items: start; gap: clamp(.9rem, 2.1cqi, 1.6rem); scroll-margin-top: 1.2rem;
+}
+.find-trail:not([hidden]) + .find-trail { margin-top: 1.25rem; }
+.find-trail figure { margin: 0; }
+.find-trail figcaption { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; margin-top: .55rem; }
+.find-trail figcaption .sp-credit { margin-left: auto; margin-right: 0; }
+.find-trail .sp-switch { margin: 0; }
+[data-trail-item][data-done]::after { content: '✓'; margin-left: .35em; }
+.trail-frame { position: relative; isolation: isolate; }
+.trail-frame .sp-photo svg { z-index: 2; }
+[data-trail-aim], [data-trail-grid] { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: .65rem; }
+[data-trail-aim] { background: transparent; border: 0; padding: 0; cursor: crosshair; }
+[data-trail-grid] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, 1fr); overflow: hidden; }
+[data-trail-grid] button {
+  border: 1px solid #fffc; padding: .4rem; font: inherit; font-weight: 750;
+  display: flex; align-items: start; justify-content: start; color: white; text-shadow: 0 1px 3px black, 0 0 4px black;
+  cursor: pointer; background: #14302814;
+}
+[data-trail-grid] button:hover { background: #ffdd7050; }
+.sp [data-trail-grid] button:focus-visible { outline: 4px solid #ffdf68; outline-offset: -5px; }
+[data-trail-grid] [data-missed]::after { content: '×'; margin-left: .25rem; }
+[data-trail-ring] {
+  position: absolute; border: clamp(3px, .36cqi, 5px) solid #ffe164; border-radius: 48%;
+  box-shadow: 0 0 0 2px #1f352ee6, inset 0 0 0 1px #203e36;
+  pointer-events: none;
+}
+.trail-notes { display: grid; gap: .7rem; }
+.trail-notes > div { background: var(--sp-soft); padding: clamp(.7rem, 1.45cqi, 1.15rem); border-radius: .85rem; }
+.trail-notes h3 { font-size: 1.07em; margin: 0 0 .5rem; }
+.trail-notes p:not(.sp-audio-status) { margin: .55rem 0 0; line-height: 1.55; }
+.trail-notes [role="status"]:empty { margin: 0; }
+.trail-notes [data-trail-preview] { background: var(--soft); }
+[data-trail-preview] [lang="en"] { font-size: 1.2em; font-weight: 650; color: var(--green-dark); }
+[data-trail-preview] h3:not(:first-child) { margin-top: 1.1em; }
+.trail-notes [data-trail-fact] > p:first-child { margin-top: 0; }
+.trail-notes :is([data-trail-line], [data-trail-actions], [data-trail-options]) { margin-top: .55rem; }
+.find-reading { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.find-reading article { padding: 1rem; border-top: 4px solid var(--sp-color); border-radius: .75rem; background: var(--sp-soft); }
+.find-reading h3 { font-size: 1.06em; margin: .1rem 0 .25rem -.45em; }
+.find-reading article > div:first-child p { font-size: .9em; color: var(--muted); margin: 0; }
+.find-reading .sp-more { min-height: 44px; display: inline-flex; align-items: center; margin-bottom: .3em; }
+.find-reading .sp-sentence [lang="en"] { font-size: 1.08em; }
+@container (max-width: 56em) {
+  .find-trail { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  [data-trail-preview] { display: none; }
+  .find-reading { grid-template-columns: minmax(0, 1fr); }
+  .find-reading article { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: .8rem; }
+}
+@container (max-width: 720px) {
+  html[data-reading-size="large"] .word-overview table { font-size: .92em; }
+  .word-overview .overview-pos { min-width: 4.1em; }
+  .word-overview .overview-meaning { min-width: 4.25em; }
+  .word-overview .overview-example { min-width: 6em; }
+  .word-overview .overview-word { gap: .1em .2em; }
+  .word-overview .overview-word b { font-size: 1.13em; }
+}
+html[data-reading-theme="dark"] .sp :is(.sp-look-for, .sp-find, .sp-find-out, .sp-search) { --sp-soft: var(--soft); }
+html[data-reading-theme="dark"] [data-sp-filter]:not([data-sp-filter="all"])[aria-pressed="true"] { color: #fff; }
+html[data-reading-theme="dark"] .trail-notes .sp-switch button { color: var(--green-dark); }

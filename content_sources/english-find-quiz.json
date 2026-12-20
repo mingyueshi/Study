@@ -1,0 +1,256 @@
+{
+  "title": "在找什么？找到了吗？",
+  "intro": "先读线索，分清要找的东西、搜过的地方和查明的消息。看图改错只换画线部分。听辨可以重听，答对后再看配图和解释。",
+  "fill": [
+    {
+      "id": "wallet", "target": "pair-result",
+      "en": "I'm still ___ my wallet. Have you seen it?", "answer": "looking for",
+      "clue": "钱包还没找到。你正在翻口袋，想问同桌有没有见过。",
+      "hints": {
+        "finding": "钱包还没露面。这里要说你正在做的事，哪个短语表示寻找？",
+        "looked for": "寻找这个意思对了。I'm 是 I am 的缩写，说正在进行的动作要用哪种词形？"
+      },
+      "why": "still 表示“还在”。I'm still looking for my wallet. 说寻找还在继续，后面才会问别人有没有见过它。"
+    },
+    {
+      "id": "coin", "target": "pair-chance",
+      "en": "Yesterday I ___ a coin by chance while I was planting flowers.", "answer": "found",
+      "clue": "昨天你在种花，没想到挖出了一枚硬币。",
+      "hints": {
+        "looked for": "这会变成去找硬币。by chance 提示你原先并没打算找它。",
+        "find": "发现硬币这个意思对了。Yesterday 说的是哪一天？"
+      },
+      "why": "by chance 是“偶然”。没有事先寻找，也可以发现东西。find 的过去式是 found。"
+    },
+    {
+      "id": "pool", "target": "pair-answer",
+      "en": "Could you ___ when the pool closes?", "answer": "find out",
+      "clue": "想去游泳，请朋友帮你查清游泳池几点关门。",
+      "hints": {
+        "search": "可以搜网站或查公告。这里空格后直接写了要弄清的问题，哪个短语能接它？",
+        "finds out": "Could you 已经开了头。紧跟情态动词的动词还要加 s 吗？"
+      },
+      "why": "查清的是关门时间，用 find out。问题接在这个短语后面，用 when the pool closes 这样的语序。"
+    },
+    {
+      "id": "room", "target": "pair-place",
+      "en": "Please ___ the whole room for the ticket.", "answer": "search",
+      "clue": "房间就在眼前。请大家仔细搜一遍整个房间，寻找那张票。",
+      "hints": {
+        "find": "find the whole room 会把整个房间当成要找到的东西。真正丢的是哪一样？",
+        "searched": "仔细搜这个意思对了。Please 开头请人做事，紧跟的动词用原形。"
+      },
+      "why": "search 后面直接接搜索的范围 the whole room，for 后面再接要找的目标 the ticket。"
+    },
+    {
+      "id": "mittens",
+      "en": "We can ___ your mittens together after lunch.", "answer": "look for",
+      "clue": "约好午饭后一起找手套。现在只能答应帮忙寻找，还不知道能不能找到。",
+      "hints": {
+        "find out": "手套是要找的实物。要是想查清手套是谁的，才适合接上 whose mittens they are。",
+        "looking for": "can 后面直接接动词原形。再看看哪个选项表示一起寻找。"
+      },
+      "why": "look for 后面直接说目标，your mittens 是你的手套。can 后用 look for，表示可以一起找。"
+    },
+    {
+      "id": "differences", "target": "pair-result",
+      "en": "Mia always ___ all ten differences in under a minute.", "answer": "finds",
+      "clue": "玩找不同，米娅每次不到一分钟就把十处不同全找出来了。",
+      "hints": {
+        "looks for": "只说寻找，还不能说明十处都找到了。想想挑战成功时该用哪个词。",
+        "find": "找全十处的意思对了。说米娅一个人平时的表现，主语是第三人称单数。"
+      },
+      "why": "all ten 和 in under a minute 说清了结果和用时。一般现在时，主语 Mia 对应 finds。"
+    },
+    {
+      "id": "tickets",
+      "en": "Before each trip, Leo ___ how much the tickets cost.", "answer": "finds out",
+      "clue": "每次出发前，利奥都会查清楚票价。",
+      "hints": {
+        "looks for": "找车票可以说 looks for the tickets。这里要知道的是票价，后面接的是一个问题。",
+        "find out": "要查明的内容选对了。说利奥的习惯，要让短语的第一个词跟着主语变化。"
+      },
+      "why": "Leo 是一个人，find 变成 finds，out 不变。how much the tickets cost 说出了他要查明的信息。"
+    },
+    {
+      "id": "gate",
+      "en": "At the gate, a guard ___ every bag before the show.", "answer": "searches",
+      "clue": "演出前，门口的一名安保人员照例逐个检查大家带来的包。",
+      "hints": {
+        "finds": "包已经递过来了。安保人员要查看包里面有什么。",
+        "search": "注意 a guard 只指一名安保人员。search 的结尾是 ch，变成第三人称单数时要加什么？"
+      },
+      "why": "被检查的包可以直接放在 search 后面。说一名安保人员的日常工作，用 searches。"
+    },
+    {
+      "id": "dog",
+      "en": "Thank you for ___ my dog and bringing him home!", "answer": "finding",
+      "clue": "小狗已经平安回家。你想感谢邻居找到了它，还把它送了回来。",
+      "hints": {
+        "searching": "searching my dog 会变成检查小狗本身。邻居的功劳是找到了小狗。",
+        "found": "事情确实发生过，但这里 for 是介词。看看与空格并列的 bringing 是什么形式。"
+      },
+      "why": "Thank you for 后面可以接做过的事，用动词的 -ing 形式。finding 和 bringing 分别说找到小狗、送它回家。"
+    },
+    {
+      "id": "honey", "target": "pair-question",
+      "en": "I'm interested in ___ how bees make honey.", "answer": "finding out",
+      "clue": "你对一个问题很感兴趣，想弄清蜜蜂是怎样酿蜜的。",
+      "hints": {
+        "looking for": "looking for bees 可以说找蜜蜂。这里要弄懂的是蜜蜂酿蜜的方法。",
+        "find out": "词义合适。interested in 里的 in 是介词，后面用动词的哪种形式？"
+      },
+      "why": "in 后用 finding out。how bees make honey 是要弄明白的内容。"
+    },
+    {
+      "id": "beach",
+      "en": "We ___ the beach for an hour yesterday, but the ring was still missing.", "answer": "searched",
+      "clue": "昨天我们花了一个小时搜查海滩，戒指仍然下落不明。",
+      "hints": {
+        "found": "found the beach 表示找到了海滩。我们已经在海滩上了，想找的是戒指。",
+        "search": "回想昨天做的事，要把 search 变成过去式。"
+      },
+      "why": "searched the beach 表示搜过海滩。这里的 for an hour 说明搜了多久，后半句交代没有找到戒指。"
+    },
+    {
+      "id": "fox",
+      "en": "In winter, the fox ___ food under the snow.", "answer": "looks for",
+      "clue": "描述这只狐狸冬天的习惯。它在雪下寻找食物。",
+      "hints": {
+        "finds out": "food 是想找到的食物。要查明食物藏在哪里，可以说 finds out where the food is。",
+        "look for": "目标选对了。主语 the fox 指一只狐狸，说它的习惯要给 look 加 s。"
+      },
+      "why": "说一只狐狸平常去哪儿觅食，用 The fox looks for food. 短语中的 for 保持不变。"
+    }
+  ],
+  "fix": [
+    {
+      "id": "drawer", "photo": "drawer",
+      "en": "I ___ the drawer for my pen yesterday.", "wrong": "search", "answer": "searched",
+      "clue": "昨天我为找钢笔，把抽屉仔细翻了一遍。",
+      "hints": {
+        "search": "抽屉是搜过的地方。再看句末的 yesterday，动词要变成什么形式？",
+        "found": "found the drawer 说找到了抽屉。丢的是钢笔，抽屉是你翻过的地方。"
+      },
+      "why": "search the drawer for my pen 表示翻抽屉找钢笔。说昨天的经历，search 加 ed 变成 searched。"
+    },
+    {
+      "id": "dress", "photo": "blue-dress",
+      "en": "Mia is ___ her blue dress right now.", "wrong": "finding out", "answer": "looking for",
+      "clue": "米娅正到处找和图里一样的蓝裙子。她打开衣柜，仍没看到裙子。",
+      "hints": {
+        "finding out": "要查明裙子多少钱，可以接 how much it costs。这里想找到的是裙子本身。",
+        "looked for": "is 和 right now 提示动作正在进行，想想 look 应该加什么。"
+      },
+      "why": "is looking for 表示正在寻找，her blue dress 说出她在找什么。"
+    },
+    {
+      "id": "keys", "photo": "keys", "target": "pair-result",
+      "en": "I've finally ___ my keys. Here they are!", "wrong": "find", "answer": "found",
+      "clue": "钥匙已经在手里了。你高兴地说，终于找到了！",
+      "hints": {
+        "find": "I've 展开是 I have。这里要用 find 的过去分词，和过去式拼写相同。",
+        "looked for": "looked for 只说找过。看第二句，钥匙已经可以拿给别人看了。"
+      },
+      "why": "I've finally found my keys. 强调现在已经有了结果。find 的过去式和过去分词都是 found。"
+    },
+    {
+      "id": "bag", "photo": "bag", "target": "pair-place",
+      "en": "Sam is ___ his bag for a notebook.", "wrong": "searches", "answer": "searching",
+      "clue": "书包就在萨姆手里。他正在翻遍每一层，想找一本笔记本。",
+      "hints": {
+        "searches": "主语是一个人，但前面已经有 is。要说正在翻包，用哪个词形？",
+        "finding": "finding his bag 把书包当成要找的东西。看看 for 后面写的是什么。"
+      },
+      "why": "is searching 说检查还在进行。his bag 是检查范围，a notebook 才是要找的目标。"
+    },
+    {
+      "id": "field", "photo": "field", "target": "pair-effort",
+      "en": "Yesterday we ___ our ball all over the field, but it was nowhere to be seen.", "wrong": "found", "answer": "looked for",
+      "clue": "昨天球不见了。我们在球场上四处寻找，始终没有看到它。",
+      "hints": {
+        "found": "这表示已经找到了球，和后面的 nowhere to be seen 矛盾。",
+        "look for": "说寻找这个过程合适。句首的 Yesterday 提醒你这是过去的事。"
+      },
+      "why": "looked for our ball 说找过球。后半句说哪儿都看不到它，因此不能说找到了。"
+    },
+    {
+      "id": "library", "photo": "library",
+      "en": "I asked the librarian and ___ that the library was closed on Sundays.", "wrong": "find out", "answer": "found out",
+      "clue": "上周我向管理员打听，得知这家图书馆星期日不开放。",
+      "hints": {
+        "find out": "前面已经用了 asked。问过、得知都发生在上周，第二个动作也要用过去式。",
+        "looked for": "looked for 后面能接要找的书。that 后面是一条新消息，选表示得知的短语。"
+      },
+      "why": "found out that 后面接完整的消息。find 变成 found，out 保留。"
+    }
+  ],
+  "listen": [
+    {
+      "id": "timetable", "photo": "timetable", "target": "pair-answer",
+      "sentence": "We found out when the last train leaves.",
+      "clue": "听清我们得到了什么。是找到了东西，还是弄清了一条信息？",
+      "answer": "我们查清了末班车的发车时间。",
+      "hints": {
+        "我们找到了末班车。": "听听 found 后面的 out。说话人得到的是一条信息。",
+        "我们查清了末班车从哪里出发。": "从哪里出发要用 where。这里听到的是哪个疑问词？"
+      },
+      "why": "found out 表示已经弄清楚。when 问的是时间，when the last train leaves 就是末班车什么时候出发。"
+    },
+    {
+      "id": "frog", "photo": "frog",
+      "sentence": "I found the frog before Tom did.",
+      "clue": "两个人都看到了青蛙。听听谁先发现它。",
+      "answer": "我比汤姆先发现了青蛙。",
+      "hints": {
+        "汤姆比我先发现了青蛙。": "before 表示在某事之前。句首的 I 是先做这件事的人。",
+        "我比汤姆先开始找青蛙。": "found 说明已经有了结果。这里比较的是发现时间。"
+      },
+      "why": "I found the frog 说我发现了青蛙。后面的 did 代替前面说过的 found the frog。"
+    },
+    {
+      "id": "bird", "photo": "bird", "target": "pair-result",
+      "sentence": "We looked for the bird for ten minutes.",
+      "clue": "句中有两个 for。听完以后，能确定最后有没有找到吗？",
+      "answer": "只说找了十分钟的鸟，没说结果。",
+      "hints": {
+        "我们十分钟后找到了鸟。": "ten minutes 说的是寻找持续的时间。哪一个词能明确表示找到了？",
+        "我们找了十分钟，最后没找到鸟。": "looked for 只交代寻找的过程。再听听有没有说没找到。"
+      },
+      "why": "looked for the bird 中的 for 引出目标。for ten minutes 中的 for 引出时长。结果还不知道。"
+    },
+    {
+      "id": "cat", "photo": "cat", "target": "pair-question",
+      "sentence": "Let's find out where the cat goes at night.",
+      "clue": "听听说话人在提议做什么，特别留意 where。",
+      "answer": "咱们弄清楚这只猫晚上去哪儿吧。",
+      "hints": {
+        "我们已经查清楚这只猫晚上去哪儿了。": "Let's 是邀请大家一起行动。这里还没宣布结果。",
+        "咱们查清楚这只猫晚上吃什么吧。": "问吃什么会听到 what the cat eats。这里听到的 where 是问什么？"
+      },
+      "why": "find out 后接 where the cat goes，想弄清的是猫的去向。Let's 说明这是一项提议。"
+    },
+    {
+      "id": "ball", "photo": "ball", "target": "pair-place",
+      "sentence": "We searched for the ball under the seats.",
+      "clue": "听听 for 后面接什么，under 后面又接什么。",
+      "answer": "我们在座位底下找球。",
+      "hints": {
+        "我们在座位上面找球。": "注意 under the seats。under 说的是上面还是下面？",
+        "我们在座位底下找到了球。": "searched for 说明进行了搜寻。听听有没有交代结果。"
+      },
+      "why": "searched for the ball 和 looked for the ball 在这里都能表示找球。under the seats 说明搜索的地点。"
+    },
+    {
+      "id": "glasses", "photo": "glasses",
+      "sentence": "Did you find your glasses?",
+      "clue": "听清对方想确认的是找过没有，还是找到没有。",
+      "answer": "你找到眼镜了吗？",
+      "hints": {
+        "你找过眼镜吗？": "问有没有找过，可以说 Did you look for your glasses? 再听听这里用了哪个动词。",
+        "你已经找到眼镜了。": "开头是 Did you。说话人还在等对方回答。"
+      },
+      "why": "Did you find ...? 问的是有没有找到。句子里有 Did，因此用原形 find。问题本身没有告诉我们结果。"
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "cards": [
+    {
+      "id": "look-for", "photo": "blue-dress", "label": "正在找什么？",
+      "overview": {"ipa": "lʊk fɔːr", "meaning": "寻找", "usage": "说寻找的过程，for 后面接目标"},
+      "rule": "正在找蓝裙子，先说 I'm looking for，再接 my blue dress。只听这句话，还不知道最后找没找到。",
+      "note": "连读时，for 常轻读成 /fɚ/。look at 是把目光投向某处，look for 是试图找到。换成代词，仍然说 look for it。",
+      "examples": [
+        {"before": "Can you help me ", "word": "look for", "after": " my dress?", "zh": "你能帮我找找裙子吗？"},
+        {"before": "Leo always ", "word": "looks for", "after": " his shoes under the bed.", "zh": "Leo 总是在床底下找鞋。"},
+        {"before": "We ", "word": "looked for", "after": " the ball for ten minutes.", "zh": "我们找了十分钟的球。"},
+        {"before": "I'm ", "word": "looking for", "after": " my keys.", "zh": "我正在找钥匙。"}
+      ],
+      "wrong": {"bad": "I'm looking my keys.", "good": "I'm looking for my keys."}
+    },
+    {
+      "id": "find", "photo": "keys", "label": "有结果了吗？",
+      "overview": {"ipa": "faɪnd", "meaning": "找到，发现", "usage": "直接接人或物，强调找到这个结果"},
+      "rule": "I found my keys! 表示有了结果。也可能没特意找，碰巧在桌下发现了钥匙。",
+      "note": "过去式和过去分词都是 found。听见 find 还得看整句。I can't find it. 是找不到，Try to find it. 是试着找到它。",
+      "examples": [
+        {"before": "Did you ", "word": "find", "after": " your keys?", "zh": "你找到钥匙了吗？"},
+        {"before": "My dog often ", "word": "finds", "after": " balls in the park.", "zh": "我的狗经常在公园里发现球。"},
+        {"before": "I ", "word": "found", "after": " them under my chair!", "zh": "我在椅子底下找到它们了！"},
+        {"before": "Thanks for ", "word": "finding", "after": " my keys.", "zh": "谢谢你找到了我的钥匙。"}
+      ],
+      "wrong": {"bad": "Did you found your keys?", "good": "Did you find your keys?"}
+    },
+    {
+      "id": "find-out", "photo": "timetable", "label": "弄清了哪件事？",
+      "overview": {"ipa": "faɪnd aʊt", "meaning": "查明，得知", "usage": "接要弄清的信息，常用谁、何时、为什么引出"},
+      "rule": "找到时刻表用 find。看了时刻表，弄清火车几点开，可以说 find out when the train leaves。",
+      "note": "out 保持不变，过去式是 found out。要了解一个话题，可以说 find out about it。前文已说清问题时，直接说 Let's find out! 也可以。",
+      "examples": [
+        {"before": "Let's ", "word": "find out", "after": " when the train leaves.", "zh": "我们查查火车几点开吧。"},
+        {"before": "Mia ", "word": "finds out", "after": " who sent the letter.", "zh": "Mia 弄清了是谁寄的信。"},
+        {"before": "We ", "word": "found out", "after": " that the library was closed.", "zh": "我们得知图书馆关门了。"},
+        {"before": "I'm ", "word": "finding out", "after": " more about birds.", "zh": "我正在进一步了解鸟类。"}
+      ],
+      "wrong": {"bad": "I found out my lost keys.", "good": "I found my lost keys."}
+    },
+    {
+      "id": "search", "photo": "bag", "label": "仔细搜过哪里？",
+      "overview": {"ipa": "sɝːtʃ", "meaning": "搜寻，搜查", "usage": "直接接搜查范围，用 for 引出目标"},
+      "rule": "search my bag 是翻查我的包，search for my bag 是寻找我的包。同一只包，在句子里担任的角色变了。",
+      "note": "search 常让人想到仔细、系统地搜寻。search for 和 look for 都能接要找的目标。说搜过哪里，直接接地点或容器。",
+      "examples": [
+        {"before": "Let's ", "word": "search", "after": " the bag for the keys.", "zh": "我们翻翻包，找找钥匙吧。"},
+        {"before": "She ", "word": "searches", "after": " every pocket.", "zh": "她把每个口袋都翻了一遍。"},
+        {"before": "I ", "word": "searched", "after": " for my bag all morning.", "zh": "我找了整整一个上午的包。"},
+        {"before": "They are ", "word": "searching", "after": " the field for a ball.", "zh": "他们正在球场上仔细找一个球。"}
+      ],
+      "wrong": {"bad": "I searched my bag my keys.", "good": "I searched my bag for my keys."}
+    }
+  ],
+  "pairs": [
+    {
+      "id": "result", "label": "找和找到", "title": "找了十分钟，哪句话才告诉你结果？",
+      "a": {"id": "look-for", "photo": "keys", "en": "looked for my keys", "zh": "找过钥匙", "sentence": {"before": "I ", "word": "looked for", "after": " my keys for ten minutes.", "zh": "我找了十分钟钥匙。"}},
+      "b": {"id": "find", "photo": "keys", "en": "found my keys", "zh": "找到了钥匙", "sentence": {"before": "I finally ", "word": "found", "after": " my keys.", "zh": "我终于找到钥匙了。"}},
+      "tip": "第一句里有两个 for。第一个引出目标 my keys，第二个引出时长 ten minutes。第二句的 found 才告诉我们找到了。"
+    },
+    {
+      "id": "answer", "label": "东西和消息", "title": "找到了时刻表，就知道几点发车了吗？",
+      "a": {"id": "find", "photo": "timetable", "en": "found the timetable", "zh": "找到了时刻表", "sentence": {"before": "We ", "word": "found", "after": " the timetable.", "zh": "我们找到了时刻表。"}},
+      "b": {"id": "find-out", "photo": "timetable", "en": "found out when", "zh": "查明了时间", "sentence": {"before": "We ", "word": "found out", "after": " when our train would leave.", "zh": "我们查清了那趟火车几点开。"}},
+      "tip": "时刻表是能指给别人看的东西。发车时间是从表上读出的信息。说第二句时，听者知道你已经有了答案。"
+    },
+    {
+      "id": "place", "label": "有无 for", "title": "这只包在手里，还是连包都不见了？",
+      "a": {"id": "search", "photo": "bag", "en": "searched my bag", "zh": "翻查了包", "sentence": {"before": "I ", "word": "searched", "after": " my bag.", "zh": "我把包翻了一遍。"}},
+      "b": {"id": "search", "photo": "bag", "en": "searched for my bag", "zh": "四处找包", "sentence": {"before": "I ", "word": "searched", "after": " for my bag.", "zh": "我四处寻找我的包。"}},
+      "tip": "第一句把包当作搜索范围。第二句把包当作要找的目标。加了 for，听者想象的画面就变了。"
+    },
+    {
+      "id": "effort", "label": "两句都能说", "title": "在球场上找球，两种说法都行吗？",
+      "a": {"id": "look-for", "photo": "field", "en": "looking for the ball", "zh": "正在找球", "sentence": {"before": "We're ", "word": "looking for", "after": " the ball.", "zh": "我们正在找球。"}},
+      "b": {"id": "search", "photo": "field", "en": "searching for the ball", "zh": "正在搜寻球", "sentence": {"before": "We're ", "word": "searching", "after": " for the ball.", "zh": "我们正在仔细找球。"}},
+      "tip": "两句都可以。和同学随口说时常用 look for。大家分头仔细搜寻时，search for 更能突出这个过程。两句都没有交代是否找到了。"
+    },
+    {
+      "id": "question", "label": "行动目标", "title": "去找老师，还是去问清楚谁值班？",
+      "a": {"id": "find", "photo": "library", "en": "find the teacher", "zh": "去找老师", "sentence": {"before": "Let's ", "word": "find", "after": " the teacher in the library.", "zh": "我们去图书馆找老师吧。"}},
+      "b": {"id": "find-out", "photo": "library", "en": "find out who", "zh": "弄清是谁", "sentence": {"before": "Let's ", "word": "find out", "after": " who's on duty today.", "zh": "我们去弄清楚今天谁值班吧。"}},
+      "tip": "Let's 提出接下来要做的事。第一句希望找到一个人，第二句希望得到一条信息。说话时这两件事都还没有完成。"
+    },
+    {
+      "id": "chance", "label": "意外发现", "title": "没在找球，也能用 found 吗？",
+      "a": {"id": "find", "photo": "ball", "en": "found a ball", "zh": "发现一个球", "sentence": {"before": "I ", "word": "found", "after": " a ball by the gate.", "zh": "我在门口发现了一个球。"}},
+      "b": {"id": "look-for", "photo": "ball", "en": "looking for my glasses", "zh": "在找眼镜", "sentence": {"before": "I was ", "word": "looking for", "after": " my glasses at the time.", "zh": "我当时正在找眼镜。"}},
+      "tip": "两句连起来就是一个小意外。原本要找的是眼镜，碰巧发现的却是球。found 不要求事先有寻找的计划。"
+    }
+  ],
+  "phrases": [
+    {"id": "look-for", "en": "look for my keys", "zh": "找我的钥匙"},
+    {"id": "look-for", "en": "look for a seat", "zh": "找个座位"},
+    {"id": "look-for", "en": "look for clues", "zh": "寻找线索"},
+    {"id": "look-for", "en": "look for it", "zh": "寻找它"},
+    {"id": "find", "en": "find the key", "zh": "找到钥匙"},
+    {"id": "find", "en": "find a solution", "zh": "找到解决办法"},
+    {"id": "find", "en": "find my way home", "zh": "找到回家的路"},
+    {"id": "find", "en": "find time to read", "zh": "抽出时间看书"},
+    {"id": "find-out", "en": "find out why", "zh": "查明原因"},
+    {"id": "find-out", "en": "find out the truth", "zh": "弄清真相"},
+    {"id": "find-out", "en": "find out who won", "zh": "弄清谁赢了"},
+    {"id": "find-out", "en": "find out about the trip", "zh": "了解这次旅行的情况"},
+    {"id": "search", "en": "search the room", "zh": "搜查房间"},
+    {"id": "search", "en": "search for a clue", "zh": "搜寻线索"},
+    {"id": "search", "en": "search every pocket", "zh": "翻遍每个口袋"},
+    {"id": "search", "en": "search the web for recipes", "zh": "在网上搜索食谱"}
+  ],
+  "reading": [
+    {
+      "id": "4b-u6-d2", "speaker": "Lingling",
+      "before": "I'm ", "word": "looking for", "after": " my blue dress.", "zh": "我在找我的蓝裙子。",
+      "question": "只听这句，能确定裙子在哪里吗？",
+      "tip": "还不能。玲玲告诉妈妈自己正在做什么，my blue dress 是她想找到的东西。"
+    },
+    {
+      "id": "4b-u5-d3", "speaker": "Weiwei",
+      "before": "Yes. Let's ", "word": "find", "after": " the teacher.", "zh": "是呀，我们去找老师吧。",
+      "question": "有了 find，怎么仍然翻译成“去找”？",
+      "tip": "孩子们见到一只小鸟，想找老师帮忙。Let's 提出建议，find 说的是他们想要达到的目标。此时还没说见到了老师。"
+    },
+    {
+      "id": "4a-u6-d2", "speaker": "机器人",
+      "before": "Let's ", "word": "find out", "after": " tomorrow.", "zh": "我们明天查查看吧。",
+      "question": "机器人要查清什么？为什么 out 后面只说了时间？",
+      "tip": "前面大明问 Where does she go? 大家都知道要查的是猫咪苏苏去了哪里，不用重复问题。tomorrow 只说明什么时候去查。"
+    }
+  ],
+  "extensions": [
+    {
+      "title": "把问题放到 find out 后面，语序怎么变？",
+      "text": "单独问时用 does she go。把这个问题放进另一个句子里，用 where she goes，主语 she 放到动词前面，goes 和 she 对应。整句仍是问句，因为开头有 Can you。",
+      "examples": [
+        {"en": "Where does she go every morning?", "zh": "她每天早晨去哪儿？"},
+        {"en": "Can you find out where she goes every morning?", "zh": "你能查清楚她每天早晨去哪儿吗？"}
+      ]
+    },
+    {
+      "title": "find 还可以说自己的看法",
+      "text": "第一句用 useful 评价地图，find 表示“觉得”。第二句评价的是看懂地图这件事。英语先用 it 占住宾语的位置，再用 to read this map 把觉得难的事说完整。",
+      "examples": [
+        {"en": "I find this map useful.", "zh": "我觉得这张地图有用。"},
+        {"en": "I find it hard to read this map.", "zh": "我觉得这张地图很难看懂。"}
+      ]
+    }
+  ],
+  "links": [
+    {"route": "english-looking", "label": "look、see 和 watch 都是看吗"},
+    {"route": "english-wear", "anchor": "reading", "label": "玲玲最后穿上蓝裙子了吗"},
+    {"route": "english-mnemonics", "anchor": "confusing-usage", "label": "易混词与搭配口诀"},
+    {"route": "english-timeline", "label": "正在做和已经做过"}
+  ],
+  "sources": [
+    {"label": "剑桥语法 · find 和 find out", "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/word-choice-find-out-or-find"},
+    {"label": "剑桥词典 · look for", "url": "https://dictionary.cambridge.org/dictionary/english/look-for"},
+    {"label": "剑桥词典 · search 的搭配", "url": "https://dictionary.cambridge.org/dictionary/english/search"},
+    {"label": "剑桥近义词辨析 · 寻找的不同说法", "url": "https://dictionary.cambridge.org/us/thesaurus/articles/to-search-for-something"},
+    {"label": "剑桥语法 · find 表达看法", "url": "https://dictionary.cambridge.org/grammar/british-grammar/word-patterns-find"},
+    {"label": "剑桥语法 · 转述问题时的语序", "url": "https://dictionary.cambridge.org/uk/grammar/british-grammar/reported-speech-indirect-speech"}
+  ],
+  "trail": [
+    {
+      "id": "cat", "label": "猫", "box": [43, 34, 14, 20],
+      "hint": "顺着粗树干往上看，留意两只尖耳朵。",
+      "location": "画面中间，猫从斜着的树干后面露出了头。",
+      "question": "这只猫叫什么名字？", "note": "Mia 在日记里写道“今天又看见我家的小猫豆豆上树了。”",
+      "options": ["Mia", "豆豆"], "answer": "豆豆",
+      "fact": {"before": "I ", "word": "found out", "after": " that the cat's name is Doudou.", "zh": "我得知这只猫叫豆豆。"}
+    },
+    {
+      "id": "frog", "label": "青蛙", "box": [15, 47, 34, 37],
+      "hint": "它的颜色和落叶很像。先看左半边，再找眼睛和蜷起来的后腿。",
+      "location": "青蛙躲在画面左下方的松针和落叶之间，头朝右上方。",
+      "question": "谁最先看见了它？", "note": "小组日志上写着，先是 Sam 发现了青蛙，接着他指给 Mia 看。",
+      "options": ["Sam", "Mia"], "answer": "Sam",
+      "fact": {"before": "I ", "word": "found out", "after": " who saw the frog first.", "zh": "我弄清了谁最先看见这只青蛙。"}
+    },
+    {
+      "id": "bird", "label": "小鸟", "box": [41, 41, 19, 31],
+      "hint": "树叶之间有一小片灰白色的羽毛。它的两只脚抓着树枝。",
+      "location": "画面中间偏下，小鸟站在灌木丛里，浅色的胸脯朝着我们。",
+      "question": "观察小组几点看见了这只鸟？", "note": "早上七点，小组到达公园。七点半，一只小鸟落在了眼前的树枝上。",
+      "options": ["七点", "七点半"], "answer": "七点半",
+      "fact": {"before": "I ", "word": "found out", "after": " that they saw the bird at seven thirty.", "zh": "我查明了他们在七点半看见了这只鸟。"}
+    }
+  ]
+}

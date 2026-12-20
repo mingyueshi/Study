@@ -17,7 +17,10 @@ class VerbTopic:
         self.words = tuple(forms)
         self.pairs = pairs
         self.family = {form: key for key, variants in forms.items() for form in variants}
-        self.verb = re.compile(r"(?<![a-z])(?:" + '|'.join(map(re.escape, self.family)) + r")(?![a-z])", re.IGNORECASE)
+        # find out 和 found out 必须先于同前缀的 find 和 found 匹配。
+        forms_by_length = sorted(self.family, key=len, reverse=True)
+        pattern = '|'.join(map(re.escape, forms_by_length))
+        self.verb = re.compile(rf"(?<![a-z])(?:{pattern})(?![a-z])", re.IGNORECASE)
 
     def require(self, condition, message):
         if not condition:
@@ -122,7 +125,7 @@ class VerbTopic:
                      '参考资料需要标题和链接')
         phrases = [self.phrase(row) for row in self.list(data.get('phrases'), '常用说法')]
         self.require({item['id'] for item in phrases} == set(self.words)
-                     and len({item['en'].lower() for item in phrases}) == len(phrases), '常用说法需覆盖四词且不重复')
+                     and len({item['en'].lower() for item in phrases}) == len(phrases), '常用说法需覆盖本课动词且不重复')
         cards = self.cards(data.get('cards'), photos)
         overview = []
         for card in cards:

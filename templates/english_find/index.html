@@ -1,0 +1,21 @@
+{% extends 'grammar/_verb_topic.html' %}
+{% load static %}
+{% block verb_title %}look for、find、find out、search，找到了吗？{% endblock %}
+{% block verb_hero %}
+  {% include 'grammar/_topic_hero.html' with title="look for、find、find out、search，找到了吗？" intro="同学说 I looked for it. 你知道他找到了吗？从树叶里找一只猫，看看什么时候可以换成 I found it!" only %}
+{% endblock %}
+{% block activity_styles %}
+<link rel="stylesheet" href="{% static 'english_find/find.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'english_find/search.css' %}?v=1">
+{% endblock %}
+{% block activity_scripts %}
+<script src="{% static 'english_find/trail.js' %}?v=1" defer></script>
+<script src="{% static 'english_find/search.js' %}?v=1" defer></script>
+{% endblock %}
+{% block observation %}{% include 'english_find/_trail.html' %}{% endblock %}
+{% block cards_heading %}找东西、找到、查清和搜查{% endblock %}
+{% block activity %}{% include 'english_find/_search.html' %}{% endblock %}
+{% block textbook %}{% include 'english_find/_reading.html' %}{% endblock %}
+{% block observation_link %}<a href="#trail">在实景里找动物</a>{% endblock %}
+{% block activity_link %}<a href="#search">搜哪里，找什么</a>{% endblock %}
+{% block textbook_link %}<a href="#reading">课文里的三种找</a>{% endblock %}

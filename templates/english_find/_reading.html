@@ -1,0 +1,23 @@
+<section class="sp-section" id="reading" aria-labelledby="reading-title">
+  <h2 id="reading-title">回到课文，三种“找”一样吗？</h2>
+  <p class="sp-intro">先听原句，再判断说话人是在描述眼下的行动、提出目标，还是想弄清一个问题。</p>
+  <div class="find-reading">
+    {% for line in reading %}
+    <article data-sp-unit class="sp-{{ line.example.family }}">
+      <div>
+        <p>{{ line.unit }} · {{ line.speaker }}</p>
+        <h3>《{{ line.title }}》</h3>
+        <a class="sp-more" href="{{ line.url }}">回到课文 →</a>
+      </div>
+      <div>
+        {% include 'english_speaking/_sentence.html' with example=line.example %}
+        <p class="sp-audio-status" data-sp-audio role="status"></p>
+        <details class="sp-compare">
+          <summary>{{ line.question }}</summary>
+          <p class="sp-tip">{{ line.tip }}</p>
+        </details>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>

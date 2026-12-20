@@ -26,6 +26,11 @@
       "sample": "look at · see · watch · read"
     },
     {
+      "route": "english-find",
+      "focus": "寻找与发现",
+      "sample": "look for a cat · find it · find out why"
+    },
+    {
       "route": "english-senses",
       "focus": "感官系动词",
       "sample": "looks soft · sounds great · tastes like honey"
@@ -103,7 +108,8 @@
         "english-bring",
         "english-borrow",
         "english-wear",
-        "english-senses"
+        "english-senses",
+        "english-find"
       ],
       "reference": "词性、主谓结构和四种句子用途"
     },
