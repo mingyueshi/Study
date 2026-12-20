@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "3ea258b3db4da9d3c0355cc38bebd12fabfd7031",
+      "date": "2026-12-20",
+      "title": "新增 say、tell、speak、talk 英语辨析专题与实景传话练习"
+    },
+    {
       "revision": "f57194c9bd6b80677626877d54af18dfd36faafd",
       "date": "2026-12-20",
       "title": "完善介词、go、看与否定句四个英语专题的实景互动和错题练习"
