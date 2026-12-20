@@ -1,0 +1,256 @@
+{
+  "title": "谁在学？谁在教？练了就学会了吗？",
+  "intro": "先读情境，再看动词前后接了什么。实景改错只换画线的词。听辨可以重听，答对后再看图和解释。本组用美式拼写 practice。",
+  "fill": [
+    {
+      "id": "juggle", "target": "pair-roles",
+      "en": "Can you ___ me to juggle?", "answer": "teach",
+      "clue": "朋友会轮流抛接三个球。你也想学，请他教你。",
+      "hints": {
+        "learn": "学的人是 me。开头的 you 是你请来示范的朋友，他要做什么？",
+        "teaches": "角色选对了。Can you 后面的动词要不要加 es？"
+      },
+      "why": "teach me to juggle 是教我抛接球。教的人是 you，学的人是 me，要学的本领放在 to 后面。"
+    },
+    {
+      "id": "test", "target": "pair-result",
+      "en": "I need to ___ for tomorrow's math test.", "answer": "study",
+      "clue": "明天要考数学，你今晚得看笔记、复习功课。",
+      "hints": {
+        "teach": "明天要参加考试的是你，今晚没有人等你上课。哪个词可以说备考？",
+        "studied": "复习功课这个意思对了。need to 后面应该接哪种形式？"
+      },
+      "why": "study for a test 表示为考试复习。for 后面是准备参加的考试。这句话说的是复习计划，成绩还不知道。"
+    },
+    {
+      "id": "lines",
+      "en": "The twins are ___ their lines for the play right now.", "answer": "practicing",
+      "clue": "双胞胎马上要上台演戏了，正在一遍遍对台词。",
+      "hints": {
+        "teaching": "两个人都在练自己的台词。要是把台词教给别人，才会说 teaching。",
+        "practice": "反复练习的意思对了。前面有 are，后面有 right now，动词要怎样变化？"
+      },
+      "why": "这里的 lines 指台词。are practicing 表示正在练，美式拼写 practice 去掉末尾的 e 再加 ing。"
+    },
+    {
+      "id": "trip", "target": "pair-news",
+      "en": "Yesterday we ___ that the school trip was canceled.", "answer": "learned",
+      "clue": "昨天学校发来通知，你们这才知道郊游取消了。",
+      "hints": {
+        "taught": "学校发来消息，你们是接到通知的人。想想哪个词还可以表示得知。",
+        "learn": "意思选对了。Yesterday 提示收到消息是哪一天？"
+      },
+      "why": "learned that 后面可以接刚得知的消息。这里说的是得知郊游取消了，和学一个新本领是两种用法。"
+    },
+    {
+      "id": "history", "target": "pair-subject",
+      "en": "My sister ___ art history at college.", "answer": "studies",
+      "clue": "姐姐是大学生，她读的专业是艺术史。",
+      "hints": {
+        "teaches": "这句话也能说通，不过姐姐会变成给别人上课的人。题里她是什么身份？",
+        "study": "这是她在学校学的专业。主语 my sister 可以换成 she，动词末尾要怎么变？"
+      },
+      "why": "study 后面可以直接接学科。说姐姐现在读什么专业，用 studies。study 的 y 前是辅音字母 d，变第三人称单数时把 y 换成 ies。"
+    },
+    {
+      "id": "cook",
+      "en": "My brother ___ himself to cook last year.", "answer": "taught",
+      "clue": "去年哥哥照着菜谱自己学会了做饭，没有人给他上课。",
+      "hints": {
+        "learned": "learned to cook 可以说学会做饭。空后还多了 himself，想想怎样说“自己教自己”。",
+        "teaches": "自己教自己这个思路对了。看句末的 last year，要用哪种词形？"
+      },
+      "why": "taught 是 teach 的过去式。taught himself to cook 里，教的人和学的人都是哥哥，中文说“自学做饭”。"
+    },
+    {
+      "id": "shoes", "target": "pair-skill",
+      "en": "I'm still ___ to tie my shoes. Can you help me?", "answer": "learning",
+      "clue": "你还在学系鞋带，蝴蝶结总是散开，想请人帮忙。",
+      "hints": {
+        "practicing": "说练习系鞋带，可以用 practicing tying my shoes。题里保留了 to tie，前面适合哪个词？",
+        "learn": "学系鞋带可以说 learn to tie my shoes。再看句首，I'm 里面已经有 am。"
+      },
+      "why": "I'm still learning to ... 表示我还在学做某件事。这里的 learning 说的是过程，不能据此断定已经学会。"
+    },
+    {
+      "id": "word",
+      "en": "Let's ___ saying this word slowly five times.", "answer": "practice",
+      "clue": "大家刚学了一个长单词，你提议一起慢慢读五遍，把发音练熟。",
+      "hints": {
+        "teach": "大家一起开口，把同一个词读上几遍。哪个词更能说出这样反复做的用意？",
+        "practiced": "动词选对了。Let's 是提出建议，后面还要用过去式吗？"
+      },
+      "why": "Let's 后面接原形。说练习做一件事，practice 后面常接动词的 -ing 形式。practice saying 就是练着说。"
+    },
+    {
+      "id": "mistakes",
+      "en": "Mia ___ a lot from her mistakes.", "answer": "learns",
+      "clue": "每次做错题，米娅都会回头检查，从错误中学到很多。",
+      "hints": {
+        "teaches": "米娅自己从错误中吸取经验。她是在教别人吗？",
+        "learn": "意思选对了。说米娅平时的表现，主语换成 she 以后，动词要怎样变？"
+      },
+      "why": "learn from 可以说向某人学习，也能说从经历中学习。这里的 from her mistakes 说明米娅从哪里学到了东西。主语是 Mia，所以用 learns。"
+    },
+    {
+      "id": "leaf",
+      "en": "Mia is ___ a leaf under a magnifying glass.", "answer": "studying",
+      "clue": "米娅正用放大镜仔细观察一片叶子的纹路。",
+      "hints": {
+        "practicing": "她在看叶子的细节。想想哪个动词还能表示仔细观察一个东西。",
+        "studied": "仔细观察的意思对了。is 后面怎么表示米娅正在做这件事？"
+      },
+      "why": "study 也可以表示仔细观察、研究。变成 studying 时保留 y，直接加 ing。"
+    },
+    {
+      "id": "science",
+      "en": "Ms. Lee ___ us science on Fridays.", "answer": "teaches",
+      "clue": "李老师每周五给我们上科学课。",
+      "hints": {
+        "practices": "us 指听课的学生，science 是学科。哪个动词后面能直接说教谁、教什么？",
+        "teach": "这是老师的日常安排。主语只有李老师一人，teach 末尾是 ch，要怎么变？"
+      },
+      "why": "teach us science 表示教我们科学。说一位老师平时的安排，teach 加 es 变成 teaches。"
+    },
+    {
+      "id": "catch", "target": "pair-coach",
+      "en": "Every afternoon, Ben ___ catching the ball twenty times.", "answer": "practices",
+      "clue": "教练给 Ben 布置了任务，每天下午练二十次接球。",
+      "hints": {
+        "teaches": "教练安排了任务，Ben 是接球的队员。他是在给别人上课吗？",
+        "practice": "反复练习的意思对了。每天这样做的是 Ben 一个人，动词要怎么变？"
+      },
+      "why": "practice catching the ball 是练习接球。Ben 是第三人称单数，美式拼写 practice 加 s 变成 practices。"
+    }
+  ],
+  "fix": [
+    {
+      "id": "map", "photo": "map",
+      "en": "Yesterday we ___ the map before choosing a route.", "wrong": "study", "answer": "studied",
+      "clue": "昨天选路线前，我们仔细研究了一下地图。",
+      "hints": {
+        "study": "仔细研究地图这个意思对了。昨天做的事，要把 study 变成什么形式？",
+        "practiced": "练习看地图可以说 practiced reading a map。这里动词后直接跟 the map，要表达仔细查看。"
+      },
+      "why": "study the map 表示仔细看地图。过去式把 study 结尾的 y 换成 i，再加 ed，得到 studied。"
+    },
+    {
+      "id": "bike", "photo": "bike", "target": "pair-skill",
+      "en": "I want to ___ to ride a bike.", "wrong": "practice", "answer": "learn",
+      "clue": "看到别人骑车，你也想学骑自行车。保留画线后面的 to ride。",
+      "hints": {
+        "practice": "练习骑车要说 practice riding a bike。只换画线处，哪个词能跟 to ride？",
+        "learned": "学骑车这个意思对了。第一个 to 属于 want to，后面要用动词原形。"
+      },
+      "why": "连着读两个小块，want to learn 是想学，learn to ride a bike 是学骑车。两个 to 各有自己的作用。"
+    },
+    {
+      "id": "teacher", "photo": "teacher", "target": "pair-roles",
+      "en": "Our teacher is ___ us how to say these words.", "wrong": "learning", "answer": "teaching",
+      "clue": "老师正在示范墙上这些英文单词的读音，我们跟着读。",
+      "hints": {
+        "learning": "老师在示范，us 指跟读的学生。想想谁在教，谁在学。",
+        "teach": "角色选对了。前面已经有 is，怎样表示老师现在正在示范？"
+      },
+      "why": "is teaching us how to say these words 表示正在教我们怎样读这些词。换成学生开口，就可以说 We're learning how to say these words."
+    },
+    {
+      "id": "writing", "photo": "writing",
+      "en": "I ___ writing Chinese characters with a brush yesterday.", "wrong": "practice", "answer": "practiced",
+      "clue": "昨天你也用毛笔蘸水，反复练写汉字。",
+      "hints": {
+        "practice": "原形适合说平时的习惯。句末的 yesterday 提醒你该换成哪种时态？",
+        "taught": "你拿笔自己练字。哪个动词可以表示把同一个动作重复多遍，越做越熟？"
+      },
+      "why": "practice writing 是练习写字。美式英语的动词 practice 以 e 结尾，过去式加 d。英式动词拼作 practise，过去式是 practised。"
+    },
+    {
+      "id": "swim", "photo": "swim",
+      "en": "Did you ___ to swim last summer?", "wrong": "learned", "answer": "learn",
+      "clue": "你想问朋友，去年夏天学会游泳了吗？",
+      "hints": {
+        "learned": "确实是去年的事。开头已经有 Did，后面的动词还要用过去式吗？",
+        "practice": "要问练习游泳，可以说 Did you practice swimming? 看看这句后面保留的是哪种形式。"
+      },
+      "why": "肯定句可以说 I learned to swim last summer. 提问时由 Did 表示过去，后面就用原形 learn。"
+    },
+    {
+      "id": "basketball", "photo": "basketball", "target": "pair-coach",
+      "en": "Our coach makes us ___ shooting from this spot.", "wrong": "practicing", "answer": "practice",
+      "clue": "教练让我们站在这个位置反复练习投篮。",
+      "hints": {
+        "practicing": "shooting 已经是练习的内容。想想 makes us 后面紧跟的那个动词用什么形式。",
+        "teach": "教练在指导，队员们在投篮。us 后面应该说队员们在做什么。"
+      },
+      "why": "make someone do something 是让某人做某事，所以 makes us 后面用原形 practice。练习的动作 shooting 放在 practice 后面。"
+    }
+  ],
+  "listen": [
+    {
+      "id": "piano", "photo": "piano", "target": "pair-skill",
+      "sentence": "I practiced playing this tune with my left hand.",
+      "clue": "听清说话人做了什么，又用的是哪只手。",
+      "answer": "我用左手练习弹这段曲子。",
+      "hints": {
+        "我用右手练习弹这段曲子。": "注意句末的 left hand。left 和 right 哪个表示左边？",
+        "我已经学会用左手弹这段曲子了。": "听听动词。只说做过练习，能确定已经学会了吗？"
+      },
+      "why": "practiced playing 表示练过弹奏，with my left hand 说明用左手。句子没有说现在能不能独立弹好。"
+    },
+    {
+      "id": "guitar", "photo": "guitar", "target": "pair-roles",
+      "sentence": "My aunt taught me to play the guitar.",
+      "clue": "留意 taught 前后分别是谁，谁把本领教给了谁？",
+      "answer": "阿姨教我弹吉他。",
+      "hints": {
+        "我教阿姨弹吉他。": "听听开头的 My aunt。她是教的人还是学的人？",
+        "阿姨教我弹钢琴。": "人物关系听对了。再听句末的乐器名，guitar 指哪件乐器？"
+      },
+      "why": "My aunt 是教的人，me 是学的人。taught me to play the guitar 表示教过我弹吉他。"
+    },
+    {
+      "id": "books", "photo": "books", "target": "pair-result",
+      "sentence": "I studied for two hours, but I still couldn't answer the last question.",
+      "clue": "留意时长，再听听 but 后面说了什么。",
+      "answer": "我复习了两小时，还是答不出最后一题。",
+      "hints": {
+        "我复习了两小时，终于答出了最后一题。": "时长对了。注意 still couldn't 里的否定，最后答出来了吗？",
+        "我花了两小时，只复习了最后一题。": "for two hours 说明复习了多久。最后一题是在 but 后面说到的，前半句有没有说只复习它？"
+      },
+      "why": "studied for two hours 交代投入了多少时间。能不能答出最后一题，要接着听 but 后面的结果。"
+    },
+    {
+      "id": "bird", "photo": "bird", "target": "pair-news",
+      "sentence": "We just learned that the bird's name is Pip.",
+      "clue": "听清说话人刚知道了什么。留意 that 后面的消息。",
+      "answer": "我们刚得知这只鸟叫皮普。",
+      "hints": {
+        "我们刚教会这只鸟说自己的名字。": "仔细听 the bird's name is Pip。这是一条消息，还是让鸟做一个动作？",
+        "我们刚给这只鸟取名叫皮普。": "给鸟取名字可以说 named the bird。这里的 learned 说明说话人刚知道了什么？"
+      },
+      "why": "learned that 在这里表示得知。我们刚刚知道了鸟的名字，句子没说是谁取的名。"
+    },
+    {
+      "id": "classroom", "photo": "classroom", "target": "pair-subject",
+      "sentence": "I study Spanish at school and French at home.",
+      "clue": "留意两门语言分别在哪儿学。",
+      "answer": "我在学校学西班牙语，在家学法语。",
+      "hints": {
+        "我在学校学法语，在家学西班牙语。": "两门语言都听到了。再听一次，at school 紧跟在哪门语言后面？",
+        "我在学校教西班牙语，在家学法语。": "句首的 I study 表示自己在学。教别人时才会说 I teach。"
+      },
+      "why": "study 后面能接学科或语言。and 后面省去了重复的 I study，所以两门语言都是我在学。"
+    },
+    {
+      "id": "chess", "photo": "chess",
+      "sentence": "Who taught you to play chess?",
+      "clue": "留意开头的疑问词，再判断说话人想知道什么。",
+      "answer": "谁教你下国际象棋的？",
+      "hints": {
+        "你教过谁下国际象棋？": "听清 Who taught you 里的 you。它紧跟在 taught 后面，是教的人还是学的人？",
+        "你什么时候学会下国际象棋的？": "问时间要用 when。这里句首的 who 想问的是人还是时间？"
+      },
+      "why": "Who 在这里作主语，问的是教你的人。要问你教过谁，语序会变成 Who did you teach to play chess?"
+    }
+  ]
+}

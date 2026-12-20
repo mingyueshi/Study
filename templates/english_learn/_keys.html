@@ -1,0 +1,61 @@
+<section class="sp-section" id="keys" aria-labelledby="keys-title">
+  <h2 id="keys-title">在琴键上找 C，你学会了吗？</h2>
+  <div class="key-lesson">
+    <figure>
+      {% include 'english_speaking/_photo.html' with photo=keys.photo priority=True %}
+      <figcaption>钢琴键盘实景 <a class="sp-credit" href="#credit-piano">照片来源</a></figcaption>
+    </figure>
+    <div>
+      <div class="sp-switch" role="group" aria-label="选择认琴键的步骤" data-key-tabs hidden>
+        {% for step in keys.steps %}
+        <button type="button" aria-controls="keys-{{ step.id }}" data-key-tab="{{ step.id }}">{{ forloop.counter }}　{{ step.title }}</button>
+        {% endfor %}
+      </div>
+      {% for step in keys.steps %}
+      <article id="keys-{{ step.id }}" class="sp-{{ step.id }}" data-key-step="{{ step.id }}" data-sp-unit>
+        {% if step.present %}
+        <div class="key-now">
+          <p>边观察边说</p>
+          {% include 'english_speaking/_sentence.html' with example=step.present %}
+        </div>
+        {% endif %}
+        <h3 tabindex="-1">{{ step.prompt }}</h3>
+        {% if step.id == "study" %}
+        <div data-key-groups class="sp-switch" role="group" aria-label="黑键如何分组" hidden>
+          <button type="button" data-group="one">一枚和两枚</button>
+          <button type="button" data-group="two">两枚和三枚</button>
+          <button type="button" data-group="three">三枚和四枚</button>
+        </div>
+        {% else %}
+        <div class="piano" role="group" aria-label="琴键示意图{% if step.id != 'teach' %}，选择白键{% endif %}">
+          {% for note in step.notes %}
+          <div class="piano-key">
+            {% if step.id == 'teach' %}
+            <span class="piano-white"{% if note.name == 'C' %} data-hit{% endif %}>{{ note.name }}</span>
+            {% else %}
+            <button type="button" class="piano-white" data-note="{{ note.name }}" disabled
+                    aria-label="从左数第 {{ forloop.counter }} 枚白键{% if note.black %}，右侧有黑键{% endif %}">{% if note.name == 'C' %}<noscript>C</noscript>{% endif %}</button>
+            {% endif %}
+            {% if note.black %}<span class="piano-black" aria-hidden="true"></span>{% endif %}
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        <p role="status" data-key-feedback></p>
+        <div data-key-line>
+          {% if step.present %}<p>回顾刚才做的事</p>{% endif %}
+          {% include 'english_speaking/_sentence.html' with example=step.example %}
+        </div>
+        <p class="sp-audio-status" data-sp-audio role="status"></p>
+        <div class="sp-switch" data-key-actions hidden>
+          {% if not forloop.last %}
+          <button type="button" data-key-next>{% if step.id == 'study' %}看看老师怎么教{% elif step.id == 'teach' %}遮住音名，自己练{% else %}换一段试试{% endif %} →</button>
+          {% endif %}
+          <button type="button" data-key-reset>从头再来</button>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  <p class="sp-takeaway">能认出新的 C，就把方法教给同伴。说“我正在学”用 <span lang="en">I’m learning.</span> 说“我学会了怎么做”用 <span lang="en">I learned how to do it.</span></p>
+</section>

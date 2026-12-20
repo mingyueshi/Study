@@ -26,6 +26,11 @@
       "sample": "look at · see · watch · read"
     },
     {
+      "route": "english-learn",
+      "focus": "学习、教授和练习",
+      "sample": "learn to swim · teach me · practice swimming"
+    },
+    {
       "route": "english-find",
       "focus": "寻找与发现",
       "sample": "look for a cat · find it · find out why"
@@ -109,7 +114,8 @@
         "english-borrow",
         "english-wear",
         "english-senses",
-        "english-find"
+        "english-find",
+        "english-learn"
       ],
       "reference": "词性、主谓结构和四种句子用途"
     },

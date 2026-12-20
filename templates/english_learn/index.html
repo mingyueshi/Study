@@ -1,0 +1,21 @@
+{% extends 'grammar/_verb_topic.html' %}
+{% load static %}
+{% block verb_title %}learn、study、teach、practice，学会了吗？{% endblock %}
+{% block verb_hero %}
+  {% include 'grammar/_topic_hero.html' with title="learn、study、teach、practice，学会了吗？" intro="看了十分钟琴键，能说自己学会了吗？试着找到 C 音，再用英语讲讲你是怎么学的。" only %}
+{% endblock %}
+{% block activity_styles %}
+<link rel="stylesheet" href="{% static 'english_learn/learn.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'english_learn/skills.css' %}?v=1">
+{% endblock %}
+{% block activity_scripts %}
+<script src="{% static 'english_learn/keys.js' %}?v=1" defer></script>
+<script src="{% static 'english_learn/skills.js' %}?v=1" defer></script>
+{% endblock %}
+{% block observation %}{% include 'english_learn/_keys.html' %}{% endblock %}
+{% block cards_heading %}谁在教，谁在学，谁在练？{% endblock %}
+{% block activity %}{% include 'english_learn/_skills.html' %}{% endblock %}
+{% block textbook %}{% include 'english_learn/_reading.html' %}{% endblock %}
+{% block observation_link %}<a href="#keys">在琴键上找 C</a>{% endblock %}
+{% block activity_link %}<a href="#skills">学本领，拼句子</a>{% endblock %}
+{% block textbook_link %}<a href="#reading">课文与英美拼写</a>{% endblock %}

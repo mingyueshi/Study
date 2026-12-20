@@ -1,0 +1,110 @@
+{
+  "piano": {
+    "file": "piano.jpg",
+    "alt": "钢琴键盘的近景，凸起的黑键有的两枚一组，有的三枚一组。",
+    "caption": "从左往右看，找一组挨在一起的两枚黑键。再往右数，下一组有几枚？",
+    "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "url": "https://commons.wikimedia.org/wiki/File:PianoKeyboard2.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "swim": {
+    "file": "swim.jpg",
+    "alt": "游泳者在水中一臂前伸，另一臂弯曲着抬出水面。",
+    "caption": "想想第一次下水学游泳，和每周下水练游泳，英文怎么说？",
+    "author": "Schwimmschule Steiner / © Dominik Krawczyk - FujiUser",
+    "url": "https://commons.wikimedia.org/wiki/File:Front_cawl_stroke_training.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "bike": {
+    "file": "bike.jpg",
+    "alt": "爸爸弯下腰扶住车座，戴着蓝色头盔的孩子双手握住车把，脚踩着踏板。",
+    "caption": "谁在教，谁在学？换个人当主语，试着说说同一件事。",
+    "author": "dadblunders",
+    "url": "https://commons.wikimedia.org/wiki/File:Father_and_son_learning_to_ride_a_bike!.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "guitar": {
+    "file": "guitar.jpg",
+    "alt": "一只手握住吉他的琴颈，几根手指按在琴弦上。",
+    "caption": "刚学会一个和弦，再把它练上几遍。你会用哪两个词？",
+    "author": "Ivan Radic",
+    "url": "https://commons.wikimedia.org/wiki/File:Playing_a_chord_on_a_guitar.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "teacher": {
+    "file": "teacher.jpg",
+    "alt": "学生们坐在老师面前，老师身后的墙上挂着几张彩色英文单词表。",
+    "caption": "指着照片说说，谁在教英语？谁在学英语？",
+    "author": "Ektal12",
+    "url": "https://commons.wikimedia.org/wiki/File:Silent_Way_classroom_with_students_working_on_aspects_of_English.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "books": {
+    "file": "books.jpg",
+    "alt": "书架前，两个女孩低头读着同一本摊开的书。",
+    "caption": "看得出她们在读书。只凭这张照片，能知道她们学会了什么吗？",
+    "author": "Dr. Chinchu. C",
+    "url": "https://commons.wikimedia.org/wiki/File:Girls_Studying.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "map": {
+    "file": "map.jpg",
+    "alt": "一张摊开的纸质地图上放着黑色指南针和一支铅笔。",
+    "caption": "仔细研究这幅地图，和学会看地图，英文怎么区分？",
+    "author": "Smorteza",
+    "url": "https://commons.wikimedia.org/wiki/File:Compass_and_map.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "writing": {
+    "file": "writing.jpg",
+    "alt": "一支长柄大笔蘸水在石砖上写汉字，笔尖旁边还有几行水迹。",
+    "caption": "水迹干了还可以再写一遍。说练习写字，write 要变成什么形式？",
+    "author": "Brian Jeffery Beggerly",
+    "url": "https://commons.wikimedia.org/wiki/File:Practicing_Chinese_calligraphy.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "basketball": {
+    "file": "basketball.jpg",
+    "alt": "逆光的球场上，一个人双手举起篮球，正要投篮。",
+    "caption": "想象你在这里练习投篮。你想请教练教你哪个动作？",
+    "author": "Ray Lopez",
+    "url": "https://commons.wikimedia.org/wiki/File:Basketballshot.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "chess": {
+    "file": "chess.jpg",
+    "alt": "国际象棋棋盘上摆着木制棋子，近处能看到白方的王、后、象和马。",
+    "caption": "想学下国际象棋，怎么开口请人教你？",
+    "author": "Aaaatu",
+    "url": "https://commons.wikimedia.org/wiki/File:Chess_pieces_close_up.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "classroom": {
+    "file": "classroom.jpg",
+    "alt": "明亮的教室里，几排课桌椅朝着讲台和黑板。",
+    "caption": "想一想，哪几门课是你在教室里学的？",
+    "author": "Darklanlan",
+    "url": "https://commons.wikimedia.org/wiki/File:Classroom2.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "bird": {
+    "file": "bird.jpg",
+    "alt": "一只小鸟衔着食物，停在绿叶和两根树枝之间。",
+    "caption": "观察它的习性，和刚刚得知它的名字，有什么区别？",
+    "author": "Romit ganjoo",
+    "url": "https://commons.wikimedia.org/wiki/File:Bird_on_the_branch_of_a_tree.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+}

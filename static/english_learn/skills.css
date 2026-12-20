@@ -1,0 +1,34 @@
+[data-skill-panel] {
+  display: grid; grid-template-columns: 36% minmax(0, 1fr); align-items: center;
+  gap: clamp(.8rem, 2.2cqi, 1.6rem); scroll-margin-top: 1rem;
+}
+[data-skill-panel]:not([hidden]) + [data-skill-panel] { margin-top: 1.2rem; }
+[data-skill-scene][data-done]::after { content: '✓'; margin-inline-start: .35em; }
+.learn-skills figure { margin: 0; }
+.learn-skills img { aspect-ratio: 1.55; object-fit: cover; }
+.learn-skills figcaption { margin-top: .4rem; }
+.learn-skills .sp-credit { margin-inline-start: .35em; }
+[data-skill-spelling] { display: block; margin-top: .5rem; font-size: .94em; }
+[data-skill-spelling] b { color: var(--green-dark); white-space: nowrap; }
+[data-skill-row] + [data-skill-row] { margin-top: .7rem; }
+[data-skill-try] {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .45rem;
+  padding: .65rem .8rem; background: var(--sp-soft); border-inline-start: 4px solid var(--sp-tint-line); border-radius: .6rem;
+}
+[data-skill-try] p { margin: 0; display: grid; gap: .1rem; line-height: 1.45; }
+[data-skill-row] [lang="en"] { text-wrap: balance; }
+[data-skill-try] p > [lang="en"] { font-size: clamp(19px, 1.7cqi, 23px); font-weight: 650; }
+.skill-blank { display: inline-block; width: 3em; border-bottom: 2px dashed var(--green-dark); }
+[data-skill-try] .sp-switch { margin: 0; }
+[data-skill-try] button { font-size: 1em; }
+[data-skill-hint] { margin: 0; }
+[data-skill-hint][data-wrong] { color: var(--orange); font-weight: 650; margin-top: .45rem; }
+.skill-progress { align-items: center; justify-content: space-between; margin: .7rem 0 0; }
+.skill-progress span { font-size: .92em; color: var(--muted); }
+.skill-progress b { color: var(--green-dark); font-size: 1.15em; }
+html[data-reading-theme="dark"] [data-skill-pick] { color: color-mix(in srgb, var(--sp-color) 52%, var(--ink)); }
+@container (max-width: 55em) {
+  [data-skill-panel] { grid-template-columns: 32% minmax(0, 1fr); }
+  .learn-skills img { aspect-ratio: 1; }
+  [data-skill-try] button { padding-inline: .55em; }
+}

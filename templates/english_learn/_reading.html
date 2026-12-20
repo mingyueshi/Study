@@ -1,0 +1,26 @@
+<section class="sp-section" id="reading" aria-labelledby="reading-title">
+  <h2 id="reading-title">回到课文，谁想学，谁来教？</h2>
+  <div class="learn-reading">
+    {% for line in reading %}
+    <article data-sp-unit class="sp-{{ line.example.family }}">
+      <div>
+        <p>{{ line.unit }} · {{ line.speaker }}</p>
+        <h3>《{{ line.title }}》</h3>
+        <a class="sp-more" href="{{ line.url }}">回到课文 →</a>
+      </div>
+      <div>
+        {% include 'english_speaking/_sentence.html' with example=line.example %}
+        <p class="sp-audio-status" data-sp-audio role="status"></p>
+        <details class="sp-compare">
+          <summary>{{ line.question }}</summary>
+          <p class="sp-tip">{{ line.tip }}</p>
+        </details>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="learn-spelling">
+    <h3>课本里怎么写的是 <span lang="en">practise</span>？</h3>
+    <p>{{ spelling.text }} <a class="sp-more" href="{{ spelling.url }}">看课本词卡 →</a></p>
+  </div>
+</section>

@@ -1,0 +1,46 @@
+<section class="sp-section learn-skills" id="skills" aria-labelledby="skills-title">
+  <h2 id="skills-title">想学、请人教、自己练，英语怎么说？</h2>
+  <p class="sp-intro" data-skill-intro hidden>{{ skills.intro }}</p>
+  <noscript><p class="sp-intro">比较同一项本领的三种说法。哪句话说出了教谁？哪句话里的动作加了 -ing？</p></noscript>
+  <div class="sp-switch" role="group" aria-label="选择想学的本领" data-skill-scenes hidden>
+    {% for scene in skills.scenes %}
+    <button type="button" data-skill-scene="{{ scene.id }}" aria-controls="skills-{{ scene.id }}">{{ scene.label }}</button>
+    {% endfor %}
+  </div>
+  {% for scene in skills.scenes %}
+  <article id="skills-{{ scene.id }}" data-skill-panel="{{ scene.id }}" aria-label="{{ scene.label }}" data-sp-unit>
+    <figure>
+      {% include 'english_speaking/_photo.html' with photo=scene.photo %}
+      <figcaption>
+        <b>{{ scene.label }}</b> <a class="sp-credit" href="#credit-{{ scene.id }}">照片来源</a>
+        <span data-skill-spelling><b lang="en">{{ scene.base }} → {{ scene.ing }}</b>　{{ scene.note }}</span>
+      </figcaption>
+    </figure>
+    <div>
+      {% for row in scene.rows %}
+      <div class="sp-{{ row.role }}" data-skill-row="{{ row.role }}">
+        <div data-skill-try hidden>
+          <p id="skills-{{ scene.id }}-{{ row.role }}">
+            <span lang="en">{{ row.before }}<span class="skill-blank" aria-hidden="true"></span><span class="sp-vh" lang="zh">空格</span>{{ row.after }}</span>
+            <span class="sp-zh">{{ row.zh }}</span>
+          </p>
+          <div class="sp-switch" role="group" aria-labelledby="skills-{{ scene.id }}-{{ row.role }}">
+            {% for option in row.options %}
+            <button type="button" lang="en" data-skill-pick="{{ option.id }}" data-hint="{{ option.hint }}">{{ option.text }}</button>
+            {% endfor %}
+          </div>
+        </div>
+        <div data-skill-answer>{% include 'english_speaking/_sentence.html' with example=row %}</div>
+        <p role="status" data-skill-hint></p>
+      </div>
+      {% endfor %}
+      <div class="sp-switch skill-progress" data-skill-actions hidden>
+        <span role="status">已拼对 <b data-skill-count>0</b> / {{ scene.rows|length }} 句</span>
+        <button type="button" data-skill-reset>本组重来</button>
+      </div>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+  </article>
+  {% endfor %}
+  <p class="sp-takeaway">{{ skills.tip }}</p>
+</section>

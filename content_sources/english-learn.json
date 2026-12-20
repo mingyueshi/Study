@@ -1,0 +1,180 @@
+{
+  "cards": [
+    {
+      "id": "learn", "photo": "swim", "label": "想学会什么？",
+      "overview": {"ipa": "lɝːn", "meaning": "学，学会", "usage": "学本领用 learn to 加动词原形"},
+      "rule": "刚下水学游泳，可以说 I'm learning to swim. 能自己游了，回想这件事可以说 I learned to swim.",
+      "note": "learn 也能直接接学到的东西。learn a new word 是学一个新词。动词的过去式和过去分词 learned 只读一个音节，末尾是 /d/。英式英语里也常见 learnt。",
+      "examples": [
+        {"before": "I want to ", "word": "learn", "after": " to swim.", "zh": "我想学游泳。"},
+        {"before": "Max ", "word": "learns", "after": " a new word every day.", "zh": "Max 每天学一个新词。"},
+        {"before": "I ", "word": "learned", "after": " to swim last summer.", "zh": "我去年夏天学会了游泳。"},
+        {"before": "I'm ", "word": "learning", "after": " to swim.", "zh": "我正在学游泳。"}
+      ],
+      "wrong": {"bad": "I want to learn swim.", "good": "I want to learn to swim."}
+    },
+    {
+      "id": "study", "photo": "books", "label": "在花时间钻研什么？",
+      "overview": {"ipa": "ˈstʌd.i", "meaning": "学习，研究", "usage": "接学科或细看的对象，也能单独用"},
+      "rule": "study English 可以说在学校学英语。明天有考试，今晚要复习，可以说 I need to study tonight.",
+      "note": "仔细看一张地图，也能说 study a map。study 变成 studies 和 studied 时，要把 y 换成 i。加 -ing 时保留 y，写成 studying。",
+      "examples": [
+        {"before": "We ", "word": "study", "after": " English at school.", "zh": "我们在学校学英语。"},
+        {"before": "Mia ", "word": "studies", "after": " history at college.", "zh": "Mia 在大学学历史。"},
+        {"before": "We ", "word": "studied", "after": " the map before the trip.", "zh": "出发前我们仔细看了地图。"},
+        {"before": "I'm ", "word": "studying", "after": " for a test.", "zh": "我在为考试复习。"}
+      ],
+      "wrong": {"bad": "Mia studys history.", "good": "Mia studies history."}
+    },
+    {
+      "id": "teach", "photo": "teacher", "label": "谁在教谁？",
+      "overview": {"ipa": "tiːtʃ", "meaning": "教，教授", "usage": "教谁做某事用 teach 加人再接 to do"},
+      "rule": "Can you teach me? 是请你教我。想把本领也说出来，就在 me 后面接 to 加动作，例如 to play chess。",
+      "note": "教一门课可以说 teach English。说教谁英语，可以用 teach us English。teach 后面的人作宾语，I 换成 me，we 换成 us。",
+      "examples": [
+        {"before": "Can you ", "word": "teach", "after": " me to play chess?", "zh": "你能教我下国际象棋吗？"},
+        {"before": "Ms. Chen ", "word": "teaches", "after": " us English.", "zh": "陈老师教我们英语。"},
+        {"before": "Dad ", "word": "taught", "after": " me to ride a bike.", "zh": "爸爸教了我骑自行车。"},
+        {"before": "I'm ", "word": "teaching", "after": " my brother to read.", "zh": "我在教弟弟读书。"}
+      ],
+      "wrong": {"bad": "Can you teach I to play chess?", "good": "Can you teach me to play chess?"}
+    },
+    {
+      "id": "practice", "photo": "basketball", "label": "反复练哪个动作？",
+      "overview": {"ipa": "ˈpræk.tɪs", "meaning": "练习", "usage": "接名词或动词的 -ing 形式"},
+      "rule": "想把投篮练准一点，一遍遍投球，可以说 practice shooting。练习的内容也可以直接用名词说出来，如 practice English。",
+      "note": "本页例句用美式拼写 practice。课本里的英式动词 practise 和它读音相同。加 -ing 时去掉词尾 e，分别写成 practicing 和 practising。",
+      "examples": [
+        {"before": "Let's ", "word": "practice", "after": " shooting baskets.", "zh": "我们练练投篮吧。"},
+        {"before": "Leo ", "word": "practices", "after": " the piano after school.", "zh": "Leo 放学后练钢琴。"},
+        {"before": "We ", "word": "practiced", "after": " passing the ball.", "zh": "我们练习了传球。"},
+        {"before": "She's ", "word": "practicing", "after": " her free throws.", "zh": "她正在练习罚球。"}
+      ],
+      "wrong": {"bad": "We practiced pass the ball.", "good": "We practiced passing the ball."}
+    }
+  ],
+  "keys": [
+    {"id": "study", "title": "观察", "prompt": "仔细看照片里的黑键。沿着键盘看下去，哪些小组在交替出现？",
+      "present": {"before": "I'm ", "word": "studying", "after": " the pattern of the black keys.", "zh": "我正在仔细观察黑键的排列规律。"},
+      "example": {"before": "I ", "word": "studied", "after": " the pattern of the black keys.", "zh": "我仔细观察了黑键的排列规律。"}},
+    {"id": "teach", "title": "看示范", "prompt": "找到两个一组的黑键。紧挨着这组黑键左边的白键就是 C。看图里标出来的那一个。",
+      "example": {"before": "My teacher ", "word": "taught", "after": " me how to find C.", "zh": "老师教了我怎么找到 C 音。"}},
+    {"id": "practice", "title": "练一练", "prompt": "换个起点，这一段琴键里有一个 C。试着点出那枚白键。",
+      "example": {"before": "I ", "word": "practiced", "after": " finding C.", "zh": "我练习了找 C 音。"}},
+    {"id": "learn", "title": "自己找", "prompt": "这次有两个 C。请把它们都找出来，再向同伴说说你是怎么判断的。",
+      "example": {"before": "I ", "word": "learned", "after": " how to find C.", "zh": "我学会了怎么找到 C 音。"}}
+  ],
+  "pairs": [
+    {
+      "id": "subject", "label": "都能说学英语", "title": "在学校学英语，两个词都能用吗？",
+      "a": {"id": "learn", "photo": "classroom", "en": "learn English", "zh": "学英语", "sentence": {"before": "We ", "word": "learn", "after": " English at school.", "zh": "我们在学校学英语。"}},
+      "b": {"id": "study", "photo": "classroom", "en": "study English", "zh": "修读英语", "sentence": {"before": "We ", "word": "study", "after": " English at school.", "zh": "我们在学校上英语课。"}},
+      "tip": "两句都自然。learn 让人想到逐渐掌握这门语言，study 更容易让人想到课程和学习活动。单凭这两句，都判断不出英语水平有多高。"
+    },
+    {
+      "id": "result", "label": "看过和学会", "title": "仔细看过地图，就会看地图了吗？",
+      "a": {"id": "study", "photo": "map", "en": "studied the map", "zh": "细看了这张地图", "sentence": {"before": "I ", "word": "studied", "after": " the map for ten minutes.", "zh": "我花了十分钟仔细看这张地图。"}},
+      "b": {"id": "learn", "photo": "map", "en": "learned to read a map", "zh": "学会看地图", "sentence": {"before": "I ", "word": "learned", "after": " to read a map.", "zh": "我学会了看地图。"}},
+      "tip": "第一句交代了花在观察上的时间。第二句说掌握了一项本领。换一张新地图也能看懂，就能用行动说明第二句话。"
+    },
+    {
+      "id": "roles", "label": "换个主语", "title": "同一次学车，爸爸和我各做了什么？",
+      "a": {"id": "teach", "photo": "bike", "en": "taught me", "zh": "教了我", "sentence": {"before": "Dad ", "word": "taught", "after": " me to ride a bike.", "zh": "爸爸教了我骑自行车。"}},
+      "b": {"id": "learn", "photo": "bike", "en": "learned from Dad", "zh": "跟爸爸学", "sentence": {"before": "I ", "word": "learned", "after": " to ride a bike from Dad.", "zh": "我跟爸爸学会了骑自行车。"}},
+      "tip": "爸爸教我，teach 后面是 me。换成我来讲学会了什么，主语变成 I，from Dad 说明我跟谁学。"
+    },
+    {
+      "id": "skill", "label": "动作怎么接", "title": "同一个 swim，前面加 to 还是后面加 -ing？",
+      "a": {"id": "learn", "photo": "swim", "en": "learn to swim", "zh": "学游泳", "sentence": {"before": "I want to ", "word": "learn", "after": " to swim.", "zh": "我想学游泳。"}},
+      "b": {"id": "practice", "photo": "swim", "en": "practice swimming", "zh": "练习游泳", "sentence": {"before": "I ", "word": "practice", "after": " swimming twice a week.", "zh": "我每周练习游泳两次。"}},
+      "tip": "说要学的本领，常用 learn to 加动词原形。说反复练的动作，practice 后面接 -ing 形式。swim 变成 swimming 时要双写 m。"
+    },
+    {
+      "id": "coach", "label": "老师和我", "title": "老师示范了一次，接下来轮到谁？",
+      "a": {"id": "teach", "photo": "writing", "en": "taught us", "zh": "教了我们", "sentence": {"before": "Our teacher ", "word": "taught", "after": " us to write this character.", "zh": "老师教了我们写这个汉字。"}},
+      "b": {"id": "practice", "photo": "writing", "en": "practiced writing", "zh": "练习书写", "sentence": {"before": "We ", "word": "practiced", "after": " writing it five times.", "zh": "我们把这个字练写了五遍。"}},
+      "tip": "第一句的 us 是接受指导的人。第二句中，我们自己动笔，us 就换成主语 we。it 指前一句的那个字。"
+    },
+    {
+      "id": "news", "label": "得知和研究", "title": "听到一条消息，还是长时间观察？",
+      "a": {"id": "learn", "photo": "bird", "en": "learned that", "zh": "得知一件事", "sentence": {"before": "I ", "word": "learned", "after": " that a bird was nesting nearby.", "zh": "我得知附近有一只鸟在筑巢。"}},
+      "b": {"id": "study", "photo": "bird", "en": "studied the bird", "zh": "研究这只鸟", "sentence": {"before": "I ", "word": "studied", "after": " the bird's behavior for a week.", "zh": "我花了一周观察研究这只鸟的行为。"}},
+      "tip": "learned that 后面是一条新消息。studied 后面说出研究的对象，这里是鸟的行为。若想知道消息是怎样查清的，还可以比较 find out。"
+    }
+  ],
+  "phrases": [
+    {"id": "learn", "en": "learn to swim", "zh": "学游泳"},
+    {"id": "learn", "en": "learn a new word", "zh": "学一个新词"},
+    {"id": "learn", "en": "learn from mistakes", "zh": "从错误中吸取教训"},
+    {"id": "learn", "en": "learn about birds", "zh": "了解鸟类"},
+    {"id": "study", "en": "study English", "zh": "学习英语"},
+    {"id": "study", "en": "study for a test", "zh": "备考"},
+    {"id": "study", "en": "study a map", "zh": "仔细看地图"},
+    {"id": "study", "en": "study abroad", "zh": "出国留学"},
+    {"id": "teach", "en": "teach me to swim", "zh": "教我游泳"},
+    {"id": "teach", "en": "teach us math", "zh": "教我们数学"},
+    {"id": "teach", "en": "teach a class", "zh": "给一个班上课"},
+    {"id": "teach", "en": "teach myself chess", "zh": "自学国际象棋"},
+    {"id": "practice", "en": "practice swimming", "zh": "练习游泳"},
+    {"id": "practice", "en": "practice speaking", "zh": "练习说话"},
+    {"id": "practice", "en": "practice the piano", "zh": "练钢琴"},
+    {"id": "practice", "en": "practice every day", "zh": "每天练习"}
+  ],
+  "reading": [
+    {
+      "id": "4a-u1-d2", "anchor": "dialogue-08c3cdc6-6ba0-4ce4-a80b-a5793488859e", "speaker": "Daming",
+      "before": "No, I can't. But I can ", "word": "learn", "after": ".", "zh": "不会。但是我可以学。",
+      "question": "大明为什么没说要学什么？",
+      "tip": "Sam 刚问过 Can you swim? 大家都知道指游泳。后面大明说 I can swim now. 到这时我们才知道他学会了。"
+    },
+    {
+      "id": "4b-u3-d3", "anchor": "dialogue-166354fe-6371-42eb-bd1f-0fb5c6f6dd20", "speaker": "公鸡",
+      "before": "Don't worry. Let me ", "word": "teach", "after": " you to sing.", "zh": "别担心，我来教你唱歌。",
+      "question": "me 和 you 谁来教，谁来学？",
+      "tip": "Let me 是“让我来”。说话的公鸡主动来教，teach 后面的 you 指小鸡，to sing 是要教的本领。"
+    },
+    {
+      "id": "4b-u5-d2", "anchor": "dialogue-05b7783d-54f1-40e0-8db7-d4775aa3cc24", "speaker": "Sam",
+      "before": "Are there more? I want to ", "word": "learn", "after": " Chinese writing.", "zh": "还有吗？我想学写中国字。",
+      "question": "这里 learn 后面为什么没有 to？",
+      "tip": "Chinese writing 整体是名词短语，指汉字书写。改用动词 write 表达同一个愿望，可以说 I want to learn to write Chinese characters."
+    }
+  ],
+  "spelling": {
+    "anchor": "w-794bdf43-ecf6-4d2e-bb8a-cf3aa55bd7ac",
+    "text": "四下第二单元用英式拼写。作动词时，英式写 practise，美式写 practice。作名词表示“练习”时，两边都写 practice。读音相同，写的时候先看词性。"
+  },
+  "extensions": [
+    {
+      "title": "没有老师，能用 teach 吗？",
+      "text": "可以。教的人和学的人是同一个人。主语是 I 时说 I taught myself，换成 he 就说 he taught himself。第二句话从学习者的角度讲，on my own 说明我靠自己学。",
+      "examples": [
+        {"en": "I taught myself to play chess.", "zh": "我自学了国际象棋。"},
+        {"en": "I learned to play chess on my own.", "zh": "我自己学会了下国际象棋。"}
+      ]
+    },
+    {
+      "title": "同一句话里的两个 practice，词性一样吗？",
+      "text": "第一句按美式拼写。第一个 practice 跟在 We 后面，是动词。第二个跟在 during 后面，是名词，指排练。换成英式拼写时，只有动词里的第二个 c 变成 s。",
+      "examples": [
+        {"en": "We practice this song during choir practice.", "zh": "我们在合唱团排练时练这首歌。（美式）"},
+        {"en": "We practise this song during choir practice.", "zh": "我们在合唱团排练时练这首歌。（英式）"}
+      ]
+    }
+  ],
+  "links": [
+    {"route": "english-find", "anchor": "pair-answer", "label": "找到东西和查明消息"},
+    {"route": "english-senses", "anchor": "words", "label": "五感动词怎么用"},
+    {"route": "english-speaking", "label": "说话和告诉别人"},
+    {"route": "pronouns", "label": "I、me 和 myself 怎么选"}
+  ],
+  "sources": [
+    {"label": "剑桥语法 · learn、teach 和 study", "url": "https://dictionary.cambridge.org/grammar/british-grammar/word-choice-learn-teach-or-study"},
+    {"label": "剑桥词典 · study 表示学习、研究和细看", "url": "https://dictionary.cambridge.org/us/dictionary/english/study"},
+    {"label": "剑桥词典 · teach 的句型", "url": "https://dictionary.cambridge.org/dictionary/english/teach"},
+    {"label": "剑桥词典 · practice 的词性、拼写和搭配", "url": "https://dictionary.cambridge.org/us/dictionary/english/practice"},
+    {"label": "剑桥语法 · 动词后接不定式或 -ing", "url": "https://dictionary.cambridge.org/grammar/british-grammar/verb-infinitive-or-verb-ing"},
+    {"label": "牛津词典 · learned 的不同读音", "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/learned"},
+    {"label": "格拉茨大学音乐学系 · 从黑键定位 C", "url": "https://systematische-musikwissenschaft.uni-graz.at/en/forschung/projekte/klaviertablatur/"}
+  ]
+}
