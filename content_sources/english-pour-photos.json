@@ -1,0 +1,137 @@
+{
+  "jug": {
+    "file": "jug.jpg",
+    "alt": "一位女士倾斜蓝盖水壶，把壶嘴对准另一只手里的杯子。",
+    "caption": "她准备往杯子里倒水。要是只倒一点就停下，能说她把杯子装满了吗？",
+    "author": "Shixart1985",
+    "url": "https://commons.wikimedia.org/wiki/File:Woman_pours_water_from_a_pitcher_into_a_container_in_a_kitchen_setting.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "glass": {
+    "file": "glass.jpg",
+    "alt": "木桌上立着一只透明的空玻璃杯，杯底的影子落在桌面上。",
+    "caption": "想请同伴把这只杯子装满水。动词后面先说杯子还是水？",
+    "author": "© Nevit Dilmen",
+    "url": "https://commons.wikimedia.org/wiki/File:Drinking_glass_2370.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "spill": {
+    "file": "spill.jpg",
+    "alt": "玻璃杯倒在蓝色桌面上，浅黄色的杏仁奶从杯口洒了出来。",
+    "caption": "从杯口往外看，奶洒到了哪里？试着用英语说出这个结果。",
+    "author": "DEEPAN RAJA .M",
+    "url": "https://commons.wikimedia.org/wiki/File:Badam_milk_spilled.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "bucket": {
+    "file": "bucket.jpg",
+    "alt": "一个人肩上架着扁担，挑着两桶水走在土路上。",
+    "caption": "留意近处的水面。假如把这一桶水全部倒进水缸，怎样说桶已经空了？",
+    "author": "Jim Holmes for AusAID · Department of Foreign Affairs and Trade website – www.dfat.gov.au",
+    "url": "https://commons.wikimedia.org/wiki/File:Carrying_water_in_Lao_PDR_(10679187463).jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "river": {
+    "file": "river.jpg",
+    "alt": "黄河穿过兰州，水面上有船，两岸有楼房，远处有一座拱桥。",
+    "caption": "让“黄河”作主语，怎么说它流经兰州？",
+    "author": "Liuxingy",
+    "url": "https://commons.wikimedia.org/wiki/File:%E5%85%B0%E5%B7%9E%E4%B8%AD%E5%B1%B1%E6%A1%A5%E4%B9%8B%E4%B8%9C%E7%9A%84%E9%BB%84%E6%B2%B3%E4%B8%8E%E5%9F%8E%E5%8C%BA_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "tap": {
+    "file": "tap.jpg",
+    "alt": "水槽上方，一只手把玻璃杯举到水龙头下，水正流进杯子。",
+    "caption": "让“水”作主语，说说它流向哪里。再让“人”作主语，说说他在做什么。",
+    "author": "Shixart1985",
+    "url": "https://commons.wikimedia.org/wiki/File:Person_fills_a_glass_with_water_at_a_kitchen_sink_closeup.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "bottle": {
+    "file": "bottle.jpg",
+    "alt": "两个有保护套的水瓶并排放着，粉红色的矮，绿色的高。",
+    "caption": "选一只水瓶。先说把它装满，再说把它倒空，哪个词要换？",
+    "author": "Amraepowell",
+    "url": "https://commons.wikimedia.org/wiki/File:Glass_Water_Bottle.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "cup": {
+    "file": "cup.jpg",
+    "alt": "白色搪瓷杯的杯口有一圈黑边，右侧有个把手。",
+    "caption": "如果把杯里的牛奶全倒进碗里，怎样突出杯子已经倒空？",
+    "author": "knoe",
+    "url": "https://commons.wikimedia.org/wiki/File:Enamel_mug.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "bowl": {
+    "file": "bowl.jpg",
+    "alt": "一只深绿色宽边碗里盛着橙红色的番茄汤。",
+    "caption": "想象汤从锅里倒进这只碗。要说汤到了哪里，碗前面用哪个介词？",
+    "author": "Stu Spivack",
+    "url": "https://commons.wikimedia.org/wiki/File:Tomato_soup.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "milk": {
+    "file": "milk.jpg",
+    "alt": "木桌上的玻璃杯里装着白色的牛奶。",
+    "caption": "想说“用牛奶装满杯子”，牛奶前面该加哪个介词？",
+    "author": "Santeri Viinamäki",
+    "url": "https://commons.wikimedia.org/wiki/File:Glass_of_milk.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "watering": {
+    "file": "watering.jpg",
+    "alt": "花园里有一把红色浇水壶，一根绿色软管伸进壶口。",
+    "caption": "准备浇花了。要请同伴先把这把壶装满水，英语怎么说？",
+    "author": "Shixart1985",
+    "url": "https://commons.wikimedia.org/wiki/File:Bright_red_watering_can_rests_on_dry_soil_next_to_a_green_hose_in_a_garden_setting.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "rain": {
+    "file": "rain.jpg",
+    "alt": "密集的雨点落到深灰色屋顶上，溅起一片小水花。",
+    "caption": "雨下得像从天上往下倒一样。英语里哪个动词也有这层意思？",
+    "author": "W.carter",
+    "url": "https://commons.wikimedia.org/wiki/File:Hard_rain_on_a_roof.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "sink": {
+    "file": "sink.jpg",
+    "alt": "厨房窗下有两个并排的金属水槽，水龙头旁立着一只玻璃杯。",
+    "caption": "洗杯子前，先把剩水全部倒进水槽。试着用“杯子”作宾语，说说这个动作。",
+    "author": "Angelsharum",
+    "url": "https://commons.wikimedia.org/wiki/File:The_Kitchen_Sink.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "stream": {
+    "file": "stream.jpg",
+    "alt": "树林中的小溪流过石块，水面泛起白色浪花。",
+    "caption": "小溪从树林中流过。用英语描述这条小溪时，怎么说“流过树林”？",
+    "author": "Eleassar",
+    "url": "https://commons.wikimedia.org/wiki/File:Potok_pod_jezerom_1.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "juice": {
+    "file": "juice.jpg",
+    "alt": "橙汁从上方倒进透明玻璃杯，液面上浮着一层细小的气泡。",
+    "caption": "橙汁还在往里倒。要是到了杯沿还不停，接下来会发生什么？",
+    "author": "U.S. Department of Agriculture · Arad（编辑）",
+    "url": "https://commons.wikimedia.org/wiki/File:Orange_juice_1_edit1.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+}

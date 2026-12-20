@@ -1,0 +1,317 @@
+{
+  "title": "水去哪儿了？",
+  "intro": "先找出谁在动，再看水去了哪里、容器里还剩多少。照片只交代场景，改错时只换画线处。听辨可以重听或展开原文。",
+  "fill": [
+    {
+      "id": "a-little", "target": "pair-vessel",
+      "en": "Could you ___ a little water into my glass?", "answer": "pour",
+      "clue": "请同桌给你的玻璃杯里倒一点水。你只想喝一小口。",
+      "hints": {
+        "fill": "用 fill 说往杯里装水，后面先接杯子。看看空位后先出现了什么。",
+        "pours": "动作选对了。Could you 后面要接动词原形。"
+      },
+      "why": "pour 后面先说倒什么，into 后面再说倒到哪里。a little water 只要一点水。"
+    },
+    {
+      "id": "to-the-top", "target": "pair-vessel",
+      "en": "Could you ___ my glass with water?", "answer": "fill",
+      "clue": "体育课后你很渴，请同桌把你的玻璃杯装满水。",
+      "hints": {
+        "pour": "要用 pour 说倒水，可以先说 pour water，再交代水往哪里倒。",
+        "empty": "empty my glass 是把杯子倒空。你想让水位升高还是降低？"
+      },
+      "why": "fill my glass with water 先说要装满的杯子，再用 with 引出水。换成 pour water into my glass，水和杯子的顺序就换了。"
+    },
+    {
+      "id": "dog-bowl",
+      "en": "Leo ___ the dog's bowl before washing it every night.", "answer": "empties",
+      "clue": "每天晚上，利奥先把狗碗里的剩水全倒掉，再洗碗。",
+      "hints": {
+        "fills": "如果往碗里装满水，刚才剩下的水还在不在？",
+        "empty": "动作对了。主语是利奥一个人，每晚都做这件事，词尾的 y 要变一下。"
+      },
+      "why": "empty the bowl 是把碗里的东西倒干净。说利奥每天的习惯，empty 去掉 y 再加 ies，变成 empties。"
+    },
+    {
+      "id": "forest", "target": "pair-path",
+      "en": "This stream ___ through the forest all year round.", "answer": "flows",
+      "clue": "地图上有条小溪，一年四季都有水缓缓流过森林。",
+      "hints": {
+        "fills": "fills 要说明水注满了什么，through the forest 交代小溪经过的地方。",
+        "flow": "This stream 指一条小溪。介绍它常年走的路线，动词还差一个字母。"
+      },
+      "why": "flows through the forest 表示流经森林。小溪作主语，through 引出它穿过的地方。"
+    },
+    {
+      "id": "trip", "target": "pair-accident",
+      "en": "I ___ my juice when I tripped.", "answer": "spilled",
+      "clue": "刚才我端着果汁绊了一下，果汁洒在了地毯上。",
+      "hints": {
+        "poured": "poured my juice 侧重我把果汁倒出来的动作。这里是脚下一绊，果汁洒了出来。",
+        "spill": "when I tripped 说的是已经发生的事。果汁也是那一刻洒的。"
+      },
+      "why": "I spilled my juice. 表示我把果汁洒了。spilled 和 tripped 都用过去式。"
+    },
+    {
+      "id": "soup", "target": "pair-contents",
+      "en": "I ___ some soup into a bowl and left the rest in the pot.", "answer": "poured",
+      "clue": "午饭时我端起锅往碗里倒了一些汤，锅里还留着给家人的份。",
+      "hints": {
+        "filled": "如果先说装汤的碗，可以说 filled a bowl with soup。这里先出现的是 some soup。",
+        "pour": "后半句的 left 说的是午饭时做过的事。前面的动作也要用过去式。"
+      },
+      "why": "poured some soup 说倒出一部分汤。the rest 是剩下的部分，这个动作做完，锅里仍然有汤。"
+    },
+    {
+      "id": "rain-barrels", "target": "pair-amount",
+      "en": "The rain ___ both barrels last night.", "answer": "filled",
+      "clue": "昨晚下雨前，两只接雨水的大桶里一滴水也没有。今早一看，两桶水都到了桶沿。",
+      "hints": {
+        "emptied": "从一滴也没有到水面升到桶沿，水量在增加。",
+        "fills": "注意 last night。这里在说昨晚这场雨带来的变化。"
+      },
+      "why": "雨也能作主语。The rain filled both barrels. 意思是雨水装满了两只桶。"
+    },
+    {
+      "id": "sofa",
+      "en": "Try not to ___ any tea on the sofa.", "answer": "spill",
+      "clue": "朋友端着茶过来坐。你提醒他留点神，别把茶洒在沙发上。",
+      "hints": {
+        "fill": "跟在动词后面的是茶。这里要提醒朋友别让茶跑到杯子外面。",
+        "spilling": "try not to 后面接动词原形，看看哪个选项没有加 ing。"
+      },
+      "why": "spill tea on the sofa 是把茶洒到沙发上。try not to 表示尽量别做某事。"
+    },
+    {
+      "id": "direction",
+      "en": "Which way does the river ___?", "answer": "flow",
+      "clue": "你和伙伴在地图上找河口，想知道这条河往哪个方向流。",
+      "hints": {
+        "flows": "the river 确实是单数，问句里的 does 已经带上了这个变化。",
+        "fill": "fill 可以说河水注满了池塘。空位后没有池塘这样的宾语，问的只是水往哪边走。"
+      },
+      "why": "Which way 问方向。把 The river flows east. 改成问方向的句子，does 提到主语前面，后面用 flow。"
+    },
+    {
+      "id": "move", "target": "pair-amount",
+      "en": "Please ___ the tank before we move it.", "answer": "empty",
+      "clue": "要搬走储水箱了。请同伴先把里面的水全部放掉，减轻重量。",
+      "hints": {
+        "fill": "装满水，箱子会更重。搬之前需要让箱子轻下来。",
+        "emptied": "这是请同伴接下来做一件事，Please 后面用动词原形。"
+      },
+      "why": "empty the tank 表示把箱子里的东西清空。before we move it 说明先放水，再搬箱子。"
+    },
+    {
+      "id": "sauce",
+      "en": "The chef always ___ the sauce over the fish just before serving it.", "answer": "pours",
+      "clue": "厨师每次上菜前都会端起酱汁杯，把酱汁浇在鱼上。",
+      "hints": {
+        "fills": "酱汁要浇在鱼的表面。这里要说的是倾倒的动作。",
+        "pour": "always 提示这是习惯。主语是一个厨师，动词要用第三人称单数。"
+      },
+      "why": "pours the sauce over the fish 是把酱汁从上面浇到鱼身上。换成往碗里倒，常说 pours the sauce into a bowl。"
+    },
+    {
+      "id": "rim", "target": "pair-edge",
+      "en": "Water ___ over the rim every time I add another stone.", "answer": "spills",
+      "clue": "杯子里的水已经到了杯沿。我每放入一颗小石子，就有一些水从杯沿溢出来。",
+      "hints": {
+        "fills": "杯子已经装满。看看 over the rim，想想水越过了哪条边界。",
+        "spill": "water 在这里作不可数名词。讲每次都出现的现象，动词要用第三人称单数。"
+      },
+      "why": "spill over the rim 是从边沿溢出。主语 Water 指水，讲反复出现的现象，spill 要加 s。"
+    },
+    {
+      "id": "thaw",
+      "en": "Water from the melting snow ___ under the bridge yesterday.", "answer": "flowed",
+      "clue": "昨天积雪融化了，雪水沿着河道从桥下流过。",
+      "hints": {
+        "filled": "filled 后面可以接被水注满的地方，under the bridge 说的是水经过的位置。",
+        "flows": "句末的 yesterday 提醒你，看到雪水经过桥下是在昨天。"
+      },
+      "why": "句子的主语是 Water from the melting snow，意思是融雪形成的水。flow 加 ed 变成过去式 flowed。"
+    },
+    {
+      "id": "factory",
+      "en": "This machine ___ each bottle with juice.", "answer": "fills",
+      "clue": "参观果汁厂时，讲解员介绍这台机器的工作。空瓶排队进去，出来时都灌满了果汁。",
+      "hints": {
+        "pours": "用 pours 说机器往瓶里倒果汁时，通常先说 pours juice，再说 into each bottle。",
+        "fill": "虽然有好多瓶子，做动作的却只有一台机器。注意 This machine。"
+      },
+      "why": "fills each bottle with juice 表示把每个瓶子都装满果汁。主语是单数，动词用 fills。"
+    },
+    {
+      "id": "pockets",
+      "en": "We ___ our pockets before we went swimming.", "answer": "emptied",
+      "clue": "下水游泳前，我们把口袋里的硬币、钥匙全掏出来，放进了储物柜。",
+      "hints": {
+        "filled": "东西全拿出来了。想一想，口袋里的东西是变多了，还是一件都没了？",
+        "empty": "went swimming 说已经去游过泳了。掏口袋是更早做过的事。"
+      },
+      "why": "empty 也能说把口袋掏空。过去式把 y 变成 i 再加 ed，拼成 emptied。"
+    }
+  ],
+  "fix": [
+    {
+      "id": "halfway", "photo": "glass", "target": "pair-vessel",
+      "en": "Nora is ___ the glass halfway with water.", "answer": "filling", "wrong": "pouring",
+      "clue": "看图里的空杯。想象诺拉正在往这只杯子里装水，装到一半就停。只改画线处。",
+      "hints": {
+        "pouring": "想用 pouring 说倒水，通常会先接 water。这里动词后面接的是 the glass。",
+        "fill": "动作选对了。诺拉正在做，is 后面需要动词的 ing 形式。"
+      },
+      "why": "fill 后面还可以说明装到多高。fill the glass halfway 是装到一半，fill the glass to the brim 才是装到杯沿。"
+    },
+    {
+      "id": "breakfast", "photo": "milk", "target": "pair-path",
+      "en": "Dad is ___ milk over my cereal.", "answer": "pouring", "wrong": "filling",
+      "clue": "吃早饭时，爸爸正端起一杯牛奶往我的麦片上浇。留心谁在做动作。",
+      "hints": {
+        "filling": "牛奶是被倒出来的液体。用 filling 时，后面可以先说用来装牛奶的碗。",
+        "pours": "Dad 是一个人，但句子里已经有 is，要说正在做什么。"
+      },
+      "why": "Dad is pouring milk 说爸爸正在倒牛奶。over my cereal 补充说明牛奶浇到了麦片上。"
+    },
+    {
+      "id": "banks", "photo": "river", "target": "pair-edge",
+      "en": "The river is ___ steadily between its banks.", "answer": "flowing", "wrong": "spilling",
+      "clue": "你在桥上看见河水平稳地沿河道流动，水面一直低于两岸。",
+      "hints": {
+        "spilling": "河水溢出河岸可以说 spilling over its banks。题里河水一直在两岸之间。",
+        "flows": "要保留 is 来描述眼前的情景，动词应换成什么形式？"
+      },
+      "why": "is flowing steadily 表示正在平稳地流动。bank 在这里指河岸，between its banks 是在两岸之间。"
+    },
+    {
+      "id": "wash-up", "photo": "sink", "target": "pair-contents",
+      "en": "I'm ___ the pot into the sink.", "answer": "emptying", "wrong": "filling",
+      "clue": "洗锅前，我正在把锅里的凉水全部倒进水槽。倒完后锅里一滴水都不留。",
+      "hints": {
+        "filling": "filling the pot 说往锅里装东西。这里是让水离开锅。",
+        "empties": "I'm 是 I am 的缩写。用进行时说自己正在做的动作，am 后面要接什么形式？"
+      },
+      "why": "empty the pot into the sink 指把锅里的东西全倒进水槽。empty 加 ing 时保留 y，拼成 emptying。"
+    },
+    {
+      "id": "knock", "photo": "cup", "target": "pair-accident",
+      "en": "The dog ___ my tea when it knocked the cup over.", "answer": "spilled", "wrong": "poured",
+      "clue": "小狗刚才一甩尾巴碰翻了茶杯，茶洒了一桌子。",
+      "hints": {
+        "poured": "小狗碰翻杯子，茶跑到了桌上。哪个动词能突出茶洒出来了？",
+        "spills": "knocked 提示你杯子先前就翻了。茶是那时洒的。"
+      },
+      "why": "knocked the cup over 交代杯子是怎么倒的。spilled my tea 说明结果，杯里的茶洒了。"
+    },
+    {
+      "id": "garden", "photo": "watering", "target": "pair-amount",
+      "en": "Can you ___ the watering can to the line?", "answer": "fill", "wrong": "empty",
+      "clue": "浇花前，伙伴把软管伸进红色浇水壶。壶里还没有水，请伙伴加水到标线。",
+      "hints": {
+        "empty": "现在壶里已经没有水了。想想浇花前水位应该往哪边变。",
+        "filled": "这是请别人帮忙。Can you 后接动词原形。"
+      },
+      "why": "fill the watering can to the line 表示往浇水壶里加水到标线。前一个 Can 用来提问，后一个 can 是壶。"
+    },
+    {
+      "id": "mess", "photo": "spill",
+      "en": "Watch out! The almond milk is ___ onto the table.", "answer": "spilling", "wrong": "filling",
+      "clue": "玻璃杯倒了，杏仁奶正往蓝色桌面上洒。赶紧提醒同伴！",
+      "hints": {
+        "filling": "奶正在往杯子外面跑。看看 onto the table，奶到了哪里？",
+        "spill": "句中有 is。现在事情还在发生，需要 ing 形式。"
+      },
+      "why": "The almond milk is spilling. 表示杏仁奶正在洒出来。onto the table 交代它洒到了桌上。"
+    },
+    {
+      "id": "delivery", "photo": "bucket", "target": "pair-contents",
+      "en": "The man ___ both buckets into the tank when he got home.", "answer": "emptied", "wrong": "filled",
+      "clue": "看挑水人肩上的两只桶。接着讲他昨天回到家时，把两桶水全部倒进了储水箱。",
+      "hints": {
+        "filled": "filled both buckets 表示把两只桶装满。现在是要把水从桶里倒出去。",
+        "empty": "got home 说他那时回到了家。倒水也是昨天发生的事。"
+      },
+      "why": "emptied both buckets 表示两只桶都倒空了。into the tank 说明水进了储水箱。储水箱有多大？只凭这句话还不知道它满了没有。"
+    }
+  ],
+  "listen": [
+    {
+      "id": "downstream", "photo": "stream", "target": "pair-path",
+      "sentence": "The stream flows past our school and into the lake.",
+      "clue": "沿着小溪走，先经过哪里，最后到哪里？",
+      "answer": "小溪流过我们学校旁边，汇入湖里。",
+      "hints": {
+        "小溪从湖里流出来，经过我们学校旁边。": "听湖前面的词。into the lake 和 out of the lake 说的是相反的方向。",
+        "小溪流过我们学校旁边，汇入大海。": "经过学校听对了。再听最后一个词，lake 指什么地方？"
+      },
+      "why": "past our school 说流过学校旁边，into the lake 说流进湖里。一个 flows 就能带出这两段路线。"
+    },
+    {
+      "id": "guest", "photo": "jug", "target": "pair-accident",
+      "sentence": "Could you pour me some water?",
+      "clue": "这是客人在向主人提请求。听听动作是谁做的，水是给谁的。",
+      "answer": "你能给我倒点水吗？",
+      "hints": {
+        "我给你倒点水好吗？": "听听开头的 Could you。说话人希望谁动手？",
+        "你把水洒在我身上了吗？": "这里说的是 pour me some water。要说水洒在我身上，会听到 on me。"
+      },
+      "why": "Could you 请对方帮忙，pour me some water 就是 pour some water for me。me 指喝水的人。"
+    },
+    {
+      "id": "hike", "photo": "bottle", "target": "pair-amount",
+      "sentence": "We filled both bottles before the hike.",
+      "clue": "听听出发前，大家怎么处理那两个水瓶。",
+      "answer": "远足前，我们把两个瓶子都装满了。",
+      "hints": {
+        "远足前，我们把两个瓶子都倒空了。": "听到的是 filled 还是 emptied？想象一下出发时背包的分量。",
+        "远足前，我们只装满了一个瓶子。": "留意 bottles 前面的 both，这个词把两个瓶子都算了进去。"
+      },
+      "why": "filled 说装满了，both bottles 指两个瓶子，before the hike 是远足前。"
+    },
+    {
+      "id": "sleeve", "photo": "juice", "target": "pair-accident",
+      "sentence": "I nearly spilled orange juice on my sleeve.",
+      "clue": "仔细听动词前的小词，袖子到底沾上果汁了吗？",
+      "answer": "我差点把橙汁洒在袖子上。",
+      "hints": {
+        "我把橙汁洒在袖子上了。": "再听 spilled 前的 nearly。它说离真的洒出来只差一点。",
+        "我差点把橙汁洒在鞋子上。": "差点听对了。sleeve 是衣服上套住胳膊的部分。"
+      },
+      "why": "nearly spilled 是差点洒出来，最后避开了。on my sleeve 说明橙汁险些洒到哪里。"
+    },
+    {
+      "id": "tap", "photo": "tap",
+      "sentence": "Is water still flowing from the tap?",
+      "clue": "这句话在问水龙头的什么情况？",
+      "answer": "水还在从水龙头里流出来吗？",
+      "hints": {
+        "水刚刚开始从水龙头里流出来吗？": "still 表示事情还在继续。刚刚开始可以用 just started 来说。",
+        "水龙头流出来的水还热吗？": "句中有表示温度的 hot 吗？再听 still 后面的动作。"
+      },
+      "why": "from the tap 交代水的来处。still 和 flowing 连用，问的是水现在还在流吗。"
+    },
+    {
+      "id": "soup-bowl", "photo": "bowl", "target": "pair-contents",
+      "sentence": "Please empty the bowl into the pot.",
+      "clue": "听完指令，碗和锅里哪一个会被倒空？",
+      "answer": "请把碗里的东西全倒进锅里。",
+      "hints": {
+        "请把锅里的东西全倒进碗里。": "empty 后先说要倒空的容器。紧接着听到的是 the bowl 还是 the pot？",
+        "请把碗里的东西全倒进水槽里。": "碗听对了。听听最后的 pot，水槽的英文是 sink。"
+      },
+      "why": "empty the bowl 表示把碗倒空。into the pot 指明了去处，原来在碗里的汤现在到了锅里。"
+    },
+    {
+      "id": "storm", "photo": "rain",
+      "sentence": "It was pouring when we left school.",
+      "clue": "听听离开学校的那一刻，外面是什么天气。",
+      "answer": "我们离开学校时，外面正下着倾盆大雨。",
+      "hints": {
+        "我们离开学校时，外面正飘着小雨。": "天气听对了。想象一下水从大盆里倒下来的样子，雨势有多大？",
+        "我们离开学校时，大雨已经停了。": "was pouring 描述的是当时还在发生的情景。"
+      },
+      "why": "说天气时，It was pouring. 表示那时大雨如注。when we left school 交代的是哪个时刻。"
+    }
+  ]
+}

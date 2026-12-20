@@ -1,0 +1,36 @@
+{
+  "intro": "看同一个容器，试着发出三条指令。先往里倒，再把它装满，最后把里面的液体全部倒出去。",
+  "hints": {
+    "pour": {
+      "first": "这句先说倒的是什么。把液体放在 Pour 后面。",
+      "prep": "指明液体倒到哪里去，用 into 引出容器。"
+    },
+    "fill": {
+      "first": "要装满什么？把接住液体的容器放在 Fill 后面。",
+      "prep": "拿什么来装满它？用 with 引出液体。"
+    },
+    "empty": {
+      "first": "想想哪个容器最后会变空。把它放在 Empty 后面。",
+      "prep": "要说里面的液体去了哪里，用 into 引出它的去处。"
+    }
+  },
+  "scenes": [
+    {
+      "id": "glass", "label": "玻璃杯", "caption": "玻璃杯里还没有水。试试它能装多少水，试完把水倒进水槽。",
+      "liquid": "water", "liquid_zh": "水", "dest": "sink", "dest_zh": "水槽"
+    },
+    {
+      "id": "bottle", "label": "瓶子", "caption": "一高一矮两只瓶子，你选哪只？野餐时用它量果汁，再倒进大壶和大家分享。",
+      "liquid": "juice", "liquid_zh": "果汁", "dest": "jug", "dest_zh": "大壶"
+    },
+    {
+      "id": "cup", "label": "杯子", "caption": "早餐时用这只带把的杯子量一杯牛奶，倒进盛麦片的碗里。",
+      "liquid": "milk", "liquid_zh": "牛奶", "dest": "bowl", "dest_zh": "碗"
+    },
+    {
+      "id": "bucket", "label": "水桶", "caption": "想象你也有一个水桶和一把更大的浇水壶。量一桶水，倒进壶里去浇花。",
+      "liquid": "water", "liquid_zh": "水", "dest": "watering can", "dest_zh": "浇水壶"
+    }
+  ],
+  "tip": "这几句里，动词后紧跟的名词或名词短语是宾语。pour 后说液体，fill 和 empty 后说容器。用 with 说明装的是什么，用 into 指出往哪里倒。"
+}

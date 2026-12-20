@@ -181,6 +181,8 @@ in、on、at 时空指南（`/english-prepositions/`）由 `grammar/prepositions
 
 look、see、watch 都是「看」（`/english-looking/`）由 `grammar/looking.py` 加载[课程和照片清单](../content_sources/README.md#英语动词辨析)，`looking_growth.py` 和 `looking_quiz.py` 校验课文活动与三组练习。模板提供可直接阅读的图文和答案，脚本负责按原图坐标找动物、切换目光、对照生长阶段、点读和订正。全部题与错题的状态分别保存在当前页面，回看用锚点原地展开相应词卡或对照，返回后恢复题目焦点。无写入接口，不保存学习记录。保留原有入口与锚点，新增 `#find`、`#growth`，从用法提醒可到时空指南的 `#pair-tree`。
 
+英语倒水（`/english-pour/`）由 `grammar/pouring.py` 读取[课程与实景](../content_sources/README.md#英语倒水)，校验量杯指令、杯中水量和溢出量。`pour_patterns.py` 从四个场景生成倾倒、装满和倒空的指令，`pour_quiz.py` 校验词形和照片。页面只接受 GET 和 HEAD，量杯状态、句型作答与练习进度只保留在当前页面。
+
 英语开关（`/english-open/`）由 `grammar/opening.py` 读取[课程与实景](../content_sources/README.md#英语开关)，核对房门和电器的状态变化，生成指令、过去式复述和动作结果。`open_order.py` 生成名词和代词的合法语序，`open_quiz.py` 负责词形、照片与练习校验。页面只接受 GET 和 HEAD，听指令、排词和练习进度只保留在当前页面。
 
 英语买卖（`/english-buy/`）由 `grammar/buying.py` 读取[课程与实景](../content_sources/README.md#英语买卖)，用同一笔交易生成买方、卖方和商品作主语的五句英文。`buy_receipt.py` 计算小票的应付金额和找零，`buy_quiz.py` 校验词形和照片。页面只接受 GET 和 HEAD，小摊、小票和练习进度只保留在当前页面。
@@ -207,7 +209,7 @@ look、see、watch 都是「看」（`/english-looking/`）由 `grammar/looking.
 
 穿戴动词（`/english-wear/`）由 `grammar/wear.py` 读取[课程与实景](../content_sources/README.md#英语穿戴动词)，按同一件配饰生成三个时刻的例句。`wear_order.py` 生成两种名词语序和一种代词语序，`wear_quiz.py` 校验选项与回看目标。共用的 `VerbTopic` 用 `put-on` 等 ID 关联词卡和锚点，用 `put on` 等实际词形匹配例句、显示和点读。页面只接受 GET 和 HEAD，作答和订正不写入学习记录。
 
-借还动词（`/english-borrow/`）由 `grammar/borrow.py` 读取[课程和实景照片](../content_sources/README.md#英语借还动词)，从同一笔借用得到两种问法和两句回述。`borrow_time.py` 生成一周内的可选归还日，`borrow_quiz.py` 校验题目的动词与回看目标。与说、拿、开关、买卖、赶车、厨房、指路、整理和清洁、从种下到收获、比赛胜负、做和创造、学与教、寻找、五感、穿戴共用词卡、点读和练习。作答、订正与重练只留在当前页面。返回题目的控件用 `data-sp-return` 标记，`sp-return` 是单词的配色类。
+借还动词（`/english-borrow/`）由 `grammar/borrow.py` 读取[课程和实景照片](../content_sources/README.md#英语借还动词)，从同一笔借用得到两种问法和两句回述。`borrow_time.py` 生成一周内的可选归还日，`borrow_quiz.py` 校验题目的动词与回看目标。与说、拿、倒水、开关、买卖、赶车、厨房、指路、整理和清洁、从种下到收获、比赛胜负、做和创造、学与教、寻找、五感、穿戴共用词卡、点读和练习。作答、订正与重练只留在当前页面。返回题目的控件用 `data-sp-return` 标记，`sp-return` 是单词的配色类。
 
 bring、take、carry、fetch 都是「拿」吗？（`/english-bring/`）由 `grammar/bring.py` 读取[课程与实景清单](../content_sources/README.md#英语拿取动词)，`bring_route.py` 准备去取和拿着走的任务，`bring_quiz.py` 限制易重叠的选项。与说话动词专题共用词卡、例句与题目校验、点读和错题练习。两页都可无脚本阅读，练习状态只保留在当前页面。
 

@@ -1,0 +1,48 @@
+[data-pattern-scene] { gap: .3em; }
+[data-pattern-panel] {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); align-items: start;
+  gap: clamp(.85rem, 2.3cqi, 1.75rem); scroll-margin-top: 1rem;
+}
+/* 首次从分组链接打开时，切换容器的按钮和操作提示一起留在视口里。 */
+[data-pattern-controls]:not([hidden]) ~ [data-pattern-panel] { scroll-margin-top: 13em; }
+[data-pattern-panel]:not([hidden]) + [data-pattern-panel] { margin-top: 1.2rem; }
+[data-pattern-panel] figure { margin: 0; }
+[data-pattern-panel] .sp-photo img {
+  aspect-ratio: auto 4 / 5; max-height: 20rem; object-fit: contain; background: var(--soft);
+}
+[data-pattern-panel] figcaption { margin-top: .5rem; font-size: .92em; }
+[data-pattern-panel] .sp-credit { font-size: inherit; margin: 0; }
+.pattern-progress { margin: .8rem 0 0; align-items: center; justify-content: space-between; font-size: .93em; }
+.pattern-progress b { font-size: 1.1em; color: var(--green-dark); }
+[data-pattern-question] + [data-pattern-question] {
+  margin-top: .8rem; padding-top: .8rem; border-top: 1px solid var(--line);
+}
+[data-pattern-question] h3 { margin: 0; font-size: 1em; }
+.pattern-line { margin: .38rem 0 .6rem; font-weight: 700; font-size: 1.15em; }
+.pattern-line span { color: var(--sp-color); display: inline-block; }
+.pattern-line span:empty {
+  min-width: 4em; border-bottom: 2px dashed var(--sp-tint-line);
+}
+.pattern-line [data-prep-slot]:empty { min-width: 2.3em; }
+.pattern-line [data-wrong] { text-decoration: line-through; text-decoration-color: var(--orange); }
+.pattern-options { display: flex; gap: .45rem 1.2em; flex-wrap: wrap; }
+.pattern-options .sp-switch { margin: 0; }
+.pattern-options .sp-switch button { font-size: 1em; padding-inline: .62em; }
+[data-pattern-feedback] { margin: .45rem 0 0; color: var(--muted); font-size: .94em; }
+[data-pattern-feedback]:empty { margin: 0; }
+[data-pattern-feedback][data-wrong] { color: var(--ink); border-inline-start: .2rem solid var(--orange); padding-left: .6rem; }
+[data-pattern-answer] .sp-sentence [lang="en"] { font-size: 1.15em; }
+html[data-reading-theme="dark"] [data-pattern-question] { --sp-soft: var(--soft); }
+html[data-reading-theme="dark"] .pattern-line span { color: var(--ink); }
+html[data-reading-theme="dark"] #patterns button[aria-pressed="true"] { color: #fff; }
+html[data-reading-theme="dark"] [data-pattern-reset] { color: var(--ink); }
+@container (max-width: 54em) {
+  [data-pattern-panel] { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .pattern-options { column-gap: .85em; }
+  .pattern-options .sp-switch button { padding-inline: .45em; }
+}
+@media print {
+  #patterns [data-pattern-panel][hidden] { display: grid; }
+  #patterns [data-pattern-answer][hidden] { display: block; }
+  #patterns :is([data-pattern-game], [data-pattern-controls]) { display: none; }
+}

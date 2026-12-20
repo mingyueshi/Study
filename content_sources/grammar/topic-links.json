@@ -26,6 +26,11 @@
       "sample": "look at · see · watch · read"
     },
     {
+      "route": "english-pour",
+      "focus": "倒水和装满",
+      "sample": "pour water · fill a glass · spill some water"
+    },
+    {
       "route": "english-open",
       "focus": "开关和上锁",
       "sample": "open the door · lock it · turn off the light"
@@ -169,7 +174,8 @@
         "english-cook",
         "english-catch",
         "english-buy",
-        "english-open"
+        "english-open",
+        "english-pour"
       ],
       "reference": "词性、主谓结构和四种句子用途"
     },

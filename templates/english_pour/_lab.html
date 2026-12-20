@@ -1,0 +1,62 @@
+<section class="sp-section" id="lab" data-sp-unit aria-labelledby="lab-title">
+  <h2 id="lab-title">壶里少了多少，杯里就多了多少吗？</h2>
+  <p class="sp-intro">{{ lab.intro }}</p>
+  <div class="sp-switch lab-modes" role="group" aria-label="选择倒水任务" hidden>
+    <button type="button" data-mode="free" aria-pressed="true">自由倒水</button>
+    <b>听指令</b>
+    {% for task in lab.tasks %}
+    <button type="button" data-mode="{{ task.id }}" aria-pressed="false">{{ task.title }}<span hidden> ✓</span></button>
+    {% endfor %}
+    <button type="button" data-lab-reset>全部重置</button>
+  </div>
+  <div class="lab-layout">
+    <figure data-jug="{{ lab.jug }}" data-glass="{{ lab.glass }}">
+      {% include 'english_pour/_scene.html' %}
+      <figcaption aria-live="polite" aria-atomic="true">
+        <span>壶里 <b data-ml="jug">{{ lab.jug }}</b> mL</span>
+        <span>杯里 <b data-ml="glass">0</b> mL</span>
+        <span>托盘接到 <b data-ml="tray">0</b> mL</span>
+        <span>倒进水槽 <b data-ml="sink">0</b> mL</span>
+      </figcaption>
+    </figure>
+    <div>
+      <div class="lab-controls" hidden>
+        <div class="lab-guide">
+          <p data-lab-hint>{{ lab.hint }}</p>
+          <div data-lab-task hidden>
+            <div class="sp-switch">
+              <b data-lab-progress></b>
+              <button type="button" data-lab-listen data-sp-say="">{% include 'english_speaking/_speaker.html' %}再听一遍</button>
+              <button type="button" data-lab-next hidden>听下一句 →</button>
+            </div>
+            <details data-lab-script><summary>看英文指令</summary><b lang="en"></b></details>
+          </div>
+        </div>
+        <div class="sp-switch lab-actions" role="group" aria-label="选择水量或倒空杯子">
+          <button type="button" data-pour="100">倒 100 mL</button>
+          <button type="button" data-pour="200">倒 200 mL</button>
+          <button type="button" data-pour="empty">倒空杯子</button>
+        </div>
+        <p role="status" data-lab-feedback></p>
+      </div>
+      <div class="lab-review sp-pour" data-lab-samples>
+        <h3>先听听，100 和 200 毫升怎么说？</h3>
+        {% for example in lab.samples %}
+        {% include 'english_speaking/_sentence.html' with example=example %}
+        {% endfor %}
+      </div>
+      <div class="lab-review" data-lab-review>
+        <h3>刚才做了什么？结果怎样？</h3>
+        {% for id, line in lab.reports.items %}
+        <div data-report="{{ id }}" class="sp-{{ line.family }}">
+          {% include 'english_speaking/_sentence.html' with example=line %}
+          <p class="sp-tip">{{ line.tip }}</p>
+        </div>
+        {% endfor %}
+      </div>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+  </div>
+  <noscript><p class="sp-takeaway">连续倒两次，每次 200 毫升。第一次杯里有 200 毫升，第二次只有 100 毫升能留在杯里，多出的 100 毫升溢进了托盘。</p></noscript>
+  {{ lab.tasks|json_script:"lab-tasks" }}
+</section>

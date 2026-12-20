@@ -1,0 +1,39 @@
+<svg class="lab-scene" viewBox="0 0 620 318" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lab-water" x2="0" y2="1">
+      <stop stop-color="#78e0ef"/><stop offset="1" stop-color="#329dd6"/>
+    </linearGradient>
+    <pattern id="lab-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke="#73bcc0" opacity=".24" fill="none"/>
+    </pattern>
+    <path id="lab-jug" d="M82 32H289L252 70V248Q252 262 238 262H96Q82 262 82 248Z"/>
+    <path id="lab-glass" d="M371 118H515V250Q515 262 503 262H383Q371 262 371 250Z"/>
+    <clipPath id="lab-left"><use href="#lab-jug"/></clipPath>
+    <clipPath id="lab-right"><use href="#lab-glass"/></clipPath>
+  </defs>
+  <path fill="#e6f6f4" d="M0 0H620V318H0Z"/>
+  <path fill="url(#lab-grid)" d="M0 0H620V266H0Z"/>
+  <path fill="#cfebe5" d="M0 266H620V318H0Z"/>
+  <g stroke="#24556a" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M82 66H49Q22 66 22 90V145Q22 172 48 180L82 191V168L54 159Q43 155 43 142V99Q43 87 55 87H82Z" fill="#fff"/>
+    <use href="#lab-jug" fill="#fcfeff"/>
+    <use href="#lab-glass" fill="#fcfeff"/>
+    <path d="M323 265H564L558 288Q556 294 549 294H338Q331 294 329 288Z" fill="#f6c678" stroke="#85532d"/>
+  </g>
+  <g fill="url(#lab-water)">
+    <g clip-path="url(#lab-left)"><rect data-level="jug" x="82" y="70" width="171" height="192"/></g>
+    <g clip-path="url(#lab-right)"><rect data-level="glass" x="371" y="118" width="145" height="144" style="transform:scaleY(0)"/></g>
+    <rect data-level="tray" x="332" y="268" width="223" height="22" rx="5" style="transform:scaleY(0)"/>
+  </g>
+  <g stroke="#24556a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#lab-jug"/><use href="#lab-glass"/>
+    <path d="M104 55V224M391 137V232" stroke="#fff" stroke-width="10" opacity=".56"/>
+    <path d="M252 70H223M252 102H235M252 134H223M252 166H235M252 198H223M252 230H235M515 166H488M515 214H488" stroke-width="3"/>
+    <path class="lab-arrow" d="M305 33Q362 14 402 90M382 82L403 91 403 68" stroke="#16728b" stroke-dasharray="7 8"/>
+    <path class="lab-over" d="M494 120Q543 104 543 152V226M530 216L543 232 556 216" stroke="#0a78ac"/>
+  </g>
+  <g fill="#153e51" font-size="22" font-weight="650" text-anchor="end">
+    <text x="212" y="77">600</text><text x="212" y="141">400</text><text x="212" y="205">200</text>
+    <text x="501" y="106">300 mL</text><text x="478" y="174">200</text><text x="478" y="222">100</text>
+  </g>
+</svg>

@@ -1,0 +1,193 @@
+{
+  "cards": [
+    {
+      "id": "pour", "photo": "jug", "label": "倒的是什么？",
+      "overview": {"ipa": "pɔːr", "meaning": "倒，倾倒", "usage": "先说倒什么，再用 into 说倒进哪里"},
+      "rule": "倒的是水，就先说 pour water。再接上 into the glass，水的去向就清楚了。",
+      "note": "只倒了一点也能说 pour。换成 pour me some water，me 表示给谁倒水。大雨倾盆时也可以说 It's pouring!",
+      "examples": [
+        {"before": "Please ", "word": "pour", "after": " a little water into my cup.", "zh": "请往我的杯子里倒一点水。"},
+        {"before": "Dad ", "word": "pours", "after": " milk over his cereal.", "zh": "爸爸把牛奶浇在麦片上。"},
+        {"before": "I ", "word": "poured", "after": " her a cup of tea.", "zh": "我给她倒了杯茶。"},
+        {"before": "It's ", "word": "pouring", "after": " outside!", "zh": "外面正下着倾盆大雨！"}
+      ],
+      "wrong": {"bad": "Pour some water the glass.", "good": "Pour some water into the glass."}
+    },
+    {
+      "id": "fill", "photo": "tap", "label": "装的是哪个容器？",
+      "overview": {"ipa": "fɪl", "meaning": "装满，注入", "usage": "先说容器，用 with 说装什么，用 to 指出高度"},
+      "rule": "想让人给杯子装满水，先说 fill the glass，再接 with water。也可以指着刻度说装到哪里。",
+      "note": "不说高度时，fill the bottle 通常指把瓶子装满。加上 halfway 就只装到一半。filled 末尾读 /d/，不用多读一个音节。",
+      "examples": [
+        {"before": "Please ", "word": "fill", "after": " the glass with water.", "zh": "请把玻璃杯装满水。"},
+        {"before": "Leo ", "word": "fills", "after": " his bottle before practice.", "zh": "利奥训练前会装满自己的水瓶。"},
+        {"before": "I ", "word": "filled", "after": " the bowl halfway with milk.", "zh": "我往碗里倒了半碗牛奶。"},
+        {"before": "The bucket is ", "word": "filling", "after": " up with rainwater.", "zh": "桶里接的雨水越来越多了。"}
+      ],
+      "wrong": {"bad": "Please fill my bottle water.", "good": "Please fill my bottle with water."}
+    },
+    {
+      "id": "spill", "photo": "spill", "label": "什么洒出来了？",
+      "overview": {"ipa": "spɪl", "meaning": "洒出，溢出", "usage": "可以说谁洒了水，也可以说水从哪里溢出"},
+      "rule": "碰翻杯子，说 I spilled some water。水从杯沿溢出来，让水作主语，说 Water spilled over the rim.",
+      "note": "spill 常见于意外。要强调是不小心洒的，可以加 by accident。过去式常用 spilled，英式英语也用 spilt。",
+      "examples": [
+        {"before": "Careful! Don't ", "word": "spill", "after": " your drink.", "zh": "小心，别把饮料洒了。"},
+        {"before": "Water ", "word": "spills", "after": " over the edge of the tub.", "zh": "水从浴缸边缘溢出来。"},
+        {"before": "I ", "word": "spilled", "after": " some juice on my shirt.", "zh": "我把一些果汁洒在了衬衫上。"},
+        {"before": "Look! Milk is ", "word": "spilling", "after": " onto the table.", "zh": "快看！牛奶正洒到桌上。"}
+      ],
+      "wrong": {"bad": "I spilled some juice my shirt.", "good": "I spilled some juice on my shirt."}
+    },
+    {
+      "id": "empty", "photo": "bucket", "label": "哪个容器空了？",
+      "overview": {"ipa": "ˈemp.ti", "meaning": "倒空，清空", "usage": "接要清空的容器，可用 into 说明去向"},
+      "rule": "说 empty the bucket，听的人知道要把桶倒空。想说明水往哪里去，再加上 into the sink。",
+      "note": "empty 变成 empties 和 emptied 时，先把 y 换成 i。加 -ing 时保留 y，写成 emptying。说杯子是空的，用 The glass is empty.",
+      "examples": [
+        {"before": "Can you ", "word": "empty", "after": " the bucket?", "zh": "你能把桶倒空吗？"},
+        {"before": "Sam ", "word": "empties", "after": " the trash can every day.", "zh": "萨姆每天都清空垃圾桶。"},
+        {"before": "I ", "word": "emptied", "after": " the glass into the sink.", "zh": "我把杯子里的水全倒进了水槽。"},
+        {"before": "Mia is ", "word": "emptying", "after": " her pockets.", "zh": "米娅正把口袋里的东西全掏出来。"}
+      ],
+      "wrong": {"bad": "He emptys the bucket.", "good": "He empties the bucket."}
+    },
+    {
+      "id": "flow", "photo": "river", "label": "水往哪里流？",
+      "overview": {"ipa": "floʊ", "meaning": "流，流动", "usage": "让水或河流作主语，用 from、through、into 讲路线"},
+      "rule": "从哪里流出来用 from，流经哪里用 through，流进哪里用 into。沿着水流的方向读一遍。",
+      "note": "说河水流动时，flow 通常不直接接宾语。The river flows. 讲河流，The rivers flow. 讲多条河。交通畅通、想法涌来也能用 flow。",
+      "examples": [
+        {"before": "These rivers ", "word": "flow", "after": " into the sea.", "zh": "这些河流入大海。"},
+        {"before": "The Yellow River ", "word": "flows", "after": " through Lanzhou.", "zh": "黄河流经兰州。"},
+        {"before": "Water ", "word": "flowed", "after": " from the tap.", "zh": "水从水龙头里流了出来。"},
+        {"before": "Traffic is ", "word": "flowing", "after": " smoothly again.", "zh": "车流又恢复畅通了。"}
+      ],
+      "wrong": {"bad": "This river flows the sea.", "good": "This river flows into the sea."}
+    }
+  ],
+  "lab": {
+    "intro": "杯子最多装 300 毫升。先倒 200 毫升，猜猜再倒 200 毫升会怎样。选听指令任务时，水壶和杯子会回到起点。",
+    "hint": "点一个动作，看看水位怎么变，再点英文听一听。想重新装满水壶，可以点“自由倒水”。",
+    "reports": {
+      "100": {"before": "I ", "word": "poured", "after": " out 100 milliliters of water.", "zh": "我从壶里倒出了 100 毫升水。", "tip": "pour out 说的是从壶里倒出的量。"},
+      "200": {"before": "I ", "word": "poured", "after": " out 200 milliliters of water.", "zh": "我从壶里倒出了 200 毫升水。", "tip": "从壶里倒出了多少？杯子里又多了多少？"},
+      "empty": {"before": "I ", "word": "emptied", "after": " the glass into the sink.", "zh": "我把杯里的水全倒进了水槽。", "tip": "empty 后面跟原来盛水的容器。"},
+      "partial": {"before": "Water ", "word": "flowed", "after": " into the glass.", "zh": "水流进了杯子。", "tip": "水流进了杯子，离杯沿还有一段距离。还差多少毫升才满？"},
+      "brim": {"before": "I ", "word": "filled", "after": " the glass to the brim.", "zh": "我把水装到了杯沿。", "tip": "刚好到杯沿，这一次没有水洒出。如果再倒一点，会发生什么？"},
+      "over": {"before": "Water ", "word": "spilled", "after": " over the rim.", "zh": "水从杯沿溢了出来。", "tip": "杯子已经装满，多出来的水全进了托盘。看看这次壶里少了多少，杯里又多了多少。"},
+      "sink": {"before": "Water ", "word": "flowed", "after": " down the drain.", "zh": "水顺着下水口流走了。", "tip": "杯子空了。倒进水槽的水和溢进托盘的水要分开算。"}
+    },
+    "tasks": [
+      {"id": "little", "title": "量一量", "steps": ["100", "empty"], "done": "取出 100 毫升，又全部倒掉。倒过水，杯子也可以是空的。"},
+      {"id": "full", "title": "刚刚好", "steps": ["200", "fill"], "done": "两次倒水，第二次才刚好装满。to the brim 指一直装到杯沿。"},
+      {"id": "over", "title": "看杯沿", "steps": ["100", "200", "100"], "done": "一共倒出 400 毫升。杯里装了 300 毫升，最后的 100 毫升全溢进了托盘。"}
+    ]
+  },
+  "pairs": [
+    {
+      "id": "vessel", "label": "水和杯子", "title": "都在倒水，哪个动词后面先出现杯子？",
+      "a": {"id": "pour", "photo": "jug", "en": "pour water into a cup", "zh": "往杯子里倒水", "sentence": {"before": "Please ", "word": "pour", "after": " some water into this cup.", "zh": "请往这个杯子里倒些水。"}},
+      "b": {"id": "fill", "photo": "jug", "en": "fill a cup with water", "zh": "把杯子装满水", "sentence": {"before": "Please ", "word": "fill", "after": " this cup with water.", "zh": "请把这个杯子装满水。"}},
+      "tip": "第一句倒一点就可以停。第二句要看杯里的水位。用手遮住动词后面的词，想一想，听到 pour 会先问“倒什么”，听到 fill 会先问“装满什么”。"
+    },
+    {
+      "id": "accident", "label": "倒进和洒出", "title": "果汁进了杯子，还是洒到了桌上？",
+      "a": {"id": "pour", "photo": "juice", "en": "poured some juice", "zh": "倒了些果汁", "sentence": {"before": "I ", "word": "poured", "after": " some juice into my glass.", "zh": "我往杯里倒了些果汁。"}},
+      "b": {"id": "spill", "photo": "spill", "en": "spilled my drink", "zh": "把饮料洒了", "sentence": {"before": "I bumped the table and ", "word": "spilled", "after": " my drink.", "zh": "我撞到了桌子，把饮料洒了。"}},
+      "tip": "想象你正在给朋友倒果汁，手一抖，几滴洒在桌上。一次倒饮料的经历就能同时用到 pour 和 spill。"
+    },
+    {
+      "id": "amount", "label": "装进和倒空", "title": "浇花前后，壶里各有多少水？",
+      "a": {"id": "fill", "photo": "watering", "en": "fill the watering can halfway", "zh": "给浇水壶装半壶水", "sentence": {"before": "First, ", "word": "fill", "after": " the watering can halfway.", "zh": "先给浇水壶装半壶水。"}},
+      "b": {"id": "empty", "photo": "watering", "en": "empty the watering can", "zh": "倒空浇水壶", "sentence": {"before": "After watering the plants, ", "word": "empty", "after": " the watering can.", "zh": "浇完花后，把壶里剩的水全倒掉。"}},
+      "tip": "第一步到一半就停，halfway 指明了水位。最后一步要把剩下的水全部倒掉，壶里才空。"
+    },
+    {
+      "id": "path", "label": "人倒和水流", "title": "不说谁在操作，只讲水怎么流，谁来做主语？",
+      "a": {"id": "pour", "photo": "bottle", "en": "poured water from a bottle", "zh": "从瓶子里倒出水", "sentence": {"before": "I ", "word": "poured", "after": " water from a bottle into a glass.", "zh": "我把水从瓶里倒进玻璃杯里。"}},
+      "b": {"id": "flow", "photo": "tap", "en": "flowed from the tap", "zh": "从水龙头流出来", "sentence": {"before": "Water ", "word": "flowed", "after": " from the tap into a glass.", "zh": "水从水龙头流进玻璃杯里。"}},
+      "tip": "I poured 先交代谁在倒，Water flowed 让我们跟着水看路线。水势很猛时，水也能和 pour 搭配，例如 Water poured in. 表示水涌了进来。"
+    },
+    {
+      "id": "edge", "label": "流动和溢出", "title": "小溪里有水在流，就一定漫上岸了吗？",
+      "a": {"id": "flow", "photo": "stream", "en": "flows through the woods", "zh": "流过树林", "sentence": {"before": "The stream ", "word": "flows", "after": " through the woods.", "zh": "这条小溪流过树林。"}},
+      "b": {"id": "spill", "photo": "stream", "en": "spills over the banks", "zh": "漫过两岸", "sentence": {"before": "After heavy rain, water sometimes ", "word": "spills", "after": " over the banks.", "zh": "大雨过后，溪水有时会漫过两岸。"}},
+      "tip": "第一句说小溪平时的流向。第二句设想大雨后的情形，水越过了河岸。把河岸换成杯沿，水溢出来就可以说 spill over the rim。"
+    },
+    {
+      "id": "contents", "label": "全部和一部分", "title": "都往水槽里倒，哪一句说杯里一点也没剩？",
+      "a": {"id": "empty", "photo": "sink", "en": "emptied the cup", "zh": "倒空了杯子", "sentence": {"before": "I ", "word": "emptied", "after": " the cup into the sink.", "zh": "我把杯里的水全倒进了水槽。"}},
+      "b": {"id": "pour", "photo": "sink", "en": "poured half the water", "zh": "倒出了一半的水", "sentence": {"before": "I ", "word": "poured", "after": " half the water from the cup into the sink.", "zh": "我把杯里一半的水倒进了水槽。"}},
+      "tip": "如果原来有 200 毫升，第一句说完杯里就空了。第二句说倒出一半，杯里还有 100 毫升。把 half 换成 all，结果就一样了。"
+    }
+  ],
+  "phrases": [
+    {"id": "pour", "en": "pour some water", "zh": "倒些水"},
+    {"id": "pour", "en": "pour milk into a bowl", "zh": "把牛奶倒进碗里"},
+    {"id": "pour", "en": "pour me a drink", "zh": "给我倒杯饮料"},
+    {"id": "pour", "en": "pour out the tea", "zh": "把茶倒出来"},
+    {"id": "fill", "en": "fill a glass", "zh": "装满一杯"},
+    {"id": "fill", "en": "fill a bottle with water", "zh": "把瓶子装满水"},
+    {"id": "fill", "en": "fill the tub halfway", "zh": "给浴缸放一半的水"},
+    {"id": "fill", "en": "fill the tank to the line", "zh": "往水箱加水到刻度线"},
+    {"id": "spill", "en": "spill some juice", "zh": "洒出一些果汁"},
+    {"id": "spill", "en": "spill milk on the table", "zh": "把牛奶洒在桌上"},
+    {"id": "spill", "en": "spill over the rim", "zh": "从杯沿溢出来"},
+    {"id": "spill", "en": "spill the beans", "zh": "泄露秘密"},
+    {"id": "empty", "en": "empty the bucket", "zh": "把桶倒空"},
+    {"id": "empty", "en": "empty the cup into the sink", "zh": "把杯里的东西全倒进水槽"},
+    {"id": "empty", "en": "empty your pockets", "zh": "把口袋里的东西全掏出来"},
+    {"id": "empty", "en": "empty the dishwasher", "zh": "把洗碗机里的餐具都取出"},
+    {"id": "flow", "en": "flow into the sea", "zh": "流入大海"},
+    {"id": "flow", "en": "flow from a spring", "zh": "从泉眼涌出"},
+    {"id": "flow", "en": "flow through a town", "zh": "流过一座小镇"},
+    {"id": "flow", "en": "flow downhill", "zh": "往坡下流"}
+  ],
+  "reading": [
+    {"id": "water", "title": "四上第二单元 · water", "anchor": "w-c526b118-1a0e-44a2-901e-058e9f5b9dda", "zh": "喝水",
+     "question": "想喝水，先请人帮你倒一点，怎么说？",
+     "example": {"before": "Could you ", "word": "pour", "after": " me some water?", "zh": "能给我倒点水吗？"},
+     "tip": "想请对方给你倒满一杯，可以说 Could you fill my glass with water?"},
+    {"id": "rain", "title": "四上第三单元 · rain", "anchor": "w-fefb8469-6053-4326-bde4-44691c526315", "zh": "大雨",
+     "question": "雨下得特别大，用哪一句提醒朋友带伞？",
+     "example": {"before": "Take an umbrella. It's ", "word": "pouring", "after": "!", "zh": "带把伞吧。雨下得可大了！"},
+     "tip": "用 It 作主语，pouring 就可以形容大雨倾盆。"},
+    {"id": "raindrop", "title": "四下第五单元 · raindrop", "anchor": "w-a9218667-2fa7-4260-8ee1-f7e75fcec682", "zh": "雨滴落下",
+     "question": "水滴落在窗户上，汇在一起往下流呢？",
+     "example": {"before": "Water ", "word": "flows", "after": " down the window.", "zh": "水顺着窗户往下流。"},
+     "tip": "一滴一滴落下用 fall，连成水流用 flow。听听看，哪个词里有 /oʊ/ 的声音？"}
+  ],
+  "extensions": [
+    {
+      "title": "empty 是动作，还是状态？",
+      "text": "第一句请人把碗倒空，empty 是动词。第二句说眼下碗里什么都没有，is 后面的 empty 是形容词。换成装满的碗，就可以说 The bowl is full.",
+      "examples": [
+        {"en": "Please empty the bowl.", "zh": "请把碗倒空。"},
+        {"en": "The bowl is empty now.", "zh": "现在碗是空的。"}
+      ]
+    },
+    {
+      "title": "生日派对前，为什么要小声说 Don't spill the beans?",
+      "text": "在厨房里，beans 可以真的是豆子。朋友们偷偷准备惊喜时，spill the beans 表示“泄露秘密”。在前面加上 Don't，就是提醒你要保密。听听两句里的线索。",
+      "examples": [
+        {"en": "I spilled the beans on the kitchen floor.", "zh": "我把豆子洒在厨房地板上了。"},
+        {"en": "Don't spill the beans about the surprise party!", "zh": "别把惊喜派对的事说出去！"}
+      ]
+    }
+  ],
+  "links": [
+    {"route": "english-open", "anchor": "extensions", "label": "打开水龙头，让水流出来"},
+    {"route": "english-cook", "anchor": "kitchen", "label": "把水倒进锅里，接着怎么煮"},
+    {"route": "english-clean", "anchor": "desk", "label": "饮料洒了，桌子怎么擦"},
+    {"route": "english-directions", "anchor": "route", "label": "沿河走，过桥，再转弯"}
+  ],
+  "sources": [
+    {"label": "剑桥词典 · pour 倒出与下大雨", "url": "https://dictionary.cambridge.org/dictionary/english/pour"},
+    {"label": "剑桥词典 · fill 装满与指定水位", "url": "https://dictionary.cambridge.org/dictionary/english/fill"},
+    {"label": "剑桥词典 · spill 的两种过去式", "url": "https://dictionary.cambridge.org/dictionary/english/spill"},
+    {"label": "剑桥词典 · empty 的词性和读音", "url": "https://dictionary.cambridge.org/us/dictionary/english/empty"},
+    {"label": "剑桥词典 · flow 的主语和方向", "url": "https://dictionary.cambridge.org/dictionary/english/flow"},
+    {"label": "剑桥词典 · spill the beans 的含义", "url": "https://dictionary.cambridge.org/dictionary/english/spill-the-beans"}
+  ]
+}

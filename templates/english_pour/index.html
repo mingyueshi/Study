@@ -1,0 +1,21 @@
+{% extends 'grammar/_verb_topic.html' %}
+{% load static %}
+{% block verb_title %}pour、fill、spill、empty、flow，倒了水，杯子就满了吗？{% endblock %}
+{% block verb_hero %}
+  {% include 'grammar/_topic_hero.html' with title="pour、fill、spill、empty、flow，倒了水，杯子就满了吗？" intro="给朋友倒杯水。只倒一点、装到杯沿、不小心洒了，英语各怎么说？" only %}
+{% endblock %}
+{% block activity_styles %}
+<link rel="stylesheet" href="{% static 'english_pour/pour.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'english_pour/patterns.css' %}?v=1">
+{% endblock %}
+{% block activity_scripts %}
+<script src="{% static 'english_pour/lab.js' %}?v=1" defer></script>
+<script src="{% static 'english_pour/patterns.js' %}?v=1" defer></script>
+{% endblock %}
+{% block observation %}{% include 'english_pour/_lab.html' %}{% endblock %}
+{% block cards_heading %}看水的去向，选合适的词{% endblock %}
+{% block activity %}{% include 'english_pour/_patterns.html' %}{% endblock %}
+{% block textbook %}{% include 'english_pour/_reading.html' %}{% endblock %}
+{% block observation_link %}<a href="#lab">动手倒水，听指令</a>{% endblock %}
+{% block activity_link %}<a href="#patterns">先说水还是杯子</a>{% endblock %}
+{% block textbook_link %}<a href="#reading">从词卡说到生活</a>{% endblock %}

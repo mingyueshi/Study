@@ -1,0 +1,60 @@
+<section id="patterns" aria-labelledby="patterns-title" class="sp-section">
+  <h2 id="patterns-title">先说水，还是先说杯子？</h2>
+  <p class="sp-intro">{{ patterns.intro }}</p>
+  <div data-pattern-controls hidden>
+    <p class="sp-prompt">每句选出紧跟动词的词块和介词，剩下的词块会自动放到句末。</p>
+    <div class="sp-switch" role="group" aria-label="选择容器">
+      {% for scene in patterns.scenes %}
+      <button type="button" data-pattern-scene="{{ scene.id }}" aria-controls="patterns-{{ scene.id }}">
+        {{ scene.label }}<span hidden> ✓</span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+  {% for scene in patterns.scenes %}
+  <article id="patterns-{{ scene.id }}" data-pattern-panel="{{ scene.id }}" aria-label="{{ scene.label }}">
+    <div>
+      <figure>
+        {% include 'english_speaking/_photo.html' with photo=scene.photo %}
+        <figcaption>{{ scene.caption }} <a class="sp-credit" href="#credit-{{ scene.id }}">照片来源</a></figcaption>
+      </figure>
+      <div class="sp-switch pattern-progress" hidden>
+        <span role="status">已完成 <b data-pattern-count>0</b> / {{ scene.questions|length }} 句</span>
+        <button type="button" data-pattern-reset>本组重来</button>
+      </div>
+    </div>
+    <div>
+      {% for q in scene.questions %}
+      <div class="sp-{{ q.id }}" data-pattern-question="{{ q.id }}" data-sp-unit
+        data-first="{{ q.first }}" data-prep="{{ q.prep }}"
+        data-first-hint="{{ q.hints.first }}" data-prep-hint="{{ q.hints.prep }}">
+        <div data-pattern-game hidden>
+          <h3>{{ q.zh }}</h3>
+          <p class="pattern-line" lang="en" aria-live="polite" aria-atomic="true">
+            {{ q.before }}<span data-first-slot></span> <span data-prep-slot></span> <span data-last-slot></span>.
+          </p>
+          <div class="pattern-options">
+            <div class="sp-switch" role="group" aria-label="{{ q.before }}后先说什么">
+              {% for key, text in q.choices %}
+              <button type="button" lang="en" data-pattern-first="{{ key }}">{{ text }}</button>
+              {% endfor %}
+            </div>
+            <div class="sp-switch" role="group" aria-label="{{ q.before }}这句用哪个介词">
+              {% for text in q.prepositions %}
+              <button type="button" lang="en" data-pattern-prep="{{ text }}">{{ text }}</button>
+              {% endfor %}
+            </div>
+          </div>
+          <p data-pattern-feedback role="status"></p>
+        </div>
+        <div data-pattern-answer>
+          {% include 'english_speaking/_sentence.html' with example=q %}
+        </div>
+        <p class="sp-audio-status" data-sp-audio role="status"></p>
+      </div>
+      {% endfor %}
+    </div>
+  </article>
+  {% endfor %}
+  <p class="sp-takeaway">{{ patterns.tip }}</p>
+</section>
