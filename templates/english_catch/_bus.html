@@ -1,0 +1,74 @@
+<section class="sp-section" id="bus" data-sp-unit aria-labelledby="bus-title">
+  <h2 id="bus-title">晚一分钟出门，还赶得上吗？</h2>
+  <p class="sp-intro">{{ bus.intro }}</p>
+  <div class="bus-layout">
+    <div>
+      <dl class="bus-timetable">
+        <div><dt>第一班到站</dt><dd>{{ bus.first }}</dd></div>
+        <div><dt>关门发车</dt><dd>{{ bus.close }}</dd></div>
+        <div><dt>第二班到站</dt><dd>{{ bus.second }}</dd></div>
+      </dl>
+      <figure data-bus-state="{{ bus.initial.state }}">
+        {% include 'english_catch/_stop.html' %}
+        <figcaption role="status">
+          <b>你 <span data-bus-time>{{ bus.initial.time }}</span> 到站</b>
+          <span data-bus-label>{{ bus.initial.label }}</span>
+        </figcaption>
+      </figure>
+      <div data-bus-controls hidden>
+        <div class="bus-start">
+          <label for="bus-start">出门 <b data-bus-start>{{ bus.time }}</b></label>
+          <button type="button" data-bus-shift="-1" aria-label="早一分钟出门">−</button>
+          <input id="bus-start" type="range" min="{{ bus.min }}" max="{{ bus.max }}" value="{{ bus.start }}" step="1" aria-valuetext="{{ bus.time }}">
+          <button type="button" data-bus-shift="1" aria-label="晚一分钟出门">+</button>
+        </div>
+        <div class="sp-switch bus-walk" role="group" aria-label="步行时长">
+          <b>步行</b>
+          {% for walk in bus.walks %}
+          <button type="button" data-bus-walk="{{ walk }}" aria-pressed="{% if walk == bus.walk %}true{% else %}false{% endif %}">{{ walk }} 分钟</button>
+          {% endfor %}
+          <button type="button" data-bus-reset>还原</button>
+        </div>
+      </div>
+      <noscript><p>从家到车站步行 {{ bus.walk }} 分钟。对照下方三种出门时间，看看哪次没赶上。</p></noscript>
+    </div>
+    <div>
+      <h3>我来讲刚才的经历</h3>
+      <div class="bus-lines" data-bus-lines>
+        {% for line in bus.lines %}
+        <div class="sp-{{ line.family }}">{% include 'english_speaking/_sentence.html' with example=line %}</div>
+        {% endfor %}
+      </div>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+      <p class="sp-takeaway">{{ bus.tip }}</p>
+    </div>
+  </div>
+  <div data-bus-challenge hidden>
+    <h3>反过来，听一句话，把时间调对</h3>
+    <div class="sp-switch" role="group" aria-label="选择一项时间挑战">
+      {% for task in bus.tasks %}
+      <button type="button" data-bus-goal="{{ task.at }}" aria-pressed="false">{{ task.label }} <span hidden>✓</span></button>
+      {% endfor %}
+    </div>
+    {% for task in bus.tasks %}
+    <div class="bus-task" data-bus-task hidden>
+      <button class="sp-sentence" type="button" data-sp-say="{{ task.en }}">
+        <span lang="en">{{ task.en }}</span><span class="sp-zh">{{ task.zh }}</span>
+        {% include 'english_speaking/_speaker.html' %}
+      </button>
+      <div>
+        <p data-bus-hint>{{ task.hint }}</p>
+        <p data-bus-feedback role="status"></p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <noscript>
+    {% for lines in bus.samples %}
+    <div class="bus-lines">{% for line in lines %}
+      <div class="sp-{{ line.family }}">{% include 'english_speaking/_sentence.html' with example=line %}</div>
+    {% endfor %}</div>
+    {% endfor %}
+  </noscript>
+  {{ bus.cases|json_script:"bus-cases" }}
+</section>

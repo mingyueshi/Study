@@ -1,0 +1,81 @@
+<section class="sp-section" id="tickets" aria-labelledby="tickets-title">
+  <h2 id="tickets-title">换张车票，leave 后面还填同一座城市吗？</h2>
+  <p class="sp-intro">{{ tickets.intro }}</p>
+  <div class="sp-switch" data-ticket-tabs role="group" aria-label="选择车票" hidden>
+    {% for leg in tickets.legs %}
+    <button type="button" data-ticket-tab="{{ leg.id }}" aria-controls="ticket-{{ leg.id }}">
+      {{ leg.label }} · {{ leg.stops.0.city_zh }} → {{ leg.stops.1.city_zh }}<span hidden>✓</span>
+    </button>
+    {% endfor %}
+  </div>
+  {% for leg in tickets.legs %}
+  <article id="ticket-{{ leg.id }}" data-ticket-panel="{{ leg.id }}" data-sp-unit aria-label="{{ leg.label }}车票">
+    <div class="ticket-route">
+      {% for stop in leg.stops %}
+      <figure data-ticket-stop="{{ stop.id }}">
+        {% include 'english_speaking/_photo.html' with photo=stop.photo %}
+        <figcaption>
+          <span>{% if forloop.first %}出发 · <span lang="en">FROM</span>{% else %}到达 · <span lang="en">TO</span>{% endif %}</span>
+          <b><span lang="en">{{ stop.city }}</span> {{ stop.city_zh }}</b>
+          <span lang="en">{{ stop.station }}</span>
+          <span>{{ stop.station_zh }}</span>
+          <a class="sp-credit" href="#credit-{{ stop.id }}">{{ stop.city_zh }}照片来源</a>
+        </figcaption>
+      </figure>
+      {% if forloop.first %}
+      <div class="ticket-track" aria-hidden="true">
+        <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.25">
+          <rect x="9" y="4" width="30" height="32" rx="7"/>
+          <rect x="14" y="11" width="20" height="12" rx="2"/>
+          <path d="M24 11V23M17 36L10 44M31 36L38 44M13 41H35"/>
+          <circle cx="16" cy="29" r="1.6"/><circle cx="32" cy="29" r="1.6"/>
+        </svg>
+        <span>{{ leg.label }}</span>
+        <svg width="68" height="18" viewBox="0 0 68 18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3">
+          <path d="M3 9H64M55 2L64 9L55 16"/>
+        </svg>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+    <div class="ticket-rows">
+      {% for row in leg.rows %}
+      <div data-ticket-row="{{ row.role }}" class="sp-{{ row.example.family }}">
+        <h3 id="ticket-label-{{ leg.id }}-{{ row.role }}">{{ row.question }}</h3>
+        <div data-ticket-try hidden>
+          <p lang="en" id="ticket-clue-{{ leg.id }}-{{ row.role }}">{{ row.before }}<span class="ticket-blank" aria-hidden="true"></span><span class="sp-vh" lang="zh">空格</span>{{ row.after }}</p>
+          <div class="sp-switch" role="group" aria-labelledby="ticket-label-{{ leg.id }}-{{ row.role }} ticket-clue-{{ leg.id }}-{{ row.role }}">
+            {% for choice in row.choices %}
+            <button type="button" lang="en" data-ticket-pick="{{ choice.word }}" data-hint="{{ choice.hint }}">{{ choice.word }}</button>
+            {% endfor %}
+          </div>
+          <p role="status" data-ticket-feedback></p>
+        </div>
+        <div data-ticket-answer>
+          <button type="button" class="sp-sentence" data-sp-say="{{ row.example.en }}" aria-label="朗读 {{ row.example.en }} {{ row.example.zh }}">
+            <span lang="en">{{ row.before }}<strong>{{ row.answer }}</strong>{{ row.after }}</span>
+            <span class="sp-zh">{{ row.example.zh }}</span>
+            {% include 'english_speaking/_speaker.html' %}
+          </button>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="sp-audio-status" data-sp-audio role="status"></p>
+  </article>
+  {% endfor %}
+  <div class="sp-switch" data-ticket-actions hidden>
+    <span role="status">已补全 <b data-ticket-count>0</b> / {{ tickets.total }} 句</span>
+    <button type="button" data-ticket-next>下一句 →</button>
+    <button type="button" data-ticket-reset>全部重来</button>
+  </div>
+  <div data-ticket-tip data-sp-unit class="sp-leave">
+    <p class="sp-takeaway">{{ tickets.tip }}</p>
+    <div>
+      {% for leg in tickets.legs %}
+        {% include 'english_speaking/_sentence.html' with example=leg.summary %}
+      {% endfor %}
+    </div>
+    <p class="sp-audio-status" data-sp-audio role="status"></p>
+  </div>
+</section>

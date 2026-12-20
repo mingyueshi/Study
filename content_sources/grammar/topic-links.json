@@ -26,6 +26,11 @@
       "sample": "look at · see · watch · read"
     },
     {
+      "route": "english-catch",
+      "focus": "出发和到达",
+      "sample": "leave for school · catch a bus · miss the train"
+    },
+    {
       "route": "english-cook",
       "focus": "厨房里的英语",
       "sample": "boil an egg · steam fish · fry onions · bake bread"
@@ -151,7 +156,8 @@
         "english-grow",
         "english-clean",
         "english-directions",
-        "english-cook"
+        "english-cook",
+        "english-catch"
       ],
       "reference": "词性、主谓结构和四种句子用途"
     },

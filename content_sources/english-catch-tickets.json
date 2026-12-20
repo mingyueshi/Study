@@ -1,0 +1,28 @@
+{
+  "intro": "先看票上的箭头，从哪儿出发，往哪儿去？两张车票是自编练习，照片展示两座城市的风景。换到回程时，试着把刚才的起点和终点对调。",
+  "stops": [
+    {"id": "beijing", "city": "Beijing", "city_zh": "北京", "station": "Beijing South Railway Station", "station_zh": "北京南站"},
+    {"id": "shanghai", "city": "Shanghai", "city_zh": "上海", "station": "Shanghai Hongqiao Railway Station", "station_zh": "上海虹桥站"}
+  ],
+  "prompts": {
+    "from": {
+      "question": "离开哪座城市？",
+      "hint": "你选了要去的城市。leave 直接接城市名，表示离开那里。再看看箭头从哪边出发。"
+    },
+    "for": {
+      "question": "动身去哪座城市？",
+      "hint": "你选了出发地。多了一个 for，要说的就是目的地了。看看箭头指向哪里。"
+    },
+    "city": {
+      "question": "到达这座城市",
+      "hint": "这里说的是整座城市。把它想成地图上的一片区域，表示到了这片区域里，选哪个词？",
+      "to_hint": "票上 TO 标出目的地。arrive 后面接城市名，换成表示范围的介词。"
+    },
+    "station": {
+      "question": "到达这个车站",
+      "hint": "读完后面的全名，虽然开头有城市名，这里说的却是一个车站。把它当作路线上的一个点。",
+      "to_hint": "票上的 TO 用来标目的地。把车站当作路线上的一点，arrive 后面用哪个介词？"
+    }
+  },
+  "tip": "把每张票的前两句话合成一句。听到 leave，找出发地。听到 for，找目的地。试着遮住第二句，自己说出回程。"
+}

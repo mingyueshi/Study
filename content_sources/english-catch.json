@@ -1,0 +1,195 @@
+{
+  "cards": [
+    {
+      "id": "leave", "photo": "home", "label": "离开哪里，去哪里？",
+      "overview": {"ipa": "liːv", "meaning": "离开，出发", "usage": "直接接出发地，for 后接目的地"},
+      "rule": "leave home 是离开家，leave for home 是动身回家。只多了一个 for，家的位置就从起点换成了终点。",
+      "note": "leave 的过去式是 left。We left at six. 说我们六点出发。Turn left. 里的 left 说向左。再看 We left our bags at home. 这里是把包落在了家里。",
+      "examples": [
+        {"before": "I ", "word": "leave", "after": " home at seven.", "zh": "我七点离开家。"},
+        {"before": "The train ", "word": "leaves", "after": " in ten minutes.", "zh": "火车十分钟后开。"},
+        {"before": "We ", "word": "left", "after": " Beijing for Shanghai.", "zh": "我们离开北京，前往上海。"},
+        {"before": "Mia is ", "word": "leaving", "after": " for school now.", "zh": "米娅现在正动身去学校。"}
+      ],
+      "wrong": {"bad": "We left to Shanghai at noon.", "good": "We left for Shanghai at noon."}
+    },
+    {
+      "id": "arrive", "photo": "station", "label": "到了哪一站？",
+      "overview": {"ipa": "əˈraɪv", "meaning": "到达", "usage": "车站前常用 at，城市前常用 in，home 前省去介词"},
+      "rule": "到车站说 arrive at the station，到一座城市说 arrive in Beijing。只问到没到，也可以说 Have you arrived?",
+      "note": "arrive 后面不能直接接 the station。说到家时，home 在这里作副词，可以直接说 arrive home。here 和 there 也一样。",
+      "examples": [
+        {"before": "We ", "word": "arrive", "after": " at the station before noon.", "zh": "我们中午前到车站。"},
+        {"before": "Our bus ", "word": "arrives", "after": " at eight.", "zh": "我们要坐的公交车八点到。"},
+        {"before": "They ", "word": "arrived", "after": " in Shanghai last night.", "zh": "他们昨晚到了上海。"},
+        {"before": "A train is ", "word": "arriving", "after": " at Platform 2.", "zh": "一列火车正驶入二号站台。"}
+      ],
+      "wrong": {"bad": "We arrived to the station.", "good": "We arrived at the station."}
+    },
+    {
+      "id": "wait", "photo": "stop", "label": "在哪儿等，等什么？",
+      "overview": {"ipa": "weɪt", "meaning": "等候", "usage": "wait for 后接等的人或物，wait to 后接想做的事"},
+      "rule": "wait at the bus stop 说等车的地点，wait for the bus 说等的是什么。可以把两部分放进同一句话。",
+      "note": "等某个人常用 wait for someone。等多久可以说 wait ten minutes 或 wait for ten minutes。再加上等什么，可以说 wait ten minutes for the bus。",
+      "examples": [
+        {"before": "We ", "word": "wait", "after": " for the bus at this stop.", "zh": "我们在这一站等公交车。"},
+        {"before": "Leo ", "word": "waits", "after": " for me after school.", "zh": "利奥放学后等我。"},
+        {"before": "I ", "word": "waited", "after": " ten minutes for the train.", "zh": "我等火车等了十分钟。"},
+        {"before": "We're ", "word": "waiting", "after": " to get on.", "zh": "我们正等着上车。"}
+      ],
+      "wrong": {"bad": "Please wait me here.", "good": "Please wait for me here."}
+    },
+    {
+      "id": "catch", "photo": "boarding", "label": "一定是跑着赶车吗？",
+      "overview": {"ipa": "kætʃ", "meaning": "赶上，搭乘", "usage": "直接接要搭乘的车、船或航班"},
+      "rule": "catch a bus 可以只表示搭公交车。有人说 I caught the bus. 你知道说话人坐上了车，至于有没有跑，光听这一句还不知道。",
+      "note": "catch 变成 catches 时，词尾多一个音节。过去式和过去分词都是 caught。接球也能用 catch，比如 catch a ball。",
+      "examples": [
+        {"before": "We ", "word": "catch", "after": " the bus here every day.", "zh": "我们每天在这里坐公交车。"},
+        {"before": "She ", "word": "catches", "after": " the early train to work.", "zh": "她搭早班火车去上班。"},
+        {"before": "I just ", "word": "caught", "after": " the last bus.", "zh": "我刚好赶上了末班车。"},
+        {"before": "We're ", "word": "catching", "after": " a ferry tomorrow.", "zh": "我们明天要乘渡轮。"}
+      ],
+      "wrong": {"bad": "I catched the bus.", "good": "I caught the bus."}
+    },
+    {
+      "id": "miss", "photo": "departing", "label": "错过了，还是想念？",
+      "overview": {"ipa": "mɪs", "meaning": "错过，想念", "usage": "看后面接什么，再结合上下文判断词义"},
+      "rule": "看发车时刻表。要坐的火车已经开了，自己没坐上，就可以说 miss the train。说想念亲人也能用 miss。",
+      "note": "missed 结尾读 /t/。I miss you. 常说我想你。Sorry I missed you. 也可能是说很遗憾没碰到你。后面接人时，还要听听当时发生了什么。",
+      "examples": [
+        {"before": "We don't want to ", "word": "miss", "after": " the last train.", "zh": "我们不想错过末班火车。"},
+        {"before": "Ella ", "word": "misses", "after": " her family.", "zh": "埃拉想念家人。"},
+        {"before": "We ", "word": "missed", "after": " our train by a minute.", "zh": "我们就差一分钟，没赶上火车。"},
+        {"before": "I worry about ", "word": "missing", "after": " my flight.", "zh": "我担心自己会误机。"}
+      ],
+      "wrong": {"bad": "I missed to the bus.", "good": "I missed the bus."}
+    }
+  ],
+  "bus": {
+    "intro": "这是自编的早班车故事。第一班到站就能上车，关门那一分钟到站就算错过。下面用过去式讲刚才的经历。",
+    "early": "车还没来，等到第一班再上车。",
+    "boarding": "车门还开着，直接上车。",
+    "late": "第一班已开走，等下一班。",
+    "lines": {
+      "left": {"before": "I ", "word": "left", "after": " home at {}.", "zh": "我 {} 出门。"},
+      "arrived": {"before": "I ", "word": "arrived", "after": " at the bus stop at {}.", "zh": "我 {} 到了公交站。"},
+      "waited": {"before": "I ", "word": "waited", "after": " {} for the bus.", "zh": "我等车等了 {} 分钟。"},
+      "now": {"before": "I didn't have to ", "word": "wait", "after": ".", "zh": "我不用等。"},
+      "caught": {"before": "I ", "word": "caught", "after": " the first bus.", "zh": "我赶上了第一班车。"},
+      "missed": {"before": "I ", "word": "missed", "after": " the first bus.", "zh": "我没赶上第一班车。"},
+      "next": {"before": "I ", "word": "waited", "after": " {} for the next bus.", "zh": "我等下一班车等了 {} 分钟。"}
+    },
+    "tasks": [
+      {"at": 477, "label": "等三分钟", "en": "I waited three minutes for the first bus.", "zh": "我等了三分钟，第一班车就来了。", "hint": "从第一班到站的时间往前数三分钟。"},
+      {"at": 481, "label": "刚好赶上", "en": "I arrived one minute before the doors closed.", "zh": "车门关闭前一分钟，我到了站。", "hint": "认准关门时间。车停在站里的最后一分钟是哪一分钟？"},
+      {"at": 490, "label": "改等下一班", "en": "I waited five minutes for the next bus.", "zh": "我没赶上第一班，等下一班等了五分钟。", "hint": "从下一班到站时间往前数五分钟。如果步行五分钟到不了这个时刻，换条更远的路试试。"}
+    ],
+    "tip": "试试 07:53 出门，走 8 分钟。再晚一分钟出门，最后两句有什么变化？"
+  },
+  "pairs": [
+    {
+      "id": "trip", "label": "出发和到达", "title": "同一趟列车，两个时间分别指什么？",
+      "a": {"id": "leave", "photo": "board", "en": "leaves at nine", "zh": "九点出发", "sentence": {"before": "Our train ", "word": "leaves", "after": " at nine.", "zh": "我们的火车九点出发。"}},
+      "b": {"id": "arrive", "photo": "board", "en": "arrives at eleven", "zh": "十一点到达", "sentence": {"before": "Our train ", "word": "arrives", "after": " at eleven.", "zh": "我们的火车十一点到达。"}},
+      "tip": "在车站看英文标识时，Departures 指出发，Arrivals 指到达。这里的九点和十一点是自编的例子。时刻表上的固定安排，可以用一般现在时来讲。"
+    },
+    {
+      "id": "for", "label": "一个 for", "title": "同样听到 Beijing，北京是起点还是终点？",
+      "a": {"id": "leave", "photo": "beijing", "en": "leave Beijing", "zh": "离开北京", "sentence": {"before": "We ", "word": "leave", "after": " Beijing on Friday.", "zh": "我们周五离开北京。"}},
+      "b": {"id": "leave", "photo": "beijing", "en": "leave for Beijing", "zh": "动身前往北京", "sentence": {"before": "We ", "word": "leave", "after": " for Beijing on Friday.", "zh": "我们周五动身去北京。"}},
+      "tip": "听到 leave Beijing，把 Beijing 放在箭头起点。听到 leave for Beijing，就把它放在箭头指向的那一端。出发和到达可能在不同的日子。"
+    },
+    {
+      "id": "place", "label": "到站和进城", "title": "把车站换成城市，arrive 后面跟什么？",
+      "a": {"id": "arrive", "photo": "station", "en": "arrived at the station", "zh": "到了车站", "sentence": {"before": "We ", "word": "arrived", "after": " at the station before sunrise.", "zh": "我们在日出前到了车站。"}},
+      "b": {"id": "arrive", "photo": "shanghai", "en": "arrived in Shanghai", "zh": "到了上海", "sentence": {"before": "We ", "word": "arrived", "after": " in Shanghai before sunrise.", "zh": "我们在日出前到了上海。"}},
+      "tip": "把车站当作行程中的一个地点，常用 at。说到达某座城市或某个国家，常用 in。回到车票上看，Shanghai Hongqiao Railway Station 整个名字指的是一座车站。"
+    },
+    {
+      "id": "wait", "label": "等车和乘车", "title": "哪一句能确定说话人已经坐上车？",
+      "a": {"id": "wait", "photo": "stop", "en": "waited for a bus", "zh": "等过公交车", "sentence": {"before": "I ", "word": "waited", "after": " for a bus.", "zh": "我等了一会儿公交车。"}},
+      "b": {"id": "catch", "photo": "boarding", "en": "caught a bus", "zh": "搭上了公交车", "sentence": {"before": "I ", "word": "caught", "after": " a bus.", "zh": "我坐上了公交车。"}},
+      "tip": "第一句只说等过车。也许等了一会儿，后来决定步行。第二句明确说已经搭上车，但你还不知道等了多久。"
+    },
+    {
+      "id": "result", "label": "赶上和错过", "title": "同一班火车，谁坐上了？",
+      "a": {"id": "catch", "photo": "train", "en": "caught the train", "zh": "赶上了火车", "sentence": {"before": "Ben ", "word": "caught", "after": " the train.", "zh": "本赶上了火车。"}},
+      "b": {"id": "miss", "photo": "departing", "en": "missed the train", "zh": "没赶上火车", "sentence": {"before": "Mia ", "word": "missed", "after": " the train.", "zh": "米娅没赶上火车。"}},
+      "tip": "caught 和 missed 都在讲已经发生的事，结果相反。想安慰米娅，还可以说 We can catch the next one. 意思是我们可以坐下一班。"
+    },
+    {
+      "id": "meaning", "label": "两个 miss", "title": "米娅没赶上什么？她惦记着谁？",
+      "a": {"id": "miss", "photo": "plane", "en": "missed her flight", "zh": "误了航班", "sentence": {"before": "Mia ", "word": "missed", "after": " her flight yesterday.", "zh": "米娅昨天没赶上飞机。"}},
+      "b": {"id": "miss", "photo": "family", "en": "missed her dad", "zh": "想念爸爸", "sentence": {"before": "Mia ", "word": "missed", "after": " her dad while she was away.", "zh": "米娅出门在外时很想念爸爸。"}},
+      "tip": "flight 指一次航班，第一句说没赶上。第二句的 while she was away 交代了她出门在外，所以这里的 missed 是想念。再去看拓展，两句都接 you 时要怎么判断？"
+    }
+  ],
+  "phrases": [
+    {"id": "leave", "en": "leave home", "zh": "离开家"},
+    {"id": "leave", "en": "leave for school", "zh": "出发去学校"},
+    {"id": "leave", "en": "leave on time", "zh": "准时出发"},
+    {"id": "leave", "en": "leave Beijing for Shanghai", "zh": "离开北京前往上海"},
+    {"id": "arrive", "en": "arrive at the station", "zh": "到达车站"},
+    {"id": "arrive", "en": "arrive in Shanghai", "zh": "抵达上海"},
+    {"id": "arrive", "en": "arrive home", "zh": "到家"},
+    {"id": "arrive", "en": "arrive on time", "zh": "准时到达"},
+    {"id": "wait", "en": "wait for me", "zh": "等我"},
+    {"id": "wait", "en": "wait at the gate", "zh": "在门口等"},
+    {"id": "wait", "en": "wait in line", "zh": "排队等候"},
+    {"id": "wait", "en": "wait to get on", "zh": "等着上车"},
+    {"id": "catch", "en": "catch a bus", "zh": "搭公交车"},
+    {"id": "catch", "en": "catch a flight", "zh": "赶飞机"},
+    {"id": "catch", "en": "catch the last ferry", "zh": "赶上最后一班渡轮"},
+    {"id": "catch", "en": "catch a ball", "zh": "接住球"},
+    {"id": "miss", "en": "miss the train", "zh": "没赶上火车"},
+    {"id": "miss", "en": "miss a stop", "zh": "错过下车的站"},
+    {"id": "miss", "en": "miss a chance", "zh": "错过机会"},
+    {"id": "miss", "en": "miss my friends", "zh": "想念朋友们"}
+  ],
+  "reading": [
+    {"id": "4a-u4-d3", "anchor": "dialogue-19560e15-0d2b-416d-ad97-fed717654ed8",
+     "example": {"before": "Don't worry. Let's ", "word": "wait", "after": " for spring.", "zh": "别担心。我们等春天来吧。"},
+     "question": "爸爸在等什么？", "tip": "冬天里，爸爸和李翰等的是春天。把 spring 换成 the bus，就从等春天变成了等公交车。"},
+    {"id": "4b-u4-d3", "anchor": "dialogue-62bc9e90-c94b-444d-8d3c-df820152d681",
+     "example": {"before": "I ", "word": "miss", "after": " Grandpa.", "zh": "我想爷爷了。"},
+     "question": "花花说的 miss 是什么意思？", "tip": "花花回忆起和爷爷在一起的日子，表达的是思念。试着把 Grandpa 换成一个你想念的人。"},
+    {"id": "miss", "anchor": "w-7c3a9520-8824-4fdb-93e1-be64daebb57c",
+     "example": {"before": "", "word": "miss", "after": " the train", "zh": "没赶上火车"},
+     "question": "怎样说昨天没赶上火车？", "tip": "可以说 I missed the train yesterday. 把 missed 换成 caught，结果正好相反。"}
+  ],
+  "extensions": [
+    {
+      "title": "都接 you，哪一句是想念？",
+      "text": "第一句里的 while you were away 表示分别了一段时间，想的是那个人。第二句先说两个人刚好错过，再交代对方走后一分钟自己才到。just 在这里强调差一点就碰上了。",
+      "examples": [
+        {"en": "I missed you while you were away.", "zh": "你不在的时候，我很想你。"},
+        {"en": "I just missed you! I got there a minute after you left.", "zh": "我刚好没碰上你！你走了一分钟后我就到了。"}
+      ]
+    },
+    {
+      "title": "等车和等不及，为什么只差几个词？",
+      "text": "wait for 后面可以接等的人或事物。can't wait to 后面接动词原形，常用来表达对某件事特别期待。也可以说 I can't wait for the trip. 表示盼着这次旅行。",
+      "examples": [
+        {"en": "I'm waiting for the train.", "zh": "我正在等火车。"},
+        {"en": "I can't wait to see Grandma.", "zh": "我迫不及待想见奶奶了。"}
+      ]
+    }
+  ],
+  "links": [
+    {"route": "english-go", "query": {"route": "by"}, "anchor": "route-by", "label": "by bus 和 on the bus 怎么分"},
+    {"route": "english-directions", "anchor": "route", "label": "听指路口令，试着从学校走到公园"},
+    {"route": "english-prepositions", "anchor": "place", "label": "说地点用 at 还是 in"},
+    {"route": "english-timeline", "label": "用时间线看过去和现在"}
+  ],
+  "sources": [
+    {"label": "剑桥词典 · leave 和过去式 left", "url": "https://dictionary.cambridge.org/dictionary/english/leave"},
+    {"label": "剑桥语法 · leave for 后面接哪里", "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/prepositions-leave"},
+    {"label": "剑桥词典 · arrive 的发音和搭配", "url": "https://dictionary.cambridge.org/dictionary/english/arrive"},
+    {"label": "剑桥语法 · 到达某地时的介词", "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/at-in-and-to-movement"},
+    {"label": "剑桥词典 · wait、wait for 和 can't wait", "url": "https://dictionary.cambridge.org/dictionary/english/wait"},
+    {"label": "剑桥词典 · catch 表示搭车和接住", "url": "https://dictionary.cambridge.org/dictionary/english/catch"},
+    {"label": "剑桥语法 · miss 的几种含义", "url": "https://dictionary.cambridge.org/grammar/british-grammar/miss"},
+    {"label": "上海市政府英文网 · 北京南站与上海虹桥站的英文名称", "url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20261210/5910ffe1fb1a4c5c9e15b51c9ae956be.html"}
+  ]
+}

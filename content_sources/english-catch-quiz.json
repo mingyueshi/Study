@@ -1,0 +1,317 @@
+{
+  "title": "等到了吗，赶上了吗？",
+  "intro": "先看谁在出发、要去哪儿，再看时间和结果。改错只换画线处，听辨可以重听或看原文。照片帮助认出地点和交通工具，车次和时间以题里的故事为准。",
+  "fill": [
+    {
+      "id": "first-bus", "target": "pair-result",
+      "en": "We ___ the first bus yesterday.", "answer": "missed",
+      "clue": "昨天我们八点零二分整到站。头班车在这一刻已经关门开走，只好坐下一班。",
+      "hints": {
+        "caught": "如果坐上了头班车，还需要等下一班吗？到站时车门已关。",
+        "miss": "你看出我们没坐上车。再看看 yesterday，这件事发生在哪一天？"
+      },
+      "why": "人到站时车已经开走了。昨天没赶上头班车，用过去式 missed。"
+    },
+    {
+      "id": "out-the-door",
+      "en": "What time do you usually ___ home?", "answer": "leave",
+      "clue": "你们要一起走去车站。你想知道同伴平时几点从家出发。",
+      "hints": {
+        "arrive": "arrive home 说的是回到家。你在问跨出家门还是回到家门口？",
+        "left": "left 可以表示过去离开了。这里有 do，后面的动词要用原形。"
+      },
+      "why": "leave home 是离开家，arrive home 是到家。把 home 前面的动词换掉，方向就反过来了。"
+    },
+    {
+      "id": "gate", "target": "pair-wait",
+      "en": "Please ___ for me at the gate.", "answer": "wait",
+      "clue": "同伴已经到大门口了。你还有两分钟才到，请同伴先别走。",
+      "hints": {
+        "catch": "catch the bus 表示坐上车。这里你想让同伴留在原地，注意空格后的 for me。",
+        "waiting": "Please 开头的这句请求，可以直接用动词原形。"
+      },
+      "why": "wait for me 是等我，at the gate 说明在哪里等。把 me 换成 the bus 就变成等车。"
+    },
+    {
+      "id": "timetable", "target": "pair-trip",
+      "en": "The train ___ at Central Station at nine.", "answer": "arrives",
+      "clue": "你在读时刻表。九点是这趟列车到达中央车站的时间。",
+      "hints": {
+        "leaves": "leaves 说车开走。想说从这座车站开出，可以说 leaves the station。",
+        "arrive": "到站的意思对了。主语是 The train，一列车，看看一般现在时还要补什么。"
+      },
+      "why": "时刻表常用一般现在时。arrives at Central Station 说到达的地点，at nine 说到达的时间。"
+    },
+    {
+      "id": "school-run",
+      "en": "Mia ___ the school bus every morning.", "answer": "catches",
+      "clue": "每天早上，Mia 都能按时上校车，坐到学校。",
+      "hints": {
+        "misses": "misses the school bus 说明她没坐上。题里她是怎么到学校的？",
+        "catch": "这里要说平时的习惯，主语是 Mia。catch 变第三人称单数时要加两个字母。"
+      },
+      "why": "catch the school bus 表示坐上校车。主语是 Mia，动词以 ch 结尾，要加 es，写成 catches。"
+    },
+    {
+      "id": "city-out", "target": "pair-for",
+      "en": "We ___ Beijing by train last Friday.", "answer": "left",
+      "clue": "上周五，你们从北京乘火车去上海。请告诉同学这趟旅程从哪里出发。",
+      "hints": {
+        "arrived": "想说到达北京要用 arrived in Beijing。这里火车是从北京开出去的。",
+        "leave": "出发地可以直接放在 leave 后面。last Friday 说的是过去，想想这个动词的过去式。"
+      },
+      "why": "left 是 leave 的过去式。left Beijing 是离开北京，left for Beijing 则是动身去北京。"
+    },
+    {
+      "id": "still-here", "target": "pair-wait",
+      "en": "Ben ___ for the bus outside the library every day.", "answer": "waits",
+      "clue": "Ben 每天都站在图书馆外等公交车。这句话只讲他在站台上做什么，没说最后有没有上车。",
+      "hints": {
+        "catches": "坐上公交车可以说 catches the bus，中间不加 for。这里还有 for，且只说等候。",
+        "wait": "Ben 是一个人。讲他每天做的事，动词要用第三人称单数。"
+      },
+      "why": "waits for the bus 只说明 Ben 在等车。后来是上车了还是改走路了，单看这句话还不知道。"
+    },
+    {
+      "id": "flight", "target": "pair-place",
+      "en": "When will you ___ in Chengdu?", "answer": "arrive",
+      "clue": "朋友要飞来成都。你想知道朋友什么时候能到成都。",
+      "hints": {
+        "leave": "leave Chengdu 说从成都走，leave for Chengdu 说动身去成都。现在问的是到达时间。",
+        "arrives": "想想 will 后面是用动词原形，还是第三人称单数形式。"
+      },
+      "why": "抵达一座城市常说 arrive in 加城市名。will 后接原形，所以是 will you arrive in Chengdu。"
+    },
+    {
+      "id": "last-ride",
+      "en": "I don't want to ___ the last train.", "answer": "miss",
+      "clue": "今晚只有最后一班火车了。你想赶上它，最怕它在你到站之前就开走。",
+      "hints": {
+        "catch": "把 don't want to 一起读出来。你是怕赶不上，还是不想坐上车？",
+        "missed": "担心会错过这个意思对了。want to 后面要接动词原形。"
+      },
+      "why": "miss the last train 是错过末班火车。前面加 don't want to，就成了我不想错过末班火车。"
+    },
+    {
+      "id": "just-in-time", "target": "pair-result",
+      "en": "We ___ the bus with a minute to spare.", "answer": "caught",
+      "clue": "昨天我们八点零一分上了公交车。车在八点零二分准时开走。",
+      "hints": {
+        "missed": "题里的人已经坐在车上了。with a minute to spare 说还剩一分钟。",
+        "catch": "这是在回忆昨天已经发生的事。catch 的过去式拼写会改变。"
+      },
+      "why": "上车时离发车还有一分钟。赶上了用 caught，如果晚一分钟才到站，车门就关上了，那时要用 missed。"
+    },
+    {
+      "id": "morning-ferry", "target": "pair-trip",
+      "en": "The first ferry ___ the island at seven.", "answer": "leaves",
+      "clue": "渡船时刻表上写着，每天早晨七点，头班船从岛上开往对岸。",
+      "hints": {
+        "arrives": "arrives 说的是到达。岛是这段航程的起点还是终点？",
+        "leave": "头班船只有一艘。介绍固定班次时，动词要跟着单数主语变化。"
+      },
+      "why": "leaves the island 表示离开小岛。这里的 leaves 是动词，和 the leaves on the tree 里的“叶子”拼写相同。"
+    },
+    {
+      "id": "back-home",
+      "en": "I ___ home after dark last night.", "answer": "arrived",
+      "clue": "昨晚天黑后你才回到家，家人已经在门口迎接你了。",
+      "hints": {
+        "left": "left home 是从家里出去。家人在门口迎接的是回家的人。",
+        "arrive": "home 前面可以直接用 arrive。再看 last night，应该用哪种时态？"
+      },
+      "why": "这里的 home 是表示地点的副词，直接说 arrived home。换成城市名则常说 arrived in Beijing。"
+    },
+    {
+      "id": "rain",
+      "en": "We ___ for the bus in the rain yesterday.", "answer": "waited",
+      "clue": "昨天我们撑着伞在车站等公交车。后来爸爸开车来接我们了。",
+      "hints": {
+        "caught": "要表达坐上车会说 caught the bus。题里的我们最后坐了爸爸的车。",
+        "waits": "yesterday 提醒你讲昨天的事，而且 we 也不和 waits 搭配。"
+      },
+      "why": "wait for the bus 说等车，昨天等过车就用 waited for the bus。等过车并不表示最后乘上了它。"
+    },
+    {
+      "id": "next-ride",
+      "en": "Can we still ___ the next train?", "answer": "catch",
+      "clue": "下一班火车还有五分钟就开了。你想问同伴，现在还来得及坐上它吗？",
+      "hints": {
+        "wait": "要说等火车会用 wait for the train。这里在问能不能坐上车。",
+        "caught": "caught 是过去式。Can we 后面需要动词原形。"
+      },
+      "why": "still 是还。Can we still catch ...? 用来问我们现在还能不能赶上某班车。"
+    },
+    {
+      "id": "dog", "target": "pair-meaning",
+      "en": "Leo ___ his dog when he's away from home.", "answer": "misses",
+      "clue": "Leo 出远门时总惦记家里的小狗，常常翻看小狗的照片。",
+      "hints": {
+        "catches": "catches his dog 可以说他抓住了小狗。题里小狗留在家里，Leo 正在外地。",
+        "miss": "这里要讲 Leo 每次出门时的感受。看看主语是谁，再决定词尾怎么变。"
+      },
+      "why": "miss 后面接惦记的人或宠物，可以表示想念。主语是 Leo，miss 要加 es。"
+    }
+  ],
+  "fix": [
+    {
+      "id": "front-door", "photo": "home",
+      "en": "We're ___ home now.", "wrong": "leave", "answer": "leaving",
+      "clue": "你正和家人跨出家门，要去坐公交车。给在车站等你的人发一句话，说你们这就出门了。",
+      "hints": {
+        "leave": "We're 是 We are。说正在出门，are 后的动词需要变成什么形式？",
+        "arriving": "arriving home 表示正在到家。看清这次是往家走，还是从家往外走。"
+      },
+      "why": "We're leaving home now. 说我们这就出门了。leave 加 ing 时要去掉词尾的 e。"
+    },
+    {
+      "id": "platform", "photo": "platform", "target": "pair-place",
+      "en": "The train is ___ at the station now.", "wrong": "arrive", "answer": "arriving",
+      "clue": "站台广播说，大家要坐的列车正在进站。",
+      "hints": {
+        "arrive": "is 提醒你，这里要用表示正在发生的动作的词形。",
+        "leaving": "leaving the station 是正在离站。广播说这列车刚进站。"
+      },
+      "why": "arriving at the station 表示正在到站。说到达车站这个具体地点，arrive 后面常接 at。"
+    },
+    {
+      "id": "at-the-stop", "photo": "stop", "target": "pair-wait",
+      "en": "We're ___ for the bus.", "wrong": "catching", "answer": "waiting",
+      "clue": "你和朋友都在公交站，你们要坐的那班车还没来。你告诉家人你们正在做什么。",
+      "hints": {
+        "catching": "要说坐上公交车可以说 catch the bus，车名直接跟在动词后面。这里还有一个 for。",
+        "wait": "等车的搭配是 wait for the bus。句首已有 We're，动词要换个形式。"
+      },
+      "why": "We're waiting for the bus. 表示我们正在等公交车。for 后面还可以换成朋友的名字，说明正在等谁。"
+    },
+    {
+      "id": "ride-today", "photo": "boarding",
+      "en": "I'm ___ the bus to school today.", "wrong": "catch", "answer": "catching",
+      "clue": "平常你步行上学，今天改坐公交车。说说你今天的出行安排。",
+      "hints": {
+        "catch": "I'm 是 I am。这里用现在进行时说今天的安排，am 后的动词需要加 ing。",
+        "missing": "missing the bus 说的是错过公交车。你今天打算坐这班车上学。"
+      },
+      "why": "catch the bus 是乘公交车。I'm catching the bus ... 还可以说自己已经安排好的行程。"
+    },
+    {
+      "id": "ferry", "photo": "ferry",
+      "en": "Ben is worried about ___ the last ferry.", "wrong": "miss", "answer": "missing",
+      "clue": "路上堵车，Ben 怕最后一班渡船在他赶到码头之前就开走。把他担心的那件事说清楚。",
+      "hints": {
+        "miss": "miss the last ferry 是错过最后一班渡船。放在介词 about 后，动词还要换成 ing 形式。",
+        "catch": "catch the last ferry 是赶上末班船。Ben 担心的正好相反，而且 about 后需要用动词的 ing 形式。"
+      },
+      "why": "be worried about 后面可以接动词的 ing 形式。missing the last ferry 在这里指错过末班船这件事。"
+    },
+    {
+      "id": "city-bound", "photo": "beijing", "target": "pair-for",
+      "en": "We ___ for Beijing yesterday morning.", "wrong": "arrived", "answer": "left",
+      "clue": "北京是目的地。昨天早晨我们动身去北京，傍晚才到。",
+      "hints": {
+        "arrived": "表示抵达北京会说 arrived in Beijing。空后是 for，早晨发生的又是哪一步？",
+        "leave": "leave for Beijing 的方向对了。昨天早晨的事要换成过去式。"
+      },
+      "why": "left for Beijing 是动身前往北京。如果去掉 for，left Beijing 就变成了离开北京。"
+    },
+    {
+      "id": "ten-minutes", "photo": "clock",
+      "en": "I ___ for ten minutes before the train came.", "wrong": "wait", "answer": "waited",
+      "clue": "昨天你到火车站十分钟后，列车才来。你想说自己等了多久。",
+      "hints": {
+        "wait": "看后面的 came，它是 come 的过去式。前面的等车也已经结束了。",
+        "arrived": "arrived 可以说到了哪里或几点到。for ten minutes 说的是一段持续的时间。"
+      },
+      "why": "waited for ten minutes 说等了多久，waited for the train 说等的是什么。这里的 for 后面跟的是一段时间。"
+    },
+    {
+      "id": "city-in", "photo": "shanghai", "target": "pair-place",
+      "en": "We ___ in Shanghai just before lunch yesterday.", "wrong": "left", "answer": "arrived",
+      "clue": "昨天你们刚到上海就吃午饭了。告诉同学到达的时间。",
+      "hints": {
+        "left": "left Shanghai 可以说离开上海，left for Shanghai 可以说动身去上海。这里要说已经到了上海。",
+        "arrive": "in Shanghai 表示在上海。再看看 yesterday，动词要用过去式。"
+      },
+      "why": "arrived in Shanghai 说已经到了上海。just before lunch 指快到午饭时间的时候。"
+    }
+  ],
+  "listen": [
+    {
+      "id": "dad", "photo": "family", "target": "pair-meaning",
+      "sentence": "I miss my dad, so I call him every Sunday.",
+      "clue": "说话的人为什么每周日打电话？",
+      "answer": "我想爸爸，所以每周日都给他打电话。",
+      "hints": {
+        "我每周日都没接到爸爸的电话。": "听听 miss 后面紧跟的是 my dad 还是 a call。再听是谁拨的电话。",
+        "爸爸想我，所以他每周日都给我打电话。": "再听两次出现的 I。谁在想念对方，谁在打电话？"
+      },
+      "why": "这里 miss my dad 表达想念。后面的 I call him 说明是我给爸爸打电话。"
+    },
+    {
+      "id": "screen", "photo": "board", "target": "pair-trip",
+      "sentence": "What time does the next train leave?",
+      "clue": "旅客要找的是哪一班车的哪一个时间？",
+      "answer": "下一班火车几点开？",
+      "hints": {
+        "下一班火车几点到？": "车次听对了。再听句子末尾，是问开出还是到达？",
+        "上一班火车几点开的？": "next 指接下来的那一班。听一听问句里有没有表示过去的 did。"
+      },
+      "why": "the next train 是下一班火车，leave 在这里指发车。读英文时刻表时，可以在 Departures 这一栏找发车时间。"
+    },
+    {
+      "id": "airport", "photo": "plane",
+      "sentence": "Our flight will arrive at half past six.",
+      "clue": "听清这个时间，还要判断航班到时会发生什么。",
+      "answer": "我们的航班会在六点半抵达。",
+      "hints": {
+        "我们的航班会在六点半起飞。": "六点半听对了。再听 will 后面的词，说的是飞到目的地还是从机场出发？",
+        "我们的航班会在七点半抵达。": "half past 后面跟的是 six。想想六点再过半小时是几点。"
+      },
+      "why": "will arrive 是将要抵达。这里 at 引出具体时间，half past six 是六点半。"
+    },
+    {
+      "id": "station-door", "photo": "station",
+      "sentence": "Please wait for us outside the station.",
+      "clue": "要等谁？应该在车站里面还是外面等？",
+      "answer": "请在车站外面等我们。",
+      "hints": {
+        "请在车站里面等我们。": "等谁听对了。再辨别一下，地点前的词是 inside 还是 outside？",
+        "请在车站外面等我。": "地点听对了。再听 for 后面是 me 还是 us。"
+      },
+      "why": "wait for us 表示等我们，outside the station 是车站外面。两条信息合在一起，接站的人才知道在哪儿等谁。"
+    },
+    {
+      "id": "two-buses", "photo": "bus", "target": "pair-result",
+      "sentence": "We caught the red bus, but Tom didn't.",
+      "clue": "同一辆车，我们和 Tom 都坐上了吗？",
+      "answer": "我们坐上了红色公交车，Tom 没坐上。",
+      "hints": {
+        "我们没坐上红色公交车，Tom 坐上了。": "否定词 didn't 跟在 Tom 后面。再听听前半句是谁坐上了车。",
+        "我们和 Tom 都坐上了红色公交车。": "听到 but 了吗？后面还有 didn't，表示 Tom 的情况和我们不同。"
+      },
+      "why": "caught 是 catch 的过去式。Tom didn't 省去了 catch the red bus，说明 Tom 没坐上这辆车。"
+    },
+    {
+      "id": "two-minutes", "photo": "departing",
+      "sentence": "We missed the train by two minutes.",
+      "clue": "两个人看过列车时刻表，回忆刚才的经历。说话的人提到的两分钟指什么？",
+      "answer": "我们晚了两分钟，没赶上车。",
+      "hints": {
+        "我们提前两分钟赶上了车。": "再听第一个动词。missed 说明最终没能上车。",
+        "我们只等了两分钟，车就来了。": "这里说的是 by two minutes。等了两分钟可以说 waited for two minutes。"
+      },
+      "why": "missed the train 说明没赶上火车，by two minutes 补充说明差了两分钟。"
+    },
+    {
+      "id": "early-alarm", "photo": "train",
+      "sentence": "I got up early to catch the first train.",
+      "clue": "听听说话的人做了什么，为什么这样做。",
+      "answer": "为了赶第一班火车，我早早就起床了。",
+      "hints": {
+        "我早早起床，却没赶上第一班火车。": "听听 to 后面的内容。它说起早的目的，句中有没有说最后没赶上？",
+        "我早早起床去赶最后一班火车。": "目的听对了。再听 train 前面是 first 还是 last。"
+      },
+      "why": "to catch the first train 交代早起的目的。要确认最后确实赶上了，可以听对方有没有说 I caught it."
+    }
+  ]
+}

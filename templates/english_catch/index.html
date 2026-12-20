@@ -1,0 +1,21 @@
+{% extends 'grammar/_verb_topic.html' %}
+{% load static %}
+{% block verb_title %}leave、arrive、wait、catch、miss，赶上这班车了吗？{% endblock %}
+{% block verb_hero %}
+  {% include 'grammar/_topic_hero.html' with title="leave、arrive、wait、catch、miss，赶上这班车了吗？" intro="早上出门，到站等车，最后坐上了吗？把出门时间往后调一分钟，看看哪句话从 caught 变成了 missed。" only %}
+{% endblock %}
+{% block activity_styles %}
+<link rel="stylesheet" href="{% static 'english_catch/catch.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'english_catch/tickets.css' %}?v=1">
+{% endblock %}
+{% block activity_scripts %}
+<script src="{% static 'english_catch/bus.js' %}?v=1" defer></script>
+<script src="{% static 'english_catch/tickets.js' %}?v=1" defer></script>
+{% endblock %}
+{% block observation %}{% include 'english_catch/_bus.html' %}{% endblock %}
+{% block cards_heading %}从出门到上车，五个词各说哪一步？{% endblock %}
+{% block activity %}{% include 'english_catch/_tickets.html' %}{% endblock %}
+{% block textbook %}{% include 'english_catch/_reading.html' %}{% endblock %}
+{% block observation_link %}<a href="#bus">调时间，赶公交</a>{% endblock %}
+{% block activity_link %}<a href="#tickets">读一读往返车票</a>{% endblock %}
+{% block textbook_link %}<a href="#reading">课文里的 wait 和 miss</a>{% endblock %}

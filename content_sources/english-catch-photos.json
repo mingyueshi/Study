@@ -1,0 +1,137 @@
+{
+  "home": {
+    "file": "home.jpg",
+    "alt": "浅色住宅前有几级台阶，门廊旁摆着花草。",
+    "caption": "假设每天早晨从这扇门出发去上学。告诉别人几点出门时，home 前面要加 for 吗？",
+    "author": "David Sawyer",
+    "url": "https://commons.wikimedia.org/wiki/File:Craftsman_House_(2565863609).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "station": {
+    "file": "station.jpg",
+    "alt": "火车站入口有三个拱门，上方写着站名 GWALIOR。",
+    "caption": "把车站当作目的地。说“我们到了火车站”，arrive 和 the station 中间要加哪个词？",
+    "author": "SayanSenGupta2020",
+    "url": "https://commons.wikimedia.org/wiki/File:Railway_Station_Entrance.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "stop": {
+    "file": "stop.jpg",
+    "alt": "伦敦街头，一群人站在公交站牌旁等车，路边有红色双层公交车。",
+    "caption": "站牌旁的人在等车。只听到 We waited for the bus. 能确定大家都上了车吗？",
+    "author": "Kenneth Allen",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Waiting_for_the_bus,_London_-_geograph.org.uk_-_908719.jpg"
+  },
+  "boarding": {
+    "file": "boarding.jpg",
+    "alt": "一辆橙白相间的公交车驶过绿树旁，车头上方有一块线路显示屏。",
+    "caption": "想象这就是你要坐的车。车到站后你顺利上了车，怎样用过去式告诉朋友你赶上了？",
+    "author": "Nissangeniss",
+    "url": "https://commons.wikimedia.org/wiki/File:BYD_K9A_Bus_is_running_Guangzhou_Trolley_Bus_Line_583.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "departing": {
+    "file": "departing.jpg",
+    "alt": "车站里并排挂着两块深蓝色的列车出发时刻表，每一行都列出了时间。",
+    "caption": "看发车时间，还要知道自己什么时候到，才能判断是否错过了这班车。想一想，没赶上车该怎么说？",
+    "author": "Andre Engels",
+    "license": "CC BY 1.0",
+    "license_url": "https://creativecommons.org/licenses/by/1.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:BordUtrecht.jpg"
+  },
+  "bus": {
+    "file": "bus.jpg",
+    "alt": "伦敦街头一辆红色双层公交车，楼上楼下各有一排车窗。",
+    "caption": "假如这一班已经开走，下一班还没来。说“错过上一班”和“等下一班”分别用什么动词？",
+    "author": "bitboy",
+    "url": "https://commons.wikimedia.org/wiki/File:Red_double_decker_bus_in_London.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "train": {
+    "file": "train.jpg",
+    "alt": "一列银灰色复兴号列车沿铁轨行驶，车身有一条红色的线。",
+    "caption": "想象自己已经坐在车里。要说今天赶上了早班火车，catch 的过去式是什么？",
+    "author": "Changzhensky",
+    "url": "https://commons.wikimedia.org/wiki/File:China_Railways_CR400AF-2033_20180902.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "platform": {
+    "file": "platform.jpg",
+    "alt": "阿里山森林铁路的红白色小火车停在站台旁，右侧的站台边缘有一条黄线。",
+    "caption": "站台和城市都是地点。说“到达站台”和“到达这座城市”时，arrive 后面分别接什么介词？",
+    "author": "Shoichi",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File%3ATrain%20of%20Ali%20Mountain%20in%20Taiwan.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "clock": {
+    "file": "clock.jpg",
+    "alt": "车站电子屏中央有圆形时钟，下方显示数字时间，左右两边列着列车时刻。",
+    "caption": "把现在的时间和车次旁边的时间分开看。想说明还要等多久，怎样把分钟数放进句子里？",
+    "author": "JIP",
+    "url": "https://commons.wikimedia.org/wiki/File:Train_schedule_display_at_Tampere_railway_station.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "board": {
+    "file": "board.jpg",
+    "alt": "候车大厅的两根立柱之间悬着列车时刻屏，屏上有几行黄绿色文字。",
+    "caption": "看车次之前，先分清要查的是出发时间还是到达时间。对应的两个动词是什么？",
+    "author": "Ypsilon from Finland",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Vilnius_railway_station_departures_board.jpg"
+  },
+  "plane": {
+    "file": "plane.jpg",
+    "alt": "一架白色客机正在起飞，机翼下方还能看见轮子。",
+    "caption": "想象你要搭乘这趟航班。赶上了飞机和没赶上飞机，分别怎么说？",
+    "author": "Hidalgo Cahue",
+    "url": "https://commons.wikimedia.org/wiki/File:ABY1.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "ferry": {
+    "file": "ferry.jpg",
+    "alt": "日月潭水社码头边停靠着多艘船，湖的另一侧是连绵的青山。",
+    "caption": "想象你来到湖边，要乘渡轮到对岸。等船和赶上船，这两个动作能用同一个词说清吗？",
+    "author": "LowensteinYang",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File%3A%E6%97%A5%E6%9C%88%E6%BD%AD%E6%B0%B4%E7%A4%BE%E7%A2%BC%E9%A0%AD%20View%20of%20Shuishe%20Pier%20from%20Sun%20Moon%20Lake%2020151213.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "beijing": {
+    "file": "beijing.jpg",
+    "alt": "北京八达岭长城沿山脊起伏，城墙连接着一座座敌楼。",
+    "caption": "把北京分别当成出发地和目的地。听到 leave Beijing 和 leave for Beijing 时，你在哪一趟车上？",
+    "author": "CEphoto, Uwe Aranas",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File%3ABadaling%20China%20Great-Wall-of-China-01.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "shanghai": {
+    "file": "shanghai.jpg",
+    "alt": "从上海外滩隔江望去，东方明珠和陆家嘴的高楼映在蓝天下。",
+    "caption": "如果从北京来到上海，是到了上海这座城市，还是到了上海的某个车站？两种说法里 arrive 后面接的词一样吗？",
+    "author": "pxfuel",
+    "license": "CC0 1.0",
+    "url": "https://commons.wikimedia.org/wiki/File%3AShanghai%20skyline%20from%20the%20bund.jpg",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "family": {
+    "file": "family.jpg",
+    "alt": "爸爸弯腰扶着自行车座，戴蓝色头盔的孩子握着车把学骑车。",
+    "caption": "想象自己出门在外，想起爸爸陪你学车的时候。I miss Dad. 里的 miss 和 I missed the train. 意思一样吗？",
+    "author": "dadblunders",
+    "url": "https://commons.wikimedia.org/wiki/File:Father_and_son_learning_to_ride_a_bike!.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  }
+}
