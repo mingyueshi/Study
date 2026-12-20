@@ -1,0 +1,20 @@
+<section class="sp-section" id="reading" aria-labelledby="reading-title">
+  <h2 id="reading-title">歌谣里的 cook，怎么一会儿是人，一会儿是动作？</h2>
+  <p class="sp-intro">前两句选自四下的两首歌谣。听听 cook 前面分别是什么。第三条是系统给教材单词 bake 配的拓展短语。</p>
+  <div class="cook-reading">
+    {% for entry in reading %}
+    <article data-sp-unit class="sp-{{ entry.example.family }}">
+      <header>
+        <h3>{{ entry.unit }}{% if entry.card %} · bake 词卡{% else %}《{{ entry.title }}》{% endif %}</h3>
+        <a class="sp-more" href="{{ entry.url }}">{% if entry.card %}看词卡{% else %}读原文{% endif %} →</a>
+      </header>
+      {% include 'english_speaking/_sentence.html' with example=entry.example %}
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+      <details class="sp-compare">
+        <summary>{{ entry.question }}</summary>
+        <p class="sp-tip">{{ entry.tip }}</p>
+      </details>
+    </article>
+    {% endfor %}
+  </div>
+</section>

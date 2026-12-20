@@ -1,0 +1,62 @@
+{
+  "intro": "同一道菜，在厨房和餐厅怎么说？看下面四组自编例句。用 Can you 请人帮忙时，后面接动词原形。点菜时，用过去分词放在食物名称前面，说明这道菜的做法。",
+  "tip": "一次点两样。用 I'd like 开头，用 and 连起两道菜，最后加上 please。留意菜名前面的 a 和 some。",
+  "scenes": [
+    {
+      "id": "eggs", "label": "水煮蛋", "food": "egg",
+      "action": {
+        "zh": "能帮我煮个鸡蛋吗？",
+        "form_hint": "boiled 能说明鸡蛋是煮的。这里请对方做一个动作，can 后面的动词要用原形。",
+        "ing_hint": "正在煮可以说 I'm boiling an egg. 这里请人帮忙，Can you 后面要接动词原形。"
+      },
+      "order": {
+        "zh": "请给我一个水煮蛋。",
+        "form_hint": "boil an egg 说的是煮蛋的动作。这里要点一个煮好的鸡蛋，看看哪个词有 -ed。",
+        "ing_hint": "boiling water 是正在沸腾的水。你要点的是已经煮好的蛋，找一找表示结果的词形。"
+      },
+      "compare": "boil an egg 里的 egg 以元音开头，前面用 an。换成 a boiled egg，紧跟在冠词后面的是 boiled，开头读 /b/，就用 a。"
+    },
+    {
+      "id": "fried", "label": "煎蛋", "food": "egg",
+      "action": {
+        "zh": "能帮我煎个鸡蛋吗？",
+        "form_hint": "fried 放在 egg 前能说出菜名。这里要说煎的动作，找一找保留了 y 的原形。",
+        "ing_hint": "I'm frying an egg. 说的是我正在煎蛋。把这件事托给对方时，Can you 后面接哪个原形？"
+      },
+      "order": {
+        "zh": "请给我一个煎蛋。",
+        "form_hint": "说动作可以用 fry an egg。点菜时，要把 fry 末尾的 y 变成 i，再加 -ed。",
+        "ing_hint": "frying pan 指煎锅，frying 说明锅的用途。菜单上要说的是鸡蛋已经煎好了。"
+      },
+      "compare": "fry 变成 fried，先把 y 换成 i，再加 -ed。读 fried 时，结尾的 /d/ 和前面连在一起，整个词只有一个音节。"
+    },
+    {
+      "id": "buns", "label": "馒头", "food": "buns",
+      "action": {
+        "zh": "能帮我蒸几个馒头吗？",
+        "form_hint": "steamed 能告诉人们馒头是蒸的。你想请人帮忙，Can you 后面用动词原形。",
+        "ing_hint": "I'm steaming some buns. 是说我正在蒸馒头。这里要接在 Can you 后面，试试去掉 -ing。"
+      },
+      "order": {
+        "zh": "请给我几个馒头。",
+        "form_hint": "steam some buns 是请人蒸馒头。现在是在点菜，需要用过去分词放在 buns 前面说明做法。",
+        "ing_hint": "steaming 可以说食物正冒着热气。要在菜名里说明馒头是蒸出来的，试试带 -ed 的词。"
+      },
+      "compare": "steamed 是过去分词，在这里修饰 buns，说明馒头是蒸的。哪怕馒头已经凉了，仍然可以叫 steamed buns。"
+    },
+    {
+      "id": "baked", "label": "烤土豆", "food": "potato",
+      "action": {
+        "zh": "能帮我烤个土豆吗？",
+        "form_hint": "baked potato 是一道菜。想请对方烤一个土豆，Can you 后面接动词原形。",
+        "ing_hint": "I'm baking a potato. 说的是我正在烤土豆。这里接在 Can you 后面，记得把原形末尾的 e 找回来。"
+      },
+      "order": {
+        "zh": "请给我一个烤土豆。",
+        "form_hint": "bake a potato 是烤土豆这个动作。菜单上要说明已经烤好，给 bake 加一个 d。",
+        "ing_hint": "a baking potato 可以指适合烤的土豆。你在餐厅点的是烤好的那一道菜。"
+      },
+      "compare": "I baked a potato. 里的 baked 是过去式，讲我做过的事。a baked potato 里的 baked 是过去分词，修饰 potato，说明土豆的做法。"
+    }
+  ]
+}

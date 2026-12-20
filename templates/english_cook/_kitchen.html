@@ -1,0 +1,46 @@
+<section class="sp-section" id="kitchen" aria-labelledby="kitchen-title" data-sp-unit>
+  <h2 id="kitchen-title">同样是土豆，四种做法怎么说？</h2>
+  <p class="sp-intro">{{ kitchen.intro }}</p>
+  <div class="sp-switch kitchen-actions" hidden data-kitchen-actions>
+    <button type="button" data-kitchen-start>听句子选图</button>
+    <button type="button" data-kitchen-replay hidden>再听一次 {% include 'english_speaking/_speaker.html' %}</button>
+    <button type="button" data-kitchen-text hidden>看英文</button>
+    <button type="button" data-kitchen-exit hidden>退出听辨</button>
+    <span role="status" data-kitchen-progress>点图听完整句子，也可以点 cook 听总的说法。</span>
+  </div>
+  <div class="kitchen-options">
+    {% for row in kitchen.methods %}
+    <button type="button" class="sp-{{ row.word }}" data-kitchen-pick="{{ row.word }}" disabled>
+      {% include 'english_cook/_cutaway.html' with kind=row.word only %}
+      <span class="kitchen-label">
+        <b lang="en">{{ row.word }}</b> {{ row.label }}
+        {% include 'english_speaking/_speaker.html' %}
+      </span>
+      <span class="sp-vh">{{ row.clue }}</span>
+    </button>
+    {% endfor %}
+  </div>
+  <button type="button" class="kitchen-general sp-cook" data-kitchen-pick="cook" disabled>
+    <b lang="en">cook</b> {{ kitchen.general.label }}
+    {% include 'english_speaking/_speaker.html' %}
+  </button>
+  {% for row in kitchen.items %}
+  <div data-kitchen-answer="{{ row.word }}" data-hint="{{ row.hint }}" class="kitchen-answer sp-{{ row.word }}">
+    <button type="button" class="sp-sentence" data-sp-say="{{ row.example.en }}">
+      <span lang="en">{{ row.example.before }}<strong>{{ row.word }}</strong>{{ row.example.after }}</span>
+      <span class="sp-zh">{{ row.zh }}</span>
+      {% include 'english_speaking/_speaker.html' %}
+    </button>
+    <span data-kitchen-clue>{{ row.clue }}</span>
+  </div>
+  {% endfor %}
+  <p class="sp-audio-status" data-sp-audio role="status"></p>
+  <div class="sp-switch kitchen-feedback">
+    <span role="status" data-kitchen-feedback></span>
+    <button type="button" data-kitchen-next hidden>下一句 →</button>
+  </div>
+  <div class="sp-takeaway kitchen-answer sp-cook" data-kitchen-tip>
+    {% include 'english_speaking/_sentence.html' with example=kitchen.question %}
+    <span>{{ kitchen.tip }}</span>
+  </div>
+</section>

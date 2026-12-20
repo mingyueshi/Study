@@ -1,0 +1,64 @@
+<section class="sp-section" id="menu" aria-labelledby="menu-title">
+  <h2 id="menu-title">从厨房到菜单，动词怎么变？</h2>
+  <p class="sp-intro">{{ menu.intro }}</p>
+  <div class="sp-switch" data-menu-scenes role="group" aria-label="选择菜品" hidden>
+    {% for scene in menu.scenes %}
+    <button type="button" data-menu-scene="{{ scene.id }}" aria-controls="menu-{{ scene.id }}">{{ scene.label }}<span hidden>✓</span></button>
+    {% endfor %}
+  </div>
+  {% for scene in menu.scenes %}
+  <article id="menu-{{ scene.id }}" data-menu-panel="{{ scene.id }}" aria-label="{{ scene.label }}" data-sp-unit>
+    <figure>
+      {% include 'english_speaking/_photo.html' with photo=scene.photo %}
+      <figcaption>{{ scene.label }} <a class="sp-credit" href="#credit-{{ scene.id }}">照片来源</a></figcaption>
+    </figure>
+    <div class="sp-{{ scene.family }}">
+      {% for row in scene.rows %}
+      <div data-menu-row="{{ row.role }}">
+        <h3 id="menu-label-{{ scene.id }}-{{ row.role }}">{% if row.role == 'action' %}在厨房，请人帮忙{% else %}在餐厅，照菜单点菜{% endif %}</h3>
+        <div data-menu-try hidden>
+          <p lang="en" id="menu-clue-{{ scene.id }}-{{ row.role }}"><b>{{ row.before }}</b><span aria-hidden="true" class="menu-blank"></span><span class="sp-vh" lang="zh">空格</span>{{ row.after }}</p>
+          <div class="sp-switch" role="group" aria-labelledby="menu-label-{{ scene.id }}-{{ row.role }} menu-clue-{{ scene.id }}-{{ row.role }}">
+            {% for choice in row.choices %}
+            <button type="button" lang="en" data-menu-pick="{{ choice.word }}" data-hint="{{ choice.hint }}">{{ choice.word }}</button>
+            {% endfor %}
+          </div>
+          <p role="status" data-menu-feedback></p>
+        </div>
+        <div data-menu-answer>
+          {% include 'english_speaking/_sentence.html' with example=row %}
+        </div>
+      </div>
+      {% endfor %}
+      <p data-menu-compare>{{ scene.compare }}</p>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+  </article>
+  {% endfor %}
+  <div class="sp-switch" data-menu-actions hidden>
+    <span role="status">已补全 <b data-menu-count>0</b> / {{ menu.total }} 句</span>
+    <button type="button" data-menu-next>下一道菜 →</button>
+    <button type="button" data-menu-reset>全部重来</button>
+  </div>
+  <div data-menu-final data-sp-unit>
+    <h3>今日菜单</h3>
+    <p class="sp-takeaway" data-menu-tip>{{ menu.tip }}</p>
+    <ul data-menu-list>
+      {% for scene in menu.scenes %}
+      <li data-serving="{{ scene.serving.en }}" data-serving-zh="{{ scene.serving.zh }}">
+        {% include 'english_speaking/_phrase.html' with phrase=scene.dish %}
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="sp-switch" data-menu-combine hidden>
+      <span data-menu-status role="status"></span>
+      <button type="button" data-menu-clear>清空点单</button>
+    </div>
+    <button type="button" class="sp-sentence" data-menu-order hidden>
+      <span lang="en">I'd like <strong></strong> and <strong></strong>, please.</span>
+      <span class="sp-zh"></span>
+      {% include 'english_speaking/_speaker.html' %}
+    </button>
+    <p class="sp-audio-status" data-sp-audio role="status"></p>
+  </div>
+</section>

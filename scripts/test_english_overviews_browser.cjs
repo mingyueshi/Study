@@ -11,6 +11,7 @@ const topics = [
   ['looking', 'lk', 'find', ['look', 'see', 'watch', 'read', 'visit', 'stare']],
   ['negation', 'neg', 'cups', ["don't", "didn't", 'not', 'no']],
   ['speaking', 'sp', 'sports', ['say', 'tell', 'speak', 'talk']],
+  ['cook', 'sp', 'kitchen', ['cook', 'boil', 'steam', 'fry', 'bake']],
   ['directions', 'sp', 'route', ['walk', 'turn', 'cross', 'pass', 'stop']],
   ['clean', 'sp', 'desk', ['tidy', 'clean', 'wash', 'wipe', 'sweep']],
   ['grow', 'sp', 'crop', ['plant', 'grow', 'pick', 'harvest']],

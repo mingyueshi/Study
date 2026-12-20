@@ -1,0 +1,38 @@
+[data-menu-panel] {
+  display: grid; grid-template-columns: 40% minmax(0, 1fr);
+  gap: clamp(1rem, 2cqi, 1.6rem); align-items: center; scroll-margin-top: 1rem;
+}
+[data-menu-scenes] button { gap: .35em; }
+[data-menu-panel]:not([hidden]) + [data-menu-panel] { margin-top: 1.2rem; }
+[data-menu-panel] figure { margin: 0; }
+[data-menu-panel] figure img { object-fit: contain; max-height: 23rem; background: var(--soft); }
+[data-menu-panel] figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: .65em; margin-top: .4rem; }
+[data-menu-panel] h3 { margin: 0 0 .3em; color: var(--muted); font-size: .98em; }
+[data-menu-row] + [data-menu-row] { margin-top: .85rem; }
+[data-menu-try] p[lang] { margin: .2em 0 .35em; font-size: clamp(20px, 2cqi, 26px); }
+[data-menu-try] b { color: var(--green-dark); }
+.menu-blank { display: inline-block; width: 3.5em; border-bottom: 2px dashed var(--ink); }
+[data-menu-try] .sp-switch { margin: 0; }
+[data-menu-try] button { font-size: 1.07em; min-width: 5em; }
+[data-menu-try] [data-retry] { border-color: var(--orange); }
+[data-menu-feedback] { margin: .4em 0 0; font-weight: 600; color: var(--orange); }
+[data-menu-feedback]:empty { margin: 0; }
+[data-menu-compare] { margin: .7em 0 0; }
+[data-menu-actions] { margin: .8rem 0 0; align-items: center; }
+[data-menu-actions] span { margin-right: auto; color: var(--muted); }
+[data-menu-actions] b { color: var(--green-dark); font-size: 1.1em; }
+[data-menu-actions] [data-menu-next] { background: var(--green-dark); color: var(--white); }
+[data-menu-final] h3 { margin: 1rem 0 .45rem; }
+[data-menu-list] { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; margin: .7rem 0; padding: 0; list-style: none; }
+[data-menu-list] button { height: 100%; }
+[data-menu-list] [aria-pressed="true"] { background: var(--sp-soft, var(--soft)); border-color: var(--green-dark); }
+[data-menu-list] [aria-pressed="true"] b::before { content: '✓ '; }
+[data-menu-combine] { align-items: center; justify-content: space-between; }
+[data-menu-combine] span { color: var(--green-dark); font-weight: 600; }
+[data-menu-combine] button:disabled { color: var(--muted); cursor: default; }
+html[data-reading-theme="dark"] .sp [data-menu-pick] { color: color-mix(in srgb, var(--sp-color) 40%, var(--ink)); }
+@container (max-width: 55em) {
+  [data-menu-panel] { grid-template-columns: 33% minmax(0, 1fr); }
+  [data-menu-try] button { padding-inline: .46em; }
+  [data-menu-list] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

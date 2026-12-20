@@ -26,6 +26,11 @@
       "sample": "look at · see · watch · read"
     },
     {
+      "route": "english-cook",
+      "focus": "厨房里的英语",
+      "sample": "boil an egg · steam fish · fry onions · bake bread"
+    },
+    {
       "route": "english-directions",
       "focus": "问路与指路",
       "sample": "turn left · cross the bridge · pass the bakery"
@@ -145,7 +150,8 @@
         "english-win",
         "english-grow",
         "english-clean",
-        "english-directions"
+        "english-directions",
+        "english-cook"
       ],
       "reference": "词性、主谓结构和四种句子用途"
     },

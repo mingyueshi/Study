@@ -1,0 +1,21 @@
+{% extends 'grammar/_verb_topic.html' %}
+{% load static %}
+{% block verb_title %}cook、boil、steam、fry、bake，厨房里的英语{% endblock %}
+{% block verb_hero %}
+  {% include 'grammar/_topic_hero.html' with title="cook、boil、steam、fry、bake，厨房里的英语" intro="有人说 I cook potatoes. 你能确定吃到的是水煮土豆还是烤土豆吗？看看锅里的土豆，再听听点菜的人怎么说。" only %}
+{% endblock %}
+{% block activity_styles %}
+<link rel="stylesheet" href="{% static 'english_cook/cook.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'english_cook/menu.css' %}?v=1">
+{% endblock %}
+{% block activity_scripts %}
+<script src="{% static 'english_cook/kitchen.js' %}?v=1" defer></script>
+<script src="{% static 'english_cook/menu.js' %}?v=1" defer></script>
+{% endblock %}
+{% block observation %}{% include 'english_cook/_kitchen.html' %}{% endblock %}
+{% block cards_heading %}在厨房里，五个词各说了什么？{% endblock %}
+{% block activity %}{% include 'english_cook/_menu.html' %}{% endblock %}
+{% block textbook %}{% include 'english_cook/_reading.html' %}{% endblock %}
+{% block observation_link %}<a href="#kitchen">土豆的四种做法</a>{% endblock %}
+{% block activity_link %}<a href="#menu">从动作到菜名</a>{% endblock %}
+{% block textbook_link %}<a href="#reading">歌谣和词卡</a>{% endblock %}

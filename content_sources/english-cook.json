@@ -1,0 +1,186 @@
+{
+  "cards": [
+    {
+      "id": "cook", "photo": "cook", "label": "做什么饭，谁来做？",
+      "overview": {"ipa": "kʊk", "meaning": "做饭；厨师", "usage": "接食物说做什么，a cook 指做饭的人"},
+      "rule": "说会做饭，用 I can cook. 想说做哪一餐，可以接 breakfast、lunch 或 dinner。怎么做的，还得听下文。",
+      "note": "a good cook 是厨艺好的人，在家做饭也可以这样夸。说职业厨师常用 cook 或 chef。rice cooker 中的 cooker 指做饭的器具。",
+      "examples": [
+        {"before": "I ", "word": "cook", "after": " dinner for our guests.", "zh": "我为客人做晚饭。"},
+        {"before": "Dad ", "word": "cooks", "after": " for us on Sundays.", "zh": "爸爸每周日给我们做饭。"},
+        {"before": "I ", "word": "cooked", "after": " some rice for lunch.", "zh": "我煮了些米饭当午饭。"},
+        {"before": "The soup is still ", "word": "cooking", "after": ".", "zh": "汤还在煮。"}
+      ],
+      "wrong": {"bad": "I can to cook.", "good": "I can cook."}
+    },
+    {
+      "id": "boil", "photo": "pot", "label": "什么在水里？",
+      "overview": {"ipa": "bɔɪl", "meaning": "煮，烧开；沸腾", "usage": "接食物说水煮，水本身也能作主语"},
+      "rule": "boil the water 是把水烧开，boil the eggs 是用沸水煮鸡蛋。动词相同，后面的东西不同。",
+      "note": "The water is boiling. 说水正在沸腾。boiling water 是沸腾的水，boiled water 是烧开过的水，可能已经凉了。",
+      "examples": [
+        {"before": "We ", "word": "boil", "after": " the noodles in water.", "zh": "我们用水煮面条。"},
+        {"before": "The water ", "word": "boils", "after": " quickly in this kettle.", "zh": "用这个壶，水很快就开了。"},
+        {"before": "Mia ", "word": "boiled", "after": " two eggs for breakfast.", "zh": "米娅早饭煮了两个鸡蛋。"},
+        {"before": "The water is ", "word": "boiling", "after": ".", "zh": "水开了，正咕嘟咕嘟地冒泡。"}
+      ],
+      "wrong": {"bad": "The water is boil.", "good": "The water is boiling."}
+    },
+    {
+      "id": "steam", "photo": "steamer", "label": "食物泡在水里吗？",
+      "overview": {"ipa": "stiːm", "meaning": "蒸；蒸汽", "usage": "接食物说用蒸汽加热，也能作名词指蒸汽"},
+      "rule": "看竹蒸笼里的虾饺和烧卖。它们靠下方升起的蒸汽加热。说用这种方法做点心，可以用 steam。",
+      "note": "steam 也能作不可数名词，指蒸汽。Steam rises from the pot. 说有蒸汽从锅里升起来。水煮的锅也会冒热气，判断做法要看食物在哪里。",
+      "examples": [
+        {"before": "We ", "word": "steam", "after": " shrimp dumplings in a bamboo steamer.", "zh": "我们用竹蒸笼蒸虾饺。"},
+        {"before": "Grandma ", "word": "steams", "after": " fish with ginger.", "zh": "奶奶用姜蒸鱼。"},
+        {"before": "They ", "word": "steamed", "after": " the carrots.", "zh": "他们蒸了胡萝卜。"},
+        {"before": "Dad is ", "word": "steaming", "after": " some dumplings.", "zh": "爸爸正在蒸饺子。"}
+      ],
+      "wrong": {"bad": "Dad is steam some dumplings.", "good": "Dad is steaming some dumplings."}
+    },
+    {
+      "id": "fry", "photo": "pan", "label": "煎和炸都能用吗？",
+      "overview": {"ipa": "fraɪ", "meaning": "煎，炸，炒", "usage": "用热油或油脂做食物，常说 fry an egg"},
+      "rule": "少量油煎和浸在油里炸都可以用 fry。说得更细一点，pan-fry 指用平底锅煎，deep-fry 指油炸，stir-fry 指翻炒。",
+      "note": "fry 变 fries、fried 时把 y 改成 i，变 frying 时保留 y。She fries potatoes. 里的 fries 是动词。I'd like some fries. 里的 fries 指炸薯条。",
+      "examples": [
+        {"before": "I ", "word": "fry", "after": " sausages in a pan.", "zh": "我用平底锅煎香肠。"},
+        {"before": "She ", "word": "fries", "after": " the onions in olive oil.", "zh": "她用橄榄油炒洋葱。"},
+        {"before": "We ", "word": "fried", "after": " the fish in a pan.", "zh": "我们用平底锅煎了鱼。"},
+        {"before": "Ben is ", "word": "frying", "after": " slices of potato.", "zh": "本正在煎土豆片。"}
+      ],
+      "wrong": {"bad": "She fryed an egg.", "good": "She fried an egg."}
+    },
+    {
+      "id": "bake", "photo": "oven", "label": "什么在烤箱里？",
+      "overview": {"ipa": "beɪk", "meaning": "烘，烤，焙", "usage": "常接面包、蛋糕，也可以接整个土豆"},
+      "rule": "面团放进烤箱烤成面包，常说 bake bread。带皮烤一个土豆，也常说 bake a potato。",
+      "note": "bake 加 -ing 时去掉末尾的 e。烤箱里也会用到 roast。比如切块拌油烤的土豆常叫 roast potatoes，整只带皮烤的常叫 a baked potato。",
+      "examples": [
+        {"before": "We ", "word": "bake", "after": " these rolls in the oven.", "zh": "我们用烤箱烤这些小圆面包。"},
+        {"before": "My uncle ", "word": "bakes", "after": " cakes for a living.", "zh": "我叔叔靠烤蛋糕谋生。"},
+        {"before": "We ", "word": "baked", "after": " a potato in the oven.", "zh": "我们用烤箱烤了一个土豆。"},
+        {"before": "The cookies are ", "word": "baking", "after": " now.", "zh": "饼干正烤着呢。"}
+      ],
+      "wrong": {"bad": "We're bakeing bread.", "good": "We're baking bread."}
+    }
+  ],
+  "kitchen": {
+    "intro": "四幅剖面图里都是土豆。先找水面，再找土豆。哪一锅的土豆泡在水里？哪一锅的土豆在水面上方？",
+    "items": [
+      {"word": "cook", "label": "没说具体做法", "clue": "这里没有说土豆是煮的、蒸的、煎的还是烤的。", "zh": "我做土豆吃。", "hint": "你听到的是做饭的总称。只凭这句话，能确定用的是哪件厨具吗？"},
+      {"word": "boil", "label": "水里煮", "clue": "水面高过土豆，气泡从锅底升起。", "zh": "我用水煮土豆。", "hint": "找一找水面在哪里。这一锅里的土豆要浸在沸水里。"},
+      {"word": "steam", "label": "隔水蒸", "clue": "土豆搁在蒸屉上，蒸汽从下面升起。", "zh": "我蒸土豆。", "hint": "水在下面，土豆在上面，中间隔着一层带孔的蒸屉。"},
+      {"word": "fry", "label": "锅里煎", "clue": "土豆片贴着锅底，下面有一层油。", "zh": "我用油煎土豆。", "hint": "这句说的是用油来做。找找哪张图里，土豆片下面有一层金黄的油。"},
+      {"word": "bake", "label": "烤箱烤", "clue": "整个土豆放在烤箱里的架子上。", "zh": "我烤土豆。", "hint": "找找哪张图里，完整的土豆放在烤箱的架子上。"}
+    ],
+    "question": {"before": "How do you ", "word": "cook", "after": " them?", "zh": "你是怎么做这些土豆的？"},
+    "tip": "听到 I cook potatoes. 可以再问一句。两个人轮流问答，回答的人选一幅图，说出自己的做法。"
+  },
+  "pairs": [
+    {
+      "id": "job", "label": "厨师和做饭", "title": "这两句里的 cook，哪个指人？",
+      "a": {"id": "cook", "photo": "cook", "en": "a cook", "zh": "一名厨师", "sentence": {"before": "I'm a ", "word": "cook", "after": ".", "zh": "我是一名厨师。"}},
+      "b": {"id": "cook", "photo": "cook", "en": "can cook", "zh": "会做饭", "sentence": {"before": "I can ", "word": "cook", "after": ".", "zh": "我会做饭。"}},
+      "tip": "读到 a，想一想这是在介绍什么人。读到 can，想一想这个人会做什么。一个人会做饭，职业也可能是老师。"
+    },
+    {
+      "id": "method", "label": "做法说清了吗", "title": "想知道土豆怎么做的，哪句回答更具体？",
+      "a": {"id": "cook", "photo": "potatoes", "en": "cooked the potatoes", "zh": "把土豆做熟了", "sentence": {"before": "I ", "word": "cooked", "after": " the potatoes.", "zh": "我把土豆做熟了。"}},
+      "b": {"id": "bake", "photo": "baked", "en": "baked the potatoes", "zh": "烤了土豆", "sentence": {"before": "I ", "word": "baked", "after": " the potatoes.", "zh": "我烤了土豆。"}},
+      "tip": "假如这些土豆是烤熟的，两句话都说得通。第一句说已经做好，第二句还告诉你用了烤的办法。"
+    },
+    {
+      "id": "water", "label": "水里和水上", "title": "同样一盘饺子，水煮还是隔水蒸？",
+      "a": {"id": "boil", "photo": "dumplings", "en": "boil the dumplings", "zh": "煮饺子", "sentence": {"before": "We ", "word": "boil", "after": " the dumplings in water.", "zh": "我们把饺子放在水里煮。"}},
+      "b": {"id": "steam", "photo": "dumplings", "en": "steam the dumplings", "zh": "蒸饺子", "sentence": {"before": "We ", "word": "steam", "after": " the dumplings in a steamer.", "zh": "我们用蒸锅蒸饺子。"}},
+      "tip": "这是两种可选的做法。只看盘里的饺子，不一定能看出做法。回想剖面图，boil 时食物浸在水里，steam 时食物架在水面上方。"
+    },
+    {
+      "id": "eggs", "label": "煮蛋和煎蛋", "title": "都是 an egg，早餐盘里会有什么不同？",
+      "a": {"id": "boil", "photo": "eggs", "en": "boiled an egg", "zh": "煮了一个鸡蛋", "sentence": {"before": "I ", "word": "boiled", "after": " an egg for Ben.", "zh": "我给本煮了一个鸡蛋。"}},
+      "b": {"id": "fry", "photo": "fried", "en": "fried an egg", "zh": "煎了一个鸡蛋", "sentence": {"before": "I ", "word": "fried", "after": " an egg for Ben.", "zh": "我给本煎了一个鸡蛋。"}},
+      "tip": "动词后面都是 an egg。换掉动词，鸡蛋的做法就变了。菜单上的词序和词形也有变化，分别是 a boiled egg 和 a fried egg。"
+    },
+    {
+      "id": "bread", "label": "蒸和烤", "title": "都是面团做的，英文里怎样说出两种做法？",
+      "a": {"id": "steam", "photo": "buns", "en": "steam the buns", "zh": "蒸馒头", "sentence": {"before": "We ", "word": "steam", "after": " the buns in a steamer.", "zh": "我们用蒸锅蒸馒头。"}},
+      "b": {"id": "bake", "photo": "bread", "en": "bake the bread", "zh": "烤面包", "sentence": {"before": "We ", "word": "bake", "after": " the bread in an oven.", "zh": "我们用烤箱烤面包。"}},
+      "tip": "一个用蒸汽，一个用烤箱里的干热。bun 也能指烤出来的小圆面包，想说清楚是蒸制的，可以说 steamed buns。"
+    },
+    {
+      "id": "heat", "label": "烧水和水开", "title": "同一个 boil，谁在做什么？",
+      "a": {"id": "boil", "photo": "water", "en": "boiling the water", "zh": "正在把水烧开", "sentence": {"before": "I'm ", "word": "boiling", "after": " the water.", "zh": "我正在烧水。"}},
+      "b": {"id": "boil", "photo": "water", "en": "the water is boiling", "zh": "水正在沸腾", "sentence": {"before": "The water is ", "word": "boiling", "after": ".", "zh": "水正在沸腾。"}},
+      "tip": "第一句的主语是 I，boil 后面有宾语 the water，说我正在做什么。第二句把 the water 放到主语的位置，boil 后面不接宾语，说水发生了什么变化。"
+    }
+  ],
+  "phrases": [
+    {"id": "cook", "en": "cook dinner", "zh": "做晚饭"},
+    {"id": "cook", "en": "cook for two", "zh": "做两人份的饭"},
+    {"id": "cook", "en": "cook rice", "zh": "煮米饭"},
+    {"id": "cook", "en": "a great cook", "zh": "厨艺很棒的人"},
+    {"id": "boil", "en": "boil an egg", "zh": "煮个鸡蛋"},
+    {"id": "boil", "en": "boil some water", "zh": "烧点开水"},
+    {"id": "boil", "en": "boil noodles", "zh": "煮面条"},
+    {"id": "boil", "en": "bring the soup to a boil", "zh": "把汤煮开（boil 作名词）"},
+    {"id": "steam", "en": "steam fish", "zh": "蒸鱼"},
+    {"id": "steam", "en": "steam some rice", "zh": "蒸些米饭"},
+    {"id": "steam", "en": "steam vegetables", "zh": "蒸蔬菜"},
+    {"id": "steam", "en": "steamed dumplings", "zh": "蒸饺"},
+    {"id": "fry", "en": "fry an egg", "zh": "煎个鸡蛋"},
+    {"id": "fry", "en": "fry onions in oil", "zh": "用油炒洋葱"},
+    {"id": "fry", "en": "fried rice", "zh": "炒饭"},
+    {"id": "fry", "en": "a frying pan", "zh": "平底煎锅"},
+    {"id": "bake", "en": "bake bread", "zh": "烤面包"},
+    {"id": "bake", "en": "bake a cake", "zh": "烤蛋糕"},
+    {"id": "bake", "en": "bake cookies", "zh": "烤小饼干"},
+    {"id": "bake", "en": "a baked potato", "zh": "一个烤土豆"}
+  ],
+  "reading": [
+    {"id": "4b-u1-d1", "anchor": "dialogue-6797edc1-f5c0-4e21-b190-f12295486bbc",
+     "example": {"before": "I'm a ", "word": "cook", "after": ".", "zh": "我是一名厨师。"},
+     "question": "把 cook 换成 teacher，前面留什么？", "tip": "保留 I'm a，就变成 I'm a teacher. 这一行歌谣在介绍职业，cook 是可数名词。"},
+    {"id": "4b-u3-d1", "anchor": "dialogue-98baa7af-8ad1-4514-b8ed-6cff59860961",
+     "example": {"before": "I can ", "word": "cook", "after": ".", "zh": "我会做饭。"},
+     "question": "把 cook 换成 bake，词尾要变吗？", "tip": "can 后接动词原形。I can bake. 可以用来介绍自己会烘焙。换成 She can bake. 也沿用原形。"},
+    {"id": "bake", "anchor": "w-8438c2fd-96dc-4c93-9b1f-b35395da8e5c",
+     "example": {"before": "", "word": "bake", "after": " a potato", "zh": "烤一个土豆"},
+     "question": "从动作变成菜名，bake 要怎么变？", "tip": "词卡里 bake a potato 说动作。点菜时用 a baked potato，baked 修饰 potato，表示土豆的做法。"}
+  ],
+  "extensions": [
+    {
+      "title": "boiling water 和 boiled water 都烫吗？",
+      "text": "boiling 说眼下正在发生的变化，boiled 说明水曾经烧开过。听到 boiled water 还不能判断它现在的温度。两种形式都能放在 water 前面修饰它。",
+      "examples": [
+        {"en": "Look at the bubbles in the boiling water.", "zh": "看看沸水里的气泡。"},
+        {"en": "The boiled water is cool now.", "zh": "烧开过的水现在已经凉了。"}
+      ]
+    },
+    {
+      "title": "fried 写法一样，在句子里做的事也一样吗？",
+      "text": "第一句的 fried 是过去式，跟在主语后面，说做了什么。第二句的 fried 是过去分词，放在 rice 前面说明做法。第二句真正随时间变化的动词是 order 的过去式 ordered。",
+      "examples": [
+        {"en": "I fried some rice yesterday.", "zh": "我昨天炒了些米饭。"},
+        {"en": "I ordered fried rice yesterday.", "zh": "我昨天点了炒饭。"}
+      ]
+    }
+  ],
+  "links": [
+    {"route": "english-senses", "anchor": "pair-sample", "label": "尝一口汤和汤尝起来咸"},
+    {"route": "english-make", "anchor": "word-make", "label": "做蛋糕和作决定，make 怎么用"},
+    {"route": "english-shop", "label": "买菜时怎样数鸡蛋和面包"},
+    {"route": "english-clean", "anchor": "pair-dishes", "label": "饭后清洗餐具，clean 还是 wash"}
+  ],
+  "sources": [
+    {"label": "剑桥词典 · cook 作动词和名词", "url": "https://dictionary.cambridge.org/dictionary/english/cook"},
+    {"label": "剑桥词典 · cooker 和厨房用具", "url": "https://dictionary.cambridge.org/dictionary/english/cooker"},
+    {"label": "剑桥词典 · boil 的及物与不及物用法", "url": "https://dictionary.cambridge.org/dictionary/english/boil"},
+    {"label": "剑桥词典 · steam 和蒸汽", "url": "https://dictionary.cambridge.org/dictionary/english/steam"},
+    {"label": "剑桥词典 · fry 的几种做法和词形", "url": "https://dictionary.cambridge.org/dictionary/english/fry"},
+    {"label": "剑桥词典 · bake 的发音与用法", "url": "https://dictionary.cambridge.org/dictionary/english/bake"},
+    {"label": "英国蔬菜商店里的商品名 · baking potatoes", "url": "https://www.cotswoldvegbox.com/products/baking-potatoes-individual"},
+    {"label": "剑桥词典 · baked potato", "url": "https://dictionary.cambridge.org/dictionary/english/baked-potato"}
+  ]
+}

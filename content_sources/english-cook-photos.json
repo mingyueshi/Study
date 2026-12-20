@@ -1,0 +1,137 @@
+{
+  "cook": {
+    "file": "cook.jpg",
+    "alt": "厨师穿着白色工作服，正在给盘里的菜做装饰。",
+    "caption": "试着说“我是一名厨师”和“我会做饭”。两句话里，cook 前面分别用什么词？",
+    "author": "Jocafri",
+    "url": "https://commons.wikimedia.org/wiki/File:Chef_prepara_un_plato_con_cubetas_gastronorm_a_su_lado.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "pot": {
+    "file": "pot.jpg",
+    "alt": "一团面条浸在锅里的热水中，水面上翻滚着气泡。",
+    "caption": "面条浸在水里。说“我在煮面”和“水在沸腾”，能用同一个动词吗？",
+    "author": "Fandwisdoywci",
+    "url": "https://commons.wikimedia.org/wiki/File:HK_Boiling_hot_water_n_noodle_August_2018_IX2_pot_05.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "steamer": {
+    "file": "steamer.jpg",
+    "alt": "两笼点心摆在桌上。左边是虾饺，右边是烧卖，下面垫着带孔的纸。",
+    "caption": "看看蒸笼底的孔。蒸的时候，锅里的水和笼里的点心隔开了，热气从哪里上来？",
+    "author": "Peachyeung316",
+    "url": "https://commons.wikimedia.org/wiki/File:Har_Gow_and_Shumai_at_DK_Chinese_Restaurtant.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "pan": {
+    "file": "pan.jpg",
+    "alt": "平底锅里有四根香肠，贴过锅底的几面已经煎成了金黄色。",
+    "caption": "锅底只有薄薄一层油。说煎香肠时，你会用哪个动词？",
+    "author": "Rene Ehrhardt",
+    "url": "https://commons.wikimedia.org/wiki/File:Pan_frying_sausages.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "oven": {
+    "file": "oven.jpg",
+    "alt": "几个圆面包刚从烤炉里取出，金棕色的面包皮上留着浅色的面粉花纹。",
+    "caption": "看到面包后面的烤炉了吗？要告诉别人这面包是怎么做出来的，可以用哪个动词？",
+    "author": "FotoDawg (Flickr)",
+    "url": "https://commons.wikimedia.org/wiki/File:Freshly_baked_bread_loaves.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "eggs": {
+    "file": "eggs.jpg",
+    "alt": "三个鸡蛋放在蓝色蛋杯里，顶部的壳已剥开。从左到右，蛋黄越来越凝固。",
+    "caption": "这三个蛋都是水煮的，只是煮的时间不同。指着其中一个，想想怎样用英语点一个水煮蛋。",
+    "author": "Wikisearcher",
+    "url": "https://commons.wikimedia.org/wiki/File:Boiled_eggs,_increasing_in_boiling_time_from_left_to_right.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "fried": {
+    "file": "fried.jpg",
+    "alt": "一只鸡蛋在黑色的锅里摊开，白色的蛋白包围着圆圆的橙黄色蛋黄。",
+    "caption": "鸡蛋打进锅里，蛋白铺开了。说“煎一个蛋”和点“一个煎蛋”时，fry 的写法有什么变化？",
+    "author": "Matthew Murdoch",
+    "url": "https://commons.wikimedia.org/wiki/File:Fried_Egg_2.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "buns": {
+    "file": "buns.jpg",
+    "alt": "带孔的蒸屉上摆着许多面点，中间有好几个方方的白馒头。",
+    "caption": "看蒸屉中间的白馒头。要点几个蒸馒头，怎样用一个词放在 buns 前面说清做法？",
+    "author": "Sfllaw",
+    "url": "https://commons.wikimedia.org/wiki/File:ClassicwhiteMantou.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "bread": {
+    "file": "bread.jpg",
+    "alt": "切开的圆面包放在黑色砧板上，金褐色的外皮包着浅色的面包心。",
+    "caption": "馒头和面包都能用面粉做。一个放进蒸笼，一个送进烤炉，讲做法时要换哪个词？",
+    "author": "Nutrition, Food Safety & Health",
+    "url": "https://commons.wikimedia.org/wiki/File:Sliced_loaf_of_sourdough_bread.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "potatoes": {
+    "file": "potatoes.jpg",
+    "alt": "筐里摆满刚收获的土豆，浅褐色的表皮上还留着泥土。",
+    "caption": "同样的土豆，放进水里、放在蒸屉上、放进油锅或送进烤箱，分别可以怎样说？",
+    "author": "PROPOLI87",
+    "url": "https://commons.wikimedia.org/wiki/File:Patate_appena_raccolte.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "baked": {
+    "file": "baked.jpg",
+    "alt": "一个带皮烤土豆从中间剖开，露出浅黄色的薯肉，上面有一块黄油。",
+    "caption": "点一个烤土豆，怎样把表示做法的词放在 potato 前面？",
+    "author": "Renee Comet / National Cancer Institute",
+    "url": "https://commons.wikimedia.org/wiki/File:BakedPotatoWithButter.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "water": {
+    "file": "water.jpg",
+    "alt": "炉子上有一口双耳锅，锅里的清水正在沸腾，水面冒出许多大气泡。",
+    "caption": "先说“我把水烧开了”，再说“水开了”。两句话里，水分别放在动词的哪一边？",
+    "author": "GRAN",
+    "url": "https://commons.wikimedia.org/wiki/File:Boiling_water.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "soup": {
+    "file": "soup.jpg",
+    "alt": "一只深绿色宽边碗里盛着橙红色的番茄汤。",
+    "caption": "晚餐有一碗番茄汤。如果只想说“我做了晚饭”，哪个动词就够了？",
+    "author": "Stu Spivack",
+    "url": "https://commons.wikimedia.org/wiki/File:Tomato_soup.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "dumplings": {
+    "file": "dumplings.jpg",
+    "alt": "盘子里摆着一圈饺子，饺子上撒着葱花。",
+    "caption": "只看装盘的饺子，能确定是水煮的还是蒸的吗？听一听句子里有没有说做法。",
+    "author": "David Pursehouse from Kawasaki, Japan",
+    "url": "https://commons.wikimedia.org/wiki/File:Chinese_dumplings_(Jiaozi)_(2196005904).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "cake": {
+    "file": "cake.jpg",
+    "alt": "一块方形生日蛋糕上插着许多点燃的彩色蜡烛。",
+    "caption": "从拌面糊到装饰蛋糕有好几步。哪一步和烤箱有关，英语里可以用哪个词？",
+    "author": "Pdpics (pdpics.com)",
+    "url": "https://commons.wikimedia.org/wiki/File:Birthday_Cake_Candles.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  }
+}

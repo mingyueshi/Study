@@ -1,0 +1,74 @@
+.sp-cook { --sp-color: #794071; --sp-soft: #f9eafa; --sp-tint-line: #d49bd1; }
+.sp-boil { --sp-color: #1d5a91; --sp-soft: #e1f2ff; --sp-tint-line: #8fbde5; }
+.sp-steam { --sp-color: #0e6751; --sp-soft: #dbf3e9; --sp-tint-line: #8dcab5; }
+.sp-fry { --sp-color: #85470c; --sp-soft: #fff2d2; --sp-tint-line: #e8ad4e; }
+.sp-bake { --sp-color: #9f3b27; --sp-soft: #ffebe4; --sp-tint-line: #ee9d8e; }
+
+.kitchen-actions, .kitchen-feedback { align-items: center; }
+.kitchen-actions [data-kitchen-start], .kitchen-feedback button {
+  color: var(--white); background: var(--green-dark);
+}
+.kitchen-actions button, .kitchen-general, .kitchen-label { gap: .4em; }
+.kitchen-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.6rem, 1.4cqi, 1.2rem); }
+[data-kitchen-pick] {
+  color: var(--ink); font: inherit; line-height: 1.4; font-weight: 650; padding: 0; cursor: pointer;
+  background: var(--white); border: 2px solid var(--line); border-radius: .75rem; overflow: hidden;
+}
+.cook-figure { display: block; width: 100%; background: var(--sp-soft); }
+.kitchen-general, .kitchen-label {
+  display: flex; align-items: center; justify-content: center; padding: .4em; min-height: 46px;
+}
+.kitchen-general { margin-top: .65rem; width: 100%; }
+[data-kitchen-pick] b { font-size: 1.2em; color: var(--sp-color); }
+[data-kitchen-pick]:disabled { cursor: default; }
+[data-kitchen-pick]:enabled:hover { border-color: var(--sp-tint-line); }
+[data-kitchen-pick][data-match] { background: var(--sp-soft); border-color: var(--sp-color); }
+[data-kitchen-pick][data-retry] { border-color: var(--orange); border-style: dashed; }
+[data-listening] [data-kitchen-pick] :is(b, .sp-speaker) { display: none; }
+.kitchen-answer {
+  margin-top: .65rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center; gap: 1rem;
+}
+.kitchen-feedback { margin: .6rem 0 0; font-weight: 650; color: var(--green-dark); }
+.kitchen-feedback:has([data-kitchen-feedback]:empty) { margin: 0; }
+.cook-reading { display: grid; gap: 1.15rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cook-reading article { border-top: 1px solid var(--line); }
+.cook-reading header {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: .4em; margin: .65rem 0;
+}
+.cook-reading h3 { font-size: 1.06em; margin: 0; }
+.sp-one-photo .sp-photo img, .spq-layout .sp-photo img, .sp-photo[data-photo="eggs"] img {
+  object-fit: contain; background: var(--soft);
+}
+.sp-one-photo .sp-photo img { max-height: 23rem; }
+@container (min-width: 54em) {
+  .sp-cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .sp-card { grid-column: span 2; }
+  .sp-card:nth-last-child(-n+2) { grid-column: span 3; }
+  .sp-card:nth-last-child(-n+2) > .sp-photo img { aspect-ratio: 2.5; }
+}
+@container (max-width: 65em) {
+  .cook-reading { grid-template-columns: minmax(0, 1fr); }
+  .kitchen-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 54em) {
+  .sp-cards { grid-template-columns: minmax(0, 1fr); }
+  .sp-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-content: start; column-gap: .8rem; }
+  .sp-card > .sp-photo { grid-column: 1; grid-row: 1 / 4; align-self: start; }
+  .sp-card :is(details, .sp-audio-status, [data-sp-return]) { grid-column: 1 / -1; }
+  .sp-card > .sp-photo img { aspect-ratio: 1.25; }
+}
+@container (max-width: 720px) {
+  html[data-reading-size="large"] .word-overview table { font-size: .92em; }
+  .word-overview .overview-example { min-width: 6.3em; }
+  .word-overview .overview-pos { min-width: 4.2em; }
+  .word-overview .overview-meaning { min-width: 4.8em; word-break: keep-all; text-wrap: balance; }
+  .word-overview .overview-word { gap: .1em .2em; }
+  .word-overview .overview-word b { font-size: 1.13em; }
+}
+html[data-reading-theme="dark"] .sp :is(.sp-cook, .sp-boil, .sp-steam, .sp-fry, .sp-bake) { --sp-soft: var(--soft); }
+html[data-reading-theme="dark"] [data-sp-filter]:not([data-sp-filter="all"])[aria-pressed="true"] { color: #fff; }
+html[data-reading-theme="dark"] [data-kitchen-pick] b { color: color-mix(in srgb, var(--sp-color) 40%, var(--ink)); }
+html[data-reading-theme="dark"] [data-kitchen-pick][data-match] { border-color: var(--sp-tint-line); }
+html[data-reading-theme="dark"] .cook-figure { background: #abc9c9; }

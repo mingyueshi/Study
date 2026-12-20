@@ -34,7 +34,7 @@ class GrammarNavigationTests(TestCase):
         expected = {
             'basics': ['english-prepositions', 'english-looking', 'english-speaking', 'english-bring', 'english-borrow',
                        'english-wear', 'english-senses', 'english-find', 'english-learn', 'english-make',
-                       'english-win', 'english-grow', 'english-clean', 'english-directions'],
+                       'english-win', 'english-grow', 'english-clean', 'english-directions', 'english-cook'],
             'nouns': ['english-shop', 'plurals'],
             'articles': ['english-shop', 'english-go'],
             'pronouns': ['pronouns'],

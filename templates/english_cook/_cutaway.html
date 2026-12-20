@@ -1,0 +1,85 @@
+<svg viewBox="0 0 320 200" aria-hidden="true" class="cook-figure" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="tiles-{{ kind }}" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 40V0H40" stroke="#fff" stroke-width="3" opacity=".66"/>
+    </pattern>
+    <g id="potato-{{ kind }}">
+      <path d="M-31 2C-32-12-16-22 1-20C16-18 32-15 31-1C30 13 16 19 0 19C-20 20-30 14-31 2Z" fill="#edb45a" stroke="#905127" stroke-width="2.5"/>
+      <path d="M-28 0Q-19 14 6 12Q23 10 29 0C28 12 13 18-1 17Q-29 18-28 0" fill="#d78e3f"/>
+      <path d="M-21-6Q-16-12-5-13" stroke="#ffe4a5" stroke-width="4"/>
+      <path d="M-15 4l2-1M9-10l2 1M18 3l1-1M-2 10l1 1" stroke="#985726" stroke-width="3"/>
+    </g>
+    <g id="vapor-{{ kind }}" stroke-width="4" stroke="#448e93">
+      <path d="M0 0C12-11-12-18 2-30M20 0C32-11 8-18 22-30"/>
+    </g>
+  </defs>
+  <path fill="url(#tiles-{{ kind }})" d="M0 0H320V166H0Z"/>
+  <path fill="#f2d9b8" d="M0 166H320V200H0Z"/>
+  <path stroke="#d0a477" stroke-width="2" d="M0 166H320"/>
+  <ellipse cx="160" cy="178" rx="116" ry="9" fill="#be895e" opacity=".32"/>
+  {% if kind == 'bake' %}
+  <rect x="39" y="16" width="242" height="162" rx="14" fill="#e0a172" stroke="#683f32" stroke-width="4"/>
+  <path d="M43 50H277" stroke="#73482d" stroke-width="3"/>
+  <rect x="57" y="26" width="67" height="14" rx="4" fill="#3c4951"/>
+  <path d="M67 33H83M93 33H110" stroke="#ffc771" stroke-width="4"/>
+  <g fill="#fff5d4" stroke="#6e4431" stroke-width="3">
+    <circle cx="206" cy="33" r="10"/><circle cx="247" cy="33" r="10"/>
+    <path d="M206 26V32M252 28L247 33"/>
+  </g>
+  <rect x="53" y="61" width="214" height="103" rx="8" fill="#593730" stroke="#44342c" stroke-width="4"/>
+  <rect x="63" y="70" width="194" height="84" rx="6" fill="#9f5638"/>
+  <path d="M73 79H247M73 148H247" stroke="#ffbb65" stroke-width="5"/>
+  <use href="#potato-bake" transform="translate(119 111) rotate(8) scale(1.18)"/>
+  <use href="#potato-bake" transform="translate(200 112) rotate(-8) scale(1.12)"/>
+  <path d="M69 135H251" stroke="#ede2d7" stroke-width="6"/>
+  {% elif kind == 'fry' %}
+  <path d="M48 158H237L244 177H40Z" fill="#3b555c"/>
+  <path d="M57 152H229" stroke="#e3793e" stroke-width="7"/>
+  <path d="M225 121L270 92" stroke="#33474c" stroke-width="11"/>
+  <path d="M252 105L302 75" stroke="#975135" stroke-width="21"/>
+  <path d="M252 100L300 72" stroke="#df9860" stroke-width="7"/>
+  <path d="M18 86H259L232 134Q226 145 208 145H68Q49 145 44 133Z" fill="#53666a" stroke="#233f47" stroke-width="5"/>
+  <path d="M39 103Q112 106 163 102T238 103L222 128Q220 132 208 132H68Q56 132 54 128Z" fill="#f1ad26"/>
+  <path d="M53 119H221" stroke="#ffe975" stroke-width="5" stroke-dasharray="13 16"/>
+  <g fill="#ffd66d" stroke="#a35c20" stroke-width="3.5">
+    <rect x="42" y="92" width="63" height="20" rx="10" transform="rotate(8 73 102)"/>
+    <rect x="110" y="89" width="56" height="22" rx="10" transform="rotate(-7 138 100)"/>
+    <rect x="173" y="94" width="58" height="18" rx="9"/>
+  </g>
+  <path stroke="#fff3ad" stroke-width="5" d="M57 98L83 101M120 98L147 95M183 101H215"/>
+  <path d="M43 72L35 58M65 66L67 44M110 70L118 57M174 61L171 41M205 69L215 56" stroke="#b26122" stroke-width="4"/>
+  <g fill="#e79925"><circle cx="91" cy="48" r="5"/><circle cx="146" cy="68" r="4"/><circle cx="187" cy="27" r="4"/></g>
+  {% else %}
+  <path d="M64 161H256L265 177H55Z" fill="#3b555c"/>
+  <path d="M76 155H244" stroke="#e3793e" stroke-width="7"/>
+  <path d="M58 72H22Q22 97 58 97M262 72H298Q298 97 262 97" stroke="#324c52" stroke-width="10"/>
+  <path d="M52 49H268V126Q268 149 245 149H75Q52 149 52 126Z" fill="#fefaea" stroke="#314e53" stroke-width="4"/>
+  {% if kind == 'boil' %}
+  <path d="M56 73Q75 68 108 73T160 73T212 73T264 73V123Q264 145 242 145H78Q56 145 56 123Z" fill="#68c8e8"/>
+  <path d="M56 73Q75 68 108 73T160 73T212 73T264 73" stroke="#1282b6" stroke-width="4"/>
+  <use href="#potato-boil" transform="translate(118 113) rotate(11)"/>
+  <use href="#potato-boil" transform="translate(199 110) rotate(-14)"/>
+  <use href="#vapor-boil" transform="translate(119 38)"/>
+  <use href="#vapor-boil" transform="translate(181 36)"/>
+  {% else %}
+  <path d="M56 120Q75 114 108 120T160 120T212 120T264 120V125Q264 145 244 145H76Q56 145 56 125Z" fill="#68c8e8"/>
+  <path d="M56 120Q75 114 108 120T160 120T212 120T264 120" stroke="#1282b6" stroke-width="4"/>
+  <use href="#vapor-steam" transform="translate(81 110) scale(.8)"/>
+  <use href="#vapor-steam" transform="translate(151 110) scale(.8)"/>
+  <use href="#vapor-steam" transform="translate(219 110) scale(.8)"/>
+  <path fill="#ac7343" d="M56 68H264V80H56Z"/>
+  <path d="M62 74H257" stroke="#fff8dc" stroke-width="5" stroke-dasharray="9 14"/>
+  <use href="#potato-steam" transform="translate(119 47) rotate(11)"/>
+  <use href="#potato-steam" transform="translate(202 47) rotate(-14)"/>
+  {% endif %}
+  <g stroke="#f2feff" stroke-width="2.5">
+    <circle cx="79" cy="130" r="5"/><circle cx="134" cy="137" r="3"/><circle cx="159" cy="127" r="5"/>
+    <circle cx="236" cy="131" r="6"/><circle cx="185" cy="136" r="4"/>
+    {% if kind == 'boil' %}
+    <circle cx="75" cy="98" r="6"/><circle cx="84" cy="84" r="4"/><circle cx="162" cy="95" r="7"/>
+    <circle cx="246" cy="87" r="5"/><circle cx="246" cy="112" r="3"/><circle cx="155" cy="111" r="3"/>
+    {% endif %}
+  </g>
+  <path d="M52 49V126Q52 149 75 149H245Q268 149 268 126V49M48 49H66M254 49H272" stroke="#314e53" stroke-width="9"/>
+  {% endif %}
+</svg>

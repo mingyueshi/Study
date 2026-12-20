@@ -1,0 +1,317 @@
+{
+  "title": "听懂厨房里的英语",
+  "intro": "先找线索，食物在水里、蒸屉上、油锅里，还是烤箱里？再看谁在做、什么时候做。改错只换画线处，听辨可以重听或读原文。照片帮助认出食物和厨具，具体做法以题中的描述为准。",
+  "fill": [
+    {
+      "id": "waterline", "target": "pair-water",
+      "en": "We ___ the potatoes in salted water.", "answer": "boil",
+      "clue": "我们平常把土豆放进加了盐的水里煮，水没过土豆，锅里不断冒泡。",
+      "hints": {
+        "steam": "隔水蒸时，土豆在水面上方。这里的土豆整个泡在哪里？",
+        "fry": "煎或炸常用油。再看看 in salted water，锅里装的是什么？"
+      },
+      "why": "boil the potatoes 是把土豆放在沸水里煮。in salted water 说明土豆直接泡在盐水里。"
+    },
+    {
+      "id": "loaves", "target": "pair-bread",
+      "en": "Mia ___ two loaves of bread every Sunday.", "answer": "bakes",
+      "clue": "每个星期天，Mia 都用烤箱烤两条面包。",
+      "hints": {
+        "steams": "蒸面食用的是水蒸气。Mia 用的是烤箱，靠热空气把面包烤熟。",
+        "bake": "做法对了。动词跟着 Mia 变，还是跟着后面的两条面包变？"
+      },
+      "why": "Mia 是一个人，介绍她的习惯要说 bakes。two loaves of bread 是两条面包，一条则说 a loaf of bread。"
+    },
+    {
+      "id": "talent", "target": "pair-job",
+      "en": "Can your brother ___?", "answer": "cook",
+      "clue": "同学提到哥哥常帮家里做事。你想问这位同学，他哥哥会不会做饭。",
+      "hints": {
+        "cooks": "把问句还原成 Your brother can ...，想想 can 后面还用加 s 吗？",
+        "baking": "你想问的是做饭这项本领，没限定烘焙。can 后还需要动词原形。"
+      },
+      "why": "Can your brother cook? 问哥哥会不会做饭。Is your brother a cook? 才是问他是不是厨师。"
+    },
+    {
+      "id": "breakfast", "target": "pair-eggs",
+      "en": "I ___ an egg for breakfast yesterday.", "answer": "fried",
+      "clue": "昨天早上，我把鸡蛋打进抹了油的平底锅里，蛋白边缘煎得焦黄。",
+      "hints": {
+        "boiled": "水煮蛋也能当早餐。题目里鸡蛋碰到的是锅里的水，还是锅底的油？",
+        "fries": "yesterday 指昨天。再看主语 I，这里能用第三人称单数吗？"
+      },
+      "why": "fried an egg 表示煎了一个鸡蛋。fry 变过去式时，先把 y 变成 i，再加 ed。"
+    },
+    {
+      "id": "basket", "target": "pair-water",
+      "en": "We usually ___ broccoli in a basket over hot water.", "answer": "steam",
+      "clue": "西兰花放在蒸篮里，和下方的水隔着一段距离。水蒸气从小孔里升上来。",
+      "hints": {
+        "boil": "要水煮西兰花，菜会直接浸在水里。这里的 over 说明蒸篮在水的哪一边？",
+        "bake": "烤箱也能把蔬菜做熟。这里穿过蒸篮小孔、接触西兰花的是什么？"
+      },
+      "why": "steam broccoli 表示蒸西兰花。over hot water 说明蒸篮在热水上方，和 in hot water 的位置不同。"
+    },
+    {
+      "id": "shift",
+      "en": "Dad ___ dinner on weekdays, and I set the table.", "answer": "cooks",
+      "clue": "我们平日里这样分工，爸爸做晚饭，我摆餐具。",
+      "hints": {
+        "cook": "留意逗号前后各是谁在做事。做晚饭的只有 Dad 一个人。",
+        "boiling": "分工表没指定水煮哪道菜。句中 Dad 后面也没有 is 来和 -ing 搭配。"
+      },
+      "why": "介绍爸爸平时做什么，用 Dad cooks dinner。后半句换成 I 作主语，所以说 I set the table。"
+    },
+    {
+      "id": "fish",
+      "en": "Grandpa ___ the fish with ginger last night.", "answer": "steamed",
+      "clue": "昨晚，爷爷把鱼和姜丝放在盘子里，连盘一起搁在蒸架上。鱼只接触到水蒸气。",
+      "hints": {
+        "boiled": "蒸架把盘子托在水面上方。鱼有没有直接放到沸水里？",
+        "fried": "姜丝可以搭配煎鱼，也可以搭配蒸鱼。再看看鱼放在盘子里还是油锅里。"
+      },
+      "why": "steamed the fish 表示蒸了鱼。with ginger 说用了什么配料，last night 提醒我们用过去式。"
+    },
+    {
+      "id": "onions",
+      "en": "Ben ___ the onions in a little oil first.", "answer": "fries",
+      "clue": "你在介绍 Ben 平常做汤的第一步。他先用少量油把洋葱炒香。",
+      "hints": {
+        "steams": "想想蒸屉下面装的是什么。in a little oil 提示洋葱在少量油里翻炒。",
+        "fry": "Ben 是第三人称单数。fry 的词尾是辅音字母加 y，变形时要留意 y。"
+      },
+      "why": "这里 fry 表示用油炒。Ben fries the onions 里的 fries 是动词。单看菜单，fries 还可以指薯条。"
+    },
+    {
+      "id": "kettle", "target": "pair-heat",
+      "en": "The kettle switches off when the water ___.", "answer": "boils",
+      "clue": "介绍家里的电水壶。水一沸腾，水壶就会自动断电。",
+      "hints": {
+        "boil": "when 后是谁发生了变化？water 表示水，在这里按单数处理。",
+        "steams": "steams 可以描述冒热气。题目说的是整壶水烧开，哪一个词能准确说出沸腾？"
+      },
+      "why": "the water boils 是水沸腾了。换成人作主语，We boil the water. 表示我们把水烧开。"
+    },
+    {
+      "id": "wok",
+      "en": "Do you ___ the tofu in oil or eat it cold?", "answer": "fry",
+      "clue": "你问朋友喜欢怎样吃豆腐，是放在油里煎，还是凉着吃？",
+      "hints": {
+        "steam": "蒸豆腐需要水蒸气，这里已经给出 in oil。",
+        "fried": "fried tofu 可以作菜名。这里 Do you 后面要填一个与 eat 并列的动词。"
+      },
+      "why": "Do you fry ... or eat ...? 给出两种吃法，fry 和 eat 都用原形。fry the tofu in oil 是用油煎豆腐。"
+    },
+    {
+      "id": "guests", "target": "pair-method",
+      "en": "We ___ for ten people last Saturday.", "answer": "cooked",
+      "clue": "上周六家里来了客人。我们给十个人做了饭，没细说做了哪些菜。",
+      "hints": {
+        "cook": "for ten people 指给十个人做饭。再找句尾的时间提示，事情已经发生了吗？",
+        "baking": "句子只说做饭，没提烘焙。单独一个 -ing 形式也没法交代上周六做了什么。"
+      },
+      "why": "cook for someone 表示给某人做饭，不必列出菜名。last Saturday 把事情放在过去，因此说 cooked。"
+    },
+    {
+      "id": "rice",
+      "en": "My aunt ___ sticky rice in a bamboo basket.", "answer": "steams",
+      "clue": "姑姑习惯把糯米放在竹篮里，架在沸水上方，利用升起的水蒸气做熟。",
+      "hints": {
+        "boils": "两种做法都用水。糯米在竹篮里，和水面之间还隔着一段距离。",
+        "steam": "做法选对了。My aunt 是一个人，讲她的习惯时，动词末尾还少什么？"
+      },
+      "why": "steam sticky rice 是蒸糯米。主语 My aunt 是第三人称单数，所以动词用 steams。"
+    },
+    {
+      "id": "tea", "target": "pair-heat",
+      "en": "I ___ some water for tea an hour ago.", "answer": "boiled",
+      "clue": "一小时前，我为了泡茶烧开了一些水。",
+      "hints": {
+        "steamed": "水在这里是被烧开的东西。想想蒸食物时，水蒸气通常作用在什么上面。",
+        "boils": "an hour ago 指一小时前。再看看主语 I，这里应该用过去式还是第三人称单数？"
+      },
+      "why": "boiled some water 是烧开了一些水。人作主语，水放在动作后面。换成 The water boiled. 则是水开了。"
+    },
+    {
+      "id": "pan-name",
+      "en": "The eggs are in the ___ pan.", "answer": "frying",
+      "clue": "你在找鸡蛋。朋友说鸡蛋在那口平底煎锅里。请补全厨具的名字。",
+      "hints": {
+        "fried": "fried egg 表示煎好的鸡蛋。这里要给锅取名，想想它是用来做什么的。",
+        "baking": "baking pan 通常放进烤箱。这里要找的是用来煎蛋的锅。"
+      },
+      "why": "frying pan 是平底煎锅，frying 说明锅的用途。对比 a fried egg，fried 则说明鸡蛋是怎么做的。"
+    },
+    {
+      "id": "cookies", "target": "pair-method",
+      "en": "Let's ___ some cookies for the school fair.", "answer": "bake",
+      "clue": "大家准备把切成星星形状的饼干面团送进烤箱。你提议为校园义卖会烤一些饼干。",
+      "hints": {
+        "fry": "想想饼干面团接下来去哪儿。这个计划要用烤箱，没提油锅。",
+        "bakes": "Let's 是邀请大家一起做。后面还要给动词加 s 吗？"
+      },
+      "why": "bake cookies 指烤饼干。用 Let's 提建议时，动词用原形。for the school fair 说明是为校园义卖会准备的。"
+    }
+  ],
+  "fix": [
+    {
+      "id": "potatoes", "photo": "potatoes",
+      "en": "We are ___ some of these potatoes in the oven.", "wrong": "boiling", "answer": "baking",
+      "clue": "照片里是刚收上来的土豆。我们挑了几个，正把它们整个放在烤箱里烤。",
+      "hints": {
+        "boiling": "进行时的形式对了。再看 in the oven，土豆是在沸水里，还是在烤箱里？",
+        "bake": "We are 后面要接正在做的动作。bake 加 -ing 时，词尾的 e 怎么处理？"
+      },
+      "why": "are baking 表示正在烤。bake 去掉词尾的 e 再加 ing。some of these potatoes 指这些土豆中的一部分。"
+    },
+    {
+      "id": "soup", "photo": "soup",
+      "en": "What's Dad ___ for lunch?", "wrong": "cooks", "answer": "cooking",
+      "clue": "你闻到了香味，还没看见午饭吃什么。请问爸爸现在正做什么菜。照片里的番茄汤是他准备的其中一道。",
+      "hints": {
+        "cooks": "这里的 What's 可以展开成 What is。is 已经随 Dad 变化了，后面的动词用哪种形式？",
+        "bake": "提问时还不知道爸爸用什么做法。想想怎样泛指做饭，再和 is 搭配表示正在做。"
+      },
+      "why": "What's Dad cooking for lunch? 问爸爸午饭正在做什么。回答可以说 He's making tomato soup."
+    },
+    {
+      "id": "basket-order", "photo": "buns", "target": "pair-bread",
+      "en": "Could we have two ___ buns, please?", "wrong": "baked", "answer": "steamed",
+      "clue": "你和朋友想点两个刚从蒸笼里端出来的馒头。试着把蒸的做法也说出来。",
+      "hints": {
+        "baked": "baked buns 通常指烤箱烤出的面包卷。这里的面点是从哪里端出来的？",
+        "steams": "He steams buns. 说的是他蒸馒头。这里 two 后面要接菜名，想想怎样说明馒头的做法。"
+      },
+      "why": "steamed buns 在这里指馒头。steamed 放在 buns 前面说明做法。Could we have ...? 可用来礼貌地点餐。"
+    },
+    {
+      "id": "noodles", "photo": "pot",
+      "en": "They are ___ noodles in a big pot of water.", "wrong": "steaming", "answer": "boiling",
+      "clue": "面条浸在水里，四周不断有气泡冒出来。要说清他们正在怎么做面条。",
+      "hints": {
+        "steaming": "锅上方有水蒸气，光凭这一点还不能说在蒸。仔细看面条在水里还是水面上方。",
+        "boil": "方法判断对了。They are 提醒你要用表示动作正在进行的形式。"
+      },
+      "why": "are boiling noodles 表示正在煮面条。锅里有沸水，也能在上方看见水蒸气。判断做法要看面条的位置。"
+    },
+    {
+      "id": "sausages", "photo": "pan",
+      "en": "Mia is ___ sausages in a little oil.", "wrong": "fry", "answer": "frying",
+      "clue": "Mia 正用少量油煎香肠。让动词既能说出做法，又能接在 is 后面。",
+      "hints": {
+        "fry": "动作正在进行，is 后面还要补上 -ing 形式。想想这里的 y 要不要保留。",
+        "boiling": "形式可以接在 is 后面。再看看 in a little oil，香肠是在水里煮吗？"
+      },
+      "why": "is frying 表示正在煎。fry 加 ing 时保留 y。对比 fries、fried，这两个词形都把 y 变成了 i。"
+    },
+    {
+      "id": "bakery", "photo": "oven", "target": "pair-bread",
+      "en": "They ___ these rolls in the oven this morning.", "wrong": "steamed", "answer": "baked",
+      "clue": "现在是下午。面包师说，这些小圆面包是今天早上放进烤箱烤好的。",
+      "hints": {
+        "steamed": "蒸面点和烤面包都能把生面团做熟。这句话要说清烘烤的做法。",
+        "bake": "面包早上就出炉了。现在回忆早上的事，动词的词尾还需要加什么？"
+      },
+      "why": "bake 以 e 结尾，过去式只加 d。baked these rolls 表示烤了这些小圆面包。"
+    },
+    {
+      "id": "bamboo", "photo": "steamer",
+      "en": "The chef is ___ dumplings in bamboo baskets.", "wrong": "boiling", "answer": "steaming",
+      "clue": "竹蒸笼里放着虾饺和烧卖。厨师正在用下层升起的水蒸气加热点心。",
+      "hints": {
+        "boiling": "下面的水在沸腾。要判断点心怎么做，还得看它们有没有泡在水里。",
+        "steams": "The chef steams ... 可以介绍日常做法。这里已经有 is，要说此刻正在做什么。"
+      },
+      "why": "The chef is steaming dumplings. 说厨师正在蒸饺子。in bamboo baskets 交代饺子放在竹蒸笼里。"
+    },
+    {
+      "id": "picnic", "photo": "eggs", "target": "pair-eggs",
+      "en": "I packed two ___ eggs for our picnic.", "wrong": "fried", "answer": "boiled",
+      "clue": "昨天去野餐，我带了两个水煮蛋，到草地上才剥壳。",
+      "hints": {
+        "fried": "想象一下把鸡蛋打进锅里煎的样子。吃的时候还需要剥壳吗？",
+        "boiling": "boiling 可以描述正在沸腾的水。装进野餐包的鸡蛋已经煮好了。"
+      },
+      "why": "two boiled eggs 是两个水煮蛋。packed 表示把它们装好带上，boiled 放在 eggs 前面说明鸡蛋的做法。"
+    }
+  ],
+  "listen": [
+    {
+      "id": "chef", "photo": "cook", "target": "pair-job",
+      "sentence": "My mom is the new cook at our school.",
+      "clue": "听听说话人在介绍谁，这个人和学校有什么关系？",
+      "answer": "我妈妈是我们学校新来的厨师。",
+      "hints": {
+        "我妈妈刚学会做饭。": "new 在这里修饰一个人。有没有听见表示学会的 learned to？",
+        "我爸爸是我们学校新来的厨师。": "职业听对了。再听句子开头，听见的是 mom 还是 dad？"
+      },
+      "why": "the new cook 指新来的厨师。这里 cook 是名词。换成 My mom can cook. 就是在说妈妈会做饭。"
+    },
+    {
+      "id": "water", "photo": "water", "target": "pair-heat",
+      "sentence": "The water was already boiling when I came in.",
+      "clue": "说话人走进来的时候，水是什么状态？",
+      "answer": "我进来时，水已经在沸腾了。",
+      "hints": {
+        "我一进来就开始烧水。": "开头的主语是 The water。再听 already，进来时水的变化已经发生了吗？",
+        "我进来时，烧开过的水已经凉了。": "再听 boiling 的词尾。正在沸腾和烧开过，要用哪个词形来区分？"
+      },
+      "why": "was boiling 说当时正在沸腾，already 表示已经。boiled water 则指烧开过的水，单凭这个短语无法判断现在的水温。"
+    },
+    {
+      "id": "share", "photo": "dumplings", "target": "pair-water",
+      "sentence": "We steamed half the dumplings and froze the rest.",
+      "clue": "这一盘饺子分成了两份，分别怎么处理？",
+      "answer": "一半蒸了，剩下的冷冻起来了。",
+      "hints": {
+        "一半用水煮了，剩下的冷冻起来了。": "后半句听对了。再听 half 前的动词，说的是浸在水里煮，还是隔水蒸？",
+        "一半蒸了，剩下的也吃掉了。": "做法听对了。再听 the rest 前面的 froze，它和冰箱的冷冻室 freezer 有关。"
+      },
+      "why": "steamed half the dumplings 是蒸了一半饺子。the rest 指余下的饺子。froze 是 freeze 的过去式，意思是冷冻起来了。"
+    },
+    {
+      "id": "birthday", "photo": "cake", "target": "pair-method",
+      "sentence": "Dad baked the cake, and I decorated it.",
+      "clue": "生日蛋糕是两个人合作做的。他们各自负责什么？",
+      "answer": "爸爸烤蛋糕，我装饰蛋糕。",
+      "hints": {
+        "我烤蛋糕，爸爸装饰蛋糕。": "两个动作都听出来了。再听 baked 前面是谁。",
+        "爸爸买蛋糕，我装饰蛋糕。": "第二个人的任务听对了。再听爸爸做的事，baked 和 bought 的意思一样吗？"
+      },
+      "why": "baked 说出了蛋糕的做法。decorated it 表示装饰它，it 指前面提到的蛋糕。"
+    },
+    {
+      "id": "order", "photo": "fried", "target": "pair-eggs",
+      "sentence": "I'd like one fried egg and two slices of toast, please.",
+      "clue": "服务员要记下客人点了什么、各要多少。",
+      "answer": "一个煎蛋，两片吐司。",
+      "hints": {
+        "一个水煮蛋，两片吐司。": "数量听对了。one 和 egg 中间说的是哪种做法？",
+        "两个煎蛋，一片吐司。": "做法对了。再听 one 后面接的是蛋还是吐司。"
+      },
+      "why": "one fried egg 是一个煎蛋。two slices of toast 是两片烤吐司。I'd like ... 可以用来点餐。"
+    },
+    {
+      "id": "slice", "photo": "bread",
+      "sentence": "While I was cooking dinner, Leo sliced the bread.",
+      "clue": "两个人在准备晚饭。谁切了面包？这件事是什么时候发生的？",
+      "answer": "我在做晚饭时，Leo 切了面包。",
+      "hints": {
+        "Leo 在做晚饭时，我切了面包。": "再听 while 后面的主语，然后找出 sliced 前面的人。",
+        "我做完晚饭后，Leo 才切面包。": "分工听对了。while 表示在这段时间里，和 after 有什么不同？"
+      },
+      "why": "while I was cooking dinner 表示在我做晚饭的过程中。Leo sliced the bread 说的是这段时间里 Leo 把面包切成了片。"
+    },
+    {
+      "id": "lunch", "photo": "baked",
+      "sentence": "I had a baked potato for lunch, but I didn't eat the skin.",
+      "clue": "午饭吃了哪种土豆？哪一部分没吃？",
+      "answer": "吃了一个烤土豆，没吃皮。",
+      "hints": {
+        "吃了一个水煮土豆，没吃皮。": "没吃的部分听对了。再听 potato 前面说做法的词。",
+        "吃了一个烤土豆，连皮也吃了。": "做法听对了。再听 but 后面，eat 前面有没有否定词？"
+      },
+      "why": "a baked potato 是一个烤土豆。I didn't eat the skin 说的是我没吃土豆皮，didn't 是否定的关键信号。"
+    }
+  ]
+}
