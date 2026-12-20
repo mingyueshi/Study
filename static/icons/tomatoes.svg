@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M52 6Q59 29 30 32M53 17Q72 18 69 47" stroke="#316142" fill="none" stroke-width="6"/>
+  <path d="M51 17Q36 0 14 14Q24 33 51 17" fill="#78bd62" stroke="#316142" stroke-width="3"/>
+  <path id="fruit" d="M30 34C0 20-5 81 30 81C66 81 61 19 30 34Z" fill="#ff6653" stroke="#9a372a" stroke-width="3.5"/>
+  <path id="top" d="M30 32L17 26L22 34L11 39L26 38L32 47L35 38L47 39L37 31L42 25Z" fill="#5ba853" stroke="#316142" stroke-width="2"/>
+  <path id="shine" d="M14 49Q10 56 14 63" fill="none" stroke="#ffbbb0" stroke-width="4"/>
+  <g transform="translate(37 14) scale(.92)"><use href="#fruit"/><use href="#top"/><use href="#shine"/></g>
+</svg>

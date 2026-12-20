@@ -1,0 +1,26 @@
+<section class="sp-section" id="reading" aria-labelledby="reading-title">
+  <h2 id="reading-title">回到课文，谁在种，谁在长？</h2>
+  <p class="sp-intro">下面是四篇课文的选句。点读后先说说自己的理解，再展开核对。</p>
+  <div class="grow-reading">
+    {% for scene in reading %}
+    <article data-sp-unit>
+      <header>
+        <p>{{ scene.unit }}</p>
+        <a class="sp-more" href="{{ scene.url }}">读原文 →</a>
+      </header>
+      <h3>《{{ scene.title }}》</h3>
+      {% for line in scene.lines %}
+      <div class="grow-excerpt sp-{{ line.family }}">
+        <b>{{ line.speaker }}</b>
+        {% include 'english_speaking/_sentence.html' with example=line %}
+      </div>
+      {% endfor %}
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+      <details class="sp-compare">
+        <summary>{{ scene.question }}</summary>
+        <p class="sp-tip">{{ scene.tip }}</p>
+      </details>
+    </article>
+    {% endfor %}
+  </div>
+</section>

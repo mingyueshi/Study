@@ -1,0 +1,62 @@
+<section class="sp-section" id="crop" aria-labelledby="crop-title">
+  <h2 id="crop-title">番茄采收日记</h2>
+  <p class="sp-intro" data-crop-intro hidden>{{ crop.intro }}</p>
+  <noscript><p class="sp-intro">这份日记是自编的。照片来自不同地方，采摘数量为模拟数据。对照五句话，找出两次分别摘了几个番茄。</p></noscript>
+  <div class="sp-switch crop-tabs" role="group" aria-label="回看番茄日记" hidden data-crop-tabs>
+    {% for step in crop.steps %}
+    <button type="button" data-crop-tab="{{ step.id }}"><span>{{ forloop.counter }}.</span> {{ step.label }}</button>
+    {% endfor %}
+  </div>
+  <div class="crop-layout">
+    <div class="crop-scenes">
+      {% for step in crop.steps %}{% if step.photo %}
+      <figure data-crop-photo="{{ step.id }}">
+        {% if forloop.first %}
+          {% include 'english_speaking/_photo.html' with photo=step.photo priority=True %}
+        {% else %}
+          {% include 'english_speaking/_photo.html' with photo=step.photo %}
+        {% endif %}
+        <figcaption>{{ step.label }} · 实景参考 <a class="sp-credit" href="#credit-{{ step.photo.id }}">照片来源</a></figcaption>
+      </figure>
+      {% endif %}{% endfor %}
+      {% include 'english_grow/_vine.html' %}
+      <div class="crop-counts" hidden data-crop-counts>
+        <div>第一次 <b data-crop-count>0</b> 个</div>
+        <div>第二次 <b data-crop-count>0</b> 个</div>
+      </div>
+    </div>
+    <div class="crop-diary" data-sp-unit>
+      <h3 tabindex="-1" data-crop-summary hidden>收成记好了！点读五句话，讲讲这一季。</h3>
+      {% for step in crop.steps %}
+      <article class="sp-{{ step.example.family }}" data-crop-step="{{ step.id }}">
+        <noscript><h3>{{ step.label }}</h3></noscript>
+        <div data-crop-try hidden>
+          <h3 tabindex="-1">{{ step.label }}</h3>
+          <p>{{ step.prompt }}</p>
+          {% if step.choices %}
+          <p class="crop-blank" lang="en" id="crop-clue-{{ step.id }}">
+            {{ step.before }}<span>___</span>{{ step.after }}
+          </p>
+          <div class="sp-switch" role="group" aria-labelledby="crop-clue-{{ step.id }}">
+            {% for choice in step.choices %}
+            <button type="button" lang="en" data-crop-choice="{{ choice }}" data-hint="{% if choice != step.answer %}{{ step.hint }}{% endif %}">{{ choice }}</button>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        <div data-crop-answer>
+          {% include 'english_speaking/_sentence.html' with example=step.example %}
+          <p>{{ step.tip }}</p>
+        </div>
+      </article>
+      {% endfor %}
+      <p data-crop-feedback role="status"></p>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+      <div class="sp-switch crop-actions" hidden>
+        <button type="button" data-crop-next hidden>下一页 →</button>
+        <button type="button" data-crop-reset>从头再来</button>
+      </div>
+    </div>
+  </div>
+  <p class="sp-takeaway" data-crop-tip>{{ crop.tip }}</p>
+</section>

@@ -1,0 +1,21 @@
+{% extends 'grammar/_verb_topic.html' %}
+{% load static %}
+{% block verb_title %}plant、grow、pick、harvest，从种下到收获{% endblock %}
+{% block verb_hero %}
+  {% include 'grammar/_topic_hero.html' with title="plant、grow、pick、harvest，从种下到收获" intro="“种番茄”可以用 plant，也可以用 grow。那番茄自己长高了呢？跟着一棵番茄苗，从栽下那天一直讲到收获。" only %}
+{% endblock %}
+{% block activity_styles %}
+<link rel="stylesheet" href="{% static 'english_grow/grow.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'english_grow/subjects.css' %}?v=1">
+{% endblock %}
+{% block activity_scripts %}
+<script src="{% static 'english_grow/crop.js' %}?v=1" defer></script>
+<script src="{% static 'english_grow/subjects.js' %}?v=1" defer></script>
+{% endblock %}
+{% block observation %}{% include 'english_grow/_crop.html' %}{% endblock %}
+{% block cards_heading %}种下、生长、采摘和收获{% endblock %}
+{% block activity %}{% include 'english_grow/_subjects.html' %}{% endblock %}
+{% block textbook %}{% include 'english_grow/_reading.html' %}{% endblock %}
+{% block observation_link %}<a href="#crop">番茄采收日记</a>{% endblock %}
+{% block activity_link %}<a href="#subjects">换个主语说一说</a>{% endblock %}
+{% block textbook_link %}<a href="#reading">课文里的种与长</a>{% endblock %}

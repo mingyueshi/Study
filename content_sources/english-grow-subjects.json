@@ -1,0 +1,42 @@
+{
+  "intro": "同一张照片，先从人说起，再把作物放到句首。看清加粗的主语，选一选中间该填什么。",
+  "tip": "作物站在句首，也有两种讲法。说水稻自己生长，用 Rice grows。说草莓被人采摘，用 Strawberries are picked。",
+  "scenes": [
+    {
+      "id": "rice", "label": "水稻", "prompt": "谁在种水稻？什么在生长？", "ending": "in these fields.",
+      "person": {
+        "subject": "Farmers", "answer": "grow", "zh": "农民在这些田里种水稻。",
+        "hint": "Farmers 指多位农民。说他们平时种什么，动词还要加 s 吗？"
+      },
+      "crop": {
+        "subject": "Rice", "answer": "grows", "zh": "水稻在这些田里生长。",
+        "hint": "Rice 在这里是不可数名词。说水稻自己生长，用一般现在时，想想动词末尾要加什么。"
+      },
+      "compare": "Farmers grow rice 说人种水稻，grow 后面跟着种的作物。Rice grows 说水稻自己生长，grows 后面可以直接接地点。"
+    },
+    {
+      "id": "strawberries", "label": "草莓", "prompt": "果园里用手摘草莓。换成草莓作主语，怎么介绍这种采摘方式？", "ending": "by hand.",
+      "person": {
+        "subject": "We", "answer": "pick", "zh": "我们用手采摘这些草莓。",
+        "hint": "We 是动手摘草莓的人。试试能直接接 these strawberries 的动词。"
+      },
+      "crop": {
+        "subject": "These strawberries", "answer": "are picked", "zh": "这些草莓是手工采摘的。",
+        "hint": "草莓是被摘下来的。要表达“被采摘”，找一找带有 are 的说法。"
+      },
+      "compare": "主语换成这些草莓，pick 就变成 are picked。这样的句子叫被动句，可以省去是谁摘的。两句里的 by hand 都表示“用手”。"
+    },
+    {
+      "id": "potatoes", "label": "马铃薯", "prompt": "昨天我们收了什么？这批马铃薯是什么时候收的？", "ending": "yesterday.",
+      "person": {
+        "subject": "We", "answer": "harvested", "zh": "我们昨天收了这批马铃薯。",
+        "hint": "We 是收马铃薯的人。昨天我们做了这件事，直接用动词的过去式。"
+      },
+      "crop": {
+        "subject": "The potatoes", "answer": "were harvested", "zh": "这批马铃薯是昨天收的。",
+        "hint": "马铃薯是被收获的。potatoes 是复数，yesterday 说明事情已经发生，想想要加哪个词。"
+      },
+      "compare": "两句都有 harvested。We harvested 里的 harvested 是过去式。The potatoes were harvested 里的 harvested 是过去分词，were 既配合复数主语，也把时间放在了过去。"
+    }
+  ]
+}

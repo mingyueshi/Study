@@ -1,0 +1,45 @@
+<section class="sp-section grow-subjects" id="subjects" aria-labelledby="subjects-title">
+  <h2 id="subjects-title">换个主语，动词怎么变？</h2>
+  <p class="sp-intro" data-subject-intro hidden>{{ subjects.intro }}</p>
+  <noscript><p class="sp-intro">看同一张照片，对照两句话。把作物放到句首，动词怎么变了？</p></noscript>
+  <div class="sp-switch" data-subject-scenes role="group" aria-label="选择作物" hidden>
+    {% for scene in subjects.scenes %}
+    <button type="button" data-subject-scene="{{ scene.id }}" aria-controls="subjects-{{ scene.id }}">{{ scene.label }}<span hidden> ✓</span></button>
+    {% endfor %}
+  </div>
+  {% for scene in subjects.scenes %}
+  <article id="subjects-{{ scene.id }}" data-subject-panel="{{ scene.id }}" aria-label="{{ scene.label }}换主语练习" data-sp-unit>
+    <figure>
+      {% include 'english_speaking/_photo.html' with photo=scene.photo %}
+      <figcaption>{{ scene.label }}实景 <a class="sp-credit" href="#credit-{{ scene.id }}">照片来源</a></figcaption>
+    </figure>
+    <div>
+      <p class="sp-prompt">{{ scene.prompt }}</p>
+      {% for row in scene.rows %}
+      <div data-subject-row="{{ row.role }}">
+        <div data-subject-try hidden>
+          <p id="subject-{{ scene.id }}-{{ row.role }}" lang="en"><b>{{ row.before }}</b><span class="subject-blank" aria-hidden="true"></span><span class="sp-vh" lang="zh">空格</span>{{ row.after }}</p>
+          <div class="sp-switch" role="group" aria-labelledby="subject-{{ scene.id }}-{{ row.role }}">
+            {% for choice in row.choices %}
+            <button type="button" lang="en" data-subject-pick="{{ choice.text }}" data-hint="{{ choice.hint }}">{{ choice.text }}</button>
+            {% endfor %}
+          </div>
+          <p role="status" data-subject-feedback></p>
+        </div>
+        <div data-subject-answer class="sp-{{ row.family }}">
+          {% include 'english_speaking/_sentence.html' with example=row %}
+        </div>
+      </div>
+      {% endfor %}
+      <p data-subject-compare>{{ scene.compare }}</p>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+  </article>
+  {% endfor %}
+  <div class="sp-switch subject-actions" data-subject-actions hidden>
+    <span role="status">已补全 <b data-subject-count>0</b> / {{ subjects.total }} 句</span>
+    <button type="button" data-subject-next>下一张 →</button>
+    <button type="button" data-subject-reset>全部重来</button>
+  </div>
+  <p class="sp-takeaway" data-subject-tip>{{ subjects.tip }}</p>
+</section>

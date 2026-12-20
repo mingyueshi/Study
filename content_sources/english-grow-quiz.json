@@ -1,0 +1,256 @@
+{
+  "title": "从一颗种子到一篮果实，你会怎么说？",
+  "intro": "先想想谁在做什么，再留心时间和词形。实景改错只换画线的词，听辨可以重听或看原文。故事和数量都是自编的，照片用来观察场景。",
+  "fill": [
+    {
+      "id": "seeds", "target": "pair-start",
+      "en": "We will ___ two bean seeds in each pot.", "answer": "plant",
+      "clue": "园艺课刚开始。花盆里装好了土，你们准备往每盆里种下两粒豆子。",
+      "hints": {
+        "harvest": "现在只有泥土和待播的种子。等结了豆荚，才会有豆子可收。",
+        "planted": "你找到了表示种下的词。前面有 will，动词还需要加 -ed 吗？"
+      },
+      "why": "把种子种进土里，用 plant。will 后接动词原形。each pot 指每一盆。如果有三盆，每盆两粒，一共就需要六粒豆子。"
+    },
+    {
+      "id": "quiet", "target": "pair-change",
+      "en": "The room ___ quiet as the music began.", "answer": "grew",
+      "clue": "昨天的音乐课上，乐声一起，教室里渐渐安静下来。",
+      "hints": {
+        "picked": "教室会自己挑选东西吗？quiet 说的是教室里后来变得怎样了。",
+        "grow": "你听出了变化。再看 began，讲的是已经发生的事。"
+      },
+      "why": "grow 后面接形容词，可以说状态渐渐改变。音乐响起时，教室里渐渐安静下来。grow 的过去式是 grew。"
+    },
+    {
+      "id": "song", "target": "pair-choice",
+      "en": "Which song should I ___ for the show?", "answer": "pick",
+      "clue": "文艺演出只够唱一首歌。你有三个备选曲目，想请朋友帮忙拿主意。",
+      "hints": {
+        "plant": "这里供你选择的是三首歌。想一想，从几首歌里选出一首怎么说。",
+        "picks": "意思对了。问句里的 should 后面隔了一个 I，动词仍要用原形。"
+      },
+      "why": "这里的 pick 表示挑选。把 Which song 放到问句开头，就能问朋友“我该选哪一首歌来演出？”"
+    },
+    {
+      "id": "grain", "target": "pair-field",
+      "en": "It's time to ___ the wheat.", "answer": "harvest",
+      "clue": "小麦已经成熟，收割机也开到了田边。农场主说该把麦子收回来了。",
+      "hints": {
+        "plant": "这块田里的麦子已经成熟了。把种子种下和把成熟的麦子收回来，哪件事发生在前？",
+        "harvesting": "你选中了收割的意思。看看 It's time to 后面应该接原形还是 -ing 形式。"
+      },
+      "why": "harvest the wheat 表示收割小麦。It's time to 加动词原形，表示该做这件事了。"
+    },
+    {
+      "id": "rows",
+      "en": "Every spring, Ava ___ a row of carrots.", "answer": "plants",
+      "clue": "每年春天，Ava 都会在菜园里种下一排胡萝卜种子。",
+      "hints": {
+        "harvests": "Ava 手里拿的是种子，正准备把它们种进土里。她到了拔胡萝卜的时候吗？",
+        "plant": "Every spring 表明这是习惯。主语是 Ava 一个人，动词要怎样变化？"
+      },
+      "why": "Ava plants a row of carrots 表示她种下一排胡萝卜。plants 跟在名字后面说她做的事，这里是动词。"
+    },
+    {
+      "id": "fence", "target": "pair-subject",
+      "en": "A vine ___ along our fence.", "answer": "grows",
+      "clue": "你给朋友介绍自家的院子。有一根藤顺着篱笆生长。",
+      "hints": {
+        "picks": "主语是藤。想想藤自己会怎么变化，它会伸手摘东西吗？",
+        "grow": "现在说的是一根藤。要是改成好几根藤，才可以直接用原形。"
+      },
+      "why": "主语 A vine 是一根藤，表示它自己生长，用 grows。along our fence 说的是生长的方向。"
+    },
+    {
+      "id": "pear",
+      "en": "Mom ___ a pear from the tree and put it in my bag yesterday.", "answer": "picked",
+      "clue": "昨天妈妈从树枝上摘下一个梨，放进了我的书包。",
+      "hints": {
+        "planted": "from the tree 说明梨原来长在树上。妈妈要把它从树枝上取下来。",
+        "pick": "你认出了采摘这个动作。注意句末的 yesterday，动作发生在哪一天？"
+      },
+      "why": "pick a pear from the tree 表示从树上摘下一个梨。这里讲昨天的事，用 picked。后面的 put 也是过去式，它和原形同形。"
+    },
+    {
+      "id": "machine",
+      "en": "This machine ___ corn and loads it onto a truck.", "answer": "harvests",
+      "clue": "你在介绍一台机器的本领。它能收割成熟的玉米，还能把玉米装上卡车。",
+      "hints": {
+        "plants": "想想机器把什么装到车上。卡车等着运走的是这一季长好的玉米。",
+        "harvest": "动作选对了。This machine 只有一台，看看 and 后面的 loads，另一个动词要不要跟它一样变化？"
+      },
+      "why": "harvests 和 loads 共用主语 This machine。介绍一台机器平常能做的两件事，两个动词都用第三人称单数形式。"
+    },
+    {
+      "id": "now",
+      "en": "Are you ___ sunflower seeds in these pots now?", "answer": "planting",
+      "clue": "同学蹲在花盆旁，正把向日葵种子放进土里。你想确认他在做什么。",
+      "hints": {
+        "harvesting": "看看动作的方向。种子是从花盘上收下来，还是往花盆里放？",
+        "plant": "留意开头的 Are 和末尾的 now。正在做一件事时，动词要用哪种形式？"
+      },
+      "why": "Are you planting ...? 问对方此刻是不是正在播种。把 plant 加上 -ing，就得到了 planting。"
+    },
+    {
+      "id": "onions",
+      "en": "Why do onions ___ so well here?", "answer": "grow",
+      "clue": "菜园里的洋葱个个长得很好。你想问问园丁，这是为什么。",
+      "hints": {
+        "pick": "这里说洋葱本身长得好。谁会伸手采摘，园丁还是洋葱？",
+        "grows": "疑问句里已经有助动词 do 了。后面的实义动词要用什么形式？"
+      },
+      "why": "grow well 是长得好。Why do onions grow ...? 以洋葱为主语，问它们生长的情况。do 后的实义动词用原形。"
+    },
+    {
+      "id": "captain", "target": "pair-choice",
+      "en": "Our coach ___ a captain before each game.", "answer": "picks",
+      "clue": "教练会在每场比赛前从队员中选出一名队长。",
+      "hints": {
+        "grows": "教练这次要决定谁当队长。想想从现有的队员里挑一个人怎么说。",
+        "pick": "意思对了。每场比赛前都是同一位教练在挑人，主语是第三人称单数。"
+      },
+      "why": "pick a captain 表示选一位队长。before each game 说明每场比赛前都这样做，主语 Our coach 对应 picks。"
+    },
+    {
+      "id": "trucks", "target": "pair-field",
+      "en": "Last week, the farmers ___ enough barley to fill three trucks.", "answer": "harvested",
+      "clue": "上周农民们收获的大麦足足装满了三辆卡车。",
+      "hints": {
+        "planted": "请把注意力放在开走的卡车上。车里是刚从田里收回来的大麦，还是正要种进地里的种子？",
+        "harvest": "收获这个意思对了。Last week 说的是上周已经做完的事。"
+      },
+      "why": "harvested 是 harvest 的过去式。enough barley to fill three trucks 说收了多少大麦，足够装满三辆卡车。"
+    }
+  ],
+  "fix": [
+    {
+      "id": "seedling", "photo": "seedling",
+      "en": "We ___ this seedling on Monday.", "wrong": "plant", "answer": "planted",
+      "clue": "今天是周五。你翻看周一的日记，那天大家把这株小苗栽进了土里。",
+      "hints": {
+        "plant": "周一已经过去了。看看动词末尾能不能加两个字母，表示当时做过这件事。",
+        "harvested": "时间选对了。再看小苗的去向，当时大家是把它栽进土里，还是从地里收回来？"
+      },
+      "why": "plant 除了接种子，还能接一株幼苗。我们在周一栽了这株小苗，回顾已经做完的事说 planted this seedling。"
+    },
+    {
+      "id": "vine", "photo": "vine", "target": "pair-subject",
+      "en": "Look! Tiny tomatoes are ___ on the vine.", "wrong": "grow", "answer": "growing",
+      "clue": "你指着枝条上正在长大的小番茄，请同伴快来看。",
+      "hints": {
+        "grow": "句子里已经有 are 了。怎样接着说这些小番茄正在长大？",
+        "picking": "看看 are 前面的主语。小番茄在枝上慢慢长大，采摘它们的会是谁？"
+      },
+      "why": "主语 Tiny tomatoes 是复数。are growing 表示它们正在生长。这里没有说谁在种番茄。"
+    },
+    {
+      "id": "apples", "photo": "apples", "target": "pair-fruit",
+      "en": "The children are ___ apples for a pie.", "wrong": "picked", "answer": "picking",
+      "clue": "做苹果派还差几个苹果，孩子们正在果园里把它们从树上摘下来。",
+      "hints": {
+        "picked": "孩子们自己在摘苹果。要把 are 后面的词换成表示正在动手做的形式。",
+        "planting": "他们等着拿这些苹果做派。此刻是要把果子从树枝上摘下，还是刚要栽树？"
+      },
+      "why": "are picking apples 表示正在摘苹果。这里把目光放在孩子们摘下果子的动作上。"
+    },
+    {
+      "id": "wheat", "photo": "wheat", "target": "pair-field",
+      "en": "The farmers are ___ wheat in the field.", "wrong": "planting", "answer": "harvesting",
+      "clue": "麦子熟了，农民们正忙着把整片田里的小麦收回来。",
+      "hints": {
+        "planting": "这个词形可以跟在 are 后面。再看麦田里的工作已经到了播种还是收割这一步。",
+        "harvest": "意思选对了。前面已有 are，要说大家此刻正在忙什么，还要怎样改变词尾？"
+      },
+      "why": "收割成熟的小麦可以说 harvest wheat。强调这件事正在发生，就说 The farmers are harvesting wheat."
+    },
+    {
+      "id": "tree", "photo": "tree",
+      "en": "This tree was ___ on my fifth birthday.", "wrong": "planting", "answer": "planted",
+      "clue": "这棵树是我五岁生日那天由家人种下的。我想从“这棵树”开始讲。",
+      "hints": {
+        "planting": "想一想是谁动手。把树放在句首时，它是做动作的一方，还是被种下的一方？",
+        "harvested": "这里是家人把一棵小树栽下作纪念。注意故事讲的是这棵树生命中的哪一步。"
+      },
+      "why": "换成家人作主语可以说 My family planted this tree. 现在用树作主语，was planted 表示它被种下。这里的 planted 是过去分词，和过去式拼写相同。"
+    },
+    {
+      "id": "potatoes", "photo": "potatoes",
+      "en": "We have already ___ two baskets of potatoes.", "wrong": "harvest", "answer": "harvested",
+      "clue": "你正在清点今天的收获，到现在已经从地里收了两篮土豆。",
+      "hints": {
+        "harvest": "找到 have already。要说到现在已经完成了什么，需要动词的过去分词。",
+        "planted": "have 后面的词形没有问题。再看看篮里的土豆，是刚收回来的，还是要埋进土里的？"
+      },
+      "why": "have already harvested 表示到目前为止已经收获。harvested 在这里是过去分词。two baskets of potatoes 说明土豆的数量。"
+    }
+  ],
+  "listen": [
+    {
+      "id": "basket", "photo": "basket", "target": "pair-fruit",
+      "sentence": "We picked twelve tomatoes and gave five to our neighbors.",
+      "clue": "摘下的番茄中，送给邻居几个，自己还剩几个？",
+      "answer": "送出五个，还剩七个。",
+      "hints": {
+        "送出七个，还剩五个。": "再听 gave 后面的数字，那才是送给邻居的数量。",
+        "送出五个，还剩十二个。": "twelve 指刚摘下来的总数。送走几个以后，篮里的数量会怎样变化？"
+      },
+      "why": "picked twelve tomatoes 是摘了十二个番茄，gave five 是送出五个。十二减五，还剩七个。"
+    },
+    {
+      "id": "rice", "photo": "rice", "target": "pair-subject",
+      "sentence": "My uncle used to grow rice here.",
+      "clue": "说话人提到，舅舅过去在这里做什么？",
+      "answer": "舅舅以前在这里种水稻。",
+      "hints": {
+        "舅舅以前在这里买大米。": "听清 rice 前面的动词。买东西会用 buy，这里听到的是哪个词？",
+        "舅舅打算明年在这里种水稻。": "再听 used to，它把你带到过去，还是带到将来？"
+      },
+      "why": "grow rice 表示种水稻。used to 后面接动词原形，讲过去常做的事情。这里是人在种水稻，所以 grow 后面有 rice。"
+    },
+    {
+      "id": "sunflower", "photo": "sunflower", "target": "pair-change",
+      "sentence": "Our sunflower grew taller than my little brother.",
+      "clue": "最后是谁比谁高？",
+      "answer": "我们家的向日葵长得比我弟弟还高。",
+      "hints": {
+        "我弟弟长得比向日葵还高。": "谁出现在 grew 的前面？听清句首，看看这一句在说谁的变化。",
+        "向日葵和我弟弟长得一样高。": "再听 taller than。若要说一样高，可以听到 as tall as。"
+      },
+      "why": "grew taller 是长得更高了。than 后面的 my little brother 是比较对象，所以这棵向日葵更高。"
+    },
+    {
+      "id": "corn", "photo": "corn", "target": "pair-start",
+      "sentence": "Our neighbors planted corn behind the school last spring.",
+      "clue": "邻居们何时、在什么地方种下了玉米？",
+      "answer": "去年春天，在学校后面。",
+      "hints": {
+        "去年春天，在学校前面。": "再听 school 前面的词。behind 和 in front of 指向建筑物的哪两边？",
+        "去年秋天，在学校后面。": "你听对了地点。再听句尾，spring 指哪个季节？"
+      },
+      "why": "planted corn 是种下玉米，behind the school 指学校后面，last spring 指去年春天。"
+    },
+    {
+      "id": "clothes", "photo": "clothes", "target": "pair-choice",
+      "sentence": "Can you pick a jacket for Ben?",
+      "clue": "请听清谁来挑衣服，又是给谁挑的。",
+      "answer": "请你帮 Ben 挑一件夹克。",
+      "hints": {
+        "请 Ben 帮你挑一件夹克。": "Can you 开头，请求谁来做这件事？再听 for 后面的人名。",
+        "请你把 Ben 的夹克从地上捡起来。": "如果是捡起来，通常会听到 pick up。这里 pick 后面直接接了什么？"
+      },
+      "why": "pick a jacket 是挑选一件夹克。for Ben 说出夹克是给谁的。想让别人捡起夹克，可以说 Please pick it up."
+    },
+    {
+      "id": "strawberries", "photo": "strawberries",
+      "sentence": "Our class harvested strawberries for the first time in May.",
+      "clue": "全班在五月第一次做了哪件事？",
+      "answer": "第一次收获了草莓。",
+      "hints": {
+        "第一次种下草莓苗。": "再听 strawberries 前的词。这时已经有成熟的果实，还是刚把小苗栽下？",
+        "最后一次收获了草莓。": "收获的意思听对了。再听 for the first time，first 表示第几次？"
+      },
+      "why": "harvested strawberries 说的是收获草莓，for the first time 表示头一回。想突出大家动手摘草莓，也可以说 We picked strawberries."
+    }
+  ]
+}

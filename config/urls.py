@@ -21,7 +21,7 @@ from lexicon import views as lexicon
 from lexicon import pages as dictionary
 from config.health import health
 from grammar import (
-    borrow, bring, comparison, finding, go, learn, looking, making, mnemonics, negation, prepositions, pronouns, senses,
+    borrow, bring, comparison, finding, go, growing, learn, looking, making, mnemonics, negation, prepositions, pronouns, senses,
     sentence_lab, shop, speaking, timeline, wear, winning,
 )
 
@@ -84,6 +84,7 @@ urlpatterns = [
     path('english-go/', go.index, name='english-go'),
     path('english-prepositions/', prepositions.index, name='english-prepositions'),
     path('english-looking/', looking.index, name='english-looking'),
+    path('english-grow/', growing.index, name='english-grow'),
     path('english-win/', winning.index, name='english-win'),
     path('english-make/', making.index, name='english-make'),
     path('english-learn/', learn.index, name='english-learn'),

@@ -26,6 +26,11 @@
       "sample": "look at · see · watch · read"
     },
     {
+      "route": "english-grow",
+      "focus": "种植与采收",
+      "sample": "plant a seed · grow rice · pick apples"
+    },
+    {
       "route": "english-win",
       "focus": "说比赛结果",
       "sample": "win a game · beat a team · lose to a friend"
@@ -127,7 +132,8 @@
         "english-find",
         "english-learn",
         "english-make",
-        "english-win"
+        "english-win",
+        "english-grow"
       ],
       "reference": "词性、主谓结构和四种句子用途"
     },

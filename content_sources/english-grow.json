@@ -1,0 +1,209 @@
+{
+  "cards": [
+    {
+      "id": "plant", "photo": "seedling", "label": "把什么种下去？",
+      "overview": {"ipa": "plænt", "meaning": "种下，栽种", "usage": "把种子或幼苗放进土里，后接种下的东西"},
+      "rule": "把一棵树苗栽到地里，可以说 plant a tree。回想栽下去的那一天，用 planted。",
+      "note": "美式读音是 /plænt/，课本上的 /plɑːnt/ 是常见英式读音。plant 还可以作名词，a green plant 是一株绿色植物。planted 的词尾读 /ɪd/。",
+      "examples": [
+        {"before": "Let's ", "word": "plant", "after": " a tree together.", "zh": "我们一起种棵树吧。"},
+        {"before": "Mia ", "word": "plants", "after": " beans every spring.", "zh": "Mia 每年春天都种豆子。"},
+        {"before": "We ", "word": "planted", "after": " a seed in this pot yesterday.", "zh": "昨天我们在这个花盆里种了一颗种子。"},
+        {"before": "Dad is ", "word": "planting", "after": " flowers by the gate.", "zh": "爸爸正在门边栽花。"}
+      ],
+      "wrong": {"bad": "We plant a seed in this pot yesterday.", "good": "We planted a seed in this pot yesterday."}
+    },
+    {
+      "id": "grow", "photo": "sunflower", "label": "谁在长，谁在种？",
+      "overview": {"ipa": "ɡroʊ", "meaning": "生长，种植", "usage": "作物自己长，或由人种植，还能表示逐渐变得"},
+      "rule": "Sunflowers grow. 是向日葵自己长。We grow sunflowers. 是我们种向日葵。换一换句首，看看 grow 后面有没有种的东西。",
+      "note": "原形 grow，过去式 grew，过去分词 grown。长高用 grow taller，长大成人常用 grow up。Our town is growing. 还可以说我们的城镇在发展。",
+      "examples": [
+        {"before": "We ", "word": "grow", "after": " sunflowers in our garden.", "zh": "我们在花园里种向日葵。"},
+        {"before": "This sunflower ", "word": "grows", "after": " very fast.", "zh": "这株向日葵长得很快。"},
+        {"before": "It ", "word": "grew", "after": " ten centimeters last week.", "zh": "它上周长高了十厘米。"},
+        {"before": "The days are ", "word": "growing", "after": " longer.", "zh": "白天正变得越来越长。"}
+      ],
+      "wrong": {"bad": "The tree growed taller.", "good": "The tree grew taller."}
+    },
+    {
+      "id": "pick", "photo": "apples", "label": "从枝头摘，还是从中挑？",
+      "overview": {"ipa": "pɪk", "meaning": "采摘，挑选", "usage": "从枝头摘果实，或从几个选项里挑一个"},
+      "rule": "手伸向树枝，pick an apple 可以指摘一个苹果。手伸向果篮，同样的话也可能是请你挑一个苹果。",
+      "note": "picked 的词尾读 /t/。加上 up 又有新意思。苹果掉到地上，pick it up 是把它捡起来。用 it 时要把它放在 pick 和 up 中间。",
+      "examples": [
+        {"before": "May I ", "word": "pick", "after": " an apple from this tree?", "zh": "我可以从这棵树上摘一个苹果吗？"},
+        {"before": "Leo always ", "word": "picks", "after": " the biggest one.", "zh": "Leo 总是挑最大的那个。"},
+        {"before": "I ", "word": "picked", "after": " a pear for my sister.", "zh": "我给妹妹摘了一个梨。"},
+        {"before": "We're ", "word": "picking", "after": " berries in the garden.", "zh": "我们正在花园里摘浆果。"}
+      ],
+      "wrong": {"bad": "Please pick up it.", "good": "Please pick it up."}
+    },
+    {
+      "id": "harvest", "photo": "wheat", "label": "这季收获了什么？",
+      "overview": {"ipa": "ˈhɑːr.vəst", "meaning": "收获，收割", "usage": "把成熟的作物收回来，可手工采收，也可用机器"},
+      "rule": "一片麦田到了收割的时候，可以说 harvest wheat。这个词也用在自家菜园里，收一盆自己种的蔬菜也算。",
+      "note": "harvested 的词尾读 /ɪd/。harvest 也可以作名词。a good harvest 是好收成，at harvest time 是在收获时节。",
+      "examples": [
+        {"before": "Farmers ", "word": "harvest", "after": " wheat in this field.", "zh": "农民在这块田里收小麦。"},
+        {"before": "My aunt ", "word": "harvests", "after": " her own vegetables.", "zh": "阿姨采收自己种的蔬菜。"},
+        {"before": "We ", "word": "harvested", "after": " our first crop of beans in July.", "zh": "七月，我们收获了第一批豆子。"},
+        {"before": "They're ", "word": "harvesting", "after": " rice by hand.", "zh": "他们正在用手工收割水稻。"}
+      ],
+      "wrong": {"bad": "They are harvest rice.", "good": "They are harvesting rice."}
+    }
+  ],
+  "crop": {
+    "intro": "翻开一份自编的番茄日记。先看照片补全句子，再分两次采摘，算一算这季的收成。照片来自不同地方，采摘图里的数量是模拟的。",
+    "steps": [
+      {
+        "id": "plant", "label": "栽下小苗", "prompt": "我们挖了一个小坑，把番茄苗放进去，填好土。日记里该用哪个词？",
+        "example": {"before": "We ", "word": "planted", "after": " a tomato seedling.", "zh": "我们栽下了一棵番茄苗。"},
+        "wrong": "harvested", "hint": "小苗才刚入土，收获的时候还没到。", "tip": "planted 说的是把苗栽进土里的动作。seedling 就是幼苗。"
+      },
+      {
+        "id": "grow", "label": "慢慢长高", "prompt": "几个星期过去了，小苗越来越高。现在主语换成了小苗自己。",
+        "example": {"before": "The seedling ", "word": "grew", "after": " taller.", "zh": "小苗长高了。"},
+        "wrong": "planted", "hint": "谁在变化？小苗自己在长高。试试 grow 的过去式。", "tip": "这句没有说谁来种，grew taller 说的是小苗的变化。"
+      },
+      {
+        "id": "first", "label": "第一次摘", "prompt": "这串番茄有的先熟了。今天只摘带星标的红番茄，把青色的留在枝上。",
+        "example": {"before": "We ", "word": "picked", "after": " three tomatoes today.", "zh": "今天我们摘了 3 个番茄。"},
+        "tip": "一个个从枝上摘下来，用 picked 描写刚做的动作。"
+      },
+      {
+        "id": "second", "label": "第二次摘", "prompt": "过了几天，剩下的也熟了。把这次的红番茄摘下来，再对照两次的数量。",
+        "example": {"before": "We ", "word": "picked", "after": " two more tomatoes.", "zh": "我们又摘了 2 个番茄。"},
+        "tip": "two more 是又多了两个。别忘了上次摘的也算进这季的收成。"
+      },
+      {
+        "id": "harvest", "label": "算总收成", "prompt": "把两次的记录合在一起。我们这季一共收获了几个番茄？",
+        "example": {"before": "We ", "word": "harvested", "after": " five tomatoes in all.", "zh": "我们总共收获了 5 个番茄。"},
+        "hint": "再看看两次记录。in all 要把两次的数量加起来。",
+        "tip": "harvested 把目光放在这季收回来的果实上。in all 表示总共。"
+      }
+    ],
+    "tip": "一件事可以有两种讲法。We picked five tomatoes. 让人想到动手摘果子。We harvested five tomatoes. 更像在报告收成。"
+  },
+  "pairs": [
+    {
+      "id": "start", "label": "种下和种植", "title": "同样是“种玉米”，一句说哪天动手，一句说哪儿种？",
+      "a": {"id": "plant", "photo": "corn", "en": "planted corn", "zh": "种下玉米", "sentence": {"before": "We ", "word": "planted", "after": " corn on Saturday.", "zh": "我们星期六种下了玉米。"}},
+      "b": {"id": "grow", "photo": "corn", "en": "grow corn", "zh": "种玉米", "sentence": {"before": "We ", "word": "grow", "after": " corn on our farm.", "zh": "我们家农场种玉米。"}},
+      "tip": "planted 把镜头停在下种那天。grow corn 介绍农场种什么。说每年春天播种，也能用 plant，关键看你想强调哪个动作。"
+    },
+    {
+      "id": "subject", "label": "谁在长", "title": "同一块稻田，句首换成 rice，后面怎么变？",
+      "a": {"id": "grow", "photo": "rice", "en": "grow rice", "zh": "种水稻", "sentence": {"before": "People here ", "word": "grow", "after": " rice.", "zh": "这里的人种水稻。"}},
+      "b": {"id": "grow", "photo": "rice", "en": "rice grows", "zh": "水稻生长", "sentence": {"before": "Rice ", "word": "grows", "after": " here.", "zh": "这里长着水稻。"}},
+      "tip": "第一句说这里的人种什么，rice 跟在 grow 后面。第二句由 rice 作主语，直接说它在哪里生长。rice 在这里是不可数名词，动词用 grows。"
+    },
+    {
+      "id": "fruit", "label": "采摘和收获", "title": "同一批草莓，为什么两句话都说得通？",
+      "a": {"id": "pick", "photo": "strawberries", "en": "picked strawberries", "zh": "摘了草莓", "sentence": {"before": "We ", "word": "picked", "after": " strawberries one by one.", "zh": "我们一颗一颗地摘草莓。"}},
+      "b": {"id": "harvest", "photo": "strawberries", "en": "harvested strawberries", "zh": "收获了草莓", "sentence": {"before": "We ", "word": "harvested", "after": " strawberries from our garden.", "zh": "我们从自家花园里收获了草莓。"}},
+      "tip": "pick 突出把果实摘下来的动作，harvest 突出采收成熟的作物。哪怕是同一个人、同一天、同一批草莓，也能换个角度讲。"
+    },
+    {
+      "id": "field", "label": "从春到秋", "title": "同一块地，春天和秋天分别忙什么？",
+      "a": {"id": "plant", "photo": "potatoes", "en": "planted potatoes", "zh": "种下土豆", "sentence": {"before": "We ", "word": "planted", "after": " potatoes in spring.", "zh": "春天我们种下了土豆。"}},
+      "b": {"id": "harvest", "photo": "potatoes", "en": "harvested potatoes", "zh": "收获土豆", "sentence": {"before": "We ", "word": "harvested", "after": " potatoes in the fall.", "zh": "秋天我们收获了土豆。"}},
+      "tip": "这份农场日记按时间记录了两件事。春天是种下，秋天是收回来。土豆长在地下，收获时常用 harvest，也可以说 dig up potatoes（挖土豆）。"
+    },
+    {
+      "id": "choice", "label": "摘和挑", "title": "摘苹果和挑衣服，为什么都能说 pick？",
+      "a": {"id": "pick", "photo": "apples", "en": "pick an apple", "zh": "摘个苹果", "sentence": {"before": "Can I ", "word": "pick", "after": " an apple from the tree?", "zh": "我可以从树上摘一个苹果吗？"}},
+      "b": {"id": "pick", "photo": "clothes", "en": "pick a shirt", "zh": "挑件衬衫", "sentence": {"before": "Can I ", "word": "pick", "after": " a shirt for you?", "zh": "我可以帮你挑一件衬衫吗？"}},
+      "tip": "from the tree 提醒你苹果还挂在树上。挑衣服时，pick 表示从几件里面作选择，和 choose 意思相近。"
+    },
+    {
+      "id": "change", "label": "长高和变累", "title": "树苗长高了，种树的人累了，两句都用 grow？",
+      "a": {"id": "grow", "photo": "tree", "en": "grew taller", "zh": "长高了", "sentence": {"before": "The tree ", "word": "grew", "after": " taller.", "zh": "树长高了。"}},
+      "b": {"id": "grow", "photo": "tree", "en": "grew tired", "zh": "渐渐累了", "sentence": {"before": "We ", "word": "grew", "after": " tired after hours of digging.", "zh": "挖了几个小时，我们渐渐累了。"}},
+      "tip": "看 grow 后面的形容词。taller 说树的高度发生变化，tired 说人的体力发生变化。grow 在这里作系动词，表示逐渐变得。"
+    }
+  ],
+  "phrases": [
+    {"id": "plant", "en": "plant a seed", "zh": "种下一颗种子"},
+    {"id": "plant", "en": "plant a tree", "zh": "栽一棵树"},
+    {"id": "plant", "en": "plant flowers", "zh": "栽花"},
+    {"id": "plant", "en": "plant an idea", "zh": "让人萌生一个想法"},
+    {"id": "grow", "en": "grow rice", "zh": "种水稻"},
+    {"id": "grow", "en": "grow taller", "zh": "长得更高"},
+    {"id": "grow", "en": "grow up", "zh": "长大成人"},
+    {"id": "grow", "en": "grow quiet", "zh": "渐渐安静下来"},
+    {"id": "pick", "en": "pick apples", "zh": "摘苹果"},
+    {"id": "pick", "en": "pick a color", "zh": "挑一种颜色"},
+    {"id": "pick", "en": "pick it up", "zh": "把它捡起来"},
+    {"id": "pick", "en": "pick a team", "zh": "选一支队伍"},
+    {"id": "harvest", "en": "harvest wheat", "zh": "收割小麦"},
+    {"id": "harvest", "en": "harvest corn", "zh": "收玉米"},
+    {"id": "harvest", "en": "harvest by hand", "zh": "手工采收"},
+    {"id": "harvest", "en": "harvest the crop", "zh": "收获庄稼"}
+  ],
+  "reading": [
+    {
+      "id": "4b-u4-d1", "anchor": "dialogue-e7803b23-0eac-4bff-b350-305aadf5a04d",
+      "lines": [
+        {"speaker": "小种子", "before": "And watch me ", "word": "grow", "after": ".", "zh": "看我慢慢长大。"}
+      ],
+      "question": "是谁在看，谁在长？",
+      "tip": "小种子对你说话。看的是你，长的是小种子。watch me grow 里的 me 是被观察的对象，也是 grow 这个动作的发出者。"
+    },
+    {
+      "id": "4b-u4-d2", "anchor": "dialogue-b77222c6-e724-479d-8661-2939d74609a4",
+      "lines": [
+        {"speaker": "Sam", "before": "Why aren't my seeds ", "word": "growing", "after": "?", "zh": "为什么我的种子不长大呢？"},
+        {"speaker": "Sam", "before": "Let me ", "word": "plant", "after": " a new one.", "zh": "让我重新种一颗吧。"}
+      ],
+      "question": "两次都是 Sam 在说话，动作的主人一样吗？",
+      "tip": "第一次问的是种子为什么没长，my seeds 是主语。听了玲玲的话，Sam 想自己重新种一颗。a new one 里的 one 代替 seed。"
+    },
+    {
+      "id": "4b-u4-d3", "anchor": "dialogue-62bc9e90-c94b-444d-8d3c-df820152d681",
+      "lines": [
+        {"speaker": "Huahua", "before": "He wants to ", "word": "grow", "after": " tall rice plants.", "zh": "他想种出高高的水稻。"}
+      ],
+      "question": "有了 grow，为什么句尾还有 plants？",
+      "tip": "grow 说爷爷想种什么。tall rice plants 是高高的水稻植株。这里 plants 是名词 plant 的复数。"
+    },
+    {
+      "id": "4b-u6-d1", "anchor": "dialogue-1f45b434-48d1-4354-9fb0-26d6331c2992",
+      "lines": [
+        {"speaker": "合唱", "before": "Look outside and ", "word": "pick", "after": " your clothes.", "zh": "看看窗外再挑衣服。"}
+      ],
+      "question": "先看窗外和挑衣服有什么关系？",
+      "tip": "窗外的天气能帮你决定穿什么。这里 pick 表示挑选。可以把它换成 choose，再读一遍。"
+    }
+  ],
+  "extensions": [
+    {
+      "title": "grew 和 grown，哪一个要和 has 一起用？",
+      "text": "说上周长了多少，用过去式 grew。从星期一算到现在，想说已经长了多少，可以用 has grown。grown 是 grow 的过去分词。",
+      "examples": [
+        {"en": "The tree grew five centimeters last week.", "zh": "这棵树上周长高了五厘米。"},
+        {"en": "The tree has grown five centimeters since Monday.", "zh": "从星期一到现在，这棵树已经长高了五厘米。"}
+      ]
+    },
+    {
+      "title": "同一个 harvest，怎样从动作变成收成？",
+      "text": "harvest 后面直接跟作物时，它可以是动词。看到 a good harvest 时，good 在修饰名词，合起来就是好收成。",
+      "examples": [
+        {"en": "We harvest our apples in October.", "zh": "我们十月采收苹果。"},
+        {"en": "We had a good harvest this year.", "zh": "我们今年有个好收成。"}
+      ]
+    }
+  ],
+  "links": [
+    {"route": "english-looking", "anchor": "growth", "label": "看一粒种子长成向日葵"},
+    {"route": "english-make", "anchor": "garden", "label": "设计一座班级花园"},
+    {"route": "english-wear", "label": "挑好衣服，怎样说穿上"},
+    {"route": "english-timeline", "label": "把动作放进时间线"}
+  ],
+  "sources": [
+    {"label": "剑桥词典 · plant 的两种读音及词性", "url": "https://dictionary.cambridge.org/us/dictionary/english/plant"},
+    {"label": "剑桥美式基础词典 · grow 的词形和用法", "url": "https://dictionary.cambridge.org/us/dictionary/essential-american-english/grow"},
+    {"label": "剑桥词典 · pick 表示采摘或挑选", "url": "https://dictionary.cambridge.org/dictionary/english/pick"},
+    {"label": "剑桥词典 · harvest 的动词和名词用法", "url": "https://dictionary.cambridge.org/dictionary/english/harvest"}
+  ]
+}

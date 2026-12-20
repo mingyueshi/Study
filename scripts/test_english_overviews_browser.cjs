@@ -11,6 +11,7 @@ const topics = [
   ['looking', 'lk', 'find', ['look', 'see', 'watch', 'read', 'visit', 'stare']],
   ['negation', 'neg', 'cups', ["don't", "didn't", 'not', 'no']],
   ['speaking', 'sp', 'sports', ['say', 'tell', 'speak', 'talk']],
+  ['grow', 'sp', 'crop', ['plant', 'grow', 'pick', 'harvest']],
   ['win', 'sp', 'score', ['win', 'beat', 'lose', 'tie']],
   ['make', 'sp', 'garden', ['do', 'make', 'build', 'create']],
   ['learn', 'sp', 'keys', ['learn', 'study', 'teach', 'practice']],
