@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "25b064d2d8caa7ec07ca18ee9b11352e65bc8b77",
+      "date": "2026-12-20",
+      "title": "新增厨房英语专题、烹饪听辨和实景点餐练习"
+    },
+    {
       "revision": "1a69dbc310d03fc19972f248dbb2e89c284a8de5",
       "date": "2026-12-20",
       "title": "新增英语指路专题、往返地图和实景路线复述"
