@@ -1,0 +1,21 @@
+{% extends 'grammar/_verb_topic.html' %}
+{% load static %}
+{% block verb_title %}open、close、lock、turn on、turn off，关上门就锁好了吗？{% endblock %}
+{% block verb_hero %}
+  {% include 'grammar/_topic_hero.html' with title="open、close、lock、turn on、turn off，关上门就锁好了吗？" intro="出门前要关门、锁门、关灯。听一听，哪两个动作中文都说“关”，英语却要换个词？" only %}
+{% endblock %}
+{% block activity_styles %}
+<link rel="stylesheet" href="{% static 'english_open/open.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'english_open/order.css' %}?v=1">
+{% endblock %}
+{% block activity_scripts %}
+<script src="{% static 'english_open/room.js' %}?v=1" defer></script>
+<script src="{% static 'english_open/order.js' %}?v=1" defer></script>
+{% endblock %}
+{% block observation %}{% include 'english_open/_room.html' %}{% endblock %}
+{% block cards_heading %}看手上的动作，选合适的词{% endblock %}
+{% block activity %}{% include 'english_open/_order.html' %}{% endblock %}
+{% block textbook %}{% include 'english_open/_reading.html' %}{% endblock %}
+{% block observation_link %}<a href="#room">听指令，动手试</a>{% endblock %}
+{% block activity_link %}<a href="#order">拼出三种说法</a>{% endblock %}
+{% block textbook_link %}<a href="#reading">回到三张词卡</a>{% endblock %}

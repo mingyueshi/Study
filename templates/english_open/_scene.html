@@ -1,0 +1,100 @@
+<svg class="room-scene" viewBox="0 0 760 408" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="room-wall" x2="0" y2="1">
+      <stop stop-color="#bcd8d3"/><stop offset="1" stop-color="#e1e6c9"/>
+    </linearGradient>
+    <linearGradient id="room-sky" x2="0" y2="1">
+      <stop stop-color="#73adcd"/><stop offset=".58" stop-color="#f6d5ad"/><stop offset="1" stop-color="#e09a67"/>
+    </linearGradient>
+    <radialGradient id="room-glow">
+      <stop stop-color="#ffffd3"/><stop offset=".48" stop-color="#ffe58b" stop-opacity=".77"/><stop offset="1" stop-color="#fff3ab" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="room-floor" width="200" height="38" patternUnits="userSpaceOnUse">
+      <rect width="200" height="38" fill="#dda87c"/>
+      <path d="M0 1H200M0 20H200M20 1V20M109 20V39" stroke="#b6805c" stroke-width="1.6"/>
+      <path d="M42 10h55M138 28h41" stroke="#ecc29b" stroke-width="2" stroke-linecap="round"/>
+    </pattern>
+  </defs>
+  <path fill="url(#room-wall)" d="M0 0H760V343H0Z"/>
+  <path fill="#fef3d8" d="M0 317H760V341H0Z"/>
+  <path fill="url(#room-floor)" d="M0 340H760V408H0Z"/>
+  <path d="M0 338H760" stroke="#9e7251" stroke-width="5"/>
+  <ellipse cx="478" cy="384" rx="204" ry="20" fill="#cf6c45"/>
+  <ellipse cx="478" cy="384" rx="181" ry="13" fill="none" stroke="#ffd69c" stroke-width="4"/>
+  <!-- 门扇朝屋外开。打开后能看见走廊尽头的树和晚霞。 -->
+  <rect x="37" y="37" width="202" height="306" rx="3" fill="#885335"/>
+  <path d="M47 343V47H229V343" fill="none" stroke="#c68b5c" stroke-width="12"/>
+  <path d="M55 57H221V338H55Z" fill="url(#room-sky)"/>
+  <circle cx="168" cy="132" r="31" fill="#fff5be"/>
+  <path d="M55 232L112 179L158 213L221 158V292H55Z" fill="#7eaa96"/>
+  <path d="M104 260L171 208L221 240V303H104Z" fill="#518875"/>
+  <path d="M59 284H220V340H56Z" fill="#f6d5a2"/>
+  <path d="M56 255H221M152 255V284M193 255V284" stroke="#f9eacd" stroke-width="8"/>
+  <g class="room-ajar">
+    <path d="M55 57L115 91V303L55 338Z" fill="#467976" stroke="#315b56" stroke-width="5"/>
+    <path d="M66 85L103 104V187L66 182ZM66 208L103 205V290L66 309Z" fill="#5e958a" stroke="#396c67" stroke-width="4"/>
+    <circle cx="105" cy="201" r="7" fill="#ffd65e" stroke="#684f38" stroke-width="3"/>
+    <path d="M55 342L9 408H223L221 342Z" fill="#fff6bb" opacity=".32"/>
+  </g>
+  <g class="room-shut">
+    <rect x="55" y="57" width="166" height="281" fill="#508b83" stroke="#335650" stroke-width="4"/>
+    <path d="M72 75H204V169H72ZM72 235H204V318H72Z" fill="#76ab98" stroke="#3e776d" stroke-width="6"/>
+    <path d="M75 166V78H201M75 315V238H201" fill="none" stroke="#96c7ae" stroke-width="4"/>
+    <rect x="178" y="185" width="33" height="35" rx="5" fill="#2a4543"/>
+    <path d="M194 199H158" stroke="#f3bf58" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="110" cy="199" r="27" fill="#fff3d6"/>
+    <g stroke="#294943" stroke-width="5" stroke-linecap="round" fill="none">
+      <path class="room-unlocked" d="M101 198V189a9 9 0 0 1 18 0"/>
+      <path class="room-locked" d="M101 198V189a9 9 0 0 1 18 0V198"/>
+    </g>
+    <rect class="room-padlock" x="95" y="196" width="30" height="21" rx="4" fill="#37906b"/>
+    <path d="M110 205V210" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- 电视下方的木柜和书。 -->
+  <ellipse cx="501" cy="350" rx="236" ry="14" fill="#82513a" opacity=".25"/>
+  <path d="M303 299L294 348H311L326 299M677 299L691 348H708L700 299" fill="#724329"/>
+  <rect x="283" y="257" width="435" height="66" rx="7" fill="#915539"/>
+  <rect x="292" y="266" width="125" height="48" rx="4" fill="#ce8954"/>
+  <rect x="426" y="266" width="129" height="48" rx="4" fill="#ce8954"/>
+  <path d="M342 282H366M478 282H502" stroke="#714429" stroke-width="6" stroke-linecap="round"/>
+  <rect x="565" y="266" width="143" height="48" rx="4" fill="#693f30"/>
+  <path d="M580 314V276H597V314" fill="#ffb14b"/><path d="M598 314V269H612V314" fill="#578da1"/>
+  <path d="M616 314L628 273L644 278L633 314Z" fill="#f5d9a9"/>
+  <path d="M649 314V301H698V314" fill="#d46944"/><path d="M650 301V290H693V301" fill="#90b79d"/>
+  <rect x="275" y="245" width="451" height="17" rx="4" fill="#c78249"/>
+  <path d="M279 247H722" stroke="#f9cb90" stroke-width="5" stroke-linecap="round"/>
+  <g transform="translate(276 85)">
+    <path d="M55 145L40 160M211 145L226 160" stroke="#23383c" stroke-width="9"/>
+    <rect width="272" height="152" rx="9" fill="#1f343b"/>
+    <rect x="9" y="9" width="254" height="131" rx="2" fill="#344951"/>
+    <path d="M31 138L145 11H190L76 138ZM105 138L219 11H236L122 138Z" fill="#425761"/>
+    <circle cx="136" cy="146" r="3" fill="#ff8762"/>
+    <g class="room-show">
+      <rect x="9" y="9" width="254" height="131" fill="#8cd9f6"/>
+      <path d="M9 89H263V140H9Z" fill="#76bb62"/>
+      <path d="M9 81Q96 55 171 76T263 57V98H9Z" fill="#498954"/>
+      <path d="M9 110H263M26 139L60 101H205L245 139M133 103V139" stroke="#daffb9" stroke-width="3" fill="none"/>
+      <ellipse cx="134" cy="119" rx="34" ry="9" fill="none" stroke="#ecffde" stroke-width="3"/>
+      <path d="M27 49H86M43 39H68M208 31H244" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+      <path d="M38 76L123 60M60 88L126 78" stroke="#ffefac" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="164" cy="65" r="41" fill="#fffff5" stroke="#264053" stroke-width="4"/>
+      <path d="M162 46L182 60L174 81H151L144 60ZM149 29L158 36L179 35L183 29M125 56L135 50L134 77L127 82M202 51L192 51L195 75L201 78M149 101L145 93L164 95L177 103" fill="#264053"/>
+      <path d="M163 55L166 32M130 56L151 63M178 64L199 55M172 75L187 98M155 75L142 97" stroke="#264053" stroke-width="3"/>
+      <circle cx="136" cy="146" r="3" fill="#8ae0aa"/>
+    </g>
+  </g>
+  <g transform="translate(629 126)">
+    <ellipse class="room-lit" cx="6" cy="24" rx="119" ry="146" fill="url(#room-glow)"/>
+    <path d="M5 40V116" stroke="#444c4e" stroke-width="11"/>
+    <path d="M-29 118Q-27 102 5 102T39 118Z" fill="#337368"/>
+    <path class="room-lit" d="M-37 37H47L85 118H-77Z" fill="#fff4a2" opacity=".63"/>
+    <ellipse class="room-lit" cx="4" cy="117" rx="78" ry="6" fill="#fffad0"/>
+    <path d="M34 28V69" stroke="#594636" stroke-width="3"/>
+    <circle cx="34" cy="69" r="5" fill="#aa5536"/>
+    <circle cx="5" cy="34" r="16" fill="#f4e2c9" stroke="#a96235" stroke-width="3"/>
+    <circle class="room-lit" cx="5" cy="34" r="16" fill="#fff"/>
+    <path class="room-shade" d="M-44 35L-25 -30H35L54 35Z" fill="#cc7144" stroke="#8b4e35" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M-35 24H44M-21 -19H31" stroke="#ffd795" stroke-width="4"/>
+    <path class="room-lit" d="M-49 -24L-62 -35M5 -49V-68M55 -24L70 -36" stroke="#fff8c0" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

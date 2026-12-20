@@ -26,6 +26,11 @@
       "sample": "look at · see · watch · read"
     },
     {
+      "route": "english-open",
+      "focus": "开关和上锁",
+      "sample": "open the door · lock it · turn off the light"
+    },
+    {
       "route": "english-buy",
       "focus": "购物和花费",
       "sample": "buy a book · pay for it · spend money on books"
@@ -163,7 +168,8 @@
         "english-directions",
         "english-cook",
         "english-catch",
-        "english-buy"
+        "english-buy",
+        "english-open"
       ],
       "reference": "词性、主谓结构和四种句子用途"
     },

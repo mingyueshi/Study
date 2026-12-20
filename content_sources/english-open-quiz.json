@@ -1,0 +1,317 @@
+{
+  "title": "门合上了，灯还亮着吗？",
+  "intro": "先看要动的是门窗、锁还是电器，再想想做完会有什么变化。照片只交代场景，改错时只换画线处。听辨可以重听或展开原文。",
+  "fill": [
+    {
+      "id": "front-door", "target": "pair-door",
+      "en": "Could you ___ the front door for me?", "answer": "open",
+      "clue": "你双手抱着一个大箱子，门合着但没上锁。请屋里的家人帮你把门拉开。",
+      "hints": {
+        "close": "门现在已经合上了。要把箱子搬进屋，门得往哪个方向动？",
+        "lock": "上锁会让人进不来。你需要的是一条能让箱子通过的路。"
+      },
+      "why": "把门打开说 open the door。加上 for me，就能请别人帮自己开门。"
+    },
+    {
+      "id": "hall-light", "target": "pair-power",
+      "en": "The timer ___ the hall light at midnight.", "answer": "turns off",
+      "clue": "走廊灯每天晚上亮到十二点。时间一到，定时器就让灯熄灭。",
+      "hints": {
+        "turns on": "on 表示接通。想想午夜之前灯就已经亮了。",
+        "turn off": "动作对了。每天如此，主语是一个定时器，短语里的第一个词还要变一下。"
+      },
+      "why": "主语 the timer 是单数，讲日常设置用 turns off。只给 turn 加 s，off 保持原样。"
+    },
+    {
+      "id": "key", "target": "pair-key",
+      "en": "Did you ___ the door?", "answer": "lock",
+      "clue": "你刚看见哥哥把门带上了，还想确认他有没有用钥匙上锁。",
+      "hints": {
+        "close": "你已经看见门合上了。现在还想确认钥匙有没有转动。",
+        "locked": "问的是刚才的事，句首已经有 Did，后面的动词要用什么形式？"
+      },
+      "why": "问是否锁了门用 Did you lock the door? 只知道门合上了，还不能确定门已经锁好。"
+    },
+    {
+      "id": "bakery", "target": "pair-shop",
+      "en": "The bakery ___ at seven every morning.", "answer": "opens",
+      "clue": "面包店每天早上七点开始营业，第一批客人这时就能进店买面包了。",
+      "hints": {
+        "closes": "closes 说的是打烊。第一批客人现在正准备进店。",
+        "open": "每天开门营业，用一般现在时。主语是一家面包店，动词末尾还差一个字母。"
+      },
+      "why": "The bakery opens at seven. 介绍面包店几点开始营业。主语是一家店，用 opens。"
+    },
+    {
+      "id": "weather", "target": "pair-power",
+      "en": "Dad ___ the radio to hear the weather forecast.", "answer": "turned on",
+      "clue": "昨天出发前，爸爸按下收音机的电源键，听到了天气预报。请讲他当时做了什么。",
+      "hints": {
+        "turned off": "如果把收音机关掉，还能听到接下来的预报吗？",
+        "opened": "打开收音机的外壳才会用到 open。爸爸只按了电源键。"
+      },
+      "why": "让收音机开始工作说 turn on the radio。讲昨天的事，turn 变成 turned。"
+    },
+    {
+      "id": "library", "target": "pair-shop",
+      "en": "Our library ___ at five on Fridays.", "answer": "closes",
+      "clue": "图书馆每星期五下午五点闭馆，读者要在这之前办完借书手续。",
+      "hints": {
+        "opens": "opens 是开始接待读者。这里说的是读者该离开的时候。",
+        "close": "Our library 指一座图书馆。说它每周固定的闭馆时间，动词要跟着主语变。"
+      },
+      "why": "closes 可以表示结束营业或闭馆。读 closes 时，词尾多一个音节。"
+    },
+    {
+      "id": "lid", "target": "pair-laptop",
+      "en": "I ___ my laptop to clean the screen.", "answer": "opened",
+      "clue": "昨天我把笔记本电脑的盖子掀起来擦屏幕。整个过程中，电脑一直处于关机状态。",
+      "hints": {
+        "turned on": "turned on 表示开机。题里电脑始终没有开机。",
+        "closed": "如果把盖子合下去，还能擦到屏幕内侧吗？"
+      },
+      "why": "这里的 opened 说的是掀开电脑盖。掀开和开机可以是两个不同的动作。"
+    },
+    {
+      "id": "diary",
+      "en": "Mia ___ her diary with a tiny key last night.", "answer": "locked",
+      "clue": "昨晚米娅写完日记，合上封面后又用小钥匙把日记本锁了起来。",
+      "hints": {
+        "opened": "opened 说打开。现在日记已经写完，米娅想让别人翻不开它。",
+        "locks": "last night 是昨晚，这个动作已经完成了。"
+      },
+      "why": "lock 后面接要锁的东西，with 后面接用到的工具。lock 的过去式是 locked。"
+    },
+    {
+      "id": "quiet", "target": "pair-key",
+      "en": "Please ___ the door quietly.", "answer": "close",
+      "clue": "宝宝睡着了。房门敞着，请哥哥轻轻把门合上，别上锁。",
+      "hints": {
+        "lock": "门只要合上就好，题里特意说了要留着不锁。",
+        "open": "门已经敞开。你想让卧室安静一点，要让门和门框靠到一起。"
+      },
+      "why": "close the door 是把门关上。quietly 说明怎么关，轻一点，不要弄出响声。"
+    },
+    {
+      "id": "music",
+      "en": "Please ___ the speakers before you unplug them.", "answer": "turn off",
+      "clue": "排练结束，音箱还在播放音乐。请同学先用开关把音箱关掉，再拔插头。",
+      "hints": {
+        "turn on": "音箱已经在播放音乐，不用再启动它。",
+        "close": "close 可以合上箱盖。这里要让音箱停止工作。"
+      },
+      "why": "关掉音箱用 turn off the speakers。用代词代替这几个音箱时，可以说 Turn them off."
+    },
+    {
+      "id": "projector",
+      "en": "Can you ___ the projector?", "answer": "turn on",
+      "clue": "大家准备看幻灯片，投影仪还没启动。你想请同学打开投影仪的电源。",
+      "hints": {
+        "turn off": "off 是关掉。大家要开始看幻灯片了，投影仪现在该做什么？",
+        "turning on": "句首有 Can，you 后面要接动词原形。"
+      },
+      "why": "请人启动电器可以用 Can you turn on ...? 换成教室里的风扇，就说 Can you turn on the fan?"
+    },
+    {
+      "id": "auto",
+      "en": "My phone ___ itself after a minute.", "answer": "locks",
+      "clue": "我给手机设置了自动锁屏。一分钟不碰它，再用就得输入密码。手机一直开着。",
+      "hints": {
+        "turns off": "自动关机后要重新开机。这里手机仍在运行，只是需要密码。",
+        "lock": "平时的设置用一般现在时。my phone 只指一部手机。"
+      },
+      "why": "lock 也能说电子设备上锁。locks itself 表示它会自己锁定。"
+    },
+    {
+      "id": "rain", "target": "pair-evening",
+      "en": "We ___ the windows when it started to rain.", "answer": "closed",
+      "clue": "昨天雨点刚飘进屋，我们就把原本敞开的窗户都关上了。",
+      "hints": {
+        "opened": "窗户原来就开着。为了挡住雨水，要让窗缝变大还是消失？",
+        "turned off": "这里是把窗户合拢。想一想，关电灯和关窗户的动词一样吗？"
+      },
+      "why": "关窗说 close the windows。when 后面的 started 告诉我们在讲过去的事，前面也用过去式 closed。"
+    },
+    {
+      "id": "porch",
+      "en": "A sensor ___ the porch light when someone walks by.", "answer": "turns on",
+      "clue": "夜里有人经过，感应器就让门廊的灯自动亮起来。",
+      "hints": {
+        "turns off": "这个动作会让原来亮着的灯熄灭。题里是从暗变亮。",
+        "turn on": "一个感应器每次都这样工作。想一想，turn 后面要不要加 s？"
+      },
+      "why": "让灯亮起来用 turn on。主语 a sensor 是单数，表示经常发生的事要用 turns on。"
+    },
+    {
+      "id": "movie", "target": "pair-power",
+      "en": "We ___ the TV after the movie ended.", "answer": "turned off",
+      "clue": "昨晚电影的片尾字幕播完后，我们按下遥控器的关机键，电视不再播放节目了。",
+      "hints": {
+        "turned on": "看电影之前可能用到这个动作。现在电影已经播完了。",
+        "turn off": "意思选对了。电影已经结束，ended 提醒你换成过去式。"
+      },
+      "why": "把电视关掉说 turn off the TV。讲刚做完的动作，只把 turn 变成 turned。"
+    }
+  ],
+  "fix": [
+    {
+      "id": "desk-lamp", "photo": "lamp",
+      "en": "Mia is ___ her desk lamp.", "wrong": "opening", "answer": "turning on",
+      "clue": "天色暗了，米娅正按下台灯的开关，让灯亮起来，好继续看书。",
+      "hints": {
+        "opening": "open 常说掀开盖子、推开门。这里米娅只需要接通台灯的电源。",
+        "turning off": "这个动作会让灯熄灭。米娅还想看清书上的字呢。"
+      },
+      "why": "开灯用 turn on。要说正在开灯，就在 is 后面放 turning on。"
+    },
+    {
+      "id": "zipper", "photo": "bag",
+      "en": "I'm ___ my bag to get my lunch.", "wrong": "closing", "answer": "opening",
+      "clue": "午餐时间到了。我正把书包的拉链拉开，要从里面取饭盒。",
+      "hints": {
+        "closing": "closing 是在合上书包。现在饭盒还在里面，我需要先取出来。",
+        "open": "I'm 是 I am。要说自己正在做一个动作，后面接动词的哪一种形式？"
+      },
+      "why": "打开书包用 open my bag。说正在打开时，open 后面直接加 ing，写成 opening。"
+    },
+    {
+      "id": "park-bike", "photo": "bike",
+      "en": "Ben is ___ his bike to the rack.", "wrong": "closing", "answer": "locking",
+      "clue": "本把自行车停在停车架旁，现在正用车锁把车和架子锁在一起。",
+      "hints": {
+        "closing": "close 能说合上车门。这里要用锁把自行车锁好。",
+        "lock": "要说他正在做什么，is 后面需要哪一种词形？"
+      },
+      "why": "锁车可以说 lock a bike，再加上 to the rack 就交代了把车锁在什么地方。"
+    },
+    {
+      "id": "bedtime", "photo": "tv", "target": "pair-evening",
+      "en": "I'm ___ the TV now.", "wrong": "closing", "answer": "turning off",
+      "clue": "到睡觉的时间了。我正用遥控器让电视停止播放，进入待机状态。",
+      "hints": {
+        "closing": "电视机不用把什么合到一起。这里是在用遥控器关机。",
+        "turning on": "on 表示启动。节目还在播放，我要结束这次观看。"
+      },
+      "why": "关电视用 turn off the TV。I'm turning off the TV now. 表示我现在就关电视。"
+    },
+    {
+      "id": "cover", "photo": "book",
+      "en": "The children are ___ their books.", "wrong": "turning off", "answer": "closing",
+      "clue": "阅读结束，孩子们正在把摊开的纸质书合起来，准备放回书架。",
+      "hints": {
+        "turning off": "纸质书没有电源。把封面和书页合到一起，该用哪个动作？",
+        "close": "有了 are，描述眼前正在发生的动作，还需要给 close 换个形式。"
+      },
+      "why": "合上书用 close the book。close 去掉末尾的 e 再加 ing，得到 closing。"
+    },
+    {
+      "id": "fresh-air", "photo": "window", "target": "pair-door",
+      "en": "Could you ___ the window a little?", "wrong": "close", "answer": "open",
+      "clue": "窗户关得严严的。屋里有点闷，请朋友把窗户推开一条缝。",
+      "hints": {
+        "close": "窗户已经关严了。要让外面的空气进来，窗缝得变大还是变小？",
+        "turn on": "这扇窗用手推开。turn on 常用于需要启动的电器。"
+      },
+      "why": "open the window a little 是把窗户打开一点。也能说 open the window all the way，意思是把窗户完全打开。"
+    },
+    {
+      "id": "start", "photo": "laptop", "target": "pair-laptop",
+      "en": "I ___ my laptop and signed in.", "wrong": "opened", "answer": "turned on",
+      "clue": "昨天电脑盖已经掀起来了，但机器还没启动。我按电源键开机，然后登录。请说出开机这个动作。",
+      "hints": {
+        "opened": "opened my laptop 可以说掀开电脑盖。题里盖子已经掀开了，要补的是接通电源的动作。",
+        "turn on": "后半句的 signed in 是过去式。前面的动作也发生在昨天。"
+      },
+      "why": "turned on my laptop 说我开了机。只说 opened my laptop，听的人可能只知道我掀开了电脑盖。"
+    },
+    {
+      "id": "breeze", "photo": "fan", "target": "pair-power",
+      "en": "Did you ___ the fan before you left?", "wrong": "turned off", "answer": "turn off",
+      "clue": "你记得出门前风扇一直在转，想问最后离开的人有没有关掉风扇。",
+      "hints": {
+        "turned off": "已经有 Did 说明在问过去的事，所以不用再把 turn 变成 turned。",
+        "turn on": "原来风扇就在转。你想知道最后离开的人有没有让它停下来。"
+      },
+      "why": "问过去有没有关掉风扇，用 Did you turn off the fan? 回答时可以说 Yes, I did."
+    }
+  ],
+  "listen": [
+    {
+      "id": "last-light", "photo": "lights", "target": "pair-evening",
+      "sentence": "Please turn off all the lights except the blue one.",
+      "clue": "听听哪盏灯要留着，其他灯怎么办。",
+      "answer": "请关掉其他所有的灯，留下蓝色那盏。",
+      "hints": {
+        "请只关掉蓝色那盏灯。": "再听 except 后面的部分。蓝色那盏是被单独排除的。",
+        "请打开所有的灯，包括蓝色那盏。": "先听 turn 后面是 on 还是 off，再听哪一盏例外。"
+      },
+      "why": "turn off all the lights 是把灯全关掉。except 表示除外，the blue one 就是蓝色那盏灯。"
+    },
+    {
+      "id": "no-hands", "photo": "door", "target": "pair-door",
+      "sentence": "The door closed by itself.",
+      "clue": "听听门发生了什么变化，有人去推门吗？",
+      "answer": "门自己关上了。",
+      "hints": {
+        "门自己打开了。": "by itself 听对了。再听 door 后面是 opened 还是 closed。",
+        "有人把门锁上了。": "这句话没有提到用锁的动作。听听末尾的 by itself。"
+      },
+      "why": "门也能作主语。The door closed. 说门关上了。加上 by itself，意思是门自己关上了。"
+    },
+    {
+      "id": "lower-drawer", "photo": "drawer",
+      "sentence": "You don't need to lock the bottom drawer.",
+      "clue": "先听说的是哪一层，再听有没有必要上锁。",
+      "answer": "最下面的抽屉不用上锁。",
+      "hints": {
+        "最下面的抽屉必须上锁。": "位置听对了。再听 need 前面有没有表示否定的词。",
+        "最上面的抽屉不用上锁。": "bottom 指底部。最上面的抽屉会用 top drawer。"
+      },
+      "why": "don't need to 表示没有必要做。可以不上锁，也可以自己决定上锁。"
+    },
+    {
+      "id": "weekend", "photo": "shop", "target": "pair-shop",
+      "sentence": "This shop opens an hour later on Sundays.",
+      "clue": "星期天，店里的哪一个时间变了？",
+      "answer": "这家店星期天晚一小时开始营业。",
+      "hints": {
+        "这家店星期天早一小时开始营业。": "听听说的是 later 还是 earlier，哪一个表示比平常晚？",
+        "这家店星期天晚一小时打烊。": "晚一小时听对了。营业开始和结束，哪一个用 opens？"
+      },
+      "why": "opens 说开始营业，an hour later 表示晚一小时。假如平时八点开门，星期天就要等到九点。"
+    },
+    {
+      "id": "breakfast", "photo": "radio",
+      "sentence": "My older sister turned on the radio while I was making breakfast.",
+      "clue": "留意谁动了收音机，谁当时在做早饭。",
+      "answer": "我做早饭的时候，姐姐打开了收音机。",
+      "hints": {
+        "姐姐做早饭的时候，我打开了收音机。": "听听 turned on 前面的主语是 My older sister 还是 I。",
+        "我做早饭的时候，姐姐关掉了收音机。": "人物分对了。再听 turned 后面的小词，on 和 off 哪一个表示启动？"
+      },
+      "why": "My older sister 指姐姐，她是开收音机的人。while I was making breakfast 说当时我在做早饭。"
+    },
+    {
+      "id": "after-school", "photo": "gate",
+      "sentence": "The guard closed the school gate after the last bus left.",
+      "clue": "先听门卫做了什么，再想想当时最后一辆巴士离开了吗？",
+      "answer": "最后一辆巴士离开后，门卫关上了校门。",
+      "hints": {
+        "最后一辆巴士离开前，门卫关上了校门。": "门卫的动作听对了。再听听表示先后顺序的词是 after 还是 before。",
+        "最后一辆巴士离开后，门卫把校门锁上了。": "听听 guard 后面的动词。关上和锁上，用的是同一个词吗？"
+      },
+      "why": "after the last bus left 说巴士已经离开。closed the school gate 只说门卫关上校门，没说他有没有上锁。"
+    },
+    {
+      "id": "shed", "photo": "lock", "target": "pair-key",
+      "sentence": "Dad locked the shed before lunch.",
+      "clue": "听清爸爸做的动作，留意午饭是在这个动作之前还是之后。",
+      "answer": "爸爸在午饭前锁好了工具棚。",
+      "hints": {
+        "爸爸在午饭后锁好了工具棚。": "动作对了。再听 lunch 前面是 before 还是 after。",
+        "爸爸在午饭前打开了工具棚。": "时间对了。再听 Dad 后面的词，locked 是用锁做了什么？"
+      },
+      "why": "shed 在这里指工具棚，locked the shed 表示把工具棚锁好了。before lunch 表示这件事发生在午饭前。"
+    }
+  ]
+}

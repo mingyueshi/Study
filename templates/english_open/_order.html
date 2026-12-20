@@ -1,0 +1,49 @@
+<section class="sp-section open-order" id="order" aria-labelledby="order-title">
+  <h2 id="order-title">换成 it 或 them，还能放在句末吗？</h2>
+  <p class="sp-intro">{{ order.intro }}</p>
+  <div class="sp-switch" role="group" aria-label="选一件事请同伴帮忙" data-order-scenes hidden>
+    {% for scene in order.scenes %}
+    <button type="button" data-order-scene="{{ scene.id }}" aria-controls="order-{{ scene.id }}">
+      {{ scene.label }}<span hidden> ✓</span>
+    </button>
+    {% endfor %}
+  </div>
+  {% for scene in order.scenes %}
+  <article id="order-{{ scene.id }}" class="sp-{{ scene.action }}" data-sp-unit data-order-panel="{{ scene.id }}"
+    data-particle="{{ scene.particle }}" data-pronoun="{{ scene.pronoun }}" aria-labelledby="order-{{ scene.id }}-title">
+    <figure>
+      {% include 'english_speaking/_photo.html' with photo=scene.photo %}
+      <figcaption>{{ scene.caption }} <a class="sp-credit" href="#credit-{{ scene.id }}">照片来源</a></figcaption>
+    </figure>
+    <div>
+      <h3 id="order-{{ scene.id }}-title">{{ scene.zh }}</h3>
+      <div data-order-game hidden>
+        <div class="order-line" lang="en" aria-live="polite" aria-atomic="true">
+          Turn <span data-order-slot></span> <span data-order-slot></span>.
+        </div>
+        <div class="sp-switch order-bank" role="group" aria-label="依次点两个词块">
+          {% for key, text in scene.blocks.items %}
+          <button type="button" lang="en" data-order-pick="{{ key }}">{{ text }}</button>
+          {% endfor %}
+        </div>
+        <p data-order-feedback role="status"></p>
+        <div class="sp-switch order-tools">
+          <span>已拼出 <b data-order-count>0</b> / {{ scene.answers|length }} 句</span>
+          <button type="button" data-order-undo>退一格</button>
+          <button type="button" data-order-reset>本组重来</button>
+        </div>
+      </div>
+      <div class="order-answers">
+        {% for line in scene.answers %}
+        <div data-order-answer="{{ line.id }}" data-order-sequence="{{ line.sequence }}">
+          {% include 'english_speaking/_sentence.html' with example=line %}
+        </div>
+        {% endfor %}
+      </div>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+  </article>
+  {% endfor %}
+  <p class="sp-takeaway">{{ order.tip }}</p>
+  {{ order.hints|json_script:"order-hints" }}
+</section>

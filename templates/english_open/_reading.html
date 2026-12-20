@@ -1,0 +1,20 @@
+<section class="sp-section" id="reading" aria-labelledby="reading-title">
+  <h2 id="reading-title">从开灯到关灯，中间那声“砰”是什么？</h2>
+  <p class="sp-intro">这三条选自系统为四年级教材单词配的例句和搭配。先听一遍，再到词卡里找到它们。</p>
+  <div class="open-reading">
+    {% for row in reading %}
+    <article data-sp-unit class="sp-{{ row.example.family }}">
+      <header>
+        <h3>{{ row.title }}</h3>
+        <a class="sp-more" href="{{ row.url }}">看词卡 →</a>
+      </header>
+      {% include 'english_speaking/_sentence.html' with example=row.example %}
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+      <details class="sp-compare">
+        <summary>{{ row.question }}</summary>
+        <p class="sp-tip">{{ row.tip }}</p>
+      </details>
+    </article>
+    {% endfor %}
+  </div>
+</section>

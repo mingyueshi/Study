@@ -1,0 +1,137 @@
+{
+  "door": {
+    "file": "door.jpg",
+    "alt": "浅色房间里，一扇白色房门开着，门板和门框之间留着空隙。",
+    "caption": "要把这扇门轻轻带上，怎么提醒同伴？把门带上以后，怎么确认有没有上锁？",
+    "author": "AnemoneProjectors",
+    "url": "https://commons.wikimedia.org/wiki/File:Empty_bedroom_(4103505582).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "window": {
+    "file": "window.jpg",
+    "alt": "石墙中的一扇窗，两侧木窗板向外打开。",
+    "caption": "风把雨点吹进屋里了。要请窗边的人关窗，用关灯时的动词合适吗？",
+    "author": "Jebulon",
+    "url": "https://commons.wikimedia.org/wiki/File:Mur_fen%C3%AAtre.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "lock": {
+    "file": "lock.jpg",
+    "alt": "一把橙色挂锁挂在金属扣环上，锁梁弯成了弧形。",
+    "caption": "合上门和用锁把门锁住是两个动作。只听到第一个动作，能确定第二个也做了吗？",
+    "author": "Taoheedah",
+    "url": "https://commons.wikimedia.org/wiki/File:A_padlock.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "lamp": {
+    "file": "lamp.jpg",
+    "alt": "一盏黑色台灯放在木桌上，灯罩下露出一只灯泡，电线绕过底座。",
+    "caption": "天暗了，你想开台灯看书。先说出台灯的名字，再试着换成 it。",
+    "author": "AirbusA330772673",
+    "url": "https://commons.wikimedia.org/wiki/File:A_desk_lamp.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "tv": {
+    "file": "tv.jpg",
+    "alt": "客厅的木柜里放着一台黑色平板电视。",
+    "caption": "电视节目结束了。要请家人用遥控器把电视关掉，英语怎么说？",
+    "author": "EvanProdromou",
+    "url": "https://commons.wikimedia.org/wiki/File:A_flat-screen_television.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "laptop": {
+    "file": "laptop.jpg",
+    "alt": "窗台上放着一台银色笔记本电脑，上盖掀起，屏幕呈黑色。",
+    "caption": "能看到键盘，就知道电脑上盖已掀开。屏幕一片黑，能断定电脑没开机吗？",
+    "author": "Batorry",
+    "url": "https://commons.wikimedia.org/wiki/File:Samsung_QX-511_(2).JPG",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "shop": {
+    "file": "shop.jpg",
+    "alt": "面包店的白色门面上有一块写着 Proof. 的黑色招牌，透过玻璃能看到店里的人。",
+    "caption": "如果店员说早上七点开门、下午五点打烊，怎样用两个动词介绍营业时间？",
+    "author": "Bellichose",
+    "url": "https://commons.wikimedia.org/wiki/File:Proof_Bakery_March_2017.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "lights": {
+    "file": "lights.jpg",
+    "alt": "三盏吊灯从天花板垂下，灯罩分别是橙红色、蓝色和黄色。",
+    "caption": "要关掉这三盏灯。用代词代替这些灯，应该怎样说？",
+    "author": "Ian Muttoo from Mississauga, Canada",
+    "url": "https://commons.wikimedia.org/wiki/File:3_Lights_(3591258842).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "fan": {
+    "file": "fan.jpg",
+    "alt": "一台浅绿色电风扇放在地砖上，圆形网罩里可以看到扇叶。",
+    "caption": "天气凉快了。请同伴把风扇关掉，说完风扇的名字后，怎样换成代词再说一遍？",
+    "author": "Peachyo",
+    "url": "https://commons.wikimedia.org/wiki/File:Hatari_18_inch_fan.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "radio": {
+    "file": "radio.jpg",
+    "alt": "一台黑色便携式收音机竖放着，上方是圆形调谐盘，下方是金色扬声器网罩。",
+    "caption": "天气预报快开始了。想听广播，怎样请人打开这台收音机？",
+    "author": "Joe Haupt from USA",
+    "url": "https://commons.wikimedia.org/wiki/File:Emerson_Model_888_Pioneer_8-Transistor_AM_Radio,_Made_in_the_USA,_Circa_1958_(21973868670).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "book": {
+    "file": "book.jpg",
+    "alt": "一盏台灯照着桌上摊开的书，一条深色书签从书页间伸出来。",
+    "caption": "一页书读完了。要合上书，再关掉旁边的台灯，两次用的动词一样吗？",
+    "author": "Aaron Burden (aaronburden)",
+    "url": "https://commons.wikimedia.org/wiki/File:Aaron_Burden_2016-12-28_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "bag": {
+    "file": "bag.jpg",
+    "alt": "一个带黑色肩带和拉链的红色双肩书包靠在墙边。",
+    "caption": "想从书包里拿书，第一步要做什么？拿完后，怎么提醒同伴把书包合好？",
+    "author": "Gamingforfun365",
+    "url": "https://commons.wikimedia.org/wiki/File:School_bag_backpack.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "bike": {
+    "file": "bike.jpg",
+    "alt": "一辆浅色自行车停在车架旁，车座和车把是棕色的。",
+    "caption": "停车架就在前轮旁边。把自行车锁在架子上，怎样用英语说出这个动作？",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "url": "https://commons.wikimedia.org/wiki/File:Cream_city_bicycle_at_a_bike_rack_near_the_Esta%C3%A7%C3%A3o_da_Luz,_S%C3%A3o_Paulo.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "gate": {
+    "file": "gate.jpg",
+    "alt": "学校大门前有一道银色伸缩门，旁边的石墙上刻着红色的校名。",
+    "caption": "如果门卫先合上校门，再上锁，你能用两句话分开说吗？",
+    "author": "JamesYoung8167",
+    "url": "https://commons.wikimedia.org/wiki/File:Gate_of_Sanyuan_Qu_Dongan_Xiaoxue_2022-02-17.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "drawer": {
+    "file": "drawer.jpg",
+    "alt": "深色木桌的抽屉上有一个圆形把手，上方有个钥匙孔。",
+    "caption": "把抽屉推进去，再用钥匙锁上。英语里分别用哪两个动词？",
+    "author": "Eric Polk",
+    "url": "https://commons.wikimedia.org/wiki/File:Greene_and_Greene_-_desk_-_drawers_detail_-_HTN.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+}

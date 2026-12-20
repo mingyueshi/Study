@@ -1,0 +1,204 @@
+{
+  "cards": [
+    {
+      "id": "open", "photo": "door", "label": "把什么打开？",
+      "overview": {"ipa": "ˈoʊ.pən", "meaning": "打开，开门营业", "usage": "打开门窗、书本或容器，也可以说店几点开门"},
+      "rule": "推开门，翻开书，拉开抽屉，都可以用 open。还可以让门自己作主语，讲门是怎么开的。",
+      "note": "Open the door. 是请人开门。The door is open. 里的 open 是形容词，表示门开着。想说门刚才开了，用 The door opened.",
+      "examples": [
+        {"before": "Please ", "word": "open", "after": " the door.", "zh": "请把门打开。"},
+        {"before": "This door ", "word": "opens", "after": " outward.", "zh": "这扇门向外开。"},
+        {"before": "I ", "word": "opened", "after": " the window a little.", "zh": "我把窗户开了一条缝。"},
+        {"before": "Mia is ", "word": "opening", "after": " a present.", "zh": "米娅正在拆礼物。"}
+      ],
+      "wrong": {"bad": "Please open the TV so we can watch the game.", "good": "Please turn on the TV so we can watch the game."}
+    },
+    {
+      "id": "close", "photo": "window", "label": "合上，还是关电源？",
+      "overview": {"ipa": "kloʊz", "meaning": "关上，合上", "usage": "关门窗、合书本，或说店铺打烊"},
+      "rule": "开着的窗户合上了，用 close。说关上窗户用 close the window，后面直接接要关的东西。",
+      "note": "动词 close 的词尾读 /z/，点读 close the window 听听这个尾音。说“离得近”时，close 读 /kloʊs/。要说门关着，用 closed，别漏掉 d。",
+      "examples": [
+        {"before": "Could you ", "word": "close", "after": " the window?", "zh": "你能把窗户关上吗？"},
+        {"before": "The library ", "word": "closes", "after": " at six.", "zh": "图书馆六点闭馆。"},
+        {"before": "I ", "word": "closed", "after": " my book after the last page.", "zh": "读完最后一页，我合上了书。"},
+        {"before": "The train doors are ", "word": "closing", "after": ".", "zh": "列车的门正在关上。"}
+      ],
+      "wrong": {"bad": "The window is close, so no air can get in.", "good": "The window is closed, so no air can get in."}
+    },
+    {
+      "id": "lock", "photo": "lock", "label": "合上以后，锁好了吗？",
+      "overview": {"ipa": "lɑːk", "meaning": "锁上，锁住", "usage": "可接门、自行车等，也可用 lock A to B 把两物锁在一起"},
+      "rule": "把门关上，只知道门合上了。要强调已经上锁，就用 lock。这里的门需要单独上锁，有些门关上就会自动锁住。",
+      "note": "unlock 表示解锁。解锁以后门可能还关着。lock 也能当名词，a bike lock 是一把自行车锁。",
+      "examples": [
+        {"before": "Remember to ", "word": "lock", "after": " the door.", "zh": "记得锁门。"},
+        {"before": "This gate ", "word": "locks", "after": " automatically.", "zh": "这扇大门会自动上锁。"},
+        {"before": "I ", "word": "locked", "after": " my bike to the rack.", "zh": "我把自行车锁在了车架上。"},
+        {"before": "Dad is ", "word": "locking", "after": " the front door.", "zh": "爸爸正在锁前门。"}
+      ],
+      "wrong": {"bad": "I locked to the door before I left.", "good": "I locked the door before I left."}
+    },
+    {
+      "id": "turn-on", "photo": "lamp", "label": "怎样让灯亮起来？",
+      "overview": {"ipa": "tɝːn ɑːn", "meaning": "打开，启动", "usage": "让电器开始工作，代词放中间，如 turn it on"},
+      "rule": "按下开关让台灯亮起来，用 turn on。说出台灯的名字时，可以说 turn on the lamp，也可以说 turn the lamp on。",
+      "note": "说过去发生的事，只把 turn 变成 turned，on 不变。换成代词时，要把 it 放到中间。用 turn it on 说“把它打开”。",
+      "examples": [
+        {"before": "Please ", "word": "turn on", "after": " the lamp.", "zh": "请打开台灯。"},
+        {"before": "Ben ", "word": "turns on", "after": " the radio at breakfast.", "zh": "本吃早饭时打开收音机。"},
+        {"before": "We ", "word": "turned on", "after": " the TV to watch the game.", "zh": "我们打开电视看比赛。"},
+        {"before": "I'm ", "word": "turning on", "after": " the fan.", "zh": "我正在开风扇。"}
+      ],
+      "wrong": {"bad": "Turn on it, please.", "good": "Turn it on, please."}
+    },
+    {
+      "id": "turn-off", "photo": "tv", "label": "怎样让电器停下来？",
+      "overview": {"ipa": "tɝːn ɑːf", "meaning": "关掉，关闭", "usage": "让电器停止工作，多件物品可用 turn them off"},
+      "rule": "看完电视，按遥控器关掉它，说 turn off the TV。把声音调小是 turn down the volume，这时电视还开着。",
+      "note": "the lights 指多盏灯，用 them 代替。turn them off 是把它们关掉。只说状态时，The lights are off. 表示灯是关着的。",
+      "examples": [
+        {"before": "Let's ", "word": "turn off", "after": " the TV.", "zh": "我们把电视关了吧。"},
+        {"before": "Mia ", "word": "turns off", "after": " the lights before bed.", "zh": "米娅睡前关灯。"},
+        {"before": "I ", "word": "turned off", "after": " the fan after lunch.", "zh": "午饭后我关了风扇。"},
+        {"before": "He's ", "word": "turning off", "after": " the radio.", "zh": "他正在关收音机。"}
+      ],
+      "wrong": {"bad": "Please turn off them.", "good": "Please turn them off."}
+    }
+  ],
+  "room": {
+    "intro": "自由操作开始时，门已关好，还没上锁。试试直接开门，再试试上锁后开门。选一个听指令任务，房间就会换成那一幕的样子。",
+    "tip": "点一个动作，听它的英文指令。再看下方三句话，比较别人请你做什么、你做了什么和现在的状态。",
+    "states": {
+      "door": {
+        "open": {"label": "开着", "zh": "门开着。"},
+        "closed": {"label": "已关，未锁", "zh": "门关着。"},
+        "locked": {"label": "已上锁", "zh": "门锁着。"}
+      },
+      "lamp": {"on": {"label": "亮着", "zh": "台灯亮着。"}, "off": {"label": "已关", "zh": "台灯关着。"}},
+      "tv": {"on": {"label": "开着", "zh": "电视开着。"}, "off": {"label": "已关", "zh": "电视关着。"}}
+    },
+    "actions": {
+      "open": {"label": "开门", "command": "把门打开。", "past": "我打开了门。", "tip": "opened 讲刚才的动作，is open 讲眼前的状态。"},
+      "close": {"label": "关门", "command": "把门关上。", "past": "我把门关上了。", "tip": "听到 closed 能确定门合上了。这里还要再做一个动作，才算锁好了门。"},
+      "lock": {"label": "上锁", "command": "把门锁好。", "past": "我锁上了门。", "tip": "门的位置没变，但门锁已经扣上了。想再开门，得先解锁。"},
+      "unlock": {"label": "解锁", "command": "把门锁打开。", "past": "我把门锁打开了。", "tip": "拓展词 unlock 表示解锁。现在门还关着，但已经可以推开了。"},
+      "lamp-on": {"label": "开灯", "command": "打开台灯。", "past": "我打开了台灯。", "tip": "台灯从灭到亮。I turned on the lamp. 说动作，The lamp is on. 说结果。"},
+      "lamp-off": {"label": "关灯", "command": "关掉台灯。", "past": "我关掉了台灯。", "tip": "台灯的开关关了，电视的开关没有动。只想关灯时，听准 lamp。"},
+      "tv-on": {"label": "开电视", "command": "打开电视。", "past": "我打开了电视。", "tip": "让电视开始播放节目，用 turn on。只说电视正开着，可以直接用 is on。"},
+      "tv-off": {"label": "关电视", "command": "关掉电视。", "past": "我关掉了电视。", "tip": "说关掉电视用 turn off。指着电视说“把它关掉”，可以说 Turn it off."}
+    },
+    "tasks": [
+      {"id": "read", "title": "安静读书", "start": {"door": "open", "lamp": "off", "tv": "on"},
+       "steps": ["tv-off", "close", "lamp-on"], "done": "现在台灯亮了，电视关了。门已经合上，还没上锁。"},
+      {"id": "leave", "title": "离开房间", "start": {"door": "open", "lamp": "on", "tv": "on"},
+       "steps": ["lamp-off", "tv-off", "close", "lock"], "done": "两件电器都关了。最后一步锁好了门。"},
+      {"id": "return", "title": "回家看球", "start": {"door": "locked", "lamp": "off", "tv": "off"},
+       "steps": ["unlock", "open", "tv-on"], "done": "解锁、开门，再打开电视。中文都能说“开”，英语用了三个不同的动作。"}
+    ]
+  },
+  "pairs": [
+    {
+      "id": "door", "label": "打开和合上", "title": "同一本书，什么时候要翻开，什么时候能合上？",
+      "a": {"id": "open", "photo": "book", "en": "open your book", "zh": "翻开你的书", "sentence": {"before": "Please ", "word": "open", "after": " your book to page ten.", "zh": "请翻到书的第十页。"}},
+      "b": {"id": "close", "photo": "book", "en": "close your book", "zh": "合上你的书", "sentence": {"before": "Now ", "word": "close", "after": " your book and tell me the story.", "zh": "现在合上书，把故事讲给我听。"}},
+      "tip": "翻开后能看见书页，合上后只看见封面。换成房门、窗户或抽屉，open 和 close 也能表示相反的两个动作。"
+    },
+    {
+      "id": "key", "label": "关上和锁住", "title": "我把门关上了，你能确定我上了锁吗？",
+      "a": {"id": "close", "photo": "door", "en": "closed the door", "zh": "关上了门", "sentence": {"before": "I ", "word": "closed", "after": " the door behind me.", "zh": "我随手关上了身后的门。"}},
+      "b": {"id": "lock", "photo": "lock", "en": "locked the door", "zh": "锁上了门", "sentence": {"before": "I ", "word": "locked", "after": " the door with a key.", "zh": "我用钥匙锁上了门。"}},
+      "tip": "第一句只说关门这个动作。即使有些门会自动上锁，光听这句话也不能断定门锁好了。第二句明确说了用钥匙上锁。"
+    },
+    {
+      "id": "laptop", "label": "掀盖和开机", "title": "都说“打开电脑”，是掀开盖子，还是按下电源键？",
+      "a": {"id": "open", "photo": "laptop", "en": "opened my laptop", "zh": "掀开了笔记本电脑", "sentence": {"before": "I ", "word": "opened", "after": " my laptop to wipe the screen.", "zh": "我掀开笔记本电脑，想擦一擦屏幕。"}},
+      "b": {"id": "turn-on", "photo": "laptop", "en": "turned on my laptop", "zh": "启动了笔记本电脑", "sentence": {"before": "I ", "word": "turned on", "after": " my laptop with the power button.", "zh": "我按下电源键，启动了笔记本电脑。"}},
+      "tip": "有些电脑一掀盖就会唤醒。第一句讲盖子打开，第二句讲启动电脑。看到黑屏时，还要问一句电脑是在休眠，还是已经关机。"
+    },
+    {
+      "id": "evening", "label": "两种“关”", "title": "睡前关窗、关灯，能一直说 close 吗？",
+      "a": {"id": "close", "photo": "window", "en": "close the window", "zh": "关窗户", "sentence": {"before": "I'll ", "word": "close", "after": " the window.", "zh": "我来关窗户。"}},
+      "b": {"id": "turn-off", "photo": "lamp", "en": "turn off the lamp", "zh": "关台灯", "sentence": {"before": "I'll ", "word": "turn off", "after": " the lamp.", "zh": "我来关台灯。"}},
+      "tip": "想象手上的动作。把窗扇推到合拢，用 close。按下开关让灯熄灭，用 turn off。换成“开窗、开灯”，你能把两句也换过来吗？"
+    },
+    {
+      "id": "power", "label": "开机和关机", "title": "把 on 换成 off，电视的状态怎么变？",
+      "a": {"id": "turn-on", "photo": "tv", "en": "turned on the TV", "zh": "打开了电视", "sentence": {"before": "We ", "word": "turned on", "after": " the TV before the game.", "zh": "比赛前我们打开了电视。"}},
+      "b": {"id": "turn-off", "photo": "tv", "en": "turned off the TV", "zh": "关掉了电视", "sentence": {"before": "We ", "word": "turned off", "after": " the TV after the game.", "zh": "比赛结束后我们关掉了电视。"}},
+      "tip": "两句都用 turned 讲过去。把电视换成 it 时，on 和 off 就真的到了句尾。We turned it on. We turned it off."
+    },
+    {
+      "id": "shop", "label": "开门和打烊", "title": "商店几点开门，几点打烊？",
+      "a": {"id": "open", "photo": "shop", "en": "opens at nine", "zh": "九点开始营业", "sentence": {"before": "The shop ", "word": "opens", "after": " at nine in the morning.", "zh": "这家店上午九点开门。"}},
+      "b": {"id": "close", "photo": "shop", "en": "closes at six", "zh": "六点结束营业", "sentence": {"before": "The shop ", "word": "closes", "after": " at six in the evening.", "zh": "这家店傍晚六点打烊。"}},
+      "tip": "这里说的是自编的营业时间。问店几点开门，用 What time does the shop open? 问现在营业吗，用 Is the shop open?"
+    }
+  ],
+  "phrases": [
+    {"id": "open", "en": "open the door", "zh": "开门"},
+    {"id": "open", "en": "open a drawer", "zh": "拉开抽屉"},
+    {"id": "open", "en": "open your bag", "zh": "打开你的包"},
+    {"id": "open", "en": "open a file", "zh": "打开一个文件"},
+    {"id": "close", "en": "close the window", "zh": "关窗户"},
+    {"id": "close", "en": "close your eyes", "zh": "闭上眼睛"},
+    {"id": "close", "en": "close a book", "zh": "合上书"},
+    {"id": "close", "en": "close at six", "zh": "六点打烊"},
+    {"id": "lock", "en": "lock the door", "zh": "锁门"},
+    {"id": "lock", "en": "lock the gate", "zh": "锁上大门"},
+    {"id": "lock", "en": "lock a bike to a rack", "zh": "把自行车锁在停车架上"},
+    {"id": "lock", "en": "lock the screen", "zh": "锁屏"},
+    {"id": "turn-on", "en": "turn on the light", "zh": "开灯"},
+    {"id": "turn-on", "en": "turn on the fan", "zh": "开风扇"},
+    {"id": "turn-on", "en": "turn on the radio", "zh": "打开收音机"},
+    {"id": "turn-on", "en": "turn on the computer", "zh": "开电脑"},
+    {"id": "turn-off", "en": "turn off the TV", "zh": "关电视"},
+    {"id": "turn-off", "en": "turn off the lights", "zh": "关灯"},
+    {"id": "turn-off", "en": "turn off the music", "zh": "关掉音乐"},
+    {"id": "turn-off", "en": "turn off the tap", "zh": "关水龙头"}
+  ],
+  "reading": [
+    {"id": "turn on", "title": "四上第三单元 · turn on", "anchor": "w-503d61a8-0030-47fe-b2f3-9e260a39add0",
+     "example": {"before": "", "word": "turn on", "after": " the light", "zh": "开灯"},
+     "question": "用 it 代替 the light，应该放在哪儿？", "tip": "放在 turn 和 on 之间，说 Turn it on. 再看看词卡，开风扇和开收音机怎么说？"},
+    {"id": "bang", "title": "四下第二单元 · bang", "anchor": "w-7fd19736-2153-4b15-b31e-39101205dd3c",
+     "example": {"before": "Bang! The door ", "word": "closes", "after": ".", "zh": "砰！门关上了。"},
+     "question": "能听出来是谁关的门吗？", "tip": "这句用 the door 作主语，讲门砰的一声关上了。有人推门，或是风把门吹上，都有可能。"},
+    {"id": "off", "title": "四下第五单元 · off", "anchor": "w-6c16976c-98e9-40d9-97dc-8fdbc9c3668f",
+     "example": {"before": "", "word": "turn off", "after": " the light", "zh": "关灯"},
+     "question": "脱外套和关灯，都是 off，前面也一样吗？", "tip": "同一张词卡上还有 take off the coat。脱下用 take off，关掉用 turn off。听清 off 前面的动词，才知道要做什么。"}
+  ],
+  "extensions": [
+    {
+      "title": "门开着，为什么用 open？门关着，为什么用 closed？",
+      "text": "描述状态时，open 和 closed 在这里都是形容词。close 作形容词读 /kloʊs/，常表示距离近。要说有人打开了门，才换成动作句，比如 Mia opened the door.",
+      "examples": [
+        {"en": "The door is open.", "zh": "门开着。"},
+        {"en": "The door is closed.", "zh": "门关着。"}
+      ]
+    },
+    {
+      "title": "水龙头没有电源，为什么也能用 turn off？",
+      "text": "turn on 和 turn off 也能说让水开始流或停止流。英式英语常说 tap，美式英语常说 faucet。试试用两个句子讲洗手的开始和结束。",
+      "examples": [
+        {"en": "I turned on the tap to wash my hands.", "zh": "我打开水龙头洗手。"},
+        {"en": "I turned off the faucet when I was done.", "zh": "洗完后我关上了水龙头。"}
+      ]
+    }
+  ],
+  "links": [
+    {"route": "english-wear", "anchor": "order", "label": "穿上和脱下时，it 也放中间吗"},
+    {"route": "english-clean", "anchor": "desk", "label": "打开抽屉，收拾书桌"},
+    {"route": "english-directions", "anchor": "route", "label": "turn 用来指路时，怎么说左转和右转"},
+    {"route": "english-buy", "anchor": "trade", "label": "商店开门后，来做一笔买卖"}
+  ],
+  "sources": [
+    {"label": "剑桥语法 · open 和 opened", "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/open-or-opened"},
+    {"label": "剑桥语法 · open 与 close 的词性", "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/part-of-speech-open-and-close"},
+    {"label": "剑桥词典 · close 的两种读音", "url": "https://dictionary.cambridge.org/pronunciation/english/close"},
+    {"label": "剑桥词典 · lock 的读音和搭配", "url": "https://dictionary.cambridge.org/us/dictionary/english/lock"},
+    {"label": "剑桥词典 · turn on 的含义和例句", "url": "https://dictionary.cambridge.org/dictionary/english/turn-on?q=turn-something-on"},
+    {"label": "剑桥词典 · turn off 的含义和例句", "url": "https://dictionary.cambridge.org/dictionary/essential-british-english/turn-something-off"},
+    {"label": "英国文化教育协会 · 短语动词的语序", "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/c1/word-order-phrasal-verbs"}
+  ]
+}

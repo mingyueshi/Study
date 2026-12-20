@@ -1,0 +1,73 @@
+<section class="sp-section" id="room" aria-labelledby="room-title" data-sp-unit>
+  <h2 id="room-title">关门和锁门，差在哪一步？</h2>
+  <p class="sp-intro">{{ room.intro }}</p>
+  <div class="sp-switch room-modes" role="group" aria-label="选择房间任务" data-room-modes hidden>
+    <button type="button" data-mode="free" aria-pressed="true">自由操作</button>
+    <span>听指令</span>
+    {% for task in room.tasks %}
+    <button type="button" data-mode="{{ task.id }}" aria-pressed="false">{{ task.title }}<span hidden> ✓</span></button>
+    {% endfor %}
+    <button type="button" data-room-reset>还原</button>
+  </div>
+  <div class="room-layout">
+    <figure data-room-view data-door="{{ room.initial.door }}" data-lamp="{{ room.initial.lamp }}" data-tv="{{ room.initial.tv }}">
+      {% include 'english_open/_scene.html' %}
+      <figcaption aria-live="polite" aria-atomic="true">
+        <span>门 <b data-state="door">已关，未锁</b></span>
+        <span>台灯 <b data-state="lamp">已关</b></span>
+        <span>电视 <b data-state="tv">开着</b></span>
+      </figcaption>
+    </figure>
+    <div class="room-panel" data-room-panel hidden>
+      <div class="room-guide">
+        <p data-room-tip>{{ room.tip }}</p>
+        <div data-room-task hidden>
+          <div class="sp-switch">
+            <b data-room-progress></b>
+            <button type="button" data-room-listen data-sp-say="">{% include 'english_speaking/_speaker.html' %}再听一遍</button>
+            <button type="button" data-room-next hidden>听下一句 →</button>
+          </div>
+          <details data-room-script><summary>看英文指令</summary><b lang="en"></b></details>
+        </div>
+      </div>
+      <div class="room-controls">
+        {% regroup room.actions by device as groups %}
+        {% for group in groups %}
+        <div class="sp-switch" role="group" aria-labelledby="room-{{ group.grouper }}">
+          <b id="room-{{ group.grouper }}">{% if group.grouper == 'door' %}房门{% elif group.grouper == 'lamp' %}台灯{% else %}电视{% endif %}</b>
+          {% for action in group.list %}
+          <button type="button" data-room-action="{{ action.id }}">{{ action.label }}</button>
+          {% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+      <p role="status" data-room-feedback></p>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+  </div>
+  <div class="room-review sp-close" data-room-review>
+    <div>
+      <h3>请你来做</h3>
+      {% include 'english_speaking/_sentence.html' with example=room.example.command %}
+    </div>
+    <div>
+      <h3>刚才做了什么</h3>
+      {% include 'english_speaking/_sentence.html' with example=room.example.reported %}
+    </div>
+    <div>
+      <h3>现在是什么状态</h3>
+      {% include 'english_speaking/_sentence.html' with example=room.example.result %}
+    </div>
+    <p class="sp-tip">{{ room.example.tip }}</p>
+  </div>
+  <noscript>
+    <details class="sp-compare">
+      <summary>对照八个动作和结果</summary>
+      {% for row in room.actions %}
+      <p><b>{{ row.label }}</b>　<span lang="en">{{ row.command.en }} {{ row.reported.en }} {{ row.result.en }}</span></p>
+      <p>{{ row.tip }}</p>
+      {% endfor %}
+    </details>
+  </noscript>
+  {{ room.model|json_script:"room-data" }}
+</section>

@@ -23,6 +23,7 @@
 | go 出门指南 | [搭配、实景、拼句与练习](#go-出门指南) | Django 直接校验四个文件。保留 `demo` 与 `route` 深链接，练习和订正只保留在当前页面。 |
 | in、on、at 时空指南 | [课程、实景、演示与练习](#英文时空指南) | Django 直接读取四个文件。保留原有章节和对照锚点，练习只保留本轮状态。 |
 | look、see、watch 都是「看」 | [课程、照片、活动与练习](#英语动词辨析) | Django 直接读取并校验。三个找动物场景、四道目光、小种子活动、六张动词卡、六组对照、十八条搭配、二十四道题和三组用法提醒 |
+| open、close、lock、turn on、turn off，关上门就锁好了吗？ | [课程、照片、排词与练习](#英语开关) | Django 直接读取。听指令操作房间、用词块改写、六组对照和三十题 |
 | buy、sell、pay、cost、spend，同一笔买卖怎么说？ | [课程、照片、小票与练习](#英语买卖) | Django 直接读取。校园小摊、两张购物小票、六组对照和三十题 |
 | leave、arrive、wait、catch、miss，赶上这班车了吗？ | [课程、照片、车票与练习](#英语赶车) | Django 直接读取。调时间赶公交、往返车票、六组对照和三十题 |
 | cook、boil、steam、fry、bake，厨房里的英语 | [课程、照片、菜单与练习](#厨房里的英语) | Django 直接读取。比较土豆的四种做法、看图点菜、六组对照和三十题 |
@@ -215,13 +216,22 @@
 
 ## 英语专题速查与拓展
 
-介词、go、看、说、拿、买卖、赶车、厨房、指路、整理和清洁、从种下到收获、比赛胜负、做和创造、学与教、寻找、五感、穿戴、借还和否定十九个专题的开篇速查表和拓展例句由 [word_overview.py](../grammar/word_overview.py) 校验，Django 直接渲染。保留目录的 `#overview` 和 `#extensions`。模板沿用各页的朗读事件和错误提示，点读只发送英文。
+介词、go、看、说、拿、开关、买卖、赶车、厨房、指路、整理和清洁、从种下到收获、比赛胜负、做和创造、学与教、寻找、五感、穿戴、借还和否定二十个专题的开篇速查表和拓展例句由 [word_overview.py](../grammar/word_overview.py) 校验，Django 直接渲染。保留目录的 `#overview` 和 `#extensions`。模板沿用各页的朗读事件和错误提示，点读只发送英文。
 
 - 速查表含美式音标 `ipa`（不带斜线）、本课释义、词性、用法和双语例子。`english-prepositions.json` 的 `overview` 用 `spot` 和 `level` 分别取观察句与时间层级的搭配。`english-go.json` 按五种词形排列，每个 `example` 含对应的词形。
-- 看与否定在词卡的 `overview.pair` 引用对照组。看的释义沿用词卡标签，短语取自对照组，read 的过去式另标 `past_ipa`，用带时间线索的 `past_say` 整句点读并显示 `past_zh`。否定直接读完整对照句，缩写全称取自 `FULL`。说、拿、买卖、赶车、厨房、指路、整理和清洁、从种下到收获、比赛胜负、做和创造、学与教、寻找、五感、穿戴、借还的过去式来自词形表，搭配取自该词的首条 `phrases`。
+- 看与否定在词卡的 `overview.pair` 引用对照组。看的释义沿用词卡标签，短语取自对照组，read 的过去式另标 `past_ipa`，用带时间线索的 `past_say` 整句点读并显示 `past_zh`。否定直接读完整对照句，缩写全称取自 `FULL`。说、拿、开关、买卖、赶车、厨房、指路、整理和清洁、从种下到收获、比赛胜负、做和创造、学与教、寻找、五感、穿戴、借还的过去式来自词形表，搭配取自该词的首条 `phrases`。
 - 每份主课的 `extensions` 目前有两组拓展。每组一个问题 `title`、两条不同的 `examples`（`en` 与 `zh`）和一段解释 `text`。可按主题需要引入词义变化、句法和语义范围，和原课文、题库分开维护。补充参考资料时更新同一文件的 `sources`。
 
-说、拿、买卖、赶车、厨房、指路、整理和清洁、从种下到收获、比赛胜负、做和创造、学与教、寻找、五感、穿戴、借还共用 `grammar/verb_topic.py` 的例句、照片、搭配和词形校验，`grammar/verb_quiz.py` 按动词数校验三类练习的题量，每个动词共六题。修改这些文件、`templates/grammar/_verb_topic.html` 或 `english_speaking` 下的共用组件和脚本后，按[回归检查](../docs/local-development.md#回归检查)验证这十五个专题。
+说、拿、开关、买卖、赶车、厨房、指路、整理和清洁、从种下到收获、比赛胜负、做和创造、学与教、寻找、五感、穿戴、借还共用 `grammar/verb_topic.py` 的例句、照片、搭配和词形校验，`grammar/verb_quiz.py` 按动词数校验三类练习的题量，每个动词共六题。修改这些文件、`templates/grammar/_verb_topic.html` 或 `english_speaking` 下的共用组件和脚本后，按[回归检查](../docs/local-development.md#回归检查)验证这十六个专题。
+
+## 英语开关
+
+`/english-open/` 直接读取以下四份文件。速查和课外拓展见[共用约定](#英语专题速查与拓展)。
+
+- [主课](english-open.json)由 `grammar/opening.py` 校验。`#room` 里房门有敞开、合上未锁、上锁三种状态，台灯与电视各自控制。调整指令时要核对每步的起始和结果状态，三组任务合起来需覆盖八种操作。`#reading` 对应[词卡](english-data.js)中四上第三单元 turn on、四下第二单元 bang 和四下第五单元 off 的搭配或例句。
+- [照片清单](english-open-photos.json)关联[十五张实景](../static/english_open/photos/)，保留替代文字、图注、作者、原始页、许可和 `#credit-<ID>`。用场景文字交代门有没有上锁、电器有没有启动。
+- [排词](english-open-order.json)由 `grammar/open_order.py` 校验。`#order` 把四种电器各放进三句指令。名词词组可以放在 turn 后或整条短语后，代词 it、them 只放在 turn 和 on 或 off 之间。
+- [练习](english-open-quiz.json)由 `grammar/open_quiz.py` 和 `verb_quiz.py` 校验。十五道填空、八道实景改错、七道听辨，每词六题，回看覆盖五张词卡和六组对照。填空与改错覆盖二十种词形。这里的 turn 与 on 或 off 相邻，拆开的语序另在排词活动练习。
 
 ## 英语买卖
 
