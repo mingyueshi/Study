@@ -26,6 +26,11 @@
       "sample": "look at · see · watch · read"
     },
     {
+      "route": "english-rise",
+      "focus": "升起和举起",
+      "sample": "the sun rises · raise a flag · leaves fall"
+    },
+    {
       "route": "english-pour",
       "focus": "倒水和装满",
       "sample": "pour water · fill a glass · spill some water"
@@ -175,7 +180,8 @@
         "english-catch",
         "english-buy",
         "english-open",
-        "english-pour"
+        "english-pour",
+        "english-rise"
       ],
       "reference": "词性、主谓结构和四种句子用途"
     },

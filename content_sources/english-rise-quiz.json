@@ -1,0 +1,317 @@
+{
+  "title": "谁在动，什么变了？",
+  "intro": "先找主语，再看动词后面有没有动作的对象。照片帮助你想象场景，具体动作和数字看题目。改错只换画线处，听辨可以重听或展开原文。",
+  "fill": [
+    {
+      "id": "watch-flag", "target": "pair-flag",
+      "en": "Watch the flag ___ to the top of the pole.", "answer": "rise",
+      "clue": "运动会开幕了。请伙伴看着旗子一路升到旗杆顶。",
+      "hints": {
+        "raise": "谁把什么升起来？用这个词时，通常要在后面说出被升起的东西。这里是旗子往上走。",
+        "rises": "你找对了上升的方向。watch 后面已经有了 the flag，描述看到的整个动作时，动词用原形。"
+      },
+      "why": "watch the flag rise 表示看着旗子升起。单独说旗子升起，可以说 The flag rises. 放到 watch the flag 后面，rise 就不用加 s 了。"
+    },
+    {
+      "id": "school-team", "target": "pair-flag",
+      "en": "We ___ the flag every Monday morning.", "answer": "raise",
+      "clue": "同一面旗。这次请你以升旗手的身份，讲每周一早晨你们做什么。",
+      "hints": {
+        "rise": "旗子放在动词后面，指明我们要把什么升起来。rise 通常只说主语本身升起。",
+        "raises": "动作选对了，看看主语 we。换成一个人，比如 Amy，才需要这里的 s。"
+      },
+      "why": "We raise the flag. 讲的是我们升旗。换个角度，让旗子做主语，就可以说 The flag rises."
+    },
+    {
+      "id": "on-the-mat", "target": "pair-ball",
+      "en": "Why did the ball ___ onto the mat?", "answer": "fall",
+      "clue": "伙伴刚才一松开机械爪，球就落到了垫子上。你想问为什么球会掉下来。",
+      "hints": {
+        "raise": "机械爪一松开，球就往下落。raise 可以说把东西举高，你能找到被举高的东西吗？",
+        "fell": "fell 能讲过去的事。再看看这个问句里的 did，过去的时间已经由它表示了。"
+      },
+      "why": "球是往下落的物体。讲刚才的事可以说 The ball fell onto the mat. 用 did 提问时，fell 换回原形 fall。"
+    },
+    {
+      "id": "your-turn", "target": "pair-hand",
+      "en": "You can ___ your hand now.", "answer": "lower",
+      "clue": "同桌一直举着手。老师已经请他回答，你小声提醒他可以把手放下了。",
+      "hints": {
+        "raise": "他已经举着手了。接下来手要向上还是向下？",
+        "fall": "这里是你把手放下，动词后面还有 your hand。fall 通常用来讲什么东西落下。"
+      },
+      "why": "lower your hand 就是把手放下。把 lower 换成 raise，手的运动方向也跟着变了。"
+    },
+    {
+      "id": "release", "target": "pair-ball",
+      "en": "When I say go, ___ the ball onto the mat.", "answer": "drop",
+      "clue": "你请同伴拿着球。听到口令就松手，让球落在垫子上。",
+      "hints": {
+        "fall": "球自己往下落可以用 fall。这里你在发指令，听指令的人要对球做什么？",
+        "raise": "把球举起来会离垫子更远。现在口令要求松手。"
+      },
+      "why": "drop the ball 是让球掉下去。这里松手是按口令做的，drop 也可以用在有意让东西落下的场合。"
+    },
+    {
+      "id": "warmer", "target": "pair-weather",
+      "en": "The temperature usually ___ after sunrise.", "answer": "rises",
+      "clue": "你连续记录了一周，发现太阳升起后，气温通常比清晨高一些。",
+      "hints": {
+        "raises": "气温本身在变化。试着找一找，这句话里有谁把别的东西升高了吗？",
+        "falls": "这个词适合数值变小的情形。你的温度计显示的数字往哪边走？"
+      },
+      "why": "气温自己升高用 rise。这里的主语 The temperature 是单数，讲经常出现的情况，用 rises。"
+    },
+    {
+      "id": "volunteer", "target": "pair-hand",
+      "en": "Mia always ___ her hand before she speaks.", "answer": "raises",
+      "clue": "米娅每次想在课堂上发言，都先把手举起来。",
+      "hints": {
+        "rises": "如果米娅本人从座位上站起来，可以说 Mia rises. 题目里她举起的是什么？",
+        "raise": "说的是米娅一个人的习惯，和后面的 speaks 一样，动词要有相应的词尾。"
+      },
+      "why": "人做主语，手是被举起的对象。Mia raises her hand. 换成自我介绍，可以说 I raise my hand."
+    },
+    {
+      "id": "drain", "target": "pair-level",
+      "en": "The water level ___ when we let water out of the tank.", "answer": "falls",
+      "clue": "每次打开水箱底部的阀门放水，刻度上的水位就一点点下降。",
+      "hints": {
+        "rises": "水流出水箱，里面的水越来越少。刻度读数会更大吗？",
+        "fall": "方向对了。句子说的是一个水箱的水位，动词还缺少一个字母。"
+      },
+      "why": "The water level falls. 说水位下降。这里也可以说 The water level drops. 两句都能描述同一次变化。"
+    },
+    {
+      "id": "quiet",
+      "en": "Dad always ___ his voice when the baby is asleep.", "answer": "lowers",
+      "clue": "小宝宝一睡着，爸爸说话的声音就轻了下来。",
+      "hints": {
+        "raises": "这样做声音会更响，宝宝可能就醒了。",
+        "lower": "说的是爸爸一个人的习惯。检查一下这个词的结尾。"
+      },
+      "why": "lower his voice 指压低声音。lower 除了能说把东西放低，还能说把声音放轻。"
+    },
+    {
+      "id": "cheaper", "target": "pair-prices",
+      "en": "The ticket price ___ after six every evening.", "answer": "drops",
+      "clue": "游泳馆白天的票价是 20 元。每天傍晚六点后，同一张票只要 12 元。",
+      "hints": {
+        "rises": "从 20 元变成 12 元，票价是变高了，还是变低了？",
+        "drop": "题目用的是单数 The ticket price，讲每天都会发生的变化。想想词尾还要加什么。"
+      },
+      "why": "The ticket price drops. 说票价下降。要是说游泳馆经理调低票价，可以说 The manager lowers the ticket price."
+    },
+    {
+      "id": "bread",
+      "en": "The dough ___ while I was out yesterday.", "answer": "rose",
+      "clue": "昨天出门前，面团只有拳头大。回家一看，面团已经发起来了。",
+      "hints": {
+        "raised": "面团自身变得蓬松、鼓起来了。这里没有说面团把什么举了起来。",
+        "rises": "时间是昨天。再听一遍 rise 的过去式，元音变了。"
+      },
+      "why": "面团发起来也可以用 rise。昨天面团发起来了，用过去式 rose。"
+    },
+    {
+      "id": "book-sale",
+      "en": "Our class ___ money for the library last week.", "answer": "raised",
+      "clue": "上周全班一起义卖旧书，为图书馆筹款。",
+      "hints": {
+        "rose": "班级同学一起筹集的是钱。后面还有 money，要找能直接接这个对象的动词。",
+        "raises": "筹款发生在上周。这个词形常用来讲现在的习惯。"
+      },
+      "why": "raise money 是筹款，for the library 说明为谁筹款。上周办的活动用 raised。"
+    },
+    {
+      "id": "cooler", "target": "pair-weather",
+      "en": "The temperature ___ by two degrees last night.", "answer": "fell",
+      "clue": "晚上七点是 10 度，深夜是 8 度。请你播报昨晚的气温变化。",
+      "hints": {
+        "rose": "10 度变成 8 度，最后比原来冷了。这个词表示往上升。",
+        "falls": "方向选对了。last night 提醒你要回到过去。"
+      },
+      "why": "fall 的过去式是 fell。fell by two degrees 说降了 2 度，fell to eight degrees 说降到 8 度。"
+    },
+    {
+      "id": "sale", "target": "pair-prices",
+      "en": "The store ___ the price of this hat to six dollars yesterday.", "answer": "lowered",
+      "clue": "昨天商店把一顶帽子的价格从 9 美元调到 6 美元。句首是调价的商店。",
+      "hints": {
+        "fell": "如果句首换成帽子的价格，就能用 fell。现在是谁主动改了价格？",
+        "raised": "把价格调高也可以由商店来做。9 美元变成 6 美元，方向符合吗？"
+      },
+      "why": "The store lowered the price. 说商店调低了售价。to six dollars 表示新价格是 6 美元，降价幅度是 3 美元。"
+    },
+    {
+      "id": "coin",
+      "en": "I ___ a coin into the box a minute ago.", "answer": "dropped",
+      "clue": "一分钟前，我把一枚硬币投进了捐款箱。",
+      "hints": {
+        "fell": "如果是硬币掉进箱子，可以说 A coin fell into the box. 这里句首是投硬币的人。",
+        "drop": "动作选对了。a minute ago 表明你在回忆刚才发生的事。"
+      },
+      "why": "drop a coin into the box 表示松手让硬币落入箱中。drop 变成过去式时，双写 p 再加 ed，写成 dropped。"
+    }
+  ],
+  "fix": [
+    {
+      "id": "hands-up", "photo": "hand", "target": "pair-hand",
+      "en": "Some students are ___ their hands.", "answer": "raising", "wrong": "rising",
+      "clue": "老师问谁想试试。几位同学正在把手举起来。",
+      "hints": {
+        "rising": "同学们把手举了起来。动词后面跟着 their hands，说明被举起的是手。",
+        "raise": "动作对了。are 后面要接表示正在进行的词形。"
+      },
+      "why": "同学们举手用 raise their hands。说正在举手，去掉 raise 末尾的 e，再加 ing，写成 raising。"
+    },
+    {
+      "id": "red-leaf", "photo": "leaf",
+      "en": "A leaf is ___ from the tree.", "answer": "falling", "wrong": "raising",
+      "clue": "风吹过，树叶离开枝头，正在往地面落。",
+      "hints": {
+        "raising": "树叶没有把别的东西举起来，先看这片叶子本身在往哪里动。",
+        "fell": "如果要说树叶已经落下，可以用 fell。这里有 is，画面中的动作还在继续。"
+      },
+      "why": "A leaf is falling. 说一片叶子正在落下来。主语是一片叶子时用 is，换成许多叶子就说 Leaves are falling."
+    },
+    {
+      "id": "ball-test", "photo": "ball", "target": "pair-ball",
+      "en": "I'm ___ the ball to see how high it bounces.", "answer": "dropping", "wrong": "falling",
+      "clue": "想象你拿着一只篮球，正在做弹跳实验。你松开双手，看看球落到地上后能弹多高。",
+      "hints": {
+        "falling": "如果说 I'm falling，往下掉的是我。这里我正让手里的球落下。",
+        "dropped": "说刚才松手可以用 I dropped。看看这里的 I'm 展开后是什么。"
+      },
+      "why": "人松手让球落下，动词后面有 the ball。I'm 是 I am 的缩写，drop 双写 p 再加 ing，写成 dropping。"
+    },
+    {
+      "id": "aloft", "photo": "balloon",
+      "en": "The balloon is ___ into the sky.", "answer": "rising", "wrong": "raising",
+      "clue": "想象热气球刚刚离开地面，正在往高空升。",
+      "hints": {
+        "raising": "如果要说飞行员把热气球升高，可以说 The pilot is raising the balloon. 看看这句把谁放在了开头。",
+        "rose": "rose 讲过去的动作。前面已经有 is，想想此刻正在发生什么。"
+      },
+      "why": "热气球本身在升高，用 rise。is rising 表示正在上升。对比一下 rising 和 raising 的拼写。"
+    },
+    {
+      "id": "garden", "photo": "basket",
+      "en": "She is ___ the basket gently to the ground.", "answer": "lowering", "wrong": "falling",
+      "clue": "想象你和伙伴摘了一篮番茄。她握着篮子，把它轻轻往地上放，手一直没松开。",
+      "hints": {
+        "falling": "She is falling. 听起来是她要摔倒。她正用手控制篮子往下移动。",
+        "raising": "看 to the ground，它告诉你篮子要去的地方。伙伴正把手里的篮子往上提吗？"
+      },
+      "why": "lower the basket 可以表示把篮子往下放。gently 提醒我们，她正轻轻地放，手里还提着篮子。"
+    },
+    {
+      "id": "river", "photo": "river", "target": "pair-level",
+      "en": "The water level is ___ slowly.", "answer": "dropping", "wrong": "raising",
+      "clue": "假设你连续观察了三天，发现河边露出的石头越来越多，水位正慢慢下降。",
+      "hints": {
+        "raising": "这句话讲水位自身的变化。再看看岸边的石头越来越多，水是涨了还是退了？",
+        "drops": "这里已经有 is 了。如果只想说水位经常这样变化，可以直接说 The water level drops slowly."
+      },
+      "why": "水位在下降，既能说 is dropping，也能说 is falling。drop 也可以和 slowly 搭配，下降的快慢要看句子怎么说。"
+    },
+    {
+      "id": "discount", "photo": "price", "target": "pair-prices",
+      "en": "The shopkeeper ___ the price of a box of donuts by a dollar yesterday.", "answer": "lowered", "wrong": "fell",
+      "clue": "假设昨天甜甜圈店搞促销，店主把每盒甜甜圈的标价调低了 1 美元。",
+      "hints": {
+        "fell": "The price fell. 描述价格变化。现在句首是店主，后面还要接他调整的价格。",
+        "raised": "这会让顾客多付 1 美元，和促销时的变化方向相反。"
+      },
+      "why": "lowered the price by a dollar 表示把价格调低了 1 美元。只知道少付多少，还算不出现在要付多少钱。"
+    },
+    {
+      "id": "showtime", "photo": "curtain",
+      "en": "We ___ the curtain when the music began.", "answer": "raised", "wrong": "rose",
+      "clue": "想象你是剧场工作人员。昨晚音乐一响，你和伙伴就把幕布升了起来。",
+      "hints": {
+        "rose": "把幕布放在句首可以说 The curtain rose. 这句话是谁把幕布升起来的？",
+        "raise": "音乐已经响起，began 给出了时间线索。工作人员也已经完成了动作。"
+      },
+      "why": "We raised the curtain. 是我们把幕布升了起来。换成 The curtain rose. 就只讲幕布升起这件事。"
+    }
+  ],
+  "listen": [
+    {
+      "id": "at-dawn", "photo": "sunrise",
+      "sentence": "We got there before the sun rose.",
+      "clue": "我们抵达和太阳升起，哪件事先发生？",
+      "answer": "我们到的时候，太阳还没升起。",
+      "hints": {
+        "太阳升起后，我们才到。": "留意 before 和 after，听到的是哪一个？",
+        "太阳快落山时，我们到了。": "rose 是 rise 的过去式。想一想这个词描述的是早晨还是傍晚的太阳。"
+      },
+      "why": "before the sun rose 表示在太阳升起之前。我们先到了，随后太阳才升起。"
+    },
+    {
+      "id": "two-students", "photo": "flag", "target": "pair-flag",
+      "sentence": "Two students raised the flag together.",
+      "clue": "两个同学一起做了什么？听清楚动词和它后面的词。",
+      "answer": "两名同学一起升了旗。",
+      "hints": {
+        "两名同学一起降了旗。": "再听动词，是 raised 还是 lowered？",
+        "两名同学一起举了手。": "动作方向对了。再听句末，被举起来的是 hands 还是 the flag？"
+      },
+      "why": "raised the flag 说把旗升起来，together 说两人一起完成。"
+    },
+    {
+      "id": "still-raining", "photo": "rain",
+      "sentence": "Rain was still falling when we left.",
+      "clue": "听听我们离开时的天气怎样。",
+      "answer": "我们离开时，雨还在下。",
+      "hints": {
+        "我们离开前，雨已经停了。": "注意 still，想想雨在那一刻有没有停。",
+        "我们离开后，天才开始下雨。": "听 when we left，再听当时正在发生的事。"
+      },
+      "why": "Rain was still falling. 里的 still 表示还在继续，when we left 指出离开时的情景。"
+    },
+    {
+      "id": "more-snow", "photo": "snow",
+      "sentence": "More snow fell on Monday than on Tuesday.",
+      "clue": "比较一下两天的降雪量。",
+      "answer": "周一比周二下的雪多。",
+      "hints": {
+        "周二比周一下的雪多。": "more snow 说雪更多。紧接着先听到的是哪一天？",
+        "周一和周二下的雪一样多。": "再听 more 和 than。说话人在比较两天，哪天更多？"
+      },
+      "why": "snow fell 表示下了雪。more snow fell on Monday 先说周一下得更多，than on Tuesday 再说和周二相比。"
+    },
+    {
+      "id": "readings", "photo": "thermometer",
+      "sentence": "The temperature dropped from twelve degrees to nine degrees.",
+      "clue": "听清两次读数，算一算相差多少度。",
+      "answer": "气温降到了 9 度，降了 3 度。",
+      "hints": {
+        "气温降了 9 度，降到了 3 度。": "to 后面的数字是最后的读数。再用起点减去终点。",
+        "气温升到了 12 度，升了 3 度。": "听听 dropped 表示温度计上的读数往哪个方向变化。"
+      },
+      "why": "从 12 度降到 9 度，相差 3 度。可以说 dropped to nine degrees，也可以说 dropped by three degrees。"
+    },
+    {
+      "id": "kite-string", "photo": "kite",
+      "sentence": "Please lower your kite slowly.",
+      "clue": "听听同伴想让你怎样控制风筝。",
+      "answer": "慢慢把风筝降下来。",
+      "hints": {
+        "慢慢把风筝放得更高。": "速度听对了。再听听 lower，想想它和 raise 的方向有什么区别。",
+        "赶快把风筝降下来。": "方向对了。最后一个词 slowly 说的是快还是慢？"
+      },
+      "why": "lower your kite 请人把风筝降下来，slowly 表示慢慢地。"
+    },
+    {
+      "id": "clouds", "photo": "plane",
+      "sentence": "The plane rose above the clouds.",
+      "clue": "飞机往哪个方向飞，最后在云的什么位置？",
+      "answer": "飞机上升到了云层上方。",
+      "hints": {
+        "飞机下降到了云层下方。": "rose 说飞机在上升，above 也能帮你判断位置。",
+        "飞机上升后停留在云层下方。": "方向听对了。再听 above the clouds，飞机和云层谁更高？"
+      },
+      "why": "rose 说明飞机往上飞，above the clouds 表示飞机到了云层上方。"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+<section class="sp-section" id="field" aria-labelledby="field-title" data-sp-unit>
+  <h2 id="field-title">我升旗，旗子升起来了</h2>
+  <p class="sp-intro">{{ field.intro }}</p>
+  <div class="sp-switch field-modes" role="group" aria-label="运动场任务" hidden>
+    <button type="button" data-mode="free" aria-pressed="true">自由操作</button>
+    <b>听指令</b>
+    {% for task in field.tasks %}
+    <button type="button" data-mode="{{ task.id }}" aria-pressed="false">{{ task.title }}<span hidden> ✓</span></button>
+    {% endfor %}
+    <button type="button" data-field-reset>全部重置</button>
+  </div>
+  <div class="field-layout">
+    <figure data-flag="{{ field.initial.flag }}" data-ball="{{ field.initial.ball }}">
+      {% include 'english_rise/_scene.html' %}
+      <figcaption aria-live="polite" aria-atomic="true">
+        <span>旗子 <b data-position="flag">{{ field.states.flag.middle }}</b></span>
+        <span>球 <b data-position="ball">{{ field.states.ball.high }}</b></span>
+      </figcaption>
+    </figure>
+    <div class="field-controls" hidden>
+      <div class="field-guide">
+        <p data-field-hint>{{ field.hint }}</p>
+        <div data-field-task hidden>
+          <div class="sp-switch">
+            <b data-field-progress></b>
+            <button type="button" data-field-listen data-sp-say="">{% include 'english_speaking/_speaker.html' %}再听一遍</button>
+            <button type="button" data-field-next hidden>听下一句 →</button>
+          </div>
+          <details data-field-script><summary>看英文指令</summary><b lang="en"></b></details>
+        </div>
+      </div>
+      {% regroup field.actions by device as groups %}
+      {% for group in groups %}
+      <div class="field-row" role="group" aria-labelledby="field-{{ group.grouper }}">
+        <b id="field-{{ group.grouper }}">{% if group.grouper == 'flag' %}旗杆{% else %}机械爪{% endif %}</b>
+        <div class="sp-switch">
+          {% for action in group.list %}
+          <button type="button" data-action="{{ action.id }}">{{ action.label }}</button>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+      <p role="status" data-field-feedback></p>
+    </div>
+  </div>
+  <p class="sp-audio-status" data-sp-audio role="status"></p>
+  <div class="field-review">
+    {% for action in field.actions %}
+    <article data-report="{{ action.id }}">
+      <h3>{{ action.label }} · <span lang="en">{{ action.command }}</span></h3>
+      <div>
+        <b>我做了什么？</b>
+        {% include 'english_speaking/_sentence.html' with example=action.actor %}
+      </div>
+      <div>
+        <b>{% if action.device == 'flag' %}旗子{% else %}球{% endif %}怎么变了？</b>
+        {% include 'english_speaking/_sentence.html' with example=action.result %}
+      </div>
+      <p class="sp-tip">{{ action.tip }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  {{ field.model|json_script:"field-data" }}
+</section>

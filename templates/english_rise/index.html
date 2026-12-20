@@ -1,0 +1,21 @@
+{% extends 'grammar/_verb_topic.html' %}
+{% load static %}
+{% block verb_title %}rise、raise、fall、lower、drop，太阳升起和升旗都用 rise 吗？{% endblock %}
+{% block verb_hero %}
+  {% include 'grammar/_topic_hero.html' with title="rise、raise、fall、lower、drop，太阳升起和升旗都用 rise 吗？" intro="同一面旗，一句从“我”说起，一句从“旗子”说起。动词也要跟着换吗？" only %}
+{% endblock %}
+{% block activity_styles %}
+<link rel="stylesheet" href="{% static 'english_rise/rise.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'english_rise/changes.css' %}?v=1">
+{% endblock %}
+{% block activity_scripts %}
+<script src="{% static 'english_rise/field.js' %}?v=1" defer></script>
+<script src="{% static 'english_rise/changes.js' %}?v=1" defer></script>
+{% endblock %}
+{% block observation %}{% include 'english_rise/_field.html' %}{% endblock %}
+{% block cards_heading %}先看谁在动，再看动词后面跟什么{% endblock %}
+{% block activity %}{% include 'english_rise/_changes.html' %}{% endblock %}
+{% block textbook %}{% include 'english_rise/_reading.html' %}{% endblock %}
+{% block observation_link %}<a href="#field">到运动场听指令</a>{% endblock %}
+{% block activity_link %}<a href="#changes">升到多少，升了多少</a>{% endblock %}
+{% block textbook_link %}<a href="#reading">从词卡说到生活</a>{% endblock %}

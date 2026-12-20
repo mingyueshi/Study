@@ -1,0 +1,137 @@
+{
+  "sunrise": {
+    "file": "sunrise.jpg",
+    "alt": "橙黄色的太阳刚升上海平面，岸边的浪花映着晨光。",
+    "caption": "早起看日出。要说太阳升起来了，哪个动词可以紧跟在 the sun 后面？",
+    "author": "Anton Vakulenko",
+    "url": "https://commons.wikimedia.org/wiki/File:Sunrise_over_sea_horizon.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "flag": {
+    "file": "flag.jpg",
+    "alt": "蓝天映衬下，五星红旗在旗杆顶端迎风飘扬。",
+    "caption": "旗子已经升到了旗杆顶端。回想升旗的过程，先让旗子作主语，再换成升旗的人说一遍。",
+    "author": "Daderot",
+    "url": "https://commons.wikimedia.org/wiki/File:Chinese_flag_(Beijing)_-_IMG_1104.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "hand": {
+    "file": "hand.jpg",
+    "alt": "户外活动时，几名学生面向带队的大人，高高举起手。",
+    "caption": "选一名举手的同学，想象你就是他。想发言时，你会怎么做？轮到你说话时呢？",
+    "author": "NPS / Jesmira Bonoan · Joshua Tree National Park",
+    "url": "https://commons.wikimedia.org/wiki/File:Students_raise_hands_(25564212661).jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "leaf": {
+    "file": "leaf.jpg",
+    "alt": "蓝天下，一片红叶离开树枝，正往下落。",
+    "caption": "找出离开枝头的那片红叶，用一句话描述它正在做什么。",
+    "author": "Foxtod",
+    "url": "https://commons.wikimedia.org/wiki/File:Red_leaf_in_mid_fall.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "basket": {
+    "file": "basket.jpg",
+    "alt": "番茄植株旁的篮子里装满了红色和橙色的番茄，枝上还挂着青果。",
+    "caption": "想象你提着这篮番茄，正慢慢把它放到地上。怎样提醒同伴也轻轻地往下放？",
+    "author": "George Chernilevsky",
+    "url": "https://commons.wikimedia.org/wiki/File:Tomatoes_in_basket_2026_G1.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "ball": {
+    "file": "ball.jpg",
+    "alt": "逆光的球场上，一个人双手举起篮球，正要投篮。",
+    "caption": "球还在手里。假设把垫子铺在脚下，再松手让球落到垫子上。用“我”和“球”分别开头，说说发生了什么。",
+    "author": "Ray Lopez",
+    "url": "https://commons.wikimedia.org/wiki/File:Basketballshot.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "balloon": {
+    "file": "balloon.jpg",
+    "alt": "一只红色热气球悬在蓝天中，球囊下方连着吊篮。",
+    "caption": "要判断热气球是在升高还是在下降，需要比较哪两次观察结果？",
+    "author": "Kropsoq",
+    "url": "https://commons.wikimedia.org/wiki/File:2006_Ojiya_balloon_festival_011.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "rain": {
+    "file": "rain.jpg",
+    "alt": "密集的雨点落到深灰色屋顶上，溅起一片小水花。",
+    "caption": "雨点落到屋顶上，溅起水花。怎样用英语说“雨落下来了”？",
+    "author": "W.carter",
+    "url": "https://commons.wikimedia.org/wiki/File:Hard_rain_on_a_roof.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "river": {
+    "file": "river.jpg",
+    "alt": "黄河穿过兰州，水面上有船，两岸有楼房，远处有一座拱桥。",
+    "caption": "假设水退了，桥下露出了更多的桥墩。试用两个动词分别说水位下降了。",
+    "author": "Liuxingy",
+    "url": "https://commons.wikimedia.org/wiki/File:%E5%85%B0%E5%B7%9E%E4%B8%AD%E5%B1%B1%E6%A1%A5%E4%B9%8B%E4%B8%9C%E7%9A%84%E9%BB%84%E6%B2%B3%E4%B8%8E%E5%9F%8E%E5%8C%BA_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "snow": {
+    "file": "snow.jpg",
+    "alt": "一个穿粉色外套的孩子用戴着灰手套的双手捧着雪。",
+    "caption": "地上和手套上都有雪。如果要告诉同伴昨晚下了雪，fall 应该换成什么形式？",
+    "author": "Shixart1985",
+    "url": "https://commons.wikimedia.org/wiki/File:Child_holds_a_snowball_while_wearing_a_pink_winter_jacket_during_a_snow-covered_day_in_a_park.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "thermometer": {
+    "file": "thermometer.jpg",
+    "alt": "圆盘温度计放在木桌上，红色指针指向右上方。内圈标摄氏度，外圈标华氏度。",
+    "caption": "同一支温度计，早晚各读一次。假如读数相差五度，怎样说清楚是升高还是降低？",
+    "author": "Stilfehler",
+    "url": "https://commons.wikimedia.org/wiki/File:Raumthermometer_Fahrenheit%2BCelsius.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "price": {
+    "file": "price.jpg",
+    "alt": "甜甜圈摆在玻璃柜台里，旁边竖着一块块黑色小价签。",
+    "caption": "想象店主给甜甜圈打折。先说店主做了什么，再说价格发生了什么变化。例句里的价格是练习用的。",
+    "author": "Silar",
+    "url": "https://commons.wikimedia.org/wiki/File:020240623_131800_Donuts.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "curtain": {
+    "file": "curtain.jpg",
+    "alt": "红色舞台幕布遮住了舞台，灯光照亮一道道褶皱。",
+    "caption": "假如这块幕布可以上下移动，演出结束时，工作人员会怎么做？",
+    "author": "tommybuddy",
+    "url": "https://commons.wikimedia.org/wiki/File:Curtain-939464.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "kite": {
+    "file": "kite.jpg",
+    "alt": "海边的蓝天上飘着多只彩色风筝，有的拖着长长的尾巴。",
+    "caption": "选一只高处的风筝，想一想，如何请同伴慢慢把它放低？",
+    "author": "Jon Sullivan",
+    "url": "https://commons.wikimedia.org/wiki/File:Kitesflying.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "plane": {
+    "file": "plane.jpg",
+    "alt": "一架白色客机正在起飞，机翼下方还能看见轮子。",
+    "caption": "飞机刚离开跑道。想象它越飞越高，飞到云层上方，试着用过去式说一说。",
+    "author": "Hidalgo Cahue",
+    "url": "https://commons.wikimedia.org/wiki/File:ABY1.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  }
+}

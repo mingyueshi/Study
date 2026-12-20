@@ -1,0 +1,51 @@
+{
+  "intro": "同一次变化，可以说从多少变到多少，也可以只说最后的数，或算一算两数相差多少。照片展示场景，数字为练习设定。",
+  "tip": "from 引出起点，to 引出终点，by 引出变化量。说下降了多少时，用较大的数减去较小的数。动词已经说明了方向。",
+  "hints": {
+    "from": {"prep": "先交代变化从哪里开始，用哪个介词引出起点？", "value": "看第一次读数，起点是多少？"},
+    "to": {"prep": "只说最后到了多少，用哪个介词引出终点？", "value": "看第二次读数，最后是多少？"},
+    "by": {"prep": "这里问的是两次读数相差多少。哪个介词表示变化量？", "value": "用大的数减去小的数，想想两个读数相差多少。"}
+  },
+  "scenes": [
+    {
+      "id": "thermometer", "label": "气温", "caption": "看温度计的摄氏度刻度。假设你早上和中午各读一次，气温有什么变化？",
+      "start": 12, "end": 20, "unit": "degrees Celsius", "unit_zh": "摄氏度", "direction": "升",
+      "lines": [
+        {"prep": "from", "prompt": "说出气温从多少度升到多少度。", "en": "The temperature rose", "zh": "气温从"},
+        {"prep": "to", "prompt": "只说中午气温升到了多少度。", "en": "The temperature rose", "zh": "气温升到了"},
+        {"prep": "by", "prompt": "只说气温一共升高了多少度。", "en": "The temperature rose", "zh": "气温升高了"}
+      ],
+      "tip": "rose 说明气温升高。用 to 说中午的读数，用 by 说比早上高了多少度。"
+    },
+    {
+      "id": "river", "label": "水位", "caption": "假设雨停了，河水渐渐退去。你在同一处记录了两次水位。",
+      "start": 8, "end": 5, "unit": "meters", "unit_zh": "米", "direction": "降",
+      "lines": [
+        {"prep": "by", "prompt": "只说水位下降了多少米。", "en": "The water level fell", "zh": "水位下降了"},
+        {"prep": "from", "prompt": "说出水位从多少米降到多少米。", "en": "The water level fell", "zh": "水位从"},
+        {"prep": "to", "prompt": "只说水位最后降到了多少米。", "en": "The water level dropped", "zh": "水位降到了"}
+      ],
+      "tip": "fell 和 dropped 都能说水位下降。问水位现在有多高，听 to 后面的数。"
+    },
+    {
+      "id": "price", "label": "价格", "caption": "假设店主给一盒甜甜圈打折。请把降价的消息告诉同伴。",
+      "start": 15, "end": 10, "unit": "dollars", "unit_zh": "美元", "direction": "降",
+      "lines": [
+        {"prep": "to", "prompt": "只说价格最后降到了多少美元。", "en": "The price dropped", "zh": "价格降到了"},
+        {"prep": "by", "prompt": "只说店主把价格调低了多少美元。", "en": "The shopkeeper lowered the price", "zh": "店主把价格调低了"},
+        {"prep": "from", "prompt": "说出店主把价格从多少美元降到多少美元。", "en": "The shopkeeper lowered the price", "zh": "店主把价格从"}
+      ],
+      "tip": "店主调价，lowered 后面接 the price。价格本身作主语时，可以说 The price dropped."
+    },
+    {
+      "id": "balloon", "label": "热气球", "caption": "想象你坐在热气球上。看一看热气球两次离地的高度。",
+      "start": 30, "end": 50, "unit": "meters", "unit_zh": "米", "direction": "升",
+      "lines": [
+        {"prep": "from", "prompt": "说出热气球从多高升到多高。", "en": "The balloon rose", "zh": "热气球从"},
+        {"prep": "by", "prompt": "只说热气球一共上升了多少米。", "en": "The balloon rose", "zh": "热气球上升了"},
+        {"prep": "to", "prompt": "只说飞行员把热气球升到了多少米。", "en": "The pilot raised the balloon", "zh": "飞行员把热气球升到了"}
+      ],
+      "tip": "热气球上升，说 The balloon rose. 飞行员把热气球升高，说 The pilot raised the balloon."
+    }
+  ]
+}

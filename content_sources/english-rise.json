@@ -1,0 +1,223 @@
+{
+  "cards": [
+    {
+      "id": "rise", "photo": "sunrise", "label": "什么升起来了？",
+      "overview": {"ipa": "raɪz", "meaning": "升起，上涨", "usage": "主语就是上升的事物，后面不直接接宾语"},
+      "rule": "说太阳升起，把 the sun 放在前面。换成旗子、水位或价格，只要说的是它们往上走，也可以用 rise。",
+      "note": "rise 的过去式是 rose，过去分词是 risen。试着连起来说 rise、rose、risen。rise 里的元音和 my 里的元音相同。",
+      "examples": [
+        {"before": "We watched the sun ", "word": "rise", "after": " over the sea.", "zh": "我们看着太阳从海面上升起。"},
+        {"before": "The sun ", "word": "rises", "after": " in the east.", "zh": "太阳从东方升起。"},
+        {"before": "The balloon ", "word": "rose", "after": " above the trees.", "zh": "气球升到了树梢上方。"},
+        {"before": "The water level is ", "word": "rising", "after": ".", "zh": "水位正在上涨。"}
+      ],
+      "wrong": {"bad": "The sun raised at six.", "good": "The sun rose at six."}
+    },
+    {
+      "id": "raise", "photo": "hand", "label": "谁把什么举起来？",
+      "overview": {"ipa": "reɪz", "meaning": "举起，提高", "usage": "说谁把什么抬高，后面接手、旗子等宾语"},
+      "rule": "听到 Raise your hand. 就举手。说升旗时，把 your hand 换成 the flag，旗子就是被升起来的东西。",
+      "note": "raise 和 day 的元音相同。过去式和过去分词都是 raised，末尾读 /zd/。想请人提出问题，也能说 raise a question。",
+      "examples": [
+        {"before": "Please ", "word": "raise", "after": " your hand if you know the answer.", "zh": "知道答案的话，请举手。"},
+        {"before": "The referee ", "word": "raises", "after": " a red flag.", "zh": "裁判举起一面红旗。"},
+        {"before": "We ", "word": "raised", "after": " the flag before the game.", "zh": "比赛前我们升起了旗子。"},
+        {"before": "The shop is ", "word": "raising", "after": " its prices.", "zh": "这家店正在涨价。"}
+      ],
+      "wrong": {"bad": "Please rise your hand.", "good": "Please raise your hand."}
+    },
+    {
+      "id": "fall", "photo": "leaf", "label": "什么落下来了？",
+      "overview": {"ipa": "fɑːl", "meaning": "落下，下降", "usage": "让掉落的东西或下降的数值作主语"},
+      "rule": "一片叶子落下，说 A leaf falls. 好几片叶子落下，换成 Leaves fall. 还可以加上 from the tree 说从哪里落下。",
+      "note": "过去式是 fell，过去分词是 fallen。讲温度或价格下降时，fall 和 drop 常常都可以。fall 作名词在美式英语里还可以指秋天。",
+      "examples": [
+        {"before": "Leaves ", "word": "fall", "after": " from the tree.", "zh": "树叶从树上落下。"},
+        {"before": "Snow ", "word": "falls", "after": " on the roof.", "zh": "雪落在屋顶上。"},
+        {"before": "My key ", "word": "fell", "after": " out of my pocket.", "zh": "我的钥匙从口袋里掉了出来。"},
+        {"before": "The temperature is ", "word": "falling", "after": " fast.", "zh": "气温正在迅速下降。"}
+      ],
+      "wrong": {"bad": "A leaf falled into the pond.", "good": "A leaf fell into the pond."}
+    },
+    {
+      "id": "lower", "photo": "basket", "label": "把什么放低？",
+      "overview": {"ipa": "ˈloʊ.ɚ", "meaning": "放低，调低", "usage": "要放低的物体、声音或价格放在动词后面"},
+      "rule": "把篮子往下放一点，手还提着它，可以说 lower the basket。换成声音或价格，lower 也能表示把它调低。",
+      "note": "lower 在这里是动词。加上 slowly 可以强调动作慢。另一个常见用法是 low 的比较级，例如 a lower shelf 是更低的那层架子。",
+      "examples": [
+        {"before": "Please ", "word": "lower", "after": " the basket slowly.", "zh": "请慢慢放低篮子。"},
+        {"before": "Ben ", "word": "lowers", "after": " his voice in the library.", "zh": "本在图书馆里压低声音。"},
+        {"before": "We ", "word": "lowered", "after": " the flag at sunset.", "zh": "日落时我们降下了旗子。"},
+        {"before": "The crew is ", "word": "lowering", "after": " the curtain.", "zh": "工作人员正在降下幕布。"}
+      ],
+      "wrong": {"bad": "He lower his voice.", "good": "He lowers his voice."}
+    },
+    {
+      "id": "drop", "photo": "ball", "label": "谁松了手？什么掉了？",
+      "overview": {"ipa": "drɑːp", "meaning": "使落下，跌落", "usage": "可以说谁掉了东西，也可以说东西掉下来"},
+      "rule": "I dropped the ball. 交代谁让球掉了。The ball dropped. 只说球落下了。可能是故意松手，也可能是没拿稳。",
+      "note": "加 -ed 或 -ing 先双写 p。dropped 末尾的 -ed 读 /t/。换成价格时，商店能主动降价，价格本身也能下跌。",
+      "examples": [
+        {"before": "Don't ", "word": "drop", "after": " the ball!", "zh": "别让球掉了！"},
+        {"before": "The ball ", "word": "drops", "after": " into the net.", "zh": "球落进了网里。"},
+        {"before": "I ", "word": "dropped", "after": " my pencil by accident.", "zh": "我不小心把铅笔掉在了地上。"},
+        {"before": "Ticket prices are ", "word": "dropping", "after": ".", "zh": "票价正在下降。"}
+      ],
+      "wrong": {"bad": "I droped my keys.", "good": "I dropped my keys."}
+    }
+  ],
+  "field": {
+    "intro": "先升一次旗，读读两句英文。再试试放低球和松开球，看看机械爪有没有张开。每次选任务，都从这组指令的起点开始。",
+    "hint": "旗子每次移动一格。球在垫上时先抓起，抓着球时才能把它升高、放低或松开。",
+    "states": {
+      "flag": {"bottom": "底部", "middle": "中间", "top": "顶部"},
+      "ball": {"mat": "落在垫上", "low": "低处，抓着", "high": "高处，抓着"}
+    },
+    "actions": {
+      "raise-flag": {
+        "label": "升旗", "blocked": "旗子已到顶。先降一格，再试着升起来。",
+        "actor": "我把旗子升高了。", "change": "旗子升高了。", "result": {"word": "rose", "after": "."},
+        "tip": "两句说的是同一次升旗。第一句把旗子放在 raised 后面，第二句让旗子站到句首，用 rose。"
+      },
+      "lower-flag": {
+        "label": "降旗", "blocked": "旗子已经在底部了，试试升旗。",
+        "actor": "我把旗子降下来了。", "change": "旗子降下来了。", "result": {"word": "came down", "after": "."},
+        "tip": "绳子牵着旗子下降。用 came down 描述旗子的变化，很适合这里有控制的降旗动作。"
+      },
+      "pick": {
+        "label": "抓起球", "blocked": "球已经在机械爪里了。先松开球，再抓起来。",
+        "actor": "我用机械爪抓起了球。", "change": "球升起来，离开了垫子。", "result": {"word": "rose", "after": " off the mat."},
+        "tip": "pick up 表示拿起。第二句只说球离开垫子向上移动，即使用了机械爪，也能说 The ball rose."
+      },
+      "raise-ball": {
+        "label": "升高球", "blocked": "球已经在高处了。可以把球放低，也可以松开球。",
+        "actor": "我把球升高了。", "change": "球跟着机械爪升高了。", "result": {"word": "rose", "after": " with the claw."},
+        "tip": "我把球升高，球也就升高了。留意 raised 和 rose 的读音，它们分别来自 raise 和 rise。"
+      },
+      "lower-ball": {
+        "label": "放低球", "blocked": "球已经在低处了，机械爪还抓着它。想让它落到垫上，可以松开。",
+        "actor": "我把球放低了。", "change": "球跟着机械爪往下移动了。", "result": {"word": "moved down", "after": " with the claw."},
+        "tip": "放低球以后，机械爪还抓着它。试试再升高一次。"
+      },
+      "drop": {
+        "label": "松开球", "blocked": "球已在垫子上。先把球抓起来，才能再松开。",
+        "actor": "我松开了球。", "change": "球落到了垫子上。", "result": {"word": "fell", "after": " onto the mat."},
+        "tip": "我让球掉下去，用 dropped。球落下来了，用 fell。也可以说 The ball dropped onto the mat."
+      }
+    },
+    "tasks": [
+      {"id": "start", "title": "开场", "start": {"flag": "bottom", "ball": "mat"}, "steps": ["raise-flag", "pick", "raise-flag"],
+       "done": "旗子升到顶了，球也抓起来了。试着用 I 和 The flag 各说一句。"},
+      {"id": "control", "title": "控球", "start": {"flag": "top", "ball": "low"}, "steps": ["raise-ball", "lower-ball", "drop"],
+       "done": "球先升高，再被放低，最后才落到垫上。哪一步机械爪张开了？"},
+      {"id": "finish", "title": "收场", "start": {"flag": "top", "ball": "high"}, "steps": ["lower-flag", "drop", "lower-flag"],
+       "done": "旗子回到底部，球落在了垫上。旗子有绳子牵着，球是松开后落下来的。"}
+    ]
+  },
+  "pairs": [
+    {
+      "id": "flag", "label": "旗子升起来", "title": "同一次升旗，换了主语为什么要换动词？",
+      "a": {"id": "rise", "photo": "flag", "en": "the flag rose", "zh": "旗子升了起来", "sentence": {"before": "The flag ", "word": "rose", "after": " slowly.", "zh": "旗子缓缓升起。"}},
+      "b": {"id": "raise", "photo": "flag", "en": "raised the flag", "zh": "升起了旗子", "sentence": {"before": "We ", "word": "raised", "after": " the flag slowly.", "zh": "我们缓缓升起了旗子。"}},
+      "tip": "第一句以旗子开头，只说它的变化。第二句以我们开头，还要说清楚升起了什么。就算有人拉绳子，第一句也成立。"
+    },
+    {
+      "id": "weather", "label": "气温升降", "title": "都是气温在变，哪一句之后更冷了？",
+      "a": {"id": "rise", "photo": "thermometer", "en": "rose by five degrees", "zh": "升高了五度", "sentence": {"before": "The temperature ", "word": "rose", "after": " by five degrees in the morning.", "zh": "早上气温升高了五度。"}},
+      "b": {"id": "fall", "photo": "thermometer", "en": "fell by five degrees", "zh": "降低了五度", "sentence": {"before": "The temperature ", "word": "fell", "after": " by five degrees at night.", "zh": "夜里气温降低了五度。"}},
+      "tip": "假设起点都是 12 度。rose 指上升，早上那句会得到 17 度。fell 指下降，夜里那句会得到 7 度。by 后的五度是变化量。"
+    },
+    {
+      "id": "hand", "label": "举手和放下", "title": "想发言和被老师点到时，手往哪边动？",
+      "a": {"id": "raise", "photo": "hand", "en": "raise my hand", "zh": "举起手", "sentence": {"before": "I ", "word": "raise", "after": " my hand to ask a question.", "zh": "我举手想问一个问题。"}},
+      "b": {"id": "lower", "photo": "hand", "en": "lower my hand", "zh": "放下手", "sentence": {"before": "I ", "word": "lower", "after": " my hand when the teacher calls on me.", "zh": "老师叫我发言时，我把手放下。"}},
+      "tip": "试着举起手，再把手放下。两句里 my hand 都在动词后面。再把手换成声音，raise my voice 和 lower my voice 分别是提高和压低嗓门。"
+    },
+    {
+      "id": "ball", "label": "松手和落地", "title": "听到球掉了，能确定是谁松的手吗？",
+      "a": {"id": "drop", "photo": "ball", "en": "dropped the ball", "zh": "让球掉了下去", "sentence": {"before": "I ", "word": "dropped", "after": " the ball onto the mat.", "zh": "我让球掉到了垫子上。"}},
+      "b": {"id": "fall", "photo": "ball", "en": "the ball fell", "zh": "球掉了下来", "sentence": {"before": "The ball ", "word": "fell", "after": " onto the mat.", "zh": "球掉到了垫子上。"}},
+      "tip": "第一句交代了是谁让球掉下去的。第二句只说球落在垫上。想用 I 开头讲自己弄掉了球，选 dropped，不能把 the ball 直接接在 fell 后面表达这个意思。"
+    },
+    {
+      "id": "prices", "label": "谁在降价", "title": "一家店把价格调低了，价签上的数字有什么变化？",
+      "a": {"id": "lower", "photo": "price", "en": "lowered the price", "zh": "调低了价格", "sentence": {"before": "The shop ", "word": "lowered", "after": " the price from ten dollars to eight.", "zh": "商店把价格从十美元调低到八美元。"}},
+      "b": {"id": "drop", "photo": "price", "en": "the price dropped", "zh": "价格下降了", "sentence": {"before": "The price ", "word": "dropped", "after": " by two dollars.", "zh": "价格下降了两美元。"}},
+      "tip": "这是一笔假设的调价。第一句告诉你谁改了价格，第二句只说价格的变化。换成 The shop dropped the price. 也可以，drop 同样能接宾语。"
+    },
+    {
+      "id": "level", "label": "两种下降", "title": "水位回落，用 fell 还是 dropped？",
+      "a": {"id": "fall", "photo": "river", "en": "the water level fell", "zh": "水位下降了", "sentence": {"before": "The water level ", "word": "fell", "after": " by ten centimeters.", "zh": "水位下降了十厘米。"}},
+      "b": {"id": "drop", "photo": "river", "en": "the water level dropped", "zh": "水位下降了", "sentence": {"before": "The water level ", "word": "dropped", "after": " by ten centimeters.", "zh": "水位下降了十厘米。"}},
+      "tip": "两句都说得通。光凭这两句，判断不出哪次下降得更快。想强调突然，可以再加 suddenly。"
+    }
+  ],
+  "phrases": [
+    {"id": "rise", "en": "the sun rises", "zh": "太阳升起"},
+    {"id": "rise", "en": "rise into the air", "zh": "升到空中"},
+    {"id": "rise", "en": "rise above the clouds", "zh": "升到云层上方"},
+    {"id": "rise", "en": "prices rise", "zh": "价格上涨"},
+    {"id": "raise", "en": "raise a flag", "zh": "升旗"},
+    {"id": "raise", "en": "raise your hand", "zh": "举手"},
+    {"id": "raise", "en": "raise a question", "zh": "提出问题"},
+    {"id": "raise", "en": "raise money for a library", "zh": "为图书馆筹款"},
+    {"id": "fall", "en": "leaves fall", "zh": "树叶落下"},
+    {"id": "fall", "en": "fall off a bike", "zh": "从自行车上摔下来"},
+    {"id": "fall", "en": "fall below zero", "zh": "降到零度以下"},
+    {"id": "fall", "en": "fall asleep", "zh": "睡着"},
+    {"id": "lower", "en": "lower the flag", "zh": "降旗"},
+    {"id": "lower", "en": "lower your voice", "zh": "压低声音"},
+    {"id": "lower", "en": "lower the price", "zh": "调低价格"},
+    {"id": "lower", "en": "lower the curtain", "zh": "放下幕布"},
+    {"id": "drop", "en": "drop the ball", "zh": "让球掉下去"},
+    {"id": "drop", "en": "drop a key", "zh": "掉了一把钥匙"},
+    {"id": "drop", "en": "drop by three degrees", "zh": "下降三度"},
+    {"id": "drop", "en": "drop to zero", "zh": "降到零"}
+  ],
+  "reading": [
+    {"id": "shine", "title": "四下第三单元 · shine", "anchor": "w-850219b2-4f73-46a0-bea2-93817aa488be", "zh": "阳光照耀",
+     "question": "说太阳每天升起，用哪个动词？",
+     "example": {"before": "The sun ", "word": "rises", "after": " every morning.", "zh": "太阳每天早晨升起。"},
+     "tip": "shines 讲发光，rises 讲升起。两句主语都是 the sun。"},
+    {"id": "leaf", "title": "四下第四单元 · leaf", "anchor": "w-e12c7d03-d0cc-4e63-8e67-ba9a592120f7", "zh": "一片叶子落下",
+     "question": "昨天一片树叶落在我的书上，怎么说？",
+     "example": {"before": "A leaf ", "word": "fell", "after": " on my book yesterday.", "zh": "昨天一片树叶落在了我的书上。"},
+     "tip": "说昨天的事，用 fall 的过去式 fell。试试把 a leaf 换成 two leaves，过去式还用 fell。"},
+    {"id": "fall", "title": "四下第五单元 · fall", "anchor": "w-6b25658f-03c9-435b-83e5-cde79ea225a6", "zh": "树叶落下",
+     "question": "好多片叶子正飘落，怎样突出“正在”？",
+     "example": {"before": "The leaves are ", "word": "falling", "after": " now.", "zh": "这些树叶正在飘落。"},
+     "tip": "这里用 are falling。换成一片叶子，要把 are 换成 is。"}
+  ],
+  "extensions": [
+    {
+      "title": "用 has 或 have 说“已经”，动词怎么变？",
+      "text": "说昨天的变化用过去式 rose、fell。要说到现在已经发生的变化，可以用现在完成时。has 或 have 后面接过去分词，rise 变成 risen，fall 变成 fallen。",
+      "examples": [
+        {"en": "The sun has already risen.", "zh": "太阳已经升起来了。"},
+        {"en": "All the leaves have fallen.", "zh": "叶子全都落了。"}
+      ]
+    },
+    {
+      "title": "用旗子作主语，什么时候也能用 raised？",
+      "text": "The flag rose. 只讲旗子的变化。The flag was raised. 用了被动语态，意思是旗子被升起了。was 后接过去分词 raised，还可以用 by 加上升旗的人。",
+      "examples": [
+        {"en": "The flag rose at eight.", "zh": "八点钟，旗子升了起来。"},
+        {"en": "The flag was raised by two students.", "zh": "旗子是由两名学生升起的。"}
+      ]
+    }
+  ],
+  "links": [
+    {"route": "english-pour", "anchor": "lab", "label": "倒水时杯里的水位怎么变"},
+    {"route": "english-buy", "anchor": "trade", "label": "调低价格后，算一算买卖双方的钱"},
+    {"route": "english-grow", "anchor": "crop", "label": "从种子到落叶，植物怎样生长"},
+    {"route": "english-win", "anchor": "score", "label": "比赛开始，比分怎样变化"}
+  ],
+  "sources": [
+    {"label": "剑桥语法 · raise 与 rise 的宾语和词形", "url": "https://dictionary.cambridge.org/grammar/british-grammar/raise-or-rise"},
+    {"label": "剑桥词典 · rise 的读音和用法", "url": "https://dictionary.cambridge.org/dictionary/english/rise"},
+    {"label": "剑桥词典 · raise 的读音和搭配", "url": "https://dictionary.cambridge.org/dictionary/english/raise"},
+    {"label": "剑桥词典 · fall 的词形和含义", "url": "https://dictionary.cambridge.org/dictionary/english/fall"},
+    {"label": "剑桥词典 · lower 表示放低和调低", "url": "https://dictionary.cambridge.org/dictionary/english/lower"},
+    {"label": "剑桥词典 · drop 的两种用法", "url": "https://dictionary.cambridge.org/dictionary/english/drop"}
+  ]
+}

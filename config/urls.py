@@ -22,7 +22,8 @@ from lexicon import pages as dictionary
 from config.health import health
 from grammar import (
     borrow, bring, buying, catching, cleaning, comparison, cooking, directions, finding, go, growing, learn, looking, making,
-    mnemonics, negation, opening, pouring, prepositions, pronouns, senses, sentence_lab, shop, speaking, timeline, wear, winning,
+    mnemonics, negation, opening, pouring, prepositions, pronouns, rising, senses, sentence_lab, shop, speaking,
+    timeline, wear, winning,
 )
 
 admin.site.site_header = settings.NOVA_ADMIN_BRANDING['name']
@@ -84,6 +85,7 @@ urlpatterns = [
     path('english-go/', go.index, name='english-go'),
     path('english-prepositions/', prepositions.index, name='english-prepositions'),
     path('english-looking/', looking.index, name='english-looking'),
+    path('english-rise/', rising.index, name='english-rise'),
     path('english-pour/', pouring.index, name='english-pour'),
     path('english-open/', opening.index, name='english-open'),
     path('english-buy/', buying.index, name='english-buy'),

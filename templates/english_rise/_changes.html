@@ -1,0 +1,66 @@
+<section class="sp-section" id="changes" aria-labelledby="changes-title">
+  <h2 id="changes-title">升到多少，还是升了多少？</h2>
+  <p class="sp-intro">{{ changes.intro }}</p>
+  <div data-change-controls hidden>
+    <p class="sp-prompt">看两次读数，每句选一个介词和一个数字。答对后，听听完整的句子。</p>
+    <div class="sp-switch" role="group" aria-label="选择变化的场景">
+      {% for scene in changes.scenes %}
+      <button type="button" data-change-scene="{{ scene.id }}" aria-controls="changes-{{ scene.id }}">
+        {{ scene.label }}<span hidden> ✓</span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+  {% for scene in changes.scenes %}
+  <article id="changes-{{ scene.id }}" data-change-panel="{{ scene.id }}" aria-label="{{ scene.label }}">
+    <div>
+      <figure>
+        {% include 'english_speaking/_photo.html' with photo=scene.photo %}
+        <figcaption>{{ scene.caption }} <a class="sp-credit" href="#credit-{{ scene.id }}">照片来源</a></figcaption>
+      </figure>
+      <div class="change-readings">
+        <span>起点<b>{{ scene.start }} {{ scene.unit_zh }}</b></span>
+        <strong>{% if scene.up %}↗{% else %}↘{% endif %}</strong>
+        <span>终点<b>{{ scene.end }} {{ scene.unit_zh }}</b></span>
+      </div>
+      <div class="sp-switch change-progress" hidden>
+        <span role="status">已完成 <b data-change-count>0</b> / {{ scene.questions|length }} 句</span>
+        <button type="button" data-change-reset>本组重来</button>
+      </div>
+    </div>
+    <div>
+      {% for q in scene.questions %}
+      <div class="sp-{{ q.family }}" data-change-question="{{ q.id }}" data-value="{{ q.value }}" data-sp-unit
+        data-prep-hint="{{ q.hints.prep }}" data-value-hint="{{ q.hints.value }}">
+        <div data-change-game hidden>
+          <h3>{{ q.prompt }}</h3>
+          <p class="change-line" lang="en" aria-live="polite" aria-atomic="true">
+            {{ q.before }}<span data-prep-slot></span> <span data-value-slot></span>{{ q.after }}
+          </p>
+          <div class="change-options">
+            <div class="sp-switch" role="group" aria-label="选介词">
+              {% for prep in changes.prepositions %}
+              <button lang="en" type="button" data-change-prep="{{ prep }}">{{ prep }}</button>
+              {% endfor %}
+            </div>
+            <div class="sp-switch" role="group" aria-label="选数字">
+              {% for n in scene.numbers %}
+              <button type="button" data-change-value="{{ n }}">{{ n }}</button>
+              {% endfor %}
+            </div>
+          </div>
+          <p role="status" data-change-feedback></p>
+        </div>
+        <div data-change-answer>
+          {% include 'english_speaking/_sentence.html' with example=q %}
+          {% if q.calculation %}<p class="change-difference">{{ q.calculation }}，两次读数相差 {{ q.value }} {{ scene.unit_zh }}。</p>{% endif %}
+        </div>
+        <p class="sp-audio-status" data-sp-audio role="status"></p>
+      </div>
+      {% endfor %}
+      <p class="sp-takeaway">{{ scene.tip }}</p>
+    </div>
+  </article>
+  {% endfor %}
+  <p class="sp-tip">{{ changes.tip }}</p>
+</section>
