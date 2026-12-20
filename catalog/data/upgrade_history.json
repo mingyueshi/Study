@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "0d850cff8119c2f55eae3c88a15da247cd5b7e03",
+      "date": "2026-12-20",
+      "title": "新增英语比赛胜负专题、互动记分牌和听战报练习"
+    },
+    {
       "revision": "a73049c3b884718271a7e780cc90af5f6cce569d",
       "date": "2026-12-20",
       "title": "新增英语做与创造专题、班级花园和实景搭配练习"
