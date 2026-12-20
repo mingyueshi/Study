@@ -1,0 +1,64 @@
+{
+  "intro": "两次购物，你都递给店员 10 元。先读这两张自编小票和购物笔记，再用英语讲讲每次花了多少钱、用了多久。",
+  "items": [
+    {
+      "id": "notebook", "name": "笔记本", "unit": "本", "price": 6, "quantity": 1, "cash": 10, "minutes": 10,
+      "rows": [
+        {
+          "id": "cost", "prompt": "这本笔记本多少钱？",
+          "en": "The notebook cost {}.", "zh": "这本笔记本的价格是{}。",
+          "hints": {"cash": "这是递给店员的钱。还有一部分会找回来。", "change": "这是店员找回的钱。找一找小票上的应付金额。"},
+          "why": "笔记本作主语。回想那次购物，cost 的过去式还是 cost。"
+        },
+        {
+          "id": "cash", "prompt": "我递给店员多少钱？",
+          "en": "I handed the cashier {}.", "zh": "我递给店员{}。",
+          "hints": {"total": "这是笔记本的价格。递过去的纸币面值更大。", "change": "这笔钱是店员递回来的。谁是 handed 前面的主语？"},
+          "why": "handed 说的是递钱的动作。看小票上店员收到了多少现金。"
+        },
+        {
+          "id": "paid", "prompt": "买这本笔记本实际付了多少？",
+          "en": "I paid {} for the notebook.", "zh": "我花了{}买这本笔记本。",
+          "hints": {"cash": "这笔钱里有一部分又回到了你的口袋，记得减去找零。", "change": "这是回到口袋里的钱。想一想，口袋里最后少了多少？"},
+          "why": "paid 后接实际付的钱，for 后接买到的东西。"
+        },
+        {
+          "id": "time", "prompt": "我挑笔记本挑了多久？",
+          "en": "I spent {} choosing the notebook.", "zh": "我花了{}挑这本笔记本。",
+          "hints": {"cash": "数字相同，单位不同。读到 yuan 时，你说的是钱还是时间？", "total": "这是买笔记本花的钱。挑选用了多久，要看购物笔记。"},
+          "why": "spent 后接一段时间，再用 choosing 说明这段时间做了什么。"
+        }
+      ]
+    },
+    {
+      "id": "apple", "name": "苹果", "unit": "个", "price": 2, "quantity": 2, "cash": 10, "minutes": 3,
+      "rows": [
+        {
+          "id": "cost", "prompt": "两个苹果一共多少钱？",
+          "en": "The two apples cost {}.", "zh": "两个苹果一共{}。",
+          "hints": {"change": "这是找回来的钱。把两个苹果的价格加起来试试。", "cash": "这是递给店员的钱。一个苹果多少钱？一共买了几个？"},
+          "why": "两个苹果合在一起作主语，cost 后面说的是总价。"
+        },
+        {
+          "id": "change", "prompt": "我拿回多少零钱？",
+          "en": "I got {} back in change.", "zh": "店员找给我{}零钱。",
+          "hints": {"cash": "这是递出去的钱。back 说的是钱又回到谁手里。", "total": "这是买苹果的钱。用递出的金额减去它，还剩多少？"},
+          "why": "change 在这里指找回的零钱。和上次相比，这次找回的钱更多。"
+        },
+        {
+          "id": "spent", "prompt": "我买苹果花了多少钱？",
+          "en": "I spent {} on the apples.", "zh": "我买苹果花了{}。",
+          "hints": {"change": "上次你花了这么多钱，这次它却是找零。再看应付的那一行。", "cash": "店员已经找了钱。花出去的钱要扣掉找零。"},
+          "why": "spent 后接花掉的钱，on 后接这笔钱用来买的东西。"
+        },
+        {
+          "id": "time", "prompt": "我花了多久挑苹果？",
+          "en": "I spent {} choosing the apples.", "zh": "我花了{}挑苹果。",
+          "hints": {"total": "这笔钱买到了苹果。再看看购物笔记里记的是几分钟。", "change": "这笔钱回到了口袋里。要说挑了多久，找一找时间单位。"},
+          "why": "两句都用了 spent。听听后面是 yuan 还是 minutes，就知道花的是钱还是时间。"
+        }
+      ]
+    }
+  ],
+  "tip": "对比两张小票。递出去的钱一样，找回来的钱越多，实际花掉的钱就越少。试着用 I paid … for … 和 I spent … on … 分别说一遍。"
+}

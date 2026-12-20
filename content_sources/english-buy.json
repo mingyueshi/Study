@@ -1,0 +1,191 @@
+{
+  "cards": [
+    {
+      "id": "buy", "photo": "strawberries", "label": "从谁那里买来的？",
+      "overview": {"ipa": "baɪ", "meaning": "买，购买", "usage": "买的东西紧跟 buy，from 后接卖家"},
+      "rule": "买家拿到草莓。先说 buy strawberries，再用 from a farmer 交代从谁那里买的。",
+      "note": "过去式 bought 和原形 buy 听起来差别很大。给某人买东西可以说 buy someone something，也可以说 buy something for someone。这个 for 后面是收到礼物的人。",
+      "examples": [
+        {"before": "We ", "word": "buy", "after": " strawberries from a local farmer.", "zh": "我们从当地一位农民那儿买草莓。"},
+        {"before": "Ben ", "word": "buys", "after": " fresh bread on Sundays.", "zh": "本每周日都买新鲜面包。"},
+        {"before": "I ", "word": "bought", "after": " Dad a book.", "zh": "我给爸爸买了一本书。"},
+        {"before": "I'm ", "word": "buying", "after": " a gift for Grandma.", "zh": "我正在给奶奶买礼物。"}
+      ],
+      "wrong": {"bad": "I buyed a notebook yesterday.", "good": "I bought a notebook yesterday."}
+    },
+    {
+      "id": "sell", "photo": "market", "label": "把东西卖给谁？",
+      "overview": {"ipa": "sel", "meaning": "卖，出售", "usage": "卖的东西紧跟 sell，to 后接买家"},
+      "rule": "站到摊主这边。把面包卖给米娅，可以说 sell bread to Mia。面包去了哪儿，to 就指向谁。",
+      "note": "卖完了可以说 We've sold out of bread. 还有一种常见说法是 The bread sells well. 面包作主语，表示这种面包很畅销。",
+      "examples": [
+        {"before": "We ", "word": "sell", "after": " bread at the market.", "zh": "我们在集市上卖面包。"},
+        {"before": "This shop ", "word": "sells", "after": " school supplies.", "zh": "这家商店卖文具和学习用品。"},
+        {"before": "Ben ", "word": "sold", "after": " his old bike to Mia.", "zh": "本把自己的旧自行车卖给了米娅。"},
+        {"before": "They're ", "word": "selling", "after": " cakes at the school fair.", "zh": "他们正在校园游园会上卖蛋糕。"}
+      ],
+      "wrong": {"bad": "I selled my old bike.", "good": "I sold my old bike."}
+    },
+    {
+      "id": "pay", "photo": "pay", "label": "谁把钱付给了谁？",
+      "overview": {"ipa": "peɪ", "meaning": "付钱，支付", "usage": "pay 后可接收款人或金额，for 后接所买的东西"},
+      "rule": "跟着钱走。pay Ben 是把钱付给本，pay for the bread 是付面包钱，两部分可以连起来说。",
+      "note": "pay 的过去式是 paid，和 made 押韵。商品前常用 for，账单本身可以直接接在 pay 后面，如 pay the bill。pay in cash 是用现金，pay by card 是刷卡。",
+      "examples": [
+        {"before": "Can I ", "word": "pay", "after": " by card?", "zh": "我能刷卡吗？"},
+        {"before": "Mia ", "word": "pays", "after": " for the bread in cash.", "zh": "米娅用现金付面包钱。"},
+        {"before": "I ", "word": "paid", "after": " Ben six yuan for the notebook.", "zh": "我付给本六元，买了那本笔记本。"},
+        {"before": "Dad is ", "word": "paying", "after": " the bill.", "zh": "爸爸正在结账。"}
+      ],
+      "wrong": {"bad": "I paid the apples.", "good": "I paid for the apples."}
+    },
+    {
+      "id": "cost", "photo": "shoes", "label": "东西值多少钱？",
+      "overview": {"ipa": "kɑːst", "meaning": "值，花费", "usage": "商品作主语，cost 后接金额，也可先说谁花了钱"},
+      "rule": "把鞋放在句首。两只鞋用 These shoes cost，换成一双鞋就说 This pair of shoes costs。看看主语的中心词是 shoes 还是 pair。",
+      "note": "说价钱时，cost 的过去式仍是 cost。普通标价常用一般现在时。说一笔开销最近一直在增加，可以用 is costing。",
+      "examples": [
+        {"before": "How much do these shoes ", "word": "cost", "after": "?", "zh": "这双鞋多少钱？"},
+        {"before": "This pair of shoes ", "word": "costs", "after": " eighty yuan.", "zh": "这双鞋八十元。"},
+        {"before": "These shoes ", "word": "cost", "after": " me eighty yuan last week.", "zh": "上周买这双鞋花了我八十元。"},
+        {"before": "Food is ", "word": "costing", "after": " us more each week.", "zh": "我们每周在吃的上面花的钱越来越多。"}
+      ],
+      "wrong": {"bad": "The bag costed me fifty yuan.", "good": "The bag cost me fifty yuan."}
+    },
+    {
+      "id": "spend", "photo": "piano", "label": "花的是钱，还是时间？",
+      "overview": {"ipa": "spend", "meaning": "花费，度过", "usage": "spend 钱或时间 on 某事，也可用 spend 时间 doing"},
+      "rule": "先听单位。钢琴课花了多少钱，听 yuan。自己练琴花了多久，听 minutes 或 hours。两个问题都能用 spend 回答。",
+      "note": "spend 后的 on 可以接名词，如 on homework。也可以直接说 spend an hour doing homework。spend the weekend with friends 表示和朋友一起度过周末。",
+      "examples": [
+        {"before": "I ", "word": "spend", "after": " twenty minutes practicing the piano every day.", "zh": "我每天花二十分钟练琴。"},
+        {"before": "Ben ", "word": "spends", "after": " his pocket money on books.", "zh": "本把零花钱用来买书。"},
+        {"before": "We ", "word": "spent", "after": " fifty yuan on a piano lesson.", "zh": "我们花了五十元上一节钢琴课。"},
+        {"before": "We're ", "word": "spending", "after": " the weekend with Grandma.", "zh": "我们这个周末和奶奶一起过。"}
+      ],
+      "wrong": {"bad": "I spent an hour to practice the piano.", "good": "I spent an hour practicing the piano."}
+    }
+  ],
+  "trade": {
+    "intro": "米娅和本都在校园集市摆摊。点价签选商品，再选数量。看看东西到了谁手里，钱又到了谁手里。这里用的是自编价格。",
+    "products": [
+      {"id": "notebook", "label": "笔记本", "article": "a", "plural": "notebooks", "unit": "本", "price": 6},
+      {"id": "pencil", "label": "铅笔", "article": "a", "plural": "pencils", "unit": "支", "price": 1},
+      {"id": "apple", "label": "苹果", "article": "an", "plural": "apples", "unit": "个", "price": 2}
+    ],
+    "lines": {
+      "buy": {"before": "{buyer} ", "word": "bought", "after": " {goods} from {seller}.", "zh": "{buyer}从{seller}那里买了{goods}。"},
+      "sell": {"before": "{seller} ", "word": "sold", "after": " {goods} to {buyer}.", "zh": "{seller}把{goods}卖给了{buyer}。"},
+      "pay": {"before": "{buyer} ", "word": "paid", "after": " {seller} {amount} for {item}.", "zh": "买{goods}，{buyer}付给{seller} {amount}。"},
+      "cost": {"before": "{product} ", "word": "cost", "after": " {buyer} {amount}.", "zh": "这{goods}花了{buyer} {amount}。"},
+      "spend": {"before": "{buyer} ", "word": "spent", "after": " {amount} on {item}.", "zh": "{buyer}花了 {amount}买{goods}。"}
+    },
+    "tasks": [
+      {"case": "apple-2-Ben", "verb": "sell", "hint": "先找 sold 前面的名字，让这位同学当卖家。再听苹果有几个。"},
+      {"case": "pencil-3-Mia", "verb": "pay", "hint": "paid 后面第一个名字是收款人。每支铅笔一元，看看付了几元。"},
+      {"case": "notebook-2-Ben", "verb": "cost", "hint": "cost 后面的人花了钱。一本六元，合计十二元，是几本？"}
+    ],
+    "tip": "交换买卖双方，看看哪一句的主语没有变。用 cost 说价钱时，站在句首的一直是商品。"
+  },
+  "pairs": [
+    {
+      "id": "trade", "label": "买和卖", "title": "车从本手里到了米娅手里，谁用 bought？",
+      "a": {"id": "buy", "photo": "bike", "en": "bought a bike from Ben", "zh": "从本那里买了辆自行车", "sentence": {"before": "Mia ", "word": "bought", "after": " a bike from Ben.", "zh": "米娅从本那里买了一辆自行车。"}},
+      "b": {"id": "sell", "photo": "bike", "en": "sold a bike to Mia", "zh": "把一辆自行车卖给米娅", "sentence": {"before": "Ben ", "word": "sold", "after": " a bike to Mia.", "zh": "本把一辆自行车卖给了米娅。"}},
+      "tip": "两句话说的是同一辆车。听到 from Ben，就知道车来自本。听到 to Mia，就知道车去了米娅那里。"
+    },
+    {
+      "id": "for", "label": "谁拿到礼物", "title": "我给你买蛋糕，和我来付蛋糕钱，能听出什么区别？",
+      "a": {"id": "buy", "photo": "cake", "en": "bought a cake for you", "zh": "给你买了个蛋糕", "sentence": {"before": "I ", "word": "bought", "after": " a cake for you.", "zh": "我给你买了一个蛋糕。"}},
+      "b": {"id": "pay", "photo": "cake", "en": "paid for the cake", "zh": "付了蛋糕钱", "sentence": {"before": "I ", "word": "paid", "after": " for the cake.", "zh": "我付了蛋糕钱。"}},
+      "tip": "第一句的 for you 交代蛋糕给谁。第二句只说我付的是哪一笔钱，没说蛋糕是给谁的。要说买价，还可以说 I bought it for twenty yuan."
+    },
+    {
+      "id": "price", "label": "谁作主语", "title": "都是五元，换成面包开头，动词也要换吗？",
+      "a": {"id": "pay", "photo": "bread", "en": "paid five yuan", "zh": "付了五元", "sentence": {"before": "I ", "word": "paid", "after": " five yuan for the bread.", "zh": "我付了五元买面包。"}},
+      "b": {"id": "cost", "photo": "bread", "en": "cost me five yuan", "zh": "花了我五元", "sentence": {"before": "The bread ", "word": "cost", "after": " me five yuan.", "zh": "这面包花了我五元。"}},
+      "tip": "付款人放在开头用 I paid。面包放到句首用 The bread cost，原来的 I 在动词后面变成 me。两句都可以用来讲刚才的事。"
+    },
+    {
+      "id": "money", "label": "for 和 on", "title": "书还是那些书，为什么介词变了？",
+      "a": {"id": "pay", "photo": "books", "en": "paid for the books", "zh": "付了书钱", "sentence": {"before": "I ", "word": "paid", "after": " thirty yuan for the books.", "zh": "我为这些书付了三十元。"}},
+      "b": {"id": "spend", "photo": "books", "en": "spent thirty yuan on books", "zh": "花了三十元买书", "sentence": {"before": "I ", "word": "spent", "after": " thirty yuan on the books.", "zh": "我在这些书上花了三十元。"}},
+      "tip": "站在收银台，想一想为哪些东西付钱，记住 pay ... for。回家记账，想一想零花钱花在哪儿了，记住 spend ... on。"
+    },
+    {
+      "id": "subject", "label": "东西和人", "title": "换成“我”开头，书包放在哪里？",
+      "a": {"id": "cost", "photo": "bag", "en": "cost me forty yuan", "zh": "花了我四十元", "sentence": {"before": "This bag ", "word": "cost", "after": " me forty yuan.", "zh": "这个包花了我四十元。"}},
+      "b": {"id": "spend", "photo": "bag", "en": "spent forty yuan", "zh": "花了四十元", "sentence": {"before": "I ", "word": "spent", "after": " forty yuan on this bag.", "zh": "我花了四十元买这个包。"}},
+      "tip": "中文里两句都能说“花了”。试着先定主语。This bag 后接 cost，I 后接 spent，包就移到了 on 后面。"
+    },
+    {
+      "id": "time", "label": "钱和时间", "title": "同样是 spent twenty，怎么听出是钱还是时间？",
+      "a": {"id": "spend", "photo": "notebook", "en": "spent twenty yuan", "zh": "花了二十元", "sentence": {"before": "I ", "word": "spent", "after": " twenty yuan on art supplies.", "zh": "我花了二十元买美术用品。"}},
+      "b": {"id": "spend", "photo": "clock", "en": "spent twenty minutes", "zh": "花了二十分钟", "sentence": {"before": "I ", "word": "spent", "after": " twenty minutes drawing.", "zh": "我花了二十分钟画画。"}},
+      "tip": "先听数字后的单位，再看后面的结构。on 后说钱用在什么地方，drawing 说这段时间做了什么。也能说 I spent twenty minutes on my drawing."
+    }
+  ],
+  "phrases": [
+    {"id": "buy", "en": "buy a book", "zh": "买一本书"},
+    {"id": "buy", "en": "buy fruit from a farmer", "zh": "从农民那里买水果"},
+    {"id": "buy", "en": "buy Dad a gift", "zh": "给爸爸买一份礼物"},
+    {"id": "buy", "en": "buy a cake for Mia", "zh": "给米娅买个蛋糕"},
+    {"id": "sell", "en": "sell apples", "zh": "卖苹果"},
+    {"id": "sell", "en": "sell a bike to Ben", "zh": "把自行车卖给本"},
+    {"id": "sell", "en": "sell well", "zh": "卖得好"},
+    {"id": "sell", "en": "sell out of bread", "zh": "把面包卖光"},
+    {"id": "pay", "en": "pay for lunch", "zh": "付午饭钱"},
+    {"id": "pay", "en": "pay Ben six yuan", "zh": "付给本六元"},
+    {"id": "pay", "en": "pay in cash", "zh": "用现金支付"},
+    {"id": "pay", "en": "pay the bill", "zh": "结账"},
+    {"id": "cost", "en": "cost six yuan", "zh": "价格是六元"},
+    {"id": "cost", "en": "cost me a lot", "zh": "花了我不少钱"},
+    {"id": "cost", "en": "cost less", "zh": "价钱更低"},
+    {"id": "cost", "en": "cost an arm and a leg", "zh": "贵得要命"},
+    {"id": "spend", "en": "spend money on books", "zh": "花钱买书"},
+    {"id": "spend", "en": "spend time reading", "zh": "花时间读书"},
+    {"id": "spend", "en": "spend an hour on homework", "zh": "花一小时做作业"},
+    {"id": "spend", "en": "spend the weekend together", "zh": "一起过周末"}
+  ],
+  "reading": [
+    {"id": "farmer", "title": "四下第一单元 · farmer", "anchor": "w-937d1985-c4dd-4a94-bb78-e9674682f942",
+     "example": {"before": "We ", "word": "bought", "after": " them from a local farmer.", "zh": "我们从当地一位农民那儿买的。"},
+     "question": "them 指什么？农民是买家还是卖家？", "tip": "上一句问草莓是从哪儿买的，所以 them 指那些草莓。from 后面是卖家。换个角度可以说 A local farmer sold us the strawberries."},
+    {"id": "fair", "title": "四下第五单元 · fair", "anchor": "w-6ef9b2d1-adb0-46ef-84a4-66f1e51e2f59",
+     "example": {"before": "What shall we ", "word": "sell", "after": " at the school fair?", "zh": "我们在校园游园会上卖什么好呢？"},
+     "question": "去摆摊还是去购物？", "tip": "说话人打算摆摊，下一句提议卖自己做的书签。把 sell 换成 buy，就变成商量去游园会买什么。"},
+    {"id": "shopping", "title": "日常用语 · 去购物", "en": "Here's your change. Four yuan.", "zh": "这是找给你的四元。",
+     "question": "拿出十元，买笔记本花了多少？", "tip": "change 在这里是找回的零钱。顾客递出十元，找回四元。说自己买这本笔记本花了多少，就说 I paid six yuan for the notebook."}
+  ],
+  "extensions": [
+    {
+      "title": "花十分钟做一件事，还能用 take 吗？",
+      "text": "人作主语时，用 spend 加时间，再接 doing。换成 It 开头，常用 It takes someone some time to do something。讲昨天的事，spend 和 take 分别变成 spent 和 took。",
+      "examples": [
+        {"en": "I spent ten minutes choosing a notebook.", "zh": "我花了十分钟挑笔记本。"},
+        {"en": "It took me ten minutes to choose a notebook.", "zh": "挑一本笔记本用了我十分钟。"}
+      ]
+    },
+    {
+      "title": "明明学过过去式 cost，为什么还会遇见 costed？",
+      "text": "第一句说最后花了多少钱，用 cost。第二句用 cost out 表示把各项费用算出来。说到估算成本这个专业用法，过去式可以是 costed。看到普通商品的价签，仍记住 cost、cost、cost。",
+      "examples": [
+        {"en": "The school fair cost us two hundred yuan.", "zh": "这次校园游园会花了我们两百元。"},
+        {"en": "We costed out the school fair in advance.", "zh": "我们事先核算了校园游园会的各项费用。"}
+      ]
+    }
+  ],
+  "links": [
+    {"route": "english-shop", "label": "去英语小商店，买一个还是一些"},
+    {"route": "english-borrow", "anchor": "exchange", "label": "交换角色，分清借入和借出"},
+    {"route": "money-trade", "label": "如果没有钱，怎样用苹果换笔记本"},
+    {"route": "english-timeline", "label": "买过、正买、要买，看看时间线"}
+  ],
+  "sources": [
+    {"label": "剑桥词典 · buy、bought 和买给谁", "url": "https://dictionary.cambridge.org/us/dictionary/english/buy"},
+    {"label": "剑桥词典 · sell、sold 和卖给谁", "url": "https://dictionary.cambridge.org/us/dictionary/english/sell"},
+    {"label": "剑桥词典 · pay、paid 和付款方式", "url": "https://dictionary.cambridge.org/dictionary/english/pay"},
+    {"label": "剑桥词典 · cost 表示价钱或估算成本", "url": "https://dictionary.cambridge.org/dictionary/english/cost"},
+    {"label": "剑桥词典 · spend 表示花钱或花时间", "url": "https://dictionary.cambridge.org/us/dictionary/english/spend"}
+  ]
+}

@@ -26,6 +26,11 @@
       "sample": "look at · see · watch · read"
     },
     {
+      "route": "english-buy",
+      "focus": "购物和花费",
+      "sample": "buy a book · pay for it · spend money on books"
+    },
+    {
       "route": "english-catch",
       "focus": "出发和到达",
       "sample": "leave for school · catch a bus · miss the train"
@@ -157,7 +162,8 @@
         "english-clean",
         "english-directions",
         "english-cook",
-        "english-catch"
+        "english-catch",
+        "english-buy"
       ],
       "reference": "词性、主谓结构和四种句子用途"
     },

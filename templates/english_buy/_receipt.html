@@ -1,0 +1,58 @@
+<section class="sp-section" id="receipt" aria-labelledby="receipt-title">
+  <h2 id="receipt-title">都递出十元，花的钱一样多吗？</h2>
+  <p class="sp-intro">{{ receipt.intro }}</p>
+  <div class="sp-switch" role="group" aria-label="选择购物小票" data-receipt-tabs hidden>
+    {% for item in receipt.items %}
+    <button type="button" data-receipt-tab="{{ item.id }}" aria-controls="receipt-{{ item.id }}">
+      买{{ item.name }}<span hidden> ✓</span>
+    </button>
+    {% endfor %}
+  </div>
+  {% for item in receipt.items %}
+  <article id="receipt-{{ item.id }}" data-receipt-panel="{{ item.id }}" data-sp-unit aria-label="买{{ item.name }}">
+    <div class="receipt-slip">
+      <div class="receipt-goods">
+        {% include 'english_speaking/_photo.html' with photo=item.photo %}
+        <div>
+          <b>{{ item.name }}</b>
+          <span>{{ item.price }} 元 × {{ item.quantity }} {{ item.unit }}</span>
+          <a class="sp-credit" href="#credit-{{ item.id }}">照片来源</a>
+        </div>
+      </div>
+      <dl>
+        <div data-receipt-field="total"><dt>应付 <span lang="en">Total</span></dt><dd>{{ item.total }} 元</dd></div>
+        <div data-receipt-field="cash"><dt>收到现金 <span lang="en">Cash</span></dt><dd>{{ item.cash }} 元</dd></div>
+        <div data-receipt-field="change"><dt>找零 <span lang="en">Change</span></dt><dd>{{ item.change }} 元</dd></div>
+      </dl>
+      <p data-receipt-field="time">购物笔记 · 挑选用了 <b>{{ item.minutes }} 分钟</b></p>
+    </div>
+    <div class="receipt-rows">
+      {% for row in item.rows %}
+      <div data-receipt-row="{{ row.id }}">
+        <h3 id="receipt-label-{{ item.id }}-{{ row.id }}">{{ row.prompt }}</h3>
+        <div data-receipt-try hidden>
+          <p id="receipt-clue-{{ item.id }}-{{ row.id }}" lang="en">{{ row.before }}<span class="receipt-blank"><span class="sp-vh" lang="zh">空格</span></span>{{ row.after }}</p>
+          <div class="sp-switch" role="group" aria-labelledby="receipt-label-{{ item.id }}-{{ row.id }} receipt-clue-{{ item.id }}-{{ row.id }}">
+            {% for choice in row.choices %}
+            <button type="button" lang="en" data-receipt-pick="{{ choice.id }}" data-hint="{{ choice.hint }}">{{ choice.text }}</button>
+            {% endfor %}
+          </div>
+          <p data-receipt-feedback role="status"></p>
+        </div>
+        <div data-receipt-answer>
+          {% include 'english_speaking/_sentence.html' with example=row.example %}
+          <p class="sp-note">{{ row.why }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="sp-audio-status" data-sp-audio role="status"></p>
+  </article>
+  {% endfor %}
+  <div class="sp-switch" data-receipt-actions hidden>
+    <span role="status">已补全 <b data-receipt-count>0</b> / {{ receipt.total }} 句</span>
+    <button type="button" data-receipt-next>下一句 →</button>
+    <button type="button" data-receipt-reset>全部重来</button>
+  </div>
+  <p class="sp-takeaway" data-receipt-tip>{{ receipt.tip }}</p>
+</section>

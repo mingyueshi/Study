@@ -1,0 +1,111 @@
+<section class="sp-section" id="trade" data-sp-unit aria-labelledby="trade-title">
+  <h2 id="trade-title">交换买卖双方，哪句话的开头没变？</h2>
+  <p class="sp-intro">{{ trade.intro }}</p>
+  <div class="trade-layout">
+    <div>
+      <div class="trade-stall">
+        <div class="trade-shelf" role="group" aria-label="选商品">
+          {% for p in trade.products %}
+          <div class="trade-product">
+            {% include 'english_speaking/_photo.html' with photo=p.photo priority=True %}
+            <button type="button" data-product="{{ p.id }}" aria-pressed="{{ forloop.first|yesno:'true,false' }}" disabled>
+              <b>{{ p.label }}</b><span>{{ p.price }} 元 / {{ p.unit }}</span>
+            </button>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="trade-roles" data-buyer="{{ trade.initial.buyer }}">
+          <div class="trade-person">
+            <svg viewBox="0 0 94 84" aria-hidden="true">
+              <path d="M10 59C3 30 20 6 46 6Q85 5 84 59Q55 74 10 59" fill="#46312b"/>
+              <path d="M13 84Q14 61 47 61T81 84" fill="#ce6044"/>
+              <path d="M32 62Q35 82 47 70Q59 82 62 62" fill="#fff3d6"/>
+              <rect x="41" y="51" width="12" height="18" rx="6" fill="#e79962"/>
+              <path d="M20 34Q34 36 47 18Q58 33 74 34Q75 61 47 62Q20 61 20 34" fill="#ffc08f"/>
+              <path d="M20 14L37 21L22 27Z" fill="#ffbf47"/>
+              <g fill="#352329"><circle cx="35" cy="39" r="2.7"/><circle cx="59" cy="39" r="2.7"/></g>
+              <path d="M41 49Q47 56 53 49" fill="none" stroke="#9e4437" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <b lang="en">Mia</b>
+            <span data-role="Mia">买家</span>
+          </div>
+          <div class="trade-flow">
+            <div class="trade-goods"><b data-trade-goods>{{ trade.initial.goods }}</b></div>
+            <div class="trade-money"><b data-trade-amount>{{ trade.initial.amount }}</b></div>
+          </div>
+          <div class="trade-person">
+            <svg viewBox="0 0 94 84" aria-hidden="true">
+              <path d="M13 84Q14 61 47 61T81 84" fill="#287998"/>
+              <path d="M30 64L47 81L64 64L57 62H36Z" fill="#fff5dd"/>
+              <rect x="41" y="51" width="12" height="18" rx="6" fill="#d38f55"/>
+              <path d="M21 34C9 29 12 49 22 47Q27 62 47 62T72 47C82 49 85 29 73 34V20H21Z" fill="#efb173"/>
+              <path d="M19 36Q9 28 16 14L27 17Q23 9 21 8Q33 1 42 9C70 -2 86 17 74 37L65 23Q53 31 37 29L42 23Q33 30 23 29Z" fill="#322f38"/>
+              <g fill="#352329"><circle cx="35" cy="39" r="2.7"/><circle cx="59" cy="39" r="2.7"/></g>
+              <path d="M41 49Q47 56 53 49" fill="none" stroke="#8b3d30" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <b lang="en">Ben</b>
+            <span data-role="Ben">卖家</span>
+          </div>
+        </div>
+      </div>
+      <div class="sp-switch trade-actions" data-trade-controls hidden>
+        <button type="button" data-trade-swap>
+          <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+            <path d="M3 7h17l-4-4M21 17H4l4 4"/>
+          </svg>
+          交换买卖双方
+        </button>
+        <span>数量</span>
+        {% for n in trade.counts %}
+        <button type="button" data-quantity="{{ n }}" aria-label="数量 {{ n }}" aria-pressed="{{ forloop.first|yesno:'true,false' }}">{{ n }}</button>
+        {% endfor %}
+        <button type="button" data-trade-reset>还原</button>
+      </div>
+      <p class="sp-vh" role="status" data-trade-status></p>
+    </div>
+    <div class="trade-story">
+      <h3>同一笔交易，五种说法</h3>
+      <div class="trade-lines" data-trade-lines>
+        {% for line in trade.initial.lines %}
+        <div class="sp-{{ line.family }}">{% include 'english_speaking/_sentence.html' with example=line %}</div>
+        {% endfor %}
+      </div>
+      <noscript>
+        <h3>换本当买家，米娅当卖家</h3>
+        {% for line in trade.reverse.lines %}
+        <div class="sp-{{ line.family }}">{% include 'english_speaking/_sentence.html' with example=line %}</div>
+        {% endfor %}
+      </noscript>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+  </div>
+  <div class="trade-game" data-trade-game hidden>
+    <div>
+      <h3>听一句，摆出这笔买卖</h3>
+      <div class="sp-switch" role="group" aria-label="选一句挑战">
+        {% for task in trade.goals %}
+        <button type="button" data-trade-goal="{{ task.case }}" aria-pressed="false">第{{ forloop.counter }}句<span hidden> ✓</span></button>
+        {% endfor %}
+      </div>
+    </div>
+    <p class="sp-tip" data-trade-tip>{{ trade.tip }}</p>
+    {% for task in trade.goals %}
+    <div class="trade-task sp-{{ task.verb }}" data-trade-task="{{ task.case }}" data-sp-unit hidden>
+      <div class="sp-switch">
+        <button type="button" data-sp-say="{{ task.line.en }}" aria-label="重听第{{ forloop.counter }}句">
+          {% include 'english_speaking/_speaker.html' %}再听一遍
+        </button>
+      </div>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+      <details>
+        <summary>看英文原句</summary>
+        <b lang="en">{{ task.line.en }}</b>
+        <span class="sp-zh" hidden>{{ task.line.zh }}</span>
+      </details>
+      <p data-trade-hint>{{ task.hint }}</p>
+      <strong role="status" data-trade-result></strong>
+    </div>
+    {% endfor %}
+  </div>
+  {{ trade.cases|json_script:"trade-cases" }}
+</section>

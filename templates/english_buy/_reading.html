@@ -1,0 +1,20 @@
+<section class="sp-section" id="reading" aria-labelledby="reading-title">
+  <h2 id="reading-title">买草莓、卖书签和找零钱</h2>
+  <p class="sp-intro">前两句来自四下单词的拓展练习。点「看词卡」，展开「亲子对话」，听听对方怎么说。最后一句选自「日常用语」的购物场景。</p>
+  <div class="buy-reading">
+    {% for row in reading %}
+    <article data-sp-unit class="sp-{{ row.example.family }}">
+      <header>
+        <h3>{{ row.title }}</h3>
+        <a class="sp-more" href="{{ row.link.url }}">{{ row.link.label }} →</a>
+      </header>
+      {% include 'english_speaking/_sentence.html' with example=row.example %}
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+      <details class="sp-compare">
+        <summary>{{ row.question }}</summary>
+        <p class="sp-tip">{{ row.tip }}</p>
+      </details>
+    </article>
+    {% endfor %}
+  </div>
+</section>

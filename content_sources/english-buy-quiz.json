@@ -1,0 +1,317 @@
+{
+  "title": "钱到了谁手里？",
+  "intro": "先找出谁拿到东西、谁收到钱。遇到数字，还要看后面跟的是元还是分钟。价格和故事都是自编的，改错只换画线处，听辨可重听或看原文。",
+  "fill": [
+    {
+      "id": "from-lin", "target": "pair-trade",
+      "en": "I ___ a comic book from Lin yesterday.", "answer": "bought",
+      "clue": "昨天我把三元钱交给了 Lin，带回一本漫画书。现在我来讲这笔买卖。",
+      "hints": {
+        "sold": "sold 说把书卖出去。想想昨天是谁给了钱，谁把书带回了家。",
+        "buy": "方向对了。再看句末的 yesterday，讲昨天的事要换哪种词形？"
+      },
+      "why": "我是买书的人，from Lin 说明从谁那里买。buy 的过去式是 bought。"
+    },
+    {
+      "id": "cup-of-tea", "target": "pair-price",
+      "en": "A cup of tea ___ five yuan here.", "answer": "costs",
+      "clue": "你正在介绍店里现在的价目表。这里一杯茶五元。",
+      "hints": {
+        "pays": "pays 表示付钱。看看主语，茶和喝茶的客人，谁会付钱？",
+        "cost": "当前的价格用一般现在时介绍。a cup of tea 是一杯，动词末尾还差一个字母。"
+      },
+      "why": "说一件商品值多少钱，可以把商品放在句首。一杯茶用 costs，两杯茶就用 cost。"
+    },
+    {
+      "id": "phone", "target": "pair-for",
+      "en": "Can I ___ for my lunch with my phone?", "answer": "pay",
+      "clue": "你已经点好午饭，想问店员能不能用手机结账。",
+      "hints": {
+        "buy": "买午饭可以说 buy my lunch。这里午饭前还有一个 for。",
+        "spend": "想说在午饭上花了多少钱，可以用 spend 加金额，再接 on my lunch。再看看题里的介词。"
+      },
+      "why": "pay for my lunch 说付午饭的钱。with my phone 补充付款方式，还可以换成 by card，表示刷卡。"
+    },
+    {
+      "id": "card", "target": "pair-time",
+      "en": "I ___ twenty minutes making this card last night.", "answer": "spent",
+      "clue": "昨晚你从八点做到八点二十分，终于做好了这张卡片。你想说做卡片花了多长时间。",
+      "hints": {
+        "paid": "paid 常说付了多少钱。twenty minutes 是一段时间，后面还跟着 making。",
+        "spend": "你找到了表示花时间的词。别漏看句末的 last night。"
+      },
+      "why": "spent twenty minutes making ... 说明我花了二十分钟做某样东西。时间后面直接接动词的 ing 形式。"
+    },
+    {
+      "id": "fair",
+      "en": "What shall we ___ at our stall?", "answer": "sell",
+      "clue": "学校要办游园会。你和同学都是摊主，正在商量要摆出什么东西让顾客选购。",
+      "hints": {
+        "buy": "顾客会考虑买什么。题里的 we 指摊主，大家在商量给顾客提供什么。",
+        "sold": "sold 可以讲上次游园会卖了什么。这里是在商量接下来做什么，shall 后要用原形。"
+      },
+      "why": "摆摊卖东西用 sell。What shall we sell ...? 是在问大家，我们卖点什么好呢？"
+    },
+    {
+      "id": "kite", "target": "pair-for",
+      "en": "I want to ___ a kite for my sister.", "answer": "buy",
+      "clue": "你打算去玩具店挑一只风筝，花自己的零花钱送给妹妹。请把要买的东西紧跟在动词后。",
+      "hints": {
+        "pay": "用 pay 说付风筝的钱时，风筝前面要加 for。题里的 for 后面是谁？",
+        "sell": "sell a kite 是把风筝卖出去。你现在是去玩具店挑礼物的人。"
+      },
+      "why": "buy a kite for my sister 里的 for 引出收礼物的人。也可以说 buy my sister a kite。"
+    },
+    {
+      "id": "day-ticket",
+      "en": "How much does a day ticket ___?", "answer": "cost",
+      "clue": "在售票处，你想先问清楚一张一日票要多少钱。",
+      "hints": {
+        "costs": "a day ticket 是单数，问句里已经有 does 了，后面还需要再加 s 吗？",
+        "pay": "如果问自己要付多少，可以说 How much do I pay? 这里问的是一日票的价格。"
+      },
+      "why": "问商品的价格可以用 How much does ... cost? 这里 does 已经随单数主语变化了，cost 用原形。"
+    },
+    {
+      "id": "milkman",
+      "en": "Dad ___ the milkman every Friday.", "answer": "pays",
+      "clue": "送奶员每天早晨送牛奶来。爸爸每周五把这一周的奶钱结给他。",
+      "hints": {
+        "spends": "spends 后面可以接花掉的钱或时间。the milkman 是收钱的人。",
+        "pay": "动作选对了。看看主语 Dad 和时间 every Friday，这是在说一个人每周的习惯。"
+      },
+      "why": "pay 后面可以直接接收钱的人。Dad 是第三人称单数，所以用 pays。"
+    },
+    {
+      "id": "maps",
+      "en": "This shop ___ maps and postcards.", "answer": "sells",
+      "clue": "游客想带一张地图回去。你指着街角的小店，告诉他这里平时有地图和明信片出售。",
+      "hints": {
+        "buys": "buys maps 是买进地图。你要告诉游客的是这家店向顾客提供什么。",
+        "sell": "主语是 This shop，一家店。后面列了两种商品，动词要跟谁变？"
+      },
+      "why": "商店也能作 sell 的主语。This shop sells ... 就是告诉别人这家店卖什么。"
+    },
+    {
+      "id": "bus-fares", "target": "pair-money",
+      "en": "How much do you ___ on bus fares each week?", "answer": "spend",
+      "clue": "同学每天坐公交车上学。你想知道他每星期在车费上总共要花多少钱。",
+      "hints": {
+        "buy": "buy a ticket 可以说买票。这里问的是车费支出，要能和 on bus fares 搭配。",
+        "cost": "用 cost 问车费，可以让车程作主语。这里问的是 you 每周把多少钱花在车费上。"
+      },
+      "why": "spend money on something 表示把钱花在某个地方。提问时，表示金额的 How much 放到了句首。"
+    },
+    {
+      "id": "flowers",
+      "en": "Mia ___ flowers for Grandma every Sunday.", "answer": "buys",
+      "clue": "每周日，Mia 都到花店挑一束鲜花，付完钱后带去送给奶奶。",
+      "hints": {
+        "sells": "如果是 sells flowers for Grandma，就成了替奶奶卖花。Mia 进花店时是哪一方？",
+        "buy": "Mia 要把花带回去，这个方向没错。说她每周都做的事，动词还需要什么变化？"
+      },
+      "why": "buys flowers for Grandma 表示买花送给奶奶。buy 的 y 前面是元音字母 u，直接加 s。"
+    },
+    {
+      "id": "bookmark", "target": "pair-money",
+      "en": "I ___ Joe three yuan for a bookmark yesterday.", "answer": "paid",
+      "clue": "昨天 Joe 在摊位上卖书签。我挑了一张，给了 Joe 三元钱。",
+      "hints": {
+        "spent": "spent three yuan on a bookmark 可以讲钱花在了哪里。这里空格后先出现了收钱的人 Joe。",
+        "pay": "你已经找到了付款的动词。这笔钱昨天就交给 Joe 了，要用过去式。"
+      },
+      "why": "paid Joe three yuan 说付给谁、付多少。再加上 for a bookmark，就知道钱是用来买什么的。"
+    },
+    {
+      "id": "to-me", "target": "pair-trade",
+      "en": "Lin ___ a comic book to me yesterday.", "answer": "sold",
+      "clue": "昨天书还在 Lin 手里。后来 Lin 收下我给的三元钱，把漫画书交给了我。这次从 Lin 说起。",
+      "hints": {
+        "bought": "如果我来讲，可以说 I bought a comic book from Lin. 这次主语是 Lin。",
+        "sells": "方向选对了。再读一读句尾，yesterday 说明交易已经结束了。"
+      },
+      "why": "Lin 是卖书的人，用 sold。to me 说明卖给了我。同一笔交易，换成我作主语，就可以说 bought ... from Lin。"
+    },
+    {
+      "id": "bedtime",
+      "en": "Ben ___ half an hour reading before bed every night.", "answer": "spends",
+      "clue": "Ben 睡前有个习惯，每晚都看半小时书。请说说他怎样安排这段时间。",
+      "hints": {
+        "costs": "如果主语是 Ben，要说他怎样用这半小时，可以找一个能接时间和 reading 的词。",
+        "spend": "看书是 Ben 每晚的习惯。主语只有一个人，一般现在时里别漏掉词尾的 s。"
+      },
+      "why": "Ben spends half an hour reading 说 Ben 花半小时阅读。half an hour 就是三十分钟。"
+    },
+    {
+      "id": "two-tickets", "target": "pair-subject",
+      "en": "The two tickets ___ us forty yuan last Saturday.", "answer": "cost",
+      "clue": "上周六我们花四十元买了两张票。请把两张票放在句首，说出总价。",
+      "hints": {
+        "spent": "如果以我们开头，可以说 We spent forty yuan on the two tickets. 现在主语是两张票。",
+        "paid": "付款的是我们，票本身不会掏钱。再看看空格后面代表我们的是 us。"
+      },
+      "why": "cost us forty yuan 是花了我们四十元。这里讲上周六的价格，cost 的过去式和原形拼写一样。"
+    }
+  ],
+  "fix": [
+    {
+      "id": "fruit-stall", "photo": "market",
+      "en": "We're ___ fruit at the market today.", "wrong": "buying", "answer": "selling",
+      "clue": "今天你和同学在市场上摆摊。你们负责称水果、收钱，把水果装进袋子交给顾客。",
+      "hints": {
+        "buying": "buying fruit 是顾客买水果。你们站在摊位里，水果交出去，钱收进来。",
+        "sell": "方向选对了。We're 是 We are，想说现在正在做的事，还需要换哪种形式？"
+      },
+      "why": "We're selling fruit. 说我们在卖水果。sell 原来就有两个 l，加上 ing 后两个 l 都要保留。"
+    },
+    {
+      "id": "farmer", "photo": "strawberries", "target": "pair-trade",
+      "en": "Dad is ___ strawberries from a farmer.", "wrong": "selling", "answer": "buying",
+      "clue": "爸爸正在摊位上选草莓，准备把钱交给种草莓的农户。请说说爸爸在做什么。",
+      "hints": {
+        "selling": "农户把草莓卖给爸爸。主语 Dad 是收钱的一方还是拿到草莓的一方？",
+        "buy": "from a farmer 说明从农户那里买。句中已经有 is，表示正在买时动词怎么变？"
+      },
+      "why": "buy strawberries from a farmer 是向农户买草莓。表示正在买，用 is buying，y 保留。"
+    },
+    {
+      "id": "rental", "photo": "bike", "target": "pair-subject",
+      "en": "Renting this bike is ___ me more than I expected.", "wrong": "spending", "answer": "costing",
+      "clue": "这辆自行车按天计费。你已经租了好几天，租金还在累积，花费比预计的多。",
+      "hints": {
+        "spending": "想用 spending，可以从 I am spending ... 说起。题里的主语是租车这件事。",
+        "cost": "你找准了主语。这里有 is，而且租金还在不断增加，要表示这笔持续的开销。"
+      },
+      "why": "这里用 is costing me 描述一笔还在发生的开销。只说固定日租金时，通常说 It costs ten yuan a day."
+    },
+    {
+      "id": "checkout", "photo": "pay",
+      "en": "I'm ___ for my lunch now.", "wrong": "buying", "answer": "paying",
+      "clue": "你正在收银台结午饭的钱。只改画线的词，保留后面的 for。",
+      "hints": {
+        "buying": "用 buying 表示正在买午饭，会直接接 my lunch。这里要保留 for。",
+        "paid": "paid 是过去式。看看 I'm 和 now，现在正在做什么？"
+      },
+      "why": "I'm paying for my lunch. 表示我正在付午饭的钱。只说买午饭，也可以用 I'm buying my lunch."
+    },
+    {
+      "id": "afternoon", "photo": "clock", "target": "pair-time",
+      "en": "We're ___ the afternoon making bookmarks.", "wrong": "paying", "answer": "spending",
+      "clue": "游园会就在明天。你和伙伴们已经坐在桌旁，打算把这个下午都用来做书签。",
+      "hints": {
+        "paying": "钱可以付给摊主。这里要说整个下午怎么过。",
+        "spend": "表示用这段时间做书签，动词选对了。前面是 We're，要配什么词形？"
+      },
+      "why": "spend the afternoon doing something 表示用这个下午做某事。We're spending ... 说的是我们这个下午的安排。"
+    },
+    {
+      "id": "apples", "photo": "apple", "target": "pair-price",
+      "en": "These three apples ___ six yuan altogether.", "wrong": "pay", "answer": "cost",
+      "clue": "每个苹果两元。顾客问三个一共多少钱，你把三个苹果放在句首回答。",
+      "hints": {
+        "pay": "顾客可以说 I pay ...，付钱的是人。这里是谁在句首？",
+        "costs": "一个苹果可以说 This apple costs ...，换成三个，动词还要加 s 吗？"
+      },
+      "why": "These three apples 是复数，用 cost。altogether 表示总共，六元是三个苹果合起来的价钱。"
+    },
+    {
+      "id": "bakery", "photo": "bread",
+      "en": "The bakery ___ out of bread before noon yesterday.", "wrong": "bought", "answer": "sold",
+      "clue": "昨天面包店的生意很好。还没到中午，最后一个面包就让顾客买走了。",
+      "hints": {
+        "bought": "顾客把面包买走了。说一家店的面包卖光了，可以找一个能和 out of 连用的动词。",
+        "sells": "sell out of bread 是把面包卖光。再看时间，事情发生在昨天。"
+      },
+      "why": "The bakery sold out of bread. 表示这家面包店的面包卖完了。换成面包开头，也可以说 The bread sold out."
+    },
+    {
+      "id": "schoolbag", "photo": "bag",
+      "en": "Where did you ___ your schoolbag?", "wrong": "bought", "answer": "buy",
+      "clue": "同学背了个新书包，你也想买一个。请问同学是在哪里买的。",
+      "hints": {
+        "bought": "这确实是过去的事，前面哪个词已经表示了过去？",
+        "sell": "sell your schoolbag 是把书包卖出去。你想问的是同学从哪家店把书包带回来的。"
+      },
+      "why": "问句里有 did，后面的动词用原形 buy。回答时可以说 I bought it online. 我是在网上买的。"
+    }
+  ],
+  "listen": [
+    {
+      "id": "change", "photo": "notebook", "target": "pair-money",
+      "sentence": "I paid six yuan for the notebook and got four yuan back.",
+      "clue": "听听哪一个数是实际花的钱，哪一个数是找回的钱。",
+      "answer": "我买笔记本花了六元，找回四元。",
+      "hints": {
+        "我买笔记本花了四元，找回六元。": "两个数的位置换了。再听一次 paid 后面紧跟的数。",
+        "我买笔记本花了十元，找回四元。": "交到店员手上的钱和实际花的钱要分开。找回的四元还在谁手里？"
+      },
+      "why": "paid six yuan 是实际付了六元，got four yuan back 是找回四元。交给店员的是十元，笔记本只花了六元。"
+    },
+    {
+      "id": "pencils", "photo": "pencil", "target": "pair-price",
+      "sentence": "The three pencils cost three yuan in all.",
+      "clue": "这句话说了几支铅笔？听到的是单价还是总价？",
+      "answer": "三支铅笔一共三元。",
+      "hints": {
+        "三支铅笔，每支三元。": "数量对了。听听句末是 in all 还是 each。",
+        "六支铅笔一共三元。": "铅笔和价钱前面各有一个数字，仔细听听，这两个数字一样吗？"
+      },
+      "why": "three pencils 说数量，three yuan 说价钱。in all 表示总共，和 altogether 意思相近。"
+    },
+    {
+      "id": "empty-wallet", "photo": "wallet",
+      "sentence": "I left my wallet at home, so Sam paid for my lunch.",
+      "clue": "听听谁没带钱包，最后是谁结的账。",
+      "answer": "我把钱包落在家里了，Sam 帮我付了午饭钱。",
+      "hints": {
+        "Sam 把钱包落在家里了，我帮他付了午饭钱。": "前半句从 I 说起。再听 so 后面，谁是付款的人？",
+        "我把钱包落在家里了，Sam 只付了他自己的午饭钱。": "再听 for 后面是 my lunch 还是 his own lunch。"
+      },
+      "why": "Sam paid 表示 Sam 付了钱，for my lunch 表示付的是我的午饭钱。谁付款和谁吃饭可以不同。"
+    },
+    {
+      "id": "books", "photo": "books", "target": "pair-time",
+      "sentence": "I spent thirty yuan on books and an hour reading them.",
+      "clue": "说话的人提到了钱和时间。这两样分别用在了哪里？",
+      "answer": "我买书花了三十元，读这些书花了一小时。",
+      "hints": {
+        "我买书花了十三元，读这些书花了一小时。": "时间对了。再听一听金额，末尾有没有 thirteen 里的 n 音？",
+        "我买书花了三十元，挑这些书花了一小时。": "金额对了。听听 an hour 后面的动作，是 reading 还是 choosing？"
+      },
+      "why": "同一个 spent 既说钱也说时间。thirty yuan on books 说明钱花在哪儿，an hour reading them 说明这一小时做了什么。"
+    },
+    {
+      "id": "brother", "photo": "shoes", "target": "pair-for",
+      "sentence": "Mia bought these shoes for her little brother, not for herself.",
+      "clue": "听清楚是谁买鞋，再想想鞋是给谁的。",
+      "answer": "Mia 买了这双鞋送给弟弟。",
+      "hints": {
+        "Mia 的弟弟买了这双鞋送给 Mia。": "再听句首的名字。bought 前面的人是买鞋的人。",
+        "Mia 给自己买了这双鞋。": "听听 for herself 前面有没有一个表示否定的词。"
+      },
+      "why": "Mia bought 表示 Mia 买的。for her little brother 说明买给她的弟弟，not for herself 排除了给她自己。"
+    },
+    {
+      "id": "cake-price", "photo": "cake", "target": "pair-trade",
+      "sentence": "We sold six cakes for ten yuan each.",
+      "clue": "听听这群人是顾客还是摊主，十元指什么。",
+      "answer": "我们卖出了六个蛋糕，每个十元。",
+      "hints": {
+        "我们买了六个蛋糕，每个十元。": "每个十元听对了。再辨认一下 we 后面的词，是 sold 还是 bought？",
+        "我们卖出了六个蛋糕，一共十元。": "句尾的 each 是说每一个。整笔生意的总额要把几个十元加起来？"
+      },
+      "why": "sold 是 sell 的过去式。ten yuan each 表示每个十元，所以六个蛋糕一共卖了六十元。"
+    },
+    {
+      "id": "piano", "photo": "piano", "target": "pair-time",
+      "sentence": "I spend half an hour practicing the piano every day.",
+      "clue": "说话的人多久练一次琴？每次花多久？",
+      "answer": "我每天花半小时练钢琴。",
+      "hints": {
+        "我每天花一个半小时练钢琴。": "half an hour 是一小时的一半。一个半小时要说 an hour and a half。",
+        "我每周花半小时练钢琴。": "时长听对了。再听最后两个词，是 every day 还是 every week？"
+      },
+      "why": "spend half an hour practicing the piano 说花半小时练琴，every day 则说明每天都练。"
+    }
+  ]
+}

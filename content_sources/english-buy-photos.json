@@ -1,0 +1,137 @@
+{
+  "notebook": {
+    "file": "notebook.jpg",
+    "alt": "三本纸质笔记本摊成扇形，封面上印着 NOTE BOOK。",
+    "caption": "假如你挑中蓝色书脊的那本，怎么问摊主这一本多少钱？",
+    "author": "L.Marie",
+    "url": "https://commons.wikimedia.org/wiki/File:Notebooks.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "pencil": {
+    "file": "pencil.jpg",
+    "alt": "笔筒里插着多支黑色铅笔，笔尾都带着白色橡皮。",
+    "caption": "从笔筒里挑几支铅笔，你会怎么问这几支一共多少钱？",
+    "author": "Karolina Grabowska",
+    "url": "https://commons.wikimedia.org/wiki/File:Desk-pencil-eraser-black.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "apple": {
+    "file": "apple.jpg",
+    "alt": "桌上的银色果碗里盛着好几个红苹果。",
+    "caption": "从碗里挑几个苹果。要问这几个苹果一共多少钱，怎么用英语说？",
+    "author": "George E. Koronaios",
+    "url": "https://commons.wikimedia.org/wiki/File:Red_apples_in_a_silver_bowl.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "market": {
+    "file": "market.jpg",
+    "alt": "农贸市场的果蔬摊上摆着一篮篮水果，摊主和顾客隔着摊位相对。",
+    "caption": "摊主和顾客站在两边。假如一篮水果成交了，谁拿走水果，谁收到钱？",
+    "author": "Allie_Caulfield from Germany",
+    "url": "https://commons.wikimedia.org/wiki/File:Fruit_and_vegetable_vendor_at_St._Jacobs_Farmers_Market,_2011_July_7.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "pay": {
+    "file": "pay.jpg",
+    "alt": "一只手把手机靠近收款机，旁边放着一杯咖啡。",
+    "caption": "顾客拿出手机结账。如果想换成刷卡，怎么用英语问店员？",
+    "author": "HLundgaard",
+    "url": "https://commons.wikimedia.org/wiki/File:Mobile_payment_01.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "wallet": {
+    "file": "wallet.jpg",
+    "alt": "一只手打开黑色钱包，里面的几个夹层都是空的。",
+    "caption": "钱包里没有现金，朋友帮你付了午餐钱。说这件事时，谁来作主语？",
+    "author": "Ljelinekl",
+    "url": "https://commons.wikimedia.org/wiki/File:Ko%C5%BEen%C3%A1_kas%C3%ADrka.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "strawberries": {
+    "file": "strawberries.jpg",
+    "alt": "市场上摆着一排排装满红草莓的小篮子，几位顾客站在摊位前。",
+    "caption": "假如你从摊主手里接过一篮草莓，怎么告诉朋友你是向谁买的？",
+    "author": "Bruce Dupree / Alabama Extension",
+    "url": "https://commons.wikimedia.org/wiki/File:Buying_Strawberries_at_a_Farmers_Market.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "bread": {
+    "file": "bread.jpg",
+    "alt": "圆面包切开了，金黄的外皮包着浅色的面包心，旁边有些碎屑。",
+    "caption": "同一个面包，先说自己付了多少钱，再说面包值多少钱，句子的开头怎么换？",
+    "author": "Nutrition, Food Safety & Health",
+    "url": "https://commons.wikimedia.org/wiki/File:Sliced_loaf_of_sourdough_bread.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "books": {
+    "file": "books.jpg",
+    "alt": "一排书并肩立着，书脊的颜色和厚度各不相同。",
+    "caption": "拿到这些书，想说买书花了多少钱、读书用了多久，分别要用什么单位？",
+    "author": "AnemoneProjectors",
+    "url": "https://commons.wikimedia.org/wiki/File:Books_(4311924243).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "shoes": {
+    "file": "shoes.jpg",
+    "alt": "鞋店里，一位顾客站在两排摆满鞋子的展台之间。",
+    "caption": "看中一双鞋，想用 these shoes 开头问价，该怎么说？",
+    "author": "Alex Buirds",
+    "url": "https://commons.wikimedia.org/wiki/File:Shoeshopping.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "bike": {
+    "file": "bike.jpg",
+    "alt": "一辆深色自行车停在树旁，前轮和车把靠近镜头。",
+    "caption": "假设米娅买下了本的自行车。让本来说这件事，怎样说清他把车卖给了谁？",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "url": "https://commons.wikimedia.org/wiki/File:Bicycle_locked_to_a_tree,_Vieux-Qu%C3%A9bec.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "cake": {
+    "file": "cake.jpg",
+    "alt": "白色糖霜盖在圆蛋糕上，切口处能看到几层夹心。",
+    "caption": "给朋友买蛋糕和替朋友付蛋糕钱，两句话分别强调什么？",
+    "author": "Scheinwerfermann",
+    "url": "https://commons.wikimedia.org/wiki/File:Pound_layer_cake.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "bag": {
+    "file": "bag.jpg",
+    "alt": "一个带黑色肩带和拉链的红色双肩书包靠在墙边。",
+    "caption": "先从这个红书包说起，再从买书包的人说起，怎样说出同一个价钱？",
+    "author": "Gamingforfun365",
+    "url": "https://commons.wikimedia.org/wiki/File:School_bag_backpack.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "clock": {
+    "file": "clock.jpg",
+    "alt": "一只黑色双铃闹钟，白色表盘上有时针和分针。",
+    "caption": "假如你花了二十分钟挑礼物，怎样让人听出二十指的是时间？",
+    "author": "Sun Ladder",
+    "url": "https://commons.wikimedia.org/wiki/File:2010-07-20_Black_windup_alarm_clock_face.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "piano": {
+    "file": "piano.jpg",
+    "alt": "音乐厅的木地板上摆着一架黑色三角钢琴，琴凳就在琴键前方。",
+    "caption": "练琴花时间，买琴花钱。怎样把这两种花费说清楚？",
+    "author": "Reinhold Möller (Ermell)",
+    "url": "https://commons.wikimedia.org/wiki/File:Kissingen_Steinway_Regentenbau_0417RM0593.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+}

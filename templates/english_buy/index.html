@@ -1,0 +1,21 @@
+{% extends 'grammar/_verb_topic.html' %}
+{% load static %}
+{% block verb_title %}buy、sell、pay、cost、spend，同一笔买卖怎么说？{% endblock %}
+{% block verb_hero %}
+  {% include 'grammar/_topic_hero.html' with title="buy、sell、pay、cost、spend，同一笔买卖怎么说？" intro="米娅花六元从本那里买了一本笔记本。换成卖家来讲，或者直接用笔记本开头，动词要怎么选？" only %}
+{% endblock %}
+{% block activity_styles %}
+<link rel="stylesheet" href="{% static 'english_buy/buy.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'english_buy/receipt.css' %}?v=1">
+{% endblock %}
+{% block activity_scripts %}
+<script src="{% static 'english_buy/trade.js' %}?v=1" defer></script>
+<script src="{% static 'english_buy/receipt.js' %}?v=1" defer></script>
+{% endblock %}
+{% block observation %}{% include 'english_buy/_trade.html' %}{% endblock %}
+{% block cards_heading %}五个词，谁来做主语？{% endblock %}
+{% block activity %}{% include 'english_buy/_receipt.html' %}{% endblock %}
+{% block textbook %}{% include 'english_buy/_reading.html' %}{% endblock %}
+{% block observation_link %}<a href="#trade">换个角色摆摊</a>{% endblock %}
+{% block activity_link %}<a href="#receipt">看小票，算花费</a>{% endblock %}
+{% block textbook_link %}<a href="#reading">词卡和购物对话</a>{% endblock %}
