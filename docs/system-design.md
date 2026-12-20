@@ -175,13 +175,13 @@ lexicon拥有不可变中文正文版本及核对历史；words拥有目标采�
 自然计入题库卡；入口经 `seed_platform` 模块行挂英语学科，`ENTRIES` 摘要返回
 None。只读边界由测试兜底：GET 不得产生会话。
 
-语法总览下的各个英语专题各自读取 `content_sources/english-<专题>.json`，沿用同一只读边界。go 出门指南（2026-12-19，`/english-go/`）讲 go、go to、go to the 一系列：`grammar/go.py` 校验并拼好例句，页面只讲解和点读，`?demo=` 与 `?route=` 是深链接，不产生学习记录。入口在学习广场英语分类、语法总览、冠词章页和场景单词的 go to school、go to bed 词卡，后者由 `words/directory.py` 的 `TOPIC_LINKS` 按拼写挂链接。
+语法总览下的各个英语专题各自读取 `content_sources/english-<专题>.json`，沿用同一只读边界。go 出门指南（`/english-go/`）由 `grammar/go.py` 及拼句和练习模块校验[课程与实景](../content_sources/README.md#go-出门指南)。`?demo=` 和 `?route=` 记录对照场景与搭配，拼句、首答、订正和错题重练只保留在当前页面内存，刷新后清空，不产生学习记录或积分。入口在学习广场英语分类、语法总览、冠词章页和场景单词的 go to school、go to bed 词卡，后者由 `words/directory.py` 的 `TOPIC_LINKS` 按拼写挂链接。
 
-in、on、at 时空指南（2026-12-19，`/english-prepositions/`）讲介词 in、on、at 的地点和时间两套用法：`grammar/prepositions.py` 校验内容源，页面有场景演示、嵌套图、时段色带、易混对照和十道页面内即时反馈的选一选，都不写记录，各节用锚点深链接。入口在学习广场英语分类、语法总览、语法初认识章页、英语口诀的「易混词与搭配」组和「看」专题的相关学习；场景单词的四个时间分块由 `words/directory.py` 的 `BLOCK_TOPIC_LINKS` 挂 `topic_link`（分块的 `topic` 字段留给所属主题名，前端搜索在用）。
+in、on、at 时空指南（`/english-prepositions/`）由 `grammar/prepositions.py` 组装[课程、实景、演示和练习](../content_sources/README.md#英文时空指南)，仅接受 GET 和 HEAD。四类练习的首答、订正、重试和错题重练均在本页内存中，刷新后重置，不创建会话或写入学习记录。课程入口保留学习广场英语分类、语法总览、语法初认识章页、英语口诀和「看」专题。场景单词四个时间分块由 `words/directory.py` 的 `BLOCK_TOPIC_LINKS` 挂 `topic_link`，分块的 `topic` 字段留给前端搜索。
 
-look、see、watch 都是「看」（2026-12-19，`/english-looking/`）讲六个「看」的动词怎么分工：`grammar/looking.py` 校验内容源，例句整句只出现高亮的这一个「看」的词形，卡片、说法和对照的例句须与所在的卡用同一个词；页面按所点的句子切换四道目光，配六张卡、常用说法、易混对照和十二道页面内即时反馈的选一选，都不写记录，各节用锚点深链接。入口在学习广场英语分类、语法总览、语法初认识章页、英语口诀的「易混词与搭配」组和 in、on、at 时空指南的相关学习；本专题的提醒链到后者的 `#pairs` 对照一节。
+look、see、watch 都是「看」（`/english-looking/`）由 `grammar/looking.py` 加载[课程和照片清单](../content_sources/README.md#英语动词辨析)，`looking_growth.py` 和 `looking_quiz.py` 校验课文活动与三组练习。模板提供可直接阅读的图文和答案，脚本负责按原图坐标找动物、切换目光、对照生长阶段、点读和订正。全部题与错题的状态分别保存在当前页面，回看用锚点原地展开相应词卡或对照，返回后恢复题目焦点。无写入接口，不保存学习记录。保留原有入口与锚点，新增 `#find`、`#growth`，从用法提醒可到时空指南的 `#pair-tree`。
 
-don't、didn't、not、no 都是「不」（2026-12-19，`/english-negation/`）讲说「不」「没」「不是」时怎么选词：`grammar/negation.py` 校验内容源，整句只出现高亮的这一个否定词形，并按词形归到四个词（isn't、wasn't、can't 等缩写归到 not）；页面是一个孩子的四种表情和小图标，配四张卡、八个缩写的拆解、常用说法、易混对照和十二道页面内即时反馈的选一选，都不写记录，各节用锚点深链接。入口在学习广场英语分类、语法总览、语法速查的句型变换章页和 be 动词章页（两章各有一课讲否定）、英语口诀「动词与问句」组和「冠词与数量」组的延伸链接；本专题链到造句实验室的 `?mode=negative`、语法速查的两课和口诀的两张卡。专题名里有撇号，页面上会转义，`catalog/tests.py` 和 `grammar/test_navigation.py` 按转义后的名称查找。
+don't、didn't、not、no 都是「不」（`/english-negation/`）从[否定句课程源](../content_sources/README.md#英语否定句)读取数据。`grammar/negation.py` 校验否定词形、问答、对照、标牌和实景清单。`negation_builder.py` 生成篮球场的十五组句子，`negation_quiz.py` 组装三类练习并校验错项与回看目标。原页面入口和锚点保留，新增两杯问答、换人称与时间、分角色读四下课文。点读使用站内语音工具，听辨失败可读原文。全部题和错题轮只在本页分别保存进度，回看后恢复原题焦点，不写学习记录。专题标题中撇号按 HTML 转义匹配。
 
 ## 不规则复数（2026-11-07）
 

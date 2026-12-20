@@ -1,8 +1,15 @@
-<article class="lk-card lk-{{ card.verb }}" aria-labelledby="{{ prefix }}-{{ card.verb }}">
+<article class="lk-card lk-{{ card.verb }}" data-lk-unit aria-labelledby="{{ prefix }}-{{ card.verb }}">
   <h3 id="{{ prefix }}-{{ card.verb }}"><b lang="en">{{ card.verb }}</b><span>{{ card.label }}</span></h3>
+  {% include 'english_looking/_photo.html' with photo=card.photo %}
   <p class="lk-rule">{{ card.rule }}</p>
-  <ul class="lk-examples">
-    {% for example in card.examples %}<li>{% include 'english_looking/_sentence.html' with example=example %}{% endfor %}
-  </ul>
-  <p class="lk-wrong"><b>常见错误</b><span class="lk-bad"><span aria-hidden="true">✗</span> {{ card.wrong.bad }}</span><span class="lk-good"><span aria-hidden="true">✓</span> {{ card.wrong.good }}</span></p>
+  {% include 'english_looking/_sentence.html' with example=card.examples.0 %}
+  <details class="lk-card-extra">
+    <summary>更多例句与纠错</summary>
+    <ul class="lk-examples">
+      {% for example in card.examples|slice:'1:' %}<li>{% include 'english_looking/_sentence.html' with example=example %}</li>{% endfor %}
+    </ul>
+    <p class="lk-wrong"><b>常见错误</b><span class="lk-bad"><span aria-hidden="true">✗</span> {{ card.wrong.bad }}</span><span class="lk-good"><span aria-hidden="true">✓</span> {{ card.wrong.good }}</span></p>
+    <a class="lk-credit" href="#credit-{{ card.photo.id }}">照片来源</a>
+  </details>
+  <p class="lk-audio-status" data-lk-audio role="status"></p>
 </article>

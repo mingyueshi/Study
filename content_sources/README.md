@@ -20,10 +20,10 @@
 | 英语造句实验室 | `english-sentence-lab.json`（句子成分、中文、音标、题目） | Django 直接读取并校验。三种句型、对照和练习共用例句，题目选项里的 `null` 由同源例句填入正确答案。保留例句 ID 和句型 ID，两者分别用于 `example`、`mode` 深链接。修改后运行 `.venv/bin/python manage.py test grammar.test_sentence_lab` |
 | 比一比 | `english-comparison.json`（物品尺寸、方向、词形、美式音标、双语例句和练习） | Django 直接读取并校验。同场景的四种颜色尺寸须各不相同，按场景最大尺寸计算模型比例。保留场景 ID 和物品 ID，用于 `scene` 和 `item` 深链接。修改后运行 `.venv/bin/python manage.py test grammar.test_comparison` |
 | 英语小商店 | `english-shop.json`（商品、单复数、计量单位、美式音标和练习） | Django 直接读取并校验。顾客与店员的两句对话和练习共用词形；`photo` 对应 `static/english_shop/products.jpg` 中从零起算的列、行，商品图由 ImageGen 生成。保留商品 ID，对应 `product` 深链接。修改后运行 `.venv/bin/python manage.py test grammar.test_shop` |
-| go 出门指南 | `english-go.json`（来源、观察三句、两种说法、对照表、六条路和两句提醒） | Django 直接读取并校验。例句拆成 `before`、`word`、`after`，目标词在句中只出现一次且以 go、goes、went 或 by 开头；对照表两列固定为 go to + 地方和 go to the + 地方。六条路的 ID 和顺序固定，对应 `route` 深链接，两种说法对应 `demo`。修改后运行 `.venv/bin/python manage.py test grammar.test_go` |
-| in、on、at 时空指南 | `english-prepositions.json`（来源、观察三句、地点和时间各三张卡、嵌套图四层、一天五个时段、点明哪一天的对照、十对易混搭配、十二道选一选和六句提醒） | Django 直接读取并校验。例句拆成 `before`、`word`、`after`，整句只出现高亮的这一个介词（in、on、at 按整词计）；观察三句、两张卡各三张、嵌套图四层、时段五个的 ID 和顺序固定，卡片和对照的例句须与所在的卡或短语用同一个介词；选一选的选项各有一个 in、on、at，填上答案后整句只出现这一个介词。各节靠 `#observe`、`#place`、`#time`、`#pairs`、`#quiz`、`#notes` 锚点深链接，易混对照另有 `#pair-<ID>`。修改后运行 `.venv/bin/python manage.py test grammar.test_prepositions` |
-| look、see、watch 都是「看」 | `english-looking.json`（来源、观察四句、三张主卡、三张其他卡、十四条常用说法、四对易混对照、十二道选一选和三句提醒） | Django 直接读取并校验。例句拆成 `before`、`word`、`after`，整句只出现高亮的这一个「看」的词形（look、see、watch、read、visit、stare 及其词形按整词计）；观察四句的目光固定为 look、see、watch、stare，三张主卡和三张其他卡的顺序固定，卡片、说法和对照的例句须与所在的卡或短语用同一个词，对照两边是不同的词；选一选的选项都是「看」的词形且不重复，填上答案后整句只出现这一个词形，提示为中文。各节靠 `#observe`、`#verbs`、`#more`、`#phrases`、`#pairs`、`#quiz`、`#notes` 锚点深链接，易混对照另有 `#pair-<ID>`。修改后运行 `.venv/bin/python manage.py test grammar.test_looking` |
-| don't、didn't、not、no 都是「不」 | `english-negation.json`（来源、观察四句、四张卡、八个缩写的完整形式、八个常用说法、四对易混对照、十二道选一选和四句提醒） | Django 直接读取并校验。例句拆成 `before`、`word`、`after`，整句只出现高亮的这一个说「不」的词形（not、no、don't、doesn't、didn't、isn't、aren't、wasn't、weren't、can't、cannot 按整词计，know 里的 no 不算）；观察四句的画面、四张卡和八个缩写的顺序固定，卡片、说法和对照的例句须与所在的卡用同一个词，对照两边是不同的词；选一选填上答案后整句恰好有一个说「不」的词（空里可以填否定词，也可以填它后面的动词原形），各题合起来考到四个词。各节靠 `#observe`、`#words`、`#forms`、`#phrases`、`#pairs`、`#quiz`、`#notes` 锚点深链接，易混对照另有 `#pair-<ID>`。卡片和画面的 ID 不带撇号（dont、didnt）。修改后运行 `.venv/bin/python manage.py test grammar.test_negation` |
+| go 出门指南 | [搭配、实景、拼句与练习](#go-出门指南) | Django 直接校验四个文件。保留 `demo` 与 `route` 深链接，练习和订正只保留在当前页面。 |
+| in、on、at 时空指南 | [课程、实景、演示与练习](#英文时空指南) | Django 直接读取四个文件。保留原有章节和对照锚点，练习只保留本轮状态。 |
+| look、see、watch 都是「看」 | [课程、照片、活动与练习](#英语动词辨析) | Django 直接读取并校验。三个找动物场景、四道目光、小种子活动、六张动词卡、六组对照、十八条搭配、二十四道题和三组用法提醒 |
+| don't、didn't、not、no 都是「不」 | [课程、实景与活动](#英语否定句) | Django 直接读取并校验。十四张照片、两杯问答、四种表情、四张词卡、篮球场变句、八个缩写、七组对照、十六条日常说法、课文和二十四题 |
 | 作文坊 | `writing-data.js` | `make writing-data` |
 | 积分兑换奖励 | `rewards.json`（版本 2，22 项，五类分类，50～5000 积分）；`rewards-activities.json`、`rewards-device-time.json` 保留旧活动和设备时长目录 | 先迁移，再用 `.venv/bin/python manage.py import_rewards --dry-run` 预览，去掉 `--dry-run` 导入并补齐空白分类；可用 `--retire-source` 下架未修改的旧项目，已有同名配置保留，见 [奖励目录维护](../incentives/data/README.md) |
 | 对联工坊 | `couplets.json`（入门线索、主题分类、例联词组与句尾拼音、选择题、拼联引用、词语素材、自查与出处） | Django 直接读取。保留规则、例联和练习的 `id` 以维持深链接，修改后运行 `node content_sources/test/test-couplets.js`。选择题的内容指纹变化后重新计进度；作品在当前浏览器按账号保存，草稿在当前标签页刷新后恢复 |
@@ -197,3 +197,47 @@
 ### 中国省份文化
 
 `geo-map/province-culture-data.js` 按 34 个原省级行政区代码维护简称别称、特产、民俗技艺、代表景观、观察问题与来源索引。照片在对应档案或条目的 `photo` 字段维护，实物与民俗照片随 `geo-map/assets/province/culture/` 发布。行政区、地图和中心参考点复用原文件；页面为 `geo-map/province-culture.html`，发布入口 `/geography/province-culture/`，旧 `/geography/atlas/province-culture.html` 继续跳转。先运行 `node content_sources/test/test-province-culture.js`，再按[图谱说明](geo-map/README.md)生成与验证。
+
+## 英语否定句
+
+`/english-negation/` 直接读取课程文件，不需要生成数据。修改字段先补相应的结构校验。
+
+- [主课](english-negation.json)由 `grammar/negation.py` 校验。词卡、对照和标牌的点读例句用 `before`、`word`、`after` 拼接，整句只含高亮的一个否定词形。观察四句、四张词卡与八组缩写顺序固定。首屏从 `no-not` 的两边取实景和答句。人称组 `person` 对比同一组里的 don't 和 doesn't。简答与课文按整段校验，保留回答用的 No 和后面句子中的否定。三句课文摘自[四下第三单元](english-data.js)的 `4b-u3-d3`。
+- [照片清单](english-negation-photos.json)按 ID 对应[本地 JPG](../static/english_negation/photos/)，保存替代文字、观察提示、作者、来源和许可。用 `#credit-<ID>` 定位署名。换图时在窄屏核对空杯杯口、篮筐和标牌文字。
+- [篮球场变句](english-negation-builder.json)由 `grammar/negation_builder.py` 校验。三个人称分别搭配打球、在球场和会打球。前两种可换成过去，能力只讨论现在。每组肯定句和否定句共用主语与句尾。
+- [练习](english-negation-quiz.json)由 `grammar/negation_quiz.py` 校验。按 ID 关联主课十二道填空，另有六道实景改错和六道听辨。保留每题两个不同的干扰项提示。回看锚点应对应实际存在的词卡或对照组。听辨失败展开原文，改错只朗读修正后的句子。
+
+保留 `#observe`、`#words`、`#word-<ID>`、`#forms`、`#phrases`、`#pairs`、`#pair-<ID>`、`#quiz` 和 `#notes`。新增 `#cups`、`#builder`、`#reading`、`#signs`。运行 `.venv/bin/python manage.py test grammar.test_negation grammar.test_negation_builder grammar.test_negation_quiz` 和[浏览器回归](../docs/local-development.md#回归检查)。
+
+## 英语动词辨析
+
+`/english-looking/` 由 Django 直接加载。修改结构时先调整校验，无需另行生成数据。
+
+- [主课](english-looking.json)由 `grammar/looking.py` 校验。例句用 `before`、`word`、`after` 拼接，整句只出现一个目标动词的词形。观察依次用 look、see、watch、stare。每张卡的首句配图，余下例句和纠错可展开。对照两边用不同的动词，引用相同照片时合并展示。
+- [照片清单](english-looking-photos.json)关联[本地照片](../static/english_looking/photos/)。按 ID 保存说明、替代文字、原图页、作者和许可，页面用 `#credit-<ID>` 定位。找动物的 `target` 用完整照片的百分比记录左上角坐标及宽高，替换时同时核对触摸区域、键盘落点和文字线索。
+- [小种子活动](english-looking-growth.json)由 `grammar/looking_growth.py` 校验。三张向日葵照片来自不同植株。首尾两句保留[四下第四单元](english-data.js)《小种子之歌》的原文和译文，中间一句是观察员补充的描述。
+- [练习](english-looking-quiz.json)由 `grammar/looking_quiz.py` 校验。按主课十二个填空题的 ID 维护两个干扰项的提示。实景、听辨各覆盖六个动词，听辨另配三个不同的中文意思。回看默认打开对应词卡，也可指向包含该动词的对照组。修改例句时核对回看内容能解释原题。
+
+保留 `#observe`、`#verbs`、`#more`、`#phrases`、`#pairs`、`#pair-<ID>`、`#quiz` 和 `#notes`，新增 `#find`、`#growth`。运行 `.venv/bin/python manage.py test grammar.test_looking grammar.test_looking_growth grammar.test_looking_quiz` 和[浏览器回归](../docs/local-development.md#回归检查)。
+
+## go 出门指南
+
+`/english-go/` 由 Django 直接读取，无需生成数据。修改结构时先调整校验。
+
+- [主课](english-go.json)由 `grammar/go.py` 校验。三个场景和六条路的点读例句用 `before`、`word`、`after` 拼接。校园演示两句的主语和句尾相同，保留 `study`、`visit` 及六条路的 ID 和顺序。末尾两句摘自[四上第六单元](english-data.js)的 `4a-u6-d3`。
+- [照片清单](english-go-photos.json)的 ID 对应[本地实景](../static/english_go/photos/)的同名 JPG 文件。保留观察提示、替代文字、作者、原图页、许可名称与链接，页面署名使用 `#credit-<ID>`。校门和教室分别示意两种场景，拍摄地点不同。
+- [拼句](english-go-builder.json)由 `grammar/go_builder.py` 校验。人称、时间共同决定动词形式。四个地点可以指定交通方式或省略，四项活动直接成句，切回地点时恢复选择。
+- [练习](english-go-practice.json)由 `grammar/go_practice.py` 校验。每组各覆盖六条路，保留题目 ID、一个独立的 `___`、正确搭配和两条针对干扰项的提示。听辨题另给中文意思，改错题另给错误搭配。回看沿用主课的规则与例句。
+
+保留 `#observe`、`#demo`、`#routes` 和 `#notes`，新增 `#builder`、`#practice`、`#reading`。运行 `.venv/bin/python manage.py test grammar.test_go grammar.test_go_builder grammar.test_go_practice` 和[浏览器回归](../docs/local-development.md#回归检查)。
+
+## 英文时空指南
+
+`/english-prepositions/` 由 Django 直接加载，不需要生成数据。编辑时先更新相应的结构校验。
+
+- [课程](english-prepositions.json)由 `grammar/prepositions.py` 校验。观察依次是纸箱里、箱盖上、桌面和门口，四句共用相应的指令、位置和线索。地点与时间卡、易混对照的例句按 `before`、`word`、`after` 高亮，整句仅含一个目标介词。时间短语和不加介词的变式保留相同的时间名词。苏苏行程由五道题生成分句和复述提示。
+- [实景清单](english-prepositions-photos.json)按 ID 复用 [12 张本地照片](../static/english_prepositions/photos/)。保留作者、原始来源页、许可名称及链接、中文替代文本和观察说明。易混对照所用的八张照片还带 `focus`，其中 x、y、w、h 分别是居中显示的 3∶2 图中标注框左上角及宽高的百分数，换图时复核落点。标注由网页叠加。
+- [探索](english-prepositions-labs.json)由 `grammar/preposition_labs.py` 校验。博物馆和交通工具引用清单 ID。日历联动月份、日期、星期和时刻，赶车分别比较计划发车、实际发车、到达车门的时间，假定到达时间须早于关门时间。
+- [练习](english-prepositions-quiz.json)由 `grammar/preposition_quiz.py` 校验。每题保留稳定 ID、答案、选错时各自的提示、本题对照例句和回看目标。看图、填空和改错用一个独立的 `___`，不填用 `none`，改错还要指定错词。听音题的答案和干扰项均为照片 ID。原题重试保留首答，错题另开一轮，返回时恢复原题。
+
+旧锚点 `#observe`、`#place`、`#time`、`#pairs`、`#pair-<ID>`、`#quiz`、`#notes` 继续可用。另有 `#no-prep`、`#lab-map`、`#lab-transport`、`#lab-calendar`、`#lab-train`、`#journey` 和 `#credit-<ID>`。修改后运行 `.venv/bin/python manage.py test grammar.test_prepositions grammar.test_preposition_labs grammar.test_preposition_quiz` 和[浏览器回归](../docs/local-development.md#回归检查)。

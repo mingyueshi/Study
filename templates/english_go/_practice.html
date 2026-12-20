@@ -1,0 +1,86 @@
+{% load static %}
+<section class="go-section go-practice" id="practice" aria-labelledby="practice-title">
+  <h2 id="practice-title">出门小挑战</h2>
+  <p class="go-note">{{ practice.intro }}</p>
+  <div class="gp-board" data-go-practice hidden>
+    <div class="gp-kinds" role="group" aria-label="选择练习">
+      {% for group in practice.groups %}
+      <button type="button" data-go-kind="{{ group.kind }}">{{ group.label }}<small></small></button>
+      {% endfor %}
+    </div>
+    <div class="gp-status">
+      <span data-go-score></span>
+      <span data-go-stats></span>
+      <progress aria-label="本轮完成进度" max="{{ practice.questions|length }}" value="0"></progress>
+    </div>
+    {% for group in practice.groups %}{% for q in group.questions %}
+    <article data-go-unit data-go-question="{{ q.id }}" data-kind="{{ q.kind }}" data-answer="{{ q.answer }}" aria-labelledby="gp-{{ q.id }}" hidden>
+      <h3 id="gp-{{ q.id }}" tabindex="-1"><span data-go-number></span>{{ group.label }}</h3>
+      <div class="gp-body">
+        {% if q.image %}
+        <figure{% if q.kind == 'listen' %} data-go-reveal hidden{% endif %}>
+          <img alt="{{ q.image.alt }}" src="{% static q.image.src %}" loading="lazy">
+          <figcaption><a href="#credit-{{ q.photo }}">照片来源</a></figcaption>
+        </figure>
+        {% endif %}
+        <div class="gp-task">
+          <p>{{ q.prompt }}</p>
+          {% if q.kind == 'listen' %}
+          <div class="gp-listen">
+            <button type="button" data-go-say="{{ q.sentence }}" data-go-listen>听英文句子</button>
+            <details data-go-transcript><summary>看原文</summary><p lang="en">{{ q.sentence }}</p></details>
+          </div>
+          {% else %}
+          <p lang="en" class="gp-en">{{ q.before }}<span data-go-gap>{% if q.kind == 'fix' %}<span class="gp-error">{{ q.wrong }}</span>{% else %}<span lang="zh" class="gp-hidden">空位</span><span aria-hidden="true">___</span>{% endif %}</span><strong data-go-reveal hidden>{{ q.phrase }}</strong>{{ q.after }}</p>
+          {% endif %}
+          <div class="gp-options" role="group" aria-label="{% if q.kind == 'listen' %}哪种意思符合原句{% elif q.kind == 'fix' %}用哪个搭配替换画线部分{% else %}选择合适的搭配{% endif %}">
+            {% for option in q.choices %}
+            <button type="button" data-go-choice="{{ option.value }}" data-hint="{{ option.hint }}"{% if q.kind != 'listen' %} lang="en"{% endif %}>{{ option.value }}</button>
+            {% endfor %}
+          </div>
+          <p class="gp-feedback" data-go-feedback role="status"></p>
+          <div class="gp-answer" data-go-reveal hidden>
+            {% if q.kind == 'listen' %}<p class="gp-en" lang="en">{{ q.before }}<strong>{{ q.phrase }}</strong>{{ q.after }}</p>{% endif %}
+            <p>{{ q.why }}</p>
+            <div class="gp-tools">
+              <button type="button" data-go-say="{{ q.sentence }}">听完整句</button>
+              <button type="button" data-go-retry>再练一次</button>
+            </div>
+          </div>
+          <p class="go-audio-status" data-go-audio role="status"></p>
+          <details class="gp-review">
+            <summary>回看这条路</summary>
+            <p><strong lang="en">{{ q.review.pattern }}</strong></p>
+            <p>{{ q.review.rule }}</p>
+            <a class="go-more" href="?route={{ q.route }}#routes" data-go-review="{{ q.route }}">看更多例句 ↑</a>
+          </details>
+        </div>
+      </div>
+    </article>
+    {% endfor %}{% endfor %}
+    <p data-go-complete role="status"></p>
+    <div class="gp-controls">
+      <button type="button" data-go-prev>上一题</button>
+      <button type="button" data-go-next>下一题</button>
+      <button type="button" data-go-missed hidden>只练错题</button>
+      <button type="button" data-go-all hidden>回到全部</button>
+      <button type="button" data-go-reset>重新做一遍</button>
+    </div>
+  </div>
+  <noscript>
+    <p>可以先想好说法，再展开答案核对。</p>
+    <ol>
+      {% for q in practice.questions %}
+      <li>{{ q.prompt }}
+        <p lang="en">{% if q.kind == 'listen' %}{{ q.sentence }}{% elif q.kind == 'fix' %}{{ q.before }}<span class="gp-error">{{ q.wrong }}</span>{{ q.after }}{% else %}{{ q.en }}{% endif %}</p>
+        {% if q.image and q.kind == 'look' %}<img src="{% static q.image.src %}" alt="{{ q.image.alt }}" loading="lazy">{% endif %}
+        <details>
+          <summary>核对答案</summary>
+          <p lang="en">{{ q.sentence }}</p>
+          <p>{% if q.meaning %}{{ q.meaning }}。{% endif %}{{ q.why }}</p>
+        </details>
+      </li>
+      {% endfor %}
+    </ol>
+  </noscript>
+</section>

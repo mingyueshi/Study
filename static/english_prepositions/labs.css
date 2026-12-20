@@ -1,0 +1,140 @@
+/* 布局随实际阅读栏宽度变化，包含收起侧栏和竖屏。 */
+.prep-labs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: .8rem;
+  margin-top: 1.15rem;
+}
+.prep-lab {
+  min-width: 0;
+  padding: clamp(.7rem, 1.4vw, 1rem);
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  background: var(--white);
+  scroll-margin-block-start: 1rem;
+  container-type: inline-size;
+}
+.prep-lab h3, .prep-lab h4 { margin: 0 0 .3rem; }
+.prep-lab .prep-lab-prompt { margin: 0 0 .75rem; line-height: 1.6; }
+.prep-lab .prep-lab-note { margin: .5rem 0 0; color: var(--muted); font-size: .93em; line-height: 1.65; }
+.prep-lab-note a { color: var(--green-dark); text-decoration: underline; text-underline-offset: .18em; white-space: nowrap; }
+.prep-lab-lines { display: grid; gap: .42rem; margin-top: .6rem; }
+.prep-lab .prep-sentence { padding: .38rem .55rem; }
+.prep-lab .prep-sentence > [lang="en"] { font-size: 1.08em; }
+.prep-lab .prep-by, .prep-lab .prep-late, .prep-lab .prep-early, .prep-lab .prep-missed {
+  --prep-color: var(--green-dark);
+  --prep-tint-line: var(--green);
+}
+
+.prep-lab-choices {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(max-content, 1fr);
+  gap: .3rem;
+  margin-bottom: .65rem;
+}
+.prep-lab-choices button {
+  min-height: 44px;
+  padding: .2rem .35rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: .93em;
+  font-weight: 650;
+}
+.prep-lab-choices button:hover { border-color: var(--green); }
+.prep-lab-choices button[aria-pressed="true"] {
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+  background: var(--soft);
+  color: var(--green-dark);
+}
+.prep-lab :is(button, input, select):focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.prep-lab-picture {
+  display: flex;
+  justify-content: center;
+  gap: .5rem;
+  height: clamp(8rem, 54cqi, 14rem);
+  margin-inline: auto;
+  border-radius: .55rem;
+  background: var(--paper);
+}
+.prep-lab-picture img, .prep-lab-picture svg { min-width: 0; object-fit: contain; border-radius: .45rem; }
+.prep-lab-picture svg { max-width: 48%; }
+.prep-lab [data-lab-view] + [data-lab-view] h4 { margin-top: .85rem; }
+
+/* 日历自动对齐月、日、星期与约见时刻。 */
+.prep-lab-diary, .prep-lab-ticket { border: 1px solid var(--line); border-radius: .65rem; font-variant-numeric: tabular-nums; }
+.prep-lab-date, .prep-lab-schedule {
+  padding: .3rem .7rem;
+  border-radius: .6rem .6rem 0 0;
+  background: var(--soft);
+  color: var(--green-dark);
+  font-weight: 650;
+}
+.prep-lab-row {
+  display: grid;
+  grid-template-columns: auto 7.2rem minmax(0, 1fr);
+  gap: .45rem;
+  align-items: center;
+  padding: .3rem .45rem;
+  border-top: 1px solid var(--line);
+}
+.prep-lab-row label { font-size: .92em; }
+#lab-calendar select[hidden] { display: none; }
+.prep-lab-row .prep-sentence { border-color: transparent; background: var(--paper); }
+.prep-lab .prep-lab-meet { margin-top: .55rem; font-weight: 650; }
+.prep-lab .prep-lab-meet .prep-zh { font-weight: 400; }
+
+/* 两条刻度一致的时间轴，共用中间的计划发车标记。 */
+.prep-lab-schedule { display: flex; gap: .6em; align-items: baseline; flex-wrap: wrap; }
+.prep-lab-schedule b { font-size: 1.25em; line-height: 1.35; }
+.prep-lab [data-lab-sliders] { padding: .5rem; --caption: 4.5em; --clock: 3.1em; }
+.prep-lab-ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-inline: var(--caption) var(--clock);
+  color: var(--muted);
+}
+.prep-lab-ticks span { font-size: .82em; }
+.prep-lab-slider {
+  display: grid;
+  grid-template-columns: var(--caption) minmax(0, 1fr) var(--clock);
+  align-items: center;
+  min-height: 44px;
+}
+.prep-lab-slider label { font-size: .9em; }
+.prep-lab-slider b { text-align: end; }
+.prep-lab-slider input {
+  min-width: 0;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--green);
+}
+.prep-lab-slider input[data-lab-field="departure"] { accent-color: var(--prep-on); }
+@container (max-width: 24rem) {
+  #lab-transport .prep-lab-choices { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container (min-width: calc(8.5rem + 6.4em)) and (max-width: calc(9rem + 9.4em)) {
+  .prep-lab-row { grid-template-columns: 7.2rem minmax(0, 1fr); gap: .2rem; padding-inline: .25rem; }
+  .prep-lab-row label { display: none; }
+}
+@container (max-width: calc(8.5rem + 6.4em)) {
+  .prep-lab-row { grid-template-columns: auto minmax(0, 1fr); gap: .3rem; }
+  .prep-lab-row label { display: block; }
+  .prep-lab-row .prep-sentence { grid-column: 1 / -1; }
+}
+@container (max-width: 18rem) {
+  .prep-lab-slider { grid-template-columns: minmax(0, 1fr) auto; }
+  .prep-lab-ticks { margin-inline: 0; }
+  .prep-lab-slider input { grid-row: 2; grid-column: 1 / -1; }
+}
+@media print {
+  .prep-lab-choices, .prep-lab [data-lab-sliders] { display: none; }
+  .prep .prep-lab [data-lab-view], .prep .prep-lab [data-lab-result], .prep .prep-lab [data-lab-static] { display: block !important; }
+  .prep-lab [data-lab-view], .prep-lab-diary, .prep-lab-ticket { break-inside: avoid; }
+  .prep-lab select { display: none; }
+}

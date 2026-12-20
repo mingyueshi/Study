@@ -10,9 +10,13 @@ from django.shortcuts import render
 from django.urls import NoReverseMatch, reverse
 from django.views.decorators.http import require_safe
 
+from .preposition_labs import prepare_labs
+from .preposition_quiz import prepare_quiz
+
 DATA_PATH = Path(__file__).resolve().parents[1] / 'content_sources' / 'english-prepositions.json'
 PREPS = ('in', 'on', 'at')
-SPOT_IDS = ('box', 'table', 'door')
+SPOTS = {'box': 'in', 'lid': 'on', 'table': 'on', 'door': 'at'}
+PHOTO_PATH = DATA_PATH.with_name('english-prepositions-photos.json')
 ZOOM_IDS = ('year', 'month', 'day', 'clock')
 ZOOM_PREPS = ('in', 'in', 'on', 'at')
 PART_IDS = ('morning', 'noon', 'afternoon', 'evening', 'night')
@@ -54,7 +58,7 @@ def _claim_id(item_id, used):
 
 def _preps(text):
     """句子里出现的 in、on、at，按整词计：morning 里的 in 不算。"""
-    return [prep for prep in PREPS if re.search(rf'\b{prep}\b', text, re.IGNORECASE)]
+    return re.findall(r'\b(?:in|on|at)\b', text.lower())
 
 
 def _sentence(item, location):
@@ -132,8 +136,8 @@ def _shift(items):
     return rows
 
 
-def _pair(item, used):
-    _require(_fields(item, 'id', 'title', 'tip'), '对照缺 ID、标题或分辨方法')
+def _pair(item, used, photos):
+    _require(_fields(item, 'id', 'title', 'label', 'tip'), '对照缺 ID、标签、标题或分辨方法')
     location = f'对照「{item["id"]}」'
     _claim_id(item['id'], used)
     sides = [{**_phrase(item.get(key), location), 'sentence': _sentence(item[key].get('sentence'), location)}
@@ -141,31 +145,82 @@ def _pair(item, used):
     _require(sides[0]['prep'] != sides[1]['prep'], f'{location}两边要用不同的介词')
     _require(all(side['sentence']['word'] == side['prep'] for side in sides),
              f'{location}的例句应和短语用同一个介词')
+    for side in sides:
+        if 'photo' in side:
+            name = side['photo']
+            _require(_text(name) and name in photos, f'{location}引用的照片不存在')
+            _require('focus' in photos[name], f'{location}缺局部标注')
+            side['photo'] = photos[name]
+    _require(('photo' in sides[0]) == ('photo' in sides[1]), f'{location}的实景需要成对')
     return {**item, 'sides': sides}
 
 
-def _groups(items):
+def _groups(items, photos):
     used, prepared = set(), []
     for group in _list(items, '易混对照'):
         _require(_fields(group, 'title'), '对照分组缺名称')
-        prepared.append({**group, 'items': [_pair(item, used)
-                                            for item in _list(group.get('items'), '对照分组')]})
+        prepared.append({**group, 'items': [_pair(item, used, photos)
+                                           for item in _list(group.get('items'), '对照分组')]})
     return prepared
 
 
-def _question(item, index):
-    location = f'选一选第 {index} 题'
-    options = item.get('options') if isinstance(item, dict) else None
-    _require(_fields(item, 'en', 'clue', 'why') and isinstance(options, list)
-             and all(isinstance(option, str) for option in options) and sorted(options) == sorted(PREPS),
-             f'{location}缺题干、提示或解析，或选项不是 in、on、at 各一个')
-    _require(item['en'].count('___') == 1, f'{location}应只有一个空')
-    before, after = item['en'].split('___')
-    sentence = before + item.get('answer') + after
-    _require(item.get('answer') in PREPS and sentence.isascii()
-             and _preps(sentence) == [item['answer']] and re.search(r'[\u4e00-\u9fff]', item['clue']),
-             f'{location}填上答案后，整句应只出现这一个介词，提示应为中文')
-    return {**item, 'sentence': sentence, 'blank': (before, after)}
+def _photos(manifest):
+    _require(isinstance(manifest, dict) and manifest, '缺实景清单')
+    folder = Path('english_prepositions/photos')
+    photos = {}
+    for key, item in manifest.items():
+        _require(_fields(item, 'file', 'alt', 'caption', 'author', 'url', 'license', 'license_url')
+                 and all(item[field].startswith('https://') for field in ('url', 'license_url')),
+                 f'实景 {key} 缺少说明、来源或许可')
+        _require(re.fullmatch(r'[a-zA-Z0-9_-]+\.(?:jpg|jpeg|webp|png)', item['file']),
+                 f'实景 {key} 文件名无效')
+        if 'focus' in item:
+            focus = item['focus']
+            _require(_fields(focus, 'label')
+                     and all(type(focus.get(k)) is int and 0 < focus[k] < 100 for k in ('x', 'y', 'w', 'h'))
+                     and focus['x'] + focus['w'] <= 100 and focus['y'] + focus['h'] <= 100,
+                     f'实景 {key} 的标注应在画面内')
+        src = folder / item['file']
+        _require((DATA_PATH.parents[1] / 'static' / src).is_file(), f'实景 {key} 文件不存在')
+        photos[key] = {**item, 'src': src.as_posix(), 'id': key}
+    return photos
+
+
+def _no_prep(block):
+    _require(_fields(block, 'title', 'rule'), '不加介词的对照缺标题或说明')
+    rows = []
+    for row in _list(block.get('rows'), '不加介词的对照', 5):
+        plain = _phrase(row.get('plain'), '时间短语')
+        changed = row.get('changed')
+        _require(_fields(changed, 'en', 'zh') and changed['en'].isascii()
+                 and not _preps(changed['en'])
+                 and re.match(r'^(this|next|last|every) ', changed['en'])
+                 and changed['en'].split()[-1] == plain['en'].split()[-1],
+                 '时间词前不加介词，前后要保留同一个时段或日期')
+        rows.append({'plain': plain, 'changed': changed})
+    examples = _list(block.get('examples'), '见面时间', 2)
+    _require(all(_fields(item, 'en', 'zh') and item['en'].isascii() for item in examples),
+             '见面时间缺英文例句或中文释义')
+    return {**block, 'rows': rows}
+
+
+def _journey(block, photos):
+    _require(_fields(block, 'title', 'intro', 'retell'), '苏苏的路线缺少说明')
+    steps = _list(block.get('steps'), '苏苏的路线')
+    _ids(steps, ('morning', 'every', 'turn', 'inside', 'ride'), '苏苏的路线有缺漏或次序不对')
+    prepared = []
+    for step, answer in zip(steps, ('in', '', 'at', 'in', 'on')):
+        _require(_fields(step, 'label', 'en', 'zh', 'hint', 'why')
+                 and step['en'].isascii() and step['en'].count('___') == 1
+                 and not _preps(step['en']) and step.get('answer') == answer,
+                 f'苏苏的路线第 {len(prepared) + 1} 步题干或答案不对')
+        photo = step.get('photo')
+        _require(photo is None or (_text(photo) and photo in photos), '苏苏的路线缺少照片')
+        before, after = step['en'].split('___')
+        sentence = ' '.join((before + answer + after).split())
+        prepared.append({**step, 'before': before, 'after': after, 'sentence': sentence,
+                         'photo': photos.get(photo)})
+    return {**block, 'steps': prepared}
 
 
 def _link(item, location):
@@ -191,13 +246,16 @@ def prepare_topic(data):
     _require(isinstance(sources, dict) and sources and all(
         _fields(source, 'label', 'url') and source['url'].startswith('https://') for source in sources.values()
     ), '来源资料或链接无效')
+    photos = _photos(json.loads(PHOTO_PATH.read_text(encoding='utf-8')))
     observe = data.get('observe')
     _require(_fields(observe, 'title', 'prompt', 'takeaway'), '观察缺标题、提示或结论')
-    examples = _sentences(observe.get('examples'), '观察', len(SPOT_IDS))
-    _require([example.get('spot') for example in examples] == list(SPOT_IDS)
-             and [example['word'] for example in examples] == list(PREPS)
-             and all(_text(example.get('gist')) for example in examples),
-             '观察的三句应依次落在盒子、桌子、门口，各用 in、on、at')
+    examples = _sentences(observe.get('examples'), '观察', len(SPOTS))
+    _require([example.get('spot') for example in examples] == list(SPOTS)
+             and [example['word'] for example in examples] == list(SPOTS.values())
+             and all(_fields(example, 'gist', 'target', 'hint', 'instruction')
+                     and example['instruction'].isascii() and _preps(example['instruction']) == [example['word']]
+                     for example in examples),
+             '观察应依次为箱子里、箱盖上、桌面和门口，并有对应的指令')
     place = data.get('place')
     _require(_fields(place, 'title', 'intro'), '地点一节缺标题或说明')
     time = data.get('time')
@@ -208,26 +266,26 @@ def prepare_topic(data):
              '点明哪一天的对照缺两个列名')
     pairs = data.get('pairs')
     _require(_fields(pairs, 'title', 'intro'), '对照一节缺标题或说明')
-    quiz = data.get('quiz')
-    _require(_fields(quiz, 'title', 'intro'), '选一选缺标题或说明')
-    questions = [_question(item, index)
-                 for index, item in enumerate(_list(quiz.get('questions'), '选一选', 4), 1)]
-    _require({question['answer'] for question in questions} == set(PREPS), '选一选的答案应覆盖 in、on、at')
+    groups = _groups(pairs.get('groups'), photos)
+    targets = {'place', 'time', 'observe', 'no-prep', 'lab-train', 'lab-transport', 'lab-calendar', 'lab-map'}
+    targets.update('pair-' + item['id'] for group in groups for item in group['items'])
     notes, used = [], set()
     for note in _list(data.get('notes'), '提醒', 2):
         _require(_fields(note, 'id', 'title', 'text'), '提醒缺 ID、标题或正文')
         _claim_id(note['id'], used)
         notes.append({**note, 'link': _link(note['link'], f'提醒「{note["id"]}」') if 'link' in note else None})
     return {
-        'sources': list(sources.values()),
+        'sources': list(sources.values()), 'photos': photos,
+        'journey': _journey(data.get('journey'), photos),
         'observe': {**observe, 'examples': examples},
         'place': {**place, 'cards': _cards(place.get('cards'), '地点')},
-        'time': {**time, 'shift_columns': columns,
+        'time': {**time, 'shift_columns': columns, 'no_prep': _no_prep(time.get('no_prep')),
                  'rhyme': {**time['rhyme'], 'link': _link(time['rhyme']['link'], '时间口诀')},
                  'zoom': _zoom(time.get('zoom')), 'parts': _parts(time.get('parts')),
                  'shift': _shift(time.get('shift')), 'cards': _cards(time.get('cards'), '时间')},
-        'pairs': {**pairs, 'groups': _groups(pairs.get('groups'))},
-        'quiz': {**quiz, 'questions': questions},
+        'pairs': {**pairs, 'groups': groups},
+        'quiz': prepare_quiz(photos, targets),
+        'labs': prepare_labs(photos),
         'notes': notes,
         'links': [_link(link, '相关学习') for link in _list(data.get('links'), '相关学习')],
     }

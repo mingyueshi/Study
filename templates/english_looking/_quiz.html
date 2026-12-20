@@ -1,0 +1,86 @@
+{% load static %}
+<section class="lk-section" id="quiz" aria-labelledby="quiz-title" data-lk-quiz>
+  <h2 id="quiz-title">{{ quiz.title }}</h2>
+  <p class="lk-intro">{{ quiz.intro }}</p>
+  <div class="lkq-board" hidden>
+    <div class="lkq-kinds" role="group" aria-label="选择题型">
+      {% for group in quiz.groups %}
+      <button type="button" data-lk-kind="{{ group.kind }}">{{ group.label }} <small></small></button>
+      {% endfor %}
+    </div>
+    <div class="lkq-meter">
+      <span data-lk-progress></span>
+      <span data-lk-stats></span>
+      <progress max="{{ quiz.questions|length }}" value="0" aria-label="本轮完成进度"></progress>
+    </div>
+    {% for group in quiz.groups %}{% for q in group.questions %}
+    <article class="lk-question lk-{{ q.verb }}" aria-labelledby="lkq-{{ q.id }}" data-lk-question="{{ q.id }}" data-kind="{{ q.kind }}" data-answer="{{ q.answer }}" data-lk-unit hidden>
+      <h3 id="lkq-{{ q.id }}" tabindex="-1"><span data-lk-number></span>{{ group.label }}</h3>
+      <div class="lkq-layout">
+        {% if q.image %}
+        <figure{% if q.kind == 'listen' %} data-lk-reveal hidden{% endif %}>
+          <img loading="lazy" src="{% static q.image.src %}" alt="{{ q.image.alt }}">
+          <figcaption><a href="#credit-{{ q.photo }}">照片来源</a></figcaption>
+        </figure>
+        {% endif %}
+        <div class="lkq-task">
+          {% if q.kind == 'listen' %}
+          <div class="lkq-audio">
+            <button type="button" data-lk-listen data-lk-say="{{ q.sentence }}">听英文句子</button>
+            <details data-lk-transcript><summary>看原文</summary><p lang="en">{{ q.sentence }}</p></details>
+          </div>
+          {% else %}
+          <p class="lkq-sentence" lang="en">{{ q.blank.0 }}<span data-lk-blank><span class="lk-vh" lang="zh">空位</span><span aria-hidden="true">___</span></span><strong data-lk-reveal hidden>{{ q.answer }}</strong>{{ q.blank.1 }}</p>
+          {% endif %}
+          <p>{{ q.clue }}</p>
+          <div class="lkq-options" role="group" aria-label="{% if q.kind == 'listen' %}选择听到的意思{% else %}选择合适的词{% endif %}">
+            {% for choice in q.choices %}
+            <button type="button" data-lk-option="{{ choice.word }}" data-hint="{{ choice.hint }}"{% if q.kind != 'listen' %} lang="en"{% endif %}>{{ choice.label }}</button>
+            {% endfor %}
+          </div>
+          <p class="lkq-feedback" data-lk-feedback role="status"></p>
+          <div class="lkq-answer" data-lk-answer data-lk-reveal hidden>
+            {% if q.kind == 'listen' %}
+            <p class="lkq-sentence" lang="en">{{ q.blank.0 }}<strong>{{ q.answer }}</strong>{{ q.blank.1 }}</p>
+            {% endif %}
+            <p>{{ q.why }}</p>
+            <div class="lkq-actions">
+              <button type="button" data-lk-say="{{ q.sentence }}">听完整句</button>
+              <button type="button" data-lk-retry>再练一次</button>
+            </div>
+          </div>
+          <p class="lk-audio-status" data-lk-audio role="status"></p>
+          <a href="#{{ q.target }}" data-lk-review>回看相关讲解 ↑</a>
+        </div>
+      </div>
+    </article>
+    {% endfor %}{% endfor %}
+    <p data-lk-complete role="status"></p>
+    <div class="lkq-tools">
+      <button type="button" data-lk-prev>上一题</button>
+      <button type="button" data-lk-next>下一题</button>
+      <button type="button" data-lk-missed hidden>只练错题</button>
+      <button type="button" data-lk-all hidden>回到全部</button>
+      <button type="button" data-lk-reset>重新做一遍</button>
+    </div>
+  </div>
+  <noscript>
+    <p>先读题，再展开答案。听辨题可以直接读英文，试着说出它的意思。</p>
+    <ol>
+      {% for q in quiz.questions %}
+      <li>
+        {% if q.kind == 'photo' %}<img loading="lazy" src="{% static q.image.src %}" alt="{{ q.image.alt }}">{% endif %}
+        <p lang="en">{% if q.kind == 'listen' %}{{ q.sentence }}{% else %}{{ q.en }}{% endif %}</p>
+        <p>{{ q.clue }}</p>
+        <p>{% for choice in q.choices %}{{ choice.label }}{% if not forloop.last %} / {% endif %}{% endfor %}</p>
+        <details>
+          <summary>核对答案</summary>
+          <p><strong lang="en">{{ q.sentence }}</strong></p>
+          {% if q.kind == 'listen' %}<p>{{ q.answer_label }}</p>{% endif %}
+          <p>{{ q.why }}</p>
+        </details>
+      </li>
+      {% endfor %}
+    </ol>
+  </noscript>
+</section>

@@ -1,8 +1,15 @@
-<article class="neg-card neg-{{ card.id }}" aria-labelledby="{{ prefix }}-{{ card.id }}">
+<article class="neg-card neg-{{ card.id }}" data-neg-unit aria-labelledby="{{ prefix }}-{{ card.id }}">
   <h3 id="{{ prefix }}-{{ card.id }}"><b lang="en">{{ card.word }}</b><span>{{ card.label }}</span></h3>
+  {% include 'english_negation/_photo.html' with photo=card.photo %}
   <p class="neg-rule">{{ card.rule }}</p>
-  <ul class="neg-examples">
-    {% for example in card.examples %}<li>{% include 'english_negation/_sentence.html' with example=example %}{% endfor %}
-  </ul>
-  <p class="neg-wrong"><b>常见错误</b><span class="neg-bad"><span aria-hidden="true">✗</span> <span lang="en">{{ card.wrong.bad }}</span></span><span class="neg-good"><span aria-hidden="true">✓</span> <span lang="en">{{ card.wrong.good }}</span></span></p>
+  {% include 'english_negation/_sentence.html' with example=card.examples.0 %}
+  <details class="neg-card-extra">
+    <summary>更多例句与纠错</summary>
+    <ul class="neg-examples">
+      {% for example in card.examples|slice:'1:' %}<li>{% include 'english_negation/_sentence.html' with example=example %}</li>{% endfor %}
+    </ul>
+    <p class="neg-wrong"><b>常见错误</b><span class="neg-bad"><span aria-hidden="true">✗</span> <span lang="en">{{ card.wrong.bad }}</span></span><span class="neg-good"><span aria-hidden="true">✓</span> <span lang="en">{{ card.wrong.good }}</span></span></p>
+    <a class="neg-credit" href="#credit-{{ card.photo.id }}">照片来源</a>
+  </details>
+  <p class="neg-audio-status" data-neg-audio role="status"></p>
 </article>

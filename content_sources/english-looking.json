@@ -5,94 +5,141 @@
     "watch": {"label": "牛津高阶词典 · watch（动词）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/watch_1"},
     "read": {"label": "牛津高阶词典 · read（动词）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/read_1"},
     "visit": {"label": "牛津高阶词典 · visit（动词）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/visit_1"},
-    "stare": {"label": "牛津高阶词典 · stare（动词）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/stare_1"}
+    "stare": {"label": "牛津高阶词典 · stare（动词）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/stare_1"},
+    "contrast": {"label": "剑桥英语语法 · look at、see 和 watch 的区别", "url": "https://dictionary.cambridge.org/grammar/british-grammar/look-see-or-watch"},
+    "doctor": {"label": "剑桥词典 · see a doctor", "url": "https://dictionary.cambridge.org/dictionary/english/see-a-doctor"}
+  },
+  "find": {
+    "title": "你看见它了吗？",
+    "intro": "先听第一句，再到照片里点一点，找出藏着的小动物。",
+    "missed": {"before": "I can't ", "word": "see", "after": " it yet.", "zh": "我还没看见它。"},
+    "scenes": [
+      {
+        "photo": "bird",
+        "label": "小鸟",
+        "hint": "沿着树枝往上找，有一条细长的尾巴垂下来。",
+        "look": {"before": "", "word": "Look at", "after": " the branch.", "zh": "看看那根树枝。"},
+        "see": {"before": "I can ", "word": "see", "after": " a green bird.", "zh": "我看见一只绿色的小鸟。"},
+        "watch": {"before": "", "word": "Watch", "after": " the bird. Will it fly away?", "zh": "留意那只鸟。它会飞走吗？"}
+      },
+      {
+        "photo": "butterfly",
+        "label": "蝴蝶",
+        "hint": "找找浅紫色的花，哪一朵上面有橙色的翅膀？",
+        "look": {"before": "", "word": "Look at", "after": " the flowers.", "zh": "看看那些花。"},
+        "see": {"before": "I can ", "word": "see", "after": " a butterfly.", "zh": "我看见一只蝴蝶。"},
+        "watch": {"before": "", "word": "Watch", "after": " the butterfly. Will it land on another flower?", "zh": "留意那只蝴蝶。它会落到另一朵花上吗？"}
+      },
+      {
+        "photo": "frog",
+        "label": "青蛙",
+        "hint": "在棕色落叶之间，找找折起的后腿和一只亮晶晶的黑眼睛。",
+        "look": {"before": "", "word": "Look at", "after": " the leaves.", "zh": "看看这些落叶。"},
+        "see": {"before": "I can ", "word": "see", "after": " a frog.", "zh": "我看见一只青蛙。"},
+        "watch": {"before": "", "word": "Watch", "after": " the frog. Will it jump?", "zh": "留意那只青蛙。它会跳起来吗？"}
+      }
+    ]
   },
   "observe": {
-    "title": "先看四句话",
-    "prompt": "树上停着一只鸟，小女孩和猫都在看它。点一句话，看谁在看、目光落在哪里，再听听怎么读。",
-    "takeaway": "朝它看用 look at，看见了用 see，看上一阵子用 watch，眼睛一动不动地看很久用 stare at。",
+    "title": "同一只鸟，四种看法",
+    "prompt": "点一句英文，看看小女孩和猫的目光有什么不同。",
+    "takeaway": "look at 指出往哪儿看，see 说看见了什么。watch 是接着观察，stare at 则是目不转睛地盯着。",
     "examples": [
       {"view": "look", "caption": "小女孩把目光转向树上的鸟。", "before": "", "word": "Look at", "after": " the bird!", "zh": "看那只鸟！", "gist": "朝它看"},
       {"view": "see", "caption": "小女孩看见了树上的鸟。", "before": "The girl can ", "word": "see", "after": " the bird.", "zh": "小女孩能看见那只鸟。", "gist": "看见了"},
-      {"view": "watch", "caption": "猫看着树上的鸟，看了一阵子。", "before": "The cat is ", "word": "watching", "after": " the bird.", "zh": "猫看着那只鸟，看了一阵子。", "gist": "看了一阵子"},
-      {"view": "stare", "caption": "猫瞪大眼睛，一动不动地盯着树上的鸟。", "before": "The cat is ", "word": "staring at", "after": " the bird.", "zh": "猫一动不动地盯着那只鸟。", "gist": "一动不动地盯着"}
+      {"view": "watch", "caption": "猫一直在留意小鸟的动静。", "before": "The cat is ", "word": "watching", "after": " the bird.", "zh": "猫正看着那只鸟，留意它的动静。", "gist": "留意动静"},
+      {"view": "stare", "caption": "猫瞪大眼睛，一动不动地盯着树上的鸟。", "before": "The cat is ", "word": "staring at", "after": " the bird.", "zh": "猫一动不动地盯着那只鸟。", "gist": "盯着看"}
     ]
   },
   "verbs": {
-    "title": "三个词各管什么",
-    "intro": "都是把眼睛用起来，但说的重点不同：一个是动作，一个是结果，一个是一阵子。",
+    "title": "看向哪里，看见什么，接着看什么？",
+    "intro": "每组先看图听第一句。哪一句在提醒你把目光转过去？",
     "cards": [
       {
-        "verb": "look", "label": "朝……看",
-        "rule": "把眼睛转过去，说的是看的动作。后面要跟 at 才能接看的东西；单独说 Look! 是提醒别人看。",
+        "verb": "look",
+        "label": "朝……看",
+        "rule": "想让同学把目光移到黑板上，用 look at。只想提醒一声，单说 Look! 就可以。",
         "examples": [
           {"before": "", "word": "Look at", "after": " the blackboard.", "zh": "看黑板。"},
           {"before": "She is ", "word": "looking at", "after": " the picture.", "zh": "她在看那幅画。"},
-          {"before": "", "word": "Look", "after": "! A kite is in the sky.", "zh": "看！天上有一只风筝。"}
+          {"before": "", "word": "Look", "after": "! A kite is in the sky.", "zh": "看！天上有一只风筝。"},
+          {"before": "You ", "word": "look", "after": " happy today.", "zh": "你今天看起来很开心。"}
         ],
-        "wrong": {"bad": "look the picture", "good": "look at the picture"}
+        "wrong": {"bad": "look the picture", "good": "look at the picture"},
+        "photo": "blackboard"
       },
       {
-        "verb": "see", "label": "看见",
-        "rule": "东西进了眼睛，说的是看的结果：看见了。看电影、看病也用 see。",
+        "verb": "see",
+        "label": "看见",
+        "rule": "说自己看见了什么，常用 can see。有时没刻意找，也会突然看见一只鸟。",
         "examples": [
           {"before": "I can ", "word": "see", "after": " a bird in the tree.", "zh": "我看见树上有一只鸟。"},
-          {"before": "Let's ", "word": "see", "after": " a film this afternoon.", "zh": "我们今天下午去看电影吧。"},
-          {"before": "You should ", "word": "see", "after": " a doctor.", "zh": "你应该去看医生。"}
+          {"before": "I ", "word": "saw", "after": " a rainbow on my way home.", "zh": "我回家路上看见了一道彩虹。"},
+          {"before": "You should ", "word": "see", "after": " a doctor.", "zh": "你应该去看医生。"},
+          {"before": "", "word": "See", "after": " you soon!", "zh": "回头见！"}
         ],
-        "wrong": {"bad": "I am seeing a bird.（说看见时）", "good": "I can see a bird."}
+        "wrong": {"bad": "I am seeing a bird.（说看见时）", "good": "I can see a bird."},
+        "photo": "bird"
       },
       {
-        "verb": "watch", "label": "看一阵子",
-        "rule": "看上一阵子，留意它在做什么，看的东西常常在动：电视、比赛、小动物。",
+        "verb": "watch",
+        "label": "留心看",
+        "rule": "球传给了谁？接下来谁会射门？留心观察一段过程，就用 watch。",
         "examples": [
+          {"before": "We ", "word": "watched", "after": " a football game on TV.", "zh": "我们在电视上看了一场足球赛。"},
           {"before": "I ", "word": "watch", "after": " TV after dinner.", "zh": "我晚饭后看电视。"},
-          {"before": "We ", "word": "watched", "after": " a football game last Sunday.", "zh": "上个星期天我们看了一场足球赛。"},
-          {"before": "The cat is ", "word": "watching", "after": " the fish.", "zh": "猫盯着鱼看。"}
+          {"before": "The cat is ", "word": "watching", "after": " the fish.", "zh": "猫在留意鱼的动静。"}
         ],
-        "wrong": {"bad": "see TV、look TV", "good": "watch TV"}
+        "wrong": {"bad": "watch at the game", "good": "watch the game"},
+        "photo": "football"
       }
     ]
   },
   "more": {
-    "title": "还有三个「看」",
-    "intro": "中文还说「看书」「看朋友」，英文换了别的词；眼睛一动不动地看很久，另有一个 stare。",
+    "title": "看书、看望、盯着看",
+    "intro": "中文里都有个“看”，说英语时先弄清楚人在做什么。",
     "cards": [
       {
-        "verb": "read", "label": "看书、看报",
-        "rule": "看书、看报、看杂志，其实是读里面的字，用 read。",
+        "verb": "read",
+        "label": "阅读",
+        "rule": "读懂书里的文字、报纸上的新闻或地图上的符号，用 read。",
         "examples": [
           {"before": "I ", "word": "read", "after": " books before bed.", "zh": "我睡前看书。"},
           {"before": "Dad is ", "word": "reading", "after": " a newspaper.", "zh": "爸爸在看报。"},
           {"before": "She ", "word": "reads", "after": " a story to her little brother.", "zh": "她读故事给弟弟听。"}
         ],
-        "wrong": {"bad": "look a book、see a book", "good": "read a book"}
+        "wrong": {"bad": "read at a book", "good": "read a book"},
+        "photo": "book"
       },
       {
-        "verb": "visit", "label": "看望、参观",
-        "rule": "看望远道的人或亲戚，参观一个地方，用 visit。",
+        "verb": "visit",
+        "label": "看望、参观",
+        "rule": "专程去看望亲友或参观一个地方，用 visit。后面直接接人或地点。",
         "examples": [
-          {"before": "We ", "word": "visit", "after": " our grandparents every Sunday.", "zh": "我们每个星期天都去看望爷爷奶奶。"},
           {"before": "I ", "word": "visited", "after": " the museum last month.", "zh": "上个月我去参观了博物馆。"},
+          {"before": "We ", "word": "visit", "after": " our grandparents every Sunday.", "zh": "我们每个星期天都去看望爷爷奶奶。"},
           {"before": "She ", "word": "visits", "after": " her aunt after school.", "zh": "她放学后去看望姑姑。"}
         ],
-        "wrong": {"bad": "watch my grandparents、look the museum", "good": "visit my grandparents、visit the museum"}
+        "wrong": {"bad": "visit to the museum", "good": "visit the museum"},
+        "photo": "museum"
       },
       {
-        "verb": "stare", "label": "瞪着看",
-        "rule": "眼睛一动不动地对着一个人或东西，看很久，常常是因为吃惊、害怕或者在想事情。后面也要跟 at；一直盯着人看，不太礼貌。",
+        "verb": "stare",
+        "label": "盯着看",
+        "rule": "目光长时间停在一个人或东西上，常说 stare at。一直盯着别人看会让人不自在。",
         "examples": [
-          {"before": "He ", "word": "stared at", "after": " the photo for a long time.", "zh": "他盯着那张照片看了很久。"},
+          {"before": "The cat is ", "word": "staring at", "after": " me.", "zh": "那只猫正盯着我。"},
           {"before": "Why are you ", "word": "staring at", "after": " me?", "zh": "你为什么一直盯着我看？"},
           {"before": "She sat there, ", "word": "staring into", "after": " space.", "zh": "她坐在那里，两眼发直地发呆。"}
         ],
-        "wrong": {"bad": "stare the photo", "good": "stare at the photo"}
+        "wrong": {"bad": "stare the photo", "good": "stare at the photo"},
+        "photo": "cat"
       }
     ]
   },
   "phrases": {
-    "title": "顺口记几个",
-    "intro": "这些常用说法里各有一个「看」的词，点一下听读音。",
+    "title": "换个意思，连起来读",
+    "intro": "按词找搭配。遮住中文，先听英文，试着说出意思。",
     "items": [
       {"verb": "look", "en": "have a look", "zh": "看一看"},
       {"verb": "look", "en": "Look out!", "zh": "小心！"},
@@ -107,64 +154,274 @@
       {"verb": "visit", "en": "visit a friend", "zh": "看朋友"},
       {"verb": "visit", "en": "visit the museum", "zh": "参观博物馆"},
       {"verb": "stare", "en": "stare into space", "zh": "两眼发直地发呆"},
-      {"verb": "stare", "en": "Stop staring at me.", "zh": "别一直盯着我看。"}
+      {"verb": "stare", "en": "Stop staring at me.", "zh": "别一直盯着我看。"},
+      {"verb": "look", "en": "look for my keys", "zh": "找我的钥匙"},
+      {"verb": "see", "en": "see a film", "zh": "看电影"},
+      {"verb": "watch", "en": "watch a film at home", "zh": "在家看电影"},
+      {"verb": "read", "en": "read the sign", "zh": "读标牌上的字"}
     ]
   },
   "pairs": {
-    "title": "容易混的几对",
-    "intro": "中文都是「看」，换一个词，意思就跟着变。看清差在哪里，再选词。",
+    "title": "换个词，意思差在哪儿？",
+    "intro": "点选一个场景，对照两句话。先自己找区别，再展开解释。",
     "items": [
       {
-        "id": "look-see", "title": "look at 还是 see？",
-        "a": {"verb": "look", "en": "look at the picture", "zh": "朝它看，说的是动作", "sentence": {"before": "", "word": "Look at", "after": " the picture.", "zh": "看这幅画。"}},
-        "b": {"verb": "see", "en": "see a bird", "zh": "看见了，说的是结果", "sentence": {"before": "I can ", "word": "see", "after": " a bird in it.", "zh": "我看见里面有一只鸟。"}},
-        "tip": "look at 是把眼睛转过去，先有看的动作；see 是东西进了眼睛，才有看见的结果。先 look，然后才 see。"
+        "id": "look-see",
+        "label": "找小鸟",
+        "title": "朝树上看，就一定看得见鸟吗？",
+        "a": {
+          "verb": "look",
+          "photo": "bird",
+          "en": "look at the tree",
+          "zh": "把目光转向树",
+          "sentence": {"before": "I ", "word": "looked at", "after": " the tree.", "zh": "我朝树那边看了。"}
+        },
+        "b": {
+          "verb": "see",
+          "photo": "bird",
+          "en": "see the bird",
+          "zh": "说能否看见鸟",
+          "sentence": {"before": "I couldn't ", "word": "see", "after": " the bird at first.", "zh": "起初我没看见那只鸟。"}
+        },
+        "tip": "朝树看了，也可能没看见鸟。反过来，鸟突然飞过，没特意找也能看见。"
       },
       {
-        "id": "tv-film", "title": "watch TV 还是 see a film？",
-        "a": {"verb": "watch", "en": "watch TV", "zh": "看电视、看比赛", "sentence": {"before": "We ", "word": "watch", "after": " TV after dinner.", "zh": "我们晚饭后看电视。"}},
-        "b": {"verb": "see", "en": "see a film", "zh": "看电影", "sentence": {"before": "Let's ", "word": "see", "after": " a film this weekend.", "zh": "我们这个周末去看电影吧。"}},
-        "tip": "电视节目、比赛用 watch；看电影常说 see a film，说 watch a film 也可以。"
+        "id": "tv-film",
+        "label": "看电影",
+        "title": "在家看电视，和去影院看电影怎么说？",
+        "a": {
+          "verb": "watch",
+          "photo": "tv",
+          "en": "watch TV",
+          "zh": "看电视",
+          "sentence": {"before": "We ", "word": "watch", "after": " TV after dinner.", "zh": "我们晚饭后看电视。"}
+        },
+        "b": {
+          "verb": "see",
+          "photo": "cinema",
+          "en": "see a film",
+          "zh": "去看电影",
+          "sentence": {"before": "Let's go and ", "word": "see", "after": " a film tonight.", "zh": "我们今晚去看场电影吧。"}
+        },
+        "tip": "在家跟着屏幕看节目，常说 watch TV。约人去影院常说 see a film。在家看一部电影也可以说 watch a film。"
       },
       {
-        "id": "watch-stare", "title": "watch 还是 stare？",
-        "a": {"verb": "watch", "en": "watch a game", "zh": "看比赛：留意它在怎么变", "sentence": {"before": "We ", "word": "watched", "after": " the game all afternoon.", "zh": "我们看了一下午比赛。"}},
-        "b": {"verb": "stare", "en": "stare at a painting", "zh": "盯着画：眼睛不动，看很久", "sentence": {"before": "She ", "word": "stared at", "after": " the old painting for ten minutes.", "zh": "她盯着那幅旧画看了十分钟。"}},
-        "tip": "watch 和 stare 都是看上一阵子。watch 是留意它在做什么，看的东西常在动；stare 是眼睛不动地看很久，常常因为吃惊或者在想事情。"
+        "id": "watch-stare",
+        "label": "看比赛与盯着看",
+        "title": "同样看了很久，你在留意什么？",
+        "a": {
+          "verb": "watch",
+          "photo": "football",
+          "en": "watch the game",
+          "zh": "跟着比赛看",
+          "sentence": {"before": "We ", "word": "watched", "after": " the game until the end.", "zh": "我们一直看到比赛结束。"}
+        },
+        "b": {
+          "verb": "stare",
+          "photo": "cat",
+          "en": "stare at me",
+          "zh": "直直地盯着我",
+          "sentence": {"before": "The cat ", "word": "stared at", "after": " me for a long time.", "zh": "猫盯着我看了很久。"}
+        },
+        "tip": "watch 强调留意比赛的进展，stare at 强调目光一直定在某个目标上。只看时间长短分不出来。"
       },
       {
-        "id": "read-look", "title": "read a book 还是 look at a book？",
-        "a": {"verb": "read", "en": "read a book", "zh": "看书：读里面的字", "sentence": {"before": "I ", "word": "read", "after": " a book before bed.", "zh": "我睡前看书。"}},
-        "b": {"verb": "look", "en": "look at the pictures", "zh": "看图：只是看，不读字", "sentence": {"before": "The baby is ", "word": "looking at", "after": " the pictures.", "zh": "小宝宝在看图。"}},
-        "tip": "看书、看报是读文字，用 read；只是看图画、照片，用 look at。"
+        "id": "read-look",
+        "label": "翻书",
+        "title": "同一本书，你在读故事还是看图？",
+        "a": {
+          "verb": "read",
+          "photo": "book",
+          "en": "read the story",
+          "zh": "读故事",
+          "sentence": {"before": "I am ", "word": "reading", "after": " the story.", "zh": "我在读这个故事。"}
+        },
+        "b": {
+          "verb": "look",
+          "photo": "book",
+          "en": "look at the pictures",
+          "zh": "看书里的图",
+          "sentence": {"before": "My sister is ", "word": "looking at", "after": " the pictures.", "zh": "我妹妹在看图。"}
+        },
+        "tip": "读故事用 read，只看插图用 look at。说 I can see a book. 也对，意思是我看得见一本书。"
+      },
+      {
+        "id": "visit-see",
+        "label": "参观和看病",
+        "title": "去博物馆和去看病，分别怎么说？",
+        "a": {
+          "verb": "visit",
+          "photo": "museum",
+          "en": "visit a museum",
+          "zh": "参观博物馆",
+          "sentence": {"before": "We plan to ", "word": "visit", "after": " a museum.", "zh": "我们打算去参观一家博物馆。"}
+        },
+        "b": {
+          "verb": "see",
+          "photo": "doctor",
+          "en": "see a doctor",
+          "zh": "找医生看病",
+          "sentence": {"before": "I need to ", "word": "see", "after": " a doctor.", "zh": "我得去看医生。"}
+        },
+        "tip": "visit 可以指参观，也能指去看望朋友。see a doctor 是找医生诊治。朋友之间也常说 go and see a friend。"
+      },
+      {
+        "id": "map",
+        "label": "看地图",
+        "title": "看得见地图，就能读懂路线吗？",
+        "a": {
+          "verb": "see",
+          "photo": "map",
+          "en": "see the map",
+          "zh": "看得见地图",
+          "sentence": {"before": "I can ", "word": "see", "after": " the map from here.", "zh": "我在这里能看见地图。"}
+        },
+        "b": {
+          "verb": "read",
+          "photo": "map",
+          "en": "read the map",
+          "zh": "读懂地图",
+          "sentence": {"before": "Can you ", "word": "read", "after": " the map?", "zh": "你能看懂这张地图吗？"}
+        },
+        "tip": "see 说视线能不能看见，read 说能不能从图上的线条、记号和文字读出信息。"
       }
     ]
   },
   "quiz": {
-    "title": "选一选：哪个「看」？",
-    "intro": "每句只有一个空，只有一个词合适。选对了会告诉你为什么，选错了可以再试。",
+    "title": "哪个“看”最合适？",
+    "intro": "选词补句、看图选词，再听一句话猜意思。选错了可以看提示，回到例句再试。",
     "questions": [
-      {"en": "Please ___ at the blackboard.", "clue": "请看黑板。", "options": ["look", "see", "watch"], "answer": "look", "why": "后面有 at，说的是朝它看的动作，用 look。"},
-      {"en": "___! The bus is coming.", "clue": "看！公交车来了。", "options": ["See", "Look", "Watch"], "answer": "Look", "why": "提醒别人看，单独说 Look!。"},
-      {"en": "It's dark. I can't ___ anything.", "clue": "太暗了，我什么也看不见。", "options": ["see", "look", "watch"], "answer": "see", "why": "看不见是看的结果，用 see。"},
-      {"en": "___ you tomorrow!", "clue": "明天见！", "options": ["Look", "Watch", "See"], "answer": "See", "why": "See you! 是固定的告别语，意思是再见。"},
-      {"en": "You ___ tired. Go to bed early.", "clue": "你看起来很累。早点睡吧。", "options": ["watch", "see", "look"], "answer": "look", "why": "看起来怎么样，用 look 加形容词：You look tired."},
-      {"en": "Don't ___ TV too late.", "clue": "别看电视看到太晚。", "options": ["look", "see", "watch"], "answer": "watch", "why": "看电视固定说 watch TV。"},
-      {"en": "They are ___ a basketball game now.", "clue": "他们正在看篮球赛。", "options": ["seeing", "watching", "looking"], "answer": "watching", "why": "看比赛是看上一阵子，用 watch；look 后面还要加 at。"},
-      {"en": "The baby ___ at the light for a long time.", "clue": "宝宝盯着灯看了很久。", "options": ["stared", "watched", "saw"], "answer": "stared", "why": "眼睛不动地看很久，用 stare at；watch 和 see 后面不加 at。"},
-      {"en": "He didn't say a word. He just sat there, ___ into space.", "clue": "他一句话也没说，只是坐在那里发呆。", "options": ["watching", "seeing", "staring"], "answer": "staring", "why": "两眼发直地发呆是 stare into space，固定说法。"},
-      {"en": "I ___ books before bed every night.", "clue": "我每晚睡前看书。", "options": ["look", "see", "read"], "answer": "read", "why": "看书是读书里的字，用 read。"},
-      {"en": "She is ___ a story to her little brother.", "clue": "她在读故事给弟弟听。", "options": ["reading", "looking", "seeing"], "answer": "reading", "why": "读故事用 read；look 后面还要加 at。"},
-      {"en": "We ___ our grandparents every Sunday.", "clue": "我们每个星期天都去看望爷爷奶奶。", "options": ["watch", "visit", "look"], "answer": "visit", "why": "看望亲人用 visit。"}
+      {
+        "en": "Please ___ at the blackboard.",
+        "clue": "请看黑板。",
+        "options": ["look", "see", "watch"],
+        "answer": "look",
+        "why": "后面有 at，说的是朝它看的动作，用 look。",
+        "id": "board"
+      },
+      {
+        "en": "___! The bus is coming.",
+        "clue": "你忽然发现公交车来了，招呼朋友往那边看。",
+        "options": ["See", "Look", "Watch"],
+        "answer": "Look",
+        "why": "提醒朋友把目光转过去，可以单说 Look! 如果是在提醒危险，还能说“Watch out!”",
+        "id": "bus"
+      },
+      {
+        "en": "It's dark. I can't ___ anything.",
+        "clue": "太暗了，我什么也看不见。",
+        "options": ["see", "look", "watch"],
+        "answer": "see",
+        "why": "看不见是看的结果，用 see。",
+        "id": "dark"
+      },
+      {
+        "en": "___ you tomorrow!",
+        "clue": "明天见！",
+        "options": ["Look", "Watch", "See"],
+        "answer": "See",
+        "why": "See you! 是固定的告别语，意思是再见。",
+        "id": "tomorrow"
+      },
+      {
+        "en": "You ___ tired. Go to bed early.",
+        "clue": "你看起来很累。早点睡吧。",
+        "options": ["watch", "see", "look"],
+        "answer": "look",
+        "why": "说看起来怎么样，用 look 加形容词。tired 是“疲倦的”。",
+        "id": "tired"
+      },
+      {
+        "en": "Don't ___ TV too late.",
+        "clue": "别看电视看到太晚。",
+        "options": ["look", "see", "watch"],
+        "answer": "watch",
+        "why": "看电视固定说 watch TV。",
+        "id": "tv"
+      },
+      {
+        "en": "They are ___ a basketball game now.",
+        "clue": "他们正跟着电视上的篮球赛看球员传球。",
+        "options": ["seeing", "watching", "looking"],
+        "answer": "watching",
+        "why": "留意比赛的进展，用 watching。这里直接接比赛名称。",
+        "id": "game"
+      },
+      {
+        "en": "The baby ___ at the light for a long time.",
+        "clue": "宝宝盯着灯看了很久。",
+        "options": ["stared", "watched", "saw"],
+        "answer": "stared",
+        "why": "目光一直停在那盏灯上，常用 stare at。句中已经有 at，用过去式 stared。",
+        "id": "light"
+      },
+      {
+        "en": "He didn't say a word. He just sat there, ___ into space.",
+        "clue": "他一句话也没说，只是坐在那里发呆。",
+        "options": ["watching", "seeing", "staring"],
+        "answer": "staring",
+        "why": "两眼发直地发呆是 stare into space，固定说法。",
+        "id": "space"
+      },
+      {
+        "en": "I ___ books before bed every night.",
+        "clue": "我每晚睡前看书。",
+        "options": ["look", "see", "read"],
+        "answer": "read",
+        "why": "看书是读书里的字，用 read。",
+        "id": "books"
+      },
+      {
+        "en": "She is ___ a story to her little brother.",
+        "clue": "她在读故事给弟弟听。",
+        "options": ["reading", "looking", "seeing"],
+        "answer": "reading",
+        "why": "读故事用 read；look 后面还要加 at。",
+        "id": "story"
+      },
+      {
+        "en": "We ___ our grandparents every Sunday.",
+        "clue": "我们每个星期天都去看望爷爷奶奶。",
+        "options": ["watch", "visit", "look"],
+        "answer": "visit",
+        "why": "看望亲人用 visit。",
+        "id": "grandparents"
+      }
     ]
   },
   "notes": [
-    {"id": "see-no-ing", "title": "说「看见」时，see 一般不用进行时", "text": "想说「我看见了」，说 I can see it. 或 I see it.，不说 I am seeing it.。"},
-    {"id": "look-like", "title": "look 还能说「看起来」", "text": "look 后面直接跟形容词：You look happy.（你看起来很高兴。）It looks like a cat.（它看起来像只猫。）"},
-    {"id": "where", "title": "看的东西在哪儿，还要选 in、on、at", "text": "Look at the bird in the tree.（看树上的那只鸟。）里的 in 不能丢。", "link": {"route": "english-prepositions", "anchor": "pairs", "label": "看 in、on、at 时空指南"}}
+    {
+      "id": "see-no-ing",
+      "title": "see 也有进行时吗？",
+      "text": "眼前能看见什么，常说 can see。约好去见某个人时，可以用 am seeing。",
+      "compare": [
+        {"before": "I can ", "word": "see", "after": " the doctor from here.", "zh": "我从这里能看见那位医生。"},
+        {"before": "I'm ", "word": "seeing", "after": " the doctor tomorrow.", "zh": "我约了明天去看医生。"}
+      ]
+    },
+    {
+      "id": "look-like",
+      "title": "look 和 look like 后面分别接什么？",
+      "text": "look 后面接形容词，说明看起来怎么样。look like 后面可以接名词，说明像什么。",
+      "compare": [
+        {"before": "It ", "word": "looks", "after": " small.", "zh": "它看起来很小。"},
+        {"before": "It ", "word": "looks like", "after": " a cat.", "zh": "它看起来像只猫。"}
+      ]
+    },
+    {
+      "id": "where",
+      "title": "at 和 in 为什么能同时出现？",
+      "text": "look at 指出往哪儿看。in the tree 说明鸟在树的枝叶间。",
+      "link": {"route": "english-prepositions", "anchor": "pair-tree", "label": "看树上的小鸟和苹果"},
+      "compare": [
+        {"before": "", "word": "Look at", "after": " the bird in the tree.", "zh": "看树上的那只鸟。"},
+        {"before": "I can ", "word": "see", "after": " a bird in the tree.", "zh": "我能看见树上有一只鸟。"}
+      ]
+    }
   ],
   "links": [
     {"route": "english-prepositions", "label": "in、on、at 时空指南"},
-    {"route": "english-mnemonics", "anchor": "confusing-usage", "label": "英语口诀：易混词与搭配"}
+    {"route": "english-mnemonics", "anchor": "confusing-usage", "label": "英语口诀：易混词与搭配"},
+    {"route": "english-go", "anchor": "routes", "label": "go 出门指南"}
   ]
 }

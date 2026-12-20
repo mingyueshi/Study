@@ -1,7 +1,7 @@
 /* don't、didn't、not、no 都是「不」：四个词各有一种颜色，整页一致；场景的配色写在类里。 */
 .neg {
   --neg-dont: #3a6ea5; --neg-dont-soft: #e3ecf7; --neg-dont-line: #a6c0de;
-  --neg-didnt: #2a7f8a; --neg-didnt-soft: #e0f0f1; --neg-didnt-line: #9cc8cd;
+  --neg-didnt: #166c79; --neg-didnt-soft: #e0f0f1; --neg-didnt-line: #9cc8cd;
   --neg-not: #22634c; --neg-not-soft: #e2efe4; --neg-not-line: #a6c8b1;
   --neg-no: #b3362f; --neg-no-soft: #fbe4e2; --neg-no-line: #e6a29d;
   padding-block-start: .65rem;
@@ -14,12 +14,11 @@
 .neg .english-topic-hero { --english-topic-hero-bg: var(--soft); margin-block-end: 1rem; }
 .neg :is(h2, h3) { text-wrap: balance; }
 .neg-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 258px; align-items: start; gap: clamp(.85rem, 2.1vw, 1.75rem); }
-.neg-reading { min-width: 0; }
+.neg-reading { min-width: 0; overflow-wrap: anywhere; container-type: inline-size; }
 .neg [hidden] { display: none; }
 .neg-section { scroll-margin-block-start: 1rem; }
 .neg-section + .neg-section { margin-block-start: 1.9rem; }
 .neg-section > h2 { margin: 0 0 .55rem; font-size: clamp(23px, 2.2vw, 31px); }
-.neg-hint { margin: 0 0 .7rem; color: var(--muted); font-size: .9em; }
 .neg-intro { margin: 0 0 .6rem; }
 .neg-prompt { margin: 0 0 .7rem; font-weight: 650; }
 .neg-rule { margin: .55rem 0 0; font-weight: 650; }
@@ -40,7 +39,7 @@
   overflow-wrap: anywhere;
   cursor: pointer;
 }
-.neg-sentence { gap: .12rem; padding: .62rem .75rem; border-radius: .7rem; }
+.neg-sentence { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .15rem .4rem; padding: .62rem .75rem; border-radius: .7rem; }
 .neg-sentence > [lang="en"] { font-size: clamp(19px, 1.7vw, 23px); }
 .neg-sentence strong { color: var(--neg-color, var(--green-dark)); text-decoration: underline; text-decoration-color: var(--neg-tint-line, var(--green)); text-decoration-thickness: 2px; text-underline-offset: .18em; }
 .neg-zh { color: var(--muted); font-size: .9em; }
@@ -49,9 +48,41 @@
 .neg-phrase i { color: var(--muted); font-style: normal; font-size: .86em; }
 .neg-sentence:hover, .neg-sentence[data-playing], .neg-phrase:hover, .neg-phrase[data-playing] { border-color: var(--neg-color, var(--green)); background: var(--neg-soft, var(--soft)); }
 
+.neg :is(button, a, summary):focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.neg-speaker { flex: none; color: var(--neg-color, var(--green-dark)); }
+.neg-sentence .neg-speaker { grid-column: 2; grid-row: 1 / span 2; }
+.neg [data-playing] .neg-speaker { color: var(--orange); }
+.neg-switch { display: flex; flex-wrap: wrap; gap: .45rem; }
+.neg-switch { margin-bottom: .75rem; }
+.neg-switch :is(a, button), .neg-return {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  color: var(--neg-color, var(--green-dark));
+  background: var(--white);
+  padding: .32rem .8rem;
+  font: inherit;
+  font-size: .95em;
+  font-weight: 650;
+  cursor: pointer;
+  line-height: 1.3;
+  border-radius: .62rem;
+}
+.neg-switch :is([aria-pressed="true"], [aria-current="location"]), .neg-return {
+  background: var(--neg-color, var(--green-dark));
+  border-color: var(--neg-color, var(--green-dark));
+  color: var(--white);
+}
+.neg-switch :is(a, button):hover { border-color: var(--neg-color, var(--green)); }
+.neg-return { margin-top: .6rem; }
+.neg-credit { text-decoration: underline; text-underline-offset: .2em; color: var(--green-dark); }
+.neg-credit { display: inline-block; margin-inline-end: .8rem; font-size: .88em; }
+
 /* 晚上的房间：门口的妈妈、窗外的月亮、床和中间的小安。阅读主题不转换 SVG 的 fill 和 stroke，用深浅底色上都看得清的中间色。 */
 .neg-observe { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; margin-bottom: .8rem; }
-.neg-scene { display: block; width: 100%; max-width: 640px; height: auto; border: 1px solid var(--line); border-radius: .8rem; background: var(--white); }
+.neg-scene { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .8rem; background: var(--white); }
 .ns-floor { fill: none; stroke: #a9bbb0; stroke-width: 2.5; stroke-linecap: round; }
 .ns-door { fill: #d9a06e; stroke: #8a5a3b; stroke-width: 2; }
 .ns-door-panel { fill: none; stroke: #8a5a3b; stroke-width: 1.6; }
@@ -99,7 +130,7 @@
 .ns-state { display: none; }
 .ns-state.is-on { display: block; }
 
-.neg-spots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; max-width: 640px; }
+.neg-spots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
 .neg-spot {
   display: grid;
   gap: .2rem;
@@ -115,18 +146,45 @@
   overflow-wrap: anywhere;
   cursor: pointer;
 }
-.neg-spot-head { display: flex; align-items: baseline; gap: .5em; margin-bottom: .1rem; color: var(--muted); font-size: .9em; }
+.neg-spot-head { display: flex; align-items: center; gap: .5em; margin-bottom: .1rem; color: var(--muted); font-size: .9em; }
 .neg-spot-head b { font-size: 1.25em; line-height: 1; color: var(--neg-color); }
 .neg-spot-en { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.35; }
 .neg-spot-en strong { color: var(--neg-color); }
 .neg-spot:hover, .neg-spot[data-playing] { border-color: var(--neg-color); }
 .neg-spot[aria-pressed="true"] { border-color: var(--neg-color); background: var(--neg-soft); }
 
-/* 四张卡：按宽度自动排。 */
-.neg-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); gap: .7rem; margin-top: .8rem; }
-.neg-card { padding: clamp(.75rem, 1.4vw, 1.05rem); border: 1px solid var(--line); border-top: 5px solid var(--neg-color); border-radius: .8rem; background: var(--white); }
-.neg-card > h3 { display: flex; align-items: baseline; gap: .5em; margin: 0 0 .5rem; font-size: clamp(18px, 1.6vw, 22px); }
+/* 词卡、实景对照与照片查看。 */
+.neg-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-top: .8rem; }
+.neg-card { display: flex; flex-direction: column; padding: clamp(.75rem, 1.4vw, 1.05rem); border: 1px solid var(--line); border-top: 5px solid var(--neg-color); border-radius: .8rem; background: var(--white); }
+.neg-card > h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5em; margin: 0 0 .5rem; font-size: clamp(18px, 1.6vw, 22px); }
 .neg-card > h3 b { font-size: 1.55em; line-height: 1; color: var(--neg-color); }
+.neg-card > .neg-photo img, .neg-pair-side img { width: 100%; aspect-ratio: 1.65; display: block; border-radius: .65rem; object-fit: cover; }
+.neg-photo { display: block; position: relative; cursor: zoom-in; }
+.neg-photo img { width: 100%; height: auto; display: block; border-radius: .65rem; }
+.neg-photo svg {
+  position: absolute;
+  inset: auto .4rem .4rem auto;
+  width: 1.85rem;
+  height: 1.85rem;
+  padding: .3rem;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--green-dark);
+}
+.neg-viewer { padding: .75rem; width: min(96vw, 990px); max-width: 96vw; max-height: 94dvh; margin: auto; color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: .85rem; }
+.neg-viewer::backdrop { background: rgb(0 0 0 / .68); }
+.neg-viewer form { display: flex; align-items: center; justify-content: space-between; gap: .65rem; margin-bottom: .6rem; }
+.neg-viewer p { margin: 0; }
+.neg-viewer button { flex: none; padding-inline: .8rem; min-height: 44px; font: inherit; font-weight: 700; color: var(--green-dark); background: var(--soft); border: 1px solid var(--line); border-radius: .6rem; cursor: pointer; }
+.neg-viewer img { display: block; width: 100%; max-height: 73dvh; object-fit: contain; border-radius: .55rem; }
+.neg-card h3 { scroll-margin-top: 1.8rem; }
+.neg-card .neg-rule { margin: .6rem 0 .7rem; font-weight: 500; }
+.neg-card > .neg-sentence { margin-top: auto; background: var(--paper); }
+.neg-card .neg-sentence > [lang="en"] { font-size: 1.06em; line-height: 1.35; }
+.neg-card details { margin-top: .38rem; }
+.neg-card-extra summary, .neg-compare summary { min-height: 44px; padding-block: .5rem; color: var(--green-dark); font-weight: 650; cursor: pointer; }
+.neg-cards:has(details[open]) .neg-card { align-self: start; }
+.neg-cards:not(:has(details[open])) .neg-card { align-self: stretch; }
 .neg-examples { display: grid; gap: .5rem; margin: .75rem 0 0; padding: 0; list-style: none; }
 .neg-wrong { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .95rem; margin: .9rem 0 0; font-size: .94em; }
 .neg-wrong b { color: var(--muted); font-size: .88em; }
@@ -135,104 +193,37 @@
 .neg-good { color: var(--green-dark); font-weight: 650; }
 .neg-bad > span, .neg-good > span { margin-inline-end: .32em; }
 
-/* 拆开看：缩写里的 n't 用 not 的颜色标出来。 */
-.neg-forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); gap: .5rem; max-width: 900px; margin: 0; padding: 0; list-style: none; }
-.neg-form {
-  display: grid;
-  gap: .1rem .5rem;
-  grid-template-columns: auto auto 1fr;
-  align-items: baseline;
-  min-height: 44px;
-  padding: .5rem .7rem;
-  border: 1px solid var(--line);
-  border-inline-start: 4px solid var(--neg-tint-line);
-  border-radius: .6rem;
-  background: var(--white);
-  color: var(--ink);
-  font: inherit;
-  text-align: start;
-  cursor: pointer;
-}
-.neg-form [lang="en"] { font-size: 1.25em; }
-.neg-form b { color: var(--neg-color); }
-.neg-form u { color: var(--neg-not); font-weight: 800; text-decoration-color: var(--neg-not); text-decoration-thickness: 2px; text-underline-offset: .16em; }
-.neg-form-eq { color: var(--muted); }
-.neg-form i { grid-column: 1 / -1; color: var(--muted); font-style: normal; font-size: .86em; }
-.neg-form:hover, .neg-form[data-playing] { border-color: var(--neg-color); background: var(--neg-soft); }
+.neg-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; }
 
-.neg-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); gap: .5rem; max-width: 860px; margin: 0; padding: 0; list-style: none; }
+.neg-chips button { height: 100%; min-height: 4.4rem; align-content: center; }
 
-.neg :is(.neg-options, .neg-answer-actions, .neg-quiz-tools) button {
-  min-height: 44px;
-  padding: .34rem .8rem;
-  border: 1px solid var(--line);
-  border-radius: .55rem;
-  background: var(--white);
-  color: var(--green-dark);
-  font: inherit;
-  font-weight: 650;
-  line-height: 1.35;
-  cursor: pointer;
-}
-.neg :is(.neg-options, .neg-answer-actions, .neg-quiz-tools) button:hover { border-color: var(--green); background: var(--soft); }
-.neg :is(.neg-spot, .neg-sentence, .neg-phrase, .neg-form):focus-visible,
-.neg :is(.neg-options, .neg-answer-actions, .neg-quiz-tools) button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
-
-.neg-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .7rem; }
-.neg-pair { padding: .8rem .9rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--white); scroll-margin-block-start: 1rem; }
-.neg-pair h3 { margin: 0 0 .6rem; font-size: 1.05em; }
-.neg-pair-sides { display: grid; gap: .55rem; }
-.neg-pair-side { display: grid; gap: .3rem; padding-inline-start: .6rem; border-inline-start: 4px solid var(--neg-color); }
-.neg-tip { margin: .7rem 0 0; color: var(--muted); font-size: .93em; }
-
-/* 选一选：选项即时反馈，不写记录。 */
-.neg-quiz-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin-bottom: .7rem; }
-.neg-progress { margin: 0; color: var(--muted); font-size: .95em; }
-.neg-progress b { color: var(--green-dark); }
-.neg-quiz { display: grid; gap: .7rem; margin: 0; padding: 0; list-style: none; counter-reset: neg-question; }
-.neg-question { position: relative; padding: .85rem .95rem .85rem 3.2rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--white); counter-increment: neg-question; scroll-margin-block-start: 1rem; }
-.neg-question::before {
-  content: counter(neg-question);
-  position: absolute;
-  top: .85rem;
-  left: .95rem;
-  width: 1.7rem;
-  height: 1.7rem;
-  border-radius: 50%;
-  background: var(--soft);
-  color: var(--green-dark);
-  font-size: .85em;
-  font-weight: 750;
-  line-height: 1.7rem;
-  text-align: center;
-}
-.neg-question[data-result="correct"]::before { content: "✓"; background: var(--green); color: var(--white); }
-.neg-question-en { margin: 0; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.5; }
-.neg-blank { display: inline-block; min-width: 3.2em; border-bottom: 2px solid var(--muted); color: var(--muted); line-height: 1.2; text-align: center; }
-.neg-question[data-result="correct"] .neg-blank { border-bottom-color: var(--green); color: var(--green-dark); font-weight: 750; }
-.neg-question-clue { margin: .1rem 0 .55rem; color: var(--muted); font-size: .92em; }
-.neg-options { display: flex; flex-wrap: wrap; gap: .5rem; }
-.neg-options button { min-width: 4.4em; font-size: 1.05em; }
-.neg-options button[aria-pressed="true"] { border-color: var(--green); background: var(--soft); box-shadow: inset 0 0 0 1px var(--green); }
-.neg-options button[data-wrong] { border-color: var(--orange); background: var(--card-tint); color: var(--orange); text-decoration: line-through; text-decoration-thickness: 1.5px; cursor: default; }
-.neg-options button[aria-disabled="true"]:not([data-wrong]) { cursor: default; }
-.neg-feedback { margin: .55rem 0 0; color: var(--orange); font-weight: 650; }
-.neg-question[data-result="correct"] .neg-feedback { color: var(--green-dark); }
-.neg-feedback:empty { margin: 0; }
-.neg-answer { margin-top: .6rem; padding: .6rem .8rem; border-inline-start: 4px solid var(--green); border-radius: 0 .6rem .6rem 0; background: var(--soft); }
-.neg-answer p { margin: 0 0 .4rem; }
-.neg-answer strong { color: var(--green-dark); }
-.neg-answer-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-
+.neg-switch [data-neg-cover] { margin-inline-start: auto; }
+.neg-pairs { display: grid; gap: .7rem; }
+.neg-pair { padding: clamp(.7rem, 1.7cqi, 1.1rem); border: 1px solid var(--line); border-radius: .85rem; background: var(--white); scroll-margin-block-start: .8rem; }
+.neg-pair h3 { margin: 0 0 .75rem; font-size: 1.13em; }
+.neg-pair-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.neg-pair-side { display: grid; grid-template-rows: auto auto 1fr; gap: .45rem; }
+.neg-one-photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: .9rem; }
+.neg-one-photo figure { margin: 0; }
+.neg-one-photo figcaption { margin-top: .3rem; color: var(--muted); font-size: .92em; }
+.neg-one-photo .neg-pair-sides { grid-template-columns: minmax(0, 1fr); }
+.neg-one-photo .neg-pair-side { grid-template-rows: auto auto; }
+.neg-pair-side .neg-phrase { border-color: var(--neg-tint-line); background: var(--neg-soft); }
+.neg-pair-side .neg-phrase b { font-size: 1.18em; }
+.neg-pair-side .neg-phrase i { font-size: .97em; }
+.neg-pair-side .neg-phrase[data-playing] { border-color: var(--neg-color); }
+.neg-pair-side .neg-sentence { align-content: start; }
+.neg-compare { margin-top: .4rem; }
+.neg-tip { margin: 0 0 .25rem; }
 .neg-notes { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
 .neg-notes h3 { margin: 0 0 .2rem; }
 .neg-notes p { margin: 0; }
-.neg-more { color: var(--green-dark); text-decoration: underline; text-underline-offset: .18em; white-space: nowrap; }
+.neg-more { color: var(--green-dark); text-decoration: underline; text-underline-offset: .18em; }
 .neg-audio-status { margin: .5rem 0 0; color: var(--orange); font-size: .9em; font-weight: 650; }
 .neg-audio-status:empty { margin: 0; }
 
 .neg-references { margin-block-start: 1.6rem; color: var(--muted); font-size: .9em; }
-.neg-references summary { display: flex; min-height: 44px; align-items: center; padding-block: .45rem; cursor: pointer; }
+.neg-references summary { min-height: 44px; padding-block: .45rem; cursor: pointer; }
 .neg-references ul { margin: .3rem 0 0; padding-inline-start: 1.2rem; }
 .neg-references a { color: var(--green-dark); text-decoration: underline; text-underline-offset: .2em; }
 
@@ -255,8 +246,108 @@
 @media (max-width: 560px) {
   .neg-spots { grid-template-columns: minmax(0, 1fr); }
 }
+
+.neg-switch button[data-playing] { background: var(--soft); border-color: var(--green); }
+.neg-switch .neg-speaker { margin-inline-start: .4rem; }
+.neg-drawing p { margin: .4rem 0; text-align: center; color: var(--muted); }
+.neg-spot-head .neg-speaker { margin-inline-start: auto; }
+/* 竖排时，滚到最后一句仍能看见小安的表情。为上移焦点留出画面和图注的位置。 */
+@media (max-width: 1179px) and (min-height: 520px) {
+  .neg-drawing { align-self: start; position: sticky; top: 0; z-index: 1; padding-top: .25rem; background: var(--paper); }
+  .neg-scene { max-height: 28svh; }
+  .neg-drawing p { font-size: .9em; line-height: 1.4; }
+  .neg-spot { scroll-margin-top: calc(28svh + 4em); }
+}
+@media (max-height: 519px) {
+  @container (min-width: 34em) {
+    .neg-observe { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+    .neg-drawing { position: sticky; top: .5rem; align-self: start; }
+    .neg-spots { grid-template-columns: minmax(0, 1fr); }
+  }
+}
+.neg-cups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.8rem, 2.4cqi, 1.4rem); }
+.neg-cup { position: relative; }
+.neg-cup .neg-photo img, .neg-pair-side .neg-photo img { aspect-ratio: 1.55; object-fit: cover; }
+.neg-cup .neg-ask { margin: .55rem 0; border-inline-start: 4px solid var(--green); }
+.neg-ask [lang="en"] { font-weight: 650; }
+.neg-complete > p:first-child { margin: .65rem 0 .5rem; font-size: clamp(19px, 1.75vw, 24px); }
+.neg-gap { display: inline-block; min-width: 2em; color: var(--green); text-align: center; }
+.neg-cup .neg-switch { margin: 0; }
+.neg-switch [data-neg-pick] { padding-inline: 1.45rem; font-size: 1.15em; }
+.neg-switch [aria-disabled="true"] { color: var(--orange); text-decoration: line-through; cursor: default; }
+.neg-cup-hint { margin: .45rem 0 0; color: var(--orange); }
+.neg-solution p { margin: .45rem 0; }
+.neg-solution p b { color: var(--green-dark); }
+.neg-solution .neg-sentence { background: var(--neg-soft); }
+.neg-cup .neg-credit { margin-top: .35rem; }
+.neg-photo[data-photo="empty"] img { object-position: 50% 9%; }
+.neg-photo:is([data-photo="parking"], [data-photo="bag"], [data-photo="photos"]) img { aspect-ratio: 1.65; background: var(--soft); object-fit: contain; }
+.neg-photo[data-photo="swimming"] img { object-fit: contain; background: var(--soft); }
+
+/* 两个按钮分别点读缩写和完整形式。 */
+.neg-forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: .65rem; margin: 0; padding: 0; list-style: none; }
+.neg-form { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .16rem .25rem; padding: .35rem .55rem .55rem; border: 1px solid var(--line); border-inline-start: 4px solid var(--neg-tint-line); border-radius: .65rem; background: var(--white); }
+.neg-form button { min-height: 44px; padding: .12rem; background: var(--paper); color: var(--ink); border: 1px solid transparent; border-radius: .5rem; font: inherit; cursor: pointer; }
+.neg-form button:is(:hover, [data-playing]) { border-color: var(--neg-color); background: var(--neg-soft); }
+.neg-form button:not([data-neg-full]) { font-weight: 700; font-size: 1.1em; }
+.neg-form u { color: var(--green-dark); text-decoration: underline; text-underline-offset: .16em; }
+.neg-form i { grid-column: 1 / -1; font-size: .88em; font-style: normal; color: var(--muted); }
+
+.neg-dialogue { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1fr); gap: 1rem; }
+.neg-dialogue figure { margin: 0; }
+.neg-dialogue img { aspect-ratio: 4 / 3; }
+.neg-dialogue figcaption { margin-top: .4rem; color: var(--muted); font-size: .9em; }
+.neg-turn { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .6rem; margin-top: .5rem; }
+.neg-turn b { padding-top: .75rem; }
+.neg-guess { width: 100%; padding: .7rem; border: 1px dashed var(--green); background: var(--soft); color: var(--ink); font: inherit; text-align: start; cursor: pointer; border-radius: .7rem; }
+.neg-guess span { display: block; margin-top: .25rem; color: var(--green-dark); font-size: .9em; }
+.neg-turn summary, .neg-signs summary { cursor: pointer; color: var(--green-dark); font-size: .9em; padding-block: .55rem; min-height: 44px; }
+.neg-turn p { margin: 0; }
+.neg-replies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-block: .6rem; }
+.neg-replies button + button { background: var(--soft); margin-top: .3rem; }
+.neg-signs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin-top: .65rem; }
+.neg-signs .neg-photo img { aspect-ratio: 1.15; margin-bottom: .5rem; }
+.neg-signs .neg-sentence [lang="en"] { font-size: 1.08em; }
+.neg-signs .neg-credit { margin-block: .45rem; }
+.neg-references li { margin-block: .4rem; }
+.neg-references li:target { background: var(--soft); }
+html[data-reading-theme="dark"] .neg :is(.neg-card h3 b, .neg-spot-head b, .neg-spot-en strong, .neg-sentence strong, .neg-phrase b, .neg-switch button[aria-pressed="false"], .neg-speaker) {
+  color: color-mix(in srgb, var(--neg-color, var(--green-dark)) 52%, var(--ink));
+}
+@container (max-width: 40em) {
+  .neg-dialogue, .neg-one-photo, .neg-cards, .neg-signs { grid-template-columns: minmax(0, 1fr); }
+  .neg-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); column-gap: .8rem; align-content: start; }
+  .neg-card > .neg-photo { grid-column: 1; grid-row: 1 / 4; }
+  .neg-card .neg-rule { margin-top: 0; }
+  .neg-card :is(details, .neg-audio-status, .neg-return) { grid-column: 1 / -1; }
+  .neg-switch [data-neg-cover] { margin: 0; }
+  .neg-signs > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-content: start; column-gap: .7rem; }
+  .neg-signs .neg-photo { grid-row: 1 / 5; }
+}
+@container (max-width: 31em) {
+  .neg-cups, .neg-card, .neg-pair-sides, .neg-signs > div, .neg-replies { grid-template-columns: minmax(0, 1fr); }
+  .neg-card > .neg-photo, .neg-signs .neg-photo { grid-column: auto; grid-row: auto; }
+  .neg-card .neg-rule { margin-top: .5rem; }
+  .neg-switch { gap: .35rem; }
+  .neg-switch :is(a, button) { padding-inline: .6rem; }
+  .neg-spot { padding: .5rem; gap: .1rem; }
+  .neg-cup > .neg-photo img { aspect-ratio: 1.5; }
+  .neg-cup > .neg-photo[data-photo="empty"] img { object-position: center 8%; }
+  .neg-cup .neg-credit { font-size: .8em; }
+  .neg-turn { display: block; }
+  .neg-turn b { display: block; padding: 0 0 .25rem; }
+  .neg-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 18em) {
+  .neg-chips { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 550px) {
+  .neg .english-topic-hero { grid-template-columns: minmax(0, 1fr); }
+  .neg .english-topic-hero nav { grid-row: 1; }
+  .neg .english-topic-hero h1 { font-size: 1.35em; }
+}
 @media print {
-  .neg-sidebar, .neg-quiz-tools { display: none !important; }
-  .neg-workspace { display: block !important; }
-  .neg-card, .neg-pair, .neg-question { break-inside: avoid; }
+  .neg-sidebar, .neg-switch, .neg-return, .neg-complete { display: none !important; }
+  .neg-workspace, .neg .neg-solution, .neg .neg-pair, .neg .neg-chips li { display: block !important; }
+  .neg-card, .neg-pair, .neg-cup { break-inside: avoid; }
 }

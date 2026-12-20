@@ -1,0 +1,155 @@
+{
+  "bird": {
+    "file": "bird.jpg",
+    "alt": "金色头顶的绿色小鸟停在树枝上，细长的尾羽垂在枝下。",
+    "caption": "看看小鸟的头顶和肚子，颜色一样吗？",
+    "author": "Srisar",
+    "url": "https://commons.wikimedia.org/wiki/File:A_small_bird.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "target": {
+      "x": 26.6,
+      "y": 19.5,
+      "w": 19.6,
+      "h": 61
+    }
+  },
+  "butterfly": {
+    "file": "butterfly.jpg",
+    "alt": "一只橙色蝴蝶在浅紫色的花上展开双翅。",
+    "caption": "找找蝴蝶翅膀上的黑色斑点。",
+    "author": "Ryan Jacques",
+    "url": "https://commons.wikimedia.org/wiki/File:Butterfly_on_violet_flowers_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "target": {
+      "x": 48.6,
+      "y": 42,
+      "w": 17.7,
+      "h": 26.2
+    }
+  },
+  "frog": {
+    "file": "frog.jpg",
+    "alt": "一只黄褐色的青蛙收起后腿，蹲在一堆落叶中。",
+    "caption": "比一比，青蛙的背和哪片落叶颜色最像？",
+    "author": "Vincent Croset",
+    "url": "https://commons.wikimedia.org/wiki/File:Hidden_frog.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "target": {
+      "x": 32,
+      "y": 24.6,
+      "w": 34.4,
+      "h": 48.6
+    }
+  },
+  "blackboard": {
+    "file": "blackboard.jpg",
+    "alt": "教室的黑板上写着“欢迎回家”，旁边画着花枝。",
+    "caption": "看看黑板上的四个大字，旁边还画了什么？",
+    "author": "Cyclohexane233",
+    "url": "https://commons.wikimedia.org/wiki/File:%E7%A6%8F%E5%B7%9E%E4%B8%89%E4%B8%AD%E5%BB%BA%E6%A0%A175%E5%91%A8%E5%B9%B4%E5%BA%86%E5%85%B8_%E6%95%99%E5%AE%A4%E5%89%8D%E9%BB%91%E6%9D%BF2_20171118.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "football": {
+    "file": "football.jpg",
+    "alt": "足球赛中，穿亮绿色球衣的守门员在球门前侧身扑球。",
+    "caption": "找到守门员，再猜猜球会不会进门。",
+    "author": "PattayaPatrol",
+    "url": "https://commons.wikimedia.org/wiki/File:DFC_5336_A_tense_moment_as_a_striker_fires_a_shot_on_goal_while_the_goalkeeper_dives_to_make_the_save_during_a_nighttime_amateur_soccer_match.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "book": {
+    "file": "book.jpg",
+    "alt": "孩子捧着摊开的故事书，右页有小女孩和动物的插图，图下有一行英文。",
+    "caption": "看看画里有哪些动物，再读读图下的那行字。",
+    "author": "Pratham Books",
+    "url": "https://commons.wikimedia.org/wiki/File:Kids_making_their_own_little_reading_corner_-_Flickr_-_Pratham_Books.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "museum": {
+    "file": "museum.jpg",
+    "alt": "博物馆里的参观者沿旋转楼梯往下走，楼梯下方有恐龙骨架。",
+    "caption": "顺着楼梯往下看，能找到恐龙的尖牙吗？",
+    "author": "Eddy Van 3000",
+    "url": "https://commons.wikimedia.org/wiki/File:The_dinosaur_meet_and_greet_-_Flickr_-_e%C2%B3%C2%B0%C2%B0%C2%B0.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "cat": {
+    "file": "cat.jpg",
+    "alt": "灰色花猫竖起耳朵，两眼直盯着镜头。",
+    "caption": "看看猫的眼睛，它像不像在盯着你？",
+    "author": "StockyPics",
+    "url": "https://commons.wikimedia.org/wiki/File:Kitty_looking_into_camera_(23446536729).jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "tv": {
+    "file": "tv.jpg",
+    "alt": "客厅的木柜里放着一台黑色平板电视。",
+    "caption": "找到木柜里的电视机，屏幕上有节目吗？",
+    "author": "EvanProdromou",
+    "url": "https://commons.wikimedia.org/wiki/File:A_flat-screen_television.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "cinema": {
+    "file": "cinema.jpg",
+    "alt": "电影院里，一排排座椅朝着前方的大银幕。",
+    "caption": "想象你坐在最后一排，电影会在哪里放映？",
+    "author": "Jorge Simonet",
+    "url": "https://commons.wikimedia.org/wiki/File:Sala_de_cine.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "doctor": {
+    "file": "doctor.jpg",
+    "alt": "医生把听诊器贴在孩子的背上。",
+    "caption": "看看医生手里的听诊器，贴在孩子身上的哪个部位？",
+    "author": "Shixart1985",
+    "url": "https://commons.wikimedia.org/wiki/File:Female_doctor_listens_to_the_patient_using_a_stethoscope_closeup.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "map": {
+    "file": "map.jpg",
+    "alt": "一张摊开的纸质地图上放着黑色指南针和一支铅笔。",
+    "caption": "从铅笔尖旁边出发，沿着地图上的一条线走走看。",
+    "author": "Smorteza",
+    "url": "https://commons.wikimedia.org/wiki/File:Compass_and_map.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "root": {
+    "file": "root.jpg",
+    "alt": "国际空间站里，一颗向日葵种子在袋中发芽，细根朝左弯。",
+    "caption": "从黑色的种壳往左看，能找到细细的根尖吗？",
+    "author": "NASA",
+    "url": "https://commons.wikimedia.org/wiki/File:ISS-37_Two-day_old_sunflower_sprout.jpg",
+    "license": "美国公共领域（NASA）",
+    "license_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA"
+  },
+  "sprout": {
+    "file": "sprout.jpg",
+    "alt": "向日葵幼苗展开两片浅绿色的子叶，中间冒出两片小叶子。",
+    "caption": "看看两片大叶子中间，又长出了什么？",
+    "author": "Andrey Zharkikh",
+    "url": "https://commons.wikimedia.org/wiki/File:Sprout_of_the_common_sunflower_-_Flickr_-_andrey_zharkikh.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "flower": {
+    "file": "flower.jpg",
+    "alt": "一朵盛开的向日葵，金黄色的花瓣围着圆圆的花盘。",
+    "caption": "沿着花盘转一圈，看看金黄色的花瓣是怎么排的。",
+    "author": "A S M Jobaer",
+    "url": "https://commons.wikimedia.org/wiki/File:Sunflower_in_Bloom_03.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+}

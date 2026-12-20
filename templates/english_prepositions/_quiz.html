@@ -1,0 +1,86 @@
+{% load static %}
+<section class="prep-section pq" id="quiz" aria-labelledby="quiz-title" data-prep-quiz>
+  <h2 id="quiz-title">{{ quiz.title }}</h2>
+  <p class="prep-intro">{{ quiz.intro }}</p>
+  <div class="pq-board" data-pq-board hidden>
+    <div class="pq-groups" role="group" aria-label="选择题型">
+      {% for group in quiz.groups %}
+      <button type="button" data-pq-group="{{ group.kind }}">{{ group.label }} <small>{{ group.questions|length }}</small></button>
+      {% endfor %}
+    </div>
+    <div class="pq-summary">
+      <span data-prep-progress></span>
+      <span data-pq-score></span>
+      <progress aria-label="本轮完成进度" max="{{ quiz.questions|length }}" value="0"></progress>
+      <strong data-pq-complete role="status"></strong>
+    </div>
+    {% for group in quiz.groups %}{% for q in group.questions %}
+    <article class="pq-card" aria-labelledby="pq-title-{{ q.id }}" data-prep-question="{{ q.id }}" data-kind="{{ q.kind }}" data-answer="{{ q.answer }}" data-prep-unit hidden>
+      <h3 id="pq-title-{{ q.id }}" tabindex="-1"><span data-pq-number></span>{{ group.label }}</h3>
+      <div class="pq-body">
+        {% if q.image %}<img class="pq-photo" src="{% static q.image.src %}" alt="{{ q.image.alt }}" loading="lazy">{% endif %}
+        <div class="pq-task">
+          {% if q.kind == 'listen' %}
+          <button type="button" class="pq-main" data-prep-say="{{ q.sentence }}">听英文句子</button>
+          <details class="pq-script"><summary>看听力原文</summary><p lang="en">{{ q.sentence }}</p></details>
+          {% elif q.kind == 'fix' %}
+          <p data-pq-instruction>先点出句中用错的词。</p>
+          <div class="pq-tokens" role="group" aria-label="找出用错的词">
+            {% for token in q.tokens %}<button type="button" lang="en" data-pq-token{% if token.error %} data-pq-error{% endif %}>{{ token.word }}</button>{% endfor %}
+          </div>
+          {% else %}
+          <p class="pq-en" lang="en">{{ q.before }}<span data-prep-blank><span class="prep-vh" lang="zh">空位</span><span aria-hidden="true">___</span></span><b data-pq-word hidden>{% if q.answer != "none" %}{{ q.answer }}{% endif %}</b>{{ q.after }}</p>
+          {% endif %}
+          <p class="pq-clue">{{ q.clue }}</p>
+          <div class="pq-options" role="group" aria-label="{% if q.kind == 'listen' %}选择照片{% elif q.kind == 'fix' %}选择改法{% else %}选择填法{% endif %}">
+            {% for opt in q.options %}
+            <button type="button" data-prep-option="{{ opt.value }}" data-hint="{{ opt.hint|default:'' }}">
+              {% if opt.image %}<img src="{% static opt.image.src %}" alt="{{ opt.image.alt }}" loading="lazy">
+              {% elif opt.value == 'none' %}{% if q.kind == 'fix' %}删掉{% else %}不填{% endif %}
+              {% elif opt.value == q.wrong %}保留 <span lang="en">{{ opt.value }}</span>
+              {% else %}<span lang="en">{{ opt.value }}</span>{% endif %}
+            </button>
+            {% endfor %}
+          </div>
+          <p class="pq-feedback" role="status" data-prep-feedback></p>
+          <div class="pq-answer" data-prep-answer hidden>
+            <p lang="en">{{ q.sentence }}</p>
+            <p>{{ q.why }}</p>
+            <div class="pq-tools">
+              <button type="button" data-prep-say="{{ q.sentence }}">听完整句</button>
+              <button type="button" data-prep-retry>再练一次</button>
+            </div>
+          </div>
+          <details class="pq-review">
+            <summary>回看讲解</summary>
+            <p>{{ q.why }}</p>
+            <button type="button" lang="en" aria-label="朗读 {{ q.example }}" data-prep-say="{{ q.example }}">{{ q.example }}</button>
+            <a href="#{{ q.target }}" data-pq-link>去看这一节 <span aria-hidden="true">↑</span></a>
+          </details>
+          <p class="prep-audio-status" data-prep-audio role="status"></p>
+        </div>
+      </div>
+    </article>
+    {% endfor %}{% endfor %}
+    <div class="pq-controls">
+      <button type="button" data-pq-prev>上一题</button>
+      <button type="button" class="pq-main" data-prep-next>下一题</button>
+      <button type="button" data-prep-missed hidden>只练错题</button>
+      <button type="button" data-pq-back hidden>回到全部</button>
+      <button type="button" data-prep-reset>重新做一遍</button>
+    </div>
+  </div>
+  <noscript>
+    <p>开启 JavaScript 后可以听音和选答。也可以直接读题，再展开答案核对。</p>
+    <ol>
+      {% for q in quiz.questions %}
+      <li>
+        {% if q.kind == 'fix' %}找错并改正 <span lang="en">{{ q.before }}{{ q.wrong }}{{ q.after }}</span>
+        {% elif q.kind == 'listen' %}读一读，想一想句子说的是哪种交通工具。<span lang="en">{{ q.sentence }}</span>
+        {% else %}<span lang="en">{{ q.en }}</span> {{ q.clue }}{% endif %}
+        <details><summary>核对答案</summary><p lang="en">{{ q.sentence }}</p><p>{{ q.why }}</p></details>
+      </li>
+      {% endfor %}
+    </ol>
+  </noscript>
+</section>

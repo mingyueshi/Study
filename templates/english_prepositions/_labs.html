@@ -1,0 +1,119 @@
+{% load static %}
+<div class="prep-labs">
+  {% if kind == 'place' %}
+    {% for lab in labs.place %}
+    <article class="prep-lab" id="lab-{{ lab.id }}" data-prep-unit aria-labelledby="lab-{{ lab.id }}-title" data-lab-scenes>
+      <h3 id="lab-{{ lab.id }}-title">{{ lab.title }}</h3>
+      <p class="prep-lab-prompt">{{ lab.prompt }}</p>
+      <div class="prep-lab-choices" role="group" aria-label="{% if lab.id == 'map' %}选择观察位置{% else %}选择交通工具{% endif %}" hidden>
+        {% for view in lab.items %}
+        <button type="button" data-lab-choice="{{ view.photo }}" aria-controls="lab-view-{{ view.photo }}"
+          aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ view.label }}</button>
+        {% endfor %}
+      </div>
+      <div aria-live="polite">
+        {% for view in lab.items %}
+        <div data-lab-view="{{ view.photo }}" id="lab-view-{{ view.photo }}">
+          <h4 data-lab-static>{{ view.label }}</h4>
+          <div class="prep-lab-picture">
+            {% if view.photo == 'facade' %}
+            <svg viewBox="0 0 184 172" role="img" aria-label="路线示意图。从下方起点直走，到了博物馆的路口向左转。">
+              <rect width="184" height="172" fill="#f5edda"/>
+              <path d="M0 87H184M87 0V172" stroke="#fffdf8" stroke-width="30"/>
+              <path d="M0 87H184M87 0V172" stroke="#d8caad" stroke-width="2" stroke-dasharray="5 5"/>
+              <g fill="#bfdbb6">
+                <rect width="60" height="61" x="6" y="6" rx="10"/>
+                <rect width="70" height="62" x="108" y="105" rx="10"/>
+              </g>
+              <g stroke="#408765" stroke-width="2" stroke-linejoin="round">
+                <path d="M17 42 30 13 43 42ZM123 149 140 115 157 149Z" fill="#62a271"/>
+                <path d="M30 42V52M140 149v9"/>
+                <circle cx="48" cy="38" r="11" fill="#77b887"/>
+                <path d="M48 49v7"/>
+              </g>
+              <g fill="#dfab77" stroke="#8b572b" stroke-width="2" stroke-linejoin="round">
+                <path d="M112 64V37h11v7h40v-7h11v27ZM111 37l6-13 7 13m38 0 6-13 7 13"/>
+                <path d="M123 44l20-13 20 13ZM138 64V54a5 5 0 0 1 10 0v10" fill="#ffebc7"/>
+              </g>
+              <g fill="#1e3e36" font-size="16" font-weight="700">
+                <text x="143" y="20" text-anchor="middle">博物馆</text>
+                <text x="20" y="150">起点</text>
+              </g>
+              <g fill="none" stroke="#246393" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M87 145V98q0-11-11-11H17m11-11L17 87l11 11"/>
+                <circle cx="87" cy="145" r="6" fill="#fff"/>
+              </g>
+            </svg>
+            {% endif %}
+            <img src="{% static view.image.src %}" alt="{{ view.image.alt }}" loading="lazy" decoding="async">
+          </div>
+          <div class="prep-lab-lines">
+            {% for example in view.examples %}
+            <div class="prep-{{ example.prep }}">{% include 'english_prepositions/_sentence.html' with example=example %}</div>
+            {% endfor %}
+          </div>
+          <p class="prep-lab-note">{{ view.tip }} <a href="#credit-{{ view.photo }}" aria-label="{{ view.label }}的照片来源">照片来源</a></p>
+        </div>
+        {% endfor %}
+      </div>
+      <p class="prep-audio-status" data-prep-audio role="status"></p>
+    </article>
+    {% endfor %}
+  {% elif kind == 'time' %}
+    {% with calendar=labs.calendar train=labs.train %}
+    <article class="prep-lab" id="lab-calendar" data-prep-unit aria-labelledby="lab-calendar-title" data-lab-year="{{ calendar.year }}">
+      <h3 id="lab-calendar-title">{{ calendar.title }}</h3>
+      <p class="prep-lab-prompt">{{ calendar.prompt }}</p>
+      <div class="prep-lab-diary">
+        <div class="prep-lab-date">{{ calendar.year }} 年 · 上午</div>
+        {% for field in calendar.fields %}
+        <div class="prep-lab-row prep-{{ field.prep }}">
+          <label for="lab-{{ field.key }}">{{ field.label }}</label>
+          <span data-lab-static="{{ field.key }}">{{ field.current.label }}</span>
+          <select id="lab-{{ field.key }}" aria-label="{{ field.label }}" data-lab-field="{{ field.key }}" hidden>
+            {% for option in field.options %}
+            <option value="{{ forloop.counter }}" data-en="{{ option.en }}"{% if forloop.counter == field.selected %} selected{% endif %}>{{ option.label }}</option>
+            {% endfor %}
+          </select>
+          <button type="button" class="prep-sentence" data-lab-phrase="{{ field.key }}" data-prep-say="{{ field.prep }} {{ field.word }}">
+            <span lang="en"><strong>{{ field.prep }}</strong> <span>{{ field.word }}</span></span>
+          </button>
+        </div>
+        {% endfor %}
+      </div>
+      <div aria-live="polite">
+        <button type="button" class="prep-sentence prep-lab-meet" data-lab-meet="{{ calendar.sentence }}" data-translation="{{ calendar.translation }}" hidden>
+          <span lang="en"></span><span class="prep-zh"></span>
+        </button>
+      </div>
+      <p class="prep-audio-status" data-prep-audio role="status"></p>
+    </article>
+    <article class="prep-lab" id="lab-train" data-prep-unit aria-labelledby="lab-train-title" data-lab-scheduled="{{ train.scheduled }}">
+      <h3 id="lab-train-title">{{ train.title }}</h3>
+      <p class="prep-lab-prompt">{{ train.prompt }}</p>
+      <div class="prep-lab-ticket">
+        <div class="prep-lab-schedule">车票上的发车时间 <b>{{ train.ticks.1 }}</b></div>
+        <div data-lab-sliders hidden>
+          <div class="prep-lab-ticks" aria-hidden="true">{% for tick in train.ticks %}<span>{{ tick }}</span>{% endfor %}</div>
+          <div class="prep-lab-slider">
+            <label for="lab-departure">实际发车</label>
+            <input type="range" id="lab-departure" data-lab-field="departure" min="-10" max="10" value="0">
+            <b data-lab-clock="departure"></b>
+          </div>
+          <div class="prep-lab-slider">
+            <label for="lab-arrival">我到车门</label>
+            <input type="range" id="lab-arrival" data-lab-field="arrival" min="-10" max="10" value="-5">
+            <b data-lab-clock="arrival"></b>
+          </div>
+        </div>
+      </div>
+      <div class="prep-lab-lines" aria-live="polite">
+        {% for state, example in train.results.items %}
+        <div class="prep-{{ example.prep }}" data-lab-result="{{ state }}">{% include 'english_prepositions/_sentence.html' with example=example %}</div>
+        {% endfor %}
+      </div>
+      <p class="prep-audio-status" data-prep-audio role="status"></p>
+    </article>
+    {% endwith %}
+  {% endif %}
+</div>

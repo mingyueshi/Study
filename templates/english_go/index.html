@@ -2,43 +2,67 @@
 {% load static %}
 {% block title %}go 出门指南 · 乐学堂{% endblock %}
 {% block content %}
-<link rel="stylesheet" href="{% static 'english_go/go.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'english_go/go.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'english_go/builder.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'english_go/practice.css' %}?v=1">
 <script src="{% static 'speech.js' %}" defer></script>
-<script src="{% static 'english_go/go.js' %}?v=1" defer></script>
+<script src="{% static 'english_go/go.js' %}?v=2" defer></script>
+<script src="{% static 'english_go/builder.js' %}?v=1" defer></script>
+<script src="{% static 'english_go/practice.js' %}?v=1" defer></script>
 <div class="go" data-go>
-  {% include 'grammar/_topic_hero.html' with title='go 出门指南' intro='go 后面接什么，决定要不要 to、要不要 the。' only %}
+  {% include 'grammar/_topic_hero.html' with title='go 出门指南' intro='上学、去学校、回家，go 后面怎么接？' only %}
   <div class="go-workspace" data-sidebar-layout=".go-sidebar" data-sidebar-width="258px" data-sidebar-breakpoint="900" data-sidebar-label="本页目录">
     <div class="go-reading">
-      <noscript><p>启用 JavaScript 后可以一次看一条路，并点读例句。</p></noscript>
-      <p class="go-hint">点英语句子可以听读音。</p>
-
+      <noscript><p>已展开两种说法和六组搭配。启用 JavaScript 后可以点读和互动。</p></noscript>
       <section class="go-section" id="observe" aria-labelledby="observe-title">
-        <h2 id="observe-title">先看三句话</h2>
-        <p class="go-prompt">{{ observe.prompt }}</p>
+        <div class="go-head">
+          <h2 id="observe-title">{{ observe.title }}</h2>
+          <button class="go-cover" type="button" data-go-cover aria-pressed="false" hidden>遮住英文</button>
+        </div>
+        <p class="go-prompt" data-go-prompt>{{ observe.prompt }}</p>
         <div class="go-sentences">
-          {% for example in observe.examples %}{% include 'english_go/_sentence.html' with example=example %}{% endfor %}
+          {% for example in observe.examples %}
+          <button type="button" class="go-scene" data-go-say="{{ example.en }}">
+            <span class="go-photo">
+              <img src="{% static example.photo.src %}" alt="{{ example.photo.alt }}">
+              <span class="go-stamp">{{ example.time }}</span>
+            </span>
+            <span class="go-line">
+              <span class="go-action">{{ example.scene }} {% include 'english_go/_speaker.html' %}</span>
+              <span class="go-english" lang="en">{{ example.before }}<strong>{{ example.word }}</strong>{{ example.after }}</span>
+              <span class="go-zh">{{ example.zh }}</span>
+            </span>
+          </button>
+          {% endfor %}
         </div>
         <p class="go-audio-status" data-go-audio role="status"></p>
       </section>
 
       <section class="go-section" id="demo" aria-labelledby="demo-title">
         <h2 id="demo-title">{{ demo.title }}</h2>
-        {# 切换按钮和页签只在有脚本时出现；无脚本时两种说法和六条路全部展开。 #}
-        <div class="go-switch" role="group" aria-label="换个说法" data-go-switch hidden>
-          {% for option in demo.options %}
-          <button type="button" data-go-demo="{{ option.id }}" aria-pressed="{% if option.id == demo_id %}true{% else %}false{% endif %}" aria-controls="demo-{{ option.id }}">{{ option.label }}</button>
-          {% endfor %}
+        <p class="go-prompt">{{ demo.prompt }}</p>
+        <div class="go-campus" data-go-unit>
+          {% include 'english_go/_photo.html' with photo=demo.photo %}
+          <div>
+            <div class="go-switch" role="group" aria-label="换一天" data-go-switch hidden>
+              {% for option in demo.options %}
+              <button type="button" data-go-demo="{{ option.id }}" aria-pressed="{% if option.id == demo_id %}true{% else %}false{% endif %}" aria-controls="demo-{{ option.id }}">{{ option.label }}</button>
+              {% endfor %}
+            </div>
+            <div aria-live="polite">
+              {% for option in demo.options %}
+              <div class="go-demo" id="demo-{{ option.id }}" data-go-demo-panel="{{ option.id }}"{% if option.id == demo_id %} data-go-current{% endif %}>
+                <noscript><h3>{{ option.label }}</h3></noscript>
+                {% include 'english_go/_sentence.html' with example=option %}
+                <p class="go-rule">{{ option.rule }}</p>
+              </div>
+              {% endfor %}
+            </div>
+            <p class="go-audio-status" data-go-audio role="status"></p>
+          </div>
         </div>
-        {% for option in demo.options %}
-        <div class="go-demo" id="demo-{{ option.id }}" data-go-demo-panel="{{ option.id }}"{% if option.id == demo_id %} data-go-current{% endif %}>
-          <noscript><h3>{{ option.label }}</h3></noscript>
-          {% include 'english_go/_sentence.html' with example=option %}
-          <p class="go-rule">{{ option.rule }}</p>
-        </div>
-        {% endfor %}
-
-        <h3>{{ demo.pair_title }}</h3>
-        <div class="go-table-wrap">
+        <details class="go-extra" data-go-unit>
+          <summary>{{ demo.pair_title }}</summary>
           <table class="go-table">
             <thead><tr><th scope="col">地方</th><th scope="col">{{ demo.pair_columns.0 }}</th><th scope="col">{{ demo.pair_columns.1 }}</th></tr></thead>
             <tbody>
@@ -51,18 +75,17 @@
               {% endfor %}
             </tbody>
           </table>
-        </div>
-        <p class="go-note">{{ demo.pair_note }}</p>
-
-        <h3>{{ demo.more_title }}</h3>
-        <ul class="go-phrases">
-          {% for item in demo.more %}<li>{% include 'english_go/_phrase.html' with phrase=item %}</li>{% endfor %}
-        </ul>
-        <p class="go-audio-status" data-go-audio role="status"></p>
+          <p class="go-note">{{ demo.pair_note }}</p>
+          <h3>{{ demo.more_title }}</h3>
+          <ul class="go-phrases">
+            {% for item in demo.more %}<li>{% include 'english_go/_phrase.html' with phrase=item %}</li>{% endfor %}
+          </ul>
+          <p class="go-audio-status" data-go-audio role="status"></p>
+        </details>
       </section>
 
       <section class="go-section" id="routes" aria-labelledby="routes-title">
-        <h2 id="routes-title">六条路</h2>
+        <h2 id="routes-title">六条路，选一句试试</h2>
         <div class="go-tabs" role="tablist" aria-label="go 的六条路" data-go-tabs hidden>
           {% for route in routes %}
           <button type="button" role="tab" id="tab-{{ route.id }}" aria-controls="route-{{ route.id }}" aria-selected="{% if route.id == route_id %}true{% else %}false{% endif %}"{% if route.id != route_id %} tabindex="-1"{% endif %} data-go-tab="{{ route.id }}">{{ route.title }}</button>
@@ -70,8 +93,15 @@
         </div>
         {% for route in routes %}
         <div class="go-route" role="tabpanel" id="route-{{ route.id }}" aria-labelledby="tab-{{ route.id }}" data-go-panel="{{ route.id }}"{% if route.id == route_id %} data-go-current{% endif %}>
-          <p class="go-pattern" lang="en">{{ route.pattern }}</p>
-          <p class="go-rule">{{ route.rule }}</p>
+          <noscript><h3>{{ route.title }}</h3></noscript>
+          <div class="go-route-top">
+            {% include 'english_go/_photo.html' with photo=route.photo %}
+            <div>
+              <h3 class="go-pattern" lang="en">{{ route.pattern }}</h3>
+              <p class="go-rule">{{ route.rule }}</p>
+              {% include 'english_go/_compare.html' with phrases=route.compare %}
+            </div>
+          </div>
           <ul class="go-examples">
             {% for example in route.examples %}<li>{% include 'english_go/_sentence.html' with example=example %}</li>{% endfor %}
           </ul>
@@ -79,40 +109,64 @@
         </div>
         {% endfor %}
         <p class="go-audio-status" data-go-audio role="status"></p>
+        <a class="go-more" href="#practice" data-go-return hidden>回到刚才的题目 →</a>
       </section>
 
       <section class="go-section" id="notes" aria-labelledby="notes-title">
-        <h2 id="notes-title">两句提醒</h2>
+        <h2 id="notes-title">听一听，哪个词变了？</h2>
         <ul class="go-notes">
           {% for note in notes %}
-          <li>
+          <li data-go-unit>
             <h3>{{ note.title }}</h3>
-            <p>{{ note.text }}{% if note.link %} <a class="go-more" href="{{ note.link.url }}">{{ note.link.label }} <span aria-hidden="true">→</span></a>{% endif %}</p>
+            {% include 'english_go/_compare.html' with phrases=note.compare %}
+            <p>{{ note.text }}{% if note.link %} <a class="go-more" href="{{ note.link.url }}">{{ note.link.label }} →</a>{% endif %}</p>
+            <p class="go-audio-status" data-go-audio role="status"></p>
           </li>
           {% endfor %}
         </ul>
       </section>
 
+      {% include 'english_go/_builder.html' %}
+      {% include 'english_go/_practice.html' %}
+
+      <section class="go-section" id="reading" aria-labelledby="reading-title">
+        <h2 id="reading-title">{{ reading.title }}</h2>
+        <p class="go-prompt">{{ reading.prompt }}</p>
+        {% include 'english_go/_compare.html' with phrases=reading.quotes %}
+        <p class="go-audio-status" data-go-audio role="status"></p>
+        <details class="go-extra">
+          <summary>两个人说的 school 有什么区别？</summary>
+          <p>{{ reading.explanation }}</p>
+        </details>
+        <a class="go-more" href="{% url 'collection' code='primary-english-first' %}?unit=4a-u6&amp;tab=texts">读四上第六单元《A big step》 →</a>
+      </section>
+
       <details class="go-references">
-        <summary>参考资料（需联网）</summary>
-        <ul>{% for source in sources %}<li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.label }} <span aria-hidden="true">↗</span></a></li>{% endfor %}</ul>
+        <summary>参考资料与照片出处</summary>
+        <ul>{% for source in sources %}<li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.label }} ↗</a></li>{% endfor %}</ul>
+        <h3>实景照片</h3>
+        <ul>
+          {% for key, photo in photos.items %}
+          <li id="credit-{{ key }}"><a href="{{ photo.url }}" target="_blank" rel="noopener noreferrer">{{ photo.alt }}</a> · {{ photo.author }} · <a href="{{ photo.license_url }}" target="_blank" rel="noopener noreferrer">{{ photo.license }}</a></li>
+          {% endfor %}
+        </ul>
       </details>
     </div>
-
     <aside class="go-sidebar">
       <nav aria-label="本页目录">
         <h2>本页目录</h2>
-        <a href="#observe">先看三句话</a>
-        <a href="#demo">{{ demo.title }}</a>
+        <a href="#observe">{{ observe.title }}</a>
+        <a href="#demo">上学和去那所学校</a>
         <a href="#routes">六条路</a>
-        <a href="#notes">两句提醒</a>
+        <a href="#notes">哪个词变了？</a>
+        <a href="#builder">拼一拼出行计划</a>
+        <a href="#practice">出门小挑战</a>
+        <a href="#reading">{{ reading.title }}</a>
       </nav>
-      {% if links %}
       <nav aria-label="相关学习">
         <h2>相关学习</h2>
         {% for link in links %}<a href="{{ link.url }}">{{ link.label }} <span aria-hidden="true">→</span></a>{% endfor %}
       </nav>
-      {% endif %}
     </aside>
   </div>
 </div>

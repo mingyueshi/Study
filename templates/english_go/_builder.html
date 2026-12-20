@@ -1,0 +1,93 @@
+{% load static %}
+<section class="go-section go-builder" id="builder" aria-labelledby="builder-title" data-go-unit>
+  <h2 id="builder-title">拼一拼出行计划</h2>
+  <p class="go-prompt">{{ builder.prompt }}</p>
+  {{ builder.frames|json_script:"go-builder-frames" }}
+  <div class="go-builder-layout">
+    <div class="go-builder-controls" data-builder-controls hidden>
+      <fieldset>
+        <legend>谁出发？</legend>
+        <div class="go-builder-options go-builder-people">
+          {% for person in builder.subjects %}
+          <label>
+            <input type="radio" name="go-subject" value="{{ person.id }}"{% if forloop.first %} checked{% endif %}>
+            <span><b lang="en">{{ person.id }}</b><small>{{ person.label }}</small></span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>什么时候？</legend>
+        <div class="go-builder-options go-builder-times">
+          {% for when in builder.times %}
+          <label>
+            <input type="radio" name="go-time" value="{{ when.id }}"{% if forloop.first %} checked{% endif %}>
+            <span>{{ when.label }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>去哪儿，做什么？</legend>
+        <div class="go-builder-options go-builder-places">
+          {% for place in builder.places %}
+          <label>
+            <input type="radio" name="go-place" value="{{ place.id }}" data-en="{{ place.en }}" data-zh="{{ place.label }}"
+              data-tip="{{ place.tip }}"{% if place.activity %} data-activity{% endif %}{% if forloop.first %} checked{% endif %}>
+            <span>{{ place.label }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <fieldset data-builder-via>
+        <legend>怎么去？</legend>
+        <div class="go-builder-options">
+          {% for mode in builder.via %}
+          <label>
+            <input type="radio" name="go-via" value="{{ mode.id }}" data-en="{{ mode.en }}" data-zh="{{ mode.zh }}"{% if forloop.first %} checked{% endif %}>
+            <span>{{ mode.label }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <p class="go-note" data-builder-activity hidden>{{ builder.activity_note }}</p>
+    </div>
+
+    <div class="go-builder-preview">
+      <div class="go-builder-photos">
+        {% for place in builder.places %}
+        <figure data-builder-place="{{ place.id }}"{% if not forloop.first %} hidden{% endif %}>
+          <img loading="lazy" src="{% static place.image.src %}" alt="{{ place.image.alt }}">
+          <figcaption>{{ place.label }} <a href="#credit-{{ place.id }}" aria-label="{{ place.label }}的照片来源">照片来源</a></figcaption>
+        </figure>
+        {% endfor %}
+        {% for mode in builder.via %}{% if mode.image %}
+        <figure data-builder-mode="{{ mode.id }}"{% if not forloop.first %} hidden{% endif %}>
+          <img loading="lazy" src="{% static mode.image.src %}" alt="{{ mode.image.alt }}">
+          <figcaption>{{ mode.label }} <a href="#credit-{{ mode.photo }}" aria-label="{{ mode.label }}的照片来源">照片来源</a></figcaption>
+        </figure>
+        {% endif %}{% endfor %}
+      </div>
+
+      {% with sample=builder.samples.0 %}
+      <div class="go-builder-output" aria-live="polite" aria-atomic="true">
+        <button class="go-sentence" type="button" data-go-say="{{ sample.en }}" aria-label="朗读 {{ sample.en }} {{ sample.zh }}">
+          <span lang="en"><span data-builder-before>{{ sample.before }}</span><strong data-builder-verb>{{ sample.word }}</strong><span data-builder-after>{{ sample.after }}</span></span>
+          <span class="go-zh" data-builder-zh>{{ sample.zh }}</span>
+          {% include 'english_go/_speaker.html' %}
+        </button>
+        {% for verb, tip in builder.forms.items %}
+        <p data-builder-form="{{ verb }}"{% if verb != sample.word %} hidden{% endif %}>{{ tip }}</p>
+        {% endfor %}
+        <p class="go-note" data-builder-tip>{{ builder.places.0.tip }}</p>
+      </div>
+      {% endwith %}
+      <p class="go-audio-status" data-go-audio role="status"></p>
+      <noscript>
+        {% for example in builder.samples|slice:'1:' %}
+        {% include 'english_go/_sentence.html' with example=example %}
+        {% endfor %}
+      </noscript>
+    </div>
+  </div>
+</section>

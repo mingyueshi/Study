@@ -1,0 +1,14 @@
+<div class="neg-signs">
+  {% for sign in signs %}
+  <div data-neg-unit>
+    {% include 'english_negation/_photo.html' with photo=sign.photo %}
+    <div class="neg-no">{% include 'english_negation/_sentence.html' with example=sign.label %}</div>
+    <details class="neg-dont">
+      <summary>核对口头提醒</summary>
+      {% include 'english_negation/_sentence.html' with example=sign.request %}
+    </details>
+    <p class="neg-audio-status" data-neg-audio role="status"></p>
+    <a class="neg-credit" href="#credit-{{ sign.photo.id }}">照片来源</a>
+  </div>
+  {% endfor %}
+</div>

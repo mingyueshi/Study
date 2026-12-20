@@ -1,0 +1,86 @@
+{
+  "prompt": "先给否定句补词，再换个人称或时间。动词会跟着变吗？",
+  "ability_note": "说会不会打篮球，这里只练现在的说法。",
+  "people": {"She": "她", "I": "我", "They": "他们"},
+  "modes": {
+    "play": {
+      "label": "打篮球",
+      "present": {"label": "每周日", "end": "basketball on Sundays.", "yes": "每周日打篮球。", "no": "周日不打篮球。"},
+      "past": {"label": "昨天", "end": "basketball yesterday.", "yes": "昨天打了篮球。", "no": "昨天没打篮球。"}
+    },
+    "be": {
+      "label": "在球场",
+      "present": {"label": "现在", "end": "at the basketball court now.", "yes": "现在在篮球场。", "no": "现在不在篮球场。"},
+      "past": {"label": "昨天", "end": "at the basketball court yesterday.", "yes": "昨天在篮球场。", "no": "昨天不在篮球场。"}
+    },
+    "can": {
+      "label": "会打球",
+      "present": {"label": "现在", "end": "basketball.", "yes": "会打篮球。", "no": "不会打篮球。"}
+    }
+  },
+  "rules": {
+    "plays": {
+      "why": "说她平时不打球，用 doesn't play。does 已经和 She 配好了，play 就不用加 s 了。",
+      "hints": {
+        "don't play": "I 和 They 可以配 don't。现在的主语是 She，想想该用 do 还是 does。",
+        "doesn't plays": "前面已经有 does，后面的 plays 还需要 s 吗？"
+      }
+    },
+    "play": {
+      "why": "说自己或他们平时不打球，用 don't play。play 还是原形。",
+      "hints": {
+        "doesn't play": "想想 She 和 I、They，哪一边才需要 does？",
+        "not play": "这里没有 am、are 或 can。请 do 来帮忙。"
+      }
+    },
+    "played": {
+      "why": "昨天没打，用 didn't play。did 已经表示过去，played 要变回 play。",
+      "hints": {
+        "didn't played": "did 已经告诉我们事情发生在过去了。再看看 played 的结尾。",
+        "don't play": "yesterday 是昨天。想一想 do 的过去式。"
+      }
+    },
+    "am": {
+      "why": "I 和 am 配对。直接在 am 后加 not，连起来就是 I am not。",
+      "hints": {
+        "isn't": "主语是 I。肯定句里和 I 搭配的是哪个词？",
+        "don't be": "原句里已经有 am，直接在它后面加一个词。"
+      }
+    },
+    "is": {
+      "why": "原句里有 is，在它后面加 not。is not 可以缩写成 isn't。",
+      "hints": {
+        "doesn't be": "说她在哪里，句子里已经有 is，不必再加 does。",
+        "is no": "no 常放在名词前。想想 is 后面加哪个词能说“不在”。"
+      }
+    },
+    "are": {
+      "why": "They 和 are 配对。are 后面加 not，可以缩写成 aren't。",
+      "hints": {
+        "isn't": "看看原句里的 They。说“他们在”，是用 is 还是 are？",
+        "don't be": "原句里有 are，就让它和 not 一起说“不在”。"
+      }
+    },
+    "was": {
+      "why": "was 已经表示过去。was 后加 not，缩写成 wasn't，不用再加 did。",
+      "hints": {
+        "weren't": "看看肯定句。现在要给 was 配上 not，别把 was 换成 were。",
+        "didn't be": "was 本身就是 be 的过去式。直接在它后面加 not。"
+      }
+    },
+    "were": {
+      "why": "他们昨天不在，用 were 加 not，缩写成 weren't。were 已经表示过去了。",
+      "hints": {
+        "wasn't": "主语是 They。肯定句里跟在它后面的是 was 还是 were？",
+        "didn't be": "原句里的 were 已经表示过去，直接和 not 组合就行。"
+      }
+    },
+    "can play": {
+      "why": "can 变成 cannot，缩写成 can't。说不会打球，用 can't play，换个人说也一样。",
+      "hints": {
+        "not can play": "说不会时，not 要放在 can 的后面。",
+        "can't plays": "can 和它的否定形式后面都用动词原形。再看看 plays。"
+      }
+    }
+  }
+}

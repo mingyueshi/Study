@@ -1,0 +1,127 @@
+/* 练习每次只呈现一道，实景图和它对应的题面共享一行。 */
+.pq-board {
+  margin-top: .8rem;
+  padding: clamp(.7rem, 1.5vw, 1.2rem);
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  background: var(--white);
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.pq-groups, .pq-summary, .pq-controls, .pq-tools, .pq-options, .pq-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+.pq-board button, .pq-board summary, .pq-board a, .prep .pq-return {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .35em;
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  padding: .36rem .7rem;
+  font: inherit;
+  font-weight: 650;
+  color: var(--green-dark);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  cursor: pointer;
+}
+.pq-board :is(a, summary), .prep .pq-return {
+  border: 0;
+  background: transparent;
+  padding-inline: 0;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.pq-board :is(button, summary, a):focus-visible, .prep .pq-return:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+.pq-board button:hover:not([aria-disabled="true"], :disabled), .pq-board button[data-playing] {
+  border-color: var(--green-dark);
+  box-shadow: inset 0 0 0 1px var(--green-dark);
+}
+.pq-board button:disabled { color: var(--muted); opacity: .68; cursor: default; }
+.pq-board button[aria-disabled="true"] { cursor: default; }
+.pq-board .pq-main { background: var(--green-dark); color: var(--white); }
+.pq-board .pq-main[data-playing] { outline: 3px solid var(--orange); }
+.pq-board button[aria-pressed="true"] {
+  color: var(--green-dark);
+  background: var(--soft);
+  border-color: var(--green-dark);
+  box-shadow: inset 0 0 0 1px var(--green-dark);
+}
+.pq-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pq-groups button { flex-wrap: wrap; gap: .1em .5em; padding-inline: .28rem; }
+.pq-groups small { font-size: .86em; font-variant-numeric: tabular-nums; }
+.pq-summary { justify-content: space-between; margin-block: .9rem; font-size: .93em; color: var(--muted); }
+.pq-summary progress { accent-color: var(--green-dark); width: 100%; height: .6rem; }
+.pq-summary strong { color: var(--green-dark); }
+.pq-summary strong:empty, .pq-feedback:empty { display: none; }
+.pq-card h3 {
+  margin: 0 0 .75rem;
+  font-size: 1.06em;
+  scroll-margin-top: 1.2rem;
+}
+.pq-card h3 span { margin-right: .75em; color: var(--green-dark); }
+.pq-body { display: grid; gap: clamp(.75rem, 1.5vw, 1.5rem); align-items: start; }
+.pq-card[data-kind="look"] .pq-body { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.pq-photo, .pq-options img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: contain;
+  background: var(--paper);
+  border-radius: .55rem;
+}
+.pq-task { min-width: 0; }
+.pq-task p { margin: 0 0 .55rem; }
+.pq-en, .pq-answer [lang="en"], .pq-tokens { font-size: clamp(20px, 2vw, 25px); line-height: 1.4; }
+.pq-en [data-prep-blank] { color: var(--muted); }
+.pq-en b, .pq-answer [lang="en"] { color: var(--green-dark); font-weight: 700; }
+.pq-task .pq-clue { margin-block: .5rem .8rem; color: var(--muted); text-wrap: pretty; }
+.pq-options button { min-width: 4.2em; font-size: 1.06em; }
+.pq-card[data-kind="listen"] .pq-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pq-options button:has(img) { min-width: 0; padding: .27rem; position: relative; }
+.pq-options button[data-wrong] { text-decoration: line-through; border-color: var(--orange); color: var(--orange); }
+.pq-options button[data-wrong] img { opacity: .55; }
+.pq-options button[data-wrong]:has(img)::after, .pq-options button[aria-pressed="true"]:has(img)::after {
+  content: "×";
+  position: absolute;
+  bottom: .3rem;
+  right: .3rem;
+  font-weight: 800;
+  padding: .08rem .4rem;
+  border-radius: .5rem;
+  background: var(--white);
+}
+.pq-options button[aria-pressed="true"]:has(img)::after { content: "✓"; }
+.pq-tokens { gap: .3rem; }
+.pq-tokens button { padding: .16em .3em; color: var(--ink); font-weight: 500; }
+.pq-tokens button[data-mark] { text-decoration: line-through; color: var(--orange); }
+.pq-task .pq-feedback { margin-block: .65rem 0; font-weight: 650; color: var(--orange); }
+.pq-card[data-solved] .pq-feedback { color: var(--green-dark); }
+.pq-answer { margin-top: .5rem; border-inline-start: .25rem solid var(--green-dark); padding-inline-start: .75rem; }
+.pq-review, .pq-script { margin-top: .4rem; }
+.pq-board details summary { padding-inline-end: .4rem; }
+.pq-review a { margin-inline-start: .65rem; }
+.pq-controls { margin-top: .9rem; padding-top: .9rem; border-top: 1px solid var(--line); }
+.pq-controls [data-prep-reset] { margin-inline-start: auto; }
+.pq-task .prep-audio-status:empty { margin: 0; }
+@container (max-width: 37rem) {
+  .pq-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pq-card[data-kind="look"] .pq-body { grid-template-columns: minmax(0, 1fr); }
+  .pq-photo { max-height: 12rem; }
+  .pq-controls [data-prep-reset] { margin-inline-start: 0; }
+  .pq-options button { min-width: 3.3em; padding-inline: .43rem; }
+}
+@container (max-width: 24rem) {
+  .pq-card[data-kind="listen"] .pq-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pq-options { gap: .35rem; }
+}

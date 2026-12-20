@@ -1,0 +1,7 @@
+{% load static %}
+<a class="neg-photo" data-photo="{{ photo.id }}" href="{% static photo.src %}" data-neg-expand data-caption="{{ photo.caption }}" aria-label="放大照片，{{ photo.alt }}">
+  <img {% if priority %}fetchpriority="high"{% else %}loading="lazy"{% endif %} src="{% static photo.src %}" alt="{{ photo.alt }}">
+  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2">
+    <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6M7 10h6"/>
+  </svg>
+</a>

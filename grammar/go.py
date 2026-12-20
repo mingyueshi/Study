@@ -1,4 +1,4 @@
-"""go 出门指南：go、go to、go to the 等用法直接读取内容源，只讲解和点读。"""
+"""go 出门指南。实景、搭配、拼句与练习均来自本地课程源。"""
 import json
 import re
 from functools import lru_cache
@@ -9,7 +9,11 @@ from django.shortcuts import render
 from django.urls import NoReverseMatch, reverse
 from django.views.decorators.http import require_safe
 
+from .go_builder import prepare_builder
+from .go_practice import prepare_practice
+
 DATA_PATH = Path(__file__).resolve().parents[1] / 'content_sources' / 'english-go.json'
+PHOTO_PATH = DATA_PATH.with_name('english-go-photos.json')
 DEMO_IDS = ('study', 'visit')
 ROUTE_IDS = ('adverb', 'purpose', 'place', 'ing', 'for-on', 'by')
 GO_PHRASE = re.compile(r'^(go|goes|went|by)\b')
@@ -47,15 +51,43 @@ def _sentence(item, location):
     _require(GO_PHRASE.match(item['word']), f'{location}高亮的不是 go 的说法')
     _require(sentence.count(item['word']) == 1 and sentence.isascii() and sentence == sentence.strip()
              and '  ' not in sentence, f'{location}的例句或目标词有误')
-    return {**item, 'en': sentence}
+    return {**item, 'en': sentence, 'parts': item['word'].partition(' the ')}
 
 
 def _sentences(items, location, minimum):
     return [_sentence(item, f'{location} 第 {index} 句') for index, item in enumerate(_list(items, location, minimum), 1)]
 
 
+def _photos(manifest):
+    _require(isinstance(manifest, dict) and manifest, '缺实景清单')
+    photos = {}
+    for key, item in manifest.items():
+        _require(re.fullmatch(r'[a-z][a-z0-9-]*', key) and _fields(
+            item, 'file', 'alt', 'caption', 'author', 'url', 'license', 'license_url'
+        ) and all(item[k].startswith('https://') for k in ('url', 'license_url')), f'照片 {key} 缺说明、来源或许可')
+        _require(item['file'] == f'{key}.jpg', f'照片 {key} 文件名无效')
+        src = 'english_go/photos/' + item['file']
+        _require((DATA_PATH.parents[1] / 'static' / src).is_file(), f'照片 {key} 文件不存在')
+        photos[key] = {**item, 'src': src, 'id': key}
+    return photos
+
+
+def _illustrated(item, photos, location):
+    key = item.get('photo')
+    _require(_text(key) and key in photos, f'{location}引用的照片不存在')
+    return {**item, 'photo': photos[key]}
+
+
+def _pair(items, location):
+    phrases = _list(items, location, 2)
+    _require(len(phrases) == 2 and all(
+        _fields(p, 'en', 'zh') and p['en'].isascii() and p['en'] == p['en'].strip() for p in phrases
+    ) and phrases[0]['en'] != phrases[1]['en'], f'{location}需要两个不同的英文说法和中文解释')
+    return phrases
+
+
 def _purpose_place(item, location):
-    """同一个地方两种说法：「去办正事」是 go to + 地方，不加 the；「那个地方」是 go to the + 地方。"""
+    """只对表中的约定搭配检查零冠词与特指的对照。"""
     place = item.get('place')
     _require(_text(place) and place.isascii(), f'{location} 缺少地方')
     for key, expected in (('purpose', f'go to {place}'), ('visit', f'go to the {place}')):
@@ -87,24 +119,30 @@ def prepare_topic(data):
     _require(isinstance(sources, dict) and sources and all(
         _fields(source, 'label', 'url') and source['url'].startswith('https://') for source in sources.values()
     ), '来源资料或链接无效')
+    photos = _photos(json.loads(PHOTO_PATH.read_text(encoding='utf-8')))
     observe = data.get('observe')
-    _require(_fields(observe, 'prompt'), '缺少观察提示')
-    observe = {**observe, 'examples': _sentences(observe.get('examples'), '观察', 3)}
+    _require(_fields(observe, 'title', 'prompt'), '缺少观察提示')
+    examples = _sentences(observe.get('examples'), '观察', 3)
+    _require(len(examples) == 3 and all(_fields(ex, 'time', 'scene') for ex in examples), '三句观察缺时间或场景')
+    observe = {**observe, 'examples': [_illustrated(ex, photos, '观察') for ex in examples]}
     demo = data.get('demo')
-    _require(_fields(demo, 'title', 'pair_title', 'pair_note', 'more_title'), '演示缺标题或说明')
+    _require(_fields(demo, 'title', 'prompt', 'pair_title', 'pair_note', 'more_title'), '演示缺标题或说明')
     options = _list(demo.get('options'), '演示', 2)
-    _ids(options, DEMO_IDS, '演示需依次是「我去上学」和「妈妈去学校」')
+    _ids(options, DEMO_IDS, '演示需依次是「我去上学」和「我去那所学校」')
     pairs = _list(demo.get('pairs'), '对照表')
     columns = demo.get('pair_columns')
     _require(isinstance(columns, list) and len(columns) == 2 and all(map(_text, columns)), '对照表缺两个列名')
     for option in options:
-        _require(isinstance(option.get('word'), str) and bool(THE_WORD.search(option['word'])) == (option['id'] == 'visit'),
-                 '演示里「我去上学」不加 the，「妈妈去学校」要加 the')
+        _require(_fields(option, 'label', 'rule') and option.get('word') == (
+            'go to school' if option['id'] == 'study' else 'go to the school'
+        ), '演示里「我去上学」不加 the，特指那所学校时加 the')
+    _require(all(options[0].get(k) == options[1].get(k) for k in ('before', 'after')),
+             '演示要保留同一主语和句尾')
     for index, pair in enumerate(pairs, 1):
         _purpose_place(pair, f'对照表第 {index} 行')
     more = _list(demo.get('more'), '常用说法', 2)
     _require(all(_fields(item, 'en', 'zh') and not THE_WORD.search(item['en']) for item in more), '常用说法不加 the')
-    demo = {**demo, 'pair_columns': columns,
+    demo = {**_illustrated(demo, photos, '学校演示'), 'pair_columns': columns,
             'options': [_sentence(option, f'演示「{option["id"]}」') for option in options],
             'pairs': pairs, 'more': more}
     routes = _list(data.get('routes'), '路线图', len(ROUTE_IDS))
@@ -113,18 +151,25 @@ def prepare_topic(data):
     for route in routes:
         _require(_fields(route, 'title', 'pattern', 'rule') and _fields(route.get('wrong'), 'bad', 'good'),
                  f'{route["id"]} 缺规则或常见错误')
-        prepared.append({**route, 'examples': _sentences(route.get('examples'), f'{route["id"]}', 3)})
+        prepared.append({**_illustrated(route, photos, route['id']),
+                         'compare': _pair(route.get('compare'), route['id'] + ' 对照'),
+                         'examples': _sentences(route.get('examples'), route['id'], 3)})
+    reading = data.get('reading')
+    _require(_fields(reading, 'title', 'prompt', 'explanation'), '缺少课文观察或解释')
+    reading = {**reading, 'quotes': _pair(reading.get('quotes'), '课文对照')}
     notes = data.get('notes')
     notes = _list(notes, '提醒', 2)
     used = set()
     for note in notes:
         _require(_fields(note, 'id', 'title', 'text') and note['id'] not in used, '提醒缺 ID、标题或正文，或 ID 重复')
         used.add(note['id'])
-    notes = [{**note, 'link': _link(note['link'], f'提醒「{note["id"]}」') if 'link' in note else None} for note in notes]
+    notes = [{**note, 'compare': _pair(note.get('compare'), note['id'] + ' 提醒'),
+              'link': _link(note['link'], f'提醒「{note["id"]}」') if 'link' in note else None} for note in notes]
     links = [_link(link, '相关学习') for link in _list(data.get('links'), '相关学习')]
     return {
-        'sources': list(sources.values()), 'observe': observe, 'demo': demo,
+        'sources': list(sources.values()), 'observe': observe, 'demo': demo, 'photos': photos, 'reading': reading,
         'routes': prepared, 'notes': notes, 'links': links,
+        'builder': prepare_builder(photos), 'practice': prepare_practice(photos, prepared),
     }
 
 

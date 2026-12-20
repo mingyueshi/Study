@@ -1,0 +1,111 @@
+<section class="prep-section" id="observe" aria-labelledby="observe-title" data-prep-unit>
+  <div class="prep-cat-head">
+    <h2 id="observe-title">{{ observe.title }}</h2>
+    <div class="prep-controls" role="group" aria-label="小猫怎么玩" data-cat-modes hidden>
+      <button type="button" data-cat-mode="learn" aria-pressed="true">点句子</button>
+      <button type="button" data-cat-mode="look" aria-pressed="false">看图选词</button>
+      <button type="button" data-cat-mode="listen" aria-pressed="false">听指令放猫</button>
+    </div>
+  </div>
+  <p class="prep-prompt" data-cat-intro>{{ observe.prompt }}</p>
+  <div class="prep-observe">
+    <div class="prep-room">
+      <svg class="prep-scene" viewBox="0 0 480 216" role="img" aria-labelledby="prep-scene-label" data-prep-scene>
+        <title id="prep-scene-label">{{ observe.examples.0.zh }}</title>
+        <path fill="#f7efd8" d="M0 0h480v216H0z"/>
+        <path fill="#f4d5af" d="M0 177h480v39H0z"/>
+        <path stroke="#e4bb8c" stroke-width="1" d="M0 191H480M0 210H480M135 177l-33 39M310 177l22 39M200 177l-8 39"/>
+        <path stroke="#c88e5c" stroke-width="6" d="M0 176H480"/>
+        <rect x="28" y="18" width="136" height="72" rx="5" fill="#fffdf3"/>
+        <rect x="34" y="24" width="124" height="60" fill="#bde4ec"/>
+        <circle cx="62" cy="45" r="12" fill="#ffda7a"/>
+        <path d="M34 69Q67 39 115 73T158 65V84H34Z" fill="#90c2a8"/>
+        <path d="M34 81Q64 84 102 65T158 57V84H34Z" fill="#619b80"/>
+        <path stroke="#fffdf3" stroke-width="4" d="M96 22V88M33 53H159"/>
+        <rect x="23" y="88" width="146" height="7" rx="3" fill="#c39265"/>
+        <path d="M0 106Q74 109 140 138L179 174H0" fill="#fff6db"/>
+        <path fill="#e4b27e" d="M191 32h60v5h-60z"/>
+        <path d="M199 18h17v14h-17z" fill="#53826c"/>
+        <path d="M220 11h6v21h-6z" fill="#dd895b"/>
+        <path d="m231 15 6-2 7 17-6 2z" fill="#658993"/>
+        <ellipse cx="102" cy="203" rx="65" ry="7" fill="#d6aa7c"/>
+        <ellipse cx="243" cy="200" rx="75" ry="9" fill="#d6aa7c"/>
+        <path d="M330 165q-30-35-23-57 28 12 23 57m1-12q-4-65 7-68 16 24-7 68m-2 5q10-44 28-39-2 23-28 39" fill="#699579"/>
+        <path d="M312 152h34l-6 36h-22z" fill="#c97652"/>
+        <rect class="ps-door-frame" x="366" y="32" width="88" height="172" rx="5"/>
+        <rect class="ps-door" x="374" y="40" width="72" height="164"/>
+        <path d="M385 52h50v48h-50z" fill="#f8e3c6"/>
+        <path d="M410 52v48M385 76h50" stroke="#ca9767" stroke-width="3"/>
+        <rect x="353" y="194" width="116" height="16" rx="8" fill="#749980"/>
+        <circle class="ps-knob" cx="438" cy="128" r="4.5"/>
+        <path class="ps-box-back" d="M60 130 140 130 154 118 74 118Z"/>
+        <path class="ps-box-flap" d="M60 130 74 118 60 96 46 110Z"/>
+        <path class="ps-box-flap" d="M140 130 154 118 168 96 154 110Z"/>
+        <rect class="ps-lid" x="54" y="116" width="99" height="16" rx="3"/>
+        <g class="ps-cat" data-prep-cat>
+          <path class="ps-cat-tail" d="M16 -9C29 -7 35 -13 34 -24"/>
+          <path class="ps-cat-tail-fill" d="M16 -9C29 -7 35 -13 34 -24"/>
+          <ellipse class="ps-cat-body" cx="0" cy="-17" rx="19" ry="16"/>
+          <path class="ps-cat-stripe" d="M7 -29Q12 -25 9 -20M13 -26Q17 -22 15 -18"/>
+          <ellipse class="ps-cat-paw" cx="-8" cy="-3.5" rx="7" ry="3.6"/>
+          <ellipse class="ps-cat-paw" cx="8" cy="-3.5" rx="7" ry="3.6"/>
+          <path class="ps-cat-ear" d="M-14 -53-11 -69-2 -57Z"/>
+          <path class="ps-cat-ear" d="M14 -53 11 -69 2 -57Z"/>
+          <circle class="ps-cat-head" cx="0" cy="-44" r="16"/>
+          <path class="ps-cat-ear-inner" d="M-11.5 -55.5-10.3 -64.5-4.6 -57.6Z"/>
+          <path class="ps-cat-ear-inner" d="M11.5 -55.5 10.3 -64.5 4.6 -57.6Z"/>
+          <path class="ps-cat-stripe" d="M-6 -58.5v4M0 -60v4.5M6 -58.5v4"/>
+          <circle class="ps-cat-eye" cx="-6" cy="-46" r="2.2"/>
+          <circle class="ps-cat-eye" cx="6" cy="-46" r="2.2"/>
+          <path class="ps-cat-nose" d="M-2.6 -39.5h5.2L0 -36.2Z"/>
+          <path class="ps-cat-line" d="M0 -36.2v1.9m0 0q-3-2.6-5-.8m5 .8q3-2.6 5-.8M-14 -40h-12M-13.5 -36-25 -33.5M14 -40h12M13.5 -36 25 -33.5"/>
+        </g>
+        <path class="ps-box-front" d="M60 130 140 130 148 204 52 204Z"/>
+        <path class="ps-box-tape" d="M100 130 104 204"/>
+        <path d="M69 166h20v15H69z" fill="#fff0d9"/>
+        <path d="M73 171h12m-12 5h8" stroke="#b68151" stroke-width="1.5"/>
+        <rect class="ps-table-top" x="192" y="126" width="104" height="12" rx="3"/>
+        <rect class="ps-table-leg" x="204" y="138" width="9" height="66" rx="2"/>
+        <rect class="ps-table-leg" x="275" y="138" width="9" height="66" rx="2"/>
+      </svg>
+      <div class="prep-locations" data-cat-targets hidden>
+        {% for example in observe.examples %}
+        <button type="button" data-cat-target="{{ example.spot }}">{{ example.target }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="prep-spots" role="group" aria-label="猫在哪儿" data-prep-spots>
+      {% for example in observe.examples %}
+      <button type="button" class="prep-spot prep-{{ example.word }}" data-prep-spot="{{ example.spot }}"
+              data-prep-say="{{ example.en }}" data-instruction="{{ example.instruction }}" data-hint="{{ example.hint }}"
+              data-question="{{ example.before }}___{{ example.after }}" data-word="{{ example.word }}"
+              aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="朗读 {{ example.en }} {{ example.zh }}">
+        <span lang="en" class="prep-spot-en">{{ example.before }}<strong>{{ example.word }}</strong>{{ example.after }}</span>
+        <span class="prep-zh">{{ example.zh }}</span>
+      </button>
+      {% endfor %}
+    </div>
+    <div class="prep-cat-task" data-cat-task hidden>
+      <p class="prep-cat-step" data-cat-step></p>
+      <div data-cat-look>
+        <p lang="en" data-cat-question></p>
+        <div class="prep-controls" role="group" aria-label="选一个词补全句子">
+          <button type="button" lang="en" data-cat-word="in">in</button>
+          <button type="button" lang="en" data-cat-word="on">on</button>
+          <button type="button" lang="en" data-cat-word="at">at</button>
+        </div>
+      </div>
+      <div data-cat-listen>
+        <button type="button" class="prep-action" data-cat-sound data-prep-say="{{ observe.examples.0.instruction }}">听指令</button>
+        <details><summary>看英文指令</summary><p data-cat-script lang="en"></p></details>
+      </div>
+      <p role="status" data-cat-feedback></p>
+      <div class="prep-controls" data-cat-solved hidden>
+        <button type="button" data-cat-read data-prep-say="{{ observe.examples.0.en }}">听完整句</button>
+        <button type="button" data-cat-next>下一题</button>
+      </div>
+    </div>
+  </div>
+  <p class="prep-audio-status" data-prep-audio role="status"></p>
+  <p class="prep-takeaway" data-cat-takeaway>{{ observe.takeaway }}</p>
+</section>

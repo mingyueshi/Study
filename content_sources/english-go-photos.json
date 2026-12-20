@@ -1,0 +1,92 @@
+{
+  "home": {
+    "file": "home.jpg",
+    "alt": "一栋浅色住宅，门前有几级台阶，门廊旁摆着花草。",
+    "caption": "沿着台阶找一找，家门在哪儿？",
+    "author": "David Sawyer",
+    "url": "https://commons.wikimedia.org/wiki/File:Craftsman_House_(2565863609).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "classroom": {
+    "file": "classroom.jpg",
+    "alt": "明亮的教室里，几排课桌椅朝着讲台和黑板。",
+    "caption": "从课桌往前看，能看到讲台和黑板。",
+    "author": "Darklanlan",
+    "url": "https://commons.wikimedia.org/wiki/File:Classroom2.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "school": {
+    "file": "school.jpg",
+    "alt": "小学门口有斑马线，校门后面是红色的教学楼。",
+    "caption": "找一找斑马线后面的校门。",
+    "author": "N509FZ",
+    "url": "https://commons.wikimedia.org/wiki/File:Jingxi_Primary_School_Affiliated_to_Beijing_No._8_High_School,_south_gate_(20240407144943).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "park": {
+    "file": "park.jpg",
+    "alt": "公园里有一条弯弯的小路，草地旁放着一张长椅。",
+    "caption": "在小路转弯的地方，找找长椅。",
+    "author": "waferboard",
+    "url": "https://commons.wikimedia.org/wiki/File:Path_and_bench_(7636732316).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "swim": {
+    "file": "swim.jpg",
+    "alt": "游泳者在水中一臂前伸，另一臂弯曲着抬出水面。",
+    "caption": "看水面上弯起的手臂，手指上还挂着水珠。",
+    "author": "Schwimmschule Steiner / © Dominik Krawczyk - FujiUser",
+    "url": "https://commons.wikimedia.org/wiki/File:Front_cawl_stroke_training.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "walk": {
+    "file": "walk.jpg",
+    "alt": "两个人手牵着手，走在两旁长满大树的小路上。",
+    "caption": "沿着树荫下的小路，找找散步的人。",
+    "author": "Garry Knight",
+    "url": "https://commons.wikimedia.org/wiki/File:Couple_in_Green_Park.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "bus": {
+    "file": "bus.jpg",
+    "alt": "一辆白色和橙色相间的公交车，车头有线路显示屏。",
+    "caption": "坐公交车前，先看车头的线路牌。",
+    "author": "Nissangeniss",
+    "url": "https://commons.wikimedia.org/wiki/File:BYD_K9A_Bus_is_running_Guangzhou_Trolley_Bus_Line_583.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "bike": {
+    "file": "bike.jpg",
+    "alt": "红砖墙边停着一辆蓝色自行车，后轮上方装着车篮。",
+    "caption": "这辆自行车的篮子装在前面还是后面？",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "url": "https://commons.wikimedia.org/wiki/File:Blue_bicycle_against_a_brick_wall,_Quebec_City.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "camp": {
+    "file": "camp.jpg",
+    "alt": "绿色帐篷搭在水边，平静的水面映出粉色的天空。",
+    "caption": "找找水边的帐篷，它是什么颜色的？",
+    "author": "Nikhil More",
+    "url": "https://commons.wikimedia.org/wiki/File:Tent_camping.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "picnic": {
+    "file": "picnic.jpg",
+    "alt": "铺在地上的黄色野餐布上摆着面包、蔬菜和餐具。",
+    "caption": "看看野餐布，你能找到几种食物？",
+    "author": "Ella Olsson",
+    "url": "https://commons.wikimedia.org/wiki/File:Picnic_with_homemade_food_(29226884977).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  }
+}

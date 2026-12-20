@@ -2,98 +2,37 @@
 {% load static %}
 {% block title %}look、see、watch 都是「看」 · 乐学堂{% endblock %}
 {% block content %}
-<link rel="stylesheet" href="{% static 'english_looking/looking.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'english_looking/looking.css' %}?v=3">
+<link rel="stylesheet" href="{% static 'english_looking/growth.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'english_looking/quiz.css' %}?v=1">
 <script src="{% static 'speech.js' %}" defer></script>
-<script src="{% static 'english_looking/looking.js' %}?v=1" defer></script>
+<script src="{% static 'english_looking/looking.js' %}?v=2" defer></script>
+<script src="{% static 'english_looking/find.js' %}?v=1" defer></script>
+<script src="{% static 'english_looking/growth.js' %}?v=1" defer></script>
+<script src="{% static 'english_looking/quiz.js' %}?v=1" defer></script>
 <div class="lk" data-lk>
-  {% include 'grammar/_topic_hero.html' with title='look、see、watch 都是「看」' intro='中文都说「看」。先分清是朝它看、看见了，看了一阵子，还是一动不动地盯着，再选词。' only %}
+  {% include 'grammar/_topic_hero.html' with title='look、see、watch 都是「看」' intro='往那边看了，就一定能看见吗？' only %}
+  <dialog class="lk-viewer" aria-label="看大图" data-lk-viewer>
+    <form method="dialog"><p></p><button type="submit" autofocus>关闭</button></form>
+    <div class="lk-viewer-frame"></div>
+  </dialog>
   <div class="lk-workspace" data-sidebar-layout=".lk-sidebar" data-sidebar-width="258px" data-sidebar-breakpoint="900" data-sidebar-label="本页目录">
     <div class="lk-reading">
-      <noscript><p>启用 JavaScript 后可以切换三道目光、听例句读音，并在选一选里即时核对。</p></noscript>
-      <p class="lk-hint">点英语句子可以听读音。</p>
+      <noscript><p>启用 JavaScript 后可以找动物、点读和切换视线。下面可以直接阅读并核对答案。</p></noscript>
+      {% include 'english_looking/_find.html' %}
 
       <section class="lk-section" id="observe" aria-labelledby="observe-title">
         <h2 id="observe-title">{{ observe.title }}</h2>
         <p class="lk-prompt">{{ observe.prompt }}</p>
-        {# 四道目光各占一组，只显示当前的一组；箭头跟着虚线，圆环套住看见的东西，秒表表示看了一阵子，瞪大的眼睛表示一动不动地盯着。#}
         <div class="lk-observe">
-          <svg class="lk-scene" viewBox="0 0 480 216" role="img" aria-labelledby="lk-scene-label" data-lk-scene>
-            <title id="lk-scene-label">{{ observe.examples.0.caption }}</title>
-            <defs>
-              <marker id="lk-arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path class="ls-arrow" d="M0 0 10 5 0 10Z"/>
-              </marker>
-            </defs>
-            <path class="ls-floor" d="M14 204H466"/>
-            <path class="ls-trunk" d="M402 204V126"/>
-            <path class="ls-branch" d="M402 144Q368 136 322 126"/>
-            <ellipse class="ls-crown" cx="406" cy="86" rx="58" ry="46"/>
-            <ellipse class="ls-crown" cx="366" cy="104" rx="26" ry="20"/>
-            <g class="ls-bird">
-              <path class="ls-bird-tail" d="M320 118l-15-9 3 12z"/>
-              <ellipse class="ls-bird-body" cx="332" cy="116" rx="13" ry="9"/>
-              <path class="ls-bird-wing" d="M324 115q8-7 16-1"/>
-              <circle class="ls-bird-head" cx="344" cy="107" r="7.5"/>
-              <path class="ls-bird-beak" d="M351 105l8 3-8 3z"/>
-              <circle class="ls-bird-eye" cx="346" cy="105.5" r="1.6"/>
-            </g>
-            <g class="ls-girl" transform="translate(72 204)">
-              <path class="ls-girl-dress" d="M-13 -50H13L23 0H-23Z"/>
-              <path class="ls-girl-arm" d="M-12 -44l-9 16M12 -44l14 8"/>
-              <circle class="ls-girl-hair" cx="0" cy="-68" r="17"/>
-              <circle class="ls-girl-side" cx="-18" cy="-62" r="5.5"/>
-              <circle class="ls-girl-side" cx="18" cy="-62" r="5.5"/>
-              <circle class="ls-girl-face" cx="0" cy="-66" r="14"/>
-              <path class="ls-girl-fringe" d="M-14 -68q2-10 14-10t14 10q-7-5-14-5t-14 5z"/>
-              <circle class="ls-girl-eye" cx="-5" cy="-66" r="1.8"/>
-              <circle class="ls-girl-eye" cx="5" cy="-66" r="1.8"/>
-              <path class="ls-girl-smile" d="M-4 -59q4 4 8 0"/>
-            </g>
-            <g class="ls-cat" transform="translate(170 204)">
-              <path class="ls-cat-tail" d="M16 -9C29 -7 35 -13 34 -24"/>
-              <path class="ls-cat-tail-fill" d="M16 -9C29 -7 35 -13 34 -24"/>
-              <ellipse class="ls-cat-body" cx="0" cy="-17" rx="19" ry="16"/>
-              <path class="ls-cat-stripe" d="M7 -29Q12 -25 9 -20M13 -26Q17 -22 15 -18"/>
-              <ellipse class="ls-cat-paw" cx="-8" cy="-3.5" rx="7" ry="3.6"/>
-              <ellipse class="ls-cat-paw" cx="8" cy="-3.5" rx="7" ry="3.6"/>
-              <path class="ls-cat-ear" d="M-14 -53-11 -69-2 -57Z"/>
-              <path class="ls-cat-ear" d="M14 -53 11 -69 2 -57Z"/>
-              <circle class="ls-cat-head" cx="0" cy="-44" r="16"/>
-              <path class="ls-cat-ear-inner" d="M-11.5 -55.5-10.3 -64.5-4.6 -57.6Z"/>
-              <path class="ls-cat-ear-inner" d="M11.5 -55.5 10.3 -64.5 4.6 -57.6Z"/>
-              <path class="ls-cat-stripe" d="M-6 -58.5v4M0 -60v4.5M6 -58.5v4"/>
-              <circle class="ls-cat-eye" cx="-6" cy="-46" r="2.2"/>
-              <circle class="ls-cat-eye" cx="6" cy="-46" r="2.2"/>
-              <path class="ls-cat-nose" d="M-2.6 -39.5h5.2L0 -36.2Z"/>
-              <path class="ls-cat-line" d="M0 -36.2v1.9m0 0q-3-2.6-5-.8m5 .8q3-2.6 5-.8M-14 -40h-12M-13.5 -36-25 -33.5M14 -40h12M13.5 -36 25 -33.5"/>
-            </g>
-            {% for example in observe.examples %}
-            <g class="ls-sight lk-{{ example.verb }}{% if forloop.first %} is-on{% endif %}" data-lk-view="{{ example.view }}">
-              {% if example.view == 'look' %}
-              <path class="ls-sight-dash" d="M88 134Q196 44 304 106" marker-end="url(#lk-arrow-head)"/>
-              {% elif example.view == 'see' %}
-              <path class="ls-sight-line" d="M88 138Q196 72 306 112"/>
-              <circle class="ls-halo" cx="336" cy="111" r="27"/>
-              <path class="ls-spark" d="M306 80v12M300 86h12M366 84v12M360 90h12M372 128v10M367 133h10"/>
-              {% elif example.view == 'watch' %}
-              <path class="ls-sight-line" d="M188 158Q252 126 308 120"/>
-              <circle class="ls-watch-face" cx="168" cy="114" r="11"/>
-              <path class="ls-watch-hand" d="M168 114v-7M168 114l5 3M164 99h8M168 99v4"/>
-              {% elif example.view == 'stare' %}
-              <path class="ls-sight-line" d="M182 155L306 118"/>
-              <circle class="ls-eye" cx="163.5" cy="158" r="5.4"/>
-              <circle class="ls-eye" cx="176.5" cy="158" r="5.4"/>
-              <circle class="ls-eye-pupil" cx="165.2" cy="157.6" r="2.3"/>
-              <circle class="ls-eye-pupil" cx="178.2" cy="157.6" r="2.3"/>
-              <path class="ls-eye-line" d="M157 150q6-5 13 0M170 150q6-5 13 0"/>
-              {% endif %}
-            </g>
-            {% endfor %}
-          </svg>
+          <div class="lk-diagram">
+            {% include 'english_looking/_sights.html' %}
+            <p data-lk-caption-text aria-live="polite">{{ observe.examples.0.caption }}</p>
+          </div>
           <div class="lk-spots" role="group" aria-label="四句话" data-lk-spots>
             {% for example in observe.examples %}
             <button type="button" class="lk-spot lk-{{ example.verb }}" data-lk-spot="{{ example.view }}" data-lk-caption="{{ example.caption }}" data-lk-say="{{ example.en }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="朗读 {{ example.en }}，目光换成{{ example.gist }}">
-              <span class="lk-spot-head"><b lang="en">{{ example.word }}</b><span>{{ example.gist }}</span></span>
+              <span class="lk-spot-head"><b>{{ example.gist }}</b>{% include 'english_looking/_speaker.html' %}</span>
               <span lang="en" class="lk-spot-en">{{ example.before }}<strong>{{ example.word }}</strong>{{ example.after }}</span>
               <span class="lk-zh">{{ example.zh }}</span>
             </button>
@@ -104,13 +43,13 @@
         <p class="lk-audio-status" data-lk-audio role="status"></p>
       </section>
 
+      {% include 'english_looking/_growth.html' %}
       <section class="lk-section" id="verbs" aria-labelledby="verbs-title">
         <h2 id="verbs-title">{{ verbs.title }}</h2>
         <p class="lk-intro">{{ verbs.intro }}</p>
         <div class="lk-cards">
           {% for card in verbs.cards %}{% include 'english_looking/_card.html' with card=card prefix='verb' %}{% endfor %}
         </div>
-        <p class="lk-audio-status" data-lk-audio role="status"></p>
       </section>
 
       <section class="lk-section" id="more" aria-labelledby="more-title">
@@ -119,108 +58,71 @@
         <div class="lk-cards">
           {% for card in more.cards %}{% include 'english_looking/_card.html' with card=card prefix='more' %}{% endfor %}
         </div>
-        <p class="lk-audio-status" data-lk-audio role="status"></p>
       </section>
 
+      {% include 'english_looking/_pairs.html' %}
       <section class="lk-section" id="phrases" aria-labelledby="phrases-title">
         <h2 id="phrases-title">{{ phrases.title }}</h2>
         <p class="lk-intro">{{ phrases.intro }}</p>
+        <div class="lk-switch" data-lk-filters hidden>
+          <button type="button" data-lk-filter="all" aria-pressed="true">全部</button>
+          {% for card in verbs.cards|add:more.cards %}<button type="button" lang="en" class="lk-{{ card.verb }}" data-lk-filter="{{ card.verb }}" aria-pressed="false">{{ card.verb }}</button>{% endfor %}
+          <button type="button" data-lk-cover aria-pressed="false">遮住中文</button>
+        </div>
         <ul class="lk-chips">
-          {% for item in phrases.items %}<li>{% include 'english_looking/_phrase.html' with phrase=item %}</li>{% endfor %}
+          {% for item in phrases.items %}<li data-lk-chip="{{ item.verb }}">{% include 'english_looking/_phrase.html' with phrase=item %}</li>{% endfor %}
         </ul>
         <p class="lk-audio-status" data-lk-audio role="status"></p>
       </section>
 
-      <section class="lk-section" id="pairs" aria-labelledby="pairs-title">
-        <h2 id="pairs-title">{{ pairs.title }}</h2>
-        <p class="lk-intro">{{ pairs.intro }}</p>
-        <div class="lk-pairs">
-          {% for pair in pairs.items %}
-          <article class="lk-pair" id="pair-{{ pair.id }}" aria-labelledby="pair-{{ pair.id }}-title">
-            <h3 id="pair-{{ pair.id }}-title">{{ pair.title }}</h3>
-            <div class="lk-pair-sides">
-              {% for side in pair.sides %}
-              <div class="lk-pair-side lk-{{ side.verb }}">
-                {% include 'english_looking/_phrase.html' with phrase=side %}
-                {% include 'english_looking/_sentence.html' with example=side.sentence %}
-              </div>
-              {% endfor %}
-            </div>
-            <p class="lk-tip">{{ pair.tip }}</p>
-          </article>
-          {% endfor %}
-        </div>
-        <p class="lk-audio-status" data-lk-audio role="status"></p>
-      </section>
-
-      <section class="lk-section" id="quiz" aria-labelledby="quiz-title" data-lk-quiz>
-        <h2 id="quiz-title">{{ quiz.title }}</h2>
-        <p class="lk-intro">{{ quiz.intro }}</p>
-        <div class="lk-quiz-tools">
-          <p class="lk-progress" data-lk-progress hidden>已答对 <b>0</b>／{{ quiz.questions|length }}</p>
-          <button type="button" data-lk-reset hidden>重新做一遍</button>
-        </div>
-        <ol class="lk-quiz">
-          {% for question in quiz.questions %}
-          <li class="lk-question" data-lk-question data-answer="{{ question.answer }}">
-            <p class="lk-question-en" lang="en">{{ question.blank.0 }}<span class="lk-blank" data-lk-blank><span class="lk-vh">空位</span><span aria-hidden="true">___</span></span>{{ question.blank.1 }}</p>
-            <p class="lk-question-clue">{{ question.clue }}</p>
-            <div class="lk-options" role="group" aria-label="选一个词">
-              {% for option in question.options %}
-              <button type="button" data-lk-option="{{ option }}" aria-pressed="false" lang="en">{{ option }}</button>
-              {% endfor %}
-            </div>
-            <p class="lk-feedback" data-lk-feedback role="status"></p>
-            <div class="lk-answer" data-lk-answer hidden>
-              <p><strong lang="en">{{ question.sentence }}</strong></p>
-              <p>{{ question.why }}</p>
-              <div class="lk-answer-actions">
-                <button type="button" data-lk-say="{{ question.sentence }}">听完整句</button>
-                <button type="button" data-lk-retry>再练一次</button>
-              </div>
-            </div>
-            <noscript><p class="lk-answer"><strong>答案</strong> <span lang="en">{{ question.answer }}</span>。{{ question.why }}</p></noscript>
-          </li>
-          {% endfor %}
-        </ol>
-        <p class="lk-audio-status" data-lk-audio role="status"></p>
-      </section>
+      {% include 'english_looking/_quiz.html' %}
 
       <section class="lk-section" id="notes" aria-labelledby="notes-title">
-        <h2 id="notes-title">几句提醒</h2>
+        <h2 id="notes-title">换个说法，意思变了吗？</h2>
         <ul class="lk-notes">
           {% for note in notes %}
-          <li>
+          <li id="{{ note.id }}" data-lk-unit>
             <h3>{{ note.title }}</h3>
-            <p>{{ note.text }}{% if note.link %} <a class="lk-more" href="{{ note.link.url }}">{{ note.link.label }} <span aria-hidden="true">→</span></a>{% endif %}</p>
+            <div class="lk-note-examples">
+              {% for example in note.compare %}<div class="lk-{{ example.verb }}">{% include 'english_looking/_sentence.html' with example=example %}</div>{% endfor %}
+            </div>
+            <p>{{ note.text }}{% if note.link %} <a class="lk-more" href="{{ note.link.url }}">{{ note.link.label }} →</a>{% endif %}</p>
+            <p class="lk-audio-status" data-lk-audio role="status"></p>
           </li>
           {% endfor %}
         </ul>
       </section>
 
+      <a class="lk-return" href="#quiz" data-lk-return hidden>返回刚才的题目 ↓</a>
       <details class="lk-references">
-        <summary>参考资料（需联网）</summary>
-        <ul>{% for source in sources %}<li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.label }} <span aria-hidden="true">↗</span></a></li>{% endfor %}</ul>
+        <summary>参考资料与照片出处</summary>
+        <ul>{% for source in sources %}<li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.label }} ↗</a></li>{% endfor %}</ul>
+        <h3>实景照片</h3>
+        <ul>
+          {% for id, photo in photos.items %}
+          <li id="credit-{{ id }}"><a href="{{ photo.url }}" target="_blank" rel="noopener noreferrer">{{ photo.alt }}</a> · {{ photo.author }} · <a href="{{ photo.license_url }}" target="_blank" rel="noopener noreferrer">{{ photo.license }}</a></li>
+          {% endfor %}
+        </ul>
       </details>
     </div>
 
     <aside class="lk-sidebar">
       <nav aria-label="本页目录">
         <h2>本页目录</h2>
+        <a href="#find">实景找动物</a>
         <a href="#observe">{{ observe.title }}</a>
-        <a href="#verbs">{{ verbs.title }}</a>
-        <a href="#more">{{ more.title }}</a>
-        <a href="#phrases">{{ phrases.title }}</a>
-        <a href="#pairs">{{ pairs.title }}</a>
+        <a href="#growth">看小种子长大</a>
+        <a href="#verbs">look、see、watch</a>
+        <a href="#more">read、visit、stare</a>
+        <a href="#pairs">容易混的说法</a>
+        <a href="#phrases">常用搭配</a>
         <a href="#quiz">{{ quiz.title }}</a>
-        <a href="#notes">几句提醒</a>
+        <a href="#notes">换个说法</a>
       </nav>
-      {% if links %}
       <nav aria-label="相关学习">
         <h2>相关学习</h2>
         {% for link in links %}<a href="{{ link.url }}">{{ link.label }} <span aria-hidden="true">→</span></a>{% endfor %}
       </nav>
-      {% endif %}
     </aside>
   </div>
 </div>

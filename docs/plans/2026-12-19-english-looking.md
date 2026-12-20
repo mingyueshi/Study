@@ -50,3 +50,22 @@ mingyueshi/Study 的 main 基线 6ebaa0b；工作区另有同日未提交的 in�
 - 补充之后（同日）：`manage.py test grammar.test_looking grammar.test_prepositions grammar.test_navigation` 15 项通过；全量 `manage.py test`（隔离库副本）1091 项通过、17 项跳过；`make test-frontend` 251 项通过。无头 Chromium 15 项浏览器回归整套重跑通过，按四道目光、十四条说法、四对对照和十二道题更新：瞪大的眼睛只在 stare 的目光里显示、秒表只在 watch 里；初始可见的点读按钮 52 个；四句话在 560 以下和 1180 以上竖排，中间宽度两行两列。另截图看了 stare 的目光、1440 宽的观察一节和 760 宽的整页。8012 的本地服务为加载补充重启，只读核对了点读按钮 64 个和十二道题的答案。
 - 未验证：本机只有 Chromium，Safari 内核未测；语音用测试桩捕获文本，未实听；未做独立验收；未提交、推送或部署。
 - 待人工复核：例句和规则为自编，尤其是「说看见时 see 一般不用进行时」的提醒、「说 watch a film 也可以」的说明、visit 用于看望和参观的分工，以及 stare 的「眼睛一动不动」和「一直盯着人看不太礼貌」。参考资料列的是牛津高阶 look、see、watch、read、visit、stare 六个词条，需联网。
+
+## 第二轮 · 看向哪里，看到了什么，怎样观察变化
+
+本轮基线 main 482ec30。看过实际入口、现有四道目光、六个动词、十四个说法、四组对照与十二题。原图能解释视线，孩子没机会自己寻找目标。有些例句把情境差异写成绝对正误，练习答错只有同一句反馈，整页找原题困难。保留 english-go、english-prepositions 两轮工作区改动和所有旧入口、锚点。按前两轮的实景和互动方式优化，只读使用，不增加账号、学习记录、奖励或网络依赖。
+
+1. 主控维护 grammar/looking.py、english-looking.json、原模板和样式脚本、grammar/test_looking.py、浏览器回归和相关文档。先补校验，利用静态实景的坐标让孩子亲手找小动物，保留视线示意图和四种点读。核对词典，按语境修正“先看才看见”等绝对规则，给六词、对照、搭配补实景与用法。
+2. 素材独立写入 static/english_looking/photos/ 和 content_sources/english-looking-photos.json。核对真实照片、许可、署名与图中落点。照片按 ID 引用。
+3. 课文活动独立维护 grammar/looking_growth.py、grammar/test_looking_growth.py、content_sources/english-looking-growth.json、templates/english_looking/_growth.html、static/english_looking/growth.js 与 growth.css。四下 Unit 4 小种子故事配实景分步观察，分清 look at、see、watch。
+4. 练习独立维护同结构 looking_quiz 及 _quiz.html、english-looking-quiz.json、quiz.js 与 quiz.css。复用已校验的十二道填空，另做实景与听辨，按错项反馈，回看例句和错题重练。主控在原页面中移除旧交互并接入新模块。各模块结构校验先于内容源。
+5. 重点防止照片裁剪造成选区偏移、练习多解、相关链接跳走丢失作答。整合后验证隔离库、浏览器手指和键盘操作、主题字号、无脚本、语音失败与各入口。请独立会话只读复验。回退仅撤销本轮 looking 改动及文档相应段落，无数据迁移。无待定事项。
+
+### 第二轮交付与复验（2026-12-20）
+
+- 在 main 的 482ec30 上完成本地改动。十五张实景照片随项目保存，原图页、作者、说明与许可逐张关联。找动物使用完整照片的百分比坐标，可点选、用键盘移动、看线索和揭晓。原四道目光保留。小种子活动用三株不同向日葵的照片对照生长阶段，区分两句课文和一句看图补句。
+- 六张词卡与六组对照支持点读和放大。十八条搭配可以筛选、遮中文。填空十二题保留原 ID，另有实景和听辨各六题。答错按选项提示，回看讲解后返回原题，首答、订正和错题重练只保留在本页。维护说明见[英语动词辨析](../../content_sources/README.md#英语动词辨析)。
+- 隔离 SQLite 运行 `.venv/bin/python manage.py test grammar words catalog.tests learning.tests phrases --noinput`，共 243 项，240 项通过，2 项需 PostgreSQL 行锁，1 项因场景词库为空跳过。`make test-frontend` 504 项通过，`make test-content-sources`、`manage.py check`、`git diff --check` 通过。修正教材链接后重跑 `grammar.test_looking grammar.test_looking_growth grammar.test_looking_quiz`，13 项全部通过。
+- 独立只读复核发现三道题回看缺相关例句、窄屏揭晓时白圈可能在屏外、回看切组后返回按钮消失、键盘返回原题失焦。补例句、定位照片、让返回按钮跟随当前组、锚点跳转后恢复题目焦点。独立会话重跑三种浏览器，在 320 × 646 下复验四项通过，并检查了照片、听辨兜底、各题回看、全部锚点及错题轮。
+- 局域网联调发现四下课文链接误用了上册代码，已改用 `primary-english-second`。独立会话从专题打开四下 Unit 4《小种子之歌》核对两句原文通过。按[浏览器回归](../local-development.md#回归检查)在有课程数据的 8012 服务执行 `scripts/test_english_looking_browser.cjs`，Chromium、WebKit、Firefox 全部通过。覆盖触摸、键盘、四道目光、遮中文、小种子、24 题、21 题首答正确与 3 题订正、错题轮、无脚本、朗读失败、320～1440 宽度和阅读主题。另查学习广场、语法总览、语法初认识、口诀与时空指南入口，以及介词、口诀、go 的落点均通过。
+- 只在本机浏览器模拟窄屏，语音验证了传入的文本与失败反馈，未做真机或扬声器听感测试。未提交、推送或部署。

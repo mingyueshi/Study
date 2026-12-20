@@ -1,0 +1,39 @@
+{
+  "prompt": "把 I 换成 She，再选昨天。动词怎么变？",
+  "activity_note": "这次先说去做什么。换成上学、去学校、回家或去公园，还能说怎么去。",
+  "subjects": [
+    {"id": "I", "label": "我"},
+    {"id": "You", "label": "你"},
+    {"id": "He", "label": "他"},
+    {"id": "She", "label": "她"},
+    {"id": "We", "label": "我们"},
+    {"id": "They", "label": "他们"}
+  ],
+  "times": [
+    {"id": "often", "label": "平常", "zh": "常常"},
+    {"id": "yesterday", "label": "昨天", "zh": "昨天"},
+    {"id": "tomorrow", "label": "明天", "zh": "明天会"}
+  ],
+  "forms": {
+    "go": "说平常的习惯，I、you、we、they 搭配 go。",
+    "goes": "说平常的习惯，he、she 搭配 goes。",
+    "went": "说昨天已经发生的事，不管谁出发都用 went。",
+    "will go": "说明天会做的事，可以用 will go。will 后面用动词原形。"
+  },
+  "places": [
+    {"id": "classroom", "label": "去上学", "en": "to school", "tip": "说的是上学这件事，用 to school。"},
+    {"id": "school", "label": "去那所学校", "en": "to the school", "tip": "指双方都知道的那所学校，比如去那里接人，用 to the school。"},
+    {"id": "home", "label": "回家", "en": "home", "tip": "home 在这里已经表示“往家里去”，前面不用 to。"},
+    {"id": "park", "label": "去公园", "en": "to the park", "tip": "说的是大家都知道的那个公园，用 to the park。"},
+    {"id": "swim", "label": "去游泳", "en": "swimming", "tip": "游泳是活动，直接接 swimming。"},
+    {"id": "walk", "label": "去散步", "en": "for a walk", "tip": "把 for a walk 放在一起记，表示去散步。"},
+    {"id": "camp", "label": "去露营", "en": "camping", "tip": "露营和游泳一样，直接接活动的 -ing 形式 camping。"},
+    {"id": "picnic", "label": "去野餐", "en": "on a picnic", "tip": "把 on a picnic 放在一起记，表示去野餐。"}
+  ],
+  "via": [
+    {"id": "bus", "label": "公交车", "en": "by bus", "zh": "坐公交车"},
+    {"id": "bike", "label": "自行车", "en": "by bike", "zh": "骑自行车"},
+    {"id": "foot", "label": "步行", "en": "on foot", "zh": "步行"},
+    {"id": "none", "label": "先不说", "en": "", "zh": ""}
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "empty": {
+    "file": "empty.jpg",
+    "alt": "木桌上立着一只透明的空玻璃杯，杯底的影子落在桌面上。",
+    "caption": "透过杯口往下看，能找到水面吗？",
+    "author": "© Nevit Dilmen",
+    "url": "https://commons.wikimedia.org/wiki/File:Drinking_glass_2370.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "milk": {
+    "file": "milk.jpg",
+    "alt": "木桌上的玻璃杯里装着白色的牛奶。",
+    "caption": "看杯沿下面那圈白色的液面。杯子里装的是什么？",
+    "author": "Santeri Viinamäki",
+    "url": "https://commons.wikimedia.org/wiki/File:Glass_of_milk.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "parking": {
+    "file": "parking.jpg",
+    "alt": "街边的标牌上，红色斜线划过字母 P，下方写着 NO PARKING。",
+    "caption": "看看被划掉的 P，再读读下面的两个词。",
+    "author": "Omoeko Media",
+    "url": "https://commons.wikimedia.org/wiki/File:No_parking_signal.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "swimming": {
+    "file": "swimming.jpg",
+    "alt": "湖边竖着一块警示牌，游泳图案被红线划掉，下面写着 NO SWIMMING。",
+    "caption": "水边的牌子提醒大家不要做什么？",
+    "author": "WORT News Dept",
+    "url": "https://commons.wikimedia.org/wiki/File:No_Swimming_sign_(52000657126).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "photos": {
+    "file": "photos.jpg",
+    "alt": "林边的红白告示牌上有划掉的相机图案，下面写着 No photography。",
+    "caption": "相机图案下面的哪两个词表示禁止拍照？",
+    "author": "BabelStone",
+    "url": "https://commons.wikimedia.org/wiki/File:No_photography_sign_at_Bourne_Wood.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "fish": {
+    "file": "fish.jpg",
+    "alt": "一条烤好的整鱼摆在白盘里，旁边配着蔬菜和青柠。",
+    "caption": "面对这盘鱼，一个人可能不喜欢吃鱼，也可能只是今天不饿。",
+    "author": "Jameswasswa",
+    "url": "https://commons.wikimedia.org/wiki/File:Whole_fish.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "school": {
+    "file": "school.jpg",
+    "alt": "小学门口的金属校门关着，门楣上写着学校的名字。",
+    "caption": "想一想，怎么告诉同学自己昨天没来学校？",
+    "author": "SSR2000",
+    "url": "https://commons.wikimedia.org/wiki/File:Shihfen_Elementary_School_main_gate_20140316.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "bag": {
+    "file": "bag.jpg",
+    "alt": "一个带黑色肩带和拉链的红色双肩书包靠在墙边。",
+    "caption": "同学递来这个书包，你发现他拿错了，该怎么说？",
+    "author": "Gamingforfun365",
+    "url": "https://commons.wikimedia.org/wiki/File:School_bag_backpack.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "park": {
+    "file": "park.jpg",
+    "alt": "公园里，阳光照着绿树、草地和路边的木长椅。",
+    "caption": "把“昨天去了公园”改成“昨天没去”，动词怎么变？",
+    "author": "Nirmal Bhagwani",
+    "url": "https://commons.wikimedia.org/wiki/File:Bench_in_park.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "wallet": {
+    "file": "wallet.jpg",
+    "alt": "一只手打开黑色钱包，里面的几个夹层都是空的。",
+    "caption": "钱包里没有钱。你能用两种说法告诉朋友吗？",
+    "author": "Ljelinekl",
+    "url": "https://commons.wikimedia.org/wiki/File:Ko%C5%BEen%C3%A1_kas%C3%ADrka.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "basketball": {
+    "file": "basketball.jpg",
+    "alt": "露天篮球场上有一个篮架，蓝色地面上画着白线。",
+    "caption": "想象你和朋友来到这片球场，轮流说说谁打球、谁不打球。",
+    "author": "Everyday English",
+    "url": "https://commons.wikimedia.org/wiki/File:Basketball_court_at_park.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "hot": {
+    "file": "hot.jpg",
+    "alt": "桌子上一只深色杯子的杯口正往上冒着热气。",
+    "caption": "看到杯口的热气，怎么提醒同伴别碰？",
+    "author": "PedanticNarrativeController",
+    "url": "https://commons.wikimedia.org/wiki/File:Coffee_steaming_in_a_mug.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "apples": {
+    "file": "apples.jpg",
+    "alt": "桌上的银色果碗里盛着好几个红苹果。",
+    "caption": "同样说不喜欢吃苹果，把“我”换成“她”，哪个词要跟着变？",
+    "author": "George E. Koronaios",
+    "url": "https://commons.wikimedia.org/wiki/File:Red_apples_in_a_silver_bowl.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "chick": {
+    "file": "chick.jpg",
+    "alt": "一只淡黄色的小鸡站在草丛边，抬起头望着一旁。",
+    "caption": "如果你是公鸡，会怎么安慰这只小鸡？",
+    "author": "Prabhakaran S",
+    "url": "https://commons.wikimedia.org/wiki/File:Cute_Baby_chick.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+}

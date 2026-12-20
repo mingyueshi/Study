@@ -1,5 +1,7 @@
 import json
 
+from PIL import Image
+
 from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
 from django.test import SimpleTestCase, TestCase
@@ -29,19 +31,24 @@ class PrepositionsContentTests(SimpleTestCase):
         self.assertEqual([part['id'] for part in topic['time']['parts']], list(prepositions.PART_IDS))
         self.assertEqual([pair['id'] for group in topic['pairs']['groups'] for pair in group['items']],
                          ['tree', 'wall', 'arrive', 'places', 'transport', 'morning', 'evening-night', 'weekend', 'on-time', 'end'])
-        self.assertEqual(len(topic['quiz']['questions']), 12)
-        # 观察 3 句、两张卡各 3 句、嵌套图 4 个说法、时段 5 个、对照 8 个、易混 10 对各两个短语两句、选一选 12 句，都能点读。
-        self.assertContains(response, 'data-prep-say=', count=90)
-        self.assertContains(response, 'data-prep-say="Turn left at the end of the street."', count=1)
-        self.assertContains(response, 'data-prep-say="Go straight and turn left at the museum."', count=1)
-        self.assertContains(response, 'data-prep-say="I read books on the train."', count=1)
-        self.assertContains(response, 'data-prep-spot=', count=3)
-        self.assertContains(response, 'data-prep-spot="box" data-prep-say="The cat is in the box." aria-pressed="true"', count=1)
+        self.assertContains(response, 'data-prep-spot=', count=4)
+        self.assertContains(response, 'data-cat-target=', count=4)
         self.assertContains(response, 'data-prep-level=', count=4)
         self.assertContains(response, 'data-prep-frame=', count=4)
-        self.assertContains(response, 'data-prep-question', count=12)
-        self.assertContains(response, 'data-prep-option=', count=36)
-        self.assertEqual(topic['quiz']['questions'][0]['blank'], ('The cat is ', ' the box.'))
+        self.assertContains(response, 'data-prep-question=', count=24)
+        self.assertContains(response, 'data-stop=', count=5)
+        self.assertContains(response, 'data-trip-retell', count=1)
+        self.assertContains(response, 'data-prep-say="See you next Monday!"')
+        self.assertContains(response, 'data-prep-say="The cat is on the box."')
+        self.assertContains(response, 'data-prep-say="Turn left at the end of the street."')
+        self.assertContains(response, 'data-prep-say="Go straight and turn left at the museum."')
+        self.assertContains(response, 'data-prep-say="Susu goes out every morning."')
+        self.assertContains(response, 'id="no-prep"', count=1)
+        self.assertContains(response, 'id="journey"', count=1)
+        for group in topic['pairs']['groups']:
+            for pair in group['items']:
+                self.assertContains(response, f'id="pair-{pair["id"]}"', count=1)
+                self.assertContains(response, f'href="#pair-{pair["id"]}"')
         for source in topic['sources']:
             self.assertContains(response, f'href="{source["url"]}"')
         # 只读浏览：GET 不得创建会话。
@@ -75,7 +82,7 @@ class PrepositionsContentTests(SimpleTestCase):
 
         def swapped_spots(data):
             data['observe']['examples'][0], data['observe']['examples'][1] = data['observe']['examples'][1], data['observe']['examples'][0]
-        self._rejects(swapped_spots, '观察的三句应依次落在盒子、桌子、门口')
+        self._rejects(swapped_spots, '观察应依次为箱子里、箱盖上、桌面和门口')
 
         def unknown_route(data):
             data['links'][2]['route'] = 'no-such-page'
@@ -89,7 +96,7 @@ class PrepositionsContentTests(SimpleTestCase):
             data['sources']['in']['url'] = 'http://example.com/in'
         self._rejects(insecure_source, '来源资料或链接无效')
 
-    def test_content_validation_rejects_broken_time_contrast_and_quiz(self):
+    def test_content_validation_rejects_broken_time_contrast_and_pairs(self):
         def zoom_wrong_prep(data):
             data['time']['zoom'][2]['phrase'] = 'in Monday'
         self._rejects(zoom_wrong_prep, '嵌套图的 day 层应以 on 开头')
@@ -122,25 +129,34 @@ class PrepositionsContentTests(SimpleTestCase):
             data['pairs']['groups'][2]['items'][1]['b']['sentence'].update(word='on')
         self._rejects(pair_sentence_mismatch, '对照「end」的例句应和短语用同一个介词')
 
-        def quiz_duplicate_option(data):
-            data['quiz']['questions'][0]['options'] = ['in', 'on', 'on']
-        self._rejects(quiz_duplicate_option, '选一选第 1 题缺题干、提示或解析，或选项不是 in、on、at 各一个')
+    def test_scene_commands_time_and_journey_validation(self):
+        self._rejects(lambda d: d['observe']['examples'][1].update(instruction='Put the cat in the box.'),
+                      '观察应依次')
+        self._rejects(lambda d: d['time']['no_prep']['rows'][1]['changed'].update(en='on next Monday'),
+                      '时间词前不加介词')
+        self._rejects(lambda d: d['journey']['steps'][1].update(answer='in'), '路线第 2 步')
+        self._rejects(lambda d: d['journey']['steps'][2].update(photo='../missing'), '路线缺少照片')
+        self._rejects(lambda d: d['pairs']['groups'][0]['items'][0]['a'].update(photo='unknown'),
+                      '引用的照片不存在')
+        self._rejects(lambda d: d['place']['cards'][0]['examples'][1].update(after=' a room in town.'),
+                      '整句只能出现这一个介词')
 
-        def quiz_two_preps(data):
-            data['quiz']['questions'][0]['en'] = 'The cat is ___ the box at five.'
-        self._rejects(quiz_two_preps, '选一选第 1 题填上答案后，整句应只出现这一个介词')
-
-        def quiz_two_blanks(data):
-            data['quiz']['questions'][0]['en'] = 'The cat is ___ ___ box.'
-        self._rejects(quiz_two_blanks, '选一选第 1 题应只有一个空')
-
-        def quiz_missing_answer(data):
-            data['quiz']['questions'][0]['answer'] = 'under'
-        self._rejects(quiz_missing_answer, '选一选第 1 题填上答案后')
-
-        def quiz_narrow_answers(data):
-            data['quiz']['questions'] = [question for question in data['quiz']['questions'] if question['answer'] == 'in']
-        self._rejects(quiz_narrow_answers, '选一选的答案应覆盖 in、on、at')
+    def test_real_photo_files_credits_and_annotations(self):
+        response = self.client.get(reverse('english-prepositions'))
+        photos = response.context['photos']
+        self.assertEqual(len(photos), 12)
+        self.assertContains(response, 'class="prep-photo"', count=8)
+        for key, photo in photos.items():
+            with self.subTest(key):
+                self.assertContains(response, f'id="credit-{key}"', count=1)
+                self.assertContains(response, f'src="/static/{photo["src"]}"')
+                with Image.open(settings.BASE_DIR / 'static' / photo['src']) as image:
+                    self.assertGreaterEqual(image.width, 800)
+                    image.verify()
+        for change in ({'url': 'http://example.org'}, {'file': '../bird.jpg'},
+                       {'author': ''}, {'focus': {'label': '鸟', 'x': 85, 'y': 5, 'w': 30, 'h': 20}}):
+            with self.subTest(change), self.assertRaises(ImproperlyConfigured):
+                prepositions._photos({'bird': {**photos['bird'], **change}})
 
     def _rejects(self, mutate, message):
         with self.assertRaises(ImproperlyConfigured, msg=message) as caught:

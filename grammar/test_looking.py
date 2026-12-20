@@ -4,6 +4,7 @@ from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
 from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
+from django.utils.html import escape
 
 from . import looking
 
@@ -25,10 +26,15 @@ class LookingContentTests(SimpleTestCase):
         self.assertEqual([example['view'] for example in topic['observe']['examples']], list(looking.VIEWS))
         self.assertEqual([card['verb'] for card in topic['verbs']['cards']], list(looking.MAIN_VERBS))
         self.assertEqual([card['verb'] for card in topic['more']['cards']], list(looking.MORE_VERBS))
-        self.assertEqual([pair['id'] for pair in topic['pairs']['items']], ['look-see', 'tv-film', 'watch-stare', 'read-look'])
-        self.assertEqual(len(topic['quiz']['questions']), 12)
-        # 观察 4 句、六张卡各 3 句、常用说法 14 个、四对各两个短语两句、选一选 12 句，都能点读。
-        self.assertContains(response, 'data-lk-say=', count=64)
+        self.assertEqual([pair['id'] for pair in topic['pairs']['items']],
+                         ['look-see', 'tv-film', 'watch-stare', 'read-look', 'visit-see', 'map'])
+        self.assertEqual(len(topic['quiz']['questions']), 24)
+        self.assertEqual(len(topic['phrases']['items']), 18)
+        for card in topic['verbs']['cards'] + topic['more']['cards']:
+            for example in card['examples']:
+                self.assertContains(response, f'data-lk-say="{escape(example["en"])}"')
+        for item in topic['quiz']['questions']:
+            self.assertContains(response, f'id="{item["target"]}"', count=1)
         self.assertContains(response, 'data-lk-say="The cat is watching the bird."', count=1)
         self.assertContains(response, 'data-lk-say="The cat is staring at the bird."', count=1)
         self.assertContains(response, 'data-lk-say="See you!"', count=1)
@@ -38,8 +44,8 @@ class LookingContentTests(SimpleTestCase):
         self.assertContains(response, 'class="ls-sight lk-see" data-lk-view="see"', count=1)
         self.assertContains(response, 'class="ls-sight lk-watch" data-lk-view="watch"', count=1)
         self.assertContains(response, 'class="ls-sight lk-stare" data-lk-view="stare"', count=1)
-        self.assertContains(response, 'data-lk-question', count=12)
-        self.assertContains(response, 'data-lk-option=', count=36)
+        self.assertContains(response, 'data-lk-question=', count=24)
+        self.assertContains(response, 'data-lk-option=', count=72)
         self.assertEqual(topic['quiz']['questions'][0]['blank'], ('Please ', ' at the blackboard.'))
         self.assertEqual(topic['quiz']['questions'][0]['sentence'], 'Please look at the blackboard.')
         self.assertEqual(topic['quiz']['questions'][7]['sentence'], 'The baby stared at the light for a long time.')
@@ -48,6 +54,31 @@ class LookingContentTests(SimpleTestCase):
         # 只读浏览：GET 不得创建会话。
         self.assertNotIn(settings.SESSION_COOKIE_NAME, response.cookies)
         self.assertEqual(self.client.post(url).status_code, 405)
+
+    def test_local_photos_include_credits_and_findable_targets(self):
+        response = self.client.get(reverse('english-looking'))
+        photos = response.context['photos']
+        self.assertEqual(len(photos), 15)
+        for key, photo in photos.items():
+            self.assertContains(response, photo['src'])
+            self.assertContains(response, f'id="credit-{key}"', count=1)
+            self.assertContains(response, f'href="#credit-{key}"')
+            self.assertContains(response, photo['license_url'])
+        for item in response.context['find']['scenes']:
+            self.assertContains(response, f'data-lk-find="{item["photo"]["id"]}"', count=1)
+            self.assertContains(response, f'data-lk-say="{item["see"]["en"]}"')
+        for fields in [{'author': ''}, {'file': '../bird.jpg'}, {'license_url': 'http://invalid/'},
+                       {'target': {}}, {'target': {'x': 10, 'y': 5, 'w': 92, 'h': 10}},
+                       {'target': {'x': 10, 'y': 5, 'w': 15, 'h': 0}}]:
+            with self.subTest(fields=fields), self.assertRaises(ImproperlyConfigured):
+                looking._photos({'bird': {**photos['bird'], **fields}})
+
+    def test_scenes_and_cards_require_matching_content(self):
+        self._rejects(lambda d: d['find']['scenes'][1]['see'].update(after=' a frog.'), '发现和继续观察')
+        self._rejects(lambda d: d['find']['scenes'][2].update(photo='bird'), '小鸟、蝴蝶、青蛙')
+        self._rejects(lambda d: d['verbs']['cards'][0].update(photo='no-photo'), '引用的照片不存在')
+        self._rejects(lambda d: d['pairs']['items'][0]['a'].update(photo='../frog'), '引用的照片不存在')
+        self._rejects(lambda d: d['notes'][0]['compare'].pop(), '提醒「see-no-ing」 缺内容')
 
     def test_content_validation_rejects_broken_sentences_cards_and_links(self):
         def sentence_with_two_verbs(data):
@@ -177,4 +208,5 @@ class LookingEntryTests(TestCase):
 
     def test_deep_links_point_at_real_cards_and_sections(self):
         self.assertContains(self.client.get(reverse('english-mnemonics')), 'id="confusing-usage"', count=1)
-        self.assertContains(self.client.get(reverse('english-prepositions')), 'id="pairs"', count=1)
+        self.assertContains(self.client.get(reverse('english-prepositions')), 'id="pair-tree"', count=1)
+        self.assertContains(self.client.get(reverse('english-go')), 'id="routes"', count=1)

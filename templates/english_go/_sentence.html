@@ -1,4 +1,5 @@
-<button type="button" class="go-sentence" data-go-say="{{ example.en }}" aria-label="朗读 {{ example.en }}">
-  <span lang="en">{{ example.before }}<strong>{{ example.word }}</strong>{{ example.after }}</span>
+<button type="button" class="go-sentence" data-go-say="{{ example.en }}" aria-label="朗读 {{ example.en }} {{ example.zh }}">
+  <span lang="en">{{ example.before }}<strong>{% if example.id == 'visit' %}{{ example.parts.0 }} <mark>{{ example.parts.1|cut:' ' }}</mark> {{ example.parts.2 }}{% else %}{{ example.word }}{% endif %}</strong>{{ example.after }}</span>
   <span class="go-zh">{{ example.zh }}</span>
+  {% include 'english_go/_speaker.html' %}
 </button>

@@ -55,3 +55,24 @@ mingyueshi/Study 的 main 基线 6ebaa0b，工作区干净。全站只有两处�
 - 补充二之后：`manage.py test grammar.test_prepositions grammar.test_looking grammar.test_negation grammar.test_navigation catalog.tests` 68 项通过；全量 `manage.py test`（隔离库副本）1097 项通过、17 项跳过；`make test-frontend` 251 项通过。这次 17 项浏览器回归在隔离库上整套重跑并通过（按十对对照、十二道题更新了脚本里的计数）：初始可见的点读按钮 75 个，十二道全部答对后庆祝一次，相关学习四处链接，语法总览十一张卡。另截图看了新对照「in the car 还是 on the bus？」和 390 宽的整页。
 - 未验证：本机只有 Chromium，Safari 内核未测；语音用测试桩捕获文本，未实听；未做独立验收；未提交、推送或部署。8012 的局域网服务为加载新内容重启过两次，日常库没有被验证写入。
 - 待人工复核：例句和规则为自编，尤其是树上 in 和 on 的分辨方法、星期几加时段用 on、in the evening 和 at night 的分工、大地方 in 和 at 的分工，以及大交通工具用 on、小车用 in 的分法（轮船、地铁、出租车是我按公共汽车、地铁、飞机类推的）。
+
+## 第二轮 · 场景辨析和迁移练习
+
+基线 main 482ec30，mingyueshi/Study，工作区干净。实测首版 12 题点中间可中 7 题，3 题重用原句；第 7 题的提示离对应卡约 4.5 手机屏；重练第 1 题后末题仍称全部完成；嵌套框同时给多层加下划线。四上第六单元 4a-u6-d2 有苏苏路线、every morning、straight on 和医院转弯等可复用情境。用户授权落实六项分析建议，优先实景。
+
+- 保留同一只读入口、六节及全部旧深链接、点读、阅读侧栏和站内效果偏好。只保留本页内本轮状态，不动基础包、数据库、权限、奖励及其他专题，不提交或部署。
+- 主控先补照片清单、观察和时间等结构校验，再改内容与主模板、脚本、样式。保留小猫并补同一纸箱内外、看图选词、听指令放猫；加不填介词对照、实景讲解和照片出处、苏苏六步路线与自主复述。修订原讲法，统一局部点读提示。最后接入子模块、更新测试和文档。
+- 并行素材只写 static/english_prepositions/photos/ 和 content_sources/english-prepositions-photos.json（对象按 ID 索引，每项 file、alt、caption、author、url、license、license_url）。优先实拍、核实画面与授权。主控校验并提供 photos 字典和每项 src。
+- 并行情境模块只写 grammar/preposition_labs.py、grammar/test_preposition_labs.py、content_sources/english-prepositions-labs.json、模板 _labs.html 和静态 labs.js / labs.css。先校验，后填数据。地点与交通、日历与赶车提供可操作对照，主控调用 prepare_labs(photos) 取得 labs，上下文含 photos。
+- 并行练习模块只写 grammar/preposition_quiz.py、grammar/test_preposition_quiz.py、content_sources/english-prepositions-quiz.json、模板 _quiz.html 和静态 quiz.js / quiz.css。先校验，再讲练习。主控调用 prepare_quiz(photos, targets) 取得 quiz，targets 为可回看的锚点 ID 集合。四类练习含错因、回看与返回、首次和订正、只练错题。主控接管旧题和旧测试清理。
+- 通用接口：子模块均位于 [data-prep] 下，有 data-prep-say 的 button 由主脚本负责英文点读，最近的 data-prep-unit 内提供 data-prep-audio 状态。首屏及无脚本保留内容与答案，交互仅在脚本可用后显示。风险为照片裁切与版权、无可用语音、窄屏溢出、状态残留及多解题；以原图核实、离线与文字后备、真实浏览器重试和多宽度验证处理。按本轮涉及文件回退，不涉及持久化回滚。
+- 验收：内容和链接校验、实际入口、图文与署名、所有互动和错题重练、无脚本、主题及窄屏、只读回归。独立会话完成整合后复验并记录。暂无待定业务决策。
+
+### 第二轮交付与复验
+
+已在 482ec30 上完成本地工作区改动。四个课程文件、校验模块和照片许可见[课程源](../../content_sources/README.md#英文时空指南)。12 张 Wikimedia Commons 实拍约 2.1 MiB，馆内外均为伦敦自然史博物馆，八幅易混对照支持切换标注。小猫移动、路线和钟面保留示意图。十组易混默认逐组阅读，也可全部展开。练习共 24 题，六道看图、四道听音、八道填空、六道改错。苏苏五站后自主复述，不录音或打分。首站在复验前改成早上醒来，和第二站每天出门衔接。
+
+- 主控用内存 SQLite 运行 `.venv/bin/python manage.py test grammar words catalog.tests learning.tests phrases --noinput`，227 项中通过 224 项，跳过 3 项 PostgreSQL 用例。`make test-frontend` 34 批合计 504 项通过。`git diff --check` 和新增文本空白检查通过。
+- [专题浏览器脚本](../../scripts/test_english_prepositions_browser.cjs)在隔离服务的 Chromium、WebKit、Firefox 全部通过，检查了按键、位置、听指令、点读失败、照片、日历、赶车、旧锚点、订正及重练、行程、无脚本和 320 至 1440 宽度的主题切换。
+- 独立会话初验发现隔离服务缓存旧模板，重启后对整合版本进行两轮验收。Chromium 与 WebKit 实测 12 张图可解码、八处标注、四个探索、十对切换、六步行程、暖色大字和无脚本均通过。24 题中有意错 5 题再订正，首答 19、订正 5，错题五道，主轮重练后 23/24 且完成提示清除。独立复跑三个专题测试模块 14 项通过，验证切换操作会取消上一段语音。
+- 按原有数据库路径和监听配置重启本地 192.168.3.66:8012 后，本机通过局域网地址复跑 Chromium 通过，核对四个入口及四上第六单元课文正常。没有提交、推送或生产操作。语音用测试替身核对英文文本和回调，未实听设备原声，未做另一台设备或儿童试学验收。

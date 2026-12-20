@@ -1,0 +1,34 @@
+<section class="neg-section" id="cups" aria-labelledby="cups-title">
+  <h2 id="cups-title">{{ cups.title }}</h2>
+  <p class="neg-prompt">{{ cups.prompt }}</p>
+  <div class="neg-cups">
+    {% for item in cups.items %}
+    <article data-neg-cup="{{ item.sentence.word }}" class="neg-cup" data-neg-unit aria-label="{{ item.zh }}">
+      {% include 'english_negation/_photo.html' with photo=item.photo priority=True %}
+      <button type="button" class="neg-sentence neg-ask" data-neg-say="{{ item.ask }}">
+        <span lang="en">{{ item.ask }}</span><span class="neg-zh">{{ item.zh }}</span>
+        {% include 'english_negation/_speaker.html' %}
+      </button>
+      <div class="neg-complete" hidden>
+        <p lang="en">{{ item.sentence.before }}<span class="neg-gap"><span class="neg-vh" lang="zh">空位</span>___</span>{{ item.sentence.after }}</p>
+        <div class="neg-switch" role="group" aria-label="选一个词补全回答">
+          <button type="button" data-neg-pick="no" lang="en">no</button>
+          <button type="button" data-neg-pick="not" lang="en">not</button>
+        </div>
+        <p class="neg-cup-hint" data-neg-cup-hint hidden>{{ item.hint }}</p>
+      </div>
+      <div class="neg-solution neg-{{ item.sentence.family }}">
+        {% include 'english_negation/_sentence.html' with example=item.sentence %}
+        <p>{{ item.why }}</p>
+        <div class="neg-switch">
+          <button type="button" data-neg-say="{{ item.reply }}"><span lang="en">{{ item.reply }}</span> {% include 'english_negation/_speaker.html' %}</button>
+          <button type="button" data-neg-again hidden>再试一次</button>
+        </div>
+      </div>
+      <span class="neg-vh" role="status" data-neg-cup-result></span>
+      <p class="neg-audio-status" data-neg-audio role="status"></p>
+      <a class="neg-credit" href="#credit-{{ item.photo.id }}">照片来源</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>

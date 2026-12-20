@@ -1,0 +1,170 @@
+{
+  "title": "练一练：看图、听音、填空、改错",
+  "intro": "可以按顺序做，也可以先挑一组。遇到难题，展开对照听一听，再选一次。",
+  "groups": [
+    {
+      "kind": "look", "label": "看图选词",
+      "questions": [
+        {
+          "id": "bird", "photo": "bird", "target": "pair-tree",
+          "en": "Can you see the bird ___ the tree?", "clue": "先找小鸟。它藏在枝叶之间。",
+          "answer": "in", "hints": {"on": "看看小鸟周围，枝条从好几个方向把它围住了。", "at": "想表达它藏在枝叶间，光说到了树旁还不够。"},
+          "why": "把树冠看成一个空间，小鸟在枝叶间，用 in。", "example": "A kite is caught in the tree."
+        },
+        {
+          "id": "apple", "photo": "apple", "target": "pair-tree",
+          "en": "How many apples are growing ___ the tree?", "clue": "苹果还连着树枝，没摘下来。",
+          "answer": "on", "hints": {"in": "找找果柄。苹果是长在枝头的，和藏在树冠里的小鸟不同。", "at": "这里要说果子长在树上，不只是在树旁。"},
+          "why": "果实长在树上，英语常说 grow on the tree。", "example": "Pears grow on trees."
+        },
+        {
+          "id": "window", "photo": "window", "target": "pair-wall",
+          "en": "There is a window ___ this wall.", "clue": "窗户嵌在墙里，能透过它看向另一边。",
+          "answer": "in", "hints": {"on": "窗户和挂画不同。想想装窗户前，墙上要不要留出空间？", "at": "这里要说的是窗户和墙合在一起的关系。"},
+          "why": "窗户嵌进墙体，和墙成为一体，用 in。", "example": "There is a hole in the wall."
+        },
+        {
+          "id": "picture", "photo": "picture", "target": "pair-wall",
+          "en": "I like the pictures ___ the wall.", "clue": "找找挂在墙面上的那些画。",
+          "answer": "on", "hints": {"in": "这些画能从墙面取下来。它像窗户一样嵌在墙里吗？", "at": "想想画接触的是墙的哪个面。"},
+          "why": "画挂在墙的表面，用 on。", "example": "The clock is on the wall."
+        },
+        {
+          "id": "museum", "photo": "museum", "target": "pair-places",
+          "en": "It is cool ___ the museum, but hot outside.", "clue": "馆外很热，馆内却凉快。要强调建筑物里面。",
+          "answer": "in", "hints": {"at": "只报地点可以这样说。再看看 outside，这里要对比馆内和馆外。", "on": "照片里看到的是建筑内部，想想 inside 的意思。"},
+          "why": "把博物馆看成可以走进去的空间，用 in 强调里面。", "example": "It is quiet in the library."
+        },
+        {
+          "id": "landmark", "photo": "facade", "target": "lab-map",
+          "en": "Turn right ___ the museum.", "clue": "沿街走，到博物馆这处路标向右转。",
+          "answer": "at", "hints": {"in": "人还在街上，并没有走进展厅。", "on": "指路时只关心转弯的位置，不用接触建筑表面。"},
+          "why": "把博物馆当成路上的转弯地点，用 at。", "example": "Turn left at the bank."
+        }
+      ]
+    },
+    {
+      "kind": "listen", "label": "听音辨图",
+      "questions": [
+        {
+          "id": "taxi", "target": "pair-transport",
+          "en": "My bag is in the taxi.", "clue": "听听包落在哪种车里。选出那种车的照片。",
+          "answer": "taxi", "hints": {"bus": "公共汽车叫 bus。再听句尾，有没有听到 taxi？", "train": "火车是 train。听听最后的词是不是两个音节。"},
+          "why": "包在出租车里，说 in the taxi。", "example": "We are in a taxi."
+        },
+        {
+          "id": "train", "target": "lab-transport",
+          "en": "I left my hat on the train.", "clue": "帽子落在哪种交通工具上？",
+          "answer": "train", "hints": {"car": "小汽车一般搭配 in。听听这里用了哪个介词。", "plane": "飞机是 plane。再听一遍，句尾的词以 tr 开头。"},
+          "why": "train 是火车。东西落在火车上，可以说 on the train。", "example": "We had lunch on the train."
+        },
+        {
+          "id": "car", "target": "pair-transport",
+          "en": "My dad is waiting in the car.", "clue": "听听爸爸在哪种车里等。选出对应的交通工具。",
+          "answer": "car", "hints": {"bus": "bus 指公共汽车。听听句尾是不是 car。", "bike": "骑车一般说 on a bike。注意这里说的是 in。"},
+          "why": "爸爸在小汽车里等，用 in the car。", "example": "The keys are in the car."
+        },
+        {
+          "id": "bus", "target": "lab-transport",
+          "en": "We are on the bus now.", "clue": "我们已经上车了。听听是哪一种车。",
+          "answer": "bus", "hints": {"taxi": "出租车是 taxi。再听听，哪个词发出短短的 b 音？", "bike": "bike 和 bus 都以 b 开头。要找的是以 s 音结尾的词。"},
+          "why": "人在公交车上说 on the bus。说乘公交出行可以用 by bus。", "example": "I go to school by bus."
+        }
+      ]
+    },
+    {
+      "kind": "fill", "label": "情境填空",
+      "questions": [
+        {
+          "id": "box", "target": "observe",
+          "en": "The kitten is asleep ___ the box.", "clue": "小猫蜷在纸箱里面睡着了。",
+          "answer": "in", "hints": {"on": "要是趴在箱盖上才合适。这里四面都是箱壁。", "at": "这只能说在箱子那里。要说清小猫钻进了里面。"},
+          "why": "箱壁把小猫围住了，表示在里面用 in。", "example": "My lunch is in the box."
+        },
+        {
+          "id": "gate", "target": "place",
+          "en": "Let's meet ___ the school gate.", "clue": "放学后，约同学在校门口碰头。",
+          "answer": "at", "hints": {"in": "朋友要找的是集合地点，不是校门的内部。", "on": "你们站在校门口，不是站在门顶上。"},
+          "why": "校门口是约好的见面地点，用 at。", "example": "Wait for me at the entrance."
+        },
+        {
+          "id": "month", "target": "lab-calendar",
+          "en": "The new term starts ___ September.", "clue": "新学期九月开始，没有说几号。",
+          "answer": "in", "hints": {"on": "如果说 9 月 1 日就合适。这里只给了月份。", "at": "月份要比一个时刻长得多。"},
+          "why": "说在某月，用 in。再加上日子就变成 on September 1st。", "example": "Our holiday starts in July."
+        },
+        {
+          "id": "morning", "target": "pair-morning",
+          "en": "Our class will visit the zoo ___ Monday morning.", "clue": "我们班星期一早上去动物园。",
+          "answer": "on", "hints": {"in": "只说早上时可以。现在多了 Monday，能确定是哪一天了吗？", "at": "这里没说具体几点，试着把 Monday morning 看成一个整体。"},
+          "why": "早上前加了星期几，整个短语用 on。", "example": "We play tennis on Friday morning."
+        },
+        {
+          "id": "next", "target": "no-prep",
+          "en": "We have a test ___ next Monday.", "clue": "下周一有一次测验。想想 next 的作用。",
+          "answer": "none", "hints": {"in": "想想 next week 前面还需要添一个词吗？", "on": "只说 Monday 可以这样填。这里还多了 next。", "at": "这不是一个钟点。next 已经告诉我们是哪一周了。"},
+          "why": "时间短语以 next 开头，这里直接说 next Monday。", "example": "See you next Tuesday!"
+        },
+        {
+          "id": "night", "target": "pair-evening-night",
+          "en": "Owls often hunt ___ night.", "clue": "猫头鹰常在夜间捕食，泛指夜里。",
+          "answer": "at", "hints": {"in": "in the evening 常说在傍晚。这里是单独的 night。", "on": "如果指定了 Friday night 才会这样说。"},
+          "why": "泛指夜里，用习惯搭配 at night。", "example": "The roads are quiet at night."
+        },
+        {
+          "id": "punctual", "target": "lab-train",
+          "en": "The train left right ___ time.", "clue": "时刻表写八点，火车正好八点开。一分也没差。",
+          "answer": "on", "hints": {"in": "in time 说的是还来得及。这里要强调实际发车和时刻表相符。", "at": "time 在这里不是具体钟点。要找的是“准时”这个搭配。"},
+          "why": "按原定时间发车，准时用 on time。right 在这里强调正好。", "example": "The lesson started on time."
+        },
+        {
+          "id": "early", "target": "pair-on-time",
+          "en": "We got there ___ time to catch the train.", "clue": "火车还有五分钟才开，我们来得及上车。",
+          "answer": "in", "hints": {"on": "这里没有规定你几点到，只要还赶得上就行。", "at": "看后面的 to catch，想想表示“还来得及做某事”的搭配。"},
+          "why": "赶在火车开走前到达，用 in time to catch the train。", "example": "I got home in time for dinner."
+        }
+      ]
+    },
+    {
+      "kind": "fix", "label": "找错改错",
+      "questions": [
+        {
+          "id": "clock", "target": "time",
+          "en": "I have breakfast ___ seven.", "wrong": "in", "clue": "我七点吃早饭。",
+          "answer": "at", "hints": {"in": "这就是原句里的错误。seven 在这里说几点。", "on": "这里说的是钟点，没有说星期几。"},
+          "why": "表示具体时刻，用 at。", "example": "Class starts at eight."
+        },
+        {
+          "id": "desk", "target": "place",
+          "en": "Your glasses are ___ the desk.", "wrong": "in", "clue": "眼镜就放在桌面上，没有收进抽屉里。",
+          "answer": "on", "hints": {"in": "原句像是把眼镜收进了桌子里。眼镜其实接触着桌面。", "at": "这里只说在桌子那儿还不够，要说清眼镜放在哪个面上。"},
+          "why": "眼镜放在桌面上，用 on。", "example": "Your pencil is on the table."
+        },
+        {
+          "id": "arrive", "target": "pair-arrive",
+          "en": "We arrived ___ London yesterday.", "wrong": "at", "clue": "昨天我们到了伦敦这座城市。",
+          "answer": "in", "hints": {"at": "这是原句的搭配。若到伦敦某个车站，可以把车站当一个地点。", "on": "伦敦是一个区域，不是一块可以踩上去的平面。"},
+          "why": "arrive 后面是城市，通常用 in。说到达某个车站则用 at。", "example": "She arrived in Shanghai."
+        },
+        {
+          "id": "every", "target": "no-prep",
+          "en": "I walk my dog ___ every morning.", "wrong": "in", "clue": "我每天早上遛狗。",
+          "answer": "none", "hints": {"in": "原句多放了一个词。比较 in the morning 和 every morning。", "on": "every 指每一个，并没有指定星期几。", "at": "every 已经说明了频率，不用再加表示时刻的词。"},
+          "why": "every morning 能直接表示每天早上，删掉 in 就可以了。", "example": "We play outside every afternoon."
+        },
+        {
+          "id": "evening", "target": "pair-evening-night",
+          "en": "I read stories ___ the evening.", "wrong": "at", "clue": "我一般在晚上读故事，没有指定哪一天。",
+          "answer": "in", "hints": {"at": "原句把 evening 和 night 的搭配弄混了。", "on": "前面没有星期几，想想 the morning 前常用哪个词。"},
+          "why": "泛指晚上常用 in the evening，泛指夜里常说 at night。", "example": "We listen to music in the evening."
+        },
+        {
+          "id": "end", "target": "pair-end",
+          "en": "The shop is ___ the end of this road.", "wrong": "in", "clue": "商店就在这条路的尽头。",
+          "answer": "at", "hints": {"in": "原句的 in the end 表示最后的结果。这里说的是路的尽头。", "on": "把尽头当成地图上的一个地点。注意 the end 后面还有 of。"},
+          "why": "说在某条路的尽头，用 at the end of。", "example": "Turn right at the end of the street."
+        }
+      ]
+    }
+  ]
+}

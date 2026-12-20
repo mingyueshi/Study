@@ -4,6 +4,7 @@ from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
 from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
+from django.utils.html import escape
 
 from . import negation
 
@@ -25,10 +26,18 @@ class NegationContentTests(SimpleTestCase):
         self.assertEqual([example['view'] for example in topic['observe']['examples']], list(negation.VIEWS))
         self.assertEqual([card['id'] for card in topic['words']['cards']], list(negation.WORDS))
         self.assertEqual([item['short'] for item in topic['forms']['items']], list(negation.FULL))
-        self.assertEqual([pair['id'] for pair in topic['pairs']['items']], ['no-not', 'dont-not', 'dont-didnt', 'no-any'])
-        self.assertEqual(len(topic['quiz']['questions']), 12)
-        # 观察 4 句、四张卡各 3 句、八个缩写的完整形式、八个说法、四对各两个短语两句、选一选 12 句，都能点读。
-        self.assertContains(response, 'data-neg-say=', count=60)
+        self.assertEqual([pair['id'] for pair in topic['pairs']['items']],
+                         ['no-not', 'dont-not', 'dont-didnt', 'no-any', 'person', 'be-past', 'sign'])
+        self.assertEqual(len(topic['quiz']['questions']), 24)
+        self.assertEqual(len(topic['phrases']['items']), 16)
+        for item in topic['quiz']['questions']:
+            self.assertContains(response, f'id="{item["target"]}"', count=1)
+        for short, full in negation.FULL.items():
+            for text in (short, full):
+                self.assertContains(response, f'data-neg-say="{escape(text)}"', count=1)
+        for card in topic['words']['cards']:
+            for example in card['examples']:
+                self.assertContains(response, f'data-neg-say="{escape(example["en"])}"')
         self.assertEqual([example['en'] for example in topic['observe']['examples']],
                          ['I am not sleepy.', "I don't want to go to bed.", "I didn't sleep at noon.", 'No!'])
         self.assertContains(response, 'data-neg-say="do not"', count=1)
@@ -36,8 +45,8 @@ class NegationContentTests(SimpleTestCase):
         self.assertContains(response, 'data-neg-spot=', count=4)
         self.assertContains(response, 'class="ns-state neg-not is-on" data-neg-view="not"', count=1)
         self.assertContains(response, 'class="ns-state neg-no" data-neg-view="no"', count=1)
-        self.assertContains(response, 'data-neg-question', count=12)
-        self.assertContains(response, 'data-neg-option=', count=36)
+        self.assertContains(response, 'data-neg-question=', count=24)
+        self.assertContains(response, 'data-neg-option=', count=72)
         self.assertEqual(topic['quiz']['questions'][0]['blank'], ('I ', ' like fish.'))
         self.assertEqual(topic['quiz']['questions'][0]['sentence'], "I don't like fish.")
         self.assertEqual(topic['quiz']['questions'][6]['sentence'], "I didn't go to the park.")
@@ -46,6 +55,39 @@ class NegationContentTests(SimpleTestCase):
         # 只读浏览：GET 不得创建会话。
         self.assertNotIn(settings.SESSION_COOKIE_NAME, response.cookies)
         self.assertEqual(self.client.post(url).status_code, 405)
+
+    def test_photo_questions_reuse_the_matching_comparison_and_credits(self):
+        response = self.client.get(reverse('english-negation'))
+        topic = response.context
+        self.assertEqual(len(topic['photos']), 14)
+        for key, photo in topic['photos'].items():
+            self.assertContains(response, photo['src'])
+            self.assertContains(response, f'id="credit-{key}"', count=1)
+            self.assertContains(response, f'href="#credit-{key}"')
+            self.assertContains(response, escape(photo['license_url']))
+        for question, side in zip(topic['cups']['items'], topic['pairs']['items'][0]['sides'], strict=True):
+            self.assertEqual(question['sentence'], side['sentence'])
+            self.assertEqual(question['photo'], side['photo'])
+            for key in ('ask', 'reply'):
+                self.assertContains(response, f'data-neg-say="{escape(question[key])}"')
+        for change in ({'author': ''}, {'license_url': 'http://invalid/'}, {'file': '../empty.jpg'}):
+            with self.subTest(change=change), self.assertRaises(ImproperlyConfigured):
+                negation._photos({'empty': {**topic['photos']['empty'], **change}})
+        self._rejects(lambda d: d['words']['cards'][0].update(photo='missing'), '没有对应照片')
+        self._rejects(lambda d: d['pairs']['items'][0]['a'].update(photo='milk'), '空杯和牛奶')
+        self._rejects(lambda d: d['cups']['items'][0].update(reply='Yes.'), '杯子问答')
+        self._rejects(lambda d: d['notes'][1]['replies'].reverse(), '回应喜好和邀请')
+        self._rejects(lambda d: d['signs'][1].update(request=d['signs'][0]['label']), '标牌和提醒')
+
+    def test_reading_quotes_are_from_little_chicken(self):
+        response = self.client.get(reverse('english-negation'))
+        self.assertContains(response, '/books/primary-english-second/?unit=4b-u3&amp;tab=texts')
+        book = negation.DATA_PATH.with_name('english-data.js').read_text(encoding='utf-8')
+        story = book.split("id: '4b-u3-d3'", 1)[1].split("id: '4b-u4-d1'", 1)[0].replace("\\'", "'")
+        for row in response.context['reading']['lines']:
+            self.assertIn(f"en: '{row['en']}', zh: '{row['zh']}'", story)
+            self.assertContains(response, f'data-neg-say="{escape(row["en"])}"')
+        self._rejects(lambda d: d['reading']['lines'].reverse(), '课文对话')
 
     def test_negation_words_are_counted_as_whole_words(self):
         # know 里的 no、note 里的 not 都不算；缩写和 cannot 算一个。

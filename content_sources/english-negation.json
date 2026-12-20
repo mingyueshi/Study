@@ -2,94 +2,113 @@
   "sources": {
     "bc-present": {"label": "British Council · 一般现在时（否定用 don't、doesn't）", "url": "https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/present-simple"},
     "bc-past": {"label": "British Council · 一般过去时（否定用 didn't）", "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/past-simple"},
-    "bc-negatives": {"label": "British Council · 疑问与否定（be 后面加 not）", "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/questions-negatives"},
-    "bc-there": {"label": "British Council · there be（There's no milk 和 There isn't any milk）", "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/using-there-there-are"},
+    "bc-negatives": {
+      "label": "British Council · 疑问与否定（be 后面加 not）",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/questions-negatives"
+    },
+    "bc-there": {
+      "label": "British Council · there be（There's no milk 和 There isn't any milk）",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/using-there-there-are"
+    },
     "ox-no-det": {"label": "牛津高阶词典 · no（限定词）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/no_2"},
-    "ox-no-excl": {"label": "牛津高阶词典 · no（感叹词）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/no_1"}
+    "ox-no-excl": {"label": "牛津高阶词典 · no（感叹词）", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/no_1"},
+    "cam-no": {"label": "剑桥英语语法 · no 和 not", "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/no-or-not"},
+    "cam-contractions": {"label": "剑桥英语语法 · 常见缩写", "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/contractions/"},
+    "cam-not": {"label": "剑桥英语语法 · not 的位置", "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/not"}
   },
   "observe": {
-    "title": "先看四句话",
-    "prompt": "晚上，妈妈叫小安去睡觉。小安用四个词回她。点一句话，看他怎么想、说的是什么，再听听怎么读。",
-    "takeaway": "句子里有 be，就在 be 后面加 not；句子里只有动作，就请 don't 或 didn't 来帮忙；单独回答说「不」用 No。",
+    "title": "睡前的四句“不”",
+    "prompt": "妈妈问小安是不是困了，想不想睡觉。点一句，看看他说这句话时的表情。",
+    "takeaway": "小安用 am not 说自己现在的感觉，用 don’t want 说自己的想法，用 didn’t sleep 回忆中午的事。只回答“不”，一个 No 就够了。",
     "examples": [
-      {"view": "not", "caption": "小安睁大眼睛：他不困。", "before": "I am ", "word": "not", "after": " sleepy.", "zh": "我不困。", "gist": "跟在 be 后面"},
-      {"view": "dont", "caption": "小安摇头，抱着胳膊：他不想去睡觉。", "before": "I ", "word": "don't", "after": " want to go to bed.", "zh": "我不想去睡觉。", "gist": "帮动作说「不」"},
-      {"view": "didnt", "caption": "小安想着中午：他中午没睡觉。", "before": "I ", "word": "didn't", "after": " sleep at noon.", "zh": "我中午没睡觉。", "gist": "过去的事用它"},
-      {"view": "no", "caption": "小安大声说：不！", "before": "", "word": "No", "after": "!", "zh": "不！", "gist": "单独说「不」"}
+      {"view": "not", "caption": "小安睁大眼睛：他不困。", "before": "I am ", "word": "not", "after": " sleepy.", "zh": "我不困。", "gist": "现在的感觉"},
+      {"view": "dont", "caption": "小安摇头，抱着胳膊：他不想去睡觉。", "before": "I ", "word": "don't", "after": " want to go to bed.", "zh": "我不想去睡觉。", "gist": "现在的想法"},
+      {"view": "didnt", "caption": "小安想着中午：他中午没睡觉。", "before": "I ", "word": "didn't", "after": " sleep at noon.", "zh": "我中午没睡觉。", "gist": "中午的事"},
+      {"view": "no", "caption": "小安大声说：不！", "before": "", "word": "No", "after": "!", "zh": "不！", "gist": "直接回答"}
     ]
   },
   "words": {
-    "title": "四个词各管什么",
-    "intro": "中文的「不」「没」「不是」，英文要看句子里有什么，再选词。",
+    "title": "四个词，各用在哪儿？",
+    "intro": "先听照片下的例句，再展开看看同一个词还能怎么用。",
     "cards": [
       {
         "id": "dont",
         "word": "don't",
-        "label": "现在不做",
-        "rule": "do not 的缩写。说现在的事，句子里只有动作、没有 be 时，请它来帮忙，后面跟动词原形。主语是 he、she、it 时换成 doesn't。",
+        "label": "平时不做、别做",
+        "rule": "说平时的习惯或喜好，I、you、we、they 用 don’t，he、she、it 或一个人的名字用 doesn’t。叫别人别做某事，用 Don’t 加动词原形。",
         "examples": [
           {"before": "I ", "word": "don't", "after": " like fish.", "zh": "我不喜欢鱼。"},
+          {"before": "He ", "word": "doesn't", "after": " like fish.", "zh": "他不喜欢鱼。"},
           {"before": "We ", "word": "don't", "after": " go to school on Sundays.", "zh": "我们星期天不上学。"},
-          {"before": "", "word": "Don't", "after": " touch it! It's hot.", "zh": "别碰它！很烫。"}
+          {"before": "", "word": "Don't", "after": " touch it! It's hot.", "zh": "别碰它！很烫。"},
+          {"before": "", "word": "Don't", "after": " be late.", "zh": "别迟到。"}
         ],
-        "wrong": {"bad": "I not like fish.", "good": "I don't like fish."}
+        "wrong": {"bad": "I not like fish.", "good": "I don't like fish."},
+        "photo": "fish"
       },
       {
         "id": "didnt",
         "word": "didn't",
         "label": "过去没做",
-        "rule": "did not 的缩写。说过去的事没做，请它来帮忙，后面跟动词原形：didn't go，不说 didn't went。主语是谁都一样。",
+        "rule": "说过去没有做某件事，主语换成谁都用 didn’t。did 已经表示过去，后面的 went 要换回 go。",
         "examples": [
           {"before": "I ", "word": "didn't", "after": " go to school yesterday.", "zh": "我昨天没去上学。"},
+          {"before": "I ", "word": "didn't", "after": " go to the park.", "zh": "我没去公园。"},
           {"before": "She ", "word": "didn't", "after": " see the film.", "zh": "她没看那部电影。"},
           {"before": "We ", "word": "didn't", "after": " have homework yesterday.", "zh": "我们昨天没有家庭作业。"}
         ],
-        "wrong": {"bad": "I didn't went to school.", "good": "I didn't go to school."}
+        "wrong": {"bad": "I didn't went to school.", "good": "I didn't go to school."},
+        "photo": "school"
       },
       {
         "id": "not",
         "word": "not",
-        "label": "不、不是",
-        "rule": "说「不」的基本词，跟在 am、is、are、was、were、can 的后面。口语里常缩写：is not 变 isn't，can not 变 can't。",
+        "label": "不是、不能",
+        "rule": "说“不是”时，把 not 放在 am、is、are、was 或 were 后。说“不能”时，can 和 not 通常合写成 cannot，缩写成 can’t。",
         "examples": [
-          {"before": "I am ", "word": "not", "after": " tired.", "zh": "我不累。"},
           {"before": "This is ", "word": "not", "after": " my bag.", "zh": "这不是我的书包。"},
-          {"before": "She ", "word": "can't", "after": " swim.", "zh": "她不会游泳。"}
+          {"before": "I am ", "word": "not", "after": " tired.", "zh": "我不累。"},
+          {"before": "She ", "word": "can't", "after": " swim.", "zh": "她不会游泳。"},
+          {"before": "You ", "word": "aren't", "after": " late.", "zh": "你没迟到。"},
+          {"before": "We ", "word": "aren't", "after": " at school.", "zh": "我们不在学校。"}
         ],
-        "wrong": {"bad": "This is no my bag.", "good": "This is not my bag."}
+        "wrong": {"bad": "This is no my bag.", "good": "This is not my bag."},
+        "photo": "bag"
       },
       {
         "id": "no",
         "word": "no",
-        "label": "不；没有",
-        "rule": "回答问题时单独说 No；放在名词前面说「没有、不要」：no water、No photos。标牌上也用它。",
+        "label": "不、没有、禁止",
+        "rule": "标牌上的 No swimming 表示禁止游泳。回答问题时，No 可以单独用。放在名词前，no 还可以表示“没有”。",
         "examples": [
+          {"before": "", "word": "No", "after": " swimming.", "zh": "禁止游泳。"},
           {"before": "", "word": "No", "after": ", thanks.", "zh": "不用了，谢谢。"},
           {"before": "There is ", "word": "no", "after": " water in the glass.", "zh": "杯子里没有水。"},
           {"before": "", "word": "No", "after": " photos here.", "zh": "这里不许拍照。"}
         ],
-        "wrong": {"bad": "I no have money.", "good": "I have no money."}
+        "wrong": {"bad": "I no have money.", "good": "I have no money."},
+        "photo": "swimming"
       }
     ]
   },
   "forms": {
-    "title": "拆开看，里面都藏着 not",
-    "intro": "这些词都是两个词缩成的，缩写时省掉了 not 里的字母，用撇号代替。点一下听完整的说法。",
-    "note": "I am not 没有缩写，口语里说 I'm not tired，不说 amn't。",
+    "title": "缩写里藏着哪个词？",
+    "intro": "点左边听缩写，点右边听完整读法。再遮住右边，试着自己说出来。",
+    "note": "说“我不累”可以用 I’m not tired. 这里缩短的是 I am。can’t 展开写成一个词 cannot。",
     "items": [
-      {"short": "don't", "full": "do not", "who": "I、you、we、they 现在的事"},
-      {"short": "doesn't", "full": "does not", "who": "he、she、it 现在的事"},
-      {"short": "didn't", "full": "did not", "who": "过去的事，主语是谁都一样"},
-      {"short": "isn't", "full": "is not", "who": "is 的后面"},
-      {"short": "aren't", "full": "are not", "who": "are 的后面"},
-      {"short": "wasn't", "full": "was not", "who": "过去的 is、am"},
-      {"short": "weren't", "full": "were not", "who": "过去的 are"},
-      {"short": "can't", "full": "cannot", "who": "can 的后面"}
+      {"short": "don't", "full": "do not", "who": "I、you、we、they 的习惯"},
+      {"short": "doesn't", "full": "does not", "who": "he、she、it 的习惯"},
+      {"short": "didn't", "full": "did not", "who": "过去没做的事"},
+      {"short": "isn't", "full": "is not", "who": "现在是 is"},
+      {"short": "aren't", "full": "are not", "who": "现在是 are"},
+      {"short": "wasn't", "full": "was not", "who": "过去是 was"},
+      {"short": "weren't", "full": "were not", "who": "过去是 were"},
+      {"short": "can't", "full": "cannot", "who": "不能、不会"}
     ]
   },
   "phrases": {
-    "title": "顺口记几个",
-    "intro": "这些常用说法里各有一个说「不」的词，点一下听读音。",
+    "title": "日常说法，听一听",
+    "intro": "选一个词，遮住中文。先读英文猜意思，再点一下听读音、看中文。",
     "items": [
       {"id": "dont", "en": "Don't worry.", "zh": "别担心。"},
       {"id": "dont", "en": "Don't move!", "zh": "别动！"},
@@ -98,70 +117,240 @@
       {"id": "not", "en": "Not now.", "zh": "现在不行。"},
       {"id": "no", "en": "No way!", "zh": "不行！"},
       {"id": "no", "en": "No parking.", "zh": "禁止停车。"},
-      {"id": "no", "en": "No, I'm fine.", "zh": "不用了，我挺好。"}
+      {"id": "no", "en": "No, I'm fine.", "zh": "不用了，我挺好。"},
+      {"id": "dont", "en": "Don't give up.", "zh": "别放弃。"},
+      {"id": "dont", "en": "It doesn't matter.", "zh": "没关系。"},
+      {"id": "didnt", "en": "I didn't hear you.", "zh": "我没听清你说什么。"},
+      {"id": "didnt", "en": "I didn't mean it.", "zh": "我不是故意的。"},
+      {"id": "didnt", "en": "I didn't catch that.", "zh": "我没听懂那句话。"},
+      {"id": "not", "en": "I'm not sure.", "zh": "我不确定。"},
+      {"id": "not", "en": "I can't wait!", "zh": "我等不及了！"},
+      {"id": "no", "en": "No problem.", "zh": "没问题。"}
     ]
   },
   "pairs": {
-    "title": "容易混的几对",
-    "intro": "中文听着差不多，换一个词，意思或说法就不一样。看清差在哪里，再选词。",
+    "title": "换一个词，意思变了吗？",
+    "intro": "选一个场景，读两句话。先说说区别，再展开核对。",
     "items": [
       {
         "id": "no-not",
         "title": "「没有」还是「不是」？",
-        "a": {"id": "no", "en": "no water", "zh": "没有水：no 加名词", "sentence": {"before": "There is ", "word": "no", "after": " water in the glass.", "zh": "杯子里没有水。"}},
-        "b": {"id": "not", "en": "is not water", "zh": "不是水：be 后面加 not", "sentence": {"before": "It is ", "word": "not", "after": " water. It is milk.", "zh": "这不是水，是牛奶。"}},
-        "tip": "说「没有」用 no 加名词：There is no water.；说「不是」用 be 加 not：It is not water.。no 自己就能放在名词前面，not 的前面必须有 be、do 这样的词。"
+        "a": {
+          "id": "no",
+          "en": "no water",
+          "zh": "没有水，用 no 加名词",
+          "sentence": {"before": "There is ", "word": "no", "after": " water in the glass.", "zh": "杯子里没有水。"},
+          "photo": "empty"
+        },
+        "b": {
+          "id": "not",
+          "en": "is not water",
+          "zh": "不是水，在 be 后面加 not",
+          "sentence": {"before": "This is ", "word": "not", "after": " water. It's milk.", "zh": "这不是水，是牛奶。"},
+          "photo": "milk"
+        },
+        "tip": "问杯子里有没有水，no water 表示一点水也没有。换个说法就是 There isn’t any water in the glass. 要辨认杯子里的东西，才说 This is not water.",
+        "label": "杯子里的水"
       },
       {
         "id": "dont-not",
         "title": "don't 还是 not？",
-        "a": {"id": "dont", "en": "don't like", "zh": "只有动作：请 don't 帮忙", "sentence": {"before": "I ", "word": "don't", "after": " like fish.", "zh": "我不喜欢鱼。"}},
-        "b": {"id": "not", "en": "am not hungry", "zh": "有 be：在它后面加 not", "sentence": {"before": "I am ", "word": "not", "after": " hungry.", "zh": "我不饿。"}},
-        "tip": "先看句子里有没有 be：有，就在 be 后面加 not；只有动作，就请 don't 来帮忙。不说 I not like，也不说 I am not like。"
+        "a": {"id": "dont", "en": "don't like", "zh": "不喜欢某样东西", "sentence": {"before": "I ", "word": "don't", "after": " like fish.", "zh": "我不喜欢鱼。"}, "photo": "fish"},
+        "b": {"id": "not", "en": "am not hungry", "zh": "说现在不饿", "sentence": {"before": "I am ", "word": "not", "after": " hungry.", "zh": "我不饿。"}, "photo": "fish"},
+        "tip": "like 本身是动词，用 don’t like。hungry 是形容词，前面有 am，直接在 am 后面加 not。",
+        "label": "喜欢和饿"
       },
       {
         "id": "dont-didnt",
         "title": "don't 还是 didn't？",
-        "a": {"id": "dont", "en": "don't eat", "zh": "现在：一直如此", "sentence": {"before": "I ", "word": "don't", "after": " eat fish.", "zh": "我不吃鱼。"}},
-        "b": {"id": "didnt", "en": "didn't eat", "zh": "过去：那一次没做", "sentence": {"before": "I ", "word": "didn't", "after": " eat fish yesterday.", "zh": "我昨天没吃鱼。"}},
-        "tip": "看时间：说现在用 don't，说过去用 didn't。两个后面都跟动词原形。"
+        "a": {"id": "dont", "en": "don't eat", "zh": "平时都不吃", "sentence": {"before": "I ", "word": "don't", "after": " eat fish.", "zh": "我不吃鱼。"}, "photo": "fish"},
+        "b": {
+          "id": "didnt",
+          "en": "didn't eat",
+          "zh": "昨天那次没吃",
+          "sentence": {"before": "I ", "word": "didn't", "after": " eat fish yesterday.", "zh": "我昨天没吃鱼。"},
+          "photo": "fish"
+        },
+        "tip": "平常不吃鱼和昨天那一顿没吃鱼是两回事。don’t 和 didn’t 后面都跟 eat。",
+        "label": "平时和昨天"
       },
       {
         "id": "no-any",
         "title": "两种「没有」",
-        "a": {"id": "no", "en": "no money", "zh": "no 加名词", "sentence": {"before": "I have ", "word": "no", "after": " money.", "zh": "我没有钱。"}},
-        "b": {"id": "dont", "en": "don't have any money", "zh": "don't 加 any", "sentence": {"before": "I ", "word": "don't", "after": " have any money.", "zh": "我没有钱。"}},
-        "tip": "两句话意思一样。no 加名词，和 not…any 说的是同一件事；说「没有」时常用 any。"
+        "a": {"id": "no", "en": "no money", "zh": "no 加名词", "sentence": {"before": "I have ", "word": "no", "after": " money.", "zh": "我没有钱。"}, "photo": "wallet"},
+        "b": {
+          "id": "dont",
+          "en": "don't have any money",
+          "zh": "动词否定后用 any",
+          "sentence": {"before": "I ", "word": "don't", "after": " have any money.", "zh": "我没有钱。"},
+          "photo": "wallet"
+        },
+        "tip": "两种说法都能表示“我没有钱”。用了 no money，就不用再加 don’t。用了 don’t have，可以接 any money。",
+        "label": "两种“没有”"
+      },
+      {
+        "id": "person",
+        "label": "我和她",
+        "title": "主语从 I 换成 she，like 要加 s 吗？",
+        "a": {"id": "dont", "en": "don't like", "zh": "我不喜欢", "sentence": {"before": "I ", "word": "don't", "after": " like apples.", "zh": "我不喜欢苹果。"}, "photo": "apples"},
+        "b": {"id": "dont", "en": "doesn't like", "zh": "她不喜欢", "sentence": {"before": "She ", "word": "doesn't", "after": " like apples.", "zh": "她不喜欢苹果。"}, "photo": "apples"},
+        "tip": "She likes apples. 变成否定句，does 已经跟着 she 变了，likes 要变回 like。he 和 it 也一样。"
+      },
+      {
+        "id": "be-past",
+        "label": "不在和没去",
+        "title": "都发生在昨天，为什么一个用 wasn’t，一个用 didn’t？",
+        "a": {
+          "id": "not",
+          "en": "wasn't at",
+          "zh": "当时不在",
+          "sentence": {"before": "She ", "word": "wasn't", "after": " at the park yesterday.", "zh": "她昨天不在公园。"},
+          "photo": "park"
+        },
+        "b": {
+          "id": "didnt",
+          "en": "didn't go",
+          "zh": "那天没去",
+          "sentence": {"before": "She ", "word": "didn't", "after": " go to the park yesterday.", "zh": "她昨天没去公园。"},
+          "photo": "park"
+        },
+        "tip": "说她当时在哪里，was 加 not 就够了。说她有没有去，went 要变成 didn’t go。先找原来句子里的动词。"
+      },
+      {
+        "id": "sign",
+        "label": "标牌和提醒",
+        "title": "牌子上写着禁止停车，你会怎样提醒司机？",
+        "a": {"id": "no", "en": "No parking", "zh": "标牌上的规定", "sentence": {"before": "", "word": "No", "after": " parking.", "zh": "禁止停车。"}, "photo": "parking"},
+        "b": {"id": "dont", "en": "Don't park", "zh": "直接提醒对方", "sentence": {"before": "", "word": "Don't", "after": " park here.", "zh": "别把车停在这儿。"}, "photo": "parking"},
+        "tip": "标牌上常用 No 加动词的 -ing 形式。开口提醒别人，用 Don’t 加动词原形。看到 No swimming，可以说 Don’t swim here."
       }
     ]
   },
   "quiz": {
-    "title": "选一选：哪个词说「不」？",
-    "intro": "每句只有一个空。选对了会告诉你为什么，选错了可以再试。",
+    "title": "该怎么说“不”？",
+    "intro": "选词填空，找出句子里的错误，再听英语选意思。拿不准时可以回看对应的例句。",
     "questions": [
-      {"en": "I ___ like fish.", "clue": "我不喜欢鱼。", "options": ["don't", "not", "no"], "answer": "don't", "why": "句子里只有动作 like，请 don't 来帮忙。"},
-      {"en": "This ___ my bag.", "clue": "这不是我的书包。", "options": ["isn't", "don't", "doesn't"], "answer": "isn't", "why": "句子里有 is，就在它后面加 not：is not 缩写成 isn't。"},
-      {"en": "I ___ go to school yesterday.", "clue": "我昨天没去上学。", "options": ["didn't", "don't", "doesn't"], "answer": "didn't", "why": "yesterday 说的是过去，用 didn't，后面的 go 用原形。"},
-      {"en": "'Do you like fish?' '___, thank you.'", "clue": "「你喜欢吃鱼吗？」「不，谢谢。」", "options": ["No", "Not", "Don't"], "answer": "No", "why": "回答问题说「不」用 No 开头。"},
-      {"en": "There is ___ water in the glass.", "clue": "杯子里没有水。", "options": ["no", "not", "don't"], "answer": "no", "why": "说「没有」用 no 加名词：no water。"},
-      {"en": "He ___ like fish.", "clue": "他不喜欢鱼。", "options": ["doesn't", "don't", "didn't"], "answer": "doesn't", "why": "说的是现在的事，主语是 he，用 doesn't。"},
-      {"en": "I didn't ___ to the park.", "clue": "我没去公园。", "options": ["go", "went", "goes"], "answer": "go", "why": "didn't 后面的动词用原形，不再变过去式。"},
-      {"en": "I am ___ tired.", "clue": "我不累。", "options": ["not", "no", "don't"], "answer": "not", "why": "句子里有 am，就在它后面加 not。"},
-      {"en": "She ___ swim.", "clue": "她不会游泳。", "options": ["can't", "doesn't can", "don't can"], "answer": "can't", "why": "can 后面直接加 not，缩写成 can't；can 不再请 do 或 does 帮忙。"},
-      {"en": "___ touch it! It's hot.", "clue": "别碰它！很烫。", "options": ["Don't", "No", "Not"], "answer": "Don't", "why": "叫别人别做某事，用 Don't 加动词原形。"},
-      {"en": "You ___ late today.", "clue": "你今天没有迟到。", "options": ["aren't", "don't", "doesn't"], "answer": "aren't", "why": "句子里有 are，就在它后面加 not：are not 缩写成 aren't。"},
-      {"en": "I was at home, but my sister ___ there.", "clue": "我在家，但我妹妹不在。", "options": ["wasn't", "didn't", "isn't"], "answer": "wasn't", "why": "前面的句子用 was，后面的否定也在 was 后面加 not：was not 缩写成 wasn't。"}
+      {"en": "I ___ like fish.", "clue": "我不喜欢鱼。", "options": ["don't", "not", "no"], "answer": "don't", "why": "like 是表示喜好的动词。主语是 I，表示不喜欢用 don’t like。", "id": "fish"},
+      {
+        "en": "This ___ my bag.",
+        "clue": "这不是我的书包。",
+        "options": ["isn't", "don't", "doesn't"],
+        "answer": "isn't",
+        "why": "This is my bag. 里的 is 加上 not 后，可以缩写成 isn’t。",
+        "id": "bag"
+      },
+      {
+        "en": "I ___ go to school yesterday.",
+        "clue": "我昨天没去上学。",
+        "options": ["didn't", "don't", "doesn't"],
+        "answer": "didn't",
+        "why": "yesterday 说的是过去，用 didn't，后面的 go 用原形。",
+        "id": "school"
+      },
+      {
+        "en": "'Would you like some milk?' '___, thank you.'",
+        "clue": "“想喝点牛奶吗？”“不用了，谢谢。”",
+        "options": ["No", "Not", "Don't"],
+        "answer": "No",
+        "why": "别人请你喝牛奶时，可以用 No, thank you. 礼貌地谢绝。",
+        "id": "offer"
+      },
+      {"en": "There is ___ water in the glass.", "clue": "杯子里没有水。", "options": ["no", "not", "don't"], "answer": "no", "why": "说「没有」用 no 加名词：no water。", "id": "water"},
+      {
+        "en": "He ___ like fish.",
+        "clue": "他平时不喜欢吃鱼。",
+        "options": ["doesn't", "don't", "didn't"],
+        "answer": "doesn't",
+        "why": "主语是 he，说现在的喜好用 doesn’t，后面仍是 like。",
+        "id": "he"
+      },
+      {"en": "I didn't ___ to the park.", "clue": "我没去公园。", "options": ["go", "went", "goes"], "answer": "go", "why": "didn't 后面的动词用原形，不再变过去式。", "id": "park"},
+      {"en": "I am ___ tired.", "clue": "我不累。", "options": ["not", "no", "don't"], "answer": "not", "why": "句子里有 am，就在它后面加 not。", "id": "tired"},
+      {
+        "en": "She ___ swim.",
+        "clue": "她不会游泳。",
+        "options": ["can't", "doesn't can", "don't can"],
+        "answer": "can't",
+        "why": "说她不会游泳，用 cannot 或缩写 can’t，后面接 swim。",
+        "id": "swim"
+      },
+      {"en": "___ touch it! It's hot.", "clue": "别碰它！很烫。", "options": ["Don't", "No", "Not"], "answer": "Don't", "why": "叫别人别做某事，用 Don't 加动词原形。", "id": "hot"},
+      {
+        "en": "You ___ late today.",
+        "clue": "你今天没有迟到。",
+        "options": ["aren't", "don't", "doesn't"],
+        "answer": "aren't",
+        "why": "You 和 are 一起用，are not 可以缩写成 aren’t。",
+        "id": "late"
+      },
+      {
+        "en": "I was at home yesterday, but my sister ___ there.",
+        "clue": "昨天我在家，但我妹妹不在。",
+        "options": ["wasn't", "didn't", "isn't"],
+        "answer": "wasn't",
+        "why": "表示昨天不在某处，用 was not。主语是 my sister，缩写用 wasn’t。",
+        "id": "home"
+      }
     ]
   },
   "notes": [
-    {"id": "base-form", "title": "don't、doesn't、didn't 后面用动词原形", "text": "do、does 和 did 已经把「现在、三单、过去」说清楚了，后面的动词回到原形：She doesn't like fish.、I didn't go."},
-    {"id": "answer-no", "title": "回答问题，用 No 开头", "text": "Do you like fish? 可以答 No, I don't.；Is it raining? 可以答 No, it isn't.。", "link": {"route": "grammar", "query": {"chapter": "sentences"}, "anchor": "lesson-gr8-2", "label": "看一般疑问句怎么回答"}},
-    {"id": "signs", "title": "标牌上的 No", "text": "No smoking.（禁止吸烟）、No parking.（禁止停车）是标牌上的写法；说话时说 Don't smoke.、Don't park here.。"},
-    {"id": "change-rule", "title": "想把整句话改成否定句", "text": "有 be 就在 be 后面加 not；只有动作就请 do、does 或 did 帮忙。", "link": {"route": "grammar", "query": {"chapter": "sentences"}, "anchor": "lesson-gr8-1", "label": "看语法速查的「肯定句变否定句」"}}
+    {"id": "base-form", "title": "don't、doesn't、didn't 后面用动词原形", "text": "有了 doesn’t，likes 就要变回 like。有了 didn’t，went 就要变回 go。试试对着篮球场的照片，把 She plays basketball. 改成否定句。"},
+    {
+      "id": "answer-no",
+      "title": "问你喜不喜欢，还是问你要不要？",
+      "text": "两个问题都可以用 No 开头回答。问喜好时跟着问句用 do，婉拒时别忘了道谢。",
+      "link": {"route": "grammar", "query": {"chapter": "sentences"}, "anchor": "lesson-gr8-2", "label": "看一般疑问句怎么回答"},
+      "replies": [
+        {"ask": "Do you like milk?", "zh": "你喜欢喝牛奶吗？", "reply": "No, I don't.", "meaning": "不，我不喜欢。"},
+        {"ask": "Would you like some milk?", "zh": "想喝点牛奶吗？", "reply": "No, thank you.", "meaning": "不用了，谢谢。"}
+      ]
+    },
+    {"id": "signs", "title": "看到标牌，你会怎样提醒朋友？", "text": "先看照片，试着用 Don’t 开头说一句话。再点开标牌下的提醒，听一听。"},
+    {
+      "id": "change-rule",
+      "title": "想把整句话改成否定句",
+      "text": "先找 be 或 can。遇到 like、go 这样的动词，再看人称和时间，选择 don’t、doesn’t 或 didn’t。",
+      "link": {"route": "grammar", "query": {"chapter": "sentences"}, "anchor": "lesson-gr8-1", "label": "看语法速查的「肯定句变否定句」"}
+    }
   ],
   "links": [
     {"route": "english-sentence-lab", "query": {"mode": "negative"}, "label": "造句实验室：把八句话改成否定句"},
     {"route": "english-mnemonics", "anchor": "did-base", "label": "英语口诀：过去的问题，动词还要变吗？"},
     {"route": "english-mnemonics", "anchor": "some-any", "label": "英语口诀：some 和 any 怎么选？"}
+  ],
+  "cups": {
+    "title": "“没有水”和“不是水”怎么说？",
+    "prompt": "看照片，点问句听一听。选 no 或 not，把回答补完整。",
+    "items": [
+      {"ask": "Is there any water in the glass?", "zh": "杯子里有水吗？", "reply": "No, there isn't.", "hint": "杯子是空的。试试把“没有”和 water 连在一起说。", "why": "no water 表示一点水也没有。"},
+      {"ask": "Is this water?", "zh": "这是水吗？", "reply": "No, it isn't.", "hint": "杯子里有东西。你要告诉同学，他把牛奶认错了。", "why": "is not 表示“不是”。杯子里装的是牛奶。"}
+    ]
+  },
+  "reading": {
+    "title": "小鸡一开口，为什么连说两个“不”？",
+    "prompt": "四年级下册第 3 单元《小鸡学本领》里，小鸡试过游泳，觉得自己什么都不擅长。听听公鸡怎么鼓励它。",
+    "photo": "chick",
+    "lines": [
+      {"role": "小鸡", "en": "Oh, no. I'm not good at swimming.", "zh": "哦不，我不擅长游泳。", "tip": "Oh, no. 是在叹气。I’m not 里的 not 才是在说“不擅长”。"},
+      {"role": "小鸡", "en": "I've got no talent.", "zh": "我什么才艺都没有。", "tip": "no 放在名词 talent 前，小鸡觉得自己一点儿才艺也没有。"},
+      {"role": "公鸡", "en": "Don't worry. Let me teach you to sing.", "zh": "别担心，我来教你唱歌。", "tip": "Don’t worry. 也是“别做某事”，在这里用来安慰小鸡。"}
+    ]
+  },
+  "signs": [
+    {
+      "photo": "parking",
+      "label": {"before": "", "word": "No", "after": " parking.", "zh": "禁止停车。"},
+      "request": {"before": "", "word": "Don't", "after": " park here.", "zh": "别把车停在这儿。"}
+    },
+    {
+      "photo": "swimming",
+      "label": {"before": "", "word": "No", "after": " swimming.", "zh": "禁止游泳。"},
+      "request": {"before": "", "word": "Don't", "after": " swim here.", "zh": "别在这里游泳。"}
+    },
+    {
+      "photo": "photos",
+      "label": {"before": "", "word": "No", "after": " photography.", "zh": "禁止拍照。"},
+      "request": {"before": "", "word": "Don't", "after": " take photos here.", "zh": "别在这里拍照。"}
+    }
   ]
 }

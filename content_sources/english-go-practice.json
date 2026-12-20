@@ -1,0 +1,149 @@
+{
+  "intro": "看照片，听朋友说话，再帮他们改句子。每组都有六条路，遇到难题可以展开规则。",
+  "groups": [
+    {
+      "kind": "look", "label": "看图补句", "questions": [
+        {
+          "id": "home", "route": "adverb", "photo": "home",
+          "prompt": "你和弟弟在外面玩。你想提议天黑前一起回家，该怎么说？",
+          "en": "Let's ___ before it gets dark.", "phrase": "go home",
+          "hints": {"go to home": "这里的 home 自己就能表示“回家去”。试着拿掉一个词。", "go to the park": "这句话要去公园。你和弟弟想回哪儿？"},
+          "why": "回自己的家，直接说 go home。"
+        },
+        {
+          "id": "study", "route": "purpose", "photo": "classroom",
+          "prompt": "小梅已经六岁了。她说自己现在可以上学了，没特指哪一所学校。",
+          "en": "I can ___ now!", "phrase": "go to school",
+          "hints": {"go school": "school 不能像 home 一样直接跟在 go 后面。", "go to the school": "the school 指某一所学校。小梅说的是到了能上学的年龄。"},
+          "why": "说上学这件事，常用 go to school，保留 to，省去 the。"
+        },
+        {
+          "id": "park", "route": "place", "photo": "park",
+          "prompt": "你想约朋友周日去学校附近的那个公园。",
+          "en": "Let's ___ near our school on Sunday.", "phrase": "go to the park",
+          "hints": {"go the park": "park 是地点名词。说往那里去时，go 后还差一个词。", "go to park": "这里的 park 是公园。哪一个词能指明是大家都知道的那个公园？"},
+          "why": "地点是学校附近的那个公园，用 to 表方向，用 the 指明是哪个公园。"
+        },
+        {
+          "id": "swim", "route": "ing", "photo": "swim",
+          "prompt": "天气好热！你提议午饭后去游泳。",
+          "en": "Shall we ___ after lunch?", "phrase": "go swimming",
+          "hints": {"go to swimming": "游泳是一项活动。看看 swimming 前是不是多了一个词。", "go fishing": "fishing 是钓鱼。图里的人在水里做什么？"},
+          "why": "去游泳用 go swimming，go 后直接接 swimming。"
+        },
+        {
+          "id": "walk", "route": "for-on", "photo": "walk",
+          "prompt": "午饭后，我们常出去散散步。试着用 walk 这个词。",
+          "en": "We often ___ after lunch.", "phrase": "go for a walk",
+          "hints": {"go for walk": "这里的 walk 指一次散步。想想可数名词前少了什么。", "go on a trip": "这个搭配是出门旅行。再找找 walk 在哪儿。"},
+          "why": "a walk 是一次散步。把 go for a walk 连起来读。"
+        },
+        {
+          "id": "bus", "route": "by", "photo": "bus",
+          "prompt": "观察照片。爸爸每天怎样去上班？",
+          "en": "Dad goes to work ___ every day.", "phrase": "by bus",
+          "hints": {"by bike": "bike 是自行车。看看照片里的车有多大。", "on foot": "on foot 指步行。找找照片里载客的车。"},
+          "why": "说乘公交出行用 by bus，by 和 bus 之间不用加 a 或 the。"
+        }
+      ]
+    },
+    {
+      "kind": "listen", "label": "听句辨意", "questions": [
+        {
+          "id": "pick-up", "photo": "school", "route": "place",
+          "prompt": "听听莉莉为什么去那所学校。",
+          "en": "Lily ___ to pick up her little brother.", "phrase": "goes to the school",
+          "meaning": "去那所学校接弟弟",
+          "hints": {"去上学": "仔细听 school 前的 the 和后面的 pick up。", "去那所学校上班": "学校是目的地。听听后面有没有说 go to work。"},
+          "why": "the school 指那所学校。pick up her little brother 说明莉莉是去接人的。"
+        },
+        {
+          "id": "class", "photo": "classroom", "route": "purpose",
+          "prompt": "听听莉莉每天早上八点做什么。",
+          "en": "Lily ___ at eight every morning.", "phrase": "goes to school",
+          "meaning": "每天早上八点去上学",
+          "hints": {"每天早上八点去接人": "句中没有 pick up。这一次 school 前面有没有 the？", "每天早上八点回家": "回家会听到 home。再听一遍动词后的几个词。"},
+          "why": "goes to school 说的是上学。主语是 Lily，所以 go 变成了 goes。"
+        },
+        {
+          "id": "camp", "photo": "camp", "route": "ing",
+          "prompt": "听听我们上周末参加了哪项活动。",
+          "en": "We ___ last weekend.", "phrase": "went camping",
+          "meaning": "去露营",
+          "hints": {"去游泳": "游泳是 swimming。听到的活动名称以什么音开头？", "去钓鱼": "钓鱼是 fishing。留意 camping 的开头。"},
+          "why": "camping 指露营。上周末已经过去，所以用 went camping。"
+        },
+        {
+          "id": "there", "route": "adverb",
+          "prompt": "听听哥哥提了什么建议。",
+          "en": "Let's ___ together.", "phrase": "go there",
+          "meaning": "一起去那里",
+          "hints": {"一起回家": "回家时会听到 home。留意 go 紧接着的那个词。", "各自去那里": "there 确实指那里。再听听结尾的 together。"},
+          "why": "there 表示往那里去，直接接在 go 后面。together 是一起。"
+        },
+        {
+          "id": "bike", "photo": "bike", "route": "by",
+          "prompt": "听听安怎样去图书馆。",
+          "en": "Ann goes to the library ___.", "phrase": "by bike",
+          "meaning": "骑自行车",
+          "hints": {"乘公交车": "bus 和 bike 都以 b 开头。再听听结尾有没有 k 音。", "步行": "步行说 on foot。这句话最后两个词以 by 开头。"},
+          "why": "by bike 表示骑自行车出行。library 告诉我们去哪儿，bike 告诉我们怎么去。"
+        },
+        {
+          "id": "picnic", "photo": "picnic", "route": "for-on",
+          "prompt": "听听朋友邀请你星期六做什么。",
+          "en": "Would you like to ___ on Saturday?", "phrase": "go on a picnic",
+          "meaning": "去野餐",
+          "hints": {"去散步": "散步可以说 a walk。听听 a 后面是不是这个词。", "去电影院": "电影院是 cinema。这句话里听到了 picnic。"},
+          "why": "go on a picnic 表示去野餐。后面的 on Saturday 才是在说星期六。"
+        }
+      ]
+    },
+    {
+      "kind": "fix", "label": "帮忙改错", "questions": [
+        {
+          "id": "foot", "route": "by",
+          "prompt": "车站离家很近，我步行就能到。换掉画线部分。",
+          "en": "I can go to the station ___.", "wrong": "by foot", "phrase": "on foot",
+          "hints": {"on feet": "这个固定说法里 foot 保持单数。", "by car": "by car 表示坐小汽车。你想说用自己的双脚走。"},
+          "why": "步行的常用搭配是 on foot，和 by bus 的说法不同。"
+        },
+        {
+          "id": "trip", "route": "for-on",
+          "prompt": "下周我们全班要去旅行。怎么用 trip 表示一次旅行？",
+          "en": "Our class will ___ next week.", "wrong": "go to a trip", "phrase": "go on a trip",
+          "hints": {"go on trip": "trip 是可数名词。说一次旅行还少一个短词。", "go for a walk": "这表示去散步。要找的短语里有 trip。"},
+          "why": "trip 是一趟旅行。说去旅行，可以用 go on a trip。"
+        },
+        {
+          "id": "bed", "route": "purpose",
+          "prompt": "说的是妹妹每晚九点上床睡觉。换掉画线部分。",
+          "en": "My sister ___ at nine every night.", "wrong": "goes bed", "phrase": "goes to bed",
+          "hints": {"go to bed": "搭配找对了。主语是妹妹一个人，想想平时的习惯要用 go 还是 goes。", "goes to the bed": "这里说的是上床睡觉，不强调走到某张床旁边。"},
+          "why": "上床睡觉说 go to bed。主语是 my sister，描述习惯时用 goes。"
+        },
+        {
+          "id": "beijing", "route": "place",
+          "prompt": "我们昨天去了北京。看看时间和地名，选出正确改法。",
+          "en": "We ___ yesterday.", "wrong": "went Beijing", "phrase": "went to Beijing",
+          "hints": {"went to the Beijing": "Beijing 是城市名，在这里可以直接接在 to 后面。", "go to Beijing": "地点搭配对了。yesterday 告诉你事情已经发生了。"},
+          "why": "昨天去了某地用 went to。北京这个城市名在这里不用加 the。"
+        },
+        {
+          "id": "abroad", "route": "adverb",
+          "prompt": "我的叔叔去年出国了。哪种改法最合适？",
+          "en": "My uncle ___ last year.", "wrong": "went to abroad", "phrase": "went abroad",
+          "hints": {"goes abroad": "abroad 前不需要 to。再看看 last year，该用什么时态？", "went to the abroad": "abroad 本身就表示到国外去，前面不用加 to 或 the。"},
+          "why": "出国说 go abroad。说去年出国，把 go 换成 went。"
+        },
+        {
+          "id": "fish", "route": "ing",
+          "prompt": "上周日，我们去河边钓鱼了。换掉画线部分。",
+          "en": "We ___ by the river last Sunday.", "wrong": "went to fishing", "phrase": "went fishing",
+          "hints": {"go fishing": "搭配找对了。last Sunday 表示上周日，应该把 go 换成哪个词？", "went swimming": "这个搭配表示去游泳。钓鱼的活动名是 fishing。"},
+          "why": "去钓鱼说 go fishing。过去发生的事用 went，fishing 不变。"
+        }
+      ]
+    }
+  ]
+}

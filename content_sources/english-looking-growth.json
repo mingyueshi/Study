@@ -1,0 +1,39 @@
+{
+  "intro": "三张照片拍的是不同的向日葵。按生长阶段对照着看。",
+  "stages": [
+    {
+      "photo": "root", "label": "种子萌发",
+      "en": "Look at my roots.", "zh": "看看我的根。",
+      "cue": "小种子请你看根。找找黑色种壳左边的细尖。"
+    },
+    {
+      "photo": "sprout", "label": "幼苗展叶",
+      "en": "I can see two big green leaves.", "zh": "我能看见两片大绿叶。",
+      "cue": "你是观察员。说说第二张图里看见的叶子。"
+    },
+    {
+      "photo": "flower", "label": "开出黄花",
+      "en": "And watch me grow.", "zh": "看我慢慢长大。",
+      "cue": "小种子邀你看整个生长过程。把三张图连起来看。"
+    }
+  ],
+  "predict": {
+    "prompt": "猜猜看，接下来先长出什么？",
+    "choices": [
+      {"id": "flower", "label": "金黄的花", "feedback": "你猜会开花。看看第二张，有没有花瓣？"},
+      {"id": "sprout", "label": "展开的绿叶", "feedback": "你猜会长叶子。对照两张照片，找找证据。"}
+    ]
+  },
+  "find": {
+    "prompt": "哪张照片里能看见两片展开的大绿叶？点一点。",
+    "hint": "种壳旁边的细尖是根。再找找宽宽的、浅绿色的叶片。"
+  },
+  "compare": {
+    "prompt": "要知道向日葵是怎么长大的，你会怎么观察？",
+    "choices": [
+      {"id": "all", "label": "隔一阵子再看，比较变化", "feedback": "请你看根用 look at，说看见了叶子用 see，留意从发根到开花的过程用 watch。"},
+      {"id": "one", "label": "只看开花这一刻", "feedback": "只看到开花的样子，怎么知道之前发生了什么？试试把几张图连起来看。"}
+    ]
+  },
+  "speak": "遮住英文，轮流扮演小种子和观察员，照着提示说一说。"
+}

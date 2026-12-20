@@ -1,0 +1,166 @@
+{
+  "bird": {
+    "file": "bird.jpg",
+    "alt": "一只小鸟衔着食物，停在绿叶和两根树枝之间。",
+    "caption": "找找小鸟头顶和脚下的树枝。",
+    "author": "Romit ganjoo",
+    "url": "https://commons.wikimedia.org/wiki/File:Bird_on_the_branch_of_a_tree.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "focus": {
+      "label": "枝叶之间",
+      "x": 49,
+      "y": 36,
+      "w": 18,
+      "h": 56
+    }
+  },
+  "apple": {
+    "file": "apple.jpg",
+    "alt": "几颗带着水珠的红苹果连在枝头，旁边是绿叶。",
+    "caption": "看看苹果和枝条相连的地方。",
+    "author": "Bilbi at ru.wikipedia",
+    "url": "https://commons.wikimedia.org/wiki/File:Apple_on_the_tree.JPG",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "focus": {
+      "label": "果柄连着枝头",
+      "x": 51,
+      "y": 6,
+      "w": 18,
+      "h": 16
+    }
+  },
+  "window": {
+    "file": "window.jpg",
+    "alt": "石墙中的一扇窗，两侧木窗板向外打开。",
+    "caption": "看窗框四周，墙体给窗户留出了位置。",
+    "author": "Jebulon",
+    "url": "https://commons.wikimedia.org/wiki/File:Mur_fen%C3%AAtre.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "focus": {
+      "label": "窗框嵌在石墙里",
+      "x": 55,
+      "y": 23,
+      "w": 27,
+      "h": 59
+    }
+  },
+  "picture": {
+    "file": "picture.jpg",
+    "alt": "浅色墙面上挂着多幅带框的画，下面有个拱形门洞。",
+    "caption": "看画框边上的影子，画挂在墙面上。",
+    "author": "Michael Gaylard",
+    "url": "https://commons.wikimedia.org/wiki/File:Historic_Hallway_with_Paintings_and_Tiles_(55253991535).jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "focus": {
+      "label": "挂画的边缘",
+      "x": 36,
+      "y": 9,
+      "w": 15,
+      "h": 28
+    }
+  },
+  "museum": {
+    "file": "museum.jpg",
+    "alt": "伦敦自然史博物馆内，游客站在栏杆旁，拱顶下悬着鲸的骨架。",
+    "caption": "走进伦敦自然史博物馆，找找大厅里的鲸骨架。",
+    "author": "Iridescent",
+    "url": "https://commons.wikimedia.org/wiki/File:Hintze_Hall_from_steps_with_whale.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "focus": {
+      "label": "大厅里的鲸骨架",
+      "x": 32,
+      "y": 52,
+      "w": 36,
+      "h": 34
+    }
+  },
+  "facade": {
+    "file": "facade.jpg",
+    "alt": "伦敦自然史博物馆外，两座塔楼之间是拱形大门。",
+    "caption": "从街上看，两座塔楼能帮你认出博物馆。",
+    "author": "Julian Herzog",
+    "url": "https://commons.wikimedia.org/wiki/File:Natural_History_Museum_London_South_Facade_2020_02.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "focus": {
+      "label": "路边的拱门",
+      "x": 46,
+      "y": 58,
+      "w": 13,
+      "h": 29
+    }
+  },
+  "car": {
+    "file": "car.jpg",
+    "alt": "一辆银色小汽车停在路边，前后排的车门都关着。",
+    "caption": "打开车门，坐进小汽车的座位。",
+    "author": "Guillaume Vachey",
+    "url": "https://commons.wikimedia.org/wiki/File:Toyota_Corolla_Sedan.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "focus": {
+      "label": "车门和车窗",
+      "x": 70,
+      "y": 9,
+      "w": 19,
+      "h": 20
+    }
+  },
+  "bus": {
+    "file": "bus.jpg",
+    "alt": "伦敦街头一辆红色双层公交车，楼上楼下都有车窗。",
+    "caption": "数一数，这辆公交车有几层？",
+    "author": "bitboy",
+    "url": "https://commons.wikimedia.org/wiki/File:Red_double_decker_bus_in_London.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "focus": {
+      "label": "双层车厢",
+      "x": 34,
+      "y": 4,
+      "w": 48,
+      "h": 58
+    }
+  },
+  "train": {
+    "file": "train.jpg",
+    "alt": "一列银灰色的复兴号列车行驶在铁轨上。",
+    "caption": "顺着车窗往后看，一节节车厢连在一起。",
+    "author": "Changzhensky",
+    "url": "https://commons.wikimedia.org/wiki/File:China_Railways_CR400AF-2033_20180902.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "plane": {
+    "file": "plane.jpg",
+    "alt": "一架白色客机起飞，机翼下还能看见轮子。",
+    "caption": "找找机身上的小窗，乘客从那里能看到云。",
+    "author": "Hidalgo Cahue",
+    "url": "https://commons.wikimedia.org/wiki/File:ABY1.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "bike": {
+    "file": "bike.jpg",
+    "alt": "一辆浅色自行车停在车架旁，车座和车把是棕色的。",
+    "caption": "找出车座，想想人骑车时坐在哪儿。",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "url": "https://commons.wikimedia.org/wiki/File:Cream_city_bicycle_at_a_bike_rack_near_the_Esta%C3%A7%C3%A3o_da_Luz,_S%C3%A3o_Paulo.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "taxi": {
+    "file": "taxi.jpg",
+    "alt": "一辆黄色出租车驶过夜晚的纽约街头，车顶亮着灯牌。",
+    "caption": "看看车门上的字，你认得出这是哪种车吗？",
+    "author": "Octagon",
+    "url": "https://commons.wikimedia.org/wiki/File:Yellow_cab.JPG",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/"
+  }
+}

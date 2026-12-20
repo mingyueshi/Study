@@ -1,0 +1,73 @@
+<svg class="lk-scene" viewBox="0 0 480 216" role="img" aria-labelledby="lk-scene-label" data-lk-scene>
+  <title id="lk-scene-label">{{ observe.examples.0.caption }}</title>
+  <defs>
+    <marker id="lk-arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="ls-arrow" d="M0 0 10 5 0 10Z"/>
+    </marker>
+  </defs>
+  <path class="ls-floor" d="M14 204H466"/>
+  <path class="ls-trunk" d="M402 204V126"/>
+  <path class="ls-branch" d="M402 144Q368 136 322 126"/>
+  <ellipse class="ls-crown" cx="406" cy="86" rx="58" ry="46"/>
+  <ellipse class="ls-crown" cx="366" cy="104" rx="26" ry="20"/>
+  <g class="ls-bird">
+    <path class="ls-bird-tail" d="M320 118l-15-9 3 12z"/>
+    <ellipse class="ls-bird-body" cx="332" cy="116" rx="13" ry="9"/>
+    <path class="ls-bird-wing" d="M324 115q8-7 16-1"/>
+    <circle class="ls-bird-head" cx="344" cy="107" r="7.5"/>
+    <path class="ls-bird-beak" d="M351 105l8 3-8 3z"/>
+    <circle class="ls-bird-eye" cx="346" cy="105.5" r="1.6"/>
+  </g>
+  <g class="ls-girl" transform="translate(72 204)">
+    <path class="ls-girl-dress" d="M-13 -50H13L23 0H-23Z"/>
+    <path class="ls-girl-arm" d="M-12 -44l-9 16M12 -44l14 8"/>
+    <circle class="ls-girl-hair" cx="0" cy="-68" r="17"/>
+    <circle class="ls-girl-side" cx="-18" cy="-62" r="5.5"/>
+    <circle class="ls-girl-side" cx="18" cy="-62" r="5.5"/>
+    <circle class="ls-girl-face" cx="0" cy="-66" r="14"/>
+    <path class="ls-girl-fringe" d="M-14 -68q2-10 14-10t14 10q-7-5-14-5t-14 5z"/>
+    <circle class="ls-girl-eye" cx="-5" cy="-66" r="1.8"/>
+    <circle class="ls-girl-eye" cx="5" cy="-66" r="1.8"/>
+    <path class="ls-girl-smile" d="M-4 -59q4 4 8 0"/>
+  </g>
+  <g class="ls-cat" transform="translate(170 204)">
+    <path class="ls-cat-tail" d="M16 -9C29 -7 35 -13 34 -24"/>
+    <path class="ls-cat-tail-fill" d="M16 -9C29 -7 35 -13 34 -24"/>
+    <ellipse class="ls-cat-body" cx="0" cy="-17" rx="19" ry="16"/>
+    <path class="ls-cat-stripe" d="M7 -29Q12 -25 9 -20M13 -26Q17 -22 15 -18"/>
+    <ellipse class="ls-cat-paw" cx="-8" cy="-3.5" rx="7" ry="3.6"/>
+    <ellipse class="ls-cat-paw" cx="8" cy="-3.5" rx="7" ry="3.6"/>
+    <path class="ls-cat-ear" d="M-14 -53-11 -69-2 -57Z"/>
+    <path class="ls-cat-ear" d="M14 -53 11 -69 2 -57Z"/>
+    <circle class="ls-cat-head" cx="0" cy="-44" r="16"/>
+    <path class="ls-cat-ear-inner" d="M-11.5 -55.5-10.3 -64.5-4.6 -57.6Z"/>
+    <path class="ls-cat-ear-inner" d="M11.5 -55.5 10.3 -64.5 4.6 -57.6Z"/>
+    <path class="ls-cat-stripe" d="M-6 -58.5v4M0 -60v4.5M6 -58.5v4"/>
+    <circle class="ls-cat-eye" cx="-6" cy="-46" r="2.2"/>
+    <circle class="ls-cat-eye" cx="6" cy="-46" r="2.2"/>
+    <path class="ls-cat-nose" d="M-2.6 -39.5h5.2L0 -36.2Z"/>
+    <path class="ls-cat-line" d="M0 -36.2v1.9m0 0q-3-2.6-5-.8m5 .8q3-2.6 5-.8M-14 -40h-12M-13.5 -36-25 -33.5M14 -40h12M13.5 -36 25 -33.5"/>
+  </g>
+  {% for example in observe.examples %}
+  <g class="ls-sight lk-{{ example.verb }}{% if forloop.first %} is-on{% endif %}" data-lk-view="{{ example.view }}">
+    {% if example.view == 'look' %}
+    <path class="ls-sight-dash" d="M88 134Q196 44 304 106" marker-end="url(#lk-arrow-head)"/>
+    {% elif example.view == 'see' %}
+    <path class="ls-sight-line" d="M88 138Q196 72 306 112"/>
+    <circle class="ls-halo" cx="336" cy="111" r="27"/>
+    <path class="ls-spark" d="M306 80v12M300 86h12M366 84v12M360 90h12M372 128v10M367 133h10"/>
+    {% elif example.view == 'watch' %}
+    <path class="ls-sight-line" d="M188 158Q252 126 308 120"/>
+    <circle class="ls-watch-face" cx="168" cy="114" r="11"/>
+    <path class="ls-watch-hand" d="M168 114v-7M168 114l5 3M164 99h8M168 99v4"/>
+    {% elif example.view == 'stare' %}
+    <path class="ls-sight-line" d="M182 155L306 118"/>
+    <circle class="ls-eye" cx="163.5" cy="158" r="5.4"/>
+    <circle class="ls-eye" cx="176.5" cy="158" r="5.4"/>
+    <circle class="ls-eye-pupil" cx="165.2" cy="157.6" r="2.3"/>
+    <circle class="ls-eye-pupil" cx="178.2" cy="157.6" r="2.3"/>
+    <path class="ls-eye-line" d="M157 150q6-5 13 0M170 150q6-5 13 0"/>
+    {% endif %}
+  </g>
+  {% endfor %}
+</svg>

@@ -1,0 +1,55 @@
+{% load static l10n %}
+<section class="lk-section" id="find" aria-labelledby="find-title">
+  <div class="lk-find-head">
+    <h2 id="find-title">{{ find.title }}</h2>
+    <div class="lk-switch" role="group" aria-label="选择要找的动物" data-lk-animals hidden>
+      {% for scene in find.scenes %}
+      <button type="button" data-lk-animal="{{ scene.photo.id }}" aria-controls="find-{{ scene.photo.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ scene.label }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  <p class="lk-prompt">{{ find.intro }}</p>
+  <p class="lk-vh" id="lk-instructions">点动物所在的位置，或用方向键移动圆圈，按回车确认。还可以用下方的按钮看线索和答案。</p>
+  {% for scene in find.scenes %}
+  {% with photo=scene.photo %}
+  <div class="lk-find" id="find-{{ photo.id }}" data-lk-find="{{ photo.id }}" data-lk-unit>
+    <figure>
+      <button class="lk-landscape" type="button" aria-label="在照片里找{{ scene.label }}" aria-describedby="lk-instructions" data-lk-landscape>
+        <img src="{% static photo.src %}" alt="{{ photo.alt }}"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+        <span class="lk-ring" data-lk-ring aria-hidden="true" style="left:{{ photo.target.x|unlocalize }}%;top:{{ photo.target.y|unlocalize }}%;width:{{ photo.target.w|unlocalize }}%;height:{{ photo.target.h|unlocalize }}%"></span>
+        <span class="lk-cursor" data-lk-cursor aria-hidden="true" hidden></span>
+      </button>
+      <figcaption>
+        <span data-lk-find-status role="status" data-found="{{ photo.caption }}">找一找{{ scene.label }}在哪里。</span>
+        <a href="#credit-{{ photo.id }}">照片来源</a>
+      </figcaption>
+    </figure>
+    <div class="lk-script">
+      <div class="lk-look">
+        <h3>往哪里看？</h3>
+        {% include 'english_looking/_sentence.html' with example=scene.look %}
+      </div>
+      <div class="lk-see">
+        <h3>看见了吗？</h3>
+        <div data-lk-not-found hidden>{% include 'english_looking/_sentence.html' with example=find.missed %}</div>
+        <div data-lk-found>{% include 'english_looking/_sentence.html' with example=scene.see %}</div>
+        <div class="lk-find-tools" data-lk-tools hidden>
+          <button type="button" data-lk-hint aria-expanded="false" aria-controls="hint-{{ photo.id }}">给我线索</button>
+          <button type="button" data-lk-show>揭晓位置</button>
+        </div>
+        <p class="lk-clue" id="hint-{{ photo.id }}" data-lk-clue hidden>{{ scene.hint }}</p>
+      </div>
+      <div class="lk-watch">
+        <h3>还想接着观察什么？</h3>
+        {% include 'english_looking/_sentence.html' with example=scene.watch %}
+      </div>
+      <div class="lk-find-tools" data-lk-again hidden>
+        <button type="button" data-lk-restart>再找一次</button>
+        <button type="button" data-lk-next-animal>换一种动物 →</button>
+      </div>
+      <p class="lk-audio-status" data-lk-audio role="status"></p>
+    </div>
+  </div>
+  {% endwith %}
+  {% endfor %}
+</section>

@@ -1,0 +1,98 @@
+{
+  "map": {
+    "title": "同一座博物馆，用 at 还是 in？",
+    "prompt": "先沿箭头指路，再进馆找一找蓝鲸骨架。",
+    "items": [
+      {
+        "photo": "facade", "label": "在路口转弯",
+        "tip": "把博物馆当作路标或约见的地点，用 at。只听第二句，还不知道对方有没有进门。",
+        "examples": [
+          {"en": "Turn left at the museum.", "zh": "到了博物馆那里，向左转。"},
+          {"en": "I'll wait for you at the museum.", "zh": "我在博物馆等你。"}
+        ]
+      },
+      {
+        "photo": "museum", "label": "进馆看展览",
+        "tip": "抬头看，骨架挂在大厅的穹顶下。第二句换成 in，听的人就知道要进馆找你。",
+        "examples": [
+          {"en": "The whale skeleton is in the museum.", "zh": "鲸的骨架在博物馆里。"},
+          {"en": "I'll wait for you in the museum.", "zh": "我在博物馆里面等你。"}
+        ]
+      }
+    ]
+  },
+  "transport": {
+    "title": "人在哪儿？怎么去？",
+    "prompt": "换一种交通工具。先说人在哪儿，再说平常怎么出行。",
+    "items": [
+      {
+        "photo": "car", "label": "汽车",
+        "tip": "坐在车厢里面，常说 in the car。说出行方式时，by 后面直接跟 car。",
+        "examples": [
+          {"en": "I'm in the car.", "zh": "我在小汽车里。"},
+          {"en": "I go to school by car.", "zh": "我坐小汽车上学。"}
+        ]
+      },
+      {
+        "photo": "bus", "label": "公交车",
+        "tip": "人坐在车厢里，英语里乘公交车却常说 on the bus。说乘车方式用 by bus。",
+        "examples": [
+          {"en": "I'm on the bus.", "zh": "我在公交车上。"},
+          {"en": "I go to school by bus.", "zh": "我乘公交车上学。"}
+        ]
+      },
+      {
+        "photo": "train", "label": "火车",
+        "tip": "和坐公交车一样，人在火车上常用 on。说乘火车出行用 by train。",
+        "examples": [
+          {"en": "I'm on the train.", "zh": "我在火车上。"},
+          {"en": "I visit Grandma by train.", "zh": "我坐火车去看奶奶。"}
+        ]
+      },
+      {
+        "photo": "plane", "label": "飞机",
+        "tip": "坐在机舱里，常说 on the plane。说乘飞机旅行用 by plane。",
+        "examples": [
+          {"en": "I'm on the plane.", "zh": "我在飞机上。"},
+          {"en": "I travel by plane.", "zh": "我乘飞机旅行。"}
+        ]
+      },
+      {
+        "photo": "bike", "label": "自行车",
+        "tip": "自行车虽小，人却骑在座垫上，用 on。说骑车出行用 by bike。",
+        "examples": [
+          {"en": "I'm on the bike.", "zh": "我骑在自行车上。"},
+          {"en": "I go to school by bike.", "zh": "我骑自行车上学。"}
+        ]
+      },
+      {
+        "photo": "taxi", "label": "出租车",
+        "tip": "出租车和小汽车一样，坐在车里常用 in。说打车出行用 by taxi。",
+        "examples": [
+          {"en": "I'm in the taxi.", "zh": "我在出租车里。"},
+          {"en": "I go to the station by taxi.", "zh": "我打车去车站。"}
+        ]
+      }
+    ]
+  },
+  "calendar": {
+    "title": "选个日子见面吧",
+    "prompt": "换一换月份、日期和时刻。试着选星期日，看看日期跳到哪一天。",
+    "date": "2026-05-04",
+    "slots": ["7:00", "7:30", "8:00", "8:30", "9:00", "9:30", "10:00", "10:30", "11:00", "11:30"],
+    "sentence": "Let's meet at {hour} on {weekday}, {date}.",
+    "translation": "我们 {month} {day}（{weekday}）上午 {hour} 见吧。"
+  },
+  "train": {
+    "title": "赶上车了，车就准时吗？",
+    "prompt": "试着让火车晚点，自己却赶上车。这里假定发车时车门刚好关上，得在关门前到。",
+    "scheduled": 480,
+    "results": {
+      "early": {"en": "The train left early.", "zh": "火车比车票上写的时间提前开了。"},
+      "punctual": {"en": "The train left on time.", "zh": "火车按车票上的时间准时出发。"},
+      "late": {"en": "The train left late.", "zh": "火车晚点出发了。"},
+      "caught": {"en": "I got there in time to catch the train.", "zh": "我在车门关上前及时赶到了。"},
+      "missed": {"en": "I missed the train.", "zh": "到的时候车门已经关了，我没赶上。"}
+    }
+  }
+}

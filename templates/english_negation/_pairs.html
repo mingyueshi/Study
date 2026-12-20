@@ -1,0 +1,40 @@
+<section class="neg-section" id="pairs" aria-labelledby="pairs-title">
+  <h2 id="pairs-title">{{ pairs.title }}</h2>
+  <p class="neg-intro">{{ pairs.intro }}</p>
+  <nav class="neg-switch" data-neg-pairs aria-label="选择一组对照" hidden>
+    {% for pair in pairs.items %}<a href="#pair-{{ pair.id }}">{{ pair.label }}</a>{% endfor %}
+    <button data-neg-all-pairs type="button" aria-pressed="false">全部展开</button>
+  </nav>
+  <div class="neg-pairs">
+    {% for pair in pairs.items %}
+    <article class="neg-pair" id="pair-{{ pair.id }}" data-neg-unit aria-labelledby="pair-{{ pair.id }}-title">
+      <h3 id="pair-{{ pair.id }}-title">{{ pair.title }}</h3>
+      {% if pair.shared_photo %}
+      <div class="neg-one-photo">
+        <figure>
+          {% include 'english_negation/_photo.html' with photo=pair.shared_photo %}
+          <figcaption>{{ pair.shared_photo.caption }}</figcaption>
+        </figure>
+      {% endif %}
+      <div class="neg-pair-sides">
+        {% for side in pair.sides %}
+        <div class="neg-pair-side neg-{{ side.id }}">
+          {% if not pair.shared_photo %}{% include 'english_negation/_photo.html' with photo=side.photo %}{% endif %}
+          {% include 'english_negation/_phrase.html' with phrase=side %}
+          {% include 'english_negation/_sentence.html' with example=side.sentence %}
+        </div>
+        {% endfor %}
+      </div>
+      {% if pair.shared_photo %}</div>{% endif %}
+      <p class="neg-audio-status" data-neg-audio role="status"></p>
+      <details class="neg-compare">
+        <summary>说说区别，再核对</summary>
+        <p class="neg-tip">{{ pair.tip }}</p>
+        {% for side in pair.sides %}{% if forloop.first or side.photo.id != pair.sides.0.photo.id %}
+        <a href="#credit-{{ side.photo.id }}" class="neg-credit">{{ side.en }} 配图来源</a>
+        {% endif %}{% endfor %}
+      </details>
+    </article>
+    {% endfor %}
+  </div>
+</section>

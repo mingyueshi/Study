@@ -1,0 +1,84 @@
+/* 提交前只标示待改处，作答后才显示对应词卡的颜色。 */
+.ngq-board {
+  container-type: inline-size;
+  padding: clamp(.7rem, 1.5vw, 1.1rem);
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  background: var(--white);
+  overflow-wrap: anywhere;
+}
+.ngq-board button {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: .35rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--white);
+  color: var(--green-dark);
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.ngq-board button:hover:not(:disabled, [aria-disabled="true"]) { border-color: var(--green); }
+.ngq-board button:disabled { opacity: .66; cursor: default; }
+.ngq-board button[aria-disabled="true"] { cursor: default; }
+.ngq-board button[aria-pressed="true"], .ngq-board button[data-playing] {
+  background: var(--soft);
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+.ngq-board :is([data-neg-next], [data-neg-listen]) { background: var(--green-dark); color: var(--white); }
+.ngq-board button[data-playing] { color: var(--green-dark); }
+.ngq-kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+.ngq-kinds button { display: flex; justify-content: center; flex-wrap: wrap; align-items: center; gap: .1rem .45em; padding-inline: .2rem; }
+.ngq-kinds small { font-size: .85em; font-variant-numeric: tabular-nums; }
+.ngq-meter, .ngq-actions, .ngq-audio, .ngq-tools, .ngq-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+.ngq-meter { justify-content: space-between; margin-block: .8rem; color: var(--muted); font-size: .93em; }
+.ngq-meter progress { accent-color: var(--green-dark); width: 100%; height: .65rem; }
+.ngq-question h3 { margin: 0 0 .65rem; font-size: 1.05em; scroll-margin-top: 1rem; }
+.ngq-question h3 span { margin-right: .7em; color: var(--green-dark); }
+.ngq-layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: .5rem; }
+.ngq-layout figure { margin: 0; }
+.ngq-layout figcaption { font-size: .86em; }
+.ngq-board a { display: inline-flex; align-items: center; min-height: 44px; color: var(--green-dark); text-decoration: underline; text-underline-offset: .2em; }
+[data-neg-quiz] img { width: 100%; max-height: 15rem; aspect-ratio: 3 / 2; object-fit: contain; border-radius: .6rem; background: var(--paper); }
+.ngq-task { min-width: 0; }
+.ngq-task p, .ngq-audio { margin: 0 0 .6rem; }
+.ngq-task .neg-audio-status:empty, .ngq-task .ngq-feedback:empty, .ngq-board [data-neg-complete]:empty { margin: 0; }
+.ngq-sentence { font-size: clamp(1.1em, 1.8vw, 1.4em); line-height: 1.55; }
+.ngq-sentence strong { color: var(--neg-color); }
+.ngq-wrong-label { margin-inline-end: .6em; font-weight: 650; color: var(--orange); font-size: .8em; }
+[data-neg-quiz] u { text-decoration: underline wavy var(--orange) 1.5px; text-underline-offset: .22em; }
+.ngq-audio summary { min-height: 44px; display: flex; align-items: center; padding-right: .35rem; color: var(--green-dark); cursor: pointer; }
+.ngq-audio details[open] { flex-basis: 100%; }
+.ngq-audio details p { padding: .5em .65em; background: var(--soft); border-radius: .55rem; }
+.ngq-options button { min-width: min(100%, 5.3em); color: var(--ink); font-size: 1.04em; }
+.ngq-options button[data-wrong] { text-decoration: line-through; border-color: var(--orange); color: var(--orange); }
+.ngq-options button[aria-pressed="true"] { color: var(--neg-color); border-color: currentColor; background: var(--neg-soft); box-shadow: inset 0 0 0 1px currentColor; }
+.ngq-task .ngq-feedback { margin-block: .65rem; font-weight: 650; color: var(--orange); }
+.ngq-question[data-solved] .ngq-feedback, .ngq-board [data-neg-complete] { color: var(--green-dark); font-weight: 700; }
+.ngq-answer { border-inline-start: .25rem solid var(--neg-color); padding-inline-start: .7rem; }
+.ngq-tools { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+.ngq-question:not([data-kind="fill"]) .ngq-options button { flex-basis: 100%; }
+html[data-reading-theme="dark"] .ngq-question :is(.ngq-sentence strong, .ngq-options button[aria-pressed="true"]) {
+  color: color-mix(in srgb, var(--neg-color) 52%, var(--ink));
+}
+@container (min-width: 36rem) {
+  .ngq-layout:has(figure:not([hidden])) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1rem; }
+  .ngq-tools [data-neg-reset] { margin-inline-start: auto; }
+}
+@container (max-width: 36rem) {
+  .ngq-layout img { max-height: 10rem; }
+  .ngq-kinds button { flex-direction: column; font-size: clamp(.78em, 6.4cqi, .93em); text-wrap: balance; }
+  .ngq-question[data-kind="listen"] figure { order: 2; }
+  .ngq-options { gap: .35rem; }
+  .ngq-options button { min-width: 0; padding-inline: .5em; flex-grow: 1; }
+}

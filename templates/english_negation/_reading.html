@@ -1,0 +1,34 @@
+<section class="neg-section" id="reading" aria-labelledby="reading-title">
+  <h2 id="reading-title">{{ reading.title }}</h2>
+  <p class="neg-intro">{{ reading.prompt }}
+    <a class="neg-more" href="{% url 'collection' code='primary-english-second' %}?unit=4b-u3&amp;tab=texts">读课文原文 →</a>
+  </p>
+  <div class="neg-dialogue">
+    <figure>
+      {% include 'english_negation/_photo.html' with photo=reading.photo %}
+      <figcaption>四下《小鸡学本领》节选 · <a href="#credit-{{ reading.photo.id }}" class="neg-credit">照片来源</a></figcaption>
+    </figure>
+    <div>
+      <div class="neg-switch" data-neg-roles role="group" aria-label="选择角色，遮住自己的英文" hidden>
+        <button type="button" data-neg-role="all" aria-pressed="true">显示全部</button>
+        <button type="button" data-neg-role="小鸡" aria-pressed="false">我演小鸡</button>
+        <button type="button" data-neg-role="公鸡" aria-pressed="false">我演公鸡</button>
+      </div>
+      {% for line in reading.lines %}
+      <div class="neg-turn" data-neg-line="{{ line.role }}" data-neg-unit>
+        <b>{{ line.role }}</b>
+        <div>
+          <button type="button" class="neg-sentence" data-neg-say="{{ line.en }}">
+            <span lang="en">{{ line.en }}</span>
+            <span class="neg-zh">{{ line.zh }}</span>
+            {% include 'english_negation/_speaker.html' %}
+          </button>
+          <button type="button" class="neg-guess" data-neg-guess hidden>{{ line.zh }} <span>先自己说，再点这里听原句</span></button>
+          <p class="neg-audio-status" data-neg-audio role="status"></p>
+          <details><summary>这句“不”是什么意思？</summary><p>{{ line.tip }}</p></details>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

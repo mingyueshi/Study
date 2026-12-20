@@ -4,6 +4,7 @@ import json
 from django.core.exceptions import ImproperlyConfigured
 from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
+from django.utils.html import escape
 
 from . import go
 
@@ -16,11 +17,17 @@ class GoContentTests(SimpleTestCase):
         self.assertContains(response, '返回英语语法', count=1)
         self.assertContains(response, 'data-sidebar-layout=".go-sidebar"')
         self.assertEqual([route['id'] for route in response.context['routes']], list(go.ROUTE_IDS))
-        # 三句观察、两种说法、对照表六格、四个常用说法、六条路各三句，都能整句点读。
-        self.assertContains(response, 'data-go-say=', count=33)
-        # 妈妈去学校那句在观察和演示里各出现一次。
-        self.assertContains(response, 'data-go-say="Mum goes to the school at four."', count=2)
+        self.assertContains(response, 'data-go-say="Mum goes to the school at four."', count=1)
+        study, visit = response.context['demo']['options']
+        self.assertEqual(visit['en'].replace(' the ', ' '), study['en'])
+        for route in response.context['routes']:
+            for item in route['compare'] + route['examples']:
+                self.assertContains(response, f'data-go-say="{escape(item["en"])}"')
         self.assertContains(response, 'data-go-say="go to the school"', count=1)
+        self.assertContains(response, 'data-go-question=', count=18)
+        self.assertContains(response, 'id="go-builder-frames"')
+        self.assertContains(response, 'href="/books/primary-english-first/?unit=4a-u6&amp;tab=texts"')
+        self.assertContains(response, 'href="/english-prepositions/#lab-transport"')
         for source in response.context['sources']:
             self.assertContains(response, f'href="{source["url"]}"')
         # 默认停在「我去上学」和第一条路。
@@ -33,6 +40,36 @@ class GoContentTests(SimpleTestCase):
         self.assertContains(deep, 'id="tab-by" aria-controls="route-by" aria-selected="true"', count=1)
         fallback = self.client.get(url, {'demo': 'nope', 'route': 'nope'})
         self.assertEqual((fallback.context['demo_id'], fallback.context['route_id']), ('study', 'adverb'))
+
+    def test_photos_have_local_files_credit_and_license(self):
+        response = self.client.get(reverse('english-go'))
+        photos = response.context['photos']
+        self.assertEqual(len(photos), 10)
+        for key, photo in photos.items():
+            self.assertContains(response, f'id="credit-{key}"', count=1)
+            self.assertContains(response, f'href="#credit-{key}"')
+            self.assertContains(response, photo['src'])
+            self.assertContains(response, photo['license_url'])
+        for field, value in [('file', '../fake.jpg'), ('author', ''), ('license_url', 'http://invalid/')]:
+            with self.subTest(field=field), self.assertRaises(ImproperlyConfigured):
+                go._photos({'home': {**photos['home'], field: value}})
+
+    def test_observations_and_contrasts_are_validated(self):
+        data = json.loads(go.DATA_PATH.read_text(encoding='utf-8'))
+        for keys, value, message in [
+            (('observe', 'examples', 0, 'photo'), 'unknown', '引用的照片不存在'),
+            (('demo', 'options', 1, 'before'), 'They ', '同一主语和句尾'),
+            (('routes', 0, 'compare', 1, 'en'), 'go home', '两个不同的英文说法'),
+            (('notes', 0, 'compare', 0, 'zh'), '', '中文解释'),
+            (('reading', 'quotes', 0, 'en'), '中英混排', '课文对照'),
+        ]:
+            broken = copy.deepcopy(data)
+            target = broken
+            for key in keys[:-1]:
+                target = target[key]
+            target[keys[-1]] = value
+            with self.subTest(keys=keys), self.assertRaisesMessage(ImproperlyConfigured, message):
+                go.prepare_topic(broken)
 
     def test_content_validation_rejects_broken_contrast_and_sentences(self):
         data = json.loads(go.DATA_PATH.read_text(encoding='utf-8'))

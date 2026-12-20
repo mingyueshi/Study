@@ -1,0 +1,71 @@
+<section class="neg-section neg-builder" id="builder" aria-labelledby="builder-title" data-neg-unit>
+  <h2 id="builder-title">篮球场上，哪些词要换？</h2>
+  <p class="neg-intro">{{ builder.prompt }}</p>
+  {{ builder.activity|json_script:"neg-builder-data" }}
+  <div class="nb-layout">
+    <div class="nb-scene">
+      <figure>
+        {% include 'english_negation/_photo.html' with photo=builder.image %}
+        <figcaption>{{ builder.image.caption }} <a href="#credit-basketball">照片来源</a></figcaption>
+      </figure>
+      <div class="nb-controls" data-build-controls hidden>
+        <div class="nb-row" role="group" aria-labelledby="nb-mode">
+          <b id="nb-mode">说什么</b>
+          {% for key, label in builder.modes %}
+          <label><input type="radio" name="neg-mode" value="{{ key }}"{% if forloop.first %} checked{% endif %}><span>{{ label }}</span></label>
+          {% endfor %}
+        </div>
+        <div class="nb-row" role="group" aria-labelledby="nb-person">
+          <b id="nb-person">说谁</b>
+          {% for key, label in builder.people %}
+          <label><input type="radio" name="neg-person" value="{{ key }}" aria-label="{{ key }}，{{ label }}"{% if forloop.first %} checked{% endif %}><span lang="en">{{ key }}</span></label>
+          {% endfor %}
+        </div>
+        <div class="nb-row" role="group" aria-labelledby="nb-time" data-build-time>
+          <b id="nb-time">什么时候</b>
+          <label><input type="radio" name="neg-time" value="present" checked><span></span></label>
+          <label><input type="radio" name="neg-time" value="past"><span></span></label>
+        </div>
+        <p data-build-ability hidden>{{ builder.ability_note }}</p>
+      </div>
+    </div>
+    <div class="nb-task">
+      {% with sample=builder.activity.frames.play.present.She %}
+      <h3>肯定句</h3>
+      <div data-build-yes aria-live="polite" aria-atomic="true">
+        {% include 'english_negation/_sentence.html' with example=sample.yes %}
+      </div>
+      <h3>否定句</h3>
+      <div data-build-blank hidden>
+        <span lang="en"><span data-build-before></span><span aria-hidden="true">_____</span><span class="neg-vh" lang="zh">空位</span><span data-build-after></span></span>
+        <span class="neg-zh"></span>
+      </div>
+      <div data-build-no>
+        {% include 'english_negation/_sentence.html' with example=sample.no %}
+      </div>
+      {% endwith %}
+      <div class="nb-choices" role="group" aria-label="选词补全否定句" data-build-choices hidden></div>
+      <p data-build-feedback role="status"></p>
+      <button data-build-retry type="button" hidden>再猜一次</button>
+      <p class="neg-audio-status" data-neg-audio role="status"></p>
+    </div>
+  </div>
+  <noscript>
+    <details class="nb-examples">
+      <summary>对照人称和时间的变化</summary>
+      {% for mode, times in builder.activity.frames.items %}
+        {% for time, pairs in times.items %}
+        <ul>
+          {% for person, pair in pairs.items %}
+          <li>
+            <span lang="en">{{ pair.yes.before }}<strong>{{ pair.yes.word }}</strong>{{ pair.yes.after }}</span>
+            <span lang="en">{{ pair.no.before }}<strong>{{ pair.no.word }}</strong>{{ pair.no.after }}</span>
+            {{ pair.no.zh }}
+          </li>
+          {% endfor %}
+        </ul>
+        {% endfor %}
+      {% endfor %}
+    </details>
+  </noscript>
+</section>

@@ -1,0 +1,173 @@
+{
+  "fill": {
+    "board": {
+      "target": "pair-look-see",
+      "hints": {
+        "see": "这里请大家把目光转向黑板，还没问他们看见了什么。",
+        "watch": "老师只想让你朝黑板看。再想想哪个词常和 at 一起用。"
+      }
+    },
+    "bus": {
+      "hints": {
+        "See": "公交车来了，你要招呼同伴把眼睛转过去。想想最常用的“快看！”怎么说。",
+        "Watch": "这里想让同伴往那边看，没有让他持续观察车子怎么走。"
+      }
+    },
+    "dark": {
+      "target": "pair-look-see",
+      "hints": {
+        "look": "天黑了，眼睛仍能朝那边看。可你能分辨出眼前有什么吗？",
+        "watch": "这里说的是光线太暗，连东西都辨认不出。还谈不上观察变化。"
+      }
+    },
+    "tomorrow": {
+      "hints": {
+        "Look": "这是一句告别语。大家约好明天再见面。",
+        "Watch": "watch you 可以说在观察你。告别时要用表示“再见面”的说法。"
+      }
+    },
+    "tired": {
+      "hints": {
+        "watch": "tired 是形容词。这里要说的是对方给你的印象。",
+        "see": "句子的主语是 You。要说“你显得很累”，没有说你看见了什么。"
+      }
+    },
+    "tv": {
+      "target": "pair-tv-film",
+      "hints": {
+        "look": "朝电视机看一眼可以说 look at the TV。这里说的是看节目。",
+        "see": "想想电视节目里的画面和情节一直在变。用哪个词表示跟着看下去？"
+      }
+    },
+    "game": {
+      "target": "pair-watch-stare",
+      "hints": {
+        "seeing": "这里在说他们正跟着比赛看球员传球、投篮。",
+        "looking": "looking 后面要接 at 才能说朝某处看。这里还要表达关注比赛进程。"
+      }
+    },
+    "light": {
+      "target": "pair-watch-stare",
+      "hints": {
+        "watched": "宝宝一直盯着灯看。再看看空位后面的 at，哪个词常和它搭配？",
+        "saw": "saw the light 只说看见了灯。这里还要说目光停了很久。"
+      }
+    },
+    "space": {
+      "hints": {
+        "watching": "他在发呆，并没有留意什么东西在动。",
+        "seeing": "这里没说他看见了什么。想想表示两眼发直的那个短语。"
+      }
+    },
+    "books": {
+      "target": "pair-read-look",
+      "hints": {
+        "look": "只看封面可以说 look at the cover。这里每晚都在读书里的文字。",
+        "see": "看见架子上有书可以说 see books。这里是在读书里的故事。"
+      }
+    },
+    "story": {
+      "hints": {
+        "looking": "看着书和读出声音有区别。弟弟正在听她讲故事。",
+        "seeing": "故事读给弟弟听，要把字念出声。想想表示“读”的动词。"
+      }
+    },
+    "grandparents": {
+      "hints": {
+        "watch": "watch 在这里像是要观察爷爷奶奶的举动。想一想登门看望怎么说。",
+        "look": "look at 可以说朝他们看。星期天我们专程去他们家做客。"
+      }
+    }
+  },
+  "photo": [
+    {
+      "id": "wings", "photo": "butterfly", "target": "pair-look-see",
+      "en": "Please ___ at the butterfly's wings.", "answer": "look",
+      "clue": "请朋友把目光转向蝴蝶的翅膀。",
+      "hints": {"see": "你在指给朋友看，还没问他能不能看清。", "watch": "照片中的翅膀静止不动。这里是在提示朋友往哪里看。"},
+      "why": "请别人朝一个目标看，用 look at。"
+    },
+    {
+      "id": "find-frog", "photo": "frog", "target": "pair-look-see",
+      "en": "Can you ___ the frog in this photo?", "answer": "see",
+      "clue": "找一找，照片里的青蛙你看见了吗？",
+      "hints": {"look": "你已经朝照片看了。现在问的是找到青蛙了没有。", "watch": "这是一张静止的照片。问题是你能否认出藏在里面的青蛙。"},
+      "why": "问对方有没有看见，用 Can you see ...?"
+    },
+    {
+      "id": "match", "photo": "football", "target": "pair-watch-stare",
+      "en": "Let's ___ the rest of the match.", "answer": "watch",
+      "clue": "下半场就要开始了。我们把剩下的比赛看完吧！",
+      "hints": {"look": "朝球场看可以说 look at the field。这次要跟着比赛看下去。", "read": "读比赛报道可以用 read。现在比赛还在进行，你打算看完整场。"},
+      "why": "看一场比赛、留意场上发生的变化，常用 watch。"
+    },
+    {
+      "id": "way", "photo": "map", "target": "pair-map",
+      "en": "Can you ___ this map and find the way?", "answer": "read",
+      "clue": "你能读懂地图上的标记，找到路线吗？",
+      "hints": {"look": "看一眼地图和读懂地图有区别。想想解读符号时用哪个词。", "watch": "这里需要从图上的标记读出路线，无需观察它怎么变化。"},
+      "why": "解读地图上的符号和路线，可以说 read a map。"
+    },
+    {
+      "id": "museum-trip", "photo": "museum",
+      "en": "Our class ___ the museum last Friday.", "answer": "visited",
+      "clue": "上周五，我们全班走进博物馆参观。",
+      "hints": {"looked": "要说的是全班去参观。朝那栋楼看才会用 looked at。", "watched": "watched the museum 听起来像在监视博物馆。我们进馆去看展品。"},
+      "why": "参观一个地方用 visit。上周五已经过去，所以用 visited。"
+    },
+    {
+      "id": "surprise", "photo": "cat", "target": "pair-watch-stare",
+      "en": "I was so surprised that I just ___ at the cat.", "answer": "stared",
+      "clue": "我吃惊得愣住了，一直盯着这只猫。",
+      "hints": {"saw": "这里强调目光停在猫身上。仅仅看见了它还不足以表达那份吃惊。", "watched": "如果要观察猫的动作，可以说 watched the cat。这里强调盯着它发愣。"},
+      "why": "吃惊地盯着一个目标看，常用 stare at。这里讲过去的事，用 stared at。"
+    }
+  ],
+  "listen": [
+    {
+      "id": "excited", "en": "You ___ excited today!", "answer": "look",
+      "clue": "听听朋友在说什么。",
+      "meanings": {"look": "你今天看起来很兴奋。", "see": "你今天看见朋友了。", "watch": "你今天看了比赛。"},
+      "hints": {"see": "留意 excited。它形容的是你现在的样子。", "watch": "句中没有提到比赛。听听说话人用了哪个形容词。"},
+      "why": "look 后面接 excited，表示看起来很兴奋。"
+    },
+    {
+      "id": "clinic", "photo": "doctor", "target": "pair-visit-see", "en": "I need to ___ a doctor.", "answer": "see",
+      "clue": "说话人需要做什么？",
+      "meanings": {"see": "去看病", "watch": "观察医生怎样工作", "read": "读一本介绍医生的书"},
+      "hints": {"watch": "仔细听 a doctor 前面的动词。这里要找医生帮忙。", "read": "听到了 doctor，但没有听到书或文章。"},
+      "why": "see a doctor 是找医生看病的常用表达。"
+    },
+    {
+      "id": "seedling", "photo": "sprout", "target": "pair-watch-stare",
+      "en": "We ___ the little plant grow.", "answer": "watched",
+      "clue": "听听我们是怎样观察小苗的。",
+      "meanings": {"watched": "我们观察小植物长大。", "saw": "我们瞥见了一颗种子。", "read": "我们读了种子的故事。"},
+      "hints": {"saw": "句尾的 grow 是生长。听听开头说的是瞥见，还是持续观察。", "read": "句子里没有书和故事。留意 grow 描述了什么变化。"},
+      "why": "watch the plant grow 说的是观察生长过程。这里听到的是过去式 watched。"
+    },
+    {
+      "id": "poem", "target": "pair-read-look",
+      "en": "Dad is ___ a poem aloud.", "answer": "reading",
+      "clue": "爸爸正在做什么？",
+      "meanings": {"reading": "把一首诗读出声", "looking": "看看诗旁边的插图", "watching": "看别人朗诵"},
+      "hints": {"looking": "aloud 表示出声。想想看一眼插图需不需要念出声音。", "watching": "句子说的是爸爸自己出声。再听一遍 is 后面那个词。"},
+      "why": "read aloud 是读出声。is reading 表示正在读。"
+    },
+    {
+      "id": "aunt", "en": "We ___ our aunt last Saturday.", "answer": "visited",
+      "clue": "上周六我们做了什么？",
+      "meanings": {"visited": "去看望姑姑", "watched": "观察姑姑做事", "saw": "远远看见姑姑"},
+      "hints": {"watched": "仔细听第一个动词。说的是到亲戚家做客。", "saw": "动词里有 visit 的读音。这里说的是专程看望。"},
+      "why": "visit our aunt 表示去看望姑姑。last Saturday 指过去，所以听到 visited。"
+    },
+    {
+      "id": "flower-gaze", "photo": "flower", "target": "pair-watch-stare",
+      "en": "Tom ___ at the flower in surprise.", "answer": "stared",
+      "clue": "汤姆是怎样看这朵花的？",
+      "meanings": {"stared": "吃惊地盯着它看", "looked": "匆匆看了一眼", "watched": "观察它慢慢开放"},
+      "hints": {"looked": "仔细听 at 前面的词。汤姆的目光停在花上了。", "watched": "句尾的 in surprise 表示吃惊。句子没有说花正在开放。"},
+      "why": "stared at 表示目光停在花上，in surprise 说出了他吃惊的心情。"
+    }
+  ]
+}

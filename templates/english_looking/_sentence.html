@@ -1,4 +1,5 @@
-<button type="button" class="lk-sentence" data-lk-say="{{ example.en }}" aria-label="朗读 {{ example.en }}">
+<button type="button" class="lk-sentence" data-lk-say="{{ example.en }}" aria-label="朗读 {{ example.en }} {{ example.zh }}">
   <span lang="en">{{ example.before }}<strong>{{ example.word }}</strong>{{ example.after }}</span>
   <span class="lk-zh">{{ example.zh }}</span>
+  {% include 'english_looking/_speaker.html' %}
 </button>

@@ -1,0 +1,5 @@
+{% load static %}
+<figure class="go-figure">
+  <img loading="lazy" src="{% static photo.src %}" alt="{{ photo.alt }}">
+  <figcaption>{{ photo.caption }} <a href="#credit-{{ photo.id }}">署名</a></figcaption>
+</figure>

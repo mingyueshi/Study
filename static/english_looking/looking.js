@@ -1,125 +1,148 @@
-/* look、see、watch 都是「看」：点读例句，按句子切换三道目光，并在页面内核对选一选。 */
+/* 六个“看”的点读、视线示意、搭配和对照。练习和实景活动通过冒泡事件共用点读。 */
 'use strict';
 
 (() => {
   const root = document.querySelector('[data-lk]');
   if (!root) return;
-
-  /* 点读：朗读中的按钮高亮，失败时在所在一节提示。 */
-  const UNAVAILABLE = '暂时无法点读，请检查设备是否有可用的英语语音。';
   let playing;
-  function say(button) {
-    const feedback = button.closest('.lk-section')?.querySelector('[data-lk-audio]');
-    if (playing) playing.button.removeAttribute('data-playing');
-    const playback = {button};
-    playing = playback;
-    if (feedback) feedback.textContent = '';
-    button.setAttribute('data-playing', '');
-
-    function finish(message = '') {
-      if (playing !== playback) return;
-      button.removeAttribute('data-playing');
-      if (feedback) feedback.textContent = message;
-      playing = null;
-    }
-    if (!window.SpeechKit) {
-      finish(UNAVAILABLE);
-      return;
-    }
-    window.SpeechKit.speak(button.dataset.lkSay, {
-      lang: 'en-US', rate: .85,
-      onend: () => finish(),
-      onerror: ({error}) => finish(['canceled', 'interrupted'].includes(error) ? '' : UNAVAILABLE),
-    });
-  }
-
-  /* 三道目光：场景里三组图形各对应一句，只显示当前的一组；图的说明跟着当前这句。 */
-  const scene = root.querySelector('[data-lk-scene]');
-  const sceneLabel = scene.querySelector('title');
-  const spots = [...root.querySelectorAll('[data-lk-spot]')];
-  const sights = [...root.querySelectorAll('[data-lk-view]')];
-  function showView(view) {
-    const current = spots.find((button) => button.dataset.lkSpot === view);
-    if (!current) return;
-    sights.forEach((sight) => sight.classList.toggle('is-on', sight.dataset.lkView === view));
-    sceneLabel.textContent = current.dataset.lkCaption;
-    spots.forEach((button) => button.setAttribute('aria-pressed', String(button === current)));
-  }
-
-  /* 选一选：选错可以把这个选项划掉再选，选对后揭晓完整句子和原因；全部在页面内完成。 */
-  const quiz = root.querySelector('[data-lk-quiz]');
-  const questions = [...quiz.querySelectorAll('[data-lk-question]')];
-  const progress = quiz.querySelector('[data-lk-progress]');
-  const reset = quiz.querySelector('[data-lk-reset]');
-  const optionsOf = (question) => [...question.querySelectorAll('[data-lk-option]')];
-  function sync() {
-    const count = questions.filter((question) => question.dataset.result === 'correct').length;
-    progress.firstElementChild.textContent = count;
-    progress.hidden = count === 0;
-    reset.hidden = count === 0;
-    return count;
-  }
-  function clearQuestion(question, focus) {
-    delete question.dataset.result;
-    const blank = question.querySelector('[data-lk-blank]');
-    blank.firstElementChild.textContent = '空位';
-    blank.lastElementChild.textContent = '___';
-    question.querySelector('[data-lk-feedback]').textContent = '';
-    question.querySelector('[data-lk-answer]').hidden = true;
-    const options = optionsOf(question);
-    options.forEach((option) => {
-      option.setAttribute('aria-pressed', 'false');
-      option.removeAttribute('aria-disabled');
-      delete option.dataset.wrong;
-    });
-    if (focus) options[0].focus();
-  }
-  function answer(question, option) {
-    const picked = option.dataset.lkOption;
-    const feedback = question.querySelector('[data-lk-feedback]');
-    if (picked !== question.dataset.answer) {
-      option.dataset.wrong = '';
-      option.setAttribute('aria-disabled', 'true');
-      feedback.textContent = '不对，再选一次。可以回看上面的卡片。';
-      return;
-    }
-    question.dataset.result = 'correct';
-    optionsOf(question).forEach((item) => item.setAttribute('aria-disabled', 'true'));
-    option.setAttribute('aria-pressed', 'true');
-    const blank = question.querySelector('[data-lk-blank]');
-    blank.firstElementChild.textContent = picked;
-    blank.lastElementChild.textContent = picked;
-    question.querySelector('[data-lk-answer]').hidden = false;
-    feedback.textContent = sync() === questions.length ? `答对了！${questions.length} 道全部完成。` : '答对了！';
-    if (questions.every((item) => item.dataset.result === 'correct')) {
-      try { window.StudyEffects?.celebrate({key: 'looking-quiz', target: quiz}); } catch (error) { /* 可选反馈 */ }
-    }
-  }
-
-  root.addEventListener('click', (event) => {
-    const button = event.target.closest('button');
-    if (button && button.hasAttribute('data-lk-say')) say(button);
-    if (button && button.hasAttribute('data-lk-spot')) showView(button.dataset.lkSpot);
-    if (!button) return;
-    const question = button.closest('[data-lk-question]');
-    if (question && button.hasAttribute('data-lk-retry')) {
-      clearQuestion(question, true);
-      sync();
-    } else if (question && button.hasAttribute('data-lk-option')) {
-      if (question.dataset.result !== 'correct' && !button.hasAttribute('aria-disabled')) answer(question, button);
-    } else if (button.hasAttribute('data-lk-reset')) {
-      questions.forEach((item) => clearQuestion(item));
-      sync();
-      optionsOf(questions[0])[0].focus();
-    }
-  });
-
-  window.addEventListener('pagehide', () => {
+  function stop() {
     if (!playing) return;
     playing.button.removeAttribute('data-playing');
     playing = null;
     window.speechSynthesis?.cancel();
+  }
+
+  function say(button) {
+    const feedback = button.closest('[data-lk-unit], .lk-section').querySelector('[data-lk-audio]');
+    stop();
+    const playback = {button};
+    playing = playback;
+    feedback.textContent = '';
+    button.setAttribute('data-playing', '');
+    function finish(failed = false) {
+      if (playing !== playback) return;
+      button.removeAttribute('data-playing');
+      playing = null;
+      if (failed) {
+        feedback.textContent = '暂时无法点读，请检查设备是否有可用的英语语音。';
+        button.dispatchEvent(new CustomEvent('lk:speecherror', {bubbles: true}));
+      }
+    }
+    if (!window.SpeechKit) return finish(true);
+    window.SpeechKit.speak(button.dataset.lkSay, {
+      lang: 'en-US', rate: .85,
+      onend: () => finish(),
+      onerror: ({error}) => finish(!['canceled', 'interrupted'].includes(error)),
+    });
+  }
+  root.addEventListener('lk:stop', stop);
+  window.addEventListener('pagehide', stop);
+
+  const viewer = root.querySelector('[data-lk-viewer]');
+  if (viewer.showModal) {
+    const frame = viewer.querySelector('.lk-viewer-frame');
+    root.querySelectorAll('[data-lk-expand]').forEach(link => link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      stop();
+      viewer.querySelector('p').textContent = link.dataset.caption;
+      frame.replaceChildren(link.querySelector('img').cloneNode());
+      viewer.showModal();
+    }));
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) viewer.close();
+    });
+  }
+
+  const spots = [...root.querySelectorAll('[data-lk-spot]')];
+  const sights = [...root.querySelectorAll('[data-lk-view]')];
+  spots.forEach(spot => spot.addEventListener('click', () => {
+    sights.forEach(sight => sight.classList.toggle('is-on', sight.dataset.lkView === spot.dataset.lkSpot));
+    root.querySelector('[data-lk-scene] title').textContent = spot.dataset.lkCaption;
+    root.querySelector('[data-lk-caption-text]').textContent = spot.dataset.lkCaption;
+    spots.forEach(button => button.setAttribute('aria-pressed', String(button === spot)));
+  }));
+
+  const filters = root.querySelector('[data-lk-filters]');
+  const chips = [...root.querySelectorAll('[data-lk-chip]')];
+  const cover = filters.querySelector('[data-lk-cover]');
+  function setCovered(hide) {
+    cover.setAttribute('aria-pressed', String(hide));
+    cover.textContent = hide ? '显示中文' : '遮住中文';
+    chips.forEach(chip => { chip.querySelector('i').hidden = hide; });
+  }
+  cover.addEventListener('click', () => setCovered(cover.getAttribute('aria-pressed') !== 'true'));
+  filters.querySelectorAll('[data-lk-filter]').forEach(button => button.addEventListener('click', () => {
+    stop();
+    filters.querySelectorAll('[data-lk-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    chips.forEach(chip => {
+      chip.hidden = button.dataset.lkFilter !== 'all' && chip.dataset.lkChip !== button.dataset.lkFilter;
+    });
+    setCovered(cover.getAttribute('aria-pressed') === 'true');
+  }));
+  filters.hidden = false;
+
+  root.addEventListener('click', event => {
+    const button = event.target.closest('button[data-lk-say]');
+    if (!button) return;
+    if (button.closest('[data-lk-chip]')) {
+      button.querySelector('i').hidden = false;
+      if (chips.every(chip => chip.hidden || !chip.querySelector('i').hidden)) setCovered(false);
+    }
+    say(button);
   });
 
-  showView('look');
+  const menu = root.querySelector('[data-lk-pairs]');
+  const pairs = [...root.querySelectorAll('.lk-pair')];
+  const all = menu.querySelector('button');
+  const back = root.querySelector('[data-lk-return]');
+  let current = pairs[0];
+  function showPair(pair, expanded = false) {
+    current = pair;
+    if (!back.hidden && back.closest('.lk-pair') && !pair.contains(back)) pair.append(back);
+    pairs.forEach(item => { item.hidden = !expanded && item !== pair; });
+    menu.querySelectorAll('a').forEach(link => {
+      if (!expanded && link.hash === '#' + pair.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    all.setAttribute('aria-pressed', String(expanded));
+    all.textContent = expanded ? '只看一组' : '全部展开';
+  }
+  all.addEventListener('click', () => showPair(current, all.getAttribute('aria-pressed') !== 'true'));
+  menu.hidden = false;
+
+  // 先展开题目指向的卡片或对照，再交给浏览器的原生锚点导航。
+  function reveal(hash, review = false) {
+    const target = document.getElementById(hash.slice(1));
+    if (!target || !root.contains(target)) return;
+    const pair = target.closest('.lk-pair');
+    if (pair) showPair(pair);
+    const unit = pair || target.closest('.lk-card');
+    if (review && unit) {
+      unit.querySelector('details').open = true;
+      unit.append(back);
+      back.hidden = false;
+    }
+    if (target.closest('.lk-references')) root.querySelector('.lk-references').open = true;
+  }
+  root.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    stop();
+    reveal(link.hash, link.hasAttribute('data-lk-review'));
+  });
+  window.addEventListener('hashchange', () => {
+    reveal(location.hash);
+    if (location.hash === '#quiz' && !back.hidden) {
+      back.hidden = true;
+      // 等浏览器完成锚点导航后再恢复焦点，键盘可直接继续答题。
+      const heading = root.querySelector('[data-lk-question]:not([hidden]) h3');
+      heading.focus({preventScroll: true});
+      heading.scrollIntoView({block: 'start'});
+    }
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('.lk-pair')) target.scrollIntoView();
+  });
+  showPair(current);
+  reveal(location.hash);
 })();

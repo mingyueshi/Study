@@ -1,0 +1,64 @@
+{% load static %}
+<section class="prep-section" id="journey" aria-labelledby="journey-title" data-prep-unit>
+  <h2 id="journey-title">{{ journey.title }}</h2>
+  <p>{{ journey.intro }} <a class="prep-more" href="{% url 'collection' code='primary-english-first' %}?unit=4a-u6&amp;tab=texts">读四上第六单元 →</a></p>
+  <div class="prep-trip">
+    <ol class="prep-route" aria-label="苏苏的行程">
+      {% for step in journey.steps %}<li>{{ step.label }}</li>{% endfor %}
+      <li>讲故事</li>
+    </ol>
+    {% for step in journey.steps %}
+    <div class="prep-stop" data-stop="{{ step.id }}" data-key="{{ step.answer }}" data-hint="{{ step.hint }}">
+      {% if step.photo %}
+      <img src="{% static step.photo.src %}" alt="{{ step.photo.alt }}" loading="lazy">
+      {% else %}
+      <svg viewBox="0 0 360 188" aria-hidden="true" class="prep-sunrise">
+        <path fill="#fce8bb" d="M0 0h360v188H0z"/>
+        <circle fill="#efa559" cx="236" cy="76" r="41"/>
+        <path fill="#96c6a7" d="M0 80Q57 52 159 105T360 82V188H0Z"/>
+        <path fill="#518576" d="M0 96Q96 140 202 110T360 92V188H0Z"/>
+        <path fill="#ffedc4" d="M113 188C85 134 302 138 257 99C332 135 146 149 192 188Z"/>
+        <path fill="#fdf7e6" d="M47 59L92 23 137 59V126H47Z"/>
+        <path fill="none" stroke="#ba6246" stroke-linejoin="round" stroke-width="12" d="M35 69 92 22 149 69"/>
+        <path fill="#99644a" d="M74 126V79H108V126Z"/>
+        <path fill="#f2a156" stroke="#7f4b2e" stroke-width="2" d="M89 146Q78 144 85 130L81 126 80 111 88 116H99L107 111 106 126 102 130Q110 144 98 146Z"/>
+        <path fill="none" stroke="#7f4b2e" stroke-width="4" stroke-linecap="round" d="M103 143Q121 145 118 132"/>
+        <path d="M88 122h2m7 0h2" stroke="#433327" stroke-width="3"/>
+      </svg>
+      {% endif %}
+      <div>
+        <h3 tabindex="-1">第 {{ forloop.counter }} 站 · {{ step.label }}</h3>
+        <p class="prep-story-line" lang="en">{{ step.before }}<strong data-trip-blank>___</strong>{{ step.after }}</p>
+        <p>{{ step.zh }}</p>
+        <div data-trip-choices hidden class="prep-controls" role="group" aria-label="选择填法">
+          <button type="button" lang="en" data-trip-pick="in">in</button>
+          <button type="button" lang="en" data-trip-pick="on">on</button>
+          <button type="button" lang="en" data-trip-pick="at">at</button>
+          <button type="button" data-trip-pick="">不填</button>
+        </div>
+        <p role="status" data-trip-feedback></p>
+        <div data-trip-explain>
+          <p>{{ step.why }}</p>
+          <div class="prep-controls">
+            <button type="button" data-prep-say="{{ step.sentence }}">听完整句</button>
+            <button type="button" data-trip-next hidden>{% if forloop.last %}我来讲故事{% else %}去下一站{% endif %}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+    <div data-trip-retell>
+      <h3 tabindex="-1">第 6 站 · 换你讲故事</h3>
+      <p>{{ journey.retell }}</p>
+      <div class="prep-controls">
+        {% for step in journey.steps %}<button type="button" data-prep-say="{{ step.sentence }}">{{ step.label }}</button>{% endfor %}
+      </div>
+      <details>
+        <summary>讲完了，听听完整故事</summary>
+        <button class="prep-sentence" type="button" lang="en" data-prep-say="{% for step in journey.steps %}{{ step.sentence }}{% if not forloop.last %} {% endif %}{% endfor %}">{% for step in journey.steps %}{{ step.sentence }} {% endfor %}</button>
+      </details>
+      <button type="button" class="prep-action" data-trip-reset hidden>再走一遍</button>
+    </div>
+    <p class="prep-audio-status" data-prep-audio role="status"></p>
+  </div>
+</section>

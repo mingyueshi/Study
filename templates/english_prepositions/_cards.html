@@ -1,0 +1,13 @@
+<div class="prep-cards">
+  {% for card in cards %}
+  <article data-prep-unit class="prep-card prep-{{ card.prep }}" aria-labelledby="{{ prefix }}-{{ card.prep }}">
+    <h3 id="{{ prefix }}-{{ card.prep }}"><b lang="en">{{ card.prep }}</b><span>{{ card.label }}</span></h3>
+    <p class="prep-rule">{{ card.rule }}</p>
+    <ul class="prep-examples">
+      {% for example in card.examples %}<li>{% include 'english_prepositions/_sentence.html' with example=example %}{% endfor %}
+    </ul>
+    <p class="prep-wrong"><b>常见错误</b><span class="prep-bad"><span aria-hidden="true">✗</span> {{ card.wrong.bad }}</span><span class="prep-good"><span class="prep-vh">正确说法</span><span aria-hidden="true">✓</span> {{ card.wrong.good }}</span></p>
+    <p class="prep-audio-status" data-prep-audio role="status"></p>
+  </article>
+  {% endfor %}
+</div>

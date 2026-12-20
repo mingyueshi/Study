@@ -1,0 +1,214 @@
+{
+  "fill": {
+    "fish": {
+      "photo": "fish",
+      "target": "pair-dont-not",
+      "hints": {
+        "not": "这里的 like 是“喜欢”。I 和 like 中间不能只放 not，想想谁可以帮忙。",
+        "no": "no fish 可以说“没有鱼”。这里要否定的是“喜欢”。"
+      }
+    },
+    "bag": {
+      "photo": "bag",
+      "hints": {
+        "don't": "先读肯定句 This is my bag. 句中已经有 is，试着给它加上 not。",
+        "doesn't": "doesn't 后面需要动词原形。my bag 是名词短语。"
+      }
+    },
+    "school": {
+      "photo": "school",
+      "target": "pair-dont-didnt",
+      "hints": {
+        "don't": "I don't go 可以说平时的习惯。再看看句末的 yesterday。",
+        "doesn't": "doesn't 常跟 he、she 或 it 连用。这里说的是我昨天的事。"
+      }
+    },
+    "offer": {
+      "photo": "milk",
+      "hints": {
+        "Not": "Not now. 可以说“现在不用”。这里要在 thank you 前面单独说一声“不”。",
+        "Don't": "Don't 常用来叫人别做某事。这里只是礼貌地谢绝牛奶。"
+      }
+    },
+    "water": {
+      "photo": "empty",
+      "target": "pair-no-not",
+      "hints": {
+        "not": "如果用 not，常说 There is not any water. 题里空位后直接就是 water。",
+        "don't": "don't 后面常跟动词原形。看看图，这里的 water 是名词“水”。"
+      }
+    },
+    "he": {
+      "target": "pair-person",
+      "hints": {
+        "don't": "把 I 换成 he，表示平时喜好时，帮忙的 do 也要跟着变。",
+        "didn't": "didn't 可以说他以前不喜欢。这里问的是他现在的喜好。"
+      }
+    },
+    "park": {
+      "photo": "park",
+      "hints": {
+        "went": "went 已经表示过去。句中有了 didn't，后面的动词只需要原形。",
+        "goes": "goes 用在 She goes 这样的句子里。didn't 后面要把词尾的 es 去掉。"
+      }
+    },
+    "tired": {
+      "target": "pair-dont-not",
+      "hints": {
+        "no": "no 后面可以接名词。这里的 tired 形容人很累。",
+        "don't": "句中已经有 am。想想怎样给 I am tired. 加一个词就能变成否定句。"
+      }
+    },
+    "swim": {
+      "hints": {
+        "doesn't can": "即使主语是 She，can 也可以自己和 not 组合。去掉多出来的 does。",
+        "don't can": "说能力时，用 can 和 not 就够了。找找它们的缩写。"
+      }
+    },
+    "hot": {
+      "photo": "hot",
+      "target": "pair-sign",
+      "hints": {
+        "No": "标牌上可以写 No touching. 这里是直接提醒别人，后面用的是 touch 原形。",
+        "Not": "Not now. 可以单独回答“现在不行”。提醒别人别做某事时，not 还需要一个帮手。"
+      }
+    },
+    "late": {
+      "hints": {
+        "don't": "late 说的是迟到的状态。先把 You are late. 里的 are 找出来。",
+        "doesn't": "主语是 You，而且 late 在这里是形容词。想想 You are 的否定怎么缩写。"
+      }
+    },
+    "home": {
+      "target": "pair-be-past",
+      "hints": {
+        "didn't": "要说妹妹在哪里，肯定句是 My sister was there. 给 was 加上否定就好。",
+        "isn't": "isn't 说的是现在。前面的 was 提醒你，妹妹在不在也是过去的事。"
+      }
+    }
+  },
+  "fix": [
+    {
+      "id": "apples", "photo": "apples", "target": "pair-person",
+      "en": "She ___ apples.", "wrong": "doesn't likes", "answer": "doesn't like",
+      "clue": "她不喜欢苹果。怎样改画线处？",
+      "hints": {
+        "doesn't likes": "主语是 She，用 doesn't 对了。再看 likes 的 s 还需要吗？",
+        "don't like": "like 已经是原形了。主语是 She，想想 do 应该换成什么。"
+      },
+      "why": "She likes 变成 She doesn't like。does 已经跟着 She 变了，like 就用原形。"
+    },
+    {
+      "id": "played", "photo": "basketball", "target": "word-didnt",
+      "en": "We ___ basketball yesterday.", "wrong": "didn't played", "answer": "didn't play",
+      "clue": "我们昨天没打篮球。怎样改画线处？",
+      "hints": {
+        "didn't played": "didn't 已经表示过去，play 后面的 ed 可以去掉了。",
+        "don't play": "这个说法适合讲平时的习惯。看看 yesterday，想想要改哪个词。"
+      },
+      "why": "昨天没做某事，用 didn't 加动词原形。played 要变回 play。"
+    },
+    {
+      "id": "money", "photo": "wallet", "target": "pair-no-any",
+      "en": "I ___ money with me.", "wrong": "don't have no", "answer": "have no",
+      "clue": "我身上没带钱。保留 no，怎样改画线处？",
+      "hints": {
+        "don't have no": "no money 已经表示“没有钱”。想想还有哪个表示否定的词可以去掉。",
+        "has no": "no 选对了。主语是 I，表示“有”要用 have 还是 has？"
+      },
+      "why": "I have no money 和 I don't have any money 都能说“我没有钱”。把其中一种说完整就好。"
+    },
+    {
+      "id": "milk", "photo": "milk", "target": "pair-no-not",
+      "en": "This ___ water. It's milk.", "wrong": "not is", "answer": "is not",
+      "clue": "这不是水，是牛奶。怎样改画线处？",
+      "hints": {
+        "not is": "is 和 not 都需要。想一想，哪一个应该紧跟在 This 后面？",
+        "doesn't": "doesn't 后面需要动词原形。这里正说明杯子里装的是什么。"
+      },
+      "why": "先说 This is water. 在 is 后加 not，就能纠正认错饮料的小伙伴。"
+    },
+    {
+      "id": "mia", "photo": "park", "target": "pair-be-past",
+      "en": "Mia ___ in the park yesterday.", "wrong": "didn't be", "answer": "wasn't",
+      "clue": "米娅昨天不在公园。怎样改画线处？",
+      "hints": {
+        "didn't be": "肯定句用 Mia was。想想怎样直接把 was 变成否定。",
+        "weren't": "说她们不在可以用 weren't。这里说的是米娅一个人。"
+      },
+      "why": "Mia 是一个人。昨天在公园用 was，昨天不在就用 was not，缩写成 wasn't。"
+    },
+    {
+      "id": "pool", "photo": "swimming", "target": "pair-sign",
+      "en": "___ here!", "wrong": "Don't swimming", "answer": "Don't swim",
+      "clue": "标牌上写着 No swimming。怎样当面提醒朋友别在这里游泳？",
+      "hints": {
+        "Don't swimming": "开头的 Don't 合适。后面要用 swim 的原形，试试去掉 ing。",
+        "No swim": "标牌上常用 No 加带 ing 的形式。当面劝阻，想想哪个词后面能直接跟 swim。"
+      },
+      "why": "标牌上常写 No swimming. 当面提醒可以说 Don't swim here."
+    }
+  ],
+  "listen": [
+    {
+      "id": "school-now", "photo": "school",
+      "sentence": "We aren't at school.", "answer": "我们现在不在学校。",
+      "clue": "听听他们在说什么时候。",
+      "hints": {
+        "我们昨天不在学校。": "昨天不在会用 weren't。再听听前两个词。",
+        "我们现在在学校。": "留意 We 后面的缩写。它里面藏着一个 not。"
+      },
+      "why": "aren't 是 are not 的缩写，表示现在不在学校。"
+    },
+    {
+      "id": "breakfast", "photo": "milk", "target": "pair-dont-didnt",
+      "sentence": "I don't drink milk.", "answer": "我平时不喝牛奶。",
+      "clue": "这句话是在说习惯，还是说某一次？",
+      "hints": {
+        "我昨天没喝牛奶。": "说昨天那一次没喝通常用 didn't。再听听 I 后面的词。",
+        "我平时喝牛奶。": "听听 drink 前面有没有表示否定的词。"
+      },
+      "why": "I don't drink 说的是平时不喝。只说昨天没喝可以说 I didn't drink milk yesterday."
+    },
+    {
+      "id": "forgot", "photo": "bag", "target": "pair-dont-didnt",
+      "sentence": "He didn't take his bag.", "answer": "他那次没带书包。",
+      "clue": "留意 take 前面说了什么。",
+      "hints": {
+        "他平时不带书包。": "说他平时不带，会用 He doesn't take。再听听句子开头。",
+        "他那次带上了书包。": "听听 take 前面有没有表示过去没做的词。"
+      },
+      "why": "didn't take 说的是过去那次没有带。take 用原形，过去的意思由 did 表示。"
+    },
+    {
+      "id": "parking", "photo": "parking", "target": "pair-sign",
+      "sentence": "No parking here.", "answer": "这里禁止停车。",
+      "clue": "听听这句话是在说明什么。",
+      "hints": {
+        "这里现在没有车。": "说没有车可以用 no cars。听听 No 后面说的是车还是停车这件事。",
+        "这里可以停车。": "留意 parking 前面那个短短的词，它是标牌上常见的提醒。"
+      },
+      "why": "No parking 写在标牌上，提醒大家这里不能停车。"
+    },
+    {
+      "id": "request", "photo": "apples", "target": "pair-sign",
+      "sentence": "Please don't touch my apples.", "answer": "请别碰我的苹果。",
+      "clue": "说话人希望对方怎么做？",
+      "hints": {
+        "我不碰苹果。": "听听开头的 Please。说话人正在向别人提出请求。",
+        "请拿一个苹果。": "touch 的意思是“碰”。留意它前面还有一个否定词。"
+      },
+      "why": "Please 让语气更客气。don't touch 是请对方别碰。"
+    },
+    {
+      "id": "ability", "photo": "basketball",
+      "sentence": "I can't play basketball.", "answer": "我不会打篮球。",
+      "clue": "说话人正在介绍自己的运动能力。",
+      "hints": {
+        "我平时不打篮球。": "说平时不打常用 don't。这次重点在会不会。",
+        "我昨天没打篮球。": "说某次没打会用 didn't。再听听 play 前面的词。"
+      },
+      "why": "can't 是 cannot 的缩写。谈到运动能力时，can't play 就是不会打。"
+    }
+  ]
+}

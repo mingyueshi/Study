@@ -1,0 +1,40 @@
+<section class="lk-section" id="pairs" aria-labelledby="pairs-title">
+  <h2 id="pairs-title">{{ pairs.title }}</h2>
+  <p class="lk-intro">{{ pairs.intro }}</p>
+  <nav class="lk-switch" data-lk-pairs aria-label="选择一组对照" hidden>
+    {% for pair in pairs.items %}<a href="#pair-{{ pair.id }}">{{ pair.label }}</a>{% endfor %}
+    <button data-lk-all-pairs type="button" aria-pressed="false">全部展开</button>
+  </nav>
+  <div class="lk-pairs">
+    {% for pair in pairs.items %}
+    <article class="lk-pair" id="pair-{{ pair.id }}" data-lk-unit aria-labelledby="pair-{{ pair.id }}-title">
+      <h3 id="pair-{{ pair.id }}-title">{{ pair.title }}</h3>
+      {% if pair.shared_photo %}
+      <div class="lk-one-photo">
+        <figure>
+          {% include 'english_looking/_photo.html' with photo=pair.shared_photo %}
+          <figcaption>{{ pair.shared_photo.caption }}</figcaption>
+        </figure>
+      {% endif %}
+      <div class="lk-pair-sides">
+        {% for side in pair.sides %}
+        <div class="lk-pair-side lk-{{ side.verb }}">
+          {% if not pair.shared_photo %}{% include 'english_looking/_photo.html' with photo=side.photo %}{% endif %}
+          {% include 'english_looking/_phrase.html' with phrase=side %}
+          {% include 'english_looking/_sentence.html' with example=side.sentence %}
+        </div>
+        {% endfor %}
+      </div>
+      {% if pair.shared_photo %}</div>{% endif %}
+      <p class="lk-audio-status" data-lk-audio role="status"></p>
+      <details class="lk-compare">
+        <summary>说说区别，再核对</summary>
+        <p class="lk-tip">{{ pair.tip }}</p>
+        {% for side in pair.sides %}{% if forloop.first or side.photo.id != pair.sides.0.photo.id %}
+        <a href="#credit-{{ side.photo.id }}" class="lk-credit">{{ side.en }} 配图来源</a>
+        {% endif %}{% endfor %}
+      </details>
+    </article>
+    {% endfor %}
+  </div>
+</section>
