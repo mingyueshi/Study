@@ -1,0 +1,49 @@
+{
+  "intro": "先听一句指路口令，再替 Mia 讲讲她平时和昨天怎么走。平时的习惯用一般现在时，昨天的经历用一般过去时。下面的路线是自编的。",
+  "subject": "Mia",
+  "tip": "试着连起来讲一遍。第一遍从 Every morning 开始，说说 Mia 平时的路线。第二遍从 Yesterday morning 开始，把沿途三个动作都换成过去式。",
+  "scenes": [
+    {
+      "id": "crossing", "label": "斑马线", "place": "the street", "command_zh": "穿过这条街。",
+      "usual": {
+        "zh": "Mia 每天早晨都穿过这条街。",
+        "base_hint": "口令里的 Cross 用原形。现在主语是 Mia，表示她平时做的事，想想词尾的 ss 后面该加什么。",
+        "time_hint": "crossed 可以讲昨天过街的事。这一句要介绍 Mia 现在每天早晨的习惯。"
+      },
+      "past": {
+        "zh": "昨天早晨，Mia 穿过了这条街。",
+        "base_hint": "口令用 cross。要说昨天早晨做过的事，选带过去式词尾的那个词。",
+        "time_hint": "crosses 适合讲她平时的习惯。看看 yesterday morning，这句话要回忆昨天早晨的事。"
+      },
+      "compare": "对别人说“穿过这条街”，可以直接用原形 Cross。说 Mia 的日常路线，她是第三人称单数，cross 加 -es，读起来多一个音节。回忆昨天时，cross 加 -ed。"
+    },
+    {
+      "id": "bakery", "label": "面包店", "place": "the bakery", "command_zh": "经过面包店。",
+      "usual": {
+        "zh": "Mia 每天早晨都经过面包店。",
+        "base_hint": "I pass 可以说我平时经过哪里。主语换成 Mia，试试像 cross 一样在 ss 后加词尾。",
+        "time_hint": "passed 是过去式。这句话要告诉别人，Mia 现在每天早晨都会经过这里。"
+      },
+      "past": {
+        "zh": "昨天早晨，Mia 经过了面包店。",
+        "base_hint": "Pass the bakery. 是一句指路口令。现在有了 yesterday morning，动词要换成过去式。",
+        "time_hint": "想想时间。passes 说的是她平时经过这里，昨天经过的那一次该用哪个词形？"
+      },
+      "compare": "pass 和 cross 都以 ss 结尾，介绍 Mia 的日常路线时都加 -es。再点读昨天的两句，passed 和 crossed 末尾的 -ed 都读 /t/。"
+    },
+    {
+      "id": "fountain", "label": "喷泉", "place": "at the fountain", "command_zh": "在喷泉旁停下。",
+      "usual": {
+        "zh": "Mia 每天早晨都在喷泉旁停下。",
+        "base_hint": "Stop 可以直接发出指令。现在要介绍 Mia 的习惯，试试在 p 后加 s。",
+        "time_hint": "stopped 说的是过去停下的事。这句说每天早晨的习惯，Mia 后面应该用哪个词形？"
+      },
+      "past": {
+        "zh": "昨天早晨，Mia 在喷泉旁停下了。",
+        "base_hint": "昨天停下的动作已经发生。找一找写了两个 p 的过去式。",
+        "time_hint": "stops 可以说她平时在哪儿停。这里有 yesterday，想想应该换成什么时态。"
+      },
+      "compare": "一般现在时说 Mia stops，只加 s。写过去式时，stop 是重读闭音节，先双写末尾的 p，再加 -ed，写成 stopped。"
+    }
+  ]
+}

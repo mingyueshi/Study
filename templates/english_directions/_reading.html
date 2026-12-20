@@ -1,0 +1,25 @@
+<section class="sp-section" id="reading" aria-labelledby="reading-title">
+  <h2 id="reading-title">课文里，谁在指路，谁在讲路线？</h2>
+  <p class="sp-intro">选自四上第六单元《Find your way》。课文里有四个本课动词，另一个 pass 是补充用法。上面的往返地图是自编练习。</p>
+  <div class="directions-reading">
+    {% for scene in reading %}
+    <article data-sp-unit>
+      <header>
+        <h3>《{{ scene.title }}》</h3>
+        <a class="sp-more" href="{{ scene.url }}">读原文 →</a>
+      </header>
+      {% for line in scene.lines %}
+      <div class="directions-excerpt sp-{{ line.family }}">
+        <b>{{ line.speaker }}</b>
+        {% include 'english_speaking/_sentence.html' with example=line %}
+      </div>
+      {% endfor %}
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+      <details class="sp-compare">
+        <summary>{{ scene.question }}</summary>
+        <p class="sp-tip">{{ scene.tip }}</p>
+      </details>
+    </article>
+    {% endfor %}
+  </div>
+</section>

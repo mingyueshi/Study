@@ -1,0 +1,48 @@
+<section class="sp-section" id="report" aria-labelledby="report-title">
+  <h2 id="report-title">从指路到讲路线，动词怎么变？</h2>
+  <p class="sp-intro">{{ report.intro }}</p>
+  <div class="sp-switch" data-report-scenes role="group" aria-label="选择地点" hidden>
+    {% for scene in report.scenes %}
+    <button type="button" data-report-scene="{{ scene.id }}" aria-controls="report-{{ scene.id }}">{{ scene.label }}<span hidden>✓</span></button>
+    {% endfor %}
+  </div>
+  {% for scene in report.scenes %}
+  <article id="report-{{ scene.id }}" data-report-panel="{{ scene.id }}" aria-label="{{ scene.label }}路线复述" data-sp-unit>
+    <figure>
+      {% include 'english_speaking/_photo.html' with photo=scene.photo %}
+      <figcaption>{{ scene.label }}实景 <a class="sp-credit" href="#credit-{{ scene.id }}">照片来源</a></figcaption>
+    </figure>
+    <div class="sp-{{ scene.family }}">
+      <div data-report-command>
+        <h3>指路口令</h3>
+        {% include 'english_speaking/_sentence.html' with example=scene.command %}
+      </div>
+      {% for row in scene.rows %}
+      <div data-report-row="{{ row.period }}">
+        <h3 id="report-label-{{ scene.id }}-{{ row.period }}">{% if row.period == 'usual' %}平时的习惯{% else %}昨天的经历{% endif %}</h3>
+        <div data-report-try hidden>
+          <p lang="en" id="report-clue-{{ scene.id }}-{{ row.period }}">{{ row.before }}<span aria-hidden="true" class="report-blank"></span><span class="sp-vh" lang="zh">空格</span> {{ scene.place }} <b>{{ row.time }}</b>.</p>
+          <div class="sp-switch" role="group" aria-labelledby="report-label-{{ scene.id }}-{{ row.period }} report-clue-{{ scene.id }}-{{ row.period }}">
+            {% for choice in row.choices %}
+            <button type="button" lang="en" data-report-pick="{{ choice.word }}" data-hint="{{ choice.hint }}">{{ choice.word }}</button>
+            {% endfor %}
+          </div>
+          <p role="status" data-report-feedback></p>
+        </div>
+        <div data-report-answer>
+          {% include 'english_speaking/_sentence.html' with example=row %}
+        </div>
+      </div>
+      {% endfor %}
+      <p data-report-compare>{{ scene.compare }}</p>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+  </article>
+  {% endfor %}
+  <div class="sp-switch report-actions" data-report-actions hidden>
+    <span role="status">已补全 <b data-report-count>0</b> / {{ report.total }} 句</span>
+    <button type="button" data-report-next>下一张 →</button>
+    <button type="button" data-report-reset>全部重来</button>
+  </div>
+  <p class="sp-takeaway" data-report-tip>{{ report.tip }}</p>
+</section>

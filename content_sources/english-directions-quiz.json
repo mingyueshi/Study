@@ -1,0 +1,317 @@
+{
+  "title": "听懂指路，讲清走法",
+  "intro": "先想想人面朝哪里、地标在哪里，再看动作发生的时间。改错只换画线处。听辨可以重听或读原文。照片展示地点，练习路线和故事均为自编。",
+  "fill": [
+    {
+      "id": "bank", "target": "pair-along",
+      "en": "We can ___ along the river to the park.", "answer": "walk",
+      "clue": "公园在河的同一侧。两人商量顺着河边的小路步行去公园。",
+      "hints": {
+        "cross": "想想过河后会到哪一岸。这里的 along 提醒你要顺着河岸前进。",
+        "walked": "动作选对了。再看看前面的 can，它后面的动词要用什么形式？"
+      },
+      "why": "walk along the river 是沿河走。cross the river 才是从这一岸到另一岸。can 后接动词原形。"
+    },
+    {
+      "id": "east", "target": "pair-corner",
+      "en": "At the first corner, ___ right.", "answer": "turn",
+      "clue": "地图上方是北。你正面朝北，第一处拐角要改向东走。请给同伴一句简短的口令。",
+      "hints": {
+        "pass": "pass 后面可以说经过哪个地标。这里的 right 告诉你要往哪一边改变方向。",
+        "turns": "直接请同伴做动作，省去了主语 you。这里需要加 s 吗？"
+      },
+      "why": "面朝北时，东边在右手边。给口令用原形 turn。换成从北往南走，东边就到了左手边。"
+    },
+    {
+      "id": "stream", "target": "pair-bridge",
+      "en": "How can we ___ the stream without getting our feet wet?", "answer": "cross",
+      "clue": "小溪对岸有一片草地。大家想从这一岸到对岸，还想让鞋袜保持干燥。",
+      "hints": {
+        "turn": "改变朝向后，脚还在原来的岸上。要到另一岸，该用哪个动词？",
+        "pass": "从小溪旁经过也能保持鞋袜干燥，但能到对岸那片草地吗？"
+      },
+      "why": "cross the stream 表示过小溪。换一种说法，步行过小溪可以用 walk across the stream，across 说明从一边到另一边。"
+    },
+    {
+      "id": "bookshop", "target": "pair-past",
+      "en": "You will ___ a little bookshop on your left.", "answer": "pass",
+      "clue": "朋友沿街往前走，左手边会出现一家小书店。他从门前经过，继续去广场。",
+      "hints": {
+        "stop": "要在书店停下，可以说 stop at the bookshop。这里的朋友还要继续往前走。",
+        "turn": "如果要在书店那里转弯，可以说 turn at the bookshop。朋友这里要一直往前走。"
+      },
+      "why": "pass a little bookshop 表示经过一家小书店，和 walk past a little bookshop 描述的路线相同。on your left 交代的是书店的位置。"
+    },
+    {
+      "id": "map", "target": "pair-purpose",
+      "en": "Let's ___ to check the map.", "answer": "stop",
+      "clue": "走到岔路口，你想提议大家先停下脚步，看看地图再决定走哪条路。",
+      "hints": {
+        "walk": "如果大家边走边找路，就和题目里先歇一下的计划不同了。先让脚步停下来。",
+        "stopped": "你找到了合适的动作。Let's 是提议大家现在一起做，后面该用什么词形？"
+      },
+      "why": "stop to check the map 表示停下来查看地图。to check 说出了停下来的目的。"
+    },
+    {
+      "id": "tower", "target": "pair-pause",
+      "en": "The tour bus ___ the clock tower twice a day.", "answer": "passes",
+      "clue": "观光车每天两次从钟楼旁驶过。司机沿原路直行，乘客隔着车窗看钟楼。",
+      "hints": {
+        "stops": "如果要说停在钟楼旁，地点前通常还需要 at 或 by。这里车一直在开。",
+        "pass": "主语是 The tour bus。bus 虽然以 s 结尾，前面说的却只有一辆车。"
+      },
+      "why": "一辆观光车每天都这样走，一般现在时用 passes。pass 的词尾已有 ss，第三人称单数再加 es。twice a day 表示一天两次。"
+    },
+    {
+      "id": "bend",
+      "en": "The path ___ left just beyond the pond.", "answer": "turns",
+      "clue": "你在介绍一条小路的形状。小路刚过池塘就向左弯去。",
+      "hints": {
+        "walks": "行人可以自己迈步，小路本身会迈步吗？想想哪一个词还能形容道路拐弯。",
+        "turn": "主语是一条小路。描述它平常的走向，要留意动词的词尾。"
+      },
+      "why": "路也能作 turn 的主语。The path turns left 说小路向左拐。just beyond the pond 说明拐弯处就在过了池塘一点的地方。"
+    },
+    {
+      "id": "foot",
+      "en": "Mia ___ to school every morning.", "answer": "walks",
+      "clue": "学校离家很近，Mia 每天早上都背着书包步行上学。",
+      "hints": {
+        "crosses": "cross 后面通常接要穿过的地方。to school 交代的是目的地。",
+        "walk": "每个早晨都是这样，主语 Mia 是一个人。动词末尾还少了什么？"
+      },
+      "why": "walk to school 表示步行上学。介绍 Mia 的习惯用 walks。也可以说 Mia goes to school on foot."
+    },
+    {
+      "id": "train",
+      "en": "This train ___ at three stations before noon.", "answer": "stops",
+      "clue": "你在读列车时刻表。中午以前，这趟车会在三座车站停靠，让乘客上下车。",
+      "hints": {
+        "passes": "车站前有 at，而且乘客要上下车。只从站旁经过能做到吗？",
+        "turns": "站点是乘客上下车的地方。列车在这里需要改变行进方向吗？"
+      },
+      "why": "stop at a station 表示在车站停靠。This train 是单数，按时刻表介绍固定安排，用一般现在时 stops。"
+    },
+    {
+      "id": "canal", "target": "pair-along",
+      "en": "A narrow footbridge ___ the canal.", "answer": "crosses",
+      "clue": "你在地图上发现一座窄窄的步行桥。桥的两端分别连着运河两岸。",
+      "hints": {
+        "walks": "人会迈步，桥的位置却固定不动。想想哪一个动词能描述它横跨两岸。",
+        "passes": "从运河旁边经过，和把运河两岸连起来，哪一种更符合这座桥的位置？"
+      },
+      "why": "A footbridge crosses the canal. 说一座步行桥横跨运河。桥梁也能作 cross 的主语，描述两岸如何相连。"
+    },
+    {
+      "id": "past", "target": "pair-past",
+      "en": "We ___ past the flower shop on our way home yesterday.", "answer": "walked",
+      "clue": "昨天回家路上，我们步行经过了花店。句子里已经有表示“经过”的 past。",
+      "hints": {
+        "passed": "passed the flower shop 本身已经能表达经过。保留题里的 past，前面换成表示步行的动词。",
+        "walk": "past 表示从旁边经过。句尾的 yesterday 提醒你哪一个词要变成过去式。"
+      },
+      "why": "walked past 和 passed 都能表示经过。前者说出了步行的方式。past 在这里是介词，过去的时间由 walked 表达。"
+    },
+    {
+      "id": "return", "target": "pair-corner",
+      "en": "On the way back yesterday, I ___ right at the same corner.", "answer": "turned",
+      "clue": "昨天去时在一个直角路口向左拐。回来时沿同一条路线反向走，在这里向右拐。",
+      "hints": {
+        "crossed": "想想这一步改变的是朝向，还是所在的街道一侧。right 在这里给出了方向。",
+        "turn": "方向对了，再看看 yesterday 提示的时间。"
+      },
+      "why": "turned right 是向右转了。原路返回时，从另一条路走进同一个路口，去程的左转变成回程的右转。"
+    },
+    {
+      "id": "rest", "target": "pair-purpose",
+      "en": "We ___ taking photos when it started to rain.", "answer": "stopped",
+      "clue": "我们原本一直在拍照。昨天雨点落下时，大家收起了相机。",
+      "hints": {
+        "turned": "转身之后仍然可以继续拍照。收起相机表示哪件事结束了？",
+        "stop": "started 和题干里的“昨天”都在提醒你，这段经历已经发生。"
+      },
+      "why": "stopped taking photos 表示停止拍照。如果说 stopped to take photos，意思就变成停下来拍照。stop 的过去式要双写 p 再加 ed。"
+    },
+    {
+      "id": "square",
+      "en": "The dancers ___ the square from west to east last night.", "answer": "crossed",
+      "clue": "昨晚游行时，舞者从广场西边出发，一直穿过广场中央到达东边。",
+      "hints": {
+        "stopped": "如果要说在广场上停留，可以说 stopped in the square。这里的路线从西端一直延伸到东端。",
+        "passed": "如果队伍只从广场旁经过，就不会走进广场中央。这里从西端一直穿到东端。"
+      },
+      "why": "cross the square 表示穿过广场。from west to east 是从西到东。昨晚的经历用 crossed。"
+    },
+    {
+      "id": "villages",
+      "en": "Our boat ___ two fishing villages yesterday.", "answer": "passed",
+      "clue": "昨天大家坐船顺流而下。岸边有两个渔村，船从两个村子旁边驶过。",
+      "hints": {
+        "walked": "步行经过村子可以说 walked past。这里沿河前进的是一条船。",
+        "stopped": "如果说在渔村停靠，可以用 stopped at。这里要讲的是船从村子旁驶过。"
+      },
+      "why": "passed two fishing villages 说经过了两个渔村。pass 只说明路线经过哪里，步行、乘车或坐船都能用。"
+    }
+  ],
+  "fix": [
+    {
+      "id": "path", "photo": "path",
+      "en": "We are ___ along this path now.", "wrong": "walk", "answer": "walking",
+      "clue": "你正在和朋友沿小路散步，给家人打电话说明自己正在做什么。",
+      "hints": {
+        "walk": "are 和 now 提醒你动作正在进行。原形还需要加上什么？",
+        "stopping": "两人还在沿小路往前走。这个词会让人想到脚步慢下来，最后停住。"
+      },
+      "why": "are walking 表示正在步行。along this path 说明沿着这条小路走。"
+    },
+    {
+      "id": "crossing", "photo": "crossing", "target": "pair-along",
+      "en": "The students are ___ the street together.", "wrong": "cross", "answer": "crossing",
+      "clue": "画面里的学生正在一起走斑马线，从街的一侧到另一侧。",
+      "hints": {
+        "cross": "主语后面已经有 are。描述画面里正在发生的动作，要怎么改变 cross？",
+        "turning": "想象学生脚下的斑马线。它把街道的哪两个地方连在了一起？"
+      },
+      "why": "are crossing the street 说学生们正在过街。cross 后面直接接 the street，crossing 中保留两个 s。"
+    },
+    {
+      "id": "corner", "photo": "corner", "target": "pair-corner",
+      "en": "The bus is ___ left at the corner.", "wrong": "turns", "answer": "turning",
+      "clue": "把照片里的路口当作故事场景。现在，车头正朝司机左手边的街道转过去。",
+      "hints": {
+        "turns": "单独说 The bus turns left 可以介绍常走的路线。这句已经有 is，描述的是眼前正在发生的事。",
+        "walking": "再看看主语 The bus。司机把车头转向另一条街道，用哪个动作来描述？"
+      },
+      "why": "is turning left 指正在左转。判断 left 时，要站在行进者的角度想象，照片左边未必就是司机的左边。"
+    },
+    {
+      "id": "bakery", "photo": "bakery", "target": "pair-past",
+      "en": "Our bus is ___ the bakery now.", "wrong": "passed", "answer": "passing",
+      "clue": "你坐在车上，正好看见面包店的招牌从车窗边掠过。车还在沿街往前开。",
+      "hints": {
+        "passed": "刚刚经过可以说 Our bus passed the bakery. 这句有 is 和 now，动作还在进行。",
+        "stopping": "车若要在面包店停靠，可以说 stopping at the bakery。题里的车仍在前行。"
+      },
+      "why": "is passing the bakery 表示正从面包店旁边经过。pass 直接接地标，变成 passing 时保留两个 s。"
+    },
+    {
+      "id": "fountain", "photo": "fountain", "target": "pair-pause",
+      "en": "The runners are ___ by the fountain.", "wrong": "stop", "answer": "stopping",
+      "clue": "领队示意大家在喷泉旁等一等。队员们正在放慢脚步，准备原地休息。",
+      "hints": {
+        "stop": "are 后面要用 -ing 形式。想一想 stop 末尾的 p 要写几个。",
+        "passing": "passing by 表示从旁边经过。队员们接下来要留在喷泉边休息。"
+      },
+      "why": "are stopping 表示正在停下来。stop 加 -ing 要双写 p。by the fountain 在这里说的是停留的位置。"
+    },
+    {
+      "id": "bridge", "photo": "bridge", "target": "pair-bridge",
+      "en": "Yesterday we ___ across the bridge in five minutes.", "wrong": "walk", "answer": "walked",
+      "clue": "昨天两人从桥的一端步行到另一端，一共花了五分钟。",
+      "hints": {
+        "walk": "昨天的事已经发生了。保留 across，前面的动词换成什么时态？",
+        "stopped": "这里在说五分钟里走完的一段路。停下来能从桥头到达桥尾吗？"
+      },
+      "why": "walked across the bridge 是走过了桥。也可以说 crossed the bridge，这时用 crossed 直接接 the bridge。"
+    },
+    {
+      "id": "museum", "photo": "museum", "target": "pair-pause",
+      "en": "We ___ the museum without going inside yesterday.", "wrong": "pass", "answer": "passed",
+      "clue": "昨天我们从博物馆门前经过，继续往前走，一直没有停下来。",
+      "hints": {
+        "pass": "动作合适，再留意句尾的 yesterday。昨天的事要用什么词形？",
+        "stopped": "要在博物馆停下会说 stopped at the museum。故事里的两个人一直在往前走。"
+      },
+      "why": "passed the museum 表示从博物馆旁边经过。without going inside 补充说明没有进去。仅凭 pass 这个词推断不出后来有没有进去。"
+    },
+    {
+      "id": "bus", "photo": "bus",
+      "en": "The red bus ___ here a minute ago.", "wrong": "stops", "answer": "stopped",
+      "clue": "一分钟前，一辆红色公交车在这里停了下来，打开车门让乘客下车。",
+      "hints": {
+        "stops": "这可以表示平时在这里停靠。a minute ago 指向刚刚发生的一次停靠。",
+        "passed": "passed here 说明车从这里经过。哪一个词能明确说出车停稳、开门的那个动作？"
+      },
+      "why": "a minute ago 指一分钟前。过去式 stopped 要双写 p。here 已经表示地点，可以直接说 stopped here。"
+    }
+  ],
+  "listen": [
+    {
+      "id": "river", "photo": "river", "target": "pair-bridge",
+      "sentence": "We crossed the river by boat before lunch.",
+      "clue": "他们什么时候到了对岸？用的是什么方式？",
+      "answer": "午饭前，乘船过河。",
+      "hints": {
+        "午饭前，沿着河岸走。": "时间听对了。再听 crossed the river，终点还在原来那一岸吗？",
+        "午饭后，乘船过河。": "再听 lunch 前面的词。before 指午饭之前还是之后？"
+      },
+      "why": "crossed the river 只说明到了另一岸。by boat 补充乘船，before lunch 说明时间在午饭前。"
+    },
+    {
+      "id": "sign", "photo": "sign", "target": "pair-corner",
+      "sentence": "Go straight for ten minutes, then turn left at the yellow sign.",
+      "clue": "沿山间步道走多久？看到黄色指路牌时往哪边转？",
+      "answer": "直走十分钟，看到黄色指路牌时左转。",
+      "hints": {
+        "先在黄色指路牌处左转，再直走十分钟。": "两个动作都听见了。再听 then 后面接的是哪个动作。",
+        "直走十分钟，看到黄色指路牌时右转。": "时间听对了。注意 turn 后面跟的是 left 还是 right。"
+      },
+      "why": "go straight 是直走，for ten minutes 说明持续十分钟。then 引出下一步，turn left at the yellow sign 是在黄色指路牌处左转。"
+    },
+    {
+      "id": "park", "photo": "park", "target": "pair-past",
+      "sentence": "We walked past a wooden bench in the park on our way to the lake.",
+      "clue": "他们要去哪里？路上经过了什么？",
+      "answer": "去湖边，路上经过公园里的一张木长椅。",
+      "hints": {
+        "去湖边，路上经过公园里的一座喷泉。": "目的地听对了。再听 past 后面的名词。bench 是人可以坐的长椅。",
+        "去公园的长椅旁，路上经过湖边。": "留意 past 和 on our way to。哪一个后面说的是目的地？"
+      },
+      "why": "walked past a wooden bench 说的是从一张木长椅旁走过。on our way to the lake 表示在去湖边的路上。"
+    },
+    {
+      "id": "library", "photo": "library", "target": "pair-pause",
+      "sentence": "If you pass the library, you've gone too far.",
+      "clue": "朋友在给你指去花店的路。沿现在的方向，先到图书馆还是先到花店？",
+      "answer": "先到花店，经过图书馆就走过头了。",
+      "hints": {
+        "先经过图书馆，再往前走一段才到花店。": "再听 too far，走到图书馆前方时，路程是还不够还是已经太远？",
+        "一定要走进图书馆才能找到花店。": "pass 提醒你留意经过的地标。录音里有提到要进图书馆吗？"
+      },
+      "why": "pass the library 是从图书馆旁经过。you've gone too far 是你已经走过头了。把两部分连起来看，就知道在到达图书馆之前该留意花店。"
+    },
+    {
+      "id": "station", "photo": "station", "target": "pair-purpose",
+      "sentence": "At the station, we stopped to buy tickets.",
+      "clue": "到车站时，他们停下来的目的是什么？",
+      "answer": "停下来买票。",
+      "hints": {
+        "停止买票。": "仔细听 stopped 和 buy 中间的短词。停止买票会说 stopped buying tickets。",
+        "停下来问路。": "前半句告诉你地点。再听最后的 buy tickets，说的是哪件事？"
+      },
+      "why": "stopped to buy tickets 先停下原来的动作，再去买票。to buy tickets 说明目的，和停止买票的意思不同。"
+    },
+    {
+      "id": "gate", "photo": "gate", "target": "pair-corner",
+      "sentence": "With the gate on your left, turn right at the next corner.",
+      "clue": "听清大门在哪一侧，到了下一个拐角要往哪边转。",
+      "answer": "大门在左边，下一个拐角右转。",
+      "hints": {
+        "大门在右边，下一个拐角左转。": "先听 on your 后的词，再听 turn 后的词。两个方向分别在说什么？",
+        "大门在左边，下一个拐角左转。": "大门所在的一侧听对了。再听 turn 后面的方向，和大门在同一侧吗？"
+      },
+      "why": "on your left 说大门相对你的位置。turn right 才是接下来要做的动作。next 说明还要再往前到下一个拐角。"
+    },
+    {
+      "id": "school", "photo": "school", "target": "pair-along",
+      "sentence": "We crossed the street in front of the school, then went along the wall.",
+      "clue": "先到街对面还是先沿墙走？哪一个地标能帮你定位？",
+      "answer": "在学校前面过街，然后沿着墙走。",
+      "hints": {
+        "先沿着墙走，然后在学校前面过街。": "两件事都听到了。再听 then 后面接的是哪个动作。",
+        "在学校后面过街，然后沿着墙走。": "动作顺序对了。再听 school 前面的 in front of，它和 behind 有什么区别？"
+      },
+      "why": "crossed the street 是从街的一边到另一边，in front of the school 说明在学校前面。then 后面才是沿墙走。"
+    }
+  ]
+}

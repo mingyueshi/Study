@@ -1,0 +1,204 @@
+{
+  "cards": [
+    {
+      "id": "walk", "photo": "path", "label": "怎么走，走到哪儿？",
+      "overview": {"ipa": "wɑːk", "meaning": "走，步行", "usage": "说步行去哪里常接 to，沿着哪条路走常接 along"},
+      "rule": "walk 先说出行方式。walk to the park 说目的地，walk along the path 说顺着哪条小路走。",
+      "note": "walk 里的 l 不发音，walked 结尾读 /t/。回家可以直接说 walk home，home 在这里作副词。walk the dog 则是遛狗。",
+      "examples": [
+        {"before": "Let's ", "word": "walk", "after": " along this path.", "zh": "我们沿着这条小路走吧。"},
+        {"before": "Ben ", "word": "walks", "after": " to school every day.", "zh": "本每天步行上学。"},
+        {"before": "We ", "word": "walked", "after": " home together.", "zh": "我们一起走回了家。"},
+        {"before": "Mia is ", "word": "walking", "after": " her dog in the park.", "zh": "米娅正在公园里遛狗。"}
+      ],
+      "wrong": {"bad": "Let's walk to home.", "good": "Let's walk home."}
+    },
+    {
+      "id": "turn", "photo": "corner", "label": "在哪里转，往哪边转？",
+      "overview": {"ipa": "tɝːn", "meaning": "转弯，转向", "usage": "用 left 或 right 说转向，at 后面说转弯的地点"},
+      "rule": "turn left 是向你自己的左边转。turn right at the corner 把方向和转弯地点都说出来了。",
+      "note": "left 和 right 可以直接跟在 turn 后面。turn to the left 也能表示向左转。on your left 则在告诉你东西在你的左边。",
+      "examples": [
+        {"before": "", "word": "Turn", "after": " right at the corner.", "zh": "在街角向右转。"},
+        {"before": "The path ", "word": "turns", "after": " left here.", "zh": "小路在这里向左拐。"},
+        {"before": "We ", "word": "turned", "after": " around at the gate.", "zh": "我们在大门口转过身来。"},
+        {"before": "The bus is ", "word": "turning", "after": " right.", "zh": "公交车正在右转。"}
+      ],
+      "wrong": {"bad": "She turn left here every day.", "good": "She turns left here every day."}
+    },
+    {
+      "id": "cross", "photo": "crossing", "label": "到了另一边吗？",
+      "overview": {"ipa": "krɑːs", "meaning": "横穿，越过", "usage": "直接接要穿过的地方，强调从一边到另一边"},
+      "rule": "cross the street 说从街道这一侧到对面。换成 walk across the street，还能听出是走过去的。",
+      "note": "cross 是动词，across 在 walk across the street 里是介词。crosses 词尾读 /ɪz/。a pedestrian crossing 里的 crossing 是名词，指人行横道。",
+      "examples": [
+        {"before": "We ", "word": "cross", "after": " the street here.", "zh": "我们从这里过街。"},
+        {"before": "A footbridge ", "word": "crosses", "after": " the river.", "zh": "一座步行桥横跨这条河。"},
+        {"before": "They ", "word": "crossed", "after": " the square together.", "zh": "他们一起穿过了广场。"},
+        {"before": "The children are ", "word": "crossing", "after": " the road.", "zh": "孩子们正在过马路。"}
+      ],
+      "wrong": {"bad": "We across the street here.", "good": "We cross the street here."}
+    },
+    {
+      "id": "pass", "photo": "bakery", "label": "从哪儿旁边经过？",
+      "overview": {"ipa": "pæs", "meaning": "经过，路过", "usage": "接沿途经过的地标，说明从它旁边走过去"},
+      "rule": "pass the bakery 说从面包店旁经过。说话的人把面包店当作路上的标记，没说要进去买面包。",
+      "note": "pass 是动词。walk past 里的 past 是介词，跟在 walk 后面。passed 和 past 在这里读音相同，拼法和句子里的作用不同。",
+      "examples": [
+        {"before": "You'll ", "word": "pass", "after": " a bakery on your left.", "zh": "你会经过左手边的一家面包店。"},
+        {"before": "This bus ", "word": "passes", "after": " the museum.", "zh": "这辆公交车经过博物馆。"},
+        {"before": "We ", "word": "passed", "after": " the library on our way home.", "zh": "回家的路上，我们经过了图书馆。"},
+        {"before": "We're ", "word": "passing", "after": " the station now.", "zh": "我们现在正经过车站。"}
+      ],
+      "wrong": {"bad": "We past the library yesterday.", "good": "We passed the library yesterday."}
+    },
+    {
+      "id": "stop", "photo": "fountain", "label": "在哪里停下来？",
+      "overview": {"ipa": "stɑːp", "meaning": "停下，停止", "usage": "常用 at 标出停下的地点，还可以说停下来做什么"},
+      "rule": "stop at the fountain 是到了喷泉那里停下。可以小歇一会儿再走，也可以在那里结束行程。",
+      "note": "stop 加 -ed 和 -ing 要双写 p。a bus stop 中的 stop 是名词，指公交车站。The bus stops here. 中的 stops 是动词。",
+      "examples": [
+        {"before": "Let's ", "word": "stop", "after": " at the fountain.", "zh": "我们到喷泉那儿停一下吧。"},
+        {"before": "The bus ", "word": "stops", "after": " outside the school.", "zh": "公交车在学校外面停靠。"},
+        {"before": "We ", "word": "stopped", "after": " to take a photo.", "zh": "我们停下来拍了张照片。"},
+        {"before": "Why are we ", "word": "stopping", "after": " here?", "zh": "我们为什么要在这里停下？"}
+      ],
+      "wrong": {"bad": "We stoped at the gate.", "good": "We stopped at the gate."}
+    }
+  ],
+  "route": {
+    "intro": "这是一张自编的步行示意图。箭头代表你，尖端指向你正面对的方向。点读口令，选择下一步。去程和回程走的是同一条路。",
+    "out": "学校 → 公园", "back": "公园 → 学校",
+    "moves": {
+      "fountain": {"after": " to the fountain.", "zh": "走到喷泉边。", "answer": "走到喷泉", "other": "走到博物馆", "hint": "fountain 指能喷出水花的地方。找找蓝色的水池。"},
+      "museum": {"after": " to the museum.", "zh": "走到博物馆。", "answer": "走到博物馆", "other": "走到喷泉", "hint": "museum 是博物馆。这张图里，博物馆门前有一排柱子。"},
+      "bridge": {"after": " the bridge.", "zh": "走过这座桥。", "answer": "走到桥的另一端", "other": "沿着河岸走", "hint": "cross 表示从一边到另一边。想一想，沿岸走能到对岸吗？"},
+      "bakery": {"after": " the bakery.", "zh": "从面包店旁走过去。", "answer": "经过店门，继续走", "other": "到店门前就停下", "hint": "pass 说从旁边经过。想想再走几步，面包店是不是就到了你身后。"},
+      "gate": {"after": " at the park gate.", "zh": "到公园门口停下。", "answer": "在公园门口停下", "other": "从公园门口走过去", "hint": "stop at 说明要在哪里停下。听清 park gate 了吗？"},
+      "school": {"after": " at the school.", "zh": "到学校停下。", "answer": "到学校停下", "other": "从学校旁继续走", "hint": "school 是学校。再听句首，stop 要你经过这里，还是停下来？"}
+    },
+    "tip": "在喷泉旁，去程朝图右方走，右转就朝图下方。回程朝图上方走，左转就朝图左方。判断左右时，先把自己想成地图里的箭头。"
+  },
+  "pairs": [
+    {
+      "id": "along", "label": "沿着和横穿", "title": "一起从河边出发，谁到了对岸？",
+      "a": {"id": "walk", "photo": "path", "en": "walked along the river", "zh": "沿河走", "sentence": {"before": "We ", "word": "walked", "after": " along the river.", "zh": "我们沿着河边走。"}},
+      "b": {"id": "cross", "photo": "bridge", "en": "crossed the river", "zh": "过河", "sentence": {"before": "They ", "word": "crossed", "after": " the river on a footbridge.", "zh": "他们从一座步行桥上过了河。"}},
+      "tip": "along 表示顺着河的走向。只沿着这一侧的河岸走，你还在同一边。crossed the river 表示到了另一边。"
+    },
+    {
+      "id": "bridge", "label": "cross 和 across", "title": "同一座桥，两种说法里哪个词是动词？",
+      "a": {"id": "cross", "photo": "bridge", "en": "cross the bridge", "zh": "过桥", "sentence": {"before": "We ", "word": "cross", "after": " the bridge every morning.", "zh": "我们每天早上都过桥。"}},
+      "b": {"id": "walk", "photo": "bridge", "en": "walk across the bridge", "zh": "步行过桥", "sentence": {"before": "We ", "word": "walk", "after": " across the bridge every morning.", "zh": "我们每天早上都步行过桥。"}},
+      "tip": "第一句用 cross 直接接 the bridge。第二句由 walk 说出动作，across 补充方向。还可以把 walk 换成 run，说跑过桥。"
+    },
+    {
+      "id": "corner", "label": "左转和右转", "title": "站在同一个路口，朝向不同，左边也一样吗？",
+      "a": {"id": "turn", "photo": "corner", "en": "turn left", "zh": "左转", "sentence": {"before": "", "word": "Turn", "after": " left at the corner.", "zh": "在街角左转。"}},
+      "b": {"id": "turn", "photo": "corner", "en": "turn right", "zh": "右转", "sentence": {"before": "", "word": "Turn", "after": " right at the corner.", "zh": "在街角右转。"}},
+      "tip": "和同伴面对面站好，各自举起左手。你的左边恰好是对方的右边。给人指路时，想象自己和对方朝着同一个方向。"
+    },
+    {
+      "id": "past", "label": "passed 和 past", "title": "两个词听起来一样，写下来怎样分？",
+      "a": {"id": "pass", "photo": "library", "en": "passed the library", "zh": "经过图书馆", "sentence": {"before": "I ", "word": "passed", "after": " the library.", "zh": "我经过了图书馆。"}},
+      "b": {"id": "walk", "photo": "library", "en": "walked past the library", "zh": "步行经过图书馆", "sentence": {"before": "I ", "word": "walked", "after": " past the library.", "zh": "我步行经过了图书馆。"}},
+      "tip": "passed 是 pass 的过去式，自己就能作谓语。第二句里 walked 已经说明走路这个动作，past 放在地标前，表示从旁边经过。"
+    },
+    {
+      "id": "pause", "label": "路过和停下", "title": "从面包店旁走过，还是在店门口停下？",
+      "a": {"id": "pass", "photo": "bakery", "en": "passed the bakery", "zh": "经过面包店", "sentence": {"before": "We ", "word": "passed", "after": " the bakery without going in.", "zh": "我们从面包店旁走过，没有进去。"}},
+      "b": {"id": "stop", "photo": "bakery", "en": "stopped at the bakery", "zh": "在面包店停下", "sentence": {"before": "We ", "word": "stopped", "after": " at the bakery for some bread.", "zh": "我们在面包店停下来买些面包。"}},
+      "tip": "pass 直接接路过的地方。stop at 把地点说成停留点。有时两句都能用在同一天，去时路过，回来才停下买面包。"
+    },
+    {
+      "id": "purpose", "label": "停下来还是停止", "title": "听到 stopped，照片到底拍没拍？",
+      "a": {"id": "stop", "photo": "fountain", "en": "stopped to take photos", "zh": "停下来拍照", "sentence": {"before": "We ", "word": "stopped", "after": " to take photos of the fountain.", "zh": "我们停下来给喷泉拍照。"}},
+      "b": {"id": "stop", "photo": "fountain", "en": "stopped taking photos", "zh": "停止拍照", "sentence": {"before": "We ", "word": "stopped", "after": " taking photos of the fountain.", "zh": "我们不再给喷泉拍照了。"}},
+      "tip": "第一句停下原来的活动，目的是拍照。第二句停止的是拍照这个动作。试试换成谈话，stop to talk 是停下来交谈，stop talking 是停止说话。"
+    }
+  ],
+  "phrases": [
+    {"id": "walk", "en": "walk to school", "zh": "步行上学"},
+    {"id": "walk", "en": "walk home", "zh": "走回家"},
+    {"id": "walk", "en": "walk along the river", "zh": "沿着河走"},
+    {"id": "walk", "en": "walk the dog", "zh": "遛狗"},
+    {"id": "turn", "en": "turn left", "zh": "向左转"},
+    {"id": "turn", "en": "turn right", "zh": "向右转"},
+    {"id": "turn", "en": "turn around", "zh": "转过身来"},
+    {"id": "turn", "en": "turn at the corner", "zh": "在街角转弯"},
+    {"id": "cross", "en": "cross the road", "zh": "过马路"},
+    {"id": "cross", "en": "cross the bridge", "zh": "过桥"},
+    {"id": "cross", "en": "cross the river", "zh": "过河"},
+    {"id": "cross", "en": "cross the square", "zh": "穿过广场"},
+    {"id": "pass", "en": "pass a shop", "zh": "经过一家商店"},
+    {"id": "pass", "en": "pass the museum", "zh": "经过博物馆"},
+    {"id": "pass", "en": "pass by", "zh": "路过"},
+    {"id": "pass", "en": "pass me the map", "zh": "把地图递给我"},
+    {"id": "stop", "en": "stop at the gate", "zh": "在门口停下"},
+    {"id": "stop", "en": "stop here", "zh": "在这里停下"},
+    {"id": "stop", "en": "stop to rest", "zh": "停下来休息"},
+    {"id": "stop", "en": "stop talking", "zh": "停止说话"}
+  ],
+  "reading": [
+    {
+      "id": "4a-u6-d1", "anchor": "dialogue-cbecf2b8-d279-4d36-8e3f-243020422dc8",
+      "lines": [
+        {"speaker": "合唱", "before": "", "word": "Turn", "after": " left and go straight on.", "zh": "左转然后直走。"},
+        {"speaker": "合唱", "before": "", "word": "Turn", "after": " right and go straight on.", "zh": "右转然后直走。"}
+      ],
+      "question": "只换一个词，哪一步变了？",
+      "tip": "把两行歌词当作指路口令读读看。left 换成 right，转向就变了。后半句都说 go straight on，要沿着转弯后的新方向直走。"
+    },
+    {
+      "id": "4a-u6-d2", "anchor": "dialogue-644dab45-f5de-4d81-b90c-c1ea09a7c1c4",
+      "lines": [
+        {"speaker": "机器人", "before": "Susu goes straight on to the museum. She ", "word": "turns", "after": " left there.", "zh": "苏苏直走到博物馆，然后在那里左转。"},
+        {"speaker": "机器人", "before": "At the hospital, she ", "word": "turns", "after": " right.", "zh": "在医院那里，它右转。"},
+        {"speaker": "机器人", "before": "Then Susu ", "word": "stops", "after": ". Let's go there!", "zh": "然后苏苏停下了，我们去那里看看吧！"}
+      ],
+      "question": "苏苏在哪里左转，又在哪里右转？",
+      "tip": "第一个 there 接着前面的 museum 说，地点是博物馆。右转的地点放在第二句开头，是医院。机器人在介绍苏苏的路线，所以用 turns 和 stops。"
+    },
+    {
+      "id": "4a-u6-d3", "anchor": "dialogue-3ccb1baf-439d-4733-8d3e-c420c9350842",
+      "lines": [
+        {"speaker": "妈妈", "before": "Remember, go straight on, ", "word": "walk", "after": " 50 steps...", "zh": "记住，直走，走五十步……"},
+        {"speaker": "妈妈", "before": "Great! ", "word": "Cross", "after": " the road. Turn left. The school is on your right.", "zh": "真棒！过马路，然后左转，学校就在你右手边。"}
+      ],
+      "question": "听见 right，妍妍还要再右转吗？",
+      "tip": "妈妈先说过马路，再说左转。最后的 on your right 说的是左转以后学校在妍妍的右手边。这里没有让她再转一次。"
+    }
+  ],
+  "extensions": [
+    {
+      "title": "turn right 和 on your right 都要转弯吗？",
+      "text": "第一句里 right 说明要向哪个方向转，是副词。第二句里 your right 指你的右手边，right 作名词。一个告诉你做什么，一个帮你找位置。",
+      "examples": [
+        {"en": "Turn right at the museum.", "zh": "在博物馆那里右转。"},
+        {"en": "The museum is on your right.", "zh": "博物馆就在你的右边。"}
+      ]
+    },
+    {
+      "title": "同样是 pass，为什么地图也能接在后面？",
+      "text": "经过车站，移动的是人。把地图递给别人，移动的是东西。第二句中 me 是接东西的人，the map 是递出去的东西，也可以说 Please pass the map to me.",
+      "examples": [
+        {"en": "We passed the station.", "zh": "我们经过了车站。"},
+        {"en": "Please pass me the map.", "zh": "请把地图递给我。"}
+      ]
+    }
+  ],
+  "links": [
+    {"route": "english-go", "anchor": "reading", "label": "妍妍上学，school 前为什么有时加 the"},
+    {"route": "english-prepositions", "anchor": "place", "label": "在路口和在学校，用哪个介词"},
+    {"route": "english-bring", "label": "拿来、带走与方向"},
+    {"route": "english-timeline", "label": "把走过的路线放上时间线"}
+  ],
+  "sources": [
+    {"label": "剑桥词典 · walk 的发音和搭配", "url": "https://dictionary.cambridge.org/dictionary/english/walk"},
+    {"label": "剑桥词典 · turn 表示转向", "url": "https://dictionary.cambridge.org/us/dictionary/english/turn"},
+    {"label": "剑桥词典 · cross 表示横穿", "url": "https://dictionary.cambridge.org/us/dictionary/english/cross"},
+    {"label": "剑桥词典 · pass 表示经过和递给", "url": "https://dictionary.cambridge.org/dictionary/english/pass"},
+    {"label": "剑桥词典 · stop 的发音和用法", "url": "https://dictionary.cambridge.org/dictionary/english/stop"},
+    {"label": "剑桥语法 · stop doing 和 stop to do", "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/word-patterns-stop-doing-something-or-stop-to-do-something"}
+  ]
+}

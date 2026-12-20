@@ -1,0 +1,48 @@
+<section class="sp-section" id="route" aria-labelledby="route-title" data-sp-unit>
+  <h2 id="route-title">听口令，走一个来回</h2>
+  <p class="sp-intro" data-way-intro hidden>{{ route.intro }}</p>
+  <noscript><p class="sp-intro">对照自编地图读两条路线。先用手指比出前进方向，再找出两个转弯的地方。</p></noscript>
+  <div class="sp-switch way-tabs" data-way-tabs hidden role="group" aria-label="选择步行路线">
+    {% for trip in route.trips %}
+    <button type="button" data-way-tab="{{ trip.id }}">{{ trip.label }} <span hidden>✓</span></button>
+    {% endfor %}
+    <button type="button" data-way-listen aria-pressed="false">只听口令</button>
+  </div>
+  <div class="way-layout">
+    <div>
+      {% include 'english_directions/_map.html' %}
+      <p class="way-location" data-way-location hidden></p>
+    </div>
+    <div>
+      <p class="way-progress" data-way-progress hidden></p>
+      {% for trip in route.trips %}
+      <article data-way-trip="{{ trip.id }}" data-x="{{ trip.start.x }}" data-y="{{ trip.start.y }}" data-angle="{{ trip.start.angle }}" data-facing="{{ trip.start.facing }}">
+        <h3>{{ trip.label }}</h3>
+        {% for step in trip.steps %}
+        <div class="way-step sp-{{ step.example.family }}" data-way-step="{{ step.id }}" data-x="{{ step.x }}" data-y="{{ step.y }}" data-angle="{{ step.angle }}" data-facing="{{ step.facing }}">
+          <button class="sp-sentence" type="button" data-sp-say="{{ step.example.en }}">
+            <span lang="en"><strong>{{ step.example.word }}</strong>{{ step.example.after }}</span>
+            <span data-way-replay hidden>再听一次口令</span>
+            <span class="sp-zh">{{ step.example.zh }}</span>
+            {% include 'english_speaking/_speaker.html' %}
+          </button>
+          <div data-way-picks class="sp-switch" role="group" aria-label="按口令选择下一步" hidden>
+            {% for choice in step.choices %}
+            <button type="button" data-way-choice data-hint="{% if not forloop.first %}{{ step.hint }}{% endif %}">{{ choice }}</button>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </article>
+      {% endfor %}
+      <p data-way-feedback role="status"></p>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+      <div class="sp-switch way-actions" data-way-actions hidden>
+        <button type="button" data-way-next>下一步 →</button>
+        <button type="button" data-way-undo>退回一步</button>
+        <button type="button" data-way-reset>重走这条路</button>
+      </div>
+    </div>
+  </div>
+  <p class="sp-takeaway" data-way-tip>{{ route.tip }}</p>
+</section>

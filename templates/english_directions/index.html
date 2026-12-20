@@ -1,0 +1,21 @@
+{% extends 'grammar/_verb_topic.html' %}
+{% load static %}
+{% block verb_title %}walk、turn、cross、pass、stop，听懂路线，学会指路{% endblock %}
+{% block verb_hero %}
+  {% include 'grammar/_topic_hero.html' with title="walk、turn、cross、pass、stop，听懂路线，学会指路" intro="从学校走到公园，去时在喷泉旁右转，回来还要右转吗？跟着箭头听指路，看看经过面包店和在门口停下有什么不同。" only %}
+{% endblock %}
+{% block activity_styles %}
+<link rel="stylesheet" href="{% static 'english_directions/directions.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'english_directions/report.css' %}?v=1">
+{% endblock %}
+{% block activity_scripts %}
+<script src="{% static 'english_directions/route.js' %}?v=1" defer></script>
+<script src="{% static 'english_directions/report.js' %}?v=1" defer></script>
+{% endblock %}
+{% block observation %}{% include 'english_directions/_route.html' %}{% endblock %}
+{% block cards_heading %}走、转、穿过、经过、停下{% endblock %}
+{% block activity %}{% include 'english_directions/_report.html' %}{% endblock %}
+{% block textbook %}{% include 'english_directions/_reading.html' %}{% endblock %}
+{% block observation_link %}<a href="#route">听口令走地图</a>{% endblock %}
+{% block activity_link %}<a href="#report">把口令变成叙述</a>{% endblock %}
+{% block textbook_link %}<a href="#reading">课文里的路线</a>{% endblock %}

@@ -26,6 +26,11 @@
       "sample": "look at · see · watch · read"
     },
     {
+      "route": "english-directions",
+      "focus": "问路与指路",
+      "sample": "turn left · cross the bridge · pass the bakery"
+    },
+    {
       "route": "english-clean",
       "focus": "整理和清洁",
       "sample": "tidy a room · wipe a table · sweep the floor"
@@ -139,7 +144,8 @@
         "english-make",
         "english-win",
         "english-grow",
-        "english-clean"
+        "english-clean",
+        "english-directions"
       ],
       "reference": "词性、主谓结构和四种句子用途"
     },
