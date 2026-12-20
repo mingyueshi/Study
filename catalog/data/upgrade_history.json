@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "a275a47e14e139ba0386c2fa8a59ee9e1a047f26",
+      "date": "2026-12-20",
+      "title": "新增 put on、wear、take off、dress 英语穿戴专题与语序练习"
+    },
+    {
       "revision": "a626b8e07214f81c78c0ffa1c5e0cc719353b4e8",
       "date": "2026-12-20",
       "title": "新增 borrow、lend、keep、return 英语借还专题与借期时间线"
