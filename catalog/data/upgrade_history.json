@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "a626b8e07214f81c78c0ffa1c5e0cc719353b4e8",
+      "date": "2026-12-20",
+      "title": "新增 borrow、lend、keep、return 英语借还专题与借期时间线"
+    },
+    {
       "revision": "2a3ef895ee575ba6fa6f488e2e67ebf9cb617ad2",
       "date": "2026-12-20",
       "title": "新增英语拿取动词专题，完善六个专题的速查表与进阶用法"
