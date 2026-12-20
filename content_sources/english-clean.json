@@ -1,0 +1,204 @@
+{
+  "cards": [
+    {
+      "id": "tidy", "photo": "shelf", "label": "东西放好了吗？",
+      "overview": {"ipa": "ˈtaɪ.di", "meaning": "整理，整齐的", "usage": "把东西放回合适的位置，也能形容摆放整齐"},
+      "rule": "把书放回书架，把铅笔收进笔袋，这些都可以叫 tidy up。说整理哪里，可以直接用 tidy the desk。",
+      "note": "tidy a room 和 tidy up a room 都可以。用 it 代替房间时，带 up 的说法是 tidy it up。写 tidies 和 tidied 要把 y 变成 i，写 tidying 要保留 y。",
+      "examples": [
+        {"before": "Let's ", "word": "tidy", "after": " the bookshelf.", "zh": "我们来整理书架吧。"},
+        {"before": "Ella ", "word": "tidies", "after": " her room on Sundays.", "zh": "埃拉每周日整理房间。"},
+        {"before": "We ", "word": "tidied", "after": " up after the party.", "zh": "聚会结束后，我们收拾了一下。"},
+        {"before": "Ben is ", "word": "tidying", "after": " his desk.", "zh": "本正在整理书桌。"}
+      ],
+      "wrong": {"bad": "She tidys her room.", "good": "She tidies her room."}
+    },
+    {
+      "id": "clean", "photo": "room", "label": "哪里需要清洁？",
+      "overview": {"ipa": "kliːn", "meaning": "清洁，干净的", "usage": "笼统说打扫或去污，也能描述干净的状态"},
+      "rule": "clean the room 可以包括扫地、擦桌，甚至顺手把东西收好。只听这句话，还不知道对方具体用了什么工具。",
+      "note": "I clean my room. 里的 clean 是动词。My room is clean. 里的 clean 是形容词。加上 up，clean up 也可以说把凌乱或脏的地方收拾好。",
+      "examples": [
+        {"before": "I ", "word": "clean", "after": " my room every week.", "zh": "我每周打扫房间。"},
+        {"before": "Who ", "word": "cleans", "after": " the windows here?", "zh": "这里的窗户谁来清洁？"},
+        {"before": "We ", "word": "cleaned", "after": " the kitchen after dinner.", "zh": "晚饭后我们打扫了厨房。"},
+        {"before": "They're ", "word": "cleaning", "after": " up the playground.", "zh": "他们在清理操场。"}
+      ],
+      "wrong": {"bad": "We are clean the kitchen.", "good": "We are cleaning the kitchen."}
+    },
+    {
+      "id": "wash", "photo": "dishes", "label": "用水洗什么？",
+      "overview": {"ipa": "wɑːʃ", "meaning": "洗，冲洗", "usage": "常指用水洗手、洗衣物或餐具"},
+      "rule": "吃完饭把盘子放进水里洗，用 wash the dishes。用手洗、用机器洗，都能用 wash。",
+      "note": "本表采用美式 /wɑːʃ/，课本中的 /wɒʃ/ 是常见英式读音。washes 词尾读 /ɪz/，多一个音节。washed 词尾读 /t/。",
+      "examples": [
+        {"before": "I ", "word": "wash", "after": " the dishes after dinner.", "zh": "晚饭后我洗碗。"},
+        {"before": "She ", "word": "washes", "after": " her hands before lunch.", "zh": "她午饭前洗手。"},
+        {"before": "We ", "word": "washed", "after": " the car together.", "zh": "我们一起洗了车。"},
+        {"before": "Dad is ", "word": "washing", "after": " his shirt by hand.", "zh": "爸爸正在手洗衬衫。"}
+      ],
+      "wrong": {"bad": "He washs his hands.", "good": "He washes his hands."}
+    },
+    {
+      "id": "wipe", "photo": "table", "label": "沿着表面擦一擦",
+      "overview": {"ipa": "waɪp", "meaning": "擦，抹", "usage": "用布或纸等擦过表面，也能说擦掉了什么"},
+      "rule": "wipe the table 说擦的是桌面。wipe the crumbs off the table 说从桌上擦掉了面包屑。抹布可以是湿的，也可以是干的。",
+      "note": "wipe 加 -ing 要先去掉词尾不发音的 e，写成 wiping。擦干双手可以说 wipe your hands dry，dry 说的是擦完后的结果。",
+      "examples": [
+        {"before": "Can you ", "word": "wipe", "after": " the table?", "zh": "你能擦擦桌子吗？"},
+        {"before": "Leo ", "word": "wipes", "after": " his glasses with a soft cloth.", "zh": "利奥用一块软布擦眼镜。"},
+        {"before": "I ", "word": "wiped", "after": " the mud off my shoes.", "zh": "我把鞋上的泥擦掉了。"},
+        {"before": "Mia is ", "word": "wiping", "after": " up the spilled milk.", "zh": "米娅正在擦掉洒出来的牛奶。"}
+      ],
+      "wrong": {"bad": "He is wipeing the table.", "good": "He is wiping the table."}
+    },
+    {
+      "id": "sweep", "photo": "floor", "label": "用扫帚把什么扫走？",
+      "overview": {"ipa": "swiːp", "meaning": "扫，清扫", "usage": "常指用扫帚扫地，也能说把东西扫到哪里"},
+      "rule": "sweep the floor 说扫哪儿。sweep the leaves into a pile 说把什么扫成什么样。地面、院子和台阶都可以扫。",
+      "note": "sweep 的过去式和过去分词都是 swept /swept/，中间的元音也变了。sweep up the crumbs 是把面包屑扫起来，sweep them up 也可以。",
+      "examples": [
+        {"before": "I'll ", "word": "sweep", "after": " the floor.", "zh": "我来扫地。"},
+        {"before": "She ", "word": "sweeps", "after": " the steps every morning.", "zh": "她每天早晨扫台阶。"},
+        {"before": "We ", "word": "swept", "after": " the leaves into a pile.", "zh": "我们把落叶扫成了一堆。"},
+        {"before": "They're ", "word": "sweeping", "after": " the yard.", "zh": "他们正在扫院子。"}
+      ],
+      "wrong": {"bad": "I sweeped the floor yesterday.", "good": "I swept the floor yesterday."}
+    }
+  ],
+  "desk": {
+    "intro": "书本和铅笔散在桌上，还留下了杯印和污点。试试两个动作。为了看清区别，这张示意图把整理物品和清除污迹分开演示。",
+    "actions": [
+      {"word": "tidy", "example": {"before": "I ", "word": "tidied", "after": " the desk.", "zh": "我整理了书桌。"}},
+      {"word": "clean", "example": {"before": "I ", "word": "cleaned", "after": " the desk.", "zh": "我清洁了书桌。"}}
+    ],
+    "states": [
+      {"id": "start", "alt": "书本、铅笔散放，桌面留有杯印和污点。", "en": "The desk is messy and dirty.", "zh": "书桌又乱又脏。", "tip": "messy 说东西摆得乱，dirty 说桌面有污迹。"},
+      {"id": "tidy", "label": "只整理", "task": "把书本和铅笔摆整齐，暂时留下杯印。选哪个动作？", "hint": "杯印消失了，书本却还散着。还原书桌，这次试试只改变物品的位置。", "alt": "书本码齐，铅笔排好，桌面仍有杯印和污点。", "en": "The desk is tidy but still dirty.", "zh": "书桌整齐了，但还是脏的。", "tip": "东西有了次序，用 tidy。桌面上的杯印还在，所以仍能说 dirty。"},
+      {"id": "clean", "label": "只去污", "task": "只去掉杯印和污点，把物品留在原处。选哪个动作？", "hint": "书本已经码齐，杯印却还在。还原书桌，这次试试只清除污迹。", "alt": "杯印和污点消失了，书本、铅笔仍散放着。", "en": "The desk is clean but still messy.", "zh": "书桌干净了，但还是乱的。", "tip": "桌面没有污迹了，用 clean。物品还没归位，所以也可以说 messy。"},
+      {"id": "both", "label": "两样都做", "task": "让书桌既整齐又干净。想先做哪件事都可以。", "hint": "已经完成一件了。再看看物品的位置和桌面，还差哪个动作？", "alt": "书本码齐，铅笔排好，桌面没有杯印或污点。", "en": "The desk is clean and tidy.", "zh": "书桌干净又整齐。", "tip": "两个动作都做完了。这里 clean 和 tidy 跟在 is 后面，都是形容词。"}
+    ],
+    "tip": "生活中，打扫房间常常也会把东西收好。想特别说“摆整齐”，可以用 tidy。想强调“去污”，可以用 clean。"
+  },
+  "pairs": [
+    {
+      "id": "room", "label": "整理和清洁", "title": "同一间房，收好玩具和除掉灰尘有什么不同？",
+      "a": {"id": "tidy", "photo": "room", "en": "tidy my room", "zh": "整理房间", "sentence": {"before": "I ", "word": "tidy", "after": " my room by putting my toys away.", "zh": "我把玩具收起来，整理好房间。"}},
+      "b": {"id": "clean", "photo": "room", "en": "clean my room", "zh": "打扫房间", "sentence": {"before": "I ", "word": "clean", "after": " my room by dusting the furniture.", "zh": "我掸去家具上的灰，打扫房间。"}},
+      "tip": "听到 tidy，先想东西该放在哪里。听到 clean，先想哪里有灰尘或污迹。实际打扫时，两件事常常一起做。"
+    },
+    {
+      "id": "dishes", "label": "清洁和水洗", "title": "同一池碗碟，怎样听出对方在用水？",
+      "a": {"id": "clean", "photo": "dishes", "en": "clean the dishes", "zh": "把碗碟弄干净", "sentence": {"before": "We need to ", "word": "clean", "after": " the dishes.", "zh": "我们得把碗碟弄干净。"}},
+      "b": {"id": "wash", "photo": "dishes", "en": "wash the dishes", "zh": "洗碗", "sentence": {"before": "We ", "word": "wash", "after": " the dishes in warm water.", "zh": "我们用温水洗碗。"}},
+      "tip": "clean 只说明要弄干净，wash 更明确地说用了水。日常说“洗碗”，wash the dishes 很常用。"
+    },
+    {
+      "id": "table", "label": "清洁和擦拭", "title": "请人清洁桌子，还是请人拿布擦？",
+      "a": {"id": "clean", "photo": "table", "en": "clean the table", "zh": "把桌子弄干净", "sentence": {"before": "Could you ", "word": "clean", "after": " the table?", "zh": "你能把桌子弄干净吗？"}},
+      "b": {"id": "wipe", "photo": "table", "en": "wipe the table", "zh": "擦桌子", "sentence": {"before": "Could you ", "word": "wipe", "after": " the table with a cloth?", "zh": "你能用布擦擦桌子吗？"}},
+      "tip": "clean 说这项任务，wipe 说手里的布怎样擦过桌面。擦了一遍也许还有印子，所以可以接着说 The stain is still there.（污迹还在。）"
+    },
+    {
+      "id": "floor", "label": "打扫和扫地", "title": "听到 clean the floor，就知道用了扫帚吗？",
+      "a": {"id": "clean", "photo": "floor", "en": "cleaned the floor", "zh": "打扫了地板", "sentence": {"before": "I ", "word": "cleaned", "after": " the floor after lunch.", "zh": "午饭后我打扫了地板。"}},
+      "b": {"id": "sweep", "photo": "floor", "en": "swept the floor", "zh": "扫了地", "sentence": {"before": "I ", "word": "swept", "after": " the floor with a broom.", "zh": "我用扫帚扫了地。"}},
+      "tip": "清洁地板可以扫、可以拖，也可以用吸尘器。说 swept 就点明了扫的动作。拖地可以说 mopped the floor。"
+    },
+    {
+      "id": "hands", "label": "洗手和擦手", "title": "双手先碰到水，又碰到毛巾，动作怎么变？",
+      "a": {"id": "wash", "photo": "hands", "en": "washed my hands", "zh": "洗了手", "sentence": {"before": "I ", "word": "washed", "after": " my hands with soap and water.", "zh": "我用肥皂和水洗了手。"}},
+      "b": {"id": "wipe", "photo": "hands", "en": "wiped my hands", "zh": "擦了手", "sentence": {"before": "I ", "word": "wiped", "after": " my hands on a towel.", "zh": "我用毛巾擦了手。"}},
+      "tip": "wash 让人想到用水洗。wipe 说擦的动作，即使拿湿布擦，也能用 wipe。注意 on a towel 表示手在毛巾上擦。"
+    },
+    {
+      "id": "away", "label": "把什么弄走", "title": "同样用 away，什么可以擦掉，什么可以扫走？",
+      "a": {"id": "wipe", "photo": "window", "en": "wipe away the drops", "zh": "擦去水滴", "sentence": {"before": "I ", "word": "wipe", "after": " away the drops on the window.", "zh": "我擦去窗户上的水滴。"}},
+      "b": {"id": "sweep", "photo": "leaves", "en": "sweep away the leaves", "zh": "扫走落叶", "sentence": {"before": "I ", "word": "sweep", "after": " away the leaves by the door.", "zh": "我扫走门边的落叶。"}},
+      "tip": "away 表示离开原来的地方。想描述怎样把东西弄走，就看前面的动作。换成代词 them 时，分别说 wipe them away、sweep them away。"
+    }
+  ],
+  "phrases": [
+    {"id": "tidy", "en": "tidy a room", "zh": "整理房间"},
+    {"id": "tidy", "en": "tidy the desk", "zh": "整理书桌"},
+    {"id": "tidy", "en": "tidy up", "zh": "收拾一下"},
+    {"id": "tidy", "en": "keep it tidy", "zh": "让它保持整齐"},
+    {"id": "clean", "en": "clean the floor", "zh": "打扫地板"},
+    {"id": "clean", "en": "clean the windows", "zh": "清洁窗户"},
+    {"id": "clean", "en": "clean up the mess", "zh": "把弄乱的地方收拾好"},
+    {"id": "clean", "en": "keep it clean", "zh": "让它保持干净"},
+    {"id": "wash", "en": "wash your hands", "zh": "洗手"},
+    {"id": "wash", "en": "wash the dishes", "zh": "洗碗"},
+    {"id": "wash", "en": "wash clothes", "zh": "洗衣服"},
+    {"id": "wash", "en": "wash by hand", "zh": "用手洗"},
+    {"id": "wipe", "en": "wipe the table", "zh": "擦桌子"},
+    {"id": "wipe", "en": "wipe up the milk", "zh": "擦掉洒出的牛奶"},
+    {"id": "wipe", "en": "wipe your feet", "zh": "蹭掉鞋底的脏东西"},
+    {"id": "wipe", "en": "wipe it off", "zh": "把它擦掉"},
+    {"id": "sweep", "en": "sweep the floor", "zh": "扫地"},
+    {"id": "sweep", "en": "sweep the yard", "zh": "扫院子"},
+    {"id": "sweep", "en": "sweep up the crumbs", "zh": "把面包屑扫起来"},
+    {"id": "sweep", "en": "sweep away the leaves", "zh": "扫走落叶"}
+  ],
+  "reading": [
+    {
+      "id": "4a-u2-d1", "anchor": "dialogue-c0e17efc-b329-4d75-8013-f09726434cd9",
+      "lines": [
+        {"speaker": "合唱", "before": "", "word": "Wash", "after": " the dishes.", "zh": "洗盘子。"},
+        {"speaker": "合唱", "before": "", "word": "Wash", "after": " the clothes.", "zh": "洗衣服。"},
+        {"speaker": "合唱", "before": "", "word": "Sweep", "after": " the floor.", "zh": "扫地。"}
+      ],
+      "question": "哪两句让人想到水？为什么都用动词原形？",
+      "tip": "盘子、衣服都可以用水洗，所以前两句都用 Wash。最后一句换成 Sweep，想想手里的扫帚。这些短句直接告诉别人做什么，是祈使句。"
+    },
+    {
+      "id": "4a-u2-d2", "anchor": "dialogue-3c96ec73-c543-4631-9e89-3360b2837d2e",
+      "lines": [
+        {"speaker": "爸爸", "before": "Yes. But can you ", "word": "tidy", "after": " your room first?", "zh": "可以。但你能先整理好房间吗？"},
+        {"speaker": "Sam", "before": "Bobby, can you help me ", "word": "clean", "after": " the floor?", "zh": "Bobby，你能帮我擦地板吗？"}
+      ],
+      "question": "爸爸和 Sam 说的是同一个任务吗？",
+      "tip": "爸爸要 Sam 整理整个房间，Sam 请 Bobby 帮他清洁地板。课文把这里的 clean 译成“擦”，这个词本身没说用哪种工具。"
+    },
+    {
+      "id": "4a-u2-d3", "anchor": "dialogue-36753233-acfb-465b-8911-5bf9a4df62c5",
+      "lines": [
+        {"speaker": "奶奶", "before": "Wenwen, can you help ", "word": "clean", "after": " the room?", "zh": "文文，你能帮忙打扫房间吗？"},
+        {"speaker": "Wenwen", "before": "May I help you ", "word": "wash", "after": " the dishes, Mum?", "zh": "妈妈，我帮你洗碗好吗？"}
+      ],
+      "question": "两次说 help，哪一句还说出了帮谁？",
+      "tip": "help clean the room 直接说帮忙做什么。help you wash the dishes 多了一个 you，说明帮的是妈妈。两句中 help 后面的动作也可以带 to。"
+    }
+  ],
+  "extensions": [
+    {
+      "title": "clean 放在句首和句尾，词性一样吗？",
+      "text": "第一句用动词 clean 交代任务。第二句用 wipe 说动作，用形容词 clean 说擦完的结果。这个形容词叫宾语补足语，说明桌子变成了什么样。",
+      "examples": [
+        {"en": "Clean the table, please.", "zh": "请把桌子弄干净。"},
+        {"en": "Wipe the table clean.", "zh": "把桌子擦干净。"}
+      ]
+    },
+    {
+      "title": "把面包屑换成 them，放在哪儿？",
+      "text": "名词 the crumbs 可以放在 sweep up 后面，也能放在 sweep 和 up 之间。换成代词 them 时，就要把它放到两个词中间。试着用 tidy it up 说说整理房间。",
+      "examples": [
+        {"en": "I swept up the crumbs.", "zh": "我把面包屑扫起来了。"},
+        {"en": "I swept them up.", "zh": "我把它们扫起来了。"}
+      ]
+    }
+  ],
+  "links": [
+    {"route": "english-make", "anchor": "tasks-dishes", "label": "洗碗还可以用 do 吗"},
+    {"route": "english-prepositions", "anchor": "place", "label": "收好东西，说说放在哪儿"},
+    {"route": "english-bring", "label": "帮忙拿东西，带来还是带走"},
+    {"route": "english-timeline", "label": "正在做和已经做完"}
+  ],
+  "sources": [
+    {"label": "剑桥词典 · tidy 的动词和形容词用法", "url": "https://dictionary.cambridge.org/us/dictionary/english/tidy"},
+    {"label": "剑桥词典 · clean 的词性和搭配", "url": "https://dictionary.cambridge.org/dictionary/english/clean"},
+    {"label": "剑桥词典 · wash 的发音和用法", "url": "https://dictionary.cambridge.org/dictionary/english/wash"},
+    {"label": "剑桥词典 · wipe 的动作和结果", "url": "https://dictionary.cambridge.org/dictionary/english/wipe"},
+    {"label": "剑桥词典 · sweep 的词形和用法", "url": "https://dictionary.cambridge.org/us/dictionary/english/sweep"}
+  ]
+}

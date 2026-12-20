@@ -1,0 +1,25 @@
+<section class="sp-section" id="reading" aria-labelledby="reading-title">
+  <h2 id="reading-title">回到课文，爸爸让 Sam 做什么？</h2>
+  <p class="sp-intro">选自四上第二单元《在家帮忙》。听听三篇课文怎样说家务。wipe 是本课补充的词，原文里没有用到它。</p>
+  <div class="clean-reading">
+    {% for scene in reading %}
+    <article data-sp-unit>
+      <header>
+        <h3>《{{ scene.title }}》</h3>
+        <a class="sp-more" href="{{ scene.url }}">读原文 →</a>
+      </header>
+      {% for line in scene.lines %}
+      <div class="clean-excerpt sp-{{ line.family }}">
+        <b>{{ line.speaker }}</b>
+        {% include 'english_speaking/_sentence.html' with example=line %}
+      </div>
+      {% endfor %}
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+      <details class="sp-compare">
+        <summary>{{ scene.question }}</summary>
+        <p class="sp-tip">{{ scene.tip }}</p>
+      </details>
+    </article>
+    {% endfor %}
+  </div>
+</section>

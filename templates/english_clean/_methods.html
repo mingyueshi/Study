@@ -1,0 +1,49 @@
+<section class="sp-section" id="methods" aria-labelledby="methods-title">
+  <h2 id="methods-title">用了什么？做了什么？</h2>
+  <p class="sp-intro" data-method-intro hidden>{{ methods.intro }}</p>
+  <noscript><p class="sp-intro">对照每张照片旁的两组自编问答。哪一句告诉你用了什么？哪一句告诉你做了什么？</p></noscript>
+  <div class="sp-switch" data-method-scenes role="group" aria-label="选择家务" hidden>
+    {% for scene in methods.scenes %}
+    <button type="button" data-method-scene="{{ scene.id }}" aria-controls="methods-{{ scene.id }}">{{ scene.label }}<span hidden>✓</span></button>
+    {% endfor %}
+  </div>
+  {% for scene in methods.scenes %}
+  <article id="methods-{{ scene.id }}" data-method-panel="{{ scene.id }}" aria-label="{{ scene.label }}问答" data-sp-unit>
+    <figure>
+      {% include 'english_speaking/_photo.html' with photo=scene.photo %}
+      <figcaption>{{ scene.label }}实景 <a class="sp-credit" href="#credit-{{ scene.id }}">照片来源</a></figcaption>
+    </figure>
+    <div>
+      {% for row in scene.rows %}
+      <div data-method-row="{{ row.role }}">
+        <button type="button" class="method-question" id="ask-{{ scene.id }}-{{ row.role }}" data-sp-say="{{ row.question }}" aria-label="朗读 {{ row.question }} {{ row.ask }}">
+          <span lang="en">{{ row.question }}</span>
+          {% include 'english_speaking/_speaker.html' %}
+        </button>
+        <p class="method-ask">{{ row.ask }}</p>
+        <div data-method-try hidden>
+          <p id="stem-{{ scene.id }}-{{ row.role }}" lang="en">{{ scene.stem }} <span aria-hidden="true">…</span><span class="sp-vh" lang="zh">请选择句尾</span></p>
+          <div class="sp-switch" role="group" aria-labelledby="ask-{{ scene.id }}-{{ row.role }} stem-{{ scene.id }}-{{ row.role }}">
+            {% for choice in scene.rows %}
+            <button type="button" lang="en" data-method-pick="{{ choice.role }}" data-hint="{% if choice.role != row.role %}{{ row.hint }}{% endif %}">{{ choice.ending }}</button>
+            {% endfor %}
+          </div>
+          <p data-method-feedback role="status"></p>
+        </div>
+        <div data-method-answer class="sp-{{ scene.family }}">
+          {% include 'english_speaking/_sentence.html' with example=row %}
+        </div>
+      </div>
+      {% endfor %}
+      <p data-method-compare>{{ scene.compare }}</p>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+  </article>
+  {% endfor %}
+  <div class="sp-switch method-actions" data-method-actions hidden>
+    <span role="status">已接好 <b data-method-count>0</b> / {{ methods.total }} 句</span>
+    <button type="button" data-method-next>下一张 →</button>
+    <button type="button" data-method-reset>全部重来</button>
+  </div>
+  <p class="sp-takeaway" data-method-tip>{{ methods.tip }}</p>
+</section>

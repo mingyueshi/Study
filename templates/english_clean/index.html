@@ -1,0 +1,21 @@
+{% extends 'grammar/_verb_topic.html' %}
+{% load static %}
+{% block verb_title %}tidy、clean、wash、wipe、sweep，整理和清洁{% endblock %}
+{% block verb_hero %}
+  {% include 'grammar/_topic_hero.html' with title="tidy、clean、wash、wipe、sweep，整理和清洁" intro="爸爸请 Sam 整理房间，Sam 转身请 Bobby 清洁地板。两人说的是同一件事吗？先试试收拾一张书桌，再看看水、抹布和扫帚各能派上什么用场。" only %}
+{% endblock %}
+{% block activity_styles %}
+<link rel="stylesheet" href="{% static 'english_clean/clean.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'english_clean/methods.css' %}?v=1">
+{% endblock %}
+{% block activity_scripts %}
+<script src="{% static 'english_clean/desk.js' %}?v=1" defer></script>
+<script src="{% static 'english_clean/methods.js' %}?v=1" defer></script>
+{% endblock %}
+{% block observation %}{% include 'english_clean/_desk.html' %}{% endblock %}
+{% block cards_heading %}整理、打扫、洗、擦、扫{% endblock %}
+{% block activity %}{% include 'english_clean/_methods.html' %}{% endblock %}
+{% block textbook %}{% include 'english_clean/_reading.html' %}{% endblock %}
+{% block observation_link %}<a href="#desk">收拾书桌</a>{% endblock %}
+{% block activity_link %}<a href="#methods">说工具和方法</a>{% endblock %}
+{% block textbook_link %}<a href="#reading">课文里的家务</a>{% endblock %}

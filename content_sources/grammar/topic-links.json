@@ -26,6 +26,11 @@
       "sample": "look at · see · watch · read"
     },
     {
+      "route": "english-clean",
+      "focus": "整理和清洁",
+      "sample": "tidy a room · wipe a table · sweep the floor"
+    },
+    {
       "route": "english-grow",
       "focus": "种植与采收",
       "sample": "plant a seed · grow rice · pick apples"
@@ -133,7 +138,8 @@
         "english-learn",
         "english-make",
         "english-win",
-        "english-grow"
+        "english-grow",
+        "english-clean"
       ],
       "reference": "词性、主谓结构和四种句子用途"
     },

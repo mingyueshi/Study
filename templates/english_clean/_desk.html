@@ -1,0 +1,54 @@
+<section class="sp-section" id="desk" data-sp-unit aria-labelledby="desk-title">
+  <h2 id="desk-title">书桌整齐了，也干净了吗？</h2>
+  <p class="sp-intro">{{ desk.intro }}</p>
+  <div class="desk-tabs sp-switch" data-desk-tabs hidden role="group" aria-label="选择书桌任务">
+    {% for task in desk.tasks %}
+    <button type="button" data-desk-tab="{{ task.id }}">{{ forloop.counter }}. {{ task.label }}<span hidden>✓</span></button>
+    {% endfor %}
+  </div>
+  <div class="desk-layout">
+    <div>
+      {% include 'english_clean/_desktop.html' %}
+      <p class="desk-caption" data-desk-caption>{{ desk.states.0.alt }}</p>
+    </div>
+    <div>
+      <div data-desk-controls hidden>
+        {% for task in desk.tasks %}
+        <p class="sp-prompt" data-desk-task="{{ task.id }}" data-hint="{{ task.hint }}">{{ task.task }}</p>
+        {% endfor %}
+        <div class="sp-switch desk-options" role="group" aria-label="选择要做的动作">
+          {% for item in desk.actions %}
+          <button type="button" data-desk-action="{{ item.word }}" lang="en">{{ item.word }} the desk</button>
+          {% endfor %}
+        </div>
+      </div>
+      <div data-desk-history>
+        <h3>做了什么？</h3>
+        {% for item in desk.actions %}
+        <div class="sp-{{ item.word }}" data-desk-did="{{ item.word }}">
+          {% include 'english_speaking/_sentence.html' with example=item.example %}
+        </div>
+        {% endfor %}
+      </div>
+      <h3>书桌是什么样的？</h3>
+      {% for state in desk.states %}
+      <div data-desk-state="{{ state.id }}" data-alt="{{ state.alt }}">
+        <button type="button" class="sp-sentence" data-sp-say="{{ state.en }}" aria-label="朗读 {{ state.en }} {{ state.zh }}">
+          <span lang="en">{{ state.en }}</span>
+          <span class="sp-zh">{{ state.zh }}</span>
+          {% include 'english_speaking/_speaker.html' %}
+        </button>
+        <p>{{ state.tip }}</p>
+      </div>
+      {% endfor %}
+      <p data-desk-feedback role="status"></p>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+      <div class="sp-switch desk-actions" data-desk-actions hidden>
+        <button type="button" data-desk-next>下个任务 →</button>
+        <button type="button" data-desk-reset>还原书桌</button>
+        <button type="button" data-desk-restart hidden>全部重来</button>
+      </div>
+    </div>
+  </div>
+  <p class="sp-takeaway" data-desk-tip>{{ desk.tip }}</p>
+</section>

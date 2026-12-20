@@ -23,6 +23,7 @@
 | go 出门指南 | [搭配、实景、拼句与练习](#go-出门指南) | Django 直接校验四个文件。保留 `demo` 与 `route` 深链接，练习和订正只保留在当前页面。 |
 | in、on、at 时空指南 | [课程、实景、演示与练习](#英文时空指南) | Django 直接读取四个文件。保留原有章节和对照锚点，练习只保留本轮状态。 |
 | look、see、watch 都是「看」 | [课程、照片、活动与练习](#英语动词辨析) | Django 直接读取并校验。三个找动物场景、四道目光、小种子活动、六张动词卡、六组对照、十八条搭配、二十四道题和三组用法提醒 |
+| tidy、clean、wash、wipe、sweep，整理和清洁 | [课程、照片、句型与练习](#英语整理和清洁) | Django 直接读取。书桌实验、工具与动作、六组对照和三十题 |
 | plant、grow、pick、harvest，从种下到收获 | [课程、照片、句型与练习](#英语从种下到收获) | Django 直接读取。分两轮摘番茄、看图换主语、六组对照和二十四题 |
 | win、beat、lose、tie，谁赢了谁？ | [课程、照片、战报与练习](#英语比赛胜负) | Django 直接读取。调比分说赛况、听六场战报选比分、六组对照和二十四题 |
 | do、make、build、create，都是「做」吗？ | [课程、照片、搭配与练习](#英语做和创造) | Django 直接读取。设计班级花园、六张实景选搭配、六组对照和二十四题 |
@@ -210,13 +211,22 @@
 
 ## 英语专题速查与拓展
 
-介词、go、看、说、拿、从种下到收获、比赛胜负、做和创造、学与教、寻找、五感、穿戴、借还和否定十四个专题的开篇速查表和拓展例句由 [word_overview.py](../grammar/word_overview.py) 校验，Django 直接渲染。保留目录的 `#overview` 和 `#extensions`。模板沿用各页的朗读事件和错误提示，点读只发送英文。
+介词、go、看、说、拿、整理和清洁、从种下到收获、比赛胜负、做和创造、学与教、寻找、五感、穿戴、借还和否定十五个专题的开篇速查表和拓展例句由 [word_overview.py](../grammar/word_overview.py) 校验，Django 直接渲染。保留目录的 `#overview` 和 `#extensions`。模板沿用各页的朗读事件和错误提示，点读只发送英文。
 
 - 速查表含美式音标 `ipa`（不带斜线）、本课释义、词性、用法和双语例子。`english-prepositions.json` 的 `overview` 用 `spot` 和 `level` 分别取观察句与时间层级的搭配。`english-go.json` 按五种词形排列，每个 `example` 含对应的词形。
-- 看与否定在词卡的 `overview.pair` 引用对照组。看的释义沿用词卡标签，短语取自对照组，read 的过去式另标 `past_ipa`，用带时间线索的 `past_say` 整句点读并显示 `past_zh`。否定直接读完整对照句，缩写全称取自 `FULL`。说、拿、从种下到收获、比赛胜负、做和创造、学与教、寻找、五感、穿戴、借还的过去式来自词形表，搭配取自该词的首条 `phrases`。
+- 看与否定在词卡的 `overview.pair` 引用对照组。看的释义沿用词卡标签，短语取自对照组，read 的过去式另标 `past_ipa`，用带时间线索的 `past_say` 整句点读并显示 `past_zh`。否定直接读完整对照句，缩写全称取自 `FULL`。说、拿、整理和清洁、从种下到收获、比赛胜负、做和创造、学与教、寻找、五感、穿戴、借还的过去式来自词形表，搭配取自该词的首条 `phrases`。
 - 每份主课的 `extensions` 目前有两组拓展。每组一个问题 `title`、两条不同的 `examples`（`en` 与 `zh`）和一段解释 `text`。可按主题需要引入词义变化、句法和语义范围，和原课文、题库分开维护。补充参考资料时更新同一文件的 `sources`。
 
-说、拿、从种下到收获、比赛胜负、做和创造、学与教、寻找、五感、穿戴、借还共用 `grammar/verb_topic.py` 的例句、照片、搭配和词形校验，`grammar/verb_quiz.py` 按动词数校验三类练习的题量，每个动词共六题。修改这些文件、`templates/grammar/_verb_topic.html` 或 `english_speaking` 下的共用组件和脚本后，按[回归检查](../docs/local-development.md#回归检查)验证这十个专题。
+说、拿、整理和清洁、从种下到收获、比赛胜负、做和创造、学与教、寻找、五感、穿戴、借还共用 `grammar/verb_topic.py` 的例句、照片、搭配和词形校验，`grammar/verb_quiz.py` 按动词数校验三类练习的题量，每个动词共六题。修改这些文件、`templates/grammar/_verb_topic.html` 或 `english_speaking` 下的共用组件和脚本后，按[回归检查](../docs/local-development.md#回归检查)验证这十一个专题。
+
+## 英语整理和清洁
+
+`/english-clean/` 直接读取以下四份文件。速查和课外拓展见[共用约定](#英语专题速查与拓展)。
+
+- [主课](english-clean.json)由 `grammar/cleaning.py` 校验。`#desk` 把物品摆放和桌面污迹分开处理，两个动作可组合出四种状态。`#reading` 对照[教材](english-data.js)四上第二单元三篇课文的说话人、原句和译文。wipe 属于课外拓展。
+- [照片清单](english-clean-photos.json)关联[十五张实景](../static/english_clean/photos/)，保留替代文字、图注、作者、原始页、许可和 `#credit-<ID>`。练习中的人物、时间及故事为自编情境。
+- [工具与动作](english-clean-methods.json)由 `grammar/clean_methods.py` 校验。`#methods` 用洗手、擦桌和扫地三组实景，每组共用一个句首。问工具或材料可接 with 和名词，问做法可接 by 和动名词。两个句尾都能成句，按提问选择。
+- [练习](english-clean-quiz.json)由 `grammar/clean_quiz.py` 和 `verb_quiz.py` 校验。十五道填空、八道实景改错和七道听辨，每词六题。填空和改错覆盖二十种词形。clean 和 wash、wipe、sweep 有时都能描述同一动作，单选题将总称与具体做法的同类词形分开。回看覆盖五张词卡和六组对照。
 
 ## 英语从种下到收获
 

@@ -1,0 +1,54 @@
+{
+  "intro": "同一个句首，两种接法都说得通。点读自编问句，听听对方想知道你用了什么，还是做了什么，再选最贴切的句尾。",
+  "tip": "说用什么，with 后面可以接名词或名词短语。说通过什么动作做到，by 后面可以接动名词，也就是这里的 washing、wiping、sweeping。还有个常用说法 by hand，意思是“手工”。",
+  "scenes": [
+    {
+      "id": "hands", "label": "洗手", "stem": "I got the mud off my hands",
+      "rows": [
+        {
+          "role": "tool", "question": "What did you use to get the mud off?", "ask": "你用什么去掉了泥巴？",
+          "ending": "with soap and water", "zh": "我用肥皂和水去掉了手上的泥巴。",
+          "hint": "washing them 说的是洗手这个动作。对方问的是你用了哪些东西。"
+        },
+        {
+          "role": "action", "question": "What did you do to get the mud off?", "ask": "你做了什么，才把泥巴弄掉？",
+          "ending": "by washing them", "zh": "我把手洗了洗，手上的泥巴就掉了。",
+          "hint": "肥皂和水是用到的东西。对方想听你做了什么，找找表示动作的词。"
+        }
+      ],
+      "compare": "soap 和 water 是两样东西。washing 是 wash 的 -ing 形式，后面的 them 指前面提到的双手。"
+    },
+    {
+      "id": "table", "label": "擦桌子", "stem": "Mia removed the crumbs",
+      "rows": [
+        {
+          "role": "action", "question": "What did Mia do to remove the crumbs?", "ask": "Mia 做了什么动作来清掉面包屑？",
+          "ending": "by wiping the table", "zh": "Mia 擦了擦桌子，把面包屑清掉了。",
+          "hint": "a cloth 说出了用的东西。听听 did Mia do，问题问的是 Mia 做了什么。"
+        },
+        {
+          "role": "tool", "question": "What did Mia use to remove the crumbs?", "ask": "Mia 用什么清掉了面包屑？",
+          "ending": "with a cloth", "zh": "Mia 用一块布清掉了面包屑。",
+          "hint": "wiping the table 表示擦桌子。能再说清楚 Mia 手里拿的是什么吗？"
+        }
+      ],
+      "compare": "a cloth 是一块布。说擦桌子这个动作，wipe 要去掉词尾不发音的 e，再加 -ing，写成 wiping。"
+    },
+    {
+      "id": "floor", "label": "扫地", "stem": "We cleared away the scraps of paper",
+      "rows": [
+        {
+          "role": "tool", "question": "Which tool did you use?", "ask": "你们用了哪种工具？",
+          "ending": "with a broom", "zh": "我们用扫帚清掉了纸屑。",
+          "hint": "sweeping the floor 说的是扫地。听听 tool 这个词，对方想知道工具的名字。"
+        },
+        {
+          "role": "action", "question": "What did you do with the broom?", "ask": "你们用扫帚做了什么？",
+          "ending": "by sweeping the floor", "zh": "我们扫了扫地，把纸屑清掉了。",
+          "hint": "对方已经知道你们用了扫帚。接下来该说你们拿它做了什么。"
+        }
+      ],
+      "compare": "问句里已经有 with the broom，还可以用 by sweeping the floor 补充做法。sweep 的过去式是 swept，接在这里的 by 后面却要用 sweeping。"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "room": {
+    "file": "room.jpg",
+    "alt": "卧室里，床上的被子叠好了，椅子也推回了书桌前。",
+    "caption": "先看床上和桌上的摆放。哪些细节让你觉得房间收拾得很整齐？",
+    "author": "Bentrotter1",
+    "url": "https://commons.wikimedia.org/wiki/File:Dorm-style_room.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "desk": {
+    "file": "desk.jpg",
+    "alt": "电脑旁堆着文件和黄色的便笺本，桌面上还放着耳机和瓶子。",
+    "caption": "要腾出一块写字的地方，你会先把哪些东西收好？",
+    "author": "Sugar Pond",
+    "url": "https://commons.wikimedia.org/wiki/File:Messy_desk.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "shelf": {
+    "file": "shelf.jpg",
+    "alt": "图书馆的书架上，红色和蓝色书脊排成行，中间立着白色书挡。",
+    "caption": "把散放的书排回书架，描述这个动作时该用哪个词？",
+    "author": "ParentingPatch",
+    "url": "https://commons.wikimedia.org/wiki/File:Rows_and_Rows_of_Libary_Books_in_P_Section.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "laundry": {
+    "file": "laundry.jpg",
+    "alt": "一名女子在户外弯下腰，双手在大盆里搓洗衣物。",
+    "caption": "看看她手里的衣物和面前的大盆。她正在做哪项家务？",
+    "author": "Sheihu Salawatia",
+    "url": "https://commons.wikimedia.org/wiki/File:Hand_Washing_Laundry_-_Northern_Ghana.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "dishes": {
+    "file": "dishes.jpg",
+    "alt": "一位女士在厨房的水槽边，拿着餐具在水龙头下冲洗。",
+    "caption": "想把餐具弄干净，她用了什么办法？说到用水洗，你会选哪个动词？",
+    "author": "Shixart1985",
+    "url": "https://commons.wikimedia.org/wiki/File:Woman_washing_dishes_in_kitchen.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "hands": {
+    "file": "hands.jpg",
+    "alt": "水龙头里流着水，一双手正搓着白色的肥皂泡。",
+    "caption": "用水和肥皂洗手，洗好后再拿毛巾擦手。两个动作分别怎么说？",
+    "author": "Beat Ruest",
+    "url": "https://commons.wikimedia.org/wiki/File:Washing_hands_with_soap_(3).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "car": {
+    "file": "car.jpg",
+    "alt": "洗车场里，一辆深色轿车的车门开着，有人俯身在前轮旁清洗。",
+    "caption": "洗车和洗衣服用的工具不同，哪个英语动词都能用？",
+    "author": "Ildar Sagdejev (Specious)",
+    "url": "https://commons.wikimedia.org/wiki/File:2003-09-19_Car_wash.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "window": {
+    "file": "window.jpg",
+    "alt": "一位戴黄手套的女士把绿色的布按在窗玻璃上擦拭。",
+    "caption": "注意布和玻璃接触的地方。怎样用英语说出手上的动作？",
+    "author": "Shixart1985",
+    "url": "https://commons.wikimedia.org/wiki/File:Middle-aged_woman_cleaning_a_window_with_a_cloth_and_spray_cleaner.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "table": {
+    "file": "table.jpg",
+    "alt": "一位女士用蓝色的布擦木桌，桌子另一侧放着托盘和杯子。",
+    "caption": "桌子要弄干净，她具体是怎么做的？试试把手里的工具也说出来。",
+    "author": "DiegoKR",
+    "url": "https://commons.wikimedia.org/wiki/File:Cleaning_the_table.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "floor": {
+    "file": "floor.jpg",
+    "alt": "一名男子在厨房拿着簸箕和红柄扫帚，扫帚头旁有碎纸。",
+    "caption": "清洁地板有很多办法。看他手里的工具，哪个词能说清他正在怎么做？",
+    "author": "MaximePoulin666",
+    "url": "https://commons.wikimedia.org/wiki/File:Jerry_Tremblay_broom.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "leaves": {
+    "file": "leaves.jpg",
+    "alt": "黄褐色的落叶铺在草地上，叶片的缝隙里露出青草。",
+    "caption": "如果小路上也铺满了落叶，怎样请人帮忙把叶子扫走？",
+    "author": "Benjamin D. Esham (bdesham)",
+    "url": "https://commons.wikimedia.org/wiki/File:Fallen_autumn_leaves.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "toys": {
+    "file": "toys.jpg",
+    "alt": "孩子身旁的地毯上散放着彩色积木和带轮子的玩具。",
+    "caption": "游戏结束后，把积木和玩具车放回箱子，可以怎么说？",
+    "author": "Shixart1985",
+    "url": "https://commons.wikimedia.org/wiki/File:Playing_with_colorful_building_blocks_and_toys_on_the_floor_in_a_cozy_indoor_setting.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "shoes": {
+    "file": "shoes.jpg",
+    "alt": "一双灰白色跑鞋放在阳光下，松开的鞋带垂在鞋面旁。",
+    "caption": "把鞋摆好和把鞋上的泥擦掉，分别要做些什么？",
+    "author": "cogdogblog",
+    "url": "https://commons.wikimedia.org/wiki/File:2009-365-2_Neglected_No_More_(3161973988).jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "cloth": {
+    "file": "cloth.jpg",
+    "alt": "一只手把粉色抹布按在厨房台面上，旁边有一把洗碗刷。",
+    "caption": "抹布贴着台面来回移动。哪个动词可以说出这个动作？",
+    "author": "M.Minderhoud",
+    "url": "https://commons.wikimedia.org/wiki/File:Vaatdoek.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "broom": {
+    "file": "broom.jpg",
+    "alt": "蓝色短柄小扫帚斜放在同色簸箕里，黑色刷毛朝下。",
+    "caption": "地上掉了几粒面包屑。你会怎样用这两件工具把它们收起来？",
+    "author": "Santeri Viinamäki",
+    "url": "https://commons.wikimedia.org/wiki/File:Blue_broom_and_dustpan.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "title": "同样是做家务，英文怎么说？",
+  "intro": "先找出要做的事，再看谁来做、什么时候做。改错题只换画线的词。听辨题可以重听或读原文。照片提供场景，人物和故事是自编的。",
+  "fill": [
+    {
+      "id": "books", "target": "pair-room",
+      "en": "Could you ___ your room before Joe gets here?", "answer": "tidy",
+      "clue": "Joe 快来了。爸爸指着散在地上的书和玩具，希望你把它们放回原处。",
+      "hints": {
+        "wipe": "wipe 让人想到在表面擦拭。爸爸希望你改变书和玩具的位置。",
+        "tidied": "你选对了动作。Could you 用来客气地提请求，后面的动词用什么形式？"
+      },
+      "why": "tidy your room 指把房间里的物品归位、放整齐。Could you 后面用动词原形。"
+    },
+    {
+      "id": "berries",
+      "en": "Let's ___ these strawberries under the tap.", "answer": "wash",
+      "clue": "做水果沙拉前，草莓上还沾着泥。你打开了水龙头。",
+      "hints": {
+        "tidy": "把草莓摆整齐，泥还留在上面。想想这里要用水做什么。",
+        "washed": "动作选对了。Let's 是在提议一起做一件事，后面要接动词原形。"
+      },
+      "why": "under the tap 表示在水龙头下。让水冲掉草莓上的泥，可以说 wash the strawberries。"
+    },
+    {
+      "id": "glasses",
+      "en": "Maya ___ her glasses every morning.", "answer": "cleans",
+      "clue": "Maya 每天早上都要把眼镜上的指印弄掉。她的朋友只知道这件事，没见过她用什么工具。",
+      "hints": {
+        "tidies": "把眼镜放好以后，镜片上的指印还在吗？",
+        "clean": "every morning 说明这是习惯。主语是 Maya 一个人，动词末尾要做什么变化？"
+      },
+      "why": "要除掉指印，用 clean 就能说明目的。介绍 Maya 的日常习惯，用第三人称单数 cleans。"
+    },
+    {
+      "id": "crumbs", "target": "pair-floor",
+      "en": "Can you ___ the floor with this broom?", "answer": "sweep",
+      "clue": "饼干屑掉了一地。你递给同伴一把扫帚，请他帮忙。",
+      "hints": {
+        "wash": "句子点明用的是 broom。哪个动作能把干碎屑聚到一起？",
+        "swept": "这个词能说昨天做了什么。这里是 Can you 开头的请求，想想该用哪种词形。"
+      },
+      "why": "sweep the floor 是扫地。with this broom 交代用哪把扫帚。can 后的动词用原形。"
+    },
+    {
+      "id": "juice", "target": "pair-table",
+      "en": "I ___ the juice off the table with a cloth yesterday.", "answer": "wiped",
+      "clue": "昨天果汁洒了。你拿着一块布在桌面上来回抹了几下，桌子就干了。",
+      "hints": {
+        "tidied": "果汁是洒出来的液体。能像摆书那样把它整理好吗？",
+        "wipe": "动作对了，看看句尾的 yesterday。事情发生在什么时候？"
+      },
+      "why": "wipe the juice off the table 指把果汁从桌面上擦掉。wipe 以 e 结尾，过去式只加 d。"
+    },
+    {
+      "id": "drawer",
+      "en": "Ben ___ his sock drawer every Sunday.", "answer": "tidies",
+      "clue": "每周日，Ben 把抽屉里散乱的袜子配好对，再按颜色排成几行。",
+      "hints": {
+        "washes": "Ben 在给袜子配对，抽屉没有沾水。这个动作能让物品排整齐吗？",
+        "tidy": "想想换成 He 作主语时，该怎么改 tidy 结尾的 y。"
+      },
+      "why": "Ben 一个人每周都做这件事。tidy 的 y 前面是辅音字母 d，第三人称单数把 y 变成 i，再加 es，写成 tidies。"
+    },
+    {
+      "id": "steps",
+      "en": "Our neighbor ___ the front steps every morning.", "answer": "sweeps",
+      "clue": "每天早上，隔壁邻居都拿着长柄扫帚，把门前台阶上的灰尘和树叶拢到一起。",
+      "hints": {
+        "washes": "这里说的是用扫帚归拢灰尘。哪一个词能让人想到这个动作？",
+        "sweep": "留心 neighbor 的末尾。说的是一位邻居还是好几位？"
+      },
+      "why": "Our neighbor 指一位邻居。介绍他每天做的事，sweep 要加 s。the front steps 指门前的台阶。"
+    },
+    {
+      "id": "plates", "target": "pair-dishes",
+      "en": "Dad ___ the dishes by hand after dinner every day.", "answer": "washes",
+      "clue": "家里有洗碗机，爸爸还是习惯每晚挽起袖子，用水和海绵把碗碟上的油去掉。",
+      "hints": {
+        "tidies": "把碗碟叠放整齐之后，油还在。海绵和水派什么用场？",
+        "wash": "Dad 是一个人，讲的是每天的习惯。想想 sh 结尾的动词怎样变第三人称单数。"
+      },
+      "why": "by hand 表示用手。wash 以 sh 结尾，第三人称单数加 es，写成 washes。"
+    },
+    {
+      "id": "boots",
+      "en": "I was ___ my boots when the phone rang.", "answer": "cleaning",
+      "clue": "靴子上全是泥。你正拿着刷子去除泥块，电话响了。",
+      "hints": {
+        "tidying": "把两只靴子摆齐能让靴子上的泥块脱落吗？",
+        "cleaned": "主语 I 是动手干活的人。说电话响时自己正在做什么，用 was 加哪种词形？"
+      },
+      "why": "clean my boots 表示把靴子弄干净。was cleaning 说明电话响起时，这个动作正在进行。"
+    },
+    {
+      "id": "mat",
+      "en": "Please ___ your feet on the mat.", "answer": "wipe",
+      "clue": "门外下过雨，主人请你进屋前先在门垫上蹭一蹭鞋底。",
+      "hints": {
+        "wash": "洗脚会用水。再想想鞋底在垫子上来回蹭是什么动作。",
+        "wiped": "主人正在提出请求。用 Please 开头请人做一件事，接什么形式的动词？"
+      },
+      "why": "wipe your feet 是进门时常听到的说法，穿着鞋时也可以这样说。on the mat 指在门垫上蹭。"
+    },
+    {
+      "id": "wind", "target": "pair-away",
+      "en": "A strong wind ___ the leaves away last night.", "answer": "swept",
+      "clue": "昨夜风很大，院子里的落叶一下子都被卷走了。",
+      "hints": {
+        "tidied": "风把树叶带离了院子。哪个动作能和 away 连起来表示卷走？",
+        "sweeps": "主语虽然是单数，last night 却把时间放在了昨天夜里。要用哪个过去式？"
+      },
+      "why": "主语换成风，sweep away 可以表示刮走、卷走。sweep 的过去式是不规则变化的 swept。"
+    },
+    {
+      "id": "party", "target": "pair-room",
+      "en": "It took us an hour to ___ the whole kitchen.", "answer": "clean",
+      "clue": "派对后，大家花了一小时去除厨房里各处的油污和食物残渣。现在要用一个词概括这项工作。",
+      "hints": {
+        "tidy": "把锅碗归位是整理。这里的重点是处理油污和残渣。",
+        "cleaned": "took 已经交代了过去的时间。后面的 to 接动词原形。"
+      },
+      "why": "clean the whole kitchen 可以包括好几种清洁动作。It took us an hour to ... 表示我们花了一小时做某事。"
+    },
+    {
+      "id": "sweat",
+      "en": "After each race, Jo ___ the sweat from her face.", "answer": "wipes",
+      "clue": "每次跑完比赛，Jo 都拿起毛巾，把脸上的汗吸掉。",
+      "hints": {
+        "tidies": "脸上留着汗水，毛巾能派什么用场？",
+        "wipe": "每场比赛后都这样做。把 Jo 换成 she 读一遍，动词末尾还缺什么？"
+      },
+      "why": "wipe the sweat from her face 是从脸上擦去汗水。说 Jo 的习惯，wipe 直接加 s。"
+    },
+    {
+      "id": "desks",
+      "en": "The twins ___ their desks before lunch yesterday.", "answer": "tidied",
+      "clue": "昨天午饭前，双胞胎把桌上的书码成一摞，笔放进了笔筒。",
+      "hints": {
+        "washed": "书和笔的位置变了。这里提到了用水冲洗吗？",
+        "tidy": "主语是两个人，也要看时间。yesterday 提醒你换成过去式。"
+      },
+      "why": "把桌上的物品放整齐可以说 tidy their desks。tidy 的过去式把 y 变成 i 再加 ed，写成 tidied。"
+    },
+    {
+      "id": "paint",
+      "en": "We ___ the paint out of our shirts yesterday.", "answer": "washed",
+      "clue": "昨天画画时，水彩溅到了衬衫上。我们用水和肥皂把这些颜色都去掉了。",
+      "hints": {
+        "swept": "颜料已经渗进布料里，扫帚能带走吗？",
+        "wash": "句尾有 yesterday，回想 wash 的过去式。"
+      },
+      "why": "wash the paint out of our shirts 表示把衬衫上的颜料洗掉。washed 末尾的 ed 在这里读 /t/。"
+    }
+  ],
+  "fix": [
+    {
+      "id": "shelf", "photo": "shelf",
+      "en": "We are ___ the bookshelf now.", "wrong": "tidy", "answer": "tidying",
+      "clue": "图书角刚收回一批书。我们正把它们分类放回书架，书脊都朝外。",
+      "hints": {
+        "tidy": "We are tidy 可以说我们很爱整洁。要接 the bookshelf 说明正在做的动作，动词还要变一变。",
+        "washing": "分类放书只改变摆放方式。哪一个动词能说明这个动作？"
+      },
+      "why": "are tidying 表示正在整理。tidy 加 ing 时保留 y，写成 tidying。"
+    },
+    {
+      "id": "car", "photo": "car",
+      "en": "They are ___ the car outside.", "wrong": "wash", "answer": "washing",
+      "clue": "窗外有人用水和泡沫去除车身上的泥点。说说他们正在做什么。",
+      "hints": {
+        "wash": "are 已经有了，再找一个能表示动作正在进行的词形。",
+        "tidying": "如果收好车里的杂物，可以用这个词。这里用水去掉的是车身上的泥。"
+      },
+      "why": "They are washing the car 说他们正在洗车。outside 交代他们在室外。"
+    },
+    {
+      "id": "window", "photo": "window",
+      "en": "Lee is ___ the window with a cloth.", "wrong": "wipes", "answer": "wiping",
+      "clue": "玻璃上有水珠。Lee 正拿着布沿着玻璃从上往下抹。",
+      "hints": {
+        "wipes": "Lee wipes 可以描述习惯。现在句子里已经有 is，要怎么表示动作正在进行？",
+        "sweeping": "在玻璃上来回移动的是一块布，哪一个词更贴合这种动作？"
+      },
+      "why": "is wiping 表示正在擦。wipe 变成 wiping 时，先去掉末尾不发音的 e，再加 ing。"
+    },
+    {
+      "id": "floor", "photo": "floor", "target": "pair-floor",
+      "en": "Someone is ___ the floor.", "wrong": "sweeps", "answer": "sweeping",
+      "clue": "门口传来沙沙声。一把扫帚正在把地上的碎屑聚到一处。",
+      "hints": {
+        "sweeps": "Someone 作主语，说日常习惯时可以用 sweeps。这里有 is，动作正在进行。",
+        "washing": "声音来自扫帚，地面上是干碎屑。哪种动作更符合这里的情形？"
+      },
+      "why": "Someone is sweeping the floor. 有人正在扫地。sweep 直接加 ing，两个 e 都要保留。"
+    },
+    {
+      "id": "shoes", "photo": "shoes",
+      "en": "I have already ___ my shoes.", "wrong": "clean", "answer": "cleaned",
+      "clue": "你刚把球鞋上的泥刷掉。朋友来借刷子，你告诉他鞋子已经弄干净了。",
+      "hints": {
+        "clean": "动作对了。have already 后面要用过去分词，想想它和过去式的拼写。",
+        "tidied": "这里的变化是泥被去掉了。把鞋子放整齐能说明这一点吗？"
+      },
+      "why": "have already cleaned 表示到现在已经清洁过了。这里的 cleaned 是过去分词，和过去式拼写相同。"
+    },
+    {
+      "id": "toys", "photo": "toys", "target": "pair-room",
+      "en": "Have you ___ up your toys yet?", "wrong": "tidy", "answer": "tidied",
+      "clue": "该吃饭了。妈妈想知道地毯上的玩具是不是已经放回玩具箱。",
+      "hints": {
+        "tidy": "Have you ... yet? 问到现在为止做完了没有，空里需要过去分词。",
+        "washed": "玩具要从地毯上回到箱子里。哪个动词和 up 连起来表示收拾好？"
+      },
+      "why": "tidy up your toys 是收拾好玩具。把 toys 换成代词 them，可以说 Have you tidied them up yet?"
+    },
+    {
+      "id": "laundry", "photo": "laundry",
+      "en": "These clothes were ___ in cold water.", "wrong": "washing", "answer": "washed",
+      "clue": "昨天有人用冷水处理了这批衣物。现在从衣服说起，说明当时是怎样处理的。",
+      "hints": {
+        "washing": "想一想，衣服是自己动手洗东西，还是由人来洗？这里要表达后者。",
+        "wiped": "如果只用布抹一下表面，可以用这个词。这里整批衣服都放进了冷水里。"
+      },
+      "why": "衣服是被洗的。复数主语 These clothes 后面用 were washed，这是一般过去时的被动语态。"
+    },
+    {
+      "id": "table", "photo": "table", "target": "pair-table",
+      "en": "Mia ___ the table dry after dinner last night.", "wrong": "wipes", "answer": "wiped",
+      "clue": "昨晚饭后，Mia 拿一块布把桌上的水珠都吸干了。",
+      "hints": {
+        "wipes": "Mia 是一个人，讲习惯时能用 wipes。这里具体说的是昨晚那一次。",
+        "swept": "扫帚可以归拢碎屑。这里要用布把桌面弄干，应该怎么说？"
+      },
+      "why": "wiped 说做了什么，dry 说做完后桌面变得怎样。wipe the table dry 就是把桌子擦干。"
+    }
+  ],
+  "listen": [
+    {
+      "id": "room", "photo": "room", "target": "pair-room",
+      "sentence": "We tidied our room before the game, but we left the closet for later.",
+      "clue": "比赛前做了什么？哪件事留到以后再做？",
+      "answer": "先整理了房间，衣柜留到以后再整理。",
+      "hints": {
+        "先整理了衣柜，房间留到以后再整理。": "留心 tidied 后面紧跟的是房间还是衣柜。",
+        "比赛后才开始整理房间和衣柜。": "再听 before the game，这是在比赛前还是比赛后？"
+      },
+      "why": "tidied our room 表示整理了房间。left the closet for later 说明衣柜还没整理。"
+    },
+    {
+      "id": "hands", "photo": "hands", "target": "pair-hands",
+      "sentence": "I washed my hands before making sandwiches.",
+      "clue": "说话人先做了什么，接着做了什么？",
+      "answer": "先洗手，再做三明治。",
+      "hints": {
+        "先做三明治，再洗手。": "再听 before。哪件事发生在做三明治之前？",
+        "先用毛巾擦手，再做三明治。": "顺序听对了。听清 my hands 前面的动词，句子里说到了毛巾吗？"
+      },
+      "why": "washed my hands 说的是洗手。before making sandwiches 把洗手放在做三明治之前。"
+    },
+    {
+      "id": "leaves", "photo": "leaves", "target": "pair-away",
+      "sentence": "We swept the leaves into two big piles and one small pile.",
+      "clue": "落叶最后分成了几堆？大堆多还是小堆多？",
+      "answer": "一共三堆，大堆比小堆多。",
+      "hints": {
+        "一共三堆，小堆比大堆多。": "总数对了。two 和 one 分别修饰 big piles 还是 small pile？",
+        "一共两堆，一大一小。": "再听 two big piles 后面还加了几堆。"
+      },
+      "why": "into 在这里引出动作的结果。落叶被扫成两大堆和一小堆，一共三堆。"
+    },
+    {
+      "id": "desk", "photo": "desk", "target": "pair-room",
+      "sentence": "I cleaned my desk, but my things are still all over it.",
+      "clue": "书桌上发生了什么变化？还有什么没变？",
+      "answer": "清洁了书桌，东西还散得到处都是。",
+      "hints": {
+        "清洁了书桌，东西也都放好了。": "再听 still all over it。物品是归位了，还是到处散放着？",
+        "把东西摆整齐了，书桌还没清洁。": "再听 but 前面的动词。哪件事已经做过？"
+      },
+      "why": "cleaned my desk 表示清洁了书桌。all over it 里的 it 指书桌，东西仍散放在桌上各处。"
+    },
+    {
+      "id": "cloth", "photo": "cloth", "target": "pair-table",
+      "sentence": "I used a damp cloth to wipe the counter.",
+      "clue": "用的是什么？擦的是哪里？",
+      "answer": "用湿布擦台面。",
+      "hints": {
+        "用刷子刷台面。": "台面听对了。再听 used 后面的词，是 cloth 还是 brush？",
+        "用湿布擦窗户。": "布听对了。再听 wipe 后面的名词，是 counter 还是 window？"
+      },
+      "why": "a damp cloth 是一块微湿的布，wipe the counter 是擦台面。use ... to ... 表示用某样东西做某件事。"
+    },
+    {
+      "id": "broom", "photo": "broom", "target": "pair-floor",
+      "sentence": "We took turns sweeping up the crumbs with one little broom.",
+      "clue": "他们怎样分工？一共用了几把扫帚？",
+      "answer": "轮流扫碎屑，共用一把小扫帚。",
+      "hints": {
+        "同时扫碎屑，每人一把小扫帚。": "再听 took turns。想想有几个人能同时使用同一把扫帚。",
+        "轮流扫碎屑，共用了两把小扫帚。": "分工听对了。留心 little broom 前面的数字。"
+      },
+      "why": "took turns sweeping up 表示轮流把碎屑扫起来，with one little broom 说明共用一把小扫帚。"
+    },
+    {
+      "id": "dishes", "photo": "dishes", "target": "pair-dishes",
+      "sentence": "It took us a quarter of an hour to clean the dishes.",
+      "clue": "他们做了什么？一共用了多长时间？",
+      "answer": "清洁碗碟用了十五分钟。",
+      "hints": {
+        "清洁碗碟用了四十五分钟。": "一小时有六十分钟。a quarter 是四分之一，把六十平均分成四份试试。",
+        "把碗碟放回橱柜用了十五分钟。": "时间算对了。再听 the dishes 前的词，是把它们弄干净，还是把它们放回去？"
+      },
+      "why": "clean the dishes 表示把碗碟弄干净，具体用什么方法还不知道。a quarter of an hour 是一刻钟，也就是十五分钟。"
+    }
+  ]
+}
