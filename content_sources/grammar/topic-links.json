@@ -26,6 +26,11 @@
       "sample": "look at · see · watch · read"
     },
     {
+      "route": "english-make",
+      "focus": "做事、制作和创造",
+      "sample": "do chores · make a plan · build a fence"
+    },
+    {
       "route": "english-learn",
       "focus": "学习、教授和练习",
       "sample": "learn to swim · teach me · practice swimming"
@@ -115,7 +120,8 @@
         "english-wear",
         "english-senses",
         "english-find",
-        "english-learn"
+        "english-learn",
+        "english-make"
       ],
       "reference": "词性、主谓结构和四种句子用途"
     },

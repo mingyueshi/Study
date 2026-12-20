@@ -1,0 +1,203 @@
+{
+  "cards": [
+    {
+      "id": "do", "photo": "homework", "label": "在做哪件事？",
+      "overview": {"ipa": "duː", "meaning": "做，完成", "usage": "说任务或活动，常和作业、家务搭配"},
+      "rule": "说自己在忙什么，常用 do 加一项任务。do my homework 是做作业，do the dishes 是洗碗。",
+      "note": "第三人称单数 does 读 /dʌz/。过去式是 did，过去分词是 done。I did my homework. 说我做了作业。I've done my homework. 可以告诉别人作业已经做完。",
+      "examples": [
+        {"before": "I ", "word": "do", "after": " my homework after dinner.", "zh": "我晚饭后做作业。"},
+        {"before": "Mia ", "word": "does", "after": " the dishes on Sundays.", "zh": "Mia 星期天洗餐具。"},
+        {"before": "We ", "word": "did", "after": " an experiment yesterday.", "zh": "我们昨天做了个实验。"},
+        {"before": "They're ", "word": "doing", "after": " a puzzle together.", "zh": "他们正在一起拼拼图。"}
+      ],
+      "wrong": {"bad": "I make my homework after dinner.", "good": "I do my homework after dinner."}
+    },
+    {
+      "id": "make", "photo": "cake", "label": "做出了什么？",
+      "overview": {"ipa": "meɪk", "meaning": "制作，做出", "usage": "说做出的东西、计划或决定"},
+      "rule": "做蛋糕用 make a cake。做出的东西也可能看不见，比如拿定主意就可以说 make a decision。",
+      "note": "有些搭配要整块记。make the bed 指把床铺整理好，make a mistake 指犯错。过去式和过去分词都是 made，变成 making 时去掉 e。",
+      "examples": [
+        {"before": "I want to ", "word": "make", "after": " a cake for Grandma.", "zh": "我想给奶奶做个蛋糕。"},
+        {"before": "Leo ", "word": "makes", "after": " his bed every morning.", "zh": "Leo 每天早上整理床铺。"},
+        {"before": "I ", "word": "made", "after": " a mistake in the last line.", "zh": "我在最后一行出了个错。"},
+        {"before": "She's ", "word": "making", "after": " a birthday card.", "zh": "她正在做一张生日卡片。"}
+      ],
+      "wrong": {"bad": "I did a mistake.", "good": "I made a mistake."}
+    },
+    {
+      "id": "build", "photo": "bridge", "label": "怎样一点点搭起来？",
+      "overview": {"ipa": "bɪld", "meaning": "建造，建立", "usage": "说搭建结构，或逐步建立习惯、信心"},
+      "rule": "把材料组合成有结构的东西，比如搭桥、盖房子，常用 build。拿积木一块块往上垒，也可以说 build a tower。",
+      "note": "build 还可以说逐渐积累，比如 build confidence 是建立信心。过去式和过去分词都是 built，注意词尾从 d 变成了 t。",
+      "examples": [
+        {"before": "They plan to ", "word": "build", "after": " a bridge here.", "zh": "他们计划在这里建一座桥。"},
+        {"before": "This bird ", "word": "builds", "after": " a nest every spring.", "zh": "这种鸟每年春天都筑巢。"},
+        {"before": "We ", "word": "built", "after": " a tower out of blocks.", "zh": "我们用积木搭了一座塔。"},
+        {"before": "The children are ", "word": "building", "after": " a sandcastle.", "zh": "孩子们正在堆沙堡。"}
+      ],
+      "wrong": {"bad": "They builded a bridge.", "good": "They built a bridge."}
+    },
+    {
+      "id": "create", "photo": "art", "label": "带来了什么新东西？",
+      "overview": {"ipa": "kriˈeɪt", "meaning": "创造，创作", "usage": "突出新作品、新想法或带来的变化"},
+      "rule": "自己想出新图案，可以说 create a new pattern。说做一张海报，make a poster 很自然。说 create a poster 时，可以突出设计和创意。",
+      "note": "新出现的东西也可能是麻烦。create problems 就是引发问题。created 的末尾读 /ɪd/，creating 去掉末尾的 e 再加 -ing。",
+      "examples": [
+        {"before": "We can ", "word": "create", "after": " a picture with leaves.", "zh": "我们可以用树叶创作一幅画。"},
+        {"before": "The lamp ", "word": "creates", "after": " a warm glow.", "zh": "这盏灯营造出暖融融的光晕。"},
+        {"before": "Mia ", "word": "created", "after": " a character for her story.", "zh": "Mia 为自己的故事创作了一个角色。"},
+        {"before": "We're ", "word": "creating", "after": " a new game.", "zh": "我们正在设计一个新游戏。"}
+      ],
+      "wrong": {"bad": "We're createing a game.", "good": "We're creating a game."}
+    }
+  ],
+  "garden": {
+    "intro": "班里想种一个小花坛。算一算，挑个方案，搭好围栏，再把花排成你喜欢的样子。每做完一步，都能听一句英文。",
+    "steps": [
+      {"id": "do", "title": "算一算", "prompt": "花坛里种 3 排花，每排 4 株。一共要准备多少株？", "note": "3 × 4 = 12。回想刚才做的计算，用 did。",
+        "cue": {"before": "Let's ", "word": "do", "after": " the math.", "zh": "我们来算一算吧。"},
+        "example": {"before": "We ", "word": "did", "after": " the math.", "zh": "我们算了一下。"}},
+      {"id": "make", "title": "定方案", "prompt": "看看三种排法。你想以哪一种作为设计的起点？", "note": "刚才我们一起定好了方案。现在回顾这件事，把 make 换成过去式 made。",
+        "cue": {"before": "Let's ", "word": "make", "after": " a plan.", "zh": "我们来制订方案吧。"},
+        "example": {"before": "We ", "word": "made", "after": " a plan for our garden.", "zh": "我们为花园制订了一个方案。"}},
+      {"id": "build", "title": "搭围栏", "prompt": "花坛后面还缺一道围栏。点三个加号，把木栅栏一段段搭起来。", "note": "把木板连起来搭成围栏，可以说 build a fence。回顾刚才的搭建过程，用 built。",
+        "cue": {"before": "Can you help us ", "word": "build", "after": " a fence?", "zh": "你能帮我们搭一道栅栏吗？"},
+        "example": {"before": "We ", "word": "built", "after": " a wooden fence.", "zh": "我们搭了一道木栅栏。"}},
+      {"id": "create", "title": "排图案", "prompt": "点一株花就能换个品种，多点几次试试。改出你自己的图案。", "note": "你让原来的排法有了新变化。想强调自己的创意，可以用 created。",
+        "cue": {"before": "Let's ", "word": "create", "after": " our own pattern.", "zh": "我们来设计自己的图案吧。"},
+        "example": {"before": "We ", "word": "created", "after": " our own pattern.", "zh": "我们设计了自己的图案。"}}
+    ],
+    "plans": [
+      {"id": "rows", "label": "横排", "flowers": [0,0,0,0,1,1,1,1,2,2,2,2]},
+      {"id": "columns", "label": "竖排", "flowers": [0,1,2,0,0,1,2,0,0,1,2,0]},
+      {"id": "alternate", "label": "交错", "flowers": [0,1,2,0,1,2,0,1,2,0,1,2]}
+    ],
+    "tip": "换个说法也行。We made a pattern. 说我们排出了图案。We created our own pattern. 还强调图案是我们自己设计的。"
+  },
+  "pairs": [
+    {
+      "id": "chores", "label": "家务和铺床", "title": "铺床也是家务，为什么要换动词？",
+      "a": {"id": "do", "photo": "dishes", "en": "do chores", "zh": "做家务", "sentence": {"before": "I ", "word": "do", "after": " chores before school.", "zh": "我上学前做家务。"}},
+      "b": {"id": "make", "photo": "bed", "en": "make my bed", "zh": "铺好自己的床", "sentence": {"before": "I ", "word": "make", "after": " my bed before school.", "zh": "我上学前铺好床。"}},
+      "tip": "do chores 笼统地说做家务。具体说到铺床，要记住 make the bed 这个习惯搭配。它指把被子和枕头整理好。"
+    },
+    {
+      "id": "puzzle", "label": "同一副拼图", "title": "拼图是你拼好的，还是你自己制作的？",
+      "a": {"id": "do", "photo": "puzzle", "en": "did a puzzle", "zh": "拼了一副拼图", "sentence": {"before": "We ", "word": "did", "after": " a puzzle after lunch.", "zh": "午饭后我们拼了一副拼图。"}},
+      "b": {"id": "make", "photo": "puzzle", "en": "made a puzzle", "zh": "制作了一副拼图", "sentence": {"before": "We ", "word": "made", "after": " a puzzle from a photo.", "zh": "我们用一张照片做了一副拼图。"}},
+      "tip": "第一句里拼图已经有了，大家一起找出每块的位置。第二句里照片是材料，拼图是新做出来的东西。"
+    },
+    {
+      "id": "model", "label": "做模型", "title": "从零件到一艘模型船，两句都能说吗？",
+      "a": {"id": "make", "photo": "ship", "en": "made a model ship", "zh": "做了模型船", "sentence": {"before": "I ", "word": "made", "after": " a model ship.", "zh": "我做了一艘模型船。"}},
+      "b": {"id": "build", "photo": "ship", "en": "built a model ship", "zh": "搭建了模型船", "sentence": {"before": "I ", "word": "built", "after": " a model ship.", "zh": "我组装了一艘模型船。"}},
+      "tip": "都可以。想告诉别人做出了什么，用 made 很自然。想接着介绍怎样组装船身、安上桅杆，built 更容易让人想到这些搭建步骤。"
+    },
+    {
+      "id": "design", "label": "搭建和设计", "title": "把木板连起来，把花排成图案，各强调什么？",
+      "a": {"id": "build", "photo": "fence", "en": "built a fence", "zh": "搭了一道围栏", "sentence": {"before": "We ", "word": "built", "after": " a fence behind the flowers.", "zh": "我们在花丛后搭了一道围栏。"}},
+      "b": {"id": "create", "photo": "pattern", "en": "created a pattern", "zh": "设计出图案", "sentence": {"before": "We ", "word": "created", "after": " a pattern with flowers.", "zh": "我们用花设计出一个图案。"}},
+      "tip": "木板和立柱连在一起，围栏就搭起来了。把不同的花排在一起，新的图案就出现了。说同一座花园，也可以分别讲搭建和创意。"
+    },
+    {
+      "id": "change", "label": "修改和另拟方案", "title": "旧方案改了一处，还是另想了新方案？",
+      "a": {"id": "make", "photo": "garden", "en": "made a change", "zh": "作了一处修改", "sentence": {"before": "We ", "word": "made", "after": " a change to our plan.", "zh": "我们把原来的方案改了一处。"}},
+      "b": {"id": "create", "photo": "garden", "en": "created a new plan", "zh": "设计了新方案", "sentence": {"before": "We ", "word": "created", "after": " a new plan.", "zh": "我们设计了一套新方案。"}},
+      "tip": "区别还要看动词后面的词。a change to our plan 是对旧方案的修改，a new plan 是新方案。第二句也可以说 We made a new plan."
+    },
+    {
+      "id": "habits", "label": "养成习惯", "title": "看不见的东西也能用 build 吗？",
+      "a": {"id": "do", "photo": "homework", "en": "do my homework", "zh": "做作业", "sentence": {"before": "I ", "word": "do", "after": " my homework at the same time every day.", "zh": "我每天都在同一时间做作业。"}},
+      "b": {"id": "build", "photo": "homework", "en": "build good habits", "zh": "养成好习惯", "sentence": {"before": "Small steps help me ", "word": "build", "after": " good habits.", "zh": "每天迈出一小步，能帮我养成好习惯。"}},
+      "tip": "做作业是一项任务。天天坚持，逐渐把它变成习惯，这个积累的过程也可以用 build。类似的说法还有 build confidence。"
+    }
+  ],
+  "phrases": [
+    {"id": "do", "en": "do homework", "zh": "做作业"},
+    {"id": "do", "en": "do the dishes", "zh": "洗餐具"},
+    {"id": "do", "en": "do some exercise", "zh": "锻炼一下"},
+    {"id": "do", "en": "do your best", "zh": "尽你所能"},
+    {"id": "make", "en": "make a plan", "zh": "制订计划"},
+    {"id": "make", "en": "make the bed", "zh": "整理床铺"},
+    {"id": "make", "en": "make a mistake", "zh": "犯错"},
+    {"id": "make", "en": "make a decision", "zh": "作决定"},
+    {"id": "build", "en": "build a bridge", "zh": "建桥"},
+    {"id": "build", "en": "build a nest", "zh": "筑巢"},
+    {"id": "build", "en": "build good habits", "zh": "养成好习惯"},
+    {"id": "build", "en": "build confidence", "zh": "建立信心"},
+    {"id": "create", "en": "create a pattern", "zh": "设计图案"},
+    {"id": "create", "en": "create a character", "zh": "创作角色"},
+    {"id": "create", "en": "create an account", "zh": "创建账号"},
+    {"id": "create", "en": "create opportunities", "zh": "创造机会"}
+  ],
+  "reading": [
+    {
+      "id": "4b-u4-d2", "anchor": "dialogue-b77222c6-e724-479d-8661-2939d74609a4",
+      "lines": [
+        {"speaker": "机器人", "before": "What are you ", "word": "doing", "after": "?", "zh": "你们在做什么呀？"},
+        {"speaker": "Amy", "before": "We're ", "word": "making", "after": " a small garden for the class!", "zh": "我们要给班级建一个小花园！"}
+      ],
+      "question": "为什么问题里用 doing，Amy 却说 making？",
+      "tip": "机器人先问大家在忙什么。同学们说正在挖土。机器人追问为什么挖，Amy 才说出大家想做出来的小花园。"
+    },
+    {
+      "id": "4a-u2-d3", "anchor": "dialogue-36753233-acfb-465b-8911-5bf9a4df62c5",
+      "lines": [
+        {"speaker": "Wenwen", "before": "Can I ", "word": "make", "after": " the bed for you, Dad?", "zh": "爸爸，我帮你铺床好吗？"}
+      ],
+      "question": "床已经有了，为什么还要 make？",
+      "tip": "爸爸生病了，文文想帮忙整理床铺。make the bed 要连起来理解，for you 说出是帮谁做。"
+    },
+    {
+      "id": "4b-u2-d3", "anchor": "dialogue-844f038d-1c26-413e-bd59-25960840bcfa",
+      "lines": [
+        {"speaker": "Jay", "before": "I'm ", "word": "making", "after": " the ship.", "zh": "我在做船呢。"}
+      ],
+      "question": "从哪里能知道 Jay 在做模型？",
+      "tip": "前面 Jay 刚收到生日礼物，说了 the new model ship。这里的 the ship 指的就是那艘模型船。制作还在进行，所以用 I'm making。"
+    },
+    {
+      "id": "4b-u1-d2", "anchor": "dialogue-a534143a-1153-49f6-9588-ce1cf6c32341",
+      "lines": [
+        {"speaker": "Sam", "before": "What ", "word": "does he do", "after": "?", "zh": "他是做什么的？"}
+      ],
+      "question": "同一个问句里，does 和 do 各管什么？",
+      "tip": "does 是助动词，帮助构成一般现在时的问句，和 he 对应。后面的 do 是实义动词，用原形。Sam 在问玲玲爸爸的职业。问他此刻在忙什么，可以说 What is he doing?"
+    }
+  ],
+  "extensions": [
+    {
+      "title": "是谁让谁做？变成被动以后，to 去哪里？",
+      "text": "make 表示“使、让”时，主动句中紧跟在人的后面的是动词原形。把被要求做事的人放到句首，改用 be made to 加动词原形，to 就出现了。",
+      "examples": [
+        {"en": "The coach made us run another lap.", "zh": "教练让我们又跑了一圈。"},
+        {"en": "We were made to run another lap.", "zh": "我们被要求又跑了一圈。"}
+      ]
+    },
+    {
+      "title": "说材料时，什么时候用 made of，什么时候用 made from？",
+      "text": "木栅栏上的木纹还看得见，介绍它的构成材料常用 of。树木经过加工变成纸，强调原料和转化过程时常用 from。能否认出原料是一条线索，还要看想强调什么。",
+      "examples": [
+        {"en": "The fence is made of wood.", "zh": "这道栅栏是木制的。"},
+        {"en": "Paper can be made from wood.", "zh": "木材可以用来造纸。"}
+      ]
+    }
+  ],
+  "links": [
+    {"route": "english-looking", "anchor": "growth", "label": "看一粒种子长大"},
+    {"route": "english-learn", "anchor": "keys", "label": "练过和学会有什么区别"},
+    {"route": "english-negation", "label": "加上 don't 或 doesn't"},
+    {"route": "english-mnemonics", "anchor": "confusing-usage", "label": "易混词与搭配口诀"}
+  ],
+  "sources": [
+    {"label": "剑桥语法 · do 和 make 的搭配", "url": "https://dictionary.cambridge.org/grammar/british-grammar/do-or"},
+    {"label": "剑桥语法 · do 作实义动词和助动词", "url": "https://dictionary.cambridge.org/grammar/british-grammar/do"},
+    {"label": "剑桥词典 · 拼拼图的说法", "url": "https://dictionary.cambridge.org/dictionary/english/do-a-jigsaw"},
+    {"label": "剑桥词典 · build 的词形和用法", "url": "https://dictionary.cambridge.org/dictionary/english/build"},
+    {"label": "剑桥词典 · create 的词形和用法", "url": "https://dictionary.cambridge.org/dictionary/english/create"},
+    {"label": "剑桥语法 · make 表示使、让", "url": "https://dictionary.cambridge.org/grammar/british-grammar/make"},
+    {"label": "剑桥语法 · made of 和 made from", "url": "https://dictionary.cambridge.org/grammar/british-grammar/made-of-made-from-made-out-of-made-with"}
+  ]
+}

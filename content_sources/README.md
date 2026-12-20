@@ -23,6 +23,7 @@
 | go 出门指南 | [搭配、实景、拼句与练习](#go-出门指南) | Django 直接校验四个文件。保留 `demo` 与 `route` 深链接，练习和订正只保留在当前页面。 |
 | in、on、at 时空指南 | [课程、实景、演示与练习](#英文时空指南) | Django 直接读取四个文件。保留原有章节和对照锚点，练习只保留本轮状态。 |
 | look、see、watch 都是「看」 | [课程、照片、活动与练习](#英语动词辨析) | Django 直接读取并校验。三个找动物场景、四道目光、小种子活动、六张动词卡、六组对照、十八条搭配、二十四道题和三组用法提醒 |
+| do、make、build、create，都是「做」吗？ | [课程、照片、搭配与练习](#英语做和创造) | Django 直接读取。设计班级花园、六张实景选搭配、六组对照和二十四题 |
 | learn、study、teach、practice，学会了吗？ | [课程、照片、句型与练习](#英语学与教) | Django 直接读取。观察钢琴找 C、三种本领的句型练习、六组对照和二十四题 |
 | look for、find、find out、search，找到了吗？ | [课程、照片、句型与练习](#英语寻找动词) | Django 直接读取。三张实景找动物、三组 search 句型练习、六组对照和二十四题 |
 | look、sound、smell、taste、feel，五感怎么说？ | [课程、照片、句型与练习](#英语感官系动词) | Django 直接读取。两组五感观察、五组 like 句型练习、六组对照和三十题 |
@@ -207,13 +208,22 @@
 
 ## 英语专题速查与拓展
 
-介词、go、看、说、拿、学与教、寻找、五感、穿戴、借还和否定十一个专题的开篇速查表和拓展例句由 [word_overview.py](../grammar/word_overview.py) 校验，Django 直接渲染。保留目录的 `#overview` 和 `#extensions`。模板沿用各页的朗读事件和错误提示，点读只发送英文。
+介词、go、看、说、拿、做和创造、学与教、寻找、五感、穿戴、借还和否定十二个专题的开篇速查表和拓展例句由 [word_overview.py](../grammar/word_overview.py) 校验，Django 直接渲染。保留目录的 `#overview` 和 `#extensions`。模板沿用各页的朗读事件和错误提示，点读只发送英文。
 
 - 速查表含美式音标 `ipa`（不带斜线）、本课释义、词性、用法和双语例子。`english-prepositions.json` 的 `overview` 用 `spot` 和 `level` 分别取观察句与时间层级的搭配。`english-go.json` 按五种词形排列，每个 `example` 含对应的词形。
-- 看与否定在词卡的 `overview.pair` 引用对照组。看的释义沿用词卡标签，短语取自对照组，read 的过去式另标 `past_ipa`，用带时间线索的 `past_say` 整句点读并显示 `past_zh`。否定直接读完整对照句，缩写全称取自 `FULL`。说、拿、学与教、寻找、五感、穿戴、借还的过去式来自词形表，搭配取自该词的首条 `phrases`。
+- 看与否定在词卡的 `overview.pair` 引用对照组。看的释义沿用词卡标签，短语取自对照组，read 的过去式另标 `past_ipa`，用带时间线索的 `past_say` 整句点读并显示 `past_zh`。否定直接读完整对照句，缩写全称取自 `FULL`。说、拿、做和创造、学与教、寻找、五感、穿戴、借还的过去式来自词形表，搭配取自该词的首条 `phrases`。
 - 每份主课的 `extensions` 目前有两组拓展。每组一个问题 `title`、两条不同的 `examples`（`en` 与 `zh`）和一段解释 `text`。可按主题需要引入词义变化、句法和语义范围，和原课文、题库分开维护。补充参考资料时更新同一文件的 `sources`。
 
-说、拿、学与教、寻找、五感、穿戴、借还共用 `grammar/verb_topic.py` 的例句、照片、搭配和词形校验，`grammar/verb_quiz.py` 按动词数校验三类练习的题量，每个动词共六题。修改这些文件、`templates/grammar/_verb_topic.html` 或 `english_speaking` 下的共用组件和脚本后，按[回归检查](../docs/local-development.md#回归检查)验证这七个专题。
+说、拿、做和创造、学与教、寻找、五感、穿戴、借还共用 `grammar/verb_topic.py` 的例句、照片、搭配和词形校验，`grammar/verb_quiz.py` 按动词数校验三类练习的题量，每个动词共六题。修改这些文件、`templates/grammar/_verb_topic.html` 或 `english_speaking` 下的共用组件和脚本后，按[回归检查](../docs/local-development.md#回归检查)验证这八个专题。
+
+## 英语做和创造
+
+`/english-make/` 直接读取以下四份文件。速查和课外拓展见[共用约定](#英语专题速查与拓展)。
+
+- [主课](english-make.json)由 `grammar/making.py` 校验。`#garden` 按算株数、定方案、搭围栏、排图案的顺序练四个动词。三套方案各含 3 × 4 个花位，按行排列，0、1、2 表示三种花。`#reading` 节选[教材](english-data.js)四下 `4b-u4-d2` 中的 doing 和 making、四上 `4a-u2-d3` 的铺床、四下 `4b-u2-d3` 的模型船与 `4b-u1-d2` 的职业问句。仅 What does he do? 同时标出助动词和实义动词。
+- [照片清单](english-make-photos.json)关联[十二张实景](../static/english_make/photos/)，保留替代文字、说明、作者、原图页、许可和 `#credit-<ID>`。实景搭配和练习放大图用替代文字作图注，避免提前给出答案。
+- [实景搭配](english-make-tasks.json)由 `grammar/make_tasks.py` 校验。`#tasks` 里六张照片对应七句话。拼图照片同时练习 do a puzzle（拼拼图）和 make a puzzle（制作拼图），根据情境选择动作。
+- [练习](english-make-quiz.json)由 `grammar/make_quiz.py` 与 `verb_quiz.py` 校验。十二道填空、六道实景改错和六道听辨，每词六题。填空和改错覆盖四个动词的十六种词形，每题至少涉及两个动词。make、build、create 有些用法相通，单选题中不把它们的同类词形放在一起。回看落在四张词卡或六组对照。
 
 ## 英语学与教
 

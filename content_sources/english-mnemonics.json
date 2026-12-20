@@ -278,7 +278,7 @@
     {
       "id": "confusing-usage",
       "title": "易混词与搭配",
-      "links": [{"route": "english-learn", "label": "分清学、教、练和学会"}, {"route": "english-find", "label": "在照片里分清找和找到"}, {"route": "english-senses", "label": "看、听、闻、尝、摸，五感怎么说"}, {"route": "english-wear", "label": "看动作分清 put on 和 wear"}, {"route": "english-borrow", "label": "开口借东西，算算哪天还"}, {"route": "english-bring", "label": "换个位置分清 bring 和 take"}, {"route": "english-speaking", "label": "到 say、tell、speak、talk 都是「说」试试传话"}, {"route": "english-looking", "label": "到 look、see、watch 都是「看」看看怎么分"}, {"route": "english-prepositions", "label": "到 in、on、at 时空指南看地点和时间"}, {"route": "phrases", "label": "到日常用语找更多场景"}],
+      "links": [{"route": "english-make", "label": "做家务和铺床，do 还是 make"}, {"route": "english-learn", "label": "分清学、教、练和学会"}, {"route": "english-find", "label": "在照片里分清找和找到"}, {"route": "english-senses", "label": "看、听、闻、尝、摸，五感怎么说"}, {"route": "english-wear", "label": "看动作分清 put on 和 wear"}, {"route": "english-borrow", "label": "开口借东西，算算哪天还"}, {"route": "english-bring", "label": "换个位置分清 bring 和 take"}, {"route": "english-speaking", "label": "到 say、tell、speak、talk 都是「说」试试传话"}, {"route": "english-looking", "label": "到 look、see、watch 都是「看」看看怎么分"}, {"route": "english-prepositions", "label": "到 in、on、at 时空指南看地点和时间"}, {"route": "phrases", "label": "到日常用语找更多场景"}],
       "cards": [
         {
           "id": "borrow-lend",

@@ -1,0 +1,256 @@
+{
+  "title": "做家务、搭东西、出点子，怎么说？",
+  "intro": "下面的小故事都是自编的。先读情境，再选合适的动词和词形。看图改错只换画线的词。听辨可以重听，答对后再看照片和解释。",
+  "fill": [
+    {
+      "id": "laundry", "target": "pair-chores",
+      "en": "Can you ___ the laundry while I sweep the floor?", "answer": "do",
+      "clue": "两人分工，你负责扫地，想请对方洗衣服。",
+      "hints": {
+        "make": "衣服已经有了。洗衣服是要完成的一项家务，想想“做家务”的搭配。",
+        "does": "洗衣服这个搭配想对了。前面有 Can，动词还要变成第三人称单数吗？"
+      },
+      "why": "do the laundry 就是洗衣服，和 do the dishes（洗餐具）一样是常用的家务搭配。Can you 后接动词原形。"
+    },
+    {
+      "id": "mistake",
+      "en": "I ___ a spelling mistake in my story yesterday.", "answer": "made",
+      "clue": "昨天写故事时，你把一个单词拼错了。",
+      "hints": {
+        "did": "昨天发生的事确实要用过去式。英语说“犯一个错误”时，习惯用哪个动词搭配 a mistake？",
+        "make": "搭配找对了。句尾的 yesterday 提醒你要换成哪种词形？"
+      },
+      "why": "说“犯错”用 make a mistake。spelling 说明是拼写错误。make 的过去式是不规则的 made。"
+    },
+    {
+      "id": "houses",
+      "en": "My uncle ___ houses for a living.", "answer": "builds",
+      "clue": "叔叔是建筑工人，靠盖房子谋生。",
+      "hints": {
+        "build": "盖房子这个意思选对了。主语 my uncle 只有一个人，讲他的职业要怎样变化？",
+        "making": "这句话说的是叔叔平时的工作。主语后还缺能单独作谓语的动词，不能只放一个 -ing 形式。"
+      },
+      "why": "for a living 表示靠这件事谋生。把材料一部分一部分搭起来，可以用 build houses。主语是 my uncle，所以用 builds。"
+    },
+    {
+      "id": "hero",
+      "en": "Let's ___ a new superhero for our comic!", "answer": "create",
+      "clue": "两人正在画漫画。你提议想出一个以前从未出现过的超级英雄。",
+      "hints": {
+        "creates": "这个词能表达想出新角色。Let's 后面要用第三人称单数吗？",
+        "made": "现在是提议一起动手，过去式不适合跟在 Let's 后面。哪个原形还能突出创意？"
+      },
+      "why": "Let's 后接动词原形。create a new superhero 把重点放在设计一个新角色上，比如给它想出独特的超能力。"
+    },
+    {
+      "id": "robot", "target": "pair-chores",
+      "en": "Our robot ___ the housework every morning.", "answer": "does",
+      "clue": "家里有一台机器人，每天早晨都负责打扫。",
+      "hints": {
+        "makes": "机器人在完成家务。housework 和哪个动词常常一起出现？",
+        "do": "说“做家务”的搭配对了。只有一台机器人，换成 it 以后再试试。"
+      },
+      "why": "do the housework 表示做家务。现在说的是一台机器人的日常工作，do 变成 does。这里 does 本身就有“做”的意思。"
+    },
+    {
+      "id": "change", "target": "pair-change",
+      "en": "Please ___ one small change to our plan.", "answer": "make",
+      "clue": "计划已经写好。你请同伴只把集合时间推迟十分钟。",
+      "hints": {
+        "do": "这里要把原计划改一处。试着把“作出一处改动”当作一个固定搭配来想。",
+        "making": "改动计划的搭配找对了。Please 开头请人做事，紧接着的动词用什么形式？"
+      },
+      "why": "make a change to a plan 表示修改计划。one small change 说清只改一小处。另起炉灶设计一份新计划，可以说 create a new plan。"
+    },
+    {
+      "id": "snow",
+      "en": "Yesterday we ___ a snow fort in the yard.", "answer": "built",
+      "clue": "昨天下雪了。大家把雪块一层层垒起来，在院子里搭了一座雪堡。",
+      "hints": {
+        "build": "一层层搭起来的意思对了。先读句首的 Yesterday，再想动词要怎么变。",
+        "creates": "creates 可以说一个人平时创作什么。这里的主语是谁？这件事发生在什么时候？"
+      },
+      "why": "用雪块垒雪堡可以说 build a snow fort。事情发生在昨天，build 的过去式是 built，末尾的 d 换成 t。"
+    },
+    {
+      "id": "sound",
+      "en": "My aunt ___ sound effects for cartoons.", "answer": "creates",
+      "clue": "阿姨是音效师，经常用身边的物品为动画片创作音效。",
+      "hints": {
+        "create": "把声音设计出来，这个意思对了。主语 my aunt 可以换成 she，要给动词加什么？",
+        "making": "说阿姨平时做什么工作，不能把 making 单独放在主语后面作谓语。"
+      },
+      "why": "sound effects 是音效。可以用 create 或 make 说制作音效。这里讲一位音效师的日常工作，在给出的词形里要选 creates。"
+    },
+    {
+      "id": "best",
+      "en": "I'm ___ my best to keep up with you!", "answer": "doing",
+      "clue": "队友走得很快，你一边追赶一边说自己正在尽全力。",
+      "hints": {
+        "making": "这里的 my best 和表示“尽全力”的固定搭配有关。想想“尽你最大的努力”怎么说。",
+        "do": "尽全力这个意思对了。I'm 就是 I am，怎么表示现在正在努力？"
+      },
+      "why": "do my best 是尽我所能。把自己换成对方，可以说 do your best。眼下正在努力，用 I'm doing my best。"
+    },
+    {
+      "id": "laugh",
+      "en": "That joke always ___ us laugh.", "answer": "makes",
+      "clue": "每次听到那个笑话，我们都会笑起来。",
+      "hints": {
+        "does": "这个笑话让我们有了反应。哪个动词可以接“人”和“动作原形”，表示让人做某事？",
+        "make": "表达“让我们笑”是对的。主语是一个笑话，讲经常发生的事，要给动词加什么？"
+      },
+      "why": "make someone laugh 表示让某人发笑。that joke 是单数，make 变成 makes。后面表示动作的 laugh 仍用原形。"
+    },
+    {
+      "id": "habit", "target": "pair-habits",
+      "en": "A daily reminder can help you ___ a reading habit.", "answer": "build",
+      "clue": "每天的提醒能帮你逐步养成阅读习惯。",
+      "hints": {
+        "do": "完成一次任务和慢慢养成习惯，哪个更像一点点把东西搭起来？",
+        "built": "逐渐养成这个意思对了。help you 后接做什么事，能直接用过去式吗？"
+      },
+      "why": "build 还可以说慢慢建立某种东西。build a reading habit 是养成阅读习惯，help you build 表示帮你建立。"
+    },
+    {
+      "id": "language",
+      "en": "The children are ___ a new language for their story.", "answer": "creating",
+      "clue": "孩子们正在为故事里的外星人发明一种新语言。",
+      "hints": {
+        "create": "这个动词选对了。前面已经有 are，怎样表示孩子们正在创作？",
+        "made": "made 是过去式，也能作过去分词。这里是孩子们主动发明语言，想想 are 后面要加哪种词形。"
+      },
+      "why": "create a new language 表示发明一种新语言。create 要去掉词尾 e 再加 ing，得到 creating。"
+    }
+  ],
+  "fix": [
+    {
+      "id": "blocks", "photo": "blocks",
+      "en": "Look! The child is ___ a tower with blocks.", "wrong": "build", "answer": "building",
+      "clue": "看！这个孩子正把积木一块块往上叠，想搭一座塔。",
+      "hints": {
+        "build": "把积木搭起来的意思对了。Look! 和 is 提示眼前正在发生什么。",
+        "created": "孩子正动手搭塔。用 is 表示正在做的事，后面的动词需要什么形式？"
+      },
+      "why": "build a tower 是搭塔，with blocks 说明用的材料。is building 表示正在搭。这里 building 是动词的 -ing 形式。"
+    },
+    {
+      "id": "homework", "photo": "homework",
+      "en": "I ___ my homework before dinner yesterday.", "wrong": "made", "answer": "did",
+      "clue": "昨天吃晚饭之前，你写完了老师布置的作业。",
+      "hints": {
+        "made": "过去式用对了。现在要说完成老师布置的作业，homework 常跟哪个动词搭配？",
+        "do": "写作业这个意思对了。看看句尾的 yesterday，动词要怎么变？"
+      },
+      "why": "做作业用 do my homework。do 的过去式是 did。before dinner 表示在吃晚饭之前。"
+    },
+    {
+      "id": "cake", "photo": "cake",
+      "en": "Mom is ___ a birthday cake for me right now.", "wrong": "make", "answer": "making",
+      "clue": "妈妈正在厨房里为你做一个像照片中这样的生日蛋糕。",
+      "hints": {
+        "make": "做蛋糕可以用这个动词。和 is 连用说正在做，要把词尾的 e 换成什么？",
+        "creates": "主语是妈妈一个人，但句中已经有 is。要表达正在做，后面的动词用哪种形式？"
+      },
+      "why": "make a birthday cake 是做生日蛋糕。make 去掉词尾 e 再加 ing，得到 making。for me 表示做给我。"
+    },
+    {
+      "id": "pattern", "photo": "pattern", "target": "pair-design",
+      "en": "Yesterday we ___ a pattern with flowers.", "wrong": "create", "answer": "created",
+      "clue": "昨天大家一起用花摆出了自己设计的图案。",
+      "hints": {
+        "create": "设计出图案这个意思对了。事情发生在昨天，create 以 e 结尾，过去式要加什么？",
+        "makes": "用 make 也能说做出图案。这里的主语是 we，开头还有 Yesterday，makes 合适吗？"
+      },
+      "why": "create a pattern 强调设计出图案。昨天已经摆好了，在 create 后面加 d 就得到过去式 created。"
+    },
+    {
+      "id": "bed", "photo": "bed", "target": "pair-chores",
+      "en": "Sam ___ his bed before breakfast every day.", "wrong": "make", "answer": "makes",
+      "clue": "Sam 每天早饭前都铺好自己的床，把枕头和被子摆整齐。",
+      "hints": {
+        "make": "铺床的搭配对了。主语 Sam 可以换成 he，讲日常习惯时动词要怎么变？",
+        "building": "build a bed 会让人想到动手搭一张床。这里是整理已有的床铺，句中也没有 is 和 building 搭配。"
+      },
+      "why": "make the bed 是铺床，make his bed 是铺好他的床。every day 说明这是习惯，主语是 Sam，所以用 makes。"
+    },
+    {
+      "id": "fence", "photo": "fence", "target": "pair-design",
+      "en": "We want to ___ a wooden fence around the garden.", "wrong": "built", "answer": "build",
+      "clue": "大家想用木板和柱子在花园周围搭一道栅栏。",
+      "hints": {
+        "built": "把木板组装成栅栏，这个意思对了。想做某事用 want to，紧接着的动词要用过去式吗？",
+        "making": "make 也可以说做出一道栅栏。保留 want to，紧接着该选原形还是 -ing 形式？"
+      },
+      "why": "build a wooden fence 强调把木板和柱子搭起来。want to 后面接动词原形，所以这里用 build。"
+    }
+  ],
+  "listen": [
+    {
+      "id": "puzzle", "photo": "puzzle", "target": "pair-puzzle",
+      "sentence": "I'm doing the puzzle my sister gave me.",
+      "clue": "听清谁送来拼图，谁动手拼。",
+      "answer": "我正在拼姐姐送我的那副拼图。",
+      "hints": {
+        "我正在给姐姐制作一副拼图。": "动手制作拼图可以说 making a puzzle。听听这里用的是 making 还是 doing？",
+        "姐姐正在拼我送她的那副拼图。": "留意句首的 I'm。后面的 my sister gave me 说的是拼图从哪儿来的。"
+      },
+      "why": "I'm doing the puzzle 表示我正在拼这副拼图。my sister gave me 补充说明是哪一副。把拼片拼起来用 do，制作一副新拼图可以用 make。"
+    },
+    {
+      "id": "bridge", "photo": "bridge",
+      "sentence": "They built this bridge ten years ago.",
+      "clue": "听听这座桥是什么时候建的。",
+      "answer": "他们十年前建了这座桥。",
+      "hints": {
+        "他们花了十年建这座桥。": "注意结尾的 ago。它告诉我们这件事离现在有多久，还是建桥用了多长时间？",
+        "他们十年后要建这座桥。": "听听 built 的词尾。它是 build 的什么形式？"
+      },
+      "why": "built 表示建造这件事发生在过去。ten years ago 是十年前。句子没有说施工用了几年。"
+    },
+    {
+      "id": "dishes", "photo": "dishes", "target": "pair-chores",
+      "sentence": "I'll do the dishes after lunch.",
+      "clue": "留意 dishes 前面的动词和句末的时间。",
+      "answer": "午饭后我来洗餐具。",
+      "hints": {
+        "我来做午饭的几道菜。": "dish 可以表示一道菜，也可以指餐具。听听 the dishes 和哪个动词连在一起。",
+        "午饭前我来洗餐具。": "洗餐具听对了。再听一下 lunch 前面是 after 还是 before？"
+      },
+      "why": "I'll 是 I will 的缩写，接原形 do。do the dishes 在这里说洗餐具，after lunch 表示午饭后。"
+    },
+    {
+      "id": "garden", "photo": "garden",
+      "sentence": "We created a quiet place to read in the garden.",
+      "clue": "听听大家在花园里布置了什么地方。",
+      "answer": "我们在花园里布置了一个安静的读书角。",
+      "hints": {
+        "我们在花园里找到了一个安静的读书角。": "找到已有的地方可以说 found。留意这句话里的人有没有亲手营造一处空间。",
+        "我们在花园里布置了一个安静的午睡区。": "安静的地方听对了。再听 to 后面的动词，大家想在那儿干什么？"
+      },
+      "why": "created 表示大家营造出这样一个地方。a quiet place 是安静的地方，to read 说明它的用途。"
+    },
+    {
+      "id": "ship", "photo": "ship", "target": "pair-model",
+      "sentence": "I made this model ship with my grandpa.",
+      "clue": "留意动作，也听听 with 后面的人是谁。",
+      "answer": "我和爷爷一起做了这艘模型船。",
+      "hints": {
+        "爷爷买了这艘模型船送给我。": "买来和动手做出来是两件事。听一听 I 后面的动词。",
+        "我给爷爷做了这艘模型船。": "为爷爷做可以说 for my grandpa。这里表示两个人一起，用了哪个词？"
+      },
+      "why": "made 强调做出了模型船。with my grandpa 表示和爷爷一起。说把零件组装起来时，也可以用 built。"
+    },
+    {
+      "id": "art", "photo": "art",
+      "sentence": "The boy created this picture for his teacher.",
+      "clue": "听清是谁画的，又是为谁画的。",
+      "answer": "男孩为老师创作了这幅画。",
+      "hints": {
+        "老师为男孩创作了这幅画。": "再听开头。动词前面的人是创作者，for 后面的人是谁？",
+        "男孩给老师买了这幅画。": "人物听对了。听听 boy 后面的动词，画是买来的还是画出来的？"
+      },
+      "why": "created this picture 表示创作了这幅画。句首的 The boy 说明创作者是男孩，for his teacher 说明他是为老师画的。"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "garden": {
+    "file": "garden.jpg",
+    "alt": "树荫下有一片草地，彩色的小花沿着石板路排成一行。",
+    "caption": "只换一排花的颜色，和重新设计整个花园，分别怎么说？",
+    "author": "Shixart1985",
+    "url": "https://commons.wikimedia.org/wiki/File:Garden_area_with_flowers_and_greenery.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "fence": {
+    "file": "fence.jpg",
+    "alt": "一排竖直的木条固定在横木上，围成了一道栅栏。",
+    "caption": "找一找，哪些木条竖着排，哪些横着连？",
+    "author": "Sciencia58",
+    "url": "https://commons.wikimedia.org/wiki/File:Picket_fence_-_Lattenzaun.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "pattern": {
+    "file": "pattern.jpg",
+    "alt": "广场上铺满了鲜花，红白相间的花纹围着中间的大图案。",
+    "caption": "看看花毯边缘重复出现的花纹。换成三种颜色的花，你会怎么排？",
+    "author": "Trougnouf (Benoit Brummer)",
+    "url": "https://commons.wikimedia.org/wiki/File:2018_flower_carpet_at_Grand_Place,_Brussels_(DSCF6849).jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "homework": {
+    "file": "homework.jpg",
+    "alt": "孩子手里握着一支铅笔，低头看着桌上摊开的练习册。",
+    "caption": "能看出孩子正在做作业。只看这张照片，能知道他有没有养成按时做作业的习惯吗？",
+    "author": "Randen Pederson",
+    "url": "https://commons.wikimedia.org/wiki/File:Boy_doing_homework_2_(4602759562).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "bed": {
+    "file": "bed.jpg",
+    "alt": "床罩铺得平平整整，两个绣花靠垫摆在枕头前。",
+    "caption": "铺床也是做家务。英语里，这两个说法用的动词一样吗？",
+    "author": "Marek Ślusarczyk",
+    "url": "https://commons.wikimedia.org/wiki/File:44_Made_bed_with_richly_decorated_pillows_and_ornate_bedspread.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "dishes": {
+    "file": "dishes.jpg",
+    "alt": "一位女士站在厨房的水槽边，在水龙头下冲洗餐具。",
+    "caption": "饭后轮到你洗碗了。你会怎么用英语说这项家务？",
+    "author": "Shixart1985",
+    "url": "https://commons.wikimedia.org/wiki/File:Woman_washing_dishes_in_kitchen.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "cake": {
+    "file": "cake.jpg",
+    "alt": "一块方形生日蛋糕上插着许多点燃的彩色蜡烛。",
+    "caption": "先做生日蛋糕，再洗碗。用英语说这两件事时，通常会用哪两个动词？",
+    "author": "Pdpics (pdpics.com)",
+    "url": "https://commons.wikimedia.org/wiki/File:Birthday_Cake_Candles.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "ship": {
+    "file": "ship.jpg",
+    "alt": "木制模型船立在底座上，船身上方竖着桅杆，细绳从桅杆连到船身。",
+    "caption": "指一指船身和桅杆。你想介绍做好的模型，还是讲讲这些部件是怎么装起来的？",
+    "author": "Thomas Quine",
+    "url": "https://commons.wikimedia.org/wiki/File:Model_of_a_little_sailing_vessel_(27573352470).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "bridge": {
+    "file": "bridge.jpg",
+    "alt": "一座石拱桥跨过小溪，石块沿着弧形的桥拱一块挨一块地排列。",
+    "caption": "沿着桥拱找一找，哪些石块一起撑起了桥面？",
+    "author": "Saffar Abdalah",
+    "url": "https://commons.wikimedia.org/wiki/File:Stone_arch_bridge_over_a_stream_in_Belgium_-_7I6A2622_(25120365574).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "blocks": {
+    "file": "blocks.jpg",
+    "alt": "穿红衣服的孩子俯下身，面前的彩色积木已经叠了几层。",
+    "caption": "再往上加一块积木，小塔会更高。你会把它放在哪里？",
+    "author": "Ben+Sam",
+    "url": "https://commons.wikimedia.org/wiki/File:Playing_with_blocks.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "art": {
+    "file": "art.jpg",
+    "alt": "穿蓝衣服的男孩坐在画架前，用画笔在画布上画出拱门。",
+    "caption": "看一看画布上的拱门。换你来画，你想添些什么？",
+    "author": "A S M Jobaer",
+    "url": "https://commons.wikimedia.org/wiki/File:Young_boy_painting_on_canvas_outdoors_on_an_easel_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "puzzle": {
+    "file": "puzzle.jpg",
+    "alt": "彩色拼图已经拼好了外框，中间还空着许多地方，右边放着一盒拼片。",
+    "caption": "拿起盒子里的拼片接着拼，和把一张照片剪成拼片，分别怎么说？",
+    "author": "Balise42",
+    "url": "https://commons.wikimedia.org/wiki/File:Jigsaw_puzzle_in_progress.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+}

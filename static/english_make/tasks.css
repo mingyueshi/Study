@@ -1,0 +1,26 @@
+[data-task-panel] {
+  display: grid; grid-template-columns: 39% minmax(0, 1fr); gap: clamp(.8rem, 2.1cqi, 1.6rem);
+  align-items: center; scroll-margin-top: 1rem;
+}
+[data-task-panel="homework"], [data-task-panel="ship"] {
+  grid-template-columns: min(35%, 16rem) minmax(0, 1fr);
+}
+[data-task-panel]:not([hidden]) + [data-task-panel] { margin-top: 1rem; }
+.make-tasks figure { margin: 0; }
+.make-tasks figcaption { display: flex; flex-wrap: wrap; gap: .3em .65em; align-items: center; margin-top: .35rem; }
+[data-task-row] + [data-task-row] { border-block-start: 1px solid var(--line); margin-top: .9em; padding-top: .9em; }
+[data-task-try] > p:first-child { font-size: clamp(20px, 2cqi, 28px); margin: 0 0 .6em; font-weight: 650; text-wrap: balance; }
+.task-blank { display: inline-block; width: 2.9em; border-bottom: 2px dashed var(--green-dark); }
+[data-task-try] .sp-switch { margin: 0; }
+[data-task-try] button { font-size: 1.1em; min-width: 5em; }
+[data-task-hint] { margin: 0; }
+[data-task-hint][data-wrong] { margin-top: .45em; color: var(--orange); font-weight: 650; }
+[data-task-answer] p { margin: .5em 0 0; }
+.task-progress { align-items: center; margin: .65rem 0 0; }
+.task-progress span { color: var(--muted); margin-right: auto; }
+.task-progress b { font-size: 1.12em; color: var(--green-dark); }
+.task-progress [data-task-next] { background: var(--green-dark); color: var(--white); }
+@container (max-width: 55em) {
+  [data-task-panel] { grid-template-columns: 35% minmax(0, 1fr); }
+  [data-task-scenes] button { padding-inline: .5em; }
+}

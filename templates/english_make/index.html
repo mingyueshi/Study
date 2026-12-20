@@ -1,0 +1,21 @@
+{% extends 'grammar/_verb_topic.html' %}
+{% load static %}
+{% block verb_title %}do、make、build、create，都是「做」吗？{% endblock %}
+{% block verb_hero %}
+  {% include 'grammar/_topic_hero.html' with title="do、make、build、create，都是「做」吗？" intro="同学问 What are you doing? 你说 We’re making a garden. 两句都有“做”，为什么换了动词？" only %}
+{% endblock %}
+{% block activity_styles %}
+<link rel="stylesheet" href="{% static 'english_make/make.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'english_make/tasks.css' %}?v=1">
+{% endblock %}
+{% block activity_scripts %}
+<script src="{% static 'english_make/garden.js' %}?v=1" defer></script>
+<script src="{% static 'english_make/tasks.js' %}?v=1" defer></script>
+{% endblock %}
+{% block observation %}{% include 'english_make/_garden.html' %}{% endblock %}
+{% block cards_heading %}做事、制作、搭建和创造{% endblock %}
+{% block activity %}{% include 'english_make/_tasks.html' %}{% endblock %}
+{% block textbook %}{% include 'english_make/_reading.html' %}{% endblock %}
+{% block observation_link %}<a href="#garden">设计班级花园</a>{% endblock %}
+{% block activity_link %}<a href="#tasks">看图选 do 或 make</a>{% endblock %}
+{% block textbook_link %}<a href="#reading">课文里的“做”</a>{% endblock %}

@@ -1,0 +1,44 @@
+<section class="sp-section make-tasks" id="tasks" aria-labelledby="tasks-title">
+  <h2 id="tasks-title">做作业、铺床、玩拼图，用 do 还是 make？</h2>
+  <p class="sp-intro" data-task-intro hidden>{{ tasks.intro }}</p>
+  <noscript><p class="sp-intro">看照片，比较每句话用了哪个词。拼图的两种说法有什么不同？</p></noscript>
+  <div class="sp-switch" data-task-scenes role="group" aria-label="选一张实景照片" hidden>
+    {% for scene in tasks.scenes %}
+    <button type="button" data-task-scene="{{ scene.id }}" aria-controls="tasks-{{ scene.id }}">{{ scene.label }}<span hidden> ✓</span></button>
+    {% endfor %}
+  </div>
+  {% for scene in tasks.scenes %}
+  <article id="tasks-{{ scene.id }}" data-task-panel="{{ scene.id }}" aria-label="{{ scene.label }}" data-sp-unit>
+    <figure>
+      {% include 'english_speaking/_photo.html' with photo=scene.photo %}
+      <figcaption>{{ scene.label }} <a class="sp-credit" href="#credit-{{ scene.id }}">照片来源</a></figcaption>
+    </figure>
+    <div>
+      {% for row in scene.rows %}
+      <div data-task-row="{{ row.word }}">
+        <p class="sp-prompt" id="clue-{{ scene.id }}-{{ row.word }}">{{ row.clue }}</p>
+        <div data-task-try hidden>
+          <p id="blank-{{ scene.id }}-{{ row.word }}" lang="en">{{ row.before }}<span class="task-blank" aria-hidden="true"></span><span class="sp-vh" lang="zh">空格</span>{{ row.after }}</p>
+          <div class="sp-switch" role="group" aria-labelledby="clue-{{ scene.id }}-{{ row.word }} blank-{{ scene.id }}-{{ row.word }}">
+            <button type="button" lang="en" data-task-pick="do">do</button>
+            <button type="button" lang="en" data-task-pick="make">make</button>
+          </div>
+          <p data-task-hint="{{ row.hint }}" role="status"></p>
+        </div>
+        <div data-task-answer class="sp-{{ row.word }}">
+          {% include 'english_speaking/_sentence.html' with example=row %}
+          <p>{{ row.why }}</p>
+        </div>
+      </div>
+      {% endfor %}
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+  </article>
+  {% endfor %}
+  <div class="sp-switch task-progress" data-task-actions hidden>
+    <span role="status">已选对 <b data-task-count>0</b> / {{ tasks.total }} 句</span>
+    <button type="button" data-task-next>继续练习 →</button>
+    <button type="button" data-task-reset>全部重来</button>
+  </div>
+  <p class="sp-takeaway" data-task-tip>{{ tasks.tip }}</p>
+</section>

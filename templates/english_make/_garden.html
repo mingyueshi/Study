@@ -1,0 +1,73 @@
+<section class="sp-section" id="garden" aria-labelledby="garden-title">
+  <h2 id="garden-title">为班级设计一座小花园</h2>
+  <p class="sp-intro" data-garden-intro hidden>{{ garden.intro }}</p>
+  <noscript><p class="sp-intro">看着照片，想一想怎样设计花坛。对照每一步的提议和完成后说的话。</p></noscript>
+  <div class="garden-layout">
+    <figure data-garden-photo>
+      {% include 'english_speaking/_photo.html' with photo=garden.photo priority=True %}
+      <figcaption>花园实景 <a class="sp-credit" href="#credit-garden">照片来源</a></figcaption>
+    </figure>
+    <div class="garden-board" data-garden-board hidden>
+      {% include 'english_make/_flowers.html' %}
+      <div class="garden-bed">
+        <div class="garden-fence" role="group" aria-label="在花坛后搭木栅栏">
+          {% for place in "左中右" %}
+          <button type="button" data-fence="{{ place }}" aria-label="搭建{{ place }}段围栏" disabled>
+            <span aria-hidden="true">＋</span>
+            <svg viewBox="0 0 210 68" aria-hidden="true"><use href="#garden-rail"/></svg>
+          </button>
+          {% endfor %}
+        </div>
+        <div class="garden-plots" role="group" aria-label="三排花，每排四株">
+          {% for n in garden.plots %}
+          <button type="button" data-plot="{{ n }}" disabled>
+            <svg viewBox="0 0 98 94" aria-hidden="true"><use/></svg>
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+      <p data-garden-counts></p>
+    </div>
+    <div class="garden-story">
+      <ol class="garden-steps" aria-label="花园设计进度" hidden>
+        {% for step in garden.steps %}<li data-garden-mark="{{ step.id }}"><b lang="en">{{ step.id }}</b>{{ step.title }}</li>{% endfor %}
+      </ol>
+      <h3 tabindex="-1" data-garden-finished hidden>花园建好了！用四句话介绍你的作品。</h3>
+      {% for step in garden.steps %}
+      <article class="sp-{{ step.id }}" data-garden-step="{{ step.id }}" data-sp-unit>
+        <div data-garden-start>
+          {% include 'english_speaking/_sentence.html' with example=step.cue %}
+          <div data-garden-controls hidden>
+            <h3 tabindex="-1">{{ step.prompt }}</h3>
+            <div class="sp-switch">
+              {% if step.id == 'do' %}
+                {% for n in garden.choices %}<button type="button" data-garden-guess="{{ n }}">{{ n }} 株</button>{% endfor %}
+              {% elif step.id == 'make' %}
+                {% for plan in garden.plans %}
+                <button type="button" data-garden-plan="{{ plan.id }}" data-flowers="{{ plan.flowers|join:',' }}">{{ plan.label }}</button>
+                {% endfor %}
+                <button type="button" data-garden-choose>就选这个</button>
+              {% elif step.id == 'create' %}
+                <button type="button" data-garden-save>完成设计</button>
+                <button type="button" data-garden-undo disabled>撤销上一步</button>
+              {% endif %}
+            </div>
+            <p data-garden-feedback role="status"></p>
+          </div>
+        </div>
+        <div data-garden-answer>
+          {% include 'english_speaking/_sentence.html' with example=step.example %}
+          <p>{{ step.note }}</p>
+        </div>
+        <p class="sp-audio-status" data-sp-audio role="status"></p>
+      </article>
+      {% endfor %}
+      <div class="sp-switch garden-actions" hidden>
+        <button type="button" data-garden-next hidden>下一步 →</button>
+        <button type="button" data-garden-edit hidden>再改改图案</button>
+        <button type="button" data-garden-reset>从头再来</button>
+      </div>
+    </div>
+  </div>
+  <p class="sp-takeaway">{{ garden.tip }}</p>
+</section>

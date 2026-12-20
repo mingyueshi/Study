@@ -1,0 +1,75 @@
+{
+  "intro": "看图选词补全句子。拼图有两道题，拿来玩和亲手做，各用哪个词？",
+  "tip": "做家务常说 do chores，铺床却说 make the bed。遇到新说法，连着后面的词一起记。碰到 puzzle，还要问问自己，是在拼，还是在制作？",
+  "scenes": [
+    {
+      "id": "homework", "label": "作业",
+      "rows": [{
+        "clue": "放学回到家，你习惯先写作业，再吃晚饭。",
+        "before": "I ", "word": "do", "after": " my homework before dinner.",
+        "zh": "我在晚饭前做作业。",
+        "hint": "作业是老师已经布置好的任务。你要把它完成，想想哪个词常和任务搭配。",
+        "why": "把 do my homework 连起来记。这里的 my 指我自己的作业。"
+      }]
+    },
+    {
+      "id": "bed", "label": "床铺",
+      "rows": [{
+        "clue": "每天起床后，你都把被子铺平，把枕头摆好。",
+        "before": "I ", "word": "make", "after": " my bed every morning.",
+        "zh": "我每天早上都整理床铺。",
+        "hint": "做家务可以说 do chores。铺床有个特别的搭配，要换个动词试试。",
+        "why": "make my bed 是整理我的床铺。要是自己用木头搭一张床，可以说 build a bed。"
+      }]
+    },
+    {
+      "id": "dishes", "label": "碗碟",
+      "rows": [{
+        "clue": "晚饭结束，今天轮到你把水槽里的碗碟洗干净。",
+        "before": "It's my turn to ", "word": "do", "after": " the dishes.",
+        "zh": "轮到我洗碗了。",
+        "hint": "饭后洗碗是一项家务。想想做家务时，chores 前面用哪个词。",
+        "why": "吃完饭收拾餐具时，do the dishes 和 wash the dishes 都可以表示洗碗。"
+      }]
+    },
+    {
+      "id": "cake", "label": "蛋糕",
+      "rows": [{
+        "clue": "爸爸快过生日了。你拿出面粉和鸡蛋，邀请妹妹一起做蛋糕。",
+        "before": "Let's ", "word": "make", "after": " a cake for Dad.",
+        "zh": "我们给爸爸做个蛋糕吧。",
+        "hint": "开始时桌上只有原料。想想从这些原料做出蛋糕，该用哪个词。",
+        "why": "make a cake 表示做出一个蛋糕。加上 for Dad，就说明了蛋糕是为谁做的。"
+      }]
+    },
+    {
+      "id": "puzzle", "label": "拼图",
+      "rows": [
+        {
+          "clue": "打开一盒现成的拼图，你想和朋友一起把碎片拼成完整的画。",
+          "before": "Can we ", "word": "do", "after": " this puzzle together?",
+          "zh": "我们可以一起拼这副拼图吗？",
+          "hint": "这副拼图已经制作好了。你们现在想玩这个游戏，看看哪个词能表示参与一项活动。",
+          "why": "do this puzzle 是拼这副拼图。this 指手里已有的这一副。"
+        },
+        {
+          "clue": "你有一张风景照，想把它贴在硬纸板上，剪成一副新拼图送给朋友。",
+          "before": "Let's ", "word": "make", "after": " a puzzle out of this photo.",
+          "zh": "我们用这张照片做一副拼图吧。",
+          "hint": "手里只有一张照片，还没有拼图。你要让照片变成一件新玩具。",
+          "why": "make a puzzle 是制作一副拼图。out of this photo 说明用什么来做。"
+        }
+      ]
+    },
+    {
+      "id": "ship", "label": "模型船",
+      "rows": [{
+        "clue": "手工课上，老师问你打算用这一盒零件做什么。你指着模型船的照片说……",
+        "before": "I want to ", "word": "make", "after": " a model ship.",
+        "zh": "我想做一艘模型船。",
+        "hint": "现在是分散的零件，做完后会有一艘船。这里想强调做出来的成品。",
+        "why": "make a model ship 突出做出了什么。强调把船体、桅杆等部件装起来，还能说 build a model ship。"
+      }]
+    }
+  ]
+}

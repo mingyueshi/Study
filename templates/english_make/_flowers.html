@@ -1,0 +1,47 @@
+<svg class="garden-symbols" width="0" height="0" aria-hidden="true" data-reading-preserve>
+  <defs>
+    <path id="garden-picket" d="M3 65V13L17 2L31 13V65Z" fill="#f4be79" stroke="#945331" stroke-width="2"/>
+    <symbol id="garden-rail" viewBox="0 0 210 68">
+      <rect x="0" y="24" width="210" height="12" fill="#884d2d"/>
+      <rect x="0" y="49" width="210" height="12" fill="#884d2d"/>
+      {% for n in '012345' %}
+      <g transform="translate({% widthratio forloop.counter0 6 210 %} 0)">
+        <use href="#garden-picket"/>
+        <path d="M7 61V15L17 7" fill="none" stroke="#ffe2a4" stroke-width="3"/>
+        <path d="M22 41v16M13 18v15" stroke="#e6a460" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="17" cy="29" r="2.5" fill="#824a2e"/>
+        <circle cx="17" cy="54" r="2.5" fill="#824a2e"/>
+      </g>
+      {% endfor %}
+    </symbol>
+    <g id="garden-leaves" stroke-linecap="round">
+      <ellipse cx="49" cy="85" rx="27" ry="5" fill="#643f29" opacity=".55"/>
+      <path d="M49 82V31" stroke="#326646" stroke-width="7"/>
+      <path d="M49 82Q14 83 12 51Q43 49 49 82M50 82Q52 53 86 52Q83 81 50 82Z" fill="#86bc51" stroke="#326646" stroke-width="3"/>
+      <path d="M25 63L47 81M72 64L51 81" stroke="#408251" stroke-width="3"/>
+    </g>
+    <symbol id="garden-flower-0" viewBox="0 0 98 94">
+      <use href="#garden-leaves"/>
+      <path d="M28 30Q31 11 49 3Q67 11 70 30" fill="#f04448" stroke="#9a2f3e" stroke-width="2"/>
+      <path d="M20 10Q56 19 61 51Q14 60 20 10" fill="#ff7f69" stroke="#ae383b" stroke-width="2"/>
+      <path d="M78 10Q48 17 34 48Q80 68 78 10" fill="#ff534a" stroke="#ae383b" stroke-width="2"/>
+      <path d="M27 20Q26 34 32 39" fill="none" stroke="#ffbf96" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="garden-flower-1" viewBox="0 0 98 94">
+      <use href="#garden-leaves"/>
+      {% for n in '01234567' %}
+      <ellipse cx="49" cy="16" rx="9" ry="14" transform="rotate({% widthratio forloop.counter0 8 360 %} 49 32)" fill="#ffdf52" stroke="#d38522" stroke-width="2"/>
+      {% endfor %}
+      <circle cx="49" cy="32" r="14" fill="#99532d" stroke="#703c24" stroke-width="2"/>
+      <path d="M42 30L45 26L51 25" fill="none" stroke="#eea44d" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="garden-flower-2" viewBox="0 0 98 94">
+      <use href="#garden-leaves"/>
+      {% for n in '01234' %}
+      <circle cx="49" cy="17" r="15" transform="rotate({% widthratio forloop.counter0 5 360 %} 49 33)" fill="#c4a1ff" stroke="#764599" stroke-width="2.5"/>
+      {% endfor %}
+      <circle cx="49" cy="33" r="14" fill="#a775de"/>
+      <circle cx="49" cy="33" r="9" fill="#fff3d2" stroke="#754599" stroke-width="2"/>
+    </symbol>
+  </defs>
+</svg>
