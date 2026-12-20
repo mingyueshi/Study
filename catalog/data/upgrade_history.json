@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "67af76bde137f90c82169d8a2e7516c0706c6e23",
+      "date": "2026-12-20",
+      "title": "新增买卖英语专题、校园集市和购物小票练习"
+    },
+    {
       "revision": "3c8ce9d4b16dcb5f4154d486cf215ad7bee60b52",
       "date": "2026-12-20",
       "title": "新增赶车英语专题、公交时间演示和京沪往返车票练习"
