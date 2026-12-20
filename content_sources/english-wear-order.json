@@ -1,0 +1,38 @@
+{
+  "intro": "同一句叮嘱，衣物名称放在哪儿？看看一个动作能说出几种正确的句子。",
+  "tip": "说穿脱衣物时，put on 和 take off 都能拆开。your coat 这样的短名词词组可以放在中间，也可以放在末尾。换成 it 或 them，就只能放在中间。碰到新的短语动词，先查查它能不能拆开。",
+  "scenes": [
+    {
+      "id": "coat",
+      "label": "外套",
+      "caption": "说的是这一件外套。再提到 coat 时，可以用 it。",
+      "action": "put-on",
+      "zh": "穿上你的外套。",
+      "short": "把它穿上。"
+    },
+    {
+      "id": "gloves",
+      "label": "手套",
+      "caption": "只说一副手套，gloves 也是复数。脱下这两只手套，用 them 指代。",
+      "action": "take-off",
+      "zh": "脱下你的手套。",
+      "short": "把它们脱下来。"
+    },
+    {
+      "id": "boots",
+      "label": "靴子",
+      "caption": "挑一双靴子穿上。boots 是复数，指这一双靴子用 them。",
+      "action": "put-on",
+      "zh": "穿上你的靴子。",
+      "short": "把它们穿上。"
+    },
+    {
+      "id": "hat",
+      "label": "帽子",
+      "caption": "要摘下的是这一顶帽子。hat 是单数，可以用 it 代替。",
+      "action": "take-off",
+      "zh": "摘下你的帽子。",
+      "short": "把它摘下来。"
+    }
+  ]
+}

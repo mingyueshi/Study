@@ -18,7 +18,9 @@ def _example_valid(item):
 
 
 def overview_row(info, word, *, pos, example=None, key=None):
-    if not (isinstance(info, dict) and isinstance(info.get('ipa'), str) and _IPA.fullmatch(info['ipa'])
+    if not (isinstance(info, dict) and isinstance(info.get('ipa'), str)
+            and len(info['ipa'].split(' ')) == len(word.split())
+            and all(_IPA.fullmatch(part) for part in info['ipa'].split(' '))
             and _chinese(info.get('meaning')) and _chinese(info.get('usage')) and _chinese(pos)):
         raise ImproperlyConfigured(f'{word} 的概览需要美式音标、词性、中文释义和用法')
     if example is None:

@@ -1,0 +1,250 @@
+{
+  "title": "穿上、穿着还是脱下？",
+  "intro": "先分清动作和状态，再看动词后面接人还是衣物。看图改错时只换画线处。听辨时可以重听或展开原文，答对后再看照片认一认物品。",
+  "fill": [
+    {
+      "id": "coat", "target": "pair-action",
+      "en": "Please ___ your coat before you go out.", "answer": "put on",
+      "clue": "外面下雪了，外套还挂在门边。提醒弟弟出门前穿好它。",
+      "hints": {
+        "take off": "想一想，外套还在衣钩上，能从身上脱下来吗？",
+        "puts on": "动作选对了。Please 开头请人做事，紧跟的动词要用原形。"
+      },
+      "why": "把外套从衣钩上拿下来穿到身上，说 put on your coat。要描述穿好后的样子，可以说 You're wearing a coat."
+    },
+    {
+      "id": "school", "target": "pair-ready",
+      "en": "We ___ our uniforms all day at school.", "answer": "wear",
+      "clue": "从早上进校到下午放学，校服一直穿在身上。",
+      "hints": {
+        "dress": "dress 后接人时表示给人穿衣。这里紧跟的是校服 our uniforms。",
+        "wears": "再看看主语。一个人可以说 She wears，这里说的是我们 We。"
+      },
+      "why": "这里说的是平时穿什么，用 We wear。our uniforms 是穿的衣物，all day 说这种状态持续了一整天。"
+    },
+    {
+      "id": "mud", "target": "pair-opposite",
+      "en": "Please ___ your muddy boots at the door.", "answer": "take off",
+      "clue": "刚从泥地回来，请把沾满泥的靴子留在门口，穿袜子进屋。",
+      "hints": {
+        "put on": "put on 会把靴子穿到脚上。想一想，进屋前靴子要留在哪儿？",
+        "took off": "请人现在做一件事，用动词原形。took off 说的是过去发生的事。"
+      },
+      "why": "脚从靴子里抽出来，靴子留在门口，用 take off your boots。"
+    },
+    {
+      "id": "sister", "target": "pair-person",
+      "en": "Can you ___ my little sister while I make breakfast?", "answer": "dress",
+      "clue": "妹妹还小。我去做早饭，想请你帮她穿衣服。",
+      "hints": {
+        "put on": "put on 后面可以接妹妹的外套 her coat。这里紧跟的是妹妹本人。",
+        "dresses": "Can you 后面接动词原形。再看看哪个选项能直接接人。"
+      },
+      "why": "my little sister 是需要帮忙的人。dress my little sister 就是给妹妹穿衣服。"
+    },
+    {
+      "id": "sun",
+      "en": "Every morning, Sam ___ a sun hat before he steps outside.", "answer": "puts on",
+      "clue": "山姆每天出门前都会从架子上拿一顶遮阳帽戴上。",
+      "hints": {
+        "takes off": "这会把帽子从头上摘下来。山姆是准备出门遮阳。",
+        "putting on": "单独的 putting on 不能作这里的谓语。Every morning 提示这是日常习惯。"
+      },
+      "why": "讲一个人的习惯用 Sam puts on。只给 put 加 s，后面的 on 保持原样。"
+    },
+    {
+      "id": "board",
+      "en": "Mia ___ glasses so she can see the board clearly.", "answer": "wears",
+      "clue": "米娅上课时一直戴着眼镜，才能看清黑板。说说她平时的习惯。",
+      "hints": {
+        "wear": "主语 Mia 是一个人，用一般现在时讲她的习惯，动词要有变化。",
+        "takes off": "takes off glasses 表示摘眼镜。米娅需要眼镜帮她看清黑板。"
+      },
+      "why": "眼镜戴在脸上也可以用 wear。说米娅平时戴眼镜，用 Mia wears glasses。"
+    },
+    {
+      "id": "pool",
+      "en": "Dad always ___ his watch before he swims.", "answer": "takes off",
+      "clue": "爸爸的手表怕水。每次下水前，他都把表摘下来放进柜子里。",
+      "hints": {
+        "puts on": "puts on his watch 是把表戴上。下水时爸爸的表在柜子里。",
+        "take off": "方向是对的。主语 Dad 指一个人，说他的习惯时要给 take 加 s。"
+      },
+      "why": "摘表和脱鞋都能用 take off。这里说爸爸每次都会摘表，所以用 Dad always takes off his watch。"
+    },
+    {
+      "id": "himself", "target": "pair-person",
+      "en": "Our son ___ himself every morning.", "answer": "dresses",
+      "clue": "儿子每天早上都自己穿衣服，已经不用大人帮忙了。",
+      "hints": {
+        "puts on": "himself 指儿子自己。puts on 后面要说他穿上的那件衣物。",
+        "dress": "Our son 是一个人。想一想，以 ss 结尾的动词怎么变第三人称单数？"
+      },
+      "why": "dress himself 强调给自己穿衣。说儿子的日常习惯，dress 加 es，写成 dresses。"
+    },
+    {
+      "id": "rain", "target": "pair-past",
+      "en": "When the rain stopped, I ___ my raincoat and hung it up to dry.", "answer": "took off",
+      "clue": "雨停后，我把身上的雨衣脱下来，挂起来晾干。",
+      "hints": {
+        "put on": "put on 也能表示过去，但穿上雨衣与紧接着把它挂起来晾干的动作不符。",
+        "take off": "stopped 和 hung 都在讲过去。take 也要换成过去式。"
+      },
+      "why": "脱下和挂起是先后发生的两件事。take 的过去式是 took，所以用 took off。"
+    },
+    {
+      "id": "concert",
+      "en": "What did you have on at the concert? I ___ a green shirt.", "answer": "wore",
+      "clue": "朋友问你上次听音乐会时穿着什么。用一句话回答。",
+      "hints": {
+        "wear": "问句里的 did 提醒你回忆过去。答句里没有 did，动词要自己变成过去式。",
+        "took off": "took off 交代脱了什么。问题问的是那时穿在身上的衣服。"
+      },
+      "why": "这里 have on 表示穿着。回答过去穿着什么，用 wear 的过去式 wore。"
+    },
+    {
+      "id": "hurry", "target": "pair-ready",
+      "en": "I got ___ in five minutes and ran for the bus.", "answer": "dressed",
+      "clue": "闹钟没响，我只用五分钟就穿好衣服，跑去赶公交车了。",
+      "hints": {
+        "dress": "表示穿好衣服，get 后面要接 dress 的过去分词。想想 dress 的词尾要加什么。",
+        "wore": "wore 是 wear 的过去式，前面不用再加 got。句子里也没有说穿着哪件衣服。"
+      },
+      "why": "get dressed 表示穿好衣服。讲过去把 get 变成 got，dressed 保持不变。in five minutes 说的是用了多久。"
+    },
+    {
+      "id": "race", "target": "pair-action",
+      "en": "Wait for me! I'm still ___ my running shoes.", "answer": "putting on",
+      "clue": "大家准备起跑，我的一只脚刚伸进鞋里，另一只鞋还在手上。",
+      "hints": {
+        "taking off": "这是把鞋脱下来。再看看起跑前，脚正往鞋里伸，还是从鞋里抽出来？",
+        "put on": "这里的 I'm 是 I am。描述正在做的动作，am 后面需要动词的 -ing 形式。"
+      },
+      "why": "鞋还没穿好，动作正在进行。put 先双写 t 再加 ing，说 I'm still putting on my running shoes."
+    }
+  ],
+  "fix": [
+    {
+      "id": "gloves", "photo": "gloves",
+      "en": "I'm ___ my gloves so I can fold them up.", "answer": "taking off", "wrong": "putting on",
+      "clue": "我正把手从手套里抽出来，准备像照片里那样把手套叠好。",
+      "hints": {
+        "putting on": "putting on 说的是把手伸进手套里。想想叠好手套前需要先做什么。",
+        "took off": "脱的方向对了。I'm 后面要用 -ing 形式表示动作还在进行。"
+      },
+      "why": "take off my gloves 是脱掉手套。现在还在脱，take 去掉末尾的 e 再加 ing，变成 taking off。"
+    },
+    {
+      "id": "sunhat", "photo": "hat", "target": "pair-past",
+      "en": "Yesterday she ___ a sun hat and sat down for a photo.", "answer": "put on", "wrong": "puts on",
+      "clue": "昨天拍这张照片前，她先戴上了这顶宽檐帽，然后坐下。",
+      "hints": {
+        "took off": "时态对了。再看拍照时帽子还在不在她头上。",
+        "puts on": "主语是 she，但 Yesterday 说明在讲昨天，动词要用过去式。"
+      },
+      "why": "put 的原形和过去式拼写相同。昨天先戴上帽子再坐下，两个动作分别是 put on 和 sat down。"
+    },
+    {
+      "id": "helmet", "photo": "helmet", "target": "pair-accessory",
+      "en": "The girl is ___ a pink helmet in this picture.", "answer": "wearing", "wrong": "wears",
+      "clue": "看照片，说说女孩头上戴着什么。",
+      "hints": {
+        "wears": "The girl wears ... 可以单独成句。画线前已经有 is，不能再接 wears。",
+        "taking off": "taking off 表示正在摘头盔。这里只描述头盔戴在头上的样子。"
+      },
+      "why": "is wearing 能说此刻戴着什么。虽然形式是 is 加 -ing，句子描述的依然是戴好后的状态。"
+    },
+    {
+      "id": "scarf", "photo": "scarf",
+      "en": "Mom is ___ the baby for a walk.", "answer": "dressing", "wrong": "putting on",
+      "clue": "出门前，妈妈正给宝宝穿衣服。等会儿还要给他围上像图中这样的围巾。",
+      "hints": {
+        "putting on": "putting on 后面可以接 a scarf 这样的衣物。这里紧跟的是需要帮助的宝宝 the baby。",
+        "dressed": "Mom is dressed 表示妈妈已经穿好了。再看后面的 the baby，谁在给谁穿衣服？"
+      },
+      "why": "给宝宝穿衣服说 dress the baby。妈妈正在帮忙，所以用 Mom is dressing the baby."
+    },
+    {
+      "id": "blue", "photo": "blue-dress",
+      "en": "I've been ___ blue every day this week.", "answer": "wearing", "wrong": "wore",
+      "clue": "看图想想衣服的颜色。这一周到现在，我每天都穿蓝色。",
+      "hints": {
+        "wore": "wore 可以说过去某天穿了什么。这里已经有 I've been，后面要用 -ing 形式来表达持续或反复。",
+        "dressing": "说颜色可以用 dressing in blue。画线后直接接 blue，少了 in。"
+      },
+      "why": "wear blue 可以泛指穿蓝色衣服。I've been wearing blue 里的 have been wearing 表示从之前持续或反复到现在。"
+    },
+    {
+      "id": "uniform", "photo": "uniform", "target": "pair-ready",
+      "en": "Both students are ___ in striped shirts.", "answer": "dressed", "wrong": "wearing",
+      "clue": "描述照片中两位学生的穿着。画线后面的 in 要保留。",
+      "hints": {
+        "wearing": "可以说 are wearing striped shirts。画线后还留着一个 in，这里不能直接套用。",
+        "dressing": "are dressing 说正在穿衣服。照片里两位学生的衬衫已经穿好了。"
+      },
+      "why": "be dressed in 后面可以接颜色或衣物。主语是两名学生，所以说 Both students are dressed in striped shirts."
+    }
+  ],
+  "listen": [
+    {
+      "id": "glasses", "photo": "glasses", "target": "pair-accessory",
+      "sentence": "Could you take off your glasses for the photo?",
+      "clue": "听摄影师提出了什么请求。", "answer": "请对方摘下眼镜拍照。",
+      "hints": {
+        "请对方戴着眼镜拍照。": "听听 glasses 前面的 off。镜框要离开脸了。",
+        "请对方帮摄影师摘下眼镜。": "听清是 your glasses 还是 my glasses。眼镜属于谁？"
+      },
+      "why": "Could you ...? 是客气的请求。take off your glasses 表示请对方摘下自己的眼镜。"
+    },
+    {
+      "id": "boots", "photo": "boots",
+      "sentence": "I put on my boots before I went outside.",
+      "clue": "留意 before 前后提到了哪两件事。", "answer": "我穿上靴子才出门。",
+      "hints": {
+        "我出门以后才穿上靴子。": "before I went outside 说明前面的动作发生在出门之前。",
+        "我脱了靴子才出门。": "再听 boots 前面的小词，是 on 还是 off？"
+      },
+      "why": "put on 是穿上。went 告诉我们事情发生在过去，before 说明先穿靴子，再出门。"
+    },
+    {
+      "id": "shoes", "photo": "shoes",
+      "sentence": "Jo took off her shoes as soon as she came in.",
+      "clue": "听听乔什么时候对鞋子做了什么。", "answer": "乔一进门就脱了鞋。",
+      "hints": {
+        "乔进门前就脱了鞋。": "as soon as she came in 表示她一进来就做了这件事。",
+        "乔一进门就穿上了鞋。": "took off 的方向是从脚上脱下来。再听一遍 off。"
+      },
+      "why": "took off 是 take off 的过去式。动作说在前面，但要结合 as soon as 理解先后，进门后立刻脱鞋。"
+    },
+    {
+      "id": "winter", "photo": "coat", "target": "pair-person",
+      "sentence": "I can dress myself, but I still need help with my coat.",
+      "clue": "留意 but 后面的话，说话人还有什么需要帮忙的地方？", "answer": "我会自己穿衣服，但穿外套还要人帮忙。",
+      "hints": {
+        "我只会自己穿外套，其他衣服要人帮忙。": "注意 need help with 后面跟的是哪件衣服。那一件才需要人帮忙。",
+        "我会给别人穿衣服，自己的外套却要人帮忙。": "听清 dress 后面的 myself。这里是谁给谁穿衣服？"
+      },
+      "why": "dress myself 表示自己穿衣服。but 引出一个例外，穿外套这件事还得请人帮忙。"
+    },
+    {
+      "id": "hat", "photo": "hat", "target": "pair-opposite",
+      "sentence": "Don't put on your hat until your hair is dry.",
+      "clue": "听听对方建议什么时候戴帽子。", "answer": "等头发干了再戴帽子。",
+      "hints": {
+        "趁头发还湿着就戴上帽子。": "开头的 Don't 要和后面的 until 一起听。现在还要等一等。",
+        "等头发干了再把帽子摘下来。": "听准 put on，指的是把帽子戴到头上。"
+      },
+      "why": "Don't ... until ... 表示等到某一刻再做某事。这里要等的是 your hair is dry，也就是头发干了。"
+    },
+    {
+      "id": "team", "photo": "blue-dress", "target": "pair-action",
+      "sentence": "Who's wearing blue in the group photo?",
+      "clue": "听清说话人想从合照中找出谁。", "answer": "合照中谁穿着蓝色衣服？",
+      "hints": {
+        "合照中谁正在把蓝色衣服穿上？": "听到 -ing 不一定是正在穿衣的动作。想想合照记录的是谁身上的颜色。",
+        "谁给穿蓝色衣服的人拍了合照？": "Who's wearing blue 问的是穿蓝色衣服的人，句中没有问谁按下了快门。"
+      },
+      "why": "Who's 是 Who is 的缩写。wearing blue 表示身上穿着蓝色，in the group photo 说明要在合照里找人。"
+    }
+  ]
+}

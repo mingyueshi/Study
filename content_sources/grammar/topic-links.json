@@ -26,6 +26,11 @@
       "sample": "look at · see · watch · read"
     },
     {
+      "route": "english-wear",
+      "focus": "穿戴动作与状态",
+      "sample": "put it on · wear a hat · take it off · get dressed"
+    },
+    {
       "route": "english-borrow",
       "focus": "借用与归还",
       "sample": "borrow from · lend to · keep for · return by"
@@ -91,7 +96,8 @@
         "english-looking",
         "english-speaking",
         "english-bring",
-        "english-borrow"
+        "english-borrow",
+        "english-wear"
       ],
       "reference": "词性、主谓结构和四种句子用途"
     },

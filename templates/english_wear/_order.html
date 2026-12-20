@@ -1,0 +1,48 @@
+<section class="sp-section wear-order" id="order" aria-labelledby="order-title">
+  <h2 id="order-title">换成 it 或 them，位置变了吗？</h2>
+  <p class="sp-intro">{{ order.intro }}</p>
+  <div class="sp-switch" role="group" aria-label="选择衣物" data-order-scenes hidden>
+    {% for scene in order.scenes %}
+    <button type="button" data-order-scene="{{ scene.id }}" aria-controls="order-{{ scene.id }}">{{ scene.label }}</button>
+    {% endfor %}
+  </div>
+  {% for scene in order.scenes %}
+  <article class="sp-{{ scene.action }}" id="order-{{ scene.id }}" data-order-panel="{{ scene.id }}" data-sp-unit aria-labelledby="order-{{ scene.id }}-title">
+    <div class="wear-order-task">
+      <figure>
+        {% include 'english_speaking/_photo.html' with photo=scene.photo %}
+        <figcaption>{{ scene.photo.caption }} <a class="sp-credit" href="#credit-{{ scene.photo.id }}">照片来源</a></figcaption>
+      </figure>
+      <div>
+        <h3 id="order-{{ scene.id }}-title">{{ scene.zh }}</h3>
+        <div data-order-game hidden>
+          <div class="sp-switch" role="group" aria-label="选择要放入的词块">
+            <button type="button" data-order-form="noun">名词词组 <b lang="en">{{ scene.noun }}</b></button>
+            <button type="button" data-order-form="pronoun">代词 <b lang="en">{{ scene.pronoun }}</b></button>
+          </div>
+          <div class="wear-order-line" role="group" aria-label="点空位放入选中的词块">
+            <span lang="en">{{ scene.verb }}</span>
+            <button type="button" data-order-slot="middle" aria-label="放在 {{ scene.verb }} 和 {{ scene.particle }} 中间"><span>中间</span></button>
+            <span lang="en">{{ scene.particle }}</span>
+            <button type="button" data-order-slot="end" aria-label="放在 {{ scene.particle }} 后面"><span>末尾</span></button>
+            <span>.</span>
+          </div>
+          <p data-order-feedback role="status" data-order-hint="点空位，试着把选中的词块放进去。"
+             data-order-error="{{ scene.pronoun }} 要放在 {{ scene.verb }} 和 {{ scene.particle }} 中间。再试试。"></p>
+          <div class="sp-switch wear-order-progress">
+            <span>已拼出 <b data-order-count>0</b> / {{ scene.answers|length }} 句</span>
+            <button type="button" data-order-reset>本组重来</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wear-order-answers">
+      {% for line in scene.answers %}
+      <div data-order-answer="{{ line.id }}">{% include 'english_speaking/_sentence.html' with example=line %}</div>
+      {% endfor %}
+    </div>
+    <p class="sp-audio-status" data-sp-audio role="status"></p>
+  </article>
+  {% endfor %}
+  <p class="sp-takeaway">{{ order.tip }}</p>
+</section>

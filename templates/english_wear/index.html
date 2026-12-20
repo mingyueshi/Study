@@ -1,0 +1,21 @@
+{% extends 'grammar/_verb_topic.html' %}
+{% load static %}
+{% block verb_title %}put on、wear、take off、dress，穿衣怎么说？{% endblock %}
+{% block verb_hero %}
+  {% include 'grammar/_topic_hero.html' with title="put on、wear、take off、dress，穿衣怎么说？" intro="“她在戴帽子”和“她戴着帽子”有什么区别？给宝宝穿衣服时，动词后面该接人还是衣服？" only %}
+{% endblock %}
+{% block activity_styles %}
+<link rel="stylesheet" href="{% static 'english_wear/wear.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'english_wear/order.css' %}?v=1">
+{% endblock %}
+{% block activity_scripts %}
+<script src="{% static 'english_wear/wear.js' %}?v=1" defer></script>
+<script src="{% static 'english_wear/order.js' %}?v=1" defer></script>
+{% endblock %}
+{% block observation %}{% include 'english_wear/_stages.html' %}{% endblock %}
+{% block cards_heading %}穿上、穿着、脱下、给人穿衣{% endblock %}
+{% block activity %}{% include 'english_wear/_order.html' %}{% endblock %}
+{% block textbook %}{% include 'english_wear/_reading.html' %}{% endblock %}
+{% block observation_link %}<a href="#stages">看动作选词</a>{% endblock %}
+{% block activity_link %}<a href="#order">it 和 them 放哪里</a>{% endblock %}
+{% block textbook_link %}<a href="#reading">我穿着它呢</a>{% endblock %}

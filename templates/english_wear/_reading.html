@@ -1,0 +1,27 @@
+<section class="sp-section sp-wear" id="reading" aria-labelledby="reading-title" data-sp-unit>
+  <h2 id="reading-title">我穿着它呢！</h2>
+  <p class="sp-intro">四年级下册第六单元《我穿着它呢》两段节选。
+    <a class="sp-more" href="{% url 'collection' code='primary-english-second' %}?unit=4b-u6&amp;tab=texts">回到课文 →</a>
+  </p>
+  <div class="wear-reading">
+    <figure>
+      {% include 'english_speaking/_photo.html' with photo=reading.photo %}
+      <figcaption>橱窗里的蓝色连衣裙 · <a class="sp-credit" href="#credit-blue-dress">照片来源</a></figcaption>
+    </figure>
+    <div>
+      {% for line in reading.lines %}
+      {% if forloop.first %}<h3>派对前，聊聊想穿什么</h3>{% elif forloop.counter == 3 %}<h3>再见面时，Amy 没认出那条裙子</h3>{% endif %}
+      <button type="button" class="sp-sentence" data-sp-say="{{ line.en }}">
+        <span lang="en"><b>{{ line.who }}</b> {{ line.en }}</span>
+        <span class="sp-zh">{{ line.zh }}</span>
+        {% include 'english_speaking/_speaker.html' %}
+      </button>
+      {% endfor %}
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+      <details class="sp-compare">
+        <summary>{{ reading.question }}</summary>
+        <p class="sp-tip">{{ reading.tip }}</p>
+      </details>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,44 @@
+.wear-order { container-type: inline-size; }
+[data-order-panel] { scroll-margin-block-start: 1rem; }
+[data-order-panel]:not([hidden]) + [data-order-panel] { margin-top: 1.2rem; }
+.wear-order-task { display: grid; grid-template-columns: 34% minmax(0, 1fr); align-items: center; gap: 1rem; }
+.wear-order-task figure { margin: 0; }
+.wear-order-task img { aspect-ratio: 1.45; object-fit: cover; }
+.wear-order-task figcaption { margin-top: .3rem; color: var(--muted); font-size: .88em; }
+.wear-order-task .sp-credit { font-size: inherit; margin: 0; }
+.wear-order-task h3 { margin: 0 0 .6rem; font-size: 1.1em; }
+[data-order-form] { gap: .45em; }
+.wear-order-line {
+  display: grid; grid-template-columns: auto 1fr auto 1fr auto; gap: .5em; align-items: center;
+  font-size: clamp(19px, 2.9cqi, 28px); line-height: 1.25; font-weight: 700;
+}
+[data-order-slot] {
+  min-height: 2.8em; padding: .3em; border: 2px dashed var(--sp-tint-line); border-radius: .48em;
+  font: inherit; color: var(--sp-color); background: var(--white); cursor: pointer;
+}
+[data-order-slot][aria-pressed="false"] { font-size: .82em; min-height: 3.42em; }
+[data-order-slot]:hover, [data-order-slot][aria-pressed="true"] { border-color: var(--sp-color); background: var(--sp-soft); }
+[data-order-slot][aria-pressed="true"] { border-style: solid; }
+[data-order-feedback] { margin: .55rem 0 .35rem; }
+[data-order-feedback][data-wrong] { color: var(--orange); font-weight: 650; }
+.wear-order-progress { align-items: center; justify-content: space-between; margin-bottom: 0; font-size: .92em; }
+.wear-order-progress span { color: var(--muted); }
+.wear-order-progress b { font-size: 1.2em; color: var(--green-dark); }
+.wear-order-answers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
+.wear-order-answers .sp-sentence { margin-top: .75rem; }
+.wear-order-answers [lang="en"] { font-size: clamp(18px, 2cqi, 22px); }
+/* 没有脚本时，图旁直接并排呈现三种说法。 */
+[data-order-panel]:has([data-order-game][hidden]) {
+  display: grid; grid-template-columns: 34% minmax(0, 1fr); column-gap: 1rem; align-items: center;
+}
+.wear-order-task:has([data-order-game][hidden]) { display: contents; }
+.wear-order-task:has([data-order-game][hidden]) figure { grid-row: span 2; }
+.wear-order-task:has([data-order-game][hidden]) > div { align-self: end; }
+.wear-order-task:has([data-order-game][hidden]) + .wear-order-answers { grid-template-columns: minmax(0, 1fr); align-self: start; gap: 0; }
+html[data-reading-theme="dark"] .wear-order :is([data-order-slot], [data-order-reset]) {
+  color: color-mix(in srgb, var(--sp-color) 52%, var(--ink));
+}
+@container (max-width: 52em) {
+  .wear-order-task img { aspect-ratio: 1; }
+  .wear-order-answers { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}

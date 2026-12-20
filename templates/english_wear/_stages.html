@@ -1,0 +1,56 @@
+<section class="sp-section" id="stages" aria-labelledby="stages-title">
+  <h2 id="stages-title">同一件物品，三个时刻</h2>
+  <p class="sp-intro">看实景认物品，再看图里的动作。三句话都用 <span lang="en">is</span> 加 <span lang="en">-ing</span>，意思有什么不同？</p>
+  {% include 'english_wear/_illustrations.html' %}
+  <div class="sp-switch" role="group" aria-label="选择物品" data-wear-items hidden>
+    {% for item in stages %}
+    <button type="button" data-wear-item="{{ item.id }}" aria-controls="stage-{{ item.id }}">{{ item.label }}</button>
+    {% endfor %}
+  </div>
+  {% for item in stages %}
+  <article class="wear-scene" id="stage-{{ item.id }}" data-wear-scene="{{ item.id }}" aria-label="{{ item.label }}" data-sp-unit>
+    <figure>
+      {% include 'english_speaking/_photo.html' with photo=item.photo priority=forloop.first %}
+      <figcaption>{{ item.photo.alt }} <a class="sp-credit" href="#credit-{{ item.id }}">照片来源</a></figcaption>
+    </figure>
+    <div>
+      <div class="sp-switch wear-moments" role="group" aria-label="选择时刻" data-wear-moments hidden>
+        {% for step in item.steps %}
+        <button type="button" data-wear-moment="{{ step.example.family }}" aria-controls="moment-{{ item.id }}-{{ forloop.counter }}">
+          <svg viewBox="0 0 168 125" aria-hidden="true" style="background-color:#fff7e6">
+            <use href="#wear-portrait"/>
+            <use class="wear-accessory" href="#wear-{{ item.id }}"/>
+            {% if forloop.counter != 2 %}<use class="wear-arrow" href="#wear-direction"/>{% endif %}
+          </svg>
+          <span>{{ step.moment }}</span>
+        </button>
+        {% endfor %}
+      </div>
+      {% for step in item.steps %}
+      <div class="sp-stage" id="moment-{{ item.id }}-{{ forloop.counter }}" data-wear-step="{{ step.example.family }}">
+        <noscript><h3>{{ step.moment }}</h3></noscript>
+        <p class="sp-prompt">{{ step.clue }}</p>
+        <div data-wear-try hidden>
+          <p class="sp-cloze" lang="en">{{ step.example.before }}<strong>_____</strong>{{ step.example.after }}</p>
+          <div class="sp-switch sp-picks" role="group" aria-label="补全句子">
+            {% for choice in item.steps %}
+            <button type="button" lang="en" data-wear-pick="{{ choice.example.family }}">{{ choice.example.word }}</button>
+            {% endfor %}
+          </div>
+          <p role="status" data-wear-hint></p>
+        </div>
+        <div class="sp-{{ step.example.family }}" data-wear-answer>
+          {% include 'english_speaking/_sentence.html' with example=step.example %}
+          <p class="sp-tip">{{ step.tip }}</p>
+          <div class="sp-switch" data-wear-actions hidden>
+            <button type="button" data-wear-again>再试一次</button>
+            <button type="button" data-wear-next>{% if not forloop.last %}下一个时刻{% elif not forloop.parentloop.last %}换件物品{% else %}回到开头{% endif %} →</button>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+  </article>
+  {% endfor %}
+</section>

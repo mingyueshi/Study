@@ -1,0 +1,180 @@
+{
+  "stages": [
+    {
+      "id": "hat", "label": "帽子", "subject": "Mia",
+      "steps": [
+        {"moment": "出门前", "clue": "Mia 把帽子往头上戴，帽檐还没落稳。", "zh": "Mia 正在戴帽子。", "tip": "帽子从手里移到头上。这里说的是戴上去的动作。"},
+        {"moment": "散步时", "clue": "Mia 在散步。帽子一直稳稳地待在她头上。", "zh": "Mia 戴着帽子。", "tip": "帽子已经在头上了。is wearing 说的是此刻的穿戴状态。"},
+        {"moment": "进屋后", "clue": "Mia 把帽子从头上往上提，准备挂起来。", "zh": "Mia 正在摘帽子。", "tip": "帽子正离开头部。摘帽子和脱外套都可以用 take off。"}
+      ]
+    },
+    {
+      "id": "glasses", "label": "眼镜", "subject": "Amy",
+      "steps": [
+        {"moment": "看书前", "clue": "Amy 打开眼镜盒，正把眼镜架到鼻梁上。", "zh": "Amy 正在戴眼镜。", "tip": "从盒子里拿出来，往脸上戴。注意眼镜还在移动。"},
+        {"moment": "阅读中", "clue": "Amy 正翻着书。眼镜一直架在鼻梁上。", "zh": "Amy 戴着眼镜。", "tip": "想描述她现在的样子，就说她戴着什么。"},
+        {"moment": "合上书", "clue": "Amy 抓住镜腿，把眼镜从脸上取下来。", "zh": "Amy 正在摘眼镜。", "tip": "眼镜从脸上取下。换成代词时，可以说 take them off。"}
+      ]
+    },
+    {
+      "id": "scarf", "label": "围巾", "subject": "Zoe",
+      "steps": [
+        {"moment": "起风了", "clue": "Zoe 正把围巾往脖子上绕。", "zh": "Zoe 正在围上围巾。", "tip": "围上围巾和穿上衣服一样，都有从没戴到戴好的过程。"},
+        {"moment": "等车时", "clue": "Zoe 在等车，围巾好好地围在脖子上。", "zh": "Zoe 围着围巾。", "tip": "英语用 wear 描述穿着、戴着或围着的状态。"},
+        {"moment": "回到家", "clue": "Zoe 正把围巾从脖子上解下来。", "zh": "Zoe 正在取下围巾。", "tip": "围巾正在离开脖子。说取下来用 take off。"}
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "put-on", "photo": "coat", "label": "穿上去的动作",
+      "overview": {"ipa": "pʊt ɑːn", "meaning": "穿上，戴上", "usage": "把衣物穿戴到身上。代词放中间"},
+      "rule": "出门前把外套穿到身上，用 put on。已经穿好的那一刻，动作就完成了。",
+      "note": "put 的原形和过去式拼写、读音相同。现在分词要双写 t，写成 putting。",
+      "examples": [
+        {"before": "Please ", "word": "put on", "after": " your coat.", "zh": "请穿上外套。"},
+        {"before": "Amy ", "word": "puts on", "after": " her shoes by the door.", "zh": "Amy 在门边穿上鞋。"},
+        {"before": "I ", "word": "put on", "after": " my boots yesterday.", "zh": "我昨天穿上了靴子。"},
+        {"before": "Dad is ", "word": "putting on", "after": " his glasses.", "zh": "爸爸正在戴眼镜。"}
+      ],
+      "wrong": {"bad": "Please put on it.", "good": "Please put it on."}
+    },
+    {
+      "id": "wear", "photo": "uniform", "label": "已经穿在身上",
+      "overview": {"ipa": "wer", "meaning": "穿着，戴着", "usage": "描述现在的穿戴或平时的习惯"},
+      "rule": "说平时穿什么可以用 wear。想描述此刻的样子，可以用 am、is 或 are 加 wearing。",
+      "note": "wear 后可接衣服、眼镜、手表等。过去式是 wore，过去分词是 worn。",
+      "examples": [
+        {"before": "We ", "word": "wear", "after": " uniforms at school.", "zh": "我们在学校穿校服。"},
+        {"before": "Sam ", "word": "wears", "after": " glasses for reading.", "zh": "Sam 看书时戴眼镜。"},
+        {"before": "I ", "word": "wore", "after": " a blue shirt yesterday.", "zh": "我昨天穿的是一件蓝衬衫。"},
+        {"before": "She's ", "word": "wearing", "after": " a scarf.", "zh": "她围着一条围巾。"}
+      ],
+      "wrong": {"bad": "She is wear a hat.", "good": "She is wearing a hat."}
+    },
+    {
+      "id": "take-off", "photo": "shoes", "label": "从身上取下来",
+      "overview": {"ipa": "teɪk ɑːf", "meaning": "脱下，摘下", "usage": "把衣物从身上取下。代词放中间"},
+      "rule": "鞋子从脚上脱下来，眼镜从脸上摘下来，方向一样，都可以用 take off。",
+      "note": "变过去式时只改 take，off 保持不变。shoes 是复数，用 them 来代替。",
+      "examples": [
+        {"before": "Please ", "word": "take off", "after": " your shoes.", "zh": "请脱鞋。"},
+        {"before": "He ", "word": "takes off", "after": " his hat indoors.", "zh": "他进屋会摘下帽子。"},
+        {"before": "I ", "word": "took off", "after": " my wet socks.", "zh": "我脱掉了湿袜子。"},
+        {"before": "Mia is ", "word": "taking off", "after": " her gloves.", "zh": "Mia 正在脱手套。"}
+      ],
+      "wrong": {"bad": "Take off them, please.", "good": "Take them off, please."}
+    },
+    {
+      "id": "dress", "photo": "blue-dress", "label": "给谁穿衣服？",
+      "overview": {"ipa": "dres", "meaning": "给人穿衣", "usage": "接人表示给谁穿。自己穿衣用 get dressed"},
+      "rule": "dress the child 是给孩子穿衣服。要说给孩子穿上什么，可以说 dress the child in a coat。",
+      "note": "自己会穿衣服可以说 I can dress myself. 在 a dress 里，dress 是名词，意思是“连衣裙”。",
+      "examples": [
+        {"before": "Can you ", "word": "dress", "after": " the baby?", "zh": "你能给宝宝穿衣服吗？"},
+        {"before": "She ", "word": "dresses", "after": " her doll in blue.", "zh": "她给玩偶穿上蓝色的衣服。"},
+        {"before": "Dad ", "word": "dressed", "after": " the baby in a warm coat.", "zh": "爸爸给宝宝穿上了暖和的外套。"},
+        {"before": "Leo is ", "word": "dressing", "after": " himself.", "zh": "Leo 正在自己穿衣服。"}
+      ],
+      "wrong": {"bad": "I dress my coat every morning.", "good": "I put on my coat every morning."}
+    }
+  ],
+  "pairs": [
+    {
+      "id": "action", "label": "动作和状态", "title": "都有 is 和 -ing，为什么画面不同？",
+      "a": {"id": "put-on", "photo": "hat", "en": "putting on a hat", "zh": "正在往头上戴", "sentence": {"before": "Mia is ", "word": "putting on", "after": " a hat.", "zh": "Mia 正在戴上一顶帽子。"}},
+      "b": {"id": "wear", "photo": "hat", "en": "wearing a hat", "zh": "帽子戴在头上", "sentence": {"before": "Mia is ", "word": "wearing", "after": " a hat.", "zh": "Mia 戴着一顶帽子。"}},
+      "tip": "两句都说现在。第一句说她正在往头上戴帽子。第二句描述她此刻的样子，帽子可能已经戴了很久。"
+    },
+    {
+      "id": "opposite", "label": "相反方向", "title": "手套要到手上去，还是要从手上下来？",
+      "a": {"id": "put-on", "photo": "gloves", "en": "put on your gloves", "zh": "戴上手套", "sentence": {"before": "It's cold. ", "word": "Put on", "after": " your gloves.", "zh": "天冷了，戴上手套。"}},
+      "b": {"id": "take-off", "photo": "gloves", "en": "take off your gloves", "zh": "脱下手套", "sentence": {"before": "We're inside. ", "word": "Take off", "after": " your gloves.", "zh": "我们进屋了，脱下手套吧。"}},
+      "tip": "同一副手套，方向相反。换成 them 时，试着说 Put them on. 和 Take them off."
+    },
+    {
+      "id": "person", "label": "后面接谁", "title": "妈妈给宝宝穿，还是给自己穿？",
+      "a": {"id": "dress", "photo": "coat", "en": "dress the baby", "zh": "给宝宝穿衣服", "sentence": {"before": "Mum will ", "word": "dress", "after": " the baby in a coat.", "zh": "妈妈会给宝宝穿上外套。"}},
+      "b": {"id": "put-on", "photo": "coat", "en": "put on a coat", "zh": "穿上外套", "sentence": {"before": "Mum will ", "word": "put on", "after": " a coat.", "zh": "妈妈会给自己穿上外套。"}},
+      "tip": "第一句里穿外套的是宝宝，dress 后接人，in 引出衣物。第二句里穿外套的是妈妈，put on 后接她穿的东西。"
+    },
+    {
+      "id": "ready", "label": "准备出门", "title": "穿好衣服，还是说穿了什么？",
+      "a": {"id": "dress", "photo": "uniform", "en": "get dressed", "zh": "穿好衣服", "sentence": {"before": "I get ", "word": "dressed", "after": " at seven.", "zh": "我七点穿衣服。"}},
+      "b": {"id": "wear", "photo": "uniform", "en": "wear a uniform", "zh": "穿校服", "sentence": {"before": "I ", "word": "wear", "after": " a uniform to school.", "zh": "我穿校服上学。"}},
+      "tip": "get dressed 可以不说具体衣物。想让听者知道穿的是什么，就可以用 wear 接衣物名称。"
+    },
+    {
+      "id": "past", "label": "昨天的事", "title": "同样说昨天，哪个词看起来没变？",
+      "a": {"id": "put-on", "photo": "boots", "en": "put on my boots", "zh": "穿上我的靴子", "sentence": {"before": "Yesterday I ", "word": "put on", "after": " my boots at the door.", "zh": "昨天我在门口穿上了靴子。"}},
+      "b": {"id": "take-off", "photo": "boots", "en": "took off my boots", "zh": "脱下了我的靴子", "sentence": {"before": "I ", "word": "took off", "after": " my boots when I got home.", "zh": "我回家时脱下了靴子。"}},
+      "tip": "put 的过去式还是 put，yesterday 提醒我们动作已经发生。take 变成 took，两句里的 on 和 off 都不变。"
+    },
+    {
+      "id": "accessory", "label": "戴在头上", "title": "头盔也可以用 wear 吗？",
+      "a": {"id": "wear", "photo": "helmet", "en": "wear a helmet", "zh": "戴着头盔", "sentence": {"before": "I ", "word": "wear", "after": " a helmet when I ride my bike.", "zh": "我骑车时戴头盔。"}},
+      "b": {"id": "take-off", "photo": "helmet", "en": "take off my helmet", "zh": "摘下我的头盔", "sentence": {"before": "I ", "word": "take off", "after": " my helmet after the ride.", "zh": "骑完车我摘下头盔。"}},
+      "tip": "中文说穿衣、戴帽、围围巾。英语里说这些物品在身上，都可以用 wear。摘下、解下、脱下都可以用 take off。"
+    }
+  ],
+  "phrases": [
+    {"id": "put-on", "en": "put on a coat", "zh": "穿上外套"},
+    {"id": "put-on", "en": "put on your shoes", "zh": "穿上你的鞋"},
+    {"id": "put-on", "en": "put on a scarf", "zh": "围上围巾"},
+    {"id": "put-on", "en": "put on sunscreen", "zh": "涂上防晒霜"},
+    {"id": "wear", "en": "wear a coat", "zh": "穿着外套"},
+    {"id": "wear", "en": "wear glasses", "zh": "戴眼镜"},
+    {"id": "wear", "en": "wear a watch", "zh": "戴手表"},
+    {"id": "wear", "en": "wear a smile", "zh": "面带微笑"},
+    {"id": "take-off", "en": "take off a coat", "zh": "脱下外套"},
+    {"id": "take-off", "en": "take off your boots", "zh": "脱掉你的靴子"},
+    {"id": "take-off", "en": "take off my hat", "zh": "摘下我的帽子"},
+    {"id": "take-off", "en": "take off her glasses", "zh": "摘下她的眼镜"},
+    {"id": "dress", "en": "dress the baby", "zh": "给宝宝穿衣服"},
+    {"id": "dress", "en": "get dressed", "zh": "穿好衣服"},
+    {"id": "dress", "en": "dress warmly", "zh": "穿暖和些"},
+    {"id": "dress", "en": "dress up as a cat", "zh": "装扮成一只猫"}
+  ],
+  "reading": {
+    "lines": [
+      {"who": "Amy", "en": "Lingling, what do you want to wear to the party?", "zh": "Lingling，派对上你想穿什么？"},
+      {"who": "Lingling", "en": "My favourite blue dress!", "zh": "我最喜欢的蓝裙子！"},
+      {"who": "Amy", "en": "Lingling, you're not wearing your favourite dress.", "zh": "Lingling，你没穿你最喜欢的裙子呀。"},
+      {"who": "Lingling", "en": "Yes, I am. I'm wearing it!", "zh": "我穿了呀，我正穿着它呢！"}
+    ],
+    "question": "最后一句的 it 指什么？上一句里的 dress 是动词还是名词？",
+    "tip": "it 指玲玲最喜欢的那条蓝裙子。your favourite dress 里，dress 是名词“连衣裙”。wearing 才是动词形式，说明她正穿着它。"
+  },
+  "extensions": [
+    {
+      "title": "鞋子穿坏了，谁来做主语？",
+      "text": "人作主语时，wear out 后面可以接穿坏的东西。换成鞋子作主语，wear out 就描述鞋子本身磨坏了。把第一句的 my shoes 换成 them，就说 I wore them out.",
+      "examples": [
+        {"en": "I wore out my shoes in one summer.", "zh": "一个夏天我就把鞋穿坏了。"},
+        {"en": "My shoes wore out in one summer.", "zh": "我的鞋一个夏天就磨坏了。"}
+      ]
+    },
+    {
+      "title": "同样是 took off，怎么从脱外套变成了起飞？",
+      "text": "第一句里 took off 后面接脱掉的衣物，可以换成 took it off。第二句的主语是飞机，take off 表示起飞，后面无需接宾语。at noon 只说明时间。",
+      "examples": [
+        {"en": "The pilot took off her coat.", "zh": "飞行员脱下了外套。"},
+        {"en": "The plane took off at noon.", "zh": "飞机在中午起飞了。"}
+      ]
+    }
+  ],
+  "links": [
+    {"route": "english-mnemonics", "anchor": "confusing-usage", "label": "易混词与搭配口诀"},
+    {"route": "english-bring", "label": "take 还可以表示带去"},
+    {"route": "pronouns", "label": "代词 it 和 them"},
+    {"route": "english-timeline", "label": "什么时候用过去式"}
+  ],
+  "sources": [
+    {"label": "剑桥词典 · put something on", "url": "https://dictionary.cambridge.org/dictionary/english/put-on"},
+    {"label": "剑桥词典 · wear", "url": "https://dictionary.cambridge.org/dictionary/english/wear"},
+    {"label": "剑桥词典 · take off", "url": "https://dictionary.cambridge.org/dictionary/english/take-off"},
+    {"label": "剑桥词典 · dress 的动词与名词用法", "url": "https://dictionary.cambridge.org/dictionary/english/dress"},
+    {"label": "英国文化教育协会 · 短语动词的语序", "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/c1/word-order-phrasal-verbs"},
+    {"label": "剑桥词典 · wear out", "url": "https://dictionary.cambridge.org/dictionary/english/wear-out"}
+  ]
+}

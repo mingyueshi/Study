@@ -23,6 +23,7 @@
 | go 出门指南 | [搭配、实景、拼句与练习](#go-出门指南) | Django 直接校验四个文件。保留 `demo` 与 `route` 深链接，练习和订正只保留在当前页面。 |
 | in、on、at 时空指南 | [课程、实景、演示与练习](#英文时空指南) | Django 直接读取四个文件。保留原有章节和对照锚点，练习只保留本轮状态。 |
 | look、see、watch 都是「看」 | [课程、照片、活动与练习](#英语动词辨析) | Django 直接读取并校验。三个找动物场景、四道目光、小种子活动、六张动词卡、六组对照、十八条搭配、二十四道题和三组用法提醒 |
+| put on、wear、take off、dress，穿衣怎么说？ | [课程、照片、语序与练习](#英语穿戴动词) | Django 直接读取。观察三件配饰的穿戴过程，配有四组语序练习、六组对照和二十四题 |
 | borrow、lend、keep、return，借和还怎么说？ | [课程、照片、借期与练习](#英语借还动词) | Django 直接读取。三件物品、两种问法、过去式复述、三组借期和二十四题 |
 | bring、take、carry、fetch 都是「拿」吗？ | [课程、照片、路线与练习](#英语拿取动词) | Django 直接读取并校验。两条送物路线、四张词卡、三组取物任务、六组对照、十六条搭配、课文和二十四题 |
 | say、tell、speak、talk 都是「说」 | [课程、照片、传话与练习](#英语说话动词) | Django 直接读取并校验。校运会四个场景、四张词卡、九组传话、六组对照、十六条搭配、课文和二十四题 |
@@ -203,11 +204,24 @@
 
 ## 英语专题速查与拓展
 
-介词、go、看、说、拿、借还和否定七个专题的开篇速查表和拓展例句由 [word_overview.py](../grammar/word_overview.py) 校验，Django 直接渲染。保留目录的 `#overview` 和 `#extensions`。模板沿用各页的朗读事件和错误提示，点读只发送英文。
+介词、go、看、说、拿、穿戴、借还和否定八个专题的开篇速查表和拓展例句由 [word_overview.py](../grammar/word_overview.py) 校验，Django 直接渲染。保留目录的 `#overview` 和 `#extensions`。模板沿用各页的朗读事件和错误提示，点读只发送英文。
 
 - 速查表含美式音标 `ipa`（不带斜线）、本课释义、词性、用法和双语例子。`english-prepositions.json` 的 `overview` 用 `spot` 和 `level` 分别取观察句与时间层级的搭配。`english-go.json` 按五种词形排列，每个 `example` 含对应的词形。
-- 看与否定在词卡的 `overview.pair` 引用对照组。看的释义沿用词卡标签，短语取自对照组，read 的过去式另标 `past_ipa`，用带时间线索的 `past_say` 整句点读并显示 `past_zh`。否定直接读完整对照句，缩写全称取自 `FULL`。说、拿、借还的过去式来自词形表，搭配取自该词的首条 `phrases`。
+- 看与否定在词卡的 `overview.pair` 引用对照组。看的释义沿用词卡标签，短语取自对照组，read 的过去式另标 `past_ipa`，用带时间线索的 `past_say` 整句点读并显示 `past_zh`。否定直接读完整对照句，缩写全称取自 `FULL`。说、拿、穿戴、借还的过去式来自词形表，搭配取自该词的首条 `phrases`。
 - 每份主课的 `extensions` 目前有两组拓展。每组一个问题 `title`、两条不同的 `examples`（`en` 与 `zh`）和一段解释 `text`。可按主题需要引入词义变化、句法和语义范围，和原课文、题库分开维护。补充参考资料时更新同一文件的 `sources`。
+
+说、拿、穿戴、借还共用 `grammar/verb_topic.py` 的例句、照片、搭配和词形校验，`grammar/verb_quiz.py` 处理三类练习。修改这些文件、`templates/grammar/_verb_topic.html` 或 `english_speaking` 下的共用组件和脚本后，按[回归检查](../docs/local-development.md#回归检查)验证四个专题。
+
+## 英语穿戴动词
+
+`/english-wear/` 直接读取以下四份文件。速查和课外拓展见[共用约定](#英语专题速查与拓展)。
+
+- [主课](english-wear.json)由 `grammar/wear.py` 校验。`#stages` 对照帽子、眼镜、围巾从戴上到摘下的三个时刻。`#reading` 摘录[四下第六单元](english-data.js)的 `4b-u6-d2` 开头两句和结尾两句，保留蓝裙子和 it 的指代关系。
+- [照片清单](english-wear-photos.json)关联[十张实景](../static/english_wear/photos/)。保留替代文字、观察提示、作者、原图页、许可和 `#credit-<ID>`。
+- [语序练习](english-wear-order.json)由 `grammar/wear_order.py` 生成例句。`#order` 用外套、手套、靴子和帽子练习 put on 和 take off。短名词词组可放在中间或末尾，换成 it 或 them 只能放在中间。
+- [练习](english-wear-quiz.json)由 `grammar/wear_quiz.py` 与 `verb_quiz.py` 校验。十二道填空、六道实景改错、六道听辨。提醒别人穿戴时 put on 和 wear 都可能成立，单选题将两者分开。回看指向 `#word-<ID>` 或 `#pair-<ID>`。
+
+保留短语动词的 ID `put-on` 和 `take-off`。词卡和速查表用 `FORMS` 的原形显示和点读，如 `put on`。音标 `ipa` 也按单词用一个空格分隔。
 
 ## 英语借还动词
 
@@ -229,8 +243,6 @@
 - [练习](english-bring-quiz.json)由 `grammar/bring_quiz.py` 校验。区别说话位置、目的地、搬运方式和往返全程，不能把同一件事的不同描述简单判错。错题回看指向对应的 `#word-<ID>` 或 `#pair-<ID>`。
 
 保留 `#trips`、`#words`、`#route`、`#pairs`、`#phrases`、`#reading` 和 `#quiz`。用 `.venv/bin/python manage.py test grammar.test_bring grammar.test_bring_route grammar.test_bring_quiz grammar.test_navigation` 检查课程与入口。
-
-本专题和[英语说话动词](#英语说话动词)共用 `grammar/verb_topic.py` 的例句、照片、搭配和词形校验，`grammar/verb_quiz.py` 处理三类练习。两页均用 `templates/grammar/_verb_topic.html`、`english_speaking` 下的通用组件和点读、练习脚本。改动这些文件后回归两页，见[回归检查](../docs/local-development.md#回归检查)。
 
 ## 英语说话动词
 

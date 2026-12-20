@@ -1,0 +1,92 @@
+{
+  "coat": {
+    "file": "coat.jpg",
+    "alt": "一位女士穿着深色外套，站在挂满积雪的树旁。",
+    "caption": "外套敞着，纽扣没扣上。也能说她穿着外套吗？",
+    "author": "joan!ta",
+    "url": "https://commons.wikimedia.org/wiki/File:Girl_dec_2009.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "hat": {
+    "file": "hat.jpg",
+    "alt": "一位女士坐在露天餐桌旁，戴着系有橙色饰带的宽檐草帽。",
+    "caption": "帽檐已经遮住了脸。怎样说她正戴着帽子？",
+    "author": "FaceMePLS",
+    "url": "https://commons.wikimedia.org/wiki/File:Vrouw_met_zonnehoed_in_Barcelona_(3977152718).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "scarf": {
+    "file": "scarf.jpg",
+    "alt": "一位年轻女子围着浅蓝色的厚围巾，正在大笑。",
+    "caption": "英语里，“围着围巾”和“戴着帽子”能用同一个动词吗？",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "url": "https://commons.wikimedia.org/wiki/File:Young_woman_laughing_in_a_blue_scarf,_Quebec_City.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "gloves": {
+    "file": "gloves.jpg",
+    "alt": "一副灰色针织手套叠放在一起，手指边缘有棕色镶边。",
+    "caption": "指着这副手套说“戴上它们”。代替 gloves 的词放在哪里？",
+    "author": "Villy Fink Isaksen",
+    "url": "https://commons.wikimedia.org/wiki/File:Handsker_med_thinsulate.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "boots": {
+    "file": "boots.jpg",
+    "alt": "台阶下是一双粉底白点雨靴，台阶上是一双浅色格子雨靴。",
+    "caption": "选一双雨靴。出门前穿上，回家后脱下，这两个动作怎么说？",
+    "author": "Erikamthompson",
+    "url": "https://commons.wikimedia.org/wiki/File:Rain_boots_on_Stairs.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "shoes": {
+    "file": "shoes.jpg",
+    "alt": "阳光下摆着一双灰白色跑鞋，鞋带松散地垂着。",
+    "caption": "想象你刚脱下这双鞋。说“我把它们脱了”时，them 放在哪里？",
+    "author": "cogdogblog",
+    "url": "https://commons.wikimedia.org/wiki/File:2009-365-2_Neglected_No_More_(3161973988).jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "glasses": {
+    "file": "glasses.jpg",
+    "alt": "一副紫框眼镜放在摊开的书上。",
+    "caption": "要说“戴上这副眼镜”，可以用哪个代词替换 glasses？",
+    "author": "Shixart1985",
+    "url": "https://commons.wikimedia.org/wiki/File:Purple_reading_glasses_are_placed_on_an_open_book_showcasing_detailed_definitions_and_text.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "helmet": {
+    "file": "helmet.jpg",
+    "alt": "一个女孩戴着粉色自行车头盔，带子从耳边绕过下巴。",
+    "caption": "头盔已经戴好了。怎样提醒骑车的人一路都戴着头盔？",
+    "author": "John Brooks",
+    "url": "https://commons.wikimedia.org/wiki/File:Little_girl_in_pink_helmet.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "uniform": {
+    "file": "uniform.jpg",
+    "alt": "两名学生穿着相同的条纹校服衬衫，抬头看着镜头。",
+    "caption": "看看两人的条纹衬衫。怎样说“他们都穿着校服”？",
+    "author": "Kwameghana (Bright Kwame Ayisi)",
+    "url": "https://commons.wikimedia.org/wiki/File:A_group_of_students.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "blue-dress": {
+    "file": "blue-dress.jpg",
+    "alt": "商店橱窗里陈列着一条亮蓝色连衣裙，旁边有绿色的枝叶。",
+    "caption": "在 a blue dress 里，dress 指一件衣服，还是一个动作？",
+    "author": "Allen81",
+    "url": "https://commons.wikimedia.org/wiki/File:Blue_dress_in_shop_window,_Asheville_NC_2008.jpg?uselang=en",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  }
+}

@@ -17,7 +17,7 @@ class VerbTopic:
         self.words = tuple(forms)
         self.pairs = pairs
         self.family = {form: key for key, variants in forms.items() for form in variants}
-        self.verb = re.compile(r"(?<![a-z])(?:" + '|'.join(self.family) + r")(?![a-z])", re.IGNORECASE)
+        self.verb = re.compile(r"(?<![a-z])(?:" + '|'.join(map(re.escape, self.family)) + r")(?![a-z])", re.IGNORECASE)
 
     def require(self, condition, message):
         if not condition:
@@ -73,7 +73,9 @@ class VerbTopic:
                          and card['wrong']['bad'] != card['wrong']['good'], f'{word} 缺讲解或纠错')
             examples = [self.sentence(row, word) for row in self.list(card.get('examples'), word, 4)]
             self.require(tuple(ex['word'].lower() for ex in examples) == self.forms[word], f'{word} 词卡与例句不匹配')
-            cards.append({**card, 'word': word, 'examples': examples, 'photo': self.photo(card.get('photo'), photos, word),
+            # 例如 put-on 只用于锚点、筛选和配色，显示、朗读用原形 put on。
+            cards.append({**card, 'word': self.forms[word][0], 'examples': examples,
+                          'photo': self.photo(card.get('photo'), photos, word),
                           'forms': list(zip(('原形', '第三人称单数', '过去式', '-ing'), self.forms[word]))})
         return cards
 
@@ -126,7 +128,8 @@ class VerbTopic:
         for card in cards:
             word = card['id']
             example = next(phrase for phrase in phrases if phrase['id'] == word)
-            row = overview_row(card.get('overview'), word, pos='v. 动词', example=example)
+            pos = '短语动词' if ' ' in card['word'] else 'v. 动词'
+            row = overview_row(card.get('overview'), card['word'], key=word, pos=pos, example=example)
             overview.append({**row, 'past': self.forms[word][2]})
         pairs = self.load_pairs(data.get('pairs'), photos)
         anchors = {f'word-{word}' for word in self.words} | {f'pair-{key}' for key in self.pairs}

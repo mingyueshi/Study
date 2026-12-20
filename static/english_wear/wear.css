@@ -1,0 +1,63 @@
+.sp-put-on { --sp-color: #146554; --sp-soft: #e1f3eb; --sp-tint-line: #85c9af; }
+.sp-wear { --sp-color: #305c9a; --sp-soft: #e3eefa; --sp-tint-line: #9ebee8; }
+.sp-take-off { --sp-color: #a24727; --sp-soft: #fff0dd; --sp-tint-line: #e3ae79; }
+.sp-dress { --sp-color: #785085; --sp-soft: #f1e9f6; --sp-tint-line: #c2abd4; }
+.sp-photo[data-photo="coat"] img { object-position: 50% 8%; }
+.wear-scene, .wear-reading {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(.8rem, 2.5cqi, 1.6rem);
+  align-items: start; scroll-margin-top: 1rem;
+}
+.wear-scene:not([hidden]) + .wear-scene, .wear-scene .sp-stage:not([hidden]) + .sp-stage { margin-top: 1rem; }
+:is(.wear-scene, .wear-reading) figure { margin: 0; }
+:is(.wear-scene, .wear-reading) figcaption { font-size: .9em; margin-top: .45rem; color: var(--muted); }
+.wear-scene img { aspect-ratio: 1.36; object-fit: cover; }
+.wear-moments { display: grid; grid-template-columns: repeat(3, 1fr); }
+.wear-moments button { position: relative; flex-direction: column; padding: .3em; gap: .3em; }
+.wear-moments svg { width: 100%; height: clamp(5.2rem, 12cqi, 7rem); border-radius: .4rem; }
+.wear-moments [data-done]::after { content: '✓'; position: absolute; top: .4em; right: .45em; padding-inline: .15em; border-radius: 50%; background: var(--white); line-height: 1.25; font-size: 1.2em; color: var(--green-dark); }
+.wear-scene .sp-stage { padding: clamp(.8rem, 1.75cqi, 1.3rem); }
+.wear-scene .sp-picks button { font-size: 1.08em; padding-inline: .65em; }
+[data-wear-next] { margin-left: auto; }
+[data-wear-hint] { margin: .6rem 0 0; }
+[data-wear-hint]:empty { margin: 0; }
+.wear-reading h3 { margin: 0 0 .5rem; font-size: 1.08em; }
+.wear-reading button + button { margin-top: .4em; }
+.wear-reading button + h3 { margin-top: 1rem; }
+.wear-reading b { display: inline-block; min-width: 4.4em; font-size: .9em; color: var(--green-dark); }
+
+/* 图中始终留着方向箭头，关闭动效时也能看出物品是戴上还是取下。 */
+[data-wear-scene="hat"] { --offset: translateY(-26px); --halfway: translateY(-12px); --direction: translate(3px, 20px); }
+[data-wear-scene="glasses"] { --offset: translate(50px, 20px); --halfway: translate(22px, 11px); --direction: translate(153px, 62px) rotate(112deg); }
+[data-wear-scene="scarf"] { --offset: translateX(43px); --halfway: translateX(25px); --direction: translate(152px, 72px) rotate(90deg); }
+.wear-arrow { transform: var(--direction); }
+[data-wear-moment="take-off"] .wear-arrow { transform: var(--direction) translate(24px, 25px) rotate(180deg); }
+[data-wear-moment="put-on"] .wear-accessory { transform: var(--halfway); }
+[data-wear-moment="take-off"] .wear-accessory { transform: var(--offset); }
+@keyframes wear-on { from { transform: var(--offset); } to { transform: var(--halfway); } }
+@keyframes wear-off { from { transform: translate(0, 0); } to { transform: var(--offset); } }
+@media (prefers-reduced-motion: no-preference) {
+  [data-wear-moment="put-on"][aria-pressed="true"] .wear-accessory { animation: wear-on 1.25s ease-in-out both; }
+  [data-wear-moment="take-off"][aria-pressed="true"] .wear-accessory { animation: wear-off 1.25s ease-in-out both; }
+}
+html[data-reading-theme="dark"] .sp :is(.sp-put-on, .sp-wear, .sp-take-off, .sp-dress) { --sp-soft: var(--soft); }
+html[data-reading-theme="dark"] .sp-switch button:is(.sp-put-on, .sp-wear, .sp-take-off, .sp-dress)[aria-pressed="true"] { color: #fff; }
+html[data-reading-theme="dark"] [data-wear-actions] button { color: var(--green-dark); }
+@container (max-width: 52em) {
+  .wear-scene, .wear-reading { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); }
+  .wear-scene img { aspect-ratio: .9; }
+  .wear-reading { row-gap: .45rem; }
+  .wear-reading > div { display: contents; }
+  .wear-reading figure { grid-row: 1 / span 3; }
+  .wear-reading h3:nth-of-type(2), .wear-reading h3:nth-of-type(2) ~ * { grid-column: 1 / -1; }
+  .wear-reading .sp-sentence, .wear-reading h3 { margin: 0; }
+  .wear-reading h3:nth-of-type(2) { margin-top: .35rem; }
+  .wear-scene .sp-picks button { font-size: 1em; padding-inline: .45em; }
+}
+@container (max-width: 720px) {
+  html[data-reading-size="large"] .word-overview table { font-size: .92em; }
+  .word-overview .overview-pos { min-width: 4.1em; }
+  .word-overview .overview-meaning { min-width: 4.25em; }
+  .word-overview .overview-example { min-width: 6em; }
+  .word-overview .overview-word { gap: .1em .2em; }
+  .word-overview .overview-word b { font-size: 1.13em; }
+}
