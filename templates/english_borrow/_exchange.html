@@ -1,0 +1,44 @@
+<section id="exchange" class="sp-section loan-exchange" aria-labelledby="exchange-title">
+  <div class="exchange-heading">
+    <h2 id="exchange-title">同一件东西，两种借法</h2>
+    <div class="sp-switch" role="group" aria-label="选择借用的物品" data-loan-items hidden>
+      {% for item in exchanges %}
+      <button type="button" data-loan-item="{{ item.id }}" aria-controls="exchange-{{ item.id }}">{{ item.label }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  {% for item in exchanges %}
+  <article id="exchange-{{ item.id }}" data-exchange="{{ item.id }}" aria-label="{{ item.label }}" data-sp-unit>
+    <div class="exchange-picture">
+      {% include 'english_speaking/_photo.html' with photo=item.photo priority=forloop.first %}
+      <div class="exchange-path">
+        <span class="sp-lend"><b lang="en">{{ item.owner }}</b>借出</span>
+        <span class="exchange-object"><b lang="en">{{ item.item }}</b><i aria-hidden="true"></i></span>
+        <span class="sp-borrow"><b lang="en">{{ item.user }}</b>借入</span>
+      </div>
+      <p>{{ item.scene }} <a class="sp-credit" href="#credit-{{ item.id }}">照片来源</a></p>
+    </div>
+    <div class="exchange-task">
+      <div class="sp-switch" role="group" aria-label="换个时间说" data-loan-modes hidden>
+        <button type="button" data-loan-mode="requests" aria-controls="request-{{ item.id }}">当面借</button>
+        <button type="button" data-loan-mode="reports" aria-controls="report-{{ item.id }}">事后说</button>
+      </div>
+      <div id="request-{{ item.id }}" data-loan-step="requests">
+        <h3>两句都是 {{ item.user }} 在问 {{ item.owner }}。空里填什么？</h3>
+        {% include 'english_borrow/_choices.html' with lines=item.requests %}
+        <p data-loan-tip>说话的人没变。I 指借入的 {{ item.user }}，you 指借出的 {{ item.owner }}。</p>
+      </div>
+      <div id="report-{{ item.id }}" data-loan-step="reports">
+        <h3>事情发生在昨天。换个主语，用过去式说一遍。</h3>
+        {% include 'english_borrow/_choices.html' with lines=item.reports %}
+        <p data-loan-tip>物品还是从 {{ item.owner }} 到 {{ item.user }}。用 from 引出来处，用 to 引出接收人。</p>
+      </div>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+      <div class="sp-switch exchange-actions" data-loan-actions hidden>
+        <button type="button" data-loan-next></button>
+        <button type="button" data-loan-reset>遮住再试</button>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</section>

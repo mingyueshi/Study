@@ -1,0 +1,250 @@
+{
+  "title": "从借到还，轮到你来说",
+  "intro": "先找出句子里谁在做事，再看东西到了谁手里。遇到时间，分清借多久和何时还。改错时只换画线的词，听辨时可以重听或展开原文。",
+  "fill": [
+    {
+      "id": "ruler", "target": "pair-request",
+      "en": "May I ___ your ruler?", "answer": "borrow",
+      "clue": "我要画一条直线，想借用同桌的尺子。",
+      "hints": {
+        "lend": "尺子在同桌手里。想一想，问句里的 I 是把尺子递出去的人，还是想拿来用的人？",
+        "borrows": "方向找对了。May I 后面的动词要用原形。"
+      },
+      "why": "我想把你的尺子借来用。I 是借用人，所以说 May I borrow your ruler?"
+    },
+    {
+      "id": "pencil", "target": "pair-request",
+      "en": "Could you ___ me a pencil?", "answer": "lend",
+      "clue": "我的铅笔断了。请同桌把一支铅笔借给我，这次问句以 Could you 开头。",
+      "hints": {
+        "borrow": "这次做动作的人是 you。你有铅笔，我是接过铅笔的那个人。",
+        "lent": "这里的 Could 让请求更客气，后面仍要接动词原形。"
+      },
+      "why": "you 是出借人，me 是借用人。lend 后面可以先接人，再接物品，连起来就是 lend me a pencil。"
+    },
+    {
+      "id": "how-long", "target": "pair-period",
+      "en": "How long can I ___ this book?", "answer": "keep",
+      "clue": "书已经借到手了。我想问管理员，这本书可以在我手里放多久。",
+      "hints": {
+        "return": "要问哪一天归还，可以用 When。这里的 How long 问的是一段时间。",
+        "kept": "can 后面用动词原形。这里还没有在回顾过去的事。"
+      },
+      "why": "How long 问“多久”，keep this book 在这里说的是把借来的书留在手里使用。"
+    },
+    {
+      "id": "closing", "target": "pair-due",
+      "en": "Please ___ the books by five.", "answer": "return",
+      "clue": "图书馆五点关门。管理员提醒我最晚五点把书还到馆里。",
+      "hints": {
+        "keep": "继续留着书，到了五点书还在谁手里？管理员希望这时书已经回到馆里。",
+        "returning": "这里直接提出请求，Please 后面用动词原形。"
+      },
+      "why": "return the books 是还书。by five 表示最晚五点，四点半还也来得及。"
+    },
+    {
+      "id": "fridays", "target": "pair-roles",
+      "en": "Mia ___ two books from the library every Friday.", "answer": "borrows",
+      "clue": "每周五，Mia 都从图书馆借两本书回家。",
+      "hints": {
+        "lends": "from the library 指出书从哪里来。Mia 走出图书馆时手里多了两本书。",
+        "borrow": "看看谁每周五都这样做。Mia 是一个人的名字，动词要用第三人称单数。"
+      },
+      "why": "Mia 是借书的人，借来的两本书放在 borrows 后面，再用 from 引出图书馆。"
+    },
+    {
+      "id": "club",
+      "en": "Our club ___ bikes to new members.", "answer": "lends",
+      "clue": "俱乐部平时把自己的自行车借给新成员骑。",
+      "hints": {
+        "borrows": "自行车从俱乐部到了新成员手里。主语是俱乐部，想想谁把车借了出去。",
+        "lent": "这是俱乐部现在的日常服务。lent 描述过去借出的事。"
+      },
+      "why": "俱乐部是出借方。先说物品 bikes，再用 to 引出借车的人，组成 lends bikes to new members。"
+    },
+    {
+      "id": "runner",
+      "en": "Leo ___ running even when he is tired.", "answer": "keeps",
+      "clue": "Leo 平时跑步，即使累了也会坚持下去。",
+      "hints": {
+        "keep": "Leo 是一个人，句子说他平时的习惯。想想动词末尾该加什么。",
+        "returns": "这里想强调跑步一直在继续。returns 常说回到某处，或把东西还给别人。"
+      },
+      "why": "keep 后面接动词的 -ing 形式，可以表示继续做某事。主语是 Leo，所以用 keeps running。"
+    },
+    {
+      "id": "owner",
+      "en": "We ___ the lost camera to its owner yesterday.", "answer": "returned",
+      "clue": "昨天，我们把捡到的相机交还给了失主。",
+      "hints": {
+        "lent": "相机原本就属于失主。失主拿回自己的东西，不需要再把它还给你。",
+        "return": "找对了动作。句尾的 yesterday 提醒我们要用过去式。"
+      },
+      "why": "return something to someone 表示把某物交还给某人。昨天已经还了，用 returned。"
+    },
+    {
+      "id": "rain", "target": "pair-past",
+      "en": "Ben ___ an umbrella from me after school yesterday.", "answer": "borrowed",
+      "clue": "昨天放学时下雨了。Ben 没带伞，从我这里借了一把。",
+      "hints": {
+        "lent": "from me 说明伞从我这儿来。想想离开学校时是谁拿着伞。",
+        "borrows": "动作方向对了。找找句末表示昨天的词，动词要变成过去式。"
+      },
+      "why": "Ben 是借伞用的人。borrow 的过去式按规则加 -ed，写作 borrowed。"
+    },
+    {
+      "id": "same-rain", "target": "pair-past",
+      "en": "I ___ Ben an umbrella after school yesterday.", "answer": "lent",
+      "clue": "还是昨天下雨的事。伞是我的，我把伞借给了 Ben。现在用 I 作主语。",
+      "hints": {
+        "borrowed": "这里的 I 是把伞递出去的人。Ben 紧跟在空位后面，是接过伞的人。",
+        "lend": "看到了出借人，再看看 yesterday。这个动词的过去式要换掉末尾的 d。"
+      },
+      "why": "这次由我来讲自己做了什么。我把伞借给了 Ben，用 lent，后面先说人 Ben，再说物品 an umbrella。"
+    },
+    {
+      "id": "fortnight", "target": "pair-period",
+      "en": "I've ___ this library book for two weeks now.", "answer": "kept",
+      "clue": "这本图书馆的书已经在我手里两周了，现在还没还。",
+      "hints": {
+        "returned": "如果两周前就把书还了，今天书还会在我手里吗？",
+        "keep": "I've 是 I have 的缩写。这里用现在完成时，have 后面要接过去分词。"
+      },
+      "why": "这里说的是从两周前持续到现在的状态。keep 的过去分词是 kept，和它的过去式拼写相同。"
+    },
+    {
+      "id": "home", "target": "pair-back",
+      "en": "What time will you ___ home?", "answer": "return",
+      "clue": "朋友今天从外地回来。问他几点回家，句子里没有要归还的物品。",
+      "hints": {
+        "keep": "这里要说的是人回到家这个动作。keep 常表示留着东西或继续做事。",
+        "returning": "will 后面直接跟动词原形。"
+      },
+      "why": "return 在这里表示“返回”。home 表示“往家里”，直接说 return home。"
+    }
+  ],
+  "fix": [
+    {
+      "id": "spare", "target": "pair-request", "photo": "pencil",
+      "en": "Would you ___ me your spare pencil?", "wrong": "borrow", "answer": "lend",
+      "clue": "你多带了一支铅笔，我想请你借给我。只换画线处，保留后面的 me。",
+      "hints": {
+        "borrow": "如果由我来借，可以说 Could I borrow ...? 现在用 you 作主语，要请你把笔递给我。",
+        "lends": "即使后面紧跟着 me，前面的 Would you 仍然要求动词用原形。"
+      },
+      "why": "把物品借给我，可以说 lend me 加物品。your spare pencil 就是你多带的那支铅笔。"
+    },
+    {
+      "id": "measure", "target": "pair-roles", "photo": "ruler",
+      "en": "I ___ this ruler from Jo yesterday.", "wrong": "lent", "answer": "borrowed",
+      "clue": "尺子原来在 Jo 那里。我昨天借来量了量课本的宽度。",
+      "hints": {
+        "lent": "看看 from Jo。Jo 是尺子的出借人，I 是拿到尺子的人。",
+        "borrowing": "方向对了。这里讲昨天做完的事，主语 I 后面不能只放一个 -ing 形式。"
+      },
+      "why": "I borrowed this ruler from Jo 说明我从 Jo 那里借来了这把尺子。换成 Jo 作主语，可以说 Jo lent me this ruler。"
+    },
+    {
+      "id": "camera", "photo": "camera",
+      "en": "We're ___ a camera from the school for the weekend.", "wrong": "lending", "answer": "borrowing",
+      "clue": "学校有相机。我们打算借一台，周末拍完鸟就还。",
+      "hints": {
+        "lending": "from the school 指出相机的来源。我们要从学校拿到相机。",
+        "borrow": "We're 展开是 We are。这里用现在进行时说已经安排好的事，动词要加 -ing。"
+      },
+      "why": "borrowing 表示从学校借来相机，for the weekend 说明约好的借期。两部分放在一起就能说清楚打算借来用多久。"
+    },
+    {
+      "id": "ride", "target": "pair-past", "photo": "bike",
+      "en": "Mia ___ her bike to Leo last Sunday.", "wrong": "lend", "answer": "lent",
+      "clue": "上周日，Mia 把自己的自行车借给 Leo 骑。",
+      "hints": {
+        "lend": "last Sunday 已经过了。回想一下 lend 的不规则过去式。",
+        "borrowed": "自行车从 Mia 那里到了 Leo 手里。to Leo 说明谁接到了车。"
+      },
+      "why": "lend 的过去式是 lent。Mia lent her bike to Leo 也可以说成 Mia lent Leo her bike。"
+    },
+    {
+      "id": "since", "target": "pair-period", "photo": "book",
+      "en": "I have ___ this book since Monday.", "wrong": "keep", "answer": "kept",
+      "clue": "从周一起，借来的书一直在我手里。",
+      "hints": {
+        "keep": "have 和 since Monday 一起提示现在完成时。想想 keep 的过去分词怎么写。",
+        "returned": "书一直在我手里。要是已经还回去，书现在就不在我这里了。"
+      },
+      "why": "用 have kept 说一直留着。since Monday 标出从哪天开始，for three days 则说明有多长时间。"
+    },
+    {
+      "id": "drop", "target": "pair-due", "photo": "drop",
+      "en": "I'm ___ my library books now.", "wrong": "keeping", "answer": "returning",
+      "clue": "我正把借来的书放进还书箱，书马上就回到图书馆了。",
+      "hints": {
+        "keeping": "要是还要把书留在自己手里，我会把它投入还书箱吗？",
+        "return": "I'm 展开是 I am。现在正在进行的动作要用 am 加动词的 -ing 形式。"
+      },
+      "why": "书从我这里回到了图书馆。returning my library books 表示正在归还我借的书。"
+    }
+  ],
+  "listen": [
+    {
+      "id": "umbrella", "target": "pair-roles", "photo": "umbrella",
+      "sentence": "Who is lending you that umbrella?",
+      "clue": "听清问句。说话人想知道什么？", "answer": "谁把那把伞借给你？",
+      "hints": {
+        "谁向你借那把伞？": "再听 lending 后面的 you。你是接到伞的人。",
+        "你要把伞还给谁？": "这里听到的是 lending。要问还给谁，会说到归还这个动作。"
+      },
+      "why": "Who 是出借人，you 是借用人，that umbrella 是被借出的物品。"
+    },
+    {
+      "id": "counter", "photo": "desk",
+      "sentence": "Can I borrow three books at a time?",
+      "clue": "读者在图书馆询问哪条规定？", "answer": "我一次能借三本书吗？",
+      "hints": {
+        "我能把书借给三个人吗？": "three 后面跟的是 books，数一数说的是书还是人。",
+        "我可以借这本书三次吗？": "at a time 表示“一次”。听清 three 修饰的是 books 还是 times。"
+      },
+      "why": "borrow three books 是借入三本书。加上 at a time，就是问一次能不能借三本。"
+    },
+    {
+      "id": "race", "photo": "run",
+      "sentence": "Keep running until you reach the finish line!",
+      "clue": "教练在鼓励队员怎么做？", "answer": "坚持跑到终点线！",
+      "hints": {
+        "先回到起跑线！": "听听 finish line，教练说的是终点线。再听句首有没有表示“返回”的词。",
+        "到了终点线再开始跑！": "until 说的是这个动作持续到什么时候。队员已经在跑了。"
+      },
+      "why": "keep running 表示继续跑。until you reach the finish line 说明要一直跑到终点线。"
+    },
+    {
+      "id": "shelf", "target": "pair-back", "photo": "shelf",
+      "sentence": "Please return the book to the top shelf.",
+      "clue": "听完指令，书应该放到哪里？", "answer": "把书放回最上层的架子。",
+      "hints": {
+        "从最上层的架子取一本书。": "细听 the book 后面的 to，它引出书要回去的地方。",
+        "把书放回最下层的架子。": "方向对了。再听 top，想想它指上面还是下面。"
+      },
+      "why": "return 后面接 the book，表示把书放回去。to the top shelf 说明要放回最上面的一层。"
+    },
+    {
+      "id": "saturday", "target": "pair-due", "photo": "camera",
+      "sentence": "Are you keeping the camera until Saturday?",
+      "clue": "说话人问的是相机的哪段安排？", "answer": "你要把相机留到周六吗？",
+      "hints": {
+        "你打算周六才去借相机吗？": "until Saturday 说的是这段时间到哪里结束。相机已经借到手了。",
+        "你从上周六就一直拿着相机吗？": "从某天开始会用 since。这里听到的 until 指向结束的日子。"
+      },
+      "why": "keeping the camera 讲这段时间相机留在你手里。until Saturday 把这段时间延伸到周六。"
+    },
+    {
+      "id": "early", "photo": "book",
+      "sentence": "Ben always returns his books a day early.",
+      "clue": "留意句尾。Ben 通常什么时候还书？", "answer": "他总是提前一天还书。",
+      "hints": {
+        "他总是晚一天还书。": "early 和 late 的意思正好相反。再听句子最后一个词。",
+        "他每天都还书。": "每天是 every day。这里的 a day 和后面的 early 一起说提前了多久。"
+      },
+      "why": "returns his books 是还书。a day early 表示比规定的时间早一天，比如周五到期，周四就还。"
+    }
+  ]
+}

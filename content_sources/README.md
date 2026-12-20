@@ -23,6 +23,7 @@
 | go 出门指南 | [搭配、实景、拼句与练习](#go-出门指南) | Django 直接校验四个文件。保留 `demo` 与 `route` 深链接，练习和订正只保留在当前页面。 |
 | in、on、at 时空指南 | [课程、实景、演示与练习](#英文时空指南) | Django 直接读取四个文件。保留原有章节和对照锚点，练习只保留本轮状态。 |
 | look、see、watch 都是「看」 | [课程、照片、活动与练习](#英语动词辨析) | Django 直接读取并校验。三个找动物场景、四道目光、小种子活动、六张动词卡、六组对照、十八条搭配、二十四道题和三组用法提醒 |
+| borrow、lend、keep、return，借和还怎么说？ | [课程、照片、借期与练习](#英语借还动词) | Django 直接读取。三件物品、两种问法、过去式复述、三组借期和二十四题 |
 | bring、take、carry、fetch 都是「拿」吗？ | [课程、照片、路线与练习](#英语拿取动词) | Django 直接读取并校验。两条送物路线、四张词卡、三组取物任务、六组对照、十六条搭配、课文和二十四题 |
 | say、tell、speak、talk 都是「说」 | [课程、照片、传话与练习](#英语说话动词) | Django 直接读取并校验。校运会四个场景、四张词卡、九组传话、六组对照、十六条搭配、课文和二十四题 |
 | don't、didn't、not、no 都是「不」 | [课程、实景与活动](#英语否定句) | Django 直接读取并校验。十四张照片、两杯问答、四种表情、四张词卡、篮球场变句、八个缩写、七组对照、十六条日常说法、课文和二十四题 |
@@ -202,11 +203,20 @@
 
 ## 英语专题速查与拓展
 
-介词、go、看、说、拿、否定六个专题的开篇速查表和拓展例句由 [word_overview.py](../grammar/word_overview.py) 校验，Django 直接渲染。保留目录的 `#overview` 和 `#extensions`。模板沿用各页的朗读事件和错误提示，点读只发送英文。
+介词、go、看、说、拿、借还和否定七个专题的开篇速查表和拓展例句由 [word_overview.py](../grammar/word_overview.py) 校验，Django 直接渲染。保留目录的 `#overview` 和 `#extensions`。模板沿用各页的朗读事件和错误提示，点读只发送英文。
 
 - 速查表含美式音标 `ipa`（不带斜线）、本课释义、词性、用法和双语例子。`english-prepositions.json` 的 `overview` 用 `spot` 和 `level` 分别取观察句与时间层级的搭配。`english-go.json` 按五种词形排列，每个 `example` 含对应的词形。
-- 看与否定在词卡的 `overview.pair` 引用对照组。看的释义沿用词卡标签，短语取自对照组，read 的过去式另标 `past_ipa`，用带时间线索的 `past_say` 整句点读并显示 `past_zh`。否定直接读完整对照句，缩写全称取自 `FULL`。说与拿的过去式来自词形表，搭配取自该词的首条 `phrases`。
+- 看与否定在词卡的 `overview.pair` 引用对照组。看的释义沿用词卡标签，短语取自对照组，read 的过去式另标 `past_ipa`，用带时间线索的 `past_say` 整句点读并显示 `past_zh`。否定直接读完整对照句，缩写全称取自 `FULL`。说、拿、借还的过去式来自词形表，搭配取自该词的首条 `phrases`。
 - 每份主课的 `extensions` 目前有两组拓展。每组一个问题 `title`、两条不同的 `examples`（`en` 与 `zh`）和一段解释 `text`。可按主题需要引入词义变化、句法和语义范围，和原课文、题库分开维护。补充参考资料时更新同一文件的 `sources`。
+
+## 英语借还动词
+
+`/english-borrow/` 由 Django 直接读取，无需生成文件。先维护校验，再改课程。速查和课外拓展见[共用约定](#英语专题速查与拓展)。
+
+- [主课](english-borrow.json)由 `grammar/borrow.py` 校验。每次借用只维护一次物主、借用人和物品，`translations` 依次对应 Can I、Can you、borrowed 和 lent。两句请求由同一个借用人提出，事后可以换主语，物品的去向相同。课文引用[四上第一单元](english-data.js)的 `4a-u1-d3` 一句，另列自编对照。
+- [实景清单](english-borrow-photos.json)对应[十张照片](../static/english_borrow/photos/)。保留说明、观察提示、来源、作者、许可和 `#credit-<ID>`。路跑照片仅作场景参考。
+- [借期时间线](english-borrow-time.json)由 `grammar/borrow_time.py` 校验。周一借，`duration` 和 `due` 表示实际持有和规定借期的天数，相隔 1 至 6 天。可直接打开 `#timeline-book`、`#timeline-camera` 和 `#timeline-bike`。
+- [练习](english-borrow-quiz.json)由 `grammar/borrow_quiz.py` 和共用的 `verb_quiz.py` 校验。每个动词各六题，回看目标对应词卡或对照组。borrow 和 keep 都能出现在商量借期的句子里，练习将这两个选项分开。
 
 ## 英语拿取动词
 

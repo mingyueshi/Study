@@ -1,0 +1,21 @@
+{% extends 'grammar/_verb_topic.html' %}
+{% load static %}
+{% block verb_title %}borrow、lend、keep、return，借和还怎么说？{% endblock %}
+{% block verb_hero %}
+  {% include 'grammar/_topic_hero.html' with title="borrow、lend、keep、return，借和还怎么说？" intro="向同桌借尺子，可以问 Can I…，也可以问 Can you…。同一把尺子，为什么要换个动词？" only %}
+{% endblock %}
+{% block activity_styles %}
+<link rel="stylesheet" href="{% static 'english_borrow/borrow.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'english_borrow/time.css' %}?v=1">
+{% endblock %}
+{% block activity_scripts %}
+<script src="{% static 'english_borrow/borrow.js' %}?v=1" defer></script>
+<script src="{% static 'english_borrow/time.js' %}?v=1" defer></script>
+{% endblock %}
+{% block observation %}{% include 'english_borrow/_exchange.html' %}{% endblock %}
+{% block cards_heading %}借来、借出、留用、归还{% endblock %}
+{% block activity %}{% include 'english_borrow/_time.html' %}{% endblock %}
+{% block textbook %}{% include 'english_borrow/_reading.html' %}{% endblock %}
+{% block observation_link %}<a href="#exchange">开口借东西</a>{% endblock %}
+{% block activity_link %}<a href="#timeline">最晚哪天还</a>{% endblock %}
+{% block textbook_link %}<a href="#reading">泰瑞的长跑</a>{% endblock %}

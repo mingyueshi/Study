@@ -2,7 +2,7 @@
 {% load static %}
 {% block title %}{% block verb_title %}{% endblock %} · 乐学堂{% endblock %}
 {% block content %}
-<link rel="stylesheet" href="{% static 'english_speaking/speaking.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'english_speaking/speaking.css' %}?v=2">
 {% block activity_styles %}{% endblock %}
 <link rel="stylesheet" href="{% static 'english_speaking/quiz.css' %}?v=1">
 <link rel="stylesheet" href="{% static 'grammar/word-overview.css' %}?v=1">
@@ -53,7 +53,7 @@
 
       {% include 'grammar/_word_extensions.html' with prefix='sp' %}
 
-      <a class="sp-return" href="#quiz" data-sp-return hidden>返回刚才的题目 ↓</a>
+      <a href="#quiz" data-sp-return hidden>返回刚才的题目 ↓</a>
       <details class="sp-references">
         <summary>参考资料与照片出处（外链需联网）</summary>
         <ul>{% for source in sources %}<li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.label }} <span aria-hidden="true">↗</span></a></li>{% endfor %}</ul>

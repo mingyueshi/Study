@@ -1,0 +1,19 @@
+{
+  "intro": "周一借到手，借还都在下午四点。读记录，在时间线上选出实际归还日。",
+  "scenes": [
+    {
+      "id": "book", "label": "图书馆借书", "duration": 3, "due": 4,
+      "borrowed": {"before": "I ", "word": "borrowed", "after": " a book on Monday.", "zh": "我周一借了一本书。"}
+    },
+    {
+      "id": "camera", "label": "摄影社借相机", "duration": 2, "due": 2,
+      "borrowed": {"before": "I ", "word": "borrowed", "after": " a camera on Monday.", "zh": "我周一借了一台相机。"}
+    },
+    {
+      "id": "bike", "label": "单车站借车", "duration": 4, "due": 3,
+      "borrowed": {"before": "I ", "word": "borrowed", "after": " a bike on Monday.", "zh": "我周一借了一辆自行车。"}
+    }
+  ],
+  "request": {"before": "Can I ", "word": "borrow", "after": " this book for a week?", "zh": "这本书我可以借一周吗？"},
+  "tip": "约好借一周，也可能只用三天就还了。商量借期时，borrow 可以和 for 连用。回顾实际用了多久，可以用 kept 加上物品，再接 for 和时长。"
+}

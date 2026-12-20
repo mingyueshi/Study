@@ -1,0 +1,58 @@
+.sp-borrow { --sp-color: #1a6953; --sp-soft: #e0f1e8; --sp-tint-line: #8ec7b0; }
+.sp-lend { --sp-color: #315d99; --sp-soft: #e5eef9; --sp-tint-line: #a3bddf; }
+.sp-keep { --sp-color: #995114; --sp-soft: #fff0d9; --sp-tint-line: #e4af73; }
+.sp-return { --sp-color: #76518d; --sp-soft: #f1e9f6; --sp-tint-line: #c2abd4; }
+.exchange-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem; margin-bottom: .75rem; }
+.exchange-heading h2 { margin: 0; font-size: clamp(23px, 2.2vw, 31px); }
+.exchange-heading .sp-switch, .exchange-line .sp-switch, .exchange-actions { margin: 0; }
+.loan-exchange article, .loan-reading-grid {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: clamp(.8rem, 2.5cqi, 1.6rem);
+}
+.loan-exchange article { scroll-margin-block-start: 1.2rem; }
+.loan-exchange article:not([hidden]) + article { margin-top: 1rem; }
+.loan-exchange .sp-photo img, .loan-reading-grid .sp-photo img { aspect-ratio: 1.65; object-fit: cover; }
+.exchange-picture p, .loan-reading-grid figcaption { color: var(--muted); font-size: .94em; margin: .6rem 0 0; }
+.exchange-path { display: grid; grid-template-columns: auto 1fr auto; gap: .72rem; margin-top: .7rem; align-items: center; }
+.exchange-path span { display: grid; justify-items: center; gap: .15em; font-size: .88em; color: var(--muted); }
+.exchange-path b { color: var(--sp-color, var(--ink)); font-size: 1.24em; }
+.exchange-path .exchange-object b { font-size: 1.05em; }
+.exchange-object i { width: 100%; height: 3px; background: var(--green); position: relative; margin: .35rem 0 .65rem; }
+.exchange-object i::after { content: ""; position: absolute; right: .2em; top: 50%; width: .56em; height: .56em; border: solid var(--green); border-width: 3px 3px 0 0; transform: translateY(-50%) rotate(45deg); }
+.exchange-task h3, .loan-reading-grid h3 { font-size: 1.04em; margin: 0 0 .6rem; }
+.exchange-line + .exchange-line, [data-loan-step]:not([hidden]) + [data-loan-step], .loan-reading-grid button + h3 { margin-top: .7rem; }
+.exchange-line [data-loan-try]:not([hidden]) {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem;
+  padding: .75rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--white);
+}
+.exchange-line p[lang="en"] { flex: 1 1 12em; font-weight: 650; font-size: 1.1em; margin: 0; }
+.exchange-line [data-loan-pick] { color: var(--green-dark); }
+.exchange-line [data-wrong] { color: var(--orange); border-color: var(--orange); }
+.exchange-line [data-loan-hint] { color: var(--orange); font-size: .95em; flex-basis: 100%; margin: 0; }
+[data-loan-tip] { margin: .8rem 0; }
+.loan-reading-grid figure { margin: 0; }
+html[data-reading-theme="dark"] .exchange-path span b { color: var(--ink); }
+@container (max-width: 45em) {
+  .loan-exchange article, .loan-reading-grid { grid-template-columns: minmax(0, 1fr); }
+  .exchange-picture { display: grid; grid-template-columns: 42% 1fr; column-gap: 1rem; align-items: center; }
+  .exchange-picture .sp-photo { grid-row: span 2; }
+  .loan-reading-grid .sp-photo img { aspect-ratio: 2.4; }
+}
+@container (max-width: 30em) {
+  .exchange-picture { display: block; }
+}
+html[data-reading-theme="dark"] .sp :is(.sp-borrow, .sp-lend, .sp-keep, .sp-return) { --sp-soft: var(--soft); }
+html[data-reading-theme="dark"] .sp-switch button:is(.sp-borrow, .sp-lend, .sp-keep, .sp-return)[aria-pressed="true"] { color: #fff; }
+@container (min-width: 60em) {
+  .exchange-picture .sp-photo img { max-height: 15rem; }
+  .exchange-task { align-self: center; }
+}
+
+/* 竖屏切至大字号时仍给两边的长词和中间的用法列留足宽度。 */
+@container (max-width: 720px) {
+  html[data-reading-size="large"] .word-overview table { font-size: .92em; }
+  .word-overview .overview-pos { min-width: 3.55em; }
+  .word-overview .overview-meaning { min-width: 4.25em; }
+  .word-overview .overview-example { min-width: 6em; }
+  .word-overview .overview-word { gap: .1em .2em; }
+  .word-overview .overview-word b { font-size: 1.13em; }
+}

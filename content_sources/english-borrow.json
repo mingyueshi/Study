@@ -1,0 +1,167 @@
+{
+  "exchanges": [
+    {
+      "id": "ruler", "label": "借直尺", "item": "a ruler", "owner": "Leo", "user": "Mia",
+      "scene": "Mia 要画一条直线。Leo 打开文具盒，把自己的尺子借给她。",
+      "translations": ["我能借用你的直尺吗？", "你能把直尺借给我吗？", "Mia 向 Leo 借了一把直尺。", "Leo 把一把直尺借给了 Mia。"]
+    },
+    {
+      "id": "umbrella", "label": "借雨伞", "item": "an umbrella", "owner": "Mia", "user": "Leo",
+      "scene": "放学下雨了。Leo 没带伞，Mia 把备用的那把借给他。",
+      "translations": ["我能借用你的雨伞吗？", "你能把雨伞借给我吗？", "Leo 向 Mia 借了一把雨伞。", "Mia 把一把雨伞借给了 Leo。"]
+    },
+    {
+      "id": "pencil", "label": "借铅笔", "item": "a pencil", "owner": "Sam", "user": "Ben",
+      "scene": "Ben 的笔尖断了。Sam 还有一支削好的铅笔，借给了 Ben。",
+      "translations": ["我能借用你的铅笔吗？", "你能把铅笔借给我吗？", "Ben 向 Sam 借了一支铅笔。", "Sam 把一支铅笔借给了 Ben。"]
+    }
+  ],
+  "cards": [
+    {
+      "id": "borrow", "photo": "desk", "label": "谁接过来用？",
+      "overview": {"ipa": "ˈbɑːr.oʊ", "meaning": "借入，借来", "usage": "先接物品，用 from 说明向谁借"},
+      "rule": "主语是借来用的人。borrow 后面先放借来的东西，from 后面放物主或图书馆等来源。",
+      "note": "问能不能借时，双方已经知道物主是谁，就可以只说 Can I borrow your pen?",
+      "examples": [
+        {"before": "Can I ", "word": "borrow", "after": " a book from the library?", "zh": "我能从图书馆借一本书吗？"},
+        {"before": "Mia ", "word": "borrows", "after": " a new book every week.", "zh": "Mia 每周都借一本新书。"},
+        {"before": "I ", "word": "borrowed", "after": " a pencil from Ben.", "zh": "我向 Ben 借了一支铅笔。"},
+        {"before": "We're ", "word": "borrowing", "after": " some comics for the trip.", "zh": "我们正在借几本漫画书，打算路上看。"}
+      ],
+      "wrong": {"bad": "I borrowed a pen to Lucy.", "good": "I borrowed a pen from Lucy."}
+    },
+    {
+      "id": "lend", "photo": "ruler", "label": "谁把东西借出去？",
+      "overview": {"ipa": "lend", "meaning": "借出，借给", "usage": "可先接人再接物，也可接物品再用 to 引出人"},
+      "rule": "主语是借出东西的人。lend me a ruler 和 lend a ruler to me 都表示把直尺借给我。",
+      "note": "物品换成 it，常说 lend it to me。过去式是 lent，末尾读 /t/。",
+      "examples": [
+        {"before": "Could you ", "word": "lend", "after": " me a ruler?", "zh": "你能借给我一把直尺吗？"},
+        {"before": "Leo often ", "word": "lends", "after": " his ruler to Mia.", "zh": "Leo 常把自己的直尺借给 Mia。"},
+        {"before": "Dad ", "word": "lent", "after": " me his camera.", "zh": "爸爸把他的相机借给了我。"},
+        {"before": "Thanks for ", "word": "lending", "after": " it to me.", "zh": "谢谢你把它借给我。"}
+      ],
+      "wrong": {"bad": "She lent her bike me.", "good": "She lent her bike to me."}
+    },
+    {
+      "id": "keep", "photo": "book", "label": "东西能在谁手里放多久？",
+      "overview": {"ipa": "kiːp", "meaning": "留着，保管", "usage": "说能留用多久，常用 for 加一段时间"},
+      "rule": "借到手后，书可以在你这里放两周。用 keep 说这段时间书一直在你手里。",
+      "note": "听到 You can keep it. 要看上下文。送礼时，这句话还可能表示“送给你了，不用还”。",
+      "examples": [
+        {"before": "How long can I ", "word": "keep", "after": " this book?", "zh": "这本书我能借多久？"},
+        {"before": "She ", "word": "keeps", "after": " the library book in her bag.", "zh": "她把图书馆的书放在包里。"},
+        {"before": "I ", "word": "kept", "after": " it for two weeks.", "zh": "这本书在我这儿放了两个星期。"},
+        {"before": "I'm ", "word": "keeping", "after": " it until Friday.", "zh": "我要把它留到星期五。"}
+      ],
+      "wrong": {"bad": "I keeped the book for a week.", "good": "I kept the book for a week."}
+    },
+    {
+      "id": "return", "photo": "drop", "label": "把东西还到哪里？",
+      "overview": {"ipa": "rɪˈtɝːn", "meaning": "归还，送还", "usage": "接要还的物品，用 to 说明还给谁或哪里"},
+      "rule": "先说归还什么，再说还给谁。return the book to the library 就是把书还给图书馆。",
+      "note": "还东西可以用 return it 或 give it back。在这个意思里，return 已有“还回去”的意思。",
+      "examples": [
+        {"before": "Please ", "word": "return", "after": " the book by Friday.", "zh": "请最迟在星期五还书。"},
+        {"before": "Mia ", "word": "returns", "after": " her books on Saturdays.", "zh": "Mia 每逢星期六还书。"},
+        {"before": "I ", "word": "returned", "after": " the keys to Sam.", "zh": "我把钥匙还给了 Sam。"},
+        {"before": "We're ", "word": "returning", "after": " the bikes now.", "zh": "我们现在正在还自行车。"}
+      ],
+      "wrong": {"bad": "He returned to the book to me.", "good": "He returned the book to me."}
+    }
+  ],
+  "pairs": [
+    {
+      "id": "roles", "label": "方向", "title": "同一本书，谁是主语？",
+      "a": {"id": "borrow", "photo": "book", "en": "borrow a book from Leo", "zh": "向 Leo 借书", "sentence": {"before": "I can ", "word": "borrow", "after": " a book from Leo.", "zh": "我可以向 Leo 借一本书。"}},
+      "b": {"id": "lend", "photo": "book", "en": "lend a book to me", "zh": "把书借给我", "sentence": {"before": "Leo can ", "word": "lend", "after": " a book to me.", "zh": "Leo 可以借给我一本书。"}},
+      "tip": "两句里的书都是从 Leo 到我。借入方作主语用 borrow，借出方作主语用 lend。"
+    },
+    {
+      "id": "request", "label": "开口借", "title": "同一个人开口，为什么两种问法都行？",
+      "a": {"id": "borrow", "photo": "pencil", "en": "borrow your pencil", "zh": "借用你的铅笔", "sentence": {"before": "May I ", "word": "borrow", "after": " your pencil?", "zh": "我能借用你的铅笔吗？"}},
+      "b": {"id": "lend", "photo": "pencil", "en": "lend me your pencil", "zh": "把你的铅笔借给我", "sentence": {"before": "Could you ", "word": "lend", "after": " me your pencil?", "zh": "你能把你的铅笔借给我吗？"}},
+      "tip": "发问的人都想用笔。第一句问“我可以借入吗”，第二句问“你可以借出吗”。先看 I 和 you 各指谁。"
+    },
+    {
+      "id": "period", "label": "借多久", "title": "borrow 和 keep 后面都能接 for two days 吗？",
+      "a": {"id": "borrow", "photo": "camera", "en": "borrow it for two days", "zh": "约定借两天", "sentence": {"before": "Can I ", "word": "borrow", "after": " it for two days?", "zh": "我可以把它借去用两天吗？"}},
+      "b": {"id": "keep", "photo": "camera", "en": "keep it for two days", "zh": "留在手上两天", "sentence": {"before": "You can ", "word": "keep", "after": " it for two days.", "zh": "你可以留着用两天。"}},
+      "tip": "都可以。开口借时能约定借期。要说已经拿在手里两天了，用 I've kept it for two days. 更能突出这段持续的时间。"
+    },
+    {
+      "id": "due", "label": "截止日", "title": "一个说留到何时，一个说最晚何时还",
+      "a": {"id": "keep", "photo": "bike", "en": "keep it until Friday", "zh": "留用到星期五", "sentence": {"before": "You can ", "word": "keep", "after": " the bike until Friday.", "zh": "这辆车你可以用到星期五。"}},
+      "b": {"id": "return", "photo": "bike", "en": "return it by Friday", "zh": "最迟星期五归还", "sentence": {"before": "Please ", "word": "return", "after": " the bike by Friday.", "zh": "请最迟在星期五还车。"}},
+      "tip": "until 说一段状态持续到何时，by 给动作划出最晚期限。星期四提前还，也符合 by Friday。"
+    },
+    {
+      "id": "past", "label": "过去式", "title": "昨天下雨，伞从谁手里到了谁手里？",
+      "a": {"id": "lend", "photo": "umbrella", "en": "lent Leo an umbrella", "zh": "把一把伞借给了 Leo", "sentence": {"before": "Mia ", "word": "lent", "after": " Leo an umbrella yesterday.", "zh": "Mia 昨天把一把伞借给了 Leo。"}},
+      "b": {"id": "borrow", "photo": "umbrella", "en": "borrowed an umbrella", "zh": "借到了一把伞", "sentence": {"before": "Leo ", "word": "borrowed", "after": " an umbrella from Mia yesterday.", "zh": "Leo 昨天向 Mia 借了一把伞。"}},
+      "tip": "伞从 Mia 到 Leo。lend 的过去式是 lent，borrow 的过去式是 borrowed。"
+    },
+    {
+      "id": "back", "label": "人还是书", "title": "多了 the book，回去的是谁？",
+      "a": {"id": "return", "photo": "drop", "en": "returned the book", "zh": "还了书", "sentence": {"before": "I ", "word": "returned", "after": " the book to the library.", "zh": "我把书还给了图书馆。"}},
+      "b": {"id": "return", "photo": "shelf", "en": "returned to the library", "zh": "回到了图书馆", "sentence": {"before": "I ", "word": "returned", "after": " to the library.", "zh": "我回到了图书馆。"}},
+      "tip": "第一句的 return 后直接接归还的东西。第二句没有这个宾语，说的是人返回某地。home 作副词时还可以直接说 return home。"
+    }
+  ],
+  "phrases": [
+    {"id": "borrow", "en": "borrow a book", "zh": "借一本书"},
+    {"id": "borrow", "en": "borrow a pen from Ben", "zh": "向 Ben 借支笔"},
+    {"id": "borrow", "en": "borrow your bike", "zh": "借用你的自行车"},
+    {"id": "borrow", "en": "borrow some money", "zh": "借些钱来"},
+    {"id": "lend", "en": "lend me a book", "zh": "借给我一本书"},
+    {"id": "lend", "en": "lend it to Mia", "zh": "把它借给 Mia"},
+    {"id": "lend", "en": "lend someone a hand", "zh": "帮某人一把"},
+    {"id": "lend", "en": "lend him a pencil", "zh": "借给他一支铅笔"},
+    {"id": "keep", "en": "keep it for a week", "zh": "留用一周"},
+    {"id": "keep", "en": "keep the change", "zh": "不用找零了"},
+    {"id": "keep", "en": "keep a promise", "zh": "遵守诺言"},
+    {"id": "keep", "en": "keep running", "zh": "坚持跑步"},
+    {"id": "return", "en": "return the book", "zh": "归还这本书"},
+    {"id": "return", "en": "return it to me", "zh": "把它还给我"},
+    {"id": "return", "en": "return home", "zh": "回家"},
+    {"id": "return", "en": "return a call", "zh": "回电话"}
+  ],
+  "reading": {
+    "title": "keep 后面换个词，还要还吗？",
+    "original": {"before": "I ", "word": "keep", "after": " running for five months.", "zh": "我坚持跑了五个月。"},
+    "parallel": {"before": "I can ", "word": "keep", "after": " the book for five days.", "zh": "这本书我可以借五天。"},
+    "tip": "keep 后接 running 这样的动名词，表示动作持续。接 the book 这样的名词，表示物品留在手里。两句的 for 都说明持续了多久。"
+  },
+  "extensions": [
+    {
+      "title": "故事里的点子也能“借”吗？",
+      "text": "borrow 也能表示借用别人的说法或点子。相机用完要还，点子可以被许多人同时使用。介绍作品时可以用 from 交代灵感的来源。",
+      "examples": [
+        {"en": "We borrowed a camera from Sam.", "zh": "我们向 Sam 借了一台相机。"},
+        {"en": "We borrowed an idea from a folktale.", "zh": "我们从一个民间故事里借用了一个点子。"}
+      ]
+    },
+    {
+      "title": "一张照片怎样给故事“添”点什么？",
+      "text": "lend 后面还可以接一种特质。第一句把相机借给人，第二句是照片给故事增添了真实感。这个意思的 lend 多见于书面语。",
+      "examples": [
+        {"en": "Mia lent a camera to the team.", "zh": "Mia 把相机借给了团队。"},
+        {"en": "The photos lent a sense of realism to the story.", "zh": "这些照片给故事增添了真实感。"}
+      ]
+    }
+  ],
+  "links": [
+    {"route": "english-mnemonics", "anchor": "borrow-lend", "label": "borrow 和 lend 的口诀"},
+    {"route": "english-bring", "label": "把东西带来还是带去"},
+    {"route": "english-prepositions", "anchor": "time", "label": "说时间用 in、on 还是 at"},
+    {"route": "english-speaking", "label": "开口说和转告别人"}
+  ],
+  "sources": [
+    {"label": "剑桥英语语法 · lend 和 borrow，两种借法与约定借期", "url": "https://dictionary.cambridge.org/grammar/british-grammar/lend-or-borrow."},
+    {"label": "剑桥英语语法 · by 表示最晚期限", "url": "https://dictionary.cambridge.org/grammar/british-grammar/by-time"},
+    {"label": "剑桥词典 · borrow 与借用想法", "url": "https://dictionary.cambridge.org/dictionary/english/borrow"},
+    {"label": "剑桥词典 · lend 与增添特质", "url": "https://dictionary.cambridge.org/dictionary/english/lend"},
+    {"label": "剑桥词典 · keep 的保留和持续义", "url": "https://dictionary.cambridge.org/dictionary/english/keep"},
+    {"label": "剑桥词典 · return 的归还和返回义", "url": "https://dictionary.cambridge.org/dictionary/english/return"}
+  ]
+}

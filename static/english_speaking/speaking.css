@@ -54,7 +54,7 @@
 .sp [data-playing] .sp-speaker { color: var(--orange); }
 .sp-switch { display: flex; flex-wrap: wrap; gap: .45rem; }
 .sp-switch { margin-bottom: .75rem; }
-.sp-switch :is(a, button), .sp-return {
+.sp-switch :is(a, button), [data-sp-return] {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -70,13 +70,13 @@
   line-height: 1.3;
   border-radius: .62rem;
 }
-.sp-switch :is([aria-pressed="true"], [aria-current="location"]), .sp-return {
+.sp-switch :is([aria-pressed="true"], [aria-current="location"]), [data-sp-return] {
   background: var(--sp-color, var(--green-dark));
   border-color: var(--sp-color, var(--green-dark));
   color: var(--white);
 }
 .sp-switch :is(a, button):hover { border-color: var(--sp-color, var(--green)); }
-.sp-return { margin-top: .6rem; }
+[data-sp-return] { margin-top: .6rem; }
 .sp-credit { text-decoration: underline; text-underline-offset: .2em; color: var(--green-dark); }
 .sp-credit { display: inline-block; margin-inline-end: .8rem; font-size: .88em; }
 
@@ -205,9 +205,9 @@ html[data-reading-theme="dark"] .sp :is(.sp-card, .sp-pair-side, .sp-stage, .sp-
   .sp-scene { gap: .45rem; }
   .sp-scene img { aspect-ratio: 1.75; }
   .sp-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); column-gap: .8rem; align-content: start; }
-  .sp-card > .sp-photo { grid-column: 1; grid-row: 1 / 4; }
+  .sp-card > .sp-photo { grid-column: 1; grid-row: 1 / 4; align-self: start; }
   .sp-card .sp-rule { margin-top: 0; }
-  .sp-card :is(details, .sp-audio-status, .sp-return) { grid-column: 1 / -1; }
+  .sp-card :is(details, .sp-audio-status, [data-sp-return]) { grid-column: 1 / -1; }
   .sp-switch [data-sp-cover] { margin: 0; }
   .sp-stops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -231,7 +231,7 @@ html[data-reading-theme="dark"] .sp :is(.sp-card, .sp-pair-side, .sp-stage, .sp-
   .sp .english-topic-hero h1 { font-size: 1.35em; }
 }
 @media print {
-  .sp-sidebar, .sp-switch, .sp-return, .sp-guess, [data-sp-attempt] { display: none !important; }
+  .sp-sidebar, .sp-switch, [data-sp-return], .sp-guess, [data-sp-attempt] { display: none !important; }
   .sp-workspace, .sp .sp-scene, .sp [data-sp-solution], .sp [data-sp-line], .sp .sp-pair, .sp .sp-chips li { display: block !important; }
   .sp-card, .sp-pair, .sp-scene { break-inside: avoid; }
 }

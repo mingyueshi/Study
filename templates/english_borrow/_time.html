@@ -1,0 +1,68 @@
+<section class="sp-section loan-time" id="timeline" aria-labelledby="timeline-title">
+  <h2 id="timeline-title">借了几天，按时还了吗？</h2>
+  <p class="sp-intro">{{ timeline.intro }}</p>
+  <div class="sp-switch" role="group" aria-label="选择借用记录" data-time-scenes hidden>
+    {% for scene in timeline.scenes %}
+    <button type="button" data-time-scene="{{ scene.id }}" aria-controls="timeline-{{ scene.id }}">{{ scene.label }}</button>
+    {% endfor %}
+  </div>
+  {% for scene in timeline.scenes %}
+  <article id="timeline-{{ scene.id }}" data-time-panel="{{ scene.id }}" data-sp-unit aria-label="{{ scene.label }}">
+    <div class="loan-record">
+      <figure>
+        {% include 'english_speaking/_photo.html' with photo=scene.photo %}
+        <figcaption>{{ scene.photo.caption }} <a class="sp-credit" href="#credit-{{ scene.photo.id }}">照片来源</a></figcaption>
+      </figure>
+      <div>
+        <h3>{{ scene.label }}</h3>
+        <div class="sp-borrow">{% include 'english_speaking/_sentence.html' with example=scene.borrowed %}</div>
+        {% for day in scene.days %}
+        <div class="sp-keep" data-time-length="{{ day.n }}"{% if not day.initial %} hidden{% endif %}>
+          {% include 'english_speaking/_sentence.html' with example=day.kept %}
+        </div>
+        {% endfor %}
+        <div class="sp-return">{% include 'english_speaking/_sentence.html' with example=scene.deadline %}</div>
+      </div>
+    </div>
+    <div class="loan-calculation">
+      <div data-time-game hidden>
+        <h3 tabindex="-1" data-time-prompt>我实际在哪天归还？</h3>
+        <div class="loan-week" role="group" aria-label="周一借入，选择实际归还日">
+          <span>周一<small>借入</small></span>
+          {% for day in scene.days %}
+          <button type="button" data-time-day="{{ day.n }}" aria-pressed="false">
+            {{ day.day }}{% if day.due %}<small>到期</small>{% endif %}
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+      {% for day in scene.days %}
+      <div class="sp-return" data-time-return="{{ day.n }}" data-answer="{{ day.answer }}" data-result="{{ day.result }}"{% if not day.initial %} hidden{% endif %}>
+        {% include 'english_speaking/_sentence.html' with example=day.returned %}
+      </div>
+      {% endfor %}
+      <p class="sp-takeaway" data-time-result tabindex="-1">{{ scene.initial.result }}</p>
+      <div data-time-check hidden>
+        <h3 tabindex="-1">对照约定的期限，哪种说法对？</h3>
+        <div class="sp-switch" role="group" aria-label="判断归还时间">
+          <button type="button" data-time-judge="early">提前还了</button>
+          <button type="button" data-time-judge="due">到期当天还了</button>
+          <button type="button" data-time-judge="late">逾期了</button>
+        </div>
+      </div>
+      <p data-time-feedback role="status"></p>
+      <div class="sp-switch loan-actions" hidden>
+        <button type="button" data-time-reset>再算一次</button>
+        <button type="button" data-time-next>换个时长</button>
+      </div>
+    </div>
+    <p class="sp-audio-status" data-sp-audio role="status"></p>
+  </article>
+  {% endfor %}
+  <div class="loan-request sp-borrow" data-sp-unit>
+    <h3>还没借到手，也能用 for 吗？</h3>
+    {% include 'english_speaking/_sentence.html' with example=timeline.request %}
+    <p class="sp-note">{{ timeline.tip }}</p>
+    <p class="sp-audio-status" data-sp-audio role="status"></p>
+  </div>
+</section>

@@ -1,0 +1,92 @@
+{
+  "book": {
+    "file": "book.jpg",
+    "alt": "一盏台灯照着桌上摊开的书，一条深色书签从书页间伸出来。",
+    "caption": "书还没读完。想一想，怎样问这本书可以借多久？",
+    "author": "Aaron Burden (aaronburden)",
+    "url": "https://commons.wikimedia.org/wiki/File:Aaron_Burden_2016-12-28_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "desk": {
+    "file": "desk.jpg",
+    "alt": "图书馆的长柜台上排着几台自助借书机，两名读者站在屏幕前。",
+    "caption": "找找柜台上方的 CHECK-OUT。读者借到书，图书馆做了什么？",
+    "author": "Shirley Ku",
+    "url": "https://commons.wikimedia.org/wiki/File:Self_check_out_machines.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "shelf": {
+    "file": "shelf.jpg",
+    "alt": "一排书架向远处延伸，红蓝两色的书脊之间立着白色书挡。",
+    "caption": "从书架上选一本书。办完借书手续后，书在谁手里，又属于谁？",
+    "author": "ParentingPatch",
+    "url": "https://commons.wikimedia.org/wiki/File:Rows_and_Rows_of_Libary_Books_in_P_Section.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "drop": {
+    "file": "drop.jpg",
+    "alt": "白色还书箱上写着 LIBRARY RETURN，旁边画着一个把书放进箱子的人。",
+    "caption": "看箱子上的人形标志。读者把书投进去后，还能继续留着它吗？",
+    "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "url": "https://commons.wikimedia.org/wiki/File:LibraryBookReturnDropBox.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "ruler": {
+    "file": "ruler.jpg",
+    "alt": "木桌上放着一把透明直尺，尺边有黑色的刻度和蓝色的数字。",
+    "caption": "找出尺上的零刻度。要借同桌的尺子画线，开口时可以让谁作主语？",
+    "author": "Douglas Perkins",
+    "url": "https://commons.wikimedia.org/wiki/File:Ruler_on_table.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "pencil": {
+    "file": "pencil.jpg",
+    "alt": "笔筒里插着多支黑色铅笔，笔尾都带着白色橡皮。",
+    "caption": "假如这是你的笔筒，同学需要一支铅笔。笔会从谁手里递到谁手里？",
+    "author": "Karolina Grabowska",
+    "url": "https://commons.wikimedia.org/wiki/File:Desk-pencil-eraser-black.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "umbrella": {
+    "file": "umbrella.jpg",
+    "alt": "街头的行人撑着几把花伞，中间一人握着伞柄。",
+    "caption": "想象朋友把伞借给你。你们描述同一件事时，各自会怎么说？",
+    "author": "Garry Knight",
+    "url": "https://commons.wikimedia.org/wiki/File:It%27s_Colourful_Umbrella_Weather_(40446858111).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "bike": {
+    "file": "bike.jpg",
+    "alt": "一辆蓝色自行车停在树旁，后面是画着彩色图案的墙。",
+    "caption": "想象你刚借到这辆车。等借期到了，车应该回到谁手里？",
+    "author": "Dejan Krsmanovic",
+    "url": "https://commons.wikimedia.org/wiki/File:Bicycle_and_Colorful_Environment_(46477095085).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "camera": {
+    "file": "camera.jpg",
+    "alt": "一台黑色相机放在木桌上，镜头朝着右前方。",
+    "caption": "摄影社借给你一台相机。说“借到手”和“留用两天”，动词怎样换？",
+    "author": "Tomwsulcer",
+    "url": "https://commons.wikimedia.org/wiki/File:Nikon_camera_on_a_table.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "run": {
+    "file": "run.jpg",
+    "alt": "一群穿着运动服、佩戴号码布的跑者正在公路上跑步。",
+    "caption": "看跑者迈出的脚步。想一想，“继续跑”和“留着一本书”里，keep 后面各跟什么？",
+    "author": "Peter van der Sluijs",
+    "url": "https://commons.wikimedia.org/wiki/File:Running_people_during_marathon.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  }
+}

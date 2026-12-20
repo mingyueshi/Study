@@ -26,6 +26,11 @@
       "sample": "look at · see · watch · read"
     },
     {
+      "route": "english-borrow",
+      "focus": "借用与归还",
+      "sample": "borrow from · lend to · keep for · return by"
+    },
+    {
       "route": "english-bring",
       "focus": "方向与动作",
       "sample": "bring it here · take it there · carry a bag · fetch a ball"
@@ -85,7 +90,8 @@
         "english-prepositions",
         "english-looking",
         "english-speaking",
-        "english-bring"
+        "english-bring",
+        "english-borrow"
       ],
       "reference": "词性、主谓结构和四种句子用途"
     },

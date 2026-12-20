@@ -1,0 +1,23 @@
+<section class="sp-section loan-reading sp-keep" id="reading" aria-labelledby="reading-title" data-sp-unit>
+  <h2 id="reading-title">{{ reading.title }}</h2>
+  <p class="sp-intro">四年级上册第一单元《泰瑞的长跑》节选。
+    <a class="sp-more" href="{% url 'collection' code='primary-english-first' %}?unit=4a-u1&amp;tab=texts">回到课文 →</a>
+  </p>
+  <div class="loan-reading-grid">
+    <figure>
+      {% include 'english_speaking/_photo.html' with photo=reading.photo %}
+      <figcaption>路跑实景 · <a class="sp-credit" href="#credit-run">照片来源</a></figcaption>
+    </figure>
+    <div>
+      <h3>课文原句 · 听听泰瑞坚持做了什么</h3>
+      {% include 'english_speaking/_sentence.html' with example=reading.original %}
+      <h3>自编对照 · 什么东西能留五天？</h3>
+      {% include 'english_speaking/_sentence.html' with example=reading.parallel %}
+      <details class="sp-compare">
+        <summary>两处 keep 后面各接了什么？</summary>
+        <p class="sp-tip">{{ reading.tip }}</p>
+      </details>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+  </div>
+</section>

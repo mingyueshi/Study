@@ -1,4 +1,4 @@
-/* 六个专题共用的桌面回归。只读访问，模拟设备朗读成功和失败。 */
+/* 英语专题共用的桌面回归。只读访问，模拟设备朗读成功和失败。 */
 'use strict';
 
 const assert = require('node:assert/strict');
@@ -11,6 +11,7 @@ const topics = [
   ['looking', 'lk', 'find', ['look', 'see', 'watch', 'read', 'visit', 'stare']],
   ['negation', 'neg', 'cups', ["don't", "didn't", 'not', 'no']],
   ['speaking', 'sp', 'sports', ['say', 'tell', 'speak', 'talk']],
+  ['borrow', 'sp', 'exchange', ['borrow', 'lend', 'keep', 'return']],
   ['bring', 'sp', 'trips', ['bring', 'take', 'carry', 'fetch']],
 ];
 

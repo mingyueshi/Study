@@ -1,0 +1,12 @@
+{% for example in lines %}
+<div class="exchange-line sp-{{ example.family }}" data-loan-line="{{ example.word }}">
+  <div data-loan-try hidden>
+    <p lang="en">{{ example.before }}<span>___</span>{{ example.after }}</p>
+    <div class="sp-switch" role="group" aria-label="为第{{ forloop.counter }}句选词">
+      {% for choice in lines %}<button type="button" lang="en" data-loan-pick="{{ choice.word }}">{{ choice.word }}</button>{% endfor %}
+    </div>
+    <p data-loan-hint role="status" hidden>{% if example.family == 'borrow' %}主语是接过来用的人。看看箭头指向谁。{% else %}主语要把自己的东西借出去。看看箭头从谁那里出发。{% endif %}</p>
+  </div>
+  <div data-loan-answer>{% include 'english_speaking/_sentence.html' %}</div>
+</div>
+{% endfor %}
