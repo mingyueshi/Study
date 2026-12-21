@@ -1,0 +1,317 @@
+{
+  "title": "冰化了，盐也「化了」，怎么说？",
+  "intro": "写观察记录时，先想哪样东西变了，再比较变化前后的样子。照片只交代场景，变化过程听句子、看提示。改错只换画线处，听辨可以重听或展开原文。",
+  "fill": [
+    {
+      "id": "ice-cube", "target": "pair-mix",
+      "en": "An ice cube can ___ in your hand.", "answer": "melt",
+      "clue": "手心里只有一小块冰。过了一会儿，指缝里流出了水。",
+      "hints": {
+        "dissolve": "想想盐在水里「化了」的情形。这里有另一种液体把冰溶进去吗？",
+        "melts": "单独说 An ice cube melts. 可以加 s。这里前面多了 can，后面的动词要用原形。"
+      },
+      "why": "冰块受热变成液态水，用 melt。想说冰化成了什么，可以加上结果，说 The ice melted into water."
+    },
+    {
+      "id": "pinch", "target": "pair-mix",
+      "en": "Can you ___ a pinch of salt in this glass of water?", "answer": "dissolve",
+      "clue": "请同桌把一小撮盐搅进一杯水里，直到看不见盐粒。",
+      "hints": {
+        "melt": "用 melt 说盐，指的是把盐加热到它本身变成液体。这里只是把少量盐搅进水里。",
+        "evaporate": "想一想晒盐时，变成水蒸气进入空气的是盐还是水？"
+      },
+      "why": "dissolve salt in water 就是把盐溶在水里。看不到盐粒了，盐还在这杯水里。a pinch of salt 是用手指捏起的一小撮盐。"
+    },
+    {
+      "id": "tray", "target": "pair-ice",
+      "en": "Let's ___ some juice in an ice cube tray.", "answer": "freeze",
+      "clue": "你想做果汁冰块，提议把果汁倒进冰格，放进冰箱冷冻室。",
+      "hints": {
+        "froze": "froze 说的是过去发生的事。用 Let's 提建议，后面接动词原形。",
+        "melt": "果汁现在就能流动。要做出一块块能拿起来的果汁冰，变化方向对吗？"
+      },
+      "why": "freeze some juice 是把果汁冻起来。也可以让果汁当主语，说 The juice froze. 果汁冻住了。"
+    },
+    {
+      "id": "butter", "target": "pair-ice",
+      "en": "The butter ___ on my hot toast this morning.", "answer": "melted",
+      "clue": "回想今天早饭时的情景。一小块黄油放到热吐司上，很快变成一摊油。",
+      "hints": {
+        "froze": "吐司是热的，黄油从固体变成了液体。这个方向是冻住吗？",
+        "melting": "这里要用一个动词讲完早上发生的事。想用 melting 说当时正在发生，还得在前面加 was。"
+      },
+      "why": "黄油受热融化，用 melt。讲今天早上已经发生的事，词尾加 ed，写成 melted。"
+    },
+    {
+      "id": "room", "target": "pair-air",
+      "en": "Water can ___ at room temperature.", "answer": "evaporate",
+      "clue": "桌上的浅碟没有加热，里面的水也能从液面进入空气，变成看不见的水蒸气。",
+      "hints": {
+        "evaporates": "变化方向对了。和 Water evaporates. 比一比，加上 can 后要去掉词尾的 s。",
+        "condense": "这个词能解释水蒸气怎样变成小水珠。碟里的液态水正在往哪个方向变？"
+      },
+      "why": "at room temperature 表示在室温下。水不用烧开就能蒸发，evaporate 说的正是液态水从表面变成水蒸气的过程。"
+    },
+    {
+      "id": "mirror", "target": "pair-air",
+      "en": "Why does water vapor ___ on the bathroom mirror?", "answer": "condense",
+      "clue": "洗完热水澡，凉凉的镜面上出现一层细小的水珠。你想问水蒸气为什么会变成这些小水珠。",
+      "hints": {
+        "evaporate": "等镜面上的水变干时可以用这个词。现在问的是水珠怎样出现。",
+        "condenses": "看见句首的 does 了吗？它已经和主语 water vapor 搭配，后面的动词用原形。"
+      },
+      "why": "空气中的水蒸气在冷镜面上凝结成小水珠，用 condense on the mirror。镜面上那层看得见的「雾」是许多小水珠。"
+    },
+    {
+      "id": "path", "target": "pair-cold",
+      "en": "When the water on the path ___, the path gets slippery.", "answer": "freezes",
+      "clue": "小路上原来有一层水。每当天冷到这层水变成硬冰，路面就特别滑。",
+      "hints": {
+        "freeze": "主语是 the water on the path。on the path 只说明位置，动词要跟 water 搭配。",
+        "condenses": "水蒸气凝结会形成小水珠。路上的水已经是液体了，接下来变成了什么？"
+      },
+      "why": "水结成冰用 freeze。讲这种常见情况，主语 water 按单数处理，写成 freezes。"
+    },
+    {
+      "id": "lid", "target": "pair-cold",
+      "en": "Water vapor ___ into tiny drops on the cool lid.", "answer": "condenses",
+      "clue": "介绍一个常见现象。用凉盖子盖住一杯温水，盖子下面很快出现能流动的小水珠。",
+      "hints": {
+        "freezes": "看看 into 后面的结果。tiny drops 是小液滴，能流动，没有结成冰。",
+        "condense": "这里说的是一种常见现象，主语 water vapor 按单数处理，动词末尾还差一个字母。"
+      },
+      "why": "condense into tiny drops 表示凝结成小水珠。into 引出结果，on the cool lid 说明小水珠出现在哪里。"
+    },
+    {
+      "id": "soup", "target": "pair-salt",
+      "en": "The salt ___ as I stir the soup.", "answer": "dissolves",
+      "clue": "你边搅汤边讲解。刚加进去的一点盐渐渐看不见了，汤有了咸味。用科学课上学到的词描述这个过程。",
+      "hints": {
+        "evaporates": "留意主语 the salt。如果盐都跑到空气里去了，汤怎么会有咸味？",
+        "melts": "汤里有水。盐粒分散在水里，跟黄油受热变成液体的过程有什么不同？"
+      },
+      "why": "The salt dissolves. 说盐溶解了。和 dissolve salt in water 相比，这次把发生变化的盐放在了句首。"
+    },
+    {
+      "id": "surface", "target": "pair-salt",
+      "en": "As more water ___, salt crystals start to form.", "answer": "evaporates",
+      "clue": "盘里的盐水已经很浓。水继续从液面进入空气，盘底开始出现盐晶。",
+      "hints": {
+        "dissolves": "一开始溶进水里的是盐。现在看清 more water，说的是哪样东西越来越少。",
+        "condenses": "如果水蒸气在盘里凝结成水，盘里的液态水会变多还是变少？"
+      },
+      "why": "As more water evaporates 表示随着更多的水蒸发。盐留在盘里，盐水浓到一定程度，就会有盐晶析出。"
+    },
+    {
+      "id": "snow-pool", "target": "pair-puddle",
+      "en": "A puddle forms here every time the snow ___.", "answer": "melts",
+      "clue": "每次天气回暖，门前的积雪都会变成水，在低处积成一小洼。",
+      "hints": {
+        "melt": "每次都这样，讲的是规律。这里的主语是不可数的 snow，动词要用第三人称单数。",
+        "evaporates": "水蒸发会进入空气。想想地上积起来的液态水是怎么来的。"
+      },
+      "why": "every time the snow melts 表示每次雪化的时候。雪融化后形成的水聚在一起，就有了一洼水。"
+    },
+    {
+      "id": "pavement", "target": "pair-puddle",
+      "en": "Most of the water in the puddle ___ before noon yesterday.", "answer": "evaporated",
+      "clue": "昨天天晴了。还没到中午，水洼里大部分水已经变成水蒸气进入了空气。",
+      "hints": {
+        "melted": "原来是冰或雪，化成水才适合用这个词。水洼里原来是什么？",
+        "evaporates": "这里记录昨天中午以前发生的事，动词需要用过去式。"
+      },
+      "why": "Most of the water 指大部分水。evaporated 说明这些水蒸发了，水洼随之变小。"
+    },
+    {
+      "id": "overnight",
+      "en": "The water in the birdbath ___ last night.", "answer": "froze",
+      "clue": "昨天傍晚，小鸟喝水的浅盆里还是水。今早一看，里面已经结了冰。",
+      "hints": {
+        "freezes": "last night 指昨晚这一次，动词要用过去式。",
+        "melted": "从水变成冰和从冰变成水是两个相反的过程。昨晚先有哪一样？"
+      },
+      "why": "freeze 的过去式是 froze。The water froze last night. 说水昨晚结了冰。birdbath 是给鸟喝水、洗澡的浅盆。"
+    },
+    {
+      "id": "tea",
+      "en": "I ___ a spoonful of sugar in my tea yesterday.", "answer": "dissolved",
+      "clue": "昨天我在一大杯茶里搅进一勺糖，糖粒都看不见了，茶变甜了。",
+      "hints": {
+        "dissolve": "yesterday 已经给出时间。试试把这个词换成过去式。",
+        "evaporated": "蒸发指液体从表面变成气体。这里要说的是一勺糖怎样进入了茶水。"
+      },
+      "why": "dissolve 末尾已有 e，过去式只加 d。I dissolved a spoonful of sugar 表示我让一勺糖溶解了。"
+    },
+    {
+      "id": "bottle",
+      "en": "Water vapor ___ on the cold bottle a minute ago.", "answer": "condensed",
+      "clue": "一分钟前，刚从冷藏室拿出来的密封瓶子外面多了一层水珠。你要说明空气中的水蒸气怎么了。",
+      "hints": {
+        "evaporated": "如果原来的水珠变干了，可以用这个词。这里水珠刚刚出现。",
+        "condensing": "a minute ago 是一分钟前。句中没有 was，单独用这个词还不能把句子说完整。"
+      },
+      "why": "水蒸气变成看得见的小水珠，用 condense。讲刚才发生的事，过去式写成 condensed。"
+    }
+  ],
+  "fix": [
+    {
+      "id": "sweet-tea", "photo": "sugar", "target": "pair-mix",
+      "en": "The sugar cube is ___ in my tea.", "wrong": "freezing", "answer": "dissolving",
+      "clue": "把一块方糖放进茶里，它正一点点变小，茶越来越甜。",
+      "hints": {
+        "freezing": "水正在结冰，可以说 The water is freezing. 再想想茶为什么越来越甜了。",
+        "dissolves": "动词选对了。句中已经有 is，表示正在发生时，后面用动词的 -ing 形式。"
+      },
+      "why": "方糖正在茶里溶解，说 is dissolving in my tea。dissolve 要先去掉末尾的 e，再加 ing。"
+    },
+    {
+      "id": "cone", "photo": "icecream",
+      "en": "Hurry! Your ice cream is ___ all over your hand.", "wrong": "freezing", "answer": "melting",
+      "clue": "朋友手里的冰激凌越来越软，正顺着手指往下流。提醒朋友快点吃。",
+      "hints": {
+        "melts": "melts 可以讲平时的情况。要接在 is 后面描述此刻的变化，换成哪个词形？",
+        "freezing": "想想把软下来的冰激凌放回冷冻室后会发生什么。眼下的变化正好反过来。"
+      },
+      "why": "is melting 说冰激凌正在融化。all over your hand 说明化了的冰激凌已经弄得满手都是。"
+    },
+    {
+      "id": "salt-pond", "photo": "pond", "target": "pair-salt",
+      "en": "A lot of water ___ from the salt ponds last week.", "wrong": "evaporates", "answer": "evaporated",
+      "clue": "上周晴天多，晒盐池里有大量的水变成水蒸气，剩下的水更咸了。",
+      "hints": {
+        "dissolved": "溶进水里的是盐。看看画线处前面的 a lot of water，这次要说的是水怎么离开了池子。",
+        "evaporates": "变化方向找对了。这份观察记录写的是 last week，想想过去式。"
+      },
+      "why": "evaporated from the salt ponds 就是从晒盐池里蒸发了。盐留在池里，水变少了，盐水就更浓了。"
+    },
+    {
+      "id": "lake-edge", "photo": "lake",
+      "en": "The lake is slowly ___ over.", "wrong": "melting", "answer": "freezing",
+      "clue": "想象一下结冰的过程。起初只有湖边一圈薄冰，现在冰层正往湖心延伸。",
+      "hints": {
+        "froze": "froze over 可以单独说湖面结了冰。现在 is 已经在句中，要表达正在发生的变化。",
+        "melting": "如果冰层越变越薄，可以说 The ice is melting. 这里冰层覆盖的范围在扩大。"
+      },
+      "why": "is freezing over 表示湖面正在结冰。freeze over 说的是表面被冰盖住，湖面下仍然可以有液态水。"
+    },
+    {
+      "id": "chocolate-bowl", "photo": "chocolate",
+      "en": "Yesterday, the chocolate ___ as I stirred it in the bowl.", "wrong": "melts", "answer": "melted",
+      "clue": "昨天做甜点，我给碗里的巧克力块隔水加热，一边搅拌，一边看它们变成浓稠的巧克力液。",
+      "hints": {
+        "melts": "主语是 the chocolate，但还有时间线索 Yesterday。这次要讲昨天的经历。",
+        "dissolved": "想想巧克力溶进了什么。加热用的水在碗外，碗里只有巧克力。"
+      },
+      "why": "巧克力受热融化，过去式用 melted。as I stirred it 表示在我搅拌的时候，it 指碗里的巧克力。"
+    },
+    {
+      "id": "clothesline", "photo": "laundry",
+      "en": "Water is ___ from the wet clothes.", "wrong": "condensing", "answer": "evaporating",
+      "clue": "衣服已经不滴水了，却还在慢慢变干。衣服里的水正变成水蒸气进入空气。",
+      "hints": {
+        "condensing": "水蒸气变成小水珠可以用这个词。眼下衣服越来越干，水去了哪里？",
+        "evaporate": "意思对了。句中已经有 is，表示正在发生时，动词要先去 e 再加 ing。"
+      },
+      "why": "Water is evaporating 说水正在蒸发。from the wet clothes 说明水来自哪里。衣服晾干时，水并没有沸腾。"
+    },
+    {
+      "id": "last-grain", "photo": "salt",
+      "en": "The last grain of salt ___ in the water a moment ago.", "wrong": "melted", "answer": "dissolved",
+      "clue": "把少量盐放进常温的水里。刚才，杯底最后一粒盐也溶进了水里。",
+      "hints": {
+        "melted": "仔细看 in the water。常温下，盐可以溶进水里，盐本身没有被加热到熔化。",
+        "dissolving": "a moment ago 是刚才。句中没有 was，选一个能独立讲清过去发生了什么的词形。"
+      },
+      "why": "a grain of salt 是一粒盐。最后一粒盐也溶解了，可以说 The last grain of salt dissolved."
+    },
+    {
+      "id": "pane", "photo": "window",
+      "en": "Water vapor is ___ on the inside of the window.", "wrong": "condenses", "answer": "condensing",
+      "clue": "室内空气潮湿，窗玻璃很凉。靠屋里的一面正冒出越来越多的小水珠。",
+      "hints": {
+        "evaporating": "水蒸发会变成水蒸气。现在主语已经是 water vapor，窗上还多了水珠。",
+        "condenses": "单独说 Water vapor condenses. 可以用这个词。这里已有 is，试着突出变化还在继续。"
+      },
+      "why": "is condensing 说水蒸气正在凝结。on the inside of the window 指在窗户内侧，水蒸气来自室内空气。"
+    }
+  ],
+  "listen": [
+    {
+      "id": "cold-glass", "photo": "glass", "target": "pair-air",
+      "sentence": "Water vapor condensed on the outside of the glass.",
+      "clue": "听清水是怎样变化的，也听听变化发生在杯子的哪一面。",
+      "answer": "水蒸气在杯子外壁凝结成水珠。",
+      "hints": {
+        "水蒸气在杯子内壁凝结成水珠。": "变化听对了。再听 on the outside，辨一辨内外。",
+        "杯子外壁的水珠蒸发了。": "位置对了。再听主语 water vapor，原来是看不见的水蒸气。"
+      },
+      "why": "condensed 表示凝结成了液体。on the outside of the glass 指在玻璃杯外壁，水珠可以来自周围空气中的水蒸气。"
+    },
+    {
+      "id": "ice-tray", "photo": "ice", "target": "pair-ice",
+      "sentence": "It took two hours for the water in the tray to freeze.",
+      "clue": "听清一共花了多久，变化完成后，冰格里是什么？",
+      "answer": "冰格里的水花了两小时才结成冰。",
+      "hints": {
+        "冰格里的冰花了两小时才化成水。": "时间听对了。听听 to 后面的动词，变化开始前是 water。",
+        "两小时前，冰格里的水结成了冰。": "It took two hours 讲过程用了多久。两小时前要说 two hours ago。"
+      },
+      "why": "It took two hours 表示用了两小时。to freeze 说水结成冰。这里记录这一次的用时，换个冰格或温度，用时也可能改变。"
+    },
+    {
+      "id": "glove", "photo": "snow", "target": "pair-puddle",
+      "sentence": "Some of the snow melted on my gloves.",
+      "clue": "留意开头说的是多少雪，再听雪落在手套上后发生了什么。",
+      "answer": "手套上的雪化了一部分。",
+      "hints": {
+        "手套上的雪全化了。": "再听开头。some of 和 all of 说的是同样多吗？",
+        "手套上的一部分水结冰了。": "听听原来是 snow 还是 water，再判断变化的方向。"
+      },
+      "why": "some of the snow 指其中的一些雪。melted 说雪化成了水，句子没有说雪全化了。"
+    },
+    {
+      "id": "road", "photo": "puddle", "target": "pair-puddle",
+      "sentence": "The water in the puddle evaporated after the sun came out.",
+      "clue": "太阳出来和水洼发生变化，哪一件事在先？",
+      "answer": "太阳出来后，水洼里的水蒸发了。",
+      "hints": {
+        "太阳出来前，水洼里的水蒸发了。": "再听 after the sun came out。before 才表示在那之前。",
+        "太阳出来后，冰化成了一洼水。": "时间顺序对了。再听句子的开头，变化前已经有一洼水了。"
+      },
+      "why": "主语 the water in the puddle 是水洼里的水。evaporated 说它变成了水蒸气，after 引出先发生的事。"
+    },
+    {
+      "id": "tap", "photo": "water",
+      "sentence": "Did you dissolve the salt in warm water or cold water?",
+      "clue": "听听对方要你在什么和什么之间做选择。",
+      "answer": "你是用温水还是冷水把盐溶解的？",
+      "hints": {
+        "你是用温水还是冷水把糖溶解的？": "听清 dissolve 后面的东西。salt 是盐，sugar 才是糖。",
+        "你是在温水里溶解了盐还是糖？": "仔细听 or 的两边。对方想知道的是水温还是放进水里的东西？"
+      },
+      "why": "dissolve the salt 说把盐溶解。warm water or cold water 给出两种选择，可以简短回答 In warm water. 或 In cold water."
+    },
+    {
+      "id": "grass", "photo": "dew",
+      "sentence": "Water vapor condensed on the grass during the night.",
+      "clue": "听听草叶上发生了什么，再找到表示时间的词。",
+      "answer": "夜里，水蒸气在草叶上凝结成了水珠。",
+      "hints": {
+        "夜里，草叶上的露珠变成了水蒸气。": "句首 water vapor 说的是原来的水蒸气。再听它接下来发生了什么变化。",
+        "中午，水蒸气在草叶上凝结成了水珠。": "变化过程对了。再听句尾的 during the night，注意最后一个词。"
+      },
+      "why": "during the night 是在夜间。夜里草叶凉到一定程度，空气里的水蒸气会在叶面凝结成小水珠，形成露水。"
+    },
+    {
+      "id": "cloud-drops", "photo": "cloud", "target": "pair-cold",
+      "sentence": "Tiny drops of water froze inside the cloud.",
+      "clue": "听清小水滴在哪里发生了变化。想象云里面的情形。",
+      "answer": "小水滴在云里结成了冰。",
+      "hints": {
+        "云里的小冰晶融化成了水滴。": "再听主语 tiny drops of water。变化一开始就有小水滴。",
+        "小水滴落到地面后才结成冰。": "变化方向听对了。inside the cloud 指云里，句中没有说水滴落到了地上。"
+      },
+      "why": "froze 是 freeze 的过去式。句子说的是小水滴在云里结了冰。云里可以有小水滴，也可以有冰晶，单看照片分辨不出这次变化。"
+    }
+  ]
+}

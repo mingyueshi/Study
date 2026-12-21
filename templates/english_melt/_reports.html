@@ -1,0 +1,51 @@
+<section class="sp-section" id="reports" aria-labelledby="reports-title">
+  <h2 id="reports-title">换个时间，观察记录怎么写？</h2>
+  <p class="sp-intro">{{ reports.intro }}</p>
+  <div data-report-controls hidden>
+    <p class="sp-prompt">每句选一个词块。选对后听完整的句子，再点句子可以重听。</p>
+    <div class="sp-switch" role="group" aria-label="选择观察对象">
+      {% for scene in reports.scenes %}
+      <button type="button" data-report-scene="{{ scene.id }}" aria-controls="reports-{{ scene.id }}">
+        {{ scene.label }}<span role="img" aria-label="已完成" hidden>✓</span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+  {% for scene in reports.scenes %}
+  <article id="reports-{{ scene.id }}" data-report-panel="{{ scene.id }}" aria-label="{{ scene.label }}">
+    <div>
+      <figure>
+        {% include 'english_speaking/_photo.html' with photo=scene.photo %}
+        <figcaption>{{ scene.caption }} <a class="sp-credit" href="#credit-{{ scene.id }}">照片来源</a></figcaption>
+      </figure>
+      <div class="sp-switch report-progress" hidden>
+        <span role="status">已完成 <b data-report-count>0</b> / {{ scene.questions|length }} 句</span>
+        <button type="button" data-report-reset>本组重来</button>
+      </div>
+      <p class="sp-takeaway">{{ scene.tip }}</p>
+    </div>
+    <div>
+      {% for q in scene.questions %}
+      <div class="sp-{{ q.family }}" data-report-question="{{ q.id }}" data-sp-unit>
+        <div data-report-game hidden>
+          <h3 id="report-{{ scene.id }}-{{ q.id }}">{{ q.prompt }}</h3>
+          <p class="report-line" lang="en">{{ q.before }}<span>____</span>{{ q.after }}</p>
+          <div class="sp-switch" role="group" aria-labelledby="report-{{ scene.id }}-{{ q.id }}">
+            {% for choice in q.choices %}
+            <button lang="en" type="button" data-report-pick="{{ choice.id }}" data-hint="{{ choice.hint }}">{{ choice.text }}</button>
+            {% endfor %}
+          </div>
+          <p role="status" data-report-feedback></p>
+        </div>
+        <div data-report-answer>
+          {% include 'english_speaking/_sentence.html' with example=q %}
+          <p class="report-clue">{{ q.hint }}</p>
+        </div>
+        <p class="sp-audio-status" data-sp-audio role="status"></p>
+      </div>
+      {% endfor %}
+    </div>
+  </article>
+  {% endfor %}
+  <p class="sp-tip">{{ reports.tip }}</p>
+</section>

@@ -1,0 +1,200 @@
+{
+  "cards": [
+    {
+      "id": "melt", "photo": "chocolate", "label": "固体变成了什么？",
+      "overview": {"ipa": "melt", "meaning": "融化，熔化", "usage": "固体变成液体。也可以说把某物化开"},
+      "rule": "看碗里，巧克力块受热后能流动了。把巧克力放在动词前面，说它自己融化。把它放在动词后面，说谁把它化开。",
+      "note": "冰变成水、黄油变成液体都可以用 melt。这里不用另加一种液体。melting point 是熔点。",
+      "examples": [
+        {"before": "", "word": "Melt", "after": " the butter in a pan.", "zh": "在平底锅里把黄油化开。"},
+        {"before": "Chocolate ", "word": "melts", "after": " in my hand.", "zh": "巧克力在我手里会融化。"},
+        {"before": "The sun ", "word": "melted", "after": " the snow on the roof.", "zh": "太阳晒化了屋顶上的雪。"},
+        {"before": "The ice cubes are ", "word": "melting", "after": ".", "zh": "冰块正在融化。"}
+      ],
+      "wrong": {"bad": "The butter is melt in the pan.", "good": "The butter is melting in the pan."}
+    },
+    {
+      "id": "freeze", "photo": "lake", "label": "液态水又能变回冰吗？",
+      "overview": {"ipa": "friːz", "meaning": "结冰，冷冻", "usage": "水结冰，或把食物放进冰箱冷冻"},
+      "rule": "水结冰可以说 water freezes。说整个湖面都结了冰，常说 the lake freezes over，湖底仍可能有液态水。",
+      "note": "freeze 的尾音是 /z/，freezes 多一个音节。过去式是 froze，过去分词是 frozen。写 freezing 时去掉末尾的 e。",
+      "examples": [
+        {"before": "We can ", "word": "freeze", "after": " the juice in small cups.", "zh": "我们可以把果汁倒进小杯子里冻起来。"},
+        {"before": "The pond ", "word": "freezes", "after": " over every winter.", "zh": "池塘每年冬天都会封冻。"},
+        {"before": "The water in the tray ", "word": "froze", "after": " overnight.", "zh": "盘子里的水一夜之间结了冰。"},
+        {"before": "The edges of the lake are ", "word": "freezing", "after": ".", "zh": "湖边的水正在结冰。"}
+      ],
+      "wrong": {"bad": "The pond freezed last night.", "good": "The pond froze last night."}
+    },
+    {
+      "id": "dissolve", "photo": "sugar", "label": "看不见糖了，茶还甜吗？",
+      "overview": {"ipa": "dɪˈzɑːlv", "meaning": "溶解，使溶解", "usage": "用 in 接溶剂，说清溶到什么里面"},
+      "rule": "把方糖放进茶里搅一搅，糖粒不见了，茶却变甜了。糖分散在茶里。这里糖叫溶质，茶里的水是溶剂。",
+      "note": "可以说 sugar dissolves in tea，也可以把人放在前面说 I dissolve sugar in tea。在一定温度下，一杯水能溶解的糖有上限。",
+      "examples": [
+        {"before": "", "word": "Dissolve", "after": " a little salt in water.", "zh": "把一点盐溶在水里。"},
+        {"before": "Sugar ", "word": "dissolves", "after": " in hot tea.", "zh": "糖能溶在热茶里。"},
+        {"before": "The last grain of salt ", "word": "dissolved", "after": ".", "zh": "最后一粒盐也溶解了。"},
+        {"before": "The sugar cube is ", "word": "dissolving", "after": " slowly.", "zh": "这块方糖正慢慢溶解。"}
+      ],
+      "wrong": {"bad": "Dissolve the salt on the water.", "good": "Dissolve the salt in the water."}
+    },
+    {
+      "id": "evaporate", "photo": "laundry", "label": "晾衣绳上的水去了哪里？",
+      "overview": {"ipa": "ɪˈvæp.ə.reɪt", "meaning": "蒸发，使蒸发", "usage": "液体变成气体，用 from 说从哪里蒸发"},
+      "rule": "湿衣服没烧开也能晾干。水从衣物表面跑进空气里，变成看不见的水蒸气。用 water 作主语，衣服放在 from 后面。",
+      "note": "常温下也会蒸发。相同条件下，把一杯水摊在大浅盘里，接触空气的面积更大，水通常干得更快。",
+      "examples": [
+        {"before": "Let the water ", "word": "evaporate", "after": ".", "zh": "让水蒸发掉。"},
+        {"before": "Water ", "word": "evaporates", "after": " from wet clothes.", "zh": "水从湿衣服上蒸发。"},
+        {"before": "All the water ", "word": "evaporated", "after": " by noon.", "zh": "到中午时水全蒸发了。"},
+        {"before": "Water is ", "word": "evaporating", "after": " from the soil.", "zh": "土壤里的水正在蒸发。"}
+      ],
+      "wrong": {"bad": "The wet jeans evaporated on the line.", "good": "Water evaporated from the wet jeans on the line."}
+    },
+    {
+      "id": "condense", "photo": "dew", "label": "叶子上的露珠从哪里来？",
+      "overview": {"ipa": "kənˈdens", "meaning": "凝结，液化", "usage": "水蒸气变成小水滴，用 on 说凝在哪里"},
+      "rule": "夜里叶片变凉，紧贴叶片的空气冷到露点时，水蒸气就能凝成露珠。on 后面放叶片，into 后面放形成的小水滴。",
+      "note": "透明的水蒸气看不见。看到壶嘴附近的白雾时，你看到的主要是已经凝结出来的小水滴。这个过程叫 condensation。",
+      "examples": [
+        {"before": "Water vapor can ", "word": "condense", "after": " on a mirror.", "zh": "水蒸气可以在镜面上凝结。"},
+        {"before": "Water vapor ", "word": "condenses", "after": " on cool leaves.", "zh": "水蒸气在凉凉的叶片上凝结。"},
+        {"before": "Water vapor ", "word": "condensed", "after": " into tiny drops.", "zh": "水蒸气凝成了小水滴。"},
+        {"before": "Moisture is ", "word": "condensing", "after": " on the window.", "zh": "水汽正在窗上凝结。"}
+      ],
+      "wrong": {"bad": "Water vapor condense on the cold glass.", "good": "Water vapor condenses on the cold glass."}
+    }
+  ],
+  "phrases": [
+    {"id": "melt", "en": "melt butter", "zh": "化开黄油"},
+    {"id": "melt", "en": "snow melts", "zh": "雪融化"},
+    {"id": "melt", "en": "melted chocolate", "zh": "融化了的巧克力"},
+    {"id": "melt", "en": "melting point", "zh": "熔点"},
+    {"id": "freeze", "en": "freeze juice", "zh": "冷冻果汁"},
+    {"id": "freeze", "en": "freeze over", "zh": "表面封冻"},
+    {"id": "freeze", "en": "froze solid", "zh": "冻得结结实实"},
+    {"id": "freeze", "en": "freezing point", "zh": "凝固点"},
+    {"id": "dissolve", "en": "dissolve in water", "zh": "溶于水"},
+    {"id": "dissolve", "en": "dissolve the sugar", "zh": "把糖溶解"},
+    {"id": "dissolve", "en": "dissolved salt", "zh": "已溶解的盐"},
+    {"id": "dissolve", "en": "dissolve completely", "zh": "完全溶解"},
+    {"id": "evaporate", "en": "water evaporates", "zh": "水蒸发"},
+    {"id": "evaporate", "en": "evaporate slowly", "zh": "慢慢蒸发"},
+    {"id": "evaporate", "en": "evaporate from the soil", "zh": "从土壤里蒸发"},
+    {"id": "evaporate", "en": "let it evaporate", "zh": "让它蒸发掉"},
+    {"id": "condense", "en": "condense on glass", "zh": "凝在玻璃上"},
+    {"id": "condense", "en": "condense into drops", "zh": "凝成小水滴"},
+    {"id": "condense", "en": "water vapor condenses", "zh": "水蒸气凝结"},
+    {"id": "condense", "en": "condensed milk", "zh": "炼乳"}
+  ],
+  "pairs": [
+    {
+      "id": "mix", "label": "冰和盐", "title": "都说「化了」，化完后还剩什么？",
+      "a": {"id": "melt", "photo": "ice", "en": "the ice melted", "zh": "冰融化了", "sentence": {"before": "The ice ", "word": "melted", "after": " on the table.", "zh": "冰在桌上化成了水。"}},
+      "b": {"id": "dissolve", "photo": "salt", "en": "the salt dissolved", "zh": "盐溶解了", "sentence": {"before": "The salt ", "word": "dissolved", "after": " in the water.", "zh": "盐在水里溶解了。"}},
+      "tip": "冰本身变成液态水。盐粒在水里散开，得到的是盐水。盐也有熔点，但一杯常温水里的盐远没热到能熔化。"
+    },
+    {
+      "id": "ice", "label": "冰和水", "title": "同一个制冰格，放在暖和的房间和冷冻室里有什么不同？",
+      "a": {"id": "melt", "photo": "ice", "en": "ice melts", "zh": "冰化成水", "sentence": {"before": "Ice ", "word": "melts", "after": " in a warm room.", "zh": "在暖和的房间里，冰会融化。"}},
+      "b": {"id": "freeze", "photo": "water", "en": "water freezes", "zh": "水结成冰", "sentence": {"before": "Water ", "word": "freezes", "after": " in the freezer.", "zh": "水在冷冻室里会结冰。"}},
+      "tip": "把起点放到动词前面。冰化成水，说 Ice melts. 水结成冰，说 Water freezes."
+    },
+    {
+      "id": "air", "label": "空气里的水", "title": "一边晾干，一边变湿，水往哪儿走？",
+      "a": {"id": "evaporate", "photo": "laundry", "en": "evaporates from", "zh": "从……蒸发", "sentence": {"before": "Water ", "word": "evaporates", "after": " from the jeans.", "zh": "水从牛仔裤上蒸发。"}},
+      "b": {"id": "condense", "photo": "glass", "en": "condenses on", "zh": "在……上凝结", "sentence": {"before": "Water vapor ", "word": "condenses", "after": " on the outside of the glass.", "zh": "水蒸气在杯子外壁上凝结。"}},
+      "tip": "from 帮你找离开的地方，on 帮你找水滴出现的表面。冷杯外的水可以来自周围空气，即使杯口盖严也会有水珠。"
+    },
+    {
+      "id": "salt", "label": "找回食盐", "title": "海水晒盐时，谁留了下来？",
+      "a": {"id": "dissolve", "photo": "salt", "en": "dissolve salt", "zh": "把盐溶解", "sentence": {"before": "We can ", "word": "dissolve", "after": " salt in a bowl of water.", "zh": "我们能把盐溶在一碗水里。"}},
+      "b": {"id": "evaporate", "photo": "pond", "en": "let water evaporate", "zh": "让水蒸发", "sentence": {"before": "Salt farmers let water ", "word": "evaporate", "after": " in shallow ponds.", "zh": "盐农让水在浅浅的盐池里蒸发。"}},
+      "tip": "水越少，盐水越浓。浓到一定程度，再蒸发水，盐就会慢慢结晶。晶体出现时，池里还可能有水。"
+    },
+    {
+      "id": "cold", "label": "降温", "title": "窗上的水珠和湖面的冰，都是 freeze 吗？",
+      "a": {"id": "condense", "photo": "window", "en": "condensed on the window", "zh": "凝结在窗上", "sentence": {"before": "Water vapor ", "word": "condensed", "after": " on the window last night.", "zh": "昨晚水蒸气在窗上凝成了水珠。"}},
+      "b": {"id": "freeze", "photo": "lake", "en": "the lake froze over", "zh": "湖面封冻了", "sentence": {"before": "The lake ", "word": "froze", "after": " over in January.", "zh": "一月份湖面封冻了。"}},
+      "tip": "先别急着翻译「冷」。水蒸气变成能滚动的小水滴，用 condense。液态水结成硬冰，用 freeze。"
+    },
+    {
+      "id": "puddle", "label": "雪后路面", "title": "雪先变成一洼水，后来路又干了",
+      "a": {"id": "melt", "photo": "snow", "en": "the snow melted", "zh": "雪化了", "sentence": {"before": "The snow ", "word": "melted", "after": " and left a puddle.", "zh": "雪化了，留下一洼水。"}},
+      "b": {"id": "evaporate", "photo": "puddle", "en": "the water evaporated", "zh": "水蒸发了", "sentence": {"before": "The water ", "word": "evaporated", "after": " in the afternoon sun.", "zh": "水在午后的阳光下蒸发了。"}},
+      "tip": "第一句从固体变到液体，第二句从液体变到气体。如果水顺着坡流走了，就要改说 The water ran off."
+    }
+  ],
+  "lab": {
+    "intro": "把冰块化成水，再把一点盐溶进去。猜一猜，等水干了，盘底会留下什么？",
+    "predictions": [
+      {"guess": "会留下盐晶体", "feedback": "猜对了！水蒸发了，盘底留下了盐晶体。"},
+      {"guess": "盘底会是空的", "feedback": "再看一眼盘底。水蒸发了，盐还在，又结成了看得见的晶体。"}
+    ],
+    "zoom": "这是粒子示意，省略了水分子。盐晶体里的钠离子（Na⁺）和氯离子（Cl⁻）分散到了水中。两种离子的颜色只是为了方便辨认。",
+    "actions": {
+      "melt": {"label": "让冰融化", "blocked": "盘里要先有冰。试试把清水冻成冰，或点「自由操作」回到起点。", "command": {"before": "", "word": "Melt", "after": " the ice.", "zh": "把冰化开。"}},
+      "freeze": {"label": "把水冻成冰", "blocked": "这一步需要一盘清水。盐水也能结冰，但要冷到更低的温度，这里只演示清水结冰。", "command": {"before": "", "word": "Freeze", "after": " the water.", "zh": "把水冻成冰。"}},
+      "dissolve": {"label": "把盐溶进水里", "blocked": "这一步需要一盘清水。先化冰，有了水再加一点盐。本实验只加一次盐。", "command": {"before": "", "word": "Dissolve", "after": " the salt in the water.", "zh": "把盐溶在水里。"}},
+      "evaporate": {"label": "等水蒸发", "blocked": "看看盘里还有液态水吗？清水和盐水里的水都能蒸发。", "command": {"before": "Let the water ", "word": "evaporate", "after": ".", "zh": "让水蒸发掉。"}},
+      "condense": {"label": "让水汽在冷板上凝结", "blocked": "这次等盘子干了再给上方的金属板降温。生活里只要条件合适，没等盘子干，板上也能结出水珠。", "command": {"before": "Let water vapor ", "word": "condense", "after": " on the cold plate.", "zh": "让水蒸气在冷板上凝结。"}}
+    },
+    "observations": {
+      "ice": {"hint": "让冰融化，看看盘里会出现什么。想换一条路线，随时点「自由操作」从头再来。", "label": "盘里有冰块", "tip": "同样是水，冷却后从液体变成了固体。听听 freeze 和它的过去式 froze，元音变了。", "result": {"before": "The water ", "word": "froze", "after": ".", "zh": "水结冰了。"}},
+      "water": {"hint": "现在有清水了。把水冻起来、加点盐，或直接等水蒸发，盘底会有什么不同？", "label": "盘里有清水", "tip": "盘里没加别的东西。冰吸收热量，变成了能流动的水。", "result": {"before": "The ice ", "word": "melted", "after": ".", "zh": "冰融化了。"}},
+      "brine": {"hint": "先猜一猜，这盘盐水完全干了以后，盘底会是什么样？选好后点「等水蒸发」验证。", "label": "盘里有透明的盐水", "tip": "盐粒看不见了，和清水看起来很像。展开粒子示意看看，再让水蒸发试试。", "result": {"before": "The salt ", "word": "dissolved", "after": " in the water.", "zh": "盐溶解在水里了。"}},
+      "dry": {"hint": "盘里没有水了。给上方的金属板降温，能收集到水珠吗？", "label": "盘子干了，盘底是空的", "tip": "液态水从表面变成了水蒸气，和周围空气混在一起。水蒸气看不见，常温下水也会蒸发。", "result": {"before": "The water ", "word": "evaporated", "after": ".", "zh": "水蒸发了。"}},
+      "crystals": {"hint": "看看盘底的盐晶体。给上方的金属板降温，板上会出现盐，还是水珠？", "label": "盘子干了，盘底留下盐晶体", "tip": "水蒸发时，盐留了下来。随着水变少，原来分散在水里的离子又能排列成晶体。", "result": {"before": "The water ", "word": "evaporated", "after": " and left salt crystals behind.", "zh": "水蒸发后留下了盐晶体。"}},
+      "dew": {"hint": "这次没有加盐。点「自由操作」重新化冰，加点盐试试。", "label": "板下有水珠，盘底仍是空的", "tip": "金属板降到露点以下，温度仍高于冰点。周围空气中的水蒸气在板上变成了小水珠。", "result": {"before": "Water vapor ", "word": "condensed", "after": " on the cold plate.", "zh": "水蒸气在冷板上凝结了。"}},
+      "salt-dew": {"hint": "盘底有盐，冷板上有水珠。点「自由操作」重来一次，这次不加盐，结果会一样吗？", "label": "板下有水珠，盘底仍有盐晶体", "tip": "分开找两样东西。冷板上的水来自空气中的水蒸气，盘底的盐没跟着水一起蒸发。", "result": {"before": "Water vapor ", "word": "condensed", "after": " into drops above the salt.", "zh": "水蒸气在盐的上方凝成了水珠。"}}
+    },
+    "tasks": [
+      {"id": "again", "title": "变回冰块", "start": "ice", "steps": ["melt", "freeze"], "done": "冰变成了水，水又冻成了冰。试着说出两个过去式 melted 和 froze。"},
+      {"id": "salt", "title": "找回盐粒", "start": "ice", "steps": ["melt", "dissolve", "evaporate", "condense"], "done": "找到了！盘底有盐，冷板上有水珠。用 dissolve 和 melt 分别说说盐和冰经历了什么。"},
+      {"id": "drops", "title": "收集水珠", "start": "water", "steps": ["evaporate", "condense"], "done": "这次从清水开始，盘底没有盐。液态水变成水蒸气，水蒸气又凝成了小水珠。"}
+    ]
+  },
+  "reading": [
+    {"id": "snow", "title": "四上第三单元 · snow", "anchor": "w-bec937a3-5c3d-4a92-9a80-5ae80d15b253", "zh": "在雪地里玩", "question": "手套上的雪后来怎么样了？", "example": {"before": "The snow on my gloves ", "word": "melted", "after": ".", "zh": "我手套上的雪融化了。"}, "tip": "on my gloves 告诉你是哪儿的雪，发生变化的还是 snow。"},
+    {"id": "ice cream", "title": "四上第三单元 · ice cream", "anchor": "w-cd2a255f-ab07-42c8-b132-5f31bbec12f3", "zh": "吃冰激凌", "question": "冰激凌正往下滴，怎么提醒朋友？", "example": {"before": "Hurry! Your ice cream is ", "word": "melting", "after": "!", "zh": "快点！你的冰激凌正在化！"}, "tip": "强调眼前正在发生的事，用 is melting。"},
+    {"id": "raindrop", "title": "四下第五单元 · raindrop", "anchor": "w-a9218667-2fa7-4260-8ee1-f7e75fcec682", "zh": "雨滴落下", "question": "在下雨之前，云里的小水滴从哪来？", "example": {"before": "Water vapor can ", "word": "condense", "after": " into tiny cloud droplets.", "zh": "水蒸气可以凝结成云里的小水滴。"}, "tip": "云里可以有小水滴，也可以有冰晶。暖云里的小水滴相碰、合并，长得足够大才会成为落下的雨滴。can 后用动词原形。"}
+  ],
+  "extensions": [
+    {
+      "title": "昨晚结了冰，今天还冻着吗？",
+      "text": "freeze、froze、frozen 是同一个动词的三种形式。过去式 froze 交代昨晚发生的变化。过去分词 frozen 也能当形容词用，形容眼前的状态。单听第一句，不能确定现在还有没有冰。",
+      "examples": [
+        {"en": "The pond froze last night.", "zh": "池塘昨晚结了冰。"},
+        {"en": "The pond is still frozen.", "zh": "池塘现在还冻着。"}
+      ]
+    },
+    {
+      "title": "从浓缩牛奶到压缩文章",
+      "text": "condense 也能表示让东西更浓或更精简。做炼乳时会去掉牛奶中的一部分水。写摘要时也能借用这个词，into 后接精简后的篇幅。",
+      "examples": [
+        {"en": "We made the dessert with condensed milk.", "zh": "我们用炼乳做了这道甜点。"},
+        {"en": "Can you condense the story into three sentences?", "zh": "你能把这个故事浓缩成三句话吗？"}
+      ]
+    }
+  ],
+  "links": [
+    {"route": "english-pour", "anchor": "lab", "label": "把水倒进杯里，溢出来怎么说"},
+    {"route": "english-cook", "anchor": "kitchen", "label": "走进厨房，蒸土豆和煮土豆怎么说"},
+    {"route": "english-rise", "anchor": "changes", "label": "气温升到几度，升了几度"},
+    {"route": "english-grow", "anchor": "crop", "label": "从栽下番茄苗到采收番茄"}
+  ],
+  "sources": [
+    {"label": "剑桥词典 · melt 的读音和用法", "url": "https://dictionary.cambridge.org/dictionary/english/melt"},
+    {"label": "剑桥词典 · freeze、froze 和 frozen", "url": "https://dictionary.cambridge.org/us/dictionary/english/freeze"},
+    {"label": "剑桥词典 · dissolve 与溶解", "url": "https://dictionary.cambridge.org/us/dictionary/english/dissolve"},
+    {"label": "剑桥词典 · evaporate 与蒸发", "url": "https://dictionary.cambridge.org/dictionary/english/evaporate"},
+    {"label": "剑桥词典 · condense 的几种意思", "url": "https://dictionary.cambridge.org/dictionary/english/condense"},
+    {"label": "美国化学会 · 冰的融化", "url": "https://www.acs.org/middleschoolchemistry/lessonplans/chapter2/lesson5.html"},
+    {"label": "美国化学会 · 水的凝固", "url": "https://www.acs.org/middleschoolchemistry/lessonplans/chapter2/lesson4.html"},
+    {"label": "美国化学会 · 水如何溶解食盐", "url": "https://www.acs.org/middleschoolchemistry/lessonplans/chapter5/lesson3.html"},
+    {"label": "美国化学会 · 溶解后怎样找回盐", "url": "https://www.acs.org/education/resources/k-8/inquiryinaction/fifth-grade/chapter-1-investigating-matter-at-the-particle-level/lesson-1-3--dissolving-and-back-again.html"},
+    {"label": "美国化学会 · 水从表面蒸发", "url": "https://www.acs.org/middleschoolchemistry/lessonplans/chapter2/lesson2.html"},
+    {"label": "美国地质调查局 · 凝结与水循环", "url": "https://www.usgs.gov/water-science-school/science/condensation-and-water-cycle"}
+  ]
+}

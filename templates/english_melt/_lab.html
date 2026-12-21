@@ -1,0 +1,68 @@
+<section class="sp-section" id="lab" aria-labelledby="lab-title" data-sp-unit>
+  <h2 id="lab-title">盐粒不见了，怎样把它找回来？</h2>
+  <p class="sp-intro">{{ lab.intro }}</p>
+  <div class="sp-switch lab-modes" role="group" aria-label="实验任务" hidden>
+    <button type="button" data-mode="free" aria-pressed="true">自由操作</button>
+    <b>听指令</b>
+    {% for task in lab.tasks %}
+    <button type="button" data-mode="{{ task.id }}" aria-pressed="false">{{ task.title }}<span role="img" aria-label="已完成" hidden> ✓</span></button>
+    {% endfor %}
+    <button type="button" data-lab-reset>全部重置</button>
+  </div>
+  <div class="lab-layout">
+    <figure data-dish="ice">
+      {% include 'english_melt/_scene.html' %}
+      <figcaption>
+        <b data-lab-label aria-live="polite" aria-atomic="true">{{ lab.states.ice.label }}</b>
+        <span>实验示意 · 时间已加快</span>
+      </figcaption>
+      <details data-lab-zoom hidden>
+        <summary>放大看看盐水里的粒子</summary>
+        <p>{{ lab.zoom }}</p>
+      </details>
+    </figure>
+    <div class="lab-controls" hidden>
+      <div class="lab-guide">
+        <p data-lab-hint>{{ lab.states.ice.hint }}</p>
+        <div class="sp-switch" data-lab-predictions role="group" aria-label="预测盘底会留下什么" hidden>
+          {% for row in lab.predictions %}
+          <button type="button" aria-pressed="false" data-prediction="{{ row.feedback }}">{{ row.guess }}</button>
+          {% endfor %}
+        </div>
+        <div data-lab-task hidden>
+          <div class="sp-switch">
+            <b data-lab-progress></b>
+            <button type="button" data-lab-listen data-sp-say="">{% include 'english_speaking/_speaker.html' %}再听一遍</button>
+            <button type="button" data-lab-next hidden>听下一句 →</button>
+          </div>
+          <details data-lab-script><summary>看英文指令</summary><b lang="en"></b></details>
+        </div>
+      </div>
+      <div class="sp-switch lab-actions" role="group" aria-label="实验操作">
+        {% for action in lab.actions %}
+        <button type="button" data-action="{{ action.id }}" data-blocked="{{ action.blocked }}" data-command="{{ action.command.en }}">{{ action.label }}</button>
+        {% endfor %}
+      </div>
+      <p role="status" data-lab-feedback></p>
+    </div>
+  </div>
+  <p class="sp-audio-status" data-sp-audio role="status"></p>
+  <div class="lab-review">
+    {% for id, row in lab.states.items %}
+    <article class="sp-{{ row.command.family }}" data-lab-result="{{ id }}">
+      <h3>{{ row.label }}</h3>
+      <div>
+        <b>怎么做？</b>
+        {% include 'english_speaking/_sentence.html' with example=row.command %}
+      </div>
+      <div>
+        <b>发生了什么？</b>
+        {% include 'english_speaking/_sentence.html' with example=row.result %}
+      </div>
+      <p class="sp-tip">{{ row.tip }}</p>
+      {% if id == 'brine' %}<noscript>{{ lab.zoom }}</noscript>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {{ lab.model|json_script:"melt-lab-data" }}
+</section>

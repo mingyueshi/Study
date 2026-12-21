@@ -1,0 +1,39 @@
+[data-report-scene] { gap: .3em; }
+[data-report-panel] {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); align-items: start;
+  gap: clamp(.85rem, 2.3cqi, 1.75rem); scroll-margin-top: 1rem;
+}
+[data-report-controls]:not([hidden]) ~ [data-report-panel] { scroll-margin-top: 14em; }
+[data-report-panel]:not([hidden]) + [data-report-panel] { margin-top: 1.5rem; }
+[data-report-panel] figure { margin: 0; }
+[data-report-panel] .sp-photo img { aspect-ratio: auto 4 / 3; max-height: 20rem; object-fit: contain; background: var(--soft); }
+[data-report-panel] figcaption { margin-top: .5rem; font-size: .94em; }
+[data-report-panel] .sp-credit { font-size: inherit; margin: 0; }
+.report-progress { margin: .8rem 0 0; align-items: center; justify-content: space-between; font-size: .94em; }
+.report-progress b { color: var(--green-dark); }
+[data-report-question] + [data-report-question] {
+  margin-top: .85rem; padding-top: .85rem; border-top: 1px solid var(--line);
+}
+[data-report-game] h3 { margin: 0; font-size: 1em; }
+.report-line { margin: .3rem 0 .6rem; font-weight: 700; }
+.report-line, [data-report-answer] .sp-sentence [lang="en"] { font-size: 1.15em; }
+.report-line span { color: var(--sp-color); }
+[data-report-game] .sp-switch { margin: 0; }
+[data-report-game] .sp-switch button { padding-inline: .6em; font-size: 1em; }
+[data-report-pick][aria-pressed="true"] { text-decoration: line-through; }
+[data-report-feedback], .report-clue { margin: .4rem 0 0; font-size: .94em; }
+[data-report-feedback]:empty { margin: 0; }
+[data-report-feedback][data-wrong] { border-left: .2rem solid var(--orange); padding-left: .6rem; }
+.report-clue { color: var(--muted); }
+#reports > .sp-tip { margin-top: 1rem; }
+html[data-reading-theme="dark"] [data-report-question] { --sp-soft: var(--soft); }
+html[data-reading-theme="dark"] .report-line span, html[data-reading-theme="dark"] [data-report-reset] { color: var(--ink); }
+html[data-reading-theme="dark"] #reports button[aria-pressed="true"] { color: #fff; }
+@container (max-width: 54em) {
+  [data-report-game] .sp-switch button { padding-inline: .3em; font-size: .95em; }
+}
+@media print {
+  #reports [data-report-panel][hidden] { display: grid; }
+  #reports :is([data-report-answer], .sp-takeaway)[hidden] { display: block; }
+  #reports :is([data-report-game], [data-report-controls], .report-progress) { display: none; }
+}

@@ -1,0 +1,137 @@
+{
+  "ice": {
+    "file": "ice.jpg",
+    "alt": "桌上有一块半透明的冰，边角圆圆的。",
+    "caption": "把这块冰留在温暖的房间里。过一会儿，冰块和桌面各会有什么变化？",
+    "author": "Editor at Large",
+    "url": "https://commons.wikimedia.org/wiki/File:Icecube.jpg",
+    "license": "CC BY-SA 2.5",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.5/"
+  },
+  "salt": {
+    "file": "salt.jpg",
+    "alt": "深色的台面上散落着一粒粒食盐，有些盐粒像小方块。",
+    "caption": "把几粒盐放进一杯水里搅匀。看不到盐粒了，盐还在杯子里吗？",
+    "author": "Crispin Cooper（Prosthetic Head）",
+    "url": "https://commons.wikimedia.org/wiki/File:Salt_Crystals_macro.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "icecream": {
+    "file": "icecream.jpg",
+    "alt": "一只手握着冰激凌，深棕色的液体顺着手指流下来。",
+    "caption": "冰激凌刚拿到手时还能保持形状。现在沿着手指往下淌了，英语里怎么说这个变化？",
+    "author": "Shahen books",
+    "url": "https://commons.wikimedia.org/wiki/File:Melting_ice_cream.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "snow": {
+    "file": "snow.jpg",
+    "alt": "一个穿粉色外套的孩子用戴着灰手套的双手捧着雪。",
+    "caption": "把这捧雪装进空碗，端进温暖的屋子。过了一会儿，碗底出现的水是从哪儿来的？",
+    "author": "Shixart1985",
+    "url": "https://commons.wikimedia.org/wiki/File:Child_holds_a_snowball_while_wearing_a_pink_winter_jacket_during_a_snow-covered_day_in_a_park.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "lake": {
+    "file": "lake.jpg",
+    "alt": "山坡上有积雪，山脚下的湖面覆盖着一层灰蓝色的冰。",
+    "caption": "假设昨天湖面还有水波，今天已经结了一层冰。用哪个动词的过去式讲昨晚的变化？",
+    "author": "Sdasamdabad",
+    "url": "https://commons.wikimedia.org/wiki/File:Frozen_lake_view.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "glass": {
+    "file": "glass.jpg",
+    "alt": "水杯外壁布满小水珠，中间有一颗特别大。",
+    "caption": "假设倒入冰水前杯子外面是干的，倒水时也没洒。这些小水珠从哪里来？",
+    "author": "James Petts",
+    "url": "https://commons.wikimedia.org/wiki/File:Glass_of_water_%288467149239%29.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "window": {
+    "file": "window.jpg",
+    "alt": "夕阳照在窗玻璃上，大小不一的水珠映着金色的光。",
+    "caption": "寒冷的傍晚，窗户关得很严，玻璃内侧却挂满了小水珠。屋里的水蒸气发生了什么变化？",
+    "author": "Tarasna0922",
+    "url": "https://commons.wikimedia.org/wiki/File:Condensation_on_a_window_at_sunset.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "laundry": {
+    "file": "laundry.jpg",
+    "alt": "晴天的院子里，牛仔裤、短裤等衣物挂在晾衣绳上。",
+    "caption": "洗好的衣服已经不滴水了，摸起来还很潮。晾干后，衣服里的水去了哪里？",
+    "author": "el cajon yacht club",
+    "url": "https://commons.wikimedia.org/wiki/File:Laundry_hanging_to_dry_in_the_sun_P1010175.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "puddle": {
+    "file": "puddle.jpg",
+    "alt": "路面上有一洼浅水，水里映出树干和密密的枝条。",
+    "caption": "雨停后，一部分积水从水面进入空气。以“水”作主语，怎么说这个过程？",
+    "author": "W.carter",
+    "url": "https://commons.wikimedia.org/wiki/File:Tree_reflection_in_a_puddle_in_Tuntorp.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "pond": {
+    "file": "pond.jpg",
+    "alt": "盐田里有一格格浅水池，池边排着白色的盐堆，几个人正在收盐。",
+    "caption": "海水引进浅池后，水越来越少，池里渐渐出现盐晶。哪种物质进入了空气？",
+    "author": "Jean-Pierre Dalbéra",
+    "url": "https://commons.wikimedia.org/wiki/File:1_Salt_evaporation_ponds_Tamil_Nadu_India_Salines_de_Marakkanam_Inde.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "sugar": {
+    "file": "sugar.jpg",
+    "alt": "深色台面上摆着几块白方糖，表面能看见细小的糖粒。",
+    "caption": "把一块方糖放进温茶里搅一搅。方糖看不见了，茶却变甜了，怎样描述糖的变化？",
+    "author": "Uwe Hermann",
+    "url": "https://commons.wikimedia.org/wiki/File:Sugar_cubes.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "chocolate": {
+    "file": "chocolate.jpg",
+    "alt": "玻璃碗里有几块巧克力，四周已经有一圈浓稠的巧克力液。",
+    "caption": "只给碗里的巧克力加热，没有加水。哪部分还能保持方块的形状？哪部分已经能流动了？",
+    "author": "Kukasvulgaris",
+    "url": "https://commons.wikimedia.org/wiki/File:Melting_chocolate.jpg",
+    "license": "CC BY-SA 1.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/1.0/"
+  },
+  "dew": {
+    "file": "dew.jpg",
+    "alt": "一片细长的绿草叶上挂着几颗晶亮的露珠。",
+    "caption": "夜里没下雨，清晨草叶上却有了露珠。草叶变凉后，贴近叶面的水蒸气发生了什么变化？",
+    "author": "Luc Viatour / https://Lucnix.be",
+    "url": "https://commons.wikimedia.org/wiki/File:Dew_on_grass_Luc_Viatour.jpg",
+    "license": "CC BY-SA 2.5",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.5/"
+  },
+  "cloud": {
+    "file": "cloud.jpg",
+    "alt": "树林上方的蓝天中飘着几朵白云，左边的一朵很大。",
+    "caption": "想象湿润的空气上升、变凉。空气中的水蒸气怎样变成云里的小水滴？",
+    "author": "Kr-val",
+    "url": "https://commons.wikimedia.org/wiki/File:Cumulus_humilis_sweden_2009.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "water": {
+    "file": "water.jpg",
+    "alt": "水槽上方，一只手把玻璃杯举到水龙头下，水正流进杯子。",
+    "caption": "把接来的水倒进制冰格，放入冷冻室。等水变成冰块，怎样用英语说这次变化？",
+    "author": "Shixart1985",
+    "url": "https://commons.wikimedia.org/wiki/File:Person_fills_a_glass_with_water_at_a_kitchen_sink_closeup.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "intro": "看同一张照片，可以说平时的规律，也可以假想自己就在现场，或者回忆昨天的事。先看说话的情境，再找句子里的时间线索。",
+  "hints": {
+    "usual": "这个词形适合概括平时的规律。",
+    "now": "is 加动词的 -ing 形式，强调变化正在发生。",
+    "past": "这是过去式，适合回顾发生过的事。"
+  },
+  "scenes": [
+    {
+      "id": "icecream",
+      "label": "冰激凌",
+      "caption": "冰激凌已经顺着手指流下来了。",
+      "tip": "这里的 ice cream 指冰激凌这种食物，按单数处理。说平时的规律用 melts，强调正在化用 is melting。",
+      "lines": [
+        {
+          "id": "usual",
+          "prompt": "说说冰激凌放在哪里通常化得更快。",
+          "before": "Ice cream usually",
+          "after": "faster in the sun than in the shade.",
+          "zh": "冰激凌在阳光下通常比在阴凉处化得快。",
+          "cue": "usually",
+          "hint": "usually 是“通常”，这里说的是一般情况。"
+        },
+        {
+          "id": "now",
+          "prompt": "低头看看手里的冰激凌，说说此刻的变化。",
+          "before": "My ice cream",
+          "after": "right now.",
+          "zh": "我的冰激凌这会儿正在化。",
+          "cue": "right now",
+          "hint": "right now 是“就在此刻”，强调变化还在继续。"
+        },
+        {
+          "id": "past",
+          "prompt": "回忆昨天回家路上发生的事。",
+          "before": "My ice cream",
+          "after": "on the way home yesterday.",
+          "zh": "昨天回家的路上，我的冰激凌化了。",
+          "cue": "yesterday",
+          "hint": "yesterday 把这次经历放在了昨天。"
+        }
+      ]
+    },
+    {
+      "id": "lake",
+      "label": "湖面",
+      "caption": "远处是雪山，近处的湖面结了一层冰。",
+      "tip": "freeze over 说的是表面结了冰，冰层下还可以有液态水。freeze 的过去式是 froze，读一读 froze over。",
+      "lines": [
+        {
+          "id": "past",
+          "prompt": "在日记里补记昨晚的变化。",
+          "before": "The lake",
+          "after": "over last night.",
+          "zh": "昨晚湖面结冰了。",
+          "cue": "last night",
+          "hint": "last night 指昨晚。这件事发生在过去。"
+        },
+        {
+          "id": "usual",
+          "prompt": "向游客介绍这里每年冬天的情形。",
+          "before": "The lake",
+          "after": "over every winter.",
+          "zh": "这片湖每年冬天都会结冰。",
+          "cue": "every winter",
+          "hint": "every winter 表示每年冬天都会出现这种现象。"
+        },
+        {
+          "id": "now",
+          "prompt": "假想冰层正从岸边往湖心延伸，现场描述这个过程。",
+          "before": "The lake",
+          "after": "over as we speak.",
+          "zh": "就在我们说话的时候，湖面正在结冰。",
+          "cue": "as we speak",
+          "hint": "as we speak 就是“在我们说话的此刻”，冰层还在扩大。"
+        }
+      ]
+    },
+    {
+      "id": "sugar",
+      "label": "方糖",
+      "caption": "想象把一块方糖放进茶里，会发生什么？",
+      "tip": "方糖渐渐看不见了，茶却变甜了。糖分散在水里，用 dissolve。写 dissolving 要先去掉词尾的 e。",
+      "lines": [
+        {
+          "id": "now",
+          "prompt": "杯底的糖块正一点点变小，描述眼前的过程。",
+          "before": "The sugar",
+          "after": "in my tea right now.",
+          "zh": "糖正在我的茶里溶解。",
+          "cue": "right now",
+          "hint": "right now 指此刻，糖还没有完全溶解。"
+        },
+        {
+          "id": "past",
+          "prompt": "告诉同伴，那块糖一分钟前就溶解了。",
+          "before": "The sugar",
+          "after": "in my tea a minute ago.",
+          "zh": "糖一分钟前就溶在我的茶里了。",
+          "cue": "a minute ago",
+          "hint": "a minute ago 指一分钟前，即使只过去一分钟，也是在回顾。"
+        },
+        {
+          "id": "usual",
+          "prompt": "归纳其他条件相同时，水温对溶解快慢的影响。",
+          "before": "Sugar usually",
+          "after": "faster in hot water than in cold water.",
+          "zh": "糖在热水里通常比在冷水里溶解得快。",
+          "cue": "usually",
+          "hint": "usually 帮我们概括多次观察中常见的规律。"
+        }
+      ]
+    },
+    {
+      "id": "glass",
+      "label": "杯壁",
+      "caption": "看杯子外壁，一颗颗小水珠挨得很近。",
+      "tip": "说水蒸气变成小水珠，主语用 water vapor，动词用 condense。如果水珠变成水蒸气回到空气中，就换用 evaporate。",
+      "lines": [
+        {
+          "id": "usual",
+          "prompt": "解释冷杯子外面常见的现象。",
+          "before": "Water vapor often",
+          "after": "on the outside of a cold glass.",
+          "zh": "水蒸气常常在冷杯子的外壁上凝结。",
+          "cue": "often",
+          "hint": "often 是“常常”，这里描述常见现象。"
+        },
+        {
+          "id": "past",
+          "prompt": "回忆昨天吃早饭时杯壁上出现水珠的情形。",
+          "before": "Water vapor",
+          "after": "on my glass at breakfast yesterday.",
+          "zh": "昨天吃早饭时，水蒸气在我的杯壁上凝结了。",
+          "cue": "at breakfast yesterday",
+          "hint": "at breakfast yesterday 指昨天吃早饭的时候，事情已经发生了。"
+        },
+        {
+          "id": "now",
+          "prompt": "杯壁上正出现水珠，说说此刻的变化。",
+          "before": "Water vapor",
+          "after": "on my glass right now.",
+          "zh": "水蒸气此刻正在我的杯壁上凝结。",
+          "cue": "right now",
+          "hint": "right now 强调此刻，水蒸气还在变成水珠。"
+        }
+      ]
+    }
+  ],
+  "tip": "时间词是线索。还要看说话的人想表达什么。这里写规律用一般现在时，强调此刻正在发生用现在进行时，回顾昨天的事用一般过去时。"
+}

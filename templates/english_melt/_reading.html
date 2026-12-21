@@ -1,0 +1,21 @@
+<section class="sp-section" id="reading" aria-labelledby="reading-title">
+  <h2 id="reading-title">从雪、冰激凌说到雨滴</h2>
+  <p class="sp-intro">先听站内词卡上的搭配，想一想下面的问题。展开后可以听自编例句，也能回到原词卡找更多用法。</p>
+  <div class="melt-reading">
+    {% for row in reading %}
+    <article data-sp-unit class="sp-{{ row.example.family }}">
+      <header>
+        <h3>{{ row.title }}</h3>
+        <a class="sp-more" href="{{ row.url }}">看词卡 →</a>
+      </header>
+      {% include 'english_speaking/_sentence.html' with example=row.phrase %}
+      <details class="sp-compare">
+        <summary>{{ row.question }}</summary>
+        {% include 'english_speaking/_sentence.html' with example=row.example %}
+        <p class="sp-tip">{{ row.tip }}</p>
+      </details>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </article>
+    {% endfor %}
+  </div>
+</section>

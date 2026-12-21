@@ -26,6 +26,11 @@
       "sample": "look at · see · watch · read"
     },
     {
+      "route": "english-melt",
+      "focus": "融化和溶解",
+      "sample": "ice melts · salt dissolves · water freezes"
+    },
+    {
       "route": "english-rise",
       "focus": "升起和举起",
       "sample": "the sun rises · raise a flag · leaves fall"
@@ -181,7 +186,8 @@
         "english-buy",
         "english-open",
         "english-pour",
-        "english-rise"
+        "english-rise",
+        "english-melt"
       ],
       "reference": "词性、主谓结构和四种句子用途"
     },

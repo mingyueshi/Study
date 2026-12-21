@@ -1,0 +1,21 @@
+{% extends 'grammar/_verb_topic.html' %}
+{% load static %}
+{% block verb_title %}melt、freeze、dissolve、evaporate、condense，冰和盐「化了」都用 melt 吗？{% endblock %}
+{% block verb_hero %}
+  {% include 'grammar/_topic_hero.html' with title="melt、freeze、dissolve、evaporate、condense，冰和盐「化了」都用 melt 吗？" intro="冰块和盐粒都不见了。一个变成了水，另一个去了哪里？" only %}
+{% endblock %}
+{% block activity_styles %}
+<link rel="stylesheet" href="{% static 'english_melt/melt.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'english_melt/reports.css' %}?v=1">
+{% endblock %}
+{% block activity_scripts %}
+<script src="{% static 'english_melt/lab.js' %}?v=1" defer></script>
+<script src="{% static 'english_melt/reports.js' %}?v=1" defer></script>
+{% endblock %}
+{% block observation %}{% include 'english_melt/_lab.html' %}{% endblock %}
+{% block cards_heading %}从哪里来，变成了什么？{% endblock %}
+{% block activity %}{% include 'english_melt/_reports.html' %}{% endblock %}
+{% block textbook %}{% include 'english_melt/_reading.html' %}{% endblock %}
+{% block observation_link %}<a href="#lab">动手找回盐粒</a>{% endblock %}
+{% block activity_link %}<a href="#reports">写三种观察记录</a>{% endblock %}
+{% block textbook_link %}<a href="#reading">从词卡说到生活</a>{% endblock %}
