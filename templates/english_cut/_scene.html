@@ -1,0 +1,120 @@
+<svg class="cut-scene" viewBox="0 0 720 384" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="cut-linen" width="36" height="36" patternUnits="userSpaceOnUse">
+      <rect width="36" height="36" fill="#e7f3ee"/>
+      <path d="M0 8h36M8 0v36" stroke="#559e95" stroke-width="15" opacity=".26"/>
+      <path d="M0 24h36M24 0v36" stroke="#3d877e" stroke-width="2" opacity=".28"/>
+    </pattern>
+    <pattern id="cut-wood" width="640" height="94" patternUnits="userSpaceOnUse">
+      <rect width="640" height="94" fill="#f3cb90"/>
+      <path d="M0 47H640V94H0Z" fill="#f9d9a4"/>
+      <g stroke="#c88648" stroke-width="2" opacity=".21" fill="none">
+        <path d="M0 9Q96 9 181 20T381 23T640 9M0 26Q45 26 113 37T312 38M456 34C510 23 566 26 640 26"/>
+        <path d="M0 64C94 64 119 44 244 61S395 88 495 73Q571 64 640 64M0 82Q78 82 94 75T263 75M528 88Q562 82 640 82"/>
+      </g>
+    </pattern>
+    <linearGradient id="cut-green" x2="0" y2="1">
+      <stop stop-color="#245e35"/><stop offset=".27" stop-color="#68a83f"/><stop offset=".66" stop-color="#357930"/><stop offset="1" stop-color="#12402e"/>
+    </linearGradient>
+    <linearGradient id="cut-pale" x2="0" y2="1">
+      <stop stop-color="#c3db77"/><stop offset=".3" stop-color="#eff7bb"/><stop offset=".67" stop-color="#ccdf84"/><stop offset="1" stop-color="#8eb553"/>
+    </linearGradient>
+    <radialGradient id="cut-flesh">
+      <stop stop-color="#b7da73"/><stop offset=".38" stop-color="#d8ec90"/><stop offset=".78" stop-color="#f3facc"/><stop offset="1" stop-color="#c8e681"/>
+    </radialGradient>
+    <g id="cut-seeds" stroke="#a9c765" stroke-width="1.6" fill="#fffbd8">
+      <ellipse cy="-24" rx="6" ry="10"/><ellipse cx="-12" cy="-19" rx="4.5" ry="8" transform="rotate(-19 -12 -19)"/>
+      <ellipse cx="12" cy="-19" rx="4.5" ry="8" transform="rotate(19 12 -19)"/>
+    </g>
+    <g id="cut-face">
+      <circle r="57" fill="url(#cut-flesh)" stroke="var(--rind)" stroke-width="7"/>
+      <use href="#cut-seeds"/><use href="#cut-seeds" transform="rotate(120)"/><use href="#cut-seeds" transform="rotate(240)"/>
+      <path d="M-43 -18Q-37 -35 -17 -42" fill="none" stroke="#ffffed" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+    </g>
+    <g id="cut-half">
+      <path d="M0 -60C-38 -60 -90 -55 -158 -60C-252 -68 -250 64 -161 62Q-92 63 0 60Z" fill="var(--cucumber)" stroke="var(--rind)" stroke-width="3"/>
+      <path d="M-202 -26Q-163 -39 -18 -28M-170 -11L-71 -13" fill="none" stroke="#e0f69f" opacity=".45" stroke-width="8" stroke-linecap="round"/>
+      <path d="M-211 13Q-177 41 -32 21M-171 42Q-121 43 -53 39" fill="none" stroke="#527534" opacity=".34" stroke-width="5" stroke-linecap="round"/>
+      <g class="cut-specks" fill="#dcf08f" opacity=".7">
+        <circle cx="-190" cy="-5" r="3"/><circle cx="-143" cy="-44" r="4"/><circle cx="-91" cy="10" r="3"/>
+        <circle cx="-70" cy="-40" r="3"/><circle cx="-55" cy="-6" r="4"/><circle cx="-118" cy="5" r="4"/>
+        <circle cx="-157" cy="15" r="3"/><circle cx="-18" cy="16" r="3"/><circle cx="-96" cy="-24" r="3"/>
+      </g>
+    </g>
+    <g id="cut-round">
+      <ellipse cy="16" rx="61" ry="54" fill="#83461b" opacity=".19"/>
+      <ellipse cy="11" rx="60" ry="54" fill="var(--rind)"/>
+      <use href="#cut-face" transform="scale(1 .88)"/>
+    </g>
+    <g id="cut-chunk">
+      <path d="M-56 25L-54 46L32 64L56 15L10 -30Z" fill="#814420" opacity=".2"/>
+      <path d="M-59 -25L-2 -42L56 -15L30 35L-58 19Z" fill="url(#cut-pale)" stroke="#789844" stroke-width="2"/>
+      <path d="M-58 18L30 34L56 -15L52 6L33 53L-49 40Z" fill="var(--rind)"/>
+      <path d="M-31 -20L7 -29L32 -15L9 3Z" fill="#f6fac5"/>
+      <ellipse cx="-18" cy="-8" rx="11" ry="4" fill="#b4d571" transform="rotate(22)"/>
+    </g>
+    <g id="cut-cube">
+      <path d="M-35 28L-3 44L34 29L32 13L-34 16Z" fill="#874b22" opacity=".22"/>
+      <g stroke-linejoin="round" stroke-width="1.8">
+        <path d="M-33 -17L-2 -33L33 -17L1 1Z" fill="#f0f9bf" stroke="#aac465"/>
+        <path d="M-33 -17L1 1V37L-33 20Z" fill="#c4df82" stroke="#8ab453"/>
+        <path d="M1 1L33 -17V20L1 37Z" fill="var(--cube-side, var(--rind))" stroke="var(--cube-side, var(--rind))"/>
+      </g>
+      <path d="M-20 -15L-1 -24" stroke="#ffffe3" stroke-linecap="round" stroke-width="4"/>
+    </g>
+  </defs>
+  <rect width="720" height="384" fill="url(#cut-linen)"/>
+  <rect x="39" y="35" width="652" height="332" rx="44" fill="#274137" opacity=".16"/>
+  <rect x="32" y="31" width="656" height="331" rx="44" fill="#b16c38"/>
+  <rect x="32" y="23" width="656" height="329" rx="44" fill="url(#cut-wood)" stroke="#c5884f" stroke-width="3"/>
+  <rect x="49" y="40" width="622" height="295" rx="31" stroke="#c28245" opacity=".53" stroke-width="4" fill="none"/>
+  <rect x="67" y="131" width="24" height="117" rx="12" fill="url(#cut-linen)" stroke="#bd7e46" stroke-width="4"/>
+  <g class="cut-food" data-view="whole">
+    <g transform="translate(382 187) rotate(-9)">
+      <ellipse cy="57" rx="221" ry="19" fill="#9b5524" opacity=".27"/>
+      <use href="#cut-half" x="3"/><use href="#cut-half" transform="translate(-3 0) scale(-1 1)"/>
+      <path d="M-9 -60H9V60H-9Z" fill="var(--cucumber)"/>
+    </g>
+    <g class="cut-peelings" fill="none" stroke-linecap="round">
+      <path d="M161 283Q201 318 294 286T423 287M387 95Q422 75 478 96T582 74" stroke="#2b723d" stroke-width="12"/>
+      <path d="M161 280Q201 315 294 283T423 284M387 92Q422 72 478 93T582 71" stroke="#80b954" stroke-width="5"/>
+    </g>
+  </g>
+  <g class="cut-food" data-view="halves">
+    <g transform="translate(331 175) rotate(10)">
+      <ellipse cx="-101" cy="55" rx="106" ry="17" fill="#8e4a1d" opacity=".2"/>
+      <use href="#cut-half"/><use href="#cut-face" transform="scale(.48 1)"/>
+    </g>
+    <g transform="translate(428 217) rotate(-10) scale(-1 1)">
+      <ellipse cx="-101" cy="55" rx="106" ry="17" fill="#8e4a1d" opacity=".2"/>
+      <use href="#cut-half"/><use href="#cut-face" transform="scale(.48 1)"/>
+    </g>
+  </g>
+  <g class="cut-food" data-view="rounds">
+    <use href="#cut-round" transform="translate(187 122) rotate(-13)"/><use href="#cut-round" x="291" y="139"/>
+    <use href="#cut-round" transform="translate(395 120) rotate(9)"/><use href="#cut-round" x="499" y="134"/>
+    <use href="#cut-round" transform="translate(587 147) rotate(-11)"/>
+    <use href="#cut-round" x="218" y="238"/><use href="#cut-round" transform="translate(324 236) rotate(-15)"/>
+    <use href="#cut-round" x="426" y="243"/><use href="#cut-round" transform="translate(535 234) rotate(17)"/>
+  </g>
+  <g class="cut-food" data-view="chunks">
+    <use href="#cut-chunk" transform="translate(190 132) rotate(-24) scale(1.07)"/>
+    <use href="#cut-chunk" transform="translate(335 115) rotate(15) scale(1.18 .94)"/>
+    <use href="#cut-chunk" transform="translate(451 110) rotate(-51) scale(.8)"/>
+    <use href="#cut-chunk" transform="translate(578 139) rotate(13) scale(1.02 1.18)"/>
+    <use href="#cut-chunk" transform="translate(230 241) rotate(32) scale(1.18 .75)"/>
+    <use href="#cut-chunk" transform="translate(355 223) rotate(-14) scale(.92 1.3)"/>
+    <use href="#cut-chunk" transform="translate(473 236) rotate(13) scale(.94 1.12)"/>
+    <use href="#cut-chunk" transform="translate(577 266) rotate(-31) scale(.81 .73)"/>
+  </g>
+  <g class="cut-food" data-view="cubes">
+    <use href="#cut-cube" x="182" y="112"/><use href="#cut-cube" transform="translate(266 109) rotate(8)"/>
+    <use href="#cut-cube" class="cut-center" x="361" y="103"/><use href="#cut-cube" x="439" y="127"/>
+    <use href="#cut-cube" x="530" y="105"/><use href="#cut-cube" class="cut-center" x="600" y="144"/>
+    <use href="#cut-cube" class="cut-center" x="206" y="184"/><use href="#cut-cube" x="301" y="186"/>
+    <use href="#cut-cube" transform="translate(383 194) rotate(-8)"/><use href="#cut-cube" class="cut-center" x="501" y="189"/>
+    <use href="#cut-cube" x="165" y="255"/><use href="#cut-cube" class="cut-center" x="251" y="268"/>
+    <use href="#cut-cube" x="347" y="251"/><use href="#cut-cube" x="451" y="263"/>
+    <use href="#cut-cube" transform="translate(565 245) rotate(11)"/>
+  </g>
+</svg>

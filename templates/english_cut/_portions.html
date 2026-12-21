@@ -1,0 +1,51 @@
+<section class="sp-section" id="portions" aria-labelledby="portions-title">
+  <h2 id="portions-title">slice 是切片，还是一片？</h2>
+  <p class="sp-intro">{{ portions.intro }}</p>
+  <div data-portion-controls hidden>
+    <p class="sp-prompt">选词补全句子，答对后听整句。点完整的句子可以再听一遍。</p>
+    <div class="sp-switch" role="group" aria-label="选择食物">
+      {% for scene in portions.scenes %}
+      <button type="button" data-portion-scene="{{ scene.id }}" aria-controls="portions-{{ scene.id }}">
+        {{ scene.label }}<span role="img" aria-label="已完成" hidden>✓</span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+  {% for scene in portions.scenes %}
+  <article id="portions-{{ scene.id }}" data-portion-panel="{{ scene.id }}" aria-label="{{ scene.label }}">
+    <div>
+      <figure>
+        {% include 'english_speaking/_photo.html' with photo=scene.photo %}
+        <figcaption>{{ scene.caption }} <a class="sp-credit" href="#credit-{{ scene.id }}">照片来源</a></figcaption>
+      </figure>
+      <div class="sp-switch portion-progress" hidden>
+        <span role="status">已完成 <b data-portion-count>0</b> / {{ scene.questions|length }} 句</span>
+        <button type="button" data-portion-reset>本组重来</button>
+      </div>
+      <p class="sp-takeaway">{{ scene.tip }}</p>
+    </div>
+    <div>
+      {% for q in scene.questions %}
+      <div class="{% if q.id == 'action' %}sp-cut{% else %}sp-slice{% endif %}" data-portion-question="{{ q.id }}" data-sp-unit>
+        <div data-portion-game hidden>
+          <h3 id="portion-{{ scene.id }}-{{ q.id }}">{{ q.prompt }}</h3>
+          <p class="portion-line" lang="en">{{ q.before }}<span>____</span>{{ q.after }}</p>
+          <div class="sp-switch" role="group" aria-labelledby="portion-{{ scene.id }}-{{ q.id }}">
+            {% for choice in q.choices %}
+            <button type="button" lang="en" data-portion-pick="{{ choice.id }}" data-meaning="{{ choice.meaning }}">{{ choice.text }}</button>
+            {% endfor %}
+          </div>
+          <p role="status" data-portion-feedback></p>
+        </div>
+        <div data-portion-answer>
+          {% include 'english_speaking/_sentence.html' with example=q %}
+          <p class="portion-clue">{{ q.hint }}</p>
+        </div>
+        <p class="sp-audio-status" data-sp-audio role="status"></p>
+      </div>
+      {% endfor %}
+    </div>
+  </article>
+  {% endfor %}
+  <p class="sp-tip">{{ portions.tip }}</p>
+</section>

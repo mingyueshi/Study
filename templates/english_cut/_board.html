@@ -1,0 +1,64 @@
+<section class="sp-section" id="board" aria-labelledby="board-title" data-sp-unit>
+  <h2 id="board-title">一根黄瓜，换种切法</h2>
+  <p class="sp-intro">{{ board.intro }}</p>
+  <div class="sp-switch board-modes" role="group" aria-label="砧板任务" hidden>
+    <button type="button" data-mode="free" aria-pressed="true">自由比较</button>
+    <button type="button" data-mode="predict" aria-pressed="false">看英文猜结果<span role="img" aria-label="已完成" hidden> ✓</span></button>
+    <b>听指令</b>
+    {% for task in board.tasks %}
+    <button type="button" data-mode="{{ task.id }}" aria-pressed="false">{{ task.title }}<span role="img" aria-label="已完成" hidden> ✓</span></button>
+    {% endfor %}
+    <button type="button" data-board-reset>全部重置</button>
+  </div>
+  <div class="board-layout">
+    <figure data-shape="whole">
+      {% include 'english_cut/_scene.html' %}
+      <figcaption class="sp-switch">
+        <b data-board-label aria-live="polite" aria-atomic="true">带皮 · 整根黄瓜</b>
+        <button type="button" data-board-skin hidden>换成去皮的</button>
+      </figcaption>
+    </figure>
+    <div class="board-controls" hidden>
+      <div class="board-guide">
+        <p data-board-hint>{{ board.hint }}</p>
+        <div data-board-task hidden>
+          <div class="sp-switch">
+            <b data-board-progress></b>
+            <button type="button" data-board-listen data-sp-say="">{% include 'english_speaking/_speaker.html' %}<span>再听一遍</span></button>
+            <button type="button" data-board-next hidden>下一步 →</button>
+          </div>
+          <p data-board-guess hidden>{{ board.predict }}</p>
+          <details data-board-script><summary>看英文指令</summary><b lang="en"></b></details>
+          <b lang="en" data-board-english hidden></b>
+        </div>
+      </div>
+      <div class="sp-switch board-actions" role="group" aria-label="选择操作">
+        {% for action in board.actions %}
+        <button type="button" data-action="{{ action.id }}" data-command="{{ action.command.en }}" data-clue="{{ action.clue }}" data-shape-label="{{ action.shape }}">
+          {% include 'english_cut/_pieces.html' with shape=action.id only %}
+          {{ action.label }}
+        </button>
+        {% endfor %}
+      </div>
+      <p role="status" data-board-feedback></p>
+    </div>
+  </div>
+  <p class="sp-audio-status" data-sp-audio role="status"></p>
+  <div class="board-review">
+    {% for action in board.actions %}
+    <article class="sp-{{ action.id }}" data-board-result="{{ action.id }}">
+      <h3>{{ action.label }} · {{ action.shape }}</h3>
+      <div>
+        <b>听到的指令</b>
+        {% include 'english_speaking/_sentence.html' with example=action.command %}
+      </div>
+      <div>
+        <b>说说刚才做了什么</b>
+        {% include 'english_speaking/_sentence.html' with example=action.result %}
+      </div>
+      <p class="sp-tip">{{ action.tip }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  {{ board.model|json_script:"cut-board-data" }}
+</section>

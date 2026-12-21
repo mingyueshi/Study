@@ -1,0 +1,359 @@
+{
+  "cards": [
+    {
+      "id": "cut",
+      "photo": "half",
+      "label": "切开以后，有几份？",
+      "overview": {"ipa": "kʌt", "meaning": "切，剪，割", "usage": "泛指切开。加 in half 说明对半分"},
+      "rule": "只说 cut an apple，听的人知道要切苹果，却不知道要切成几份。想把一只苹果平分给两个人，加上 in half。",
+      "note": "按原形、过去式、过去分词的顺序读一遍，三次都是 cut。看到 yesterday，就知道说的是过去。写 cutting 要双写 t 再加 ing。",
+      "examples": [
+        {"before": "", "word": "Cut", "after": " the apple in half.", "zh": "把苹果对半切。"},
+        {"before": "She ", "word": "cuts", "after": " the sandwiches into triangles.", "zh": "她把三明治切成三角形。"},
+        {"before": "I ", "word": "cut", "after": " the ribbon yesterday.", "zh": "我昨天剪断了丝带。"},
+        {"before": "We are ", "word": "cutting", "after": " out paper stars.", "zh": "我们正在剪纸星星。"}
+      ],
+      "wrong": {"bad": "I cutted the cake yesterday.", "good": "I cut the cake yesterday."}
+    },
+    {
+      "id": "slice",
+      "photo": "cucumber",
+      "label": "要一片片，怎么说？",
+      "overview": {"ipa": "slaɪs", "meaning": "切片", "usage": "把食物切成片，薄厚可以另说"},
+      "rule": "三明治里夹的黄瓜要能平铺。slice 让人想到一片片的样子。要强调薄，加 thinly。想要厚片也可以说 slice it thickly。",
+      "note": "动词 slice 是切片，名词 a slice 是一片。slice 去掉末尾的 e 再加 ing，写作 slicing。slices 的结尾多读一个音节。",
+      "examples": [
+        {"before": "", "word": "Slice", "after": " the cucumber thinly.", "zh": "把黄瓜切成薄片。"},
+        {"before": "He ", "word": "slices", "after": " the bread before breakfast.", "zh": "他早饭前把面包切成片。"},
+        {"before": "We ", "word": "sliced", "after": " a lemon for the tea.", "zh": "我们把柠檬切片，用来泡茶。"},
+        {"before": "Dad is ", "word": "slicing", "after": " a tomato.", "zh": "爸爸正在把番茄切成片。"}
+      ],
+      "wrong": {"bad": "She is sliceing the bread.", "good": "She is slicing the bread."}
+    },
+    {
+      "id": "chop",
+      "photo": "herbs",
+      "label": "切大块，还是切碎？",
+      "overview": {"ipa": "tʃɑːp", "meaning": "切块，切碎", "usage": "用 roughly 或 finely 交代粗细"},
+      "rule": "煮汤的胡萝卜可以粗切成块，撒在汤上的香草可以切得很碎。这两种情况都能用 chop。要说清大小，再加一个词。",
+      "note": "roughly chop 表示粗切，finely chop 表示切细、切碎。写 chopped 和 chopping 都要双写 p。chopped 末尾的 ed 读 /t/。",
+      "examples": [
+        {"before": "", "word": "Chop", "after": " the carrots into large chunks.", "zh": "把胡萝卜切成大块。"},
+        {"before": "She ", "word": "chops", "after": " the herbs finely.", "zh": "她把香草切得很碎。"},
+        {"before": "We ", "word": "chopped", "after": " an onion for the soup.", "zh": "我们切了一个洋葱做汤。"},
+        {"before": "The cook is ", "word": "chopping", "after": " garlic.", "zh": "厨师正在切蒜。"}
+      ],
+      "wrong": {"bad": "We choped the carrots.", "good": "We chopped the carrots."}
+    },
+    {
+      "id": "dice",
+      "photo": "cubes",
+      "label": "哪一个词点明了方丁？",
+      "overview": {"ipa": "daɪs", "meaning": "切丁", "usage": "把食物切成小方块，强调形状"},
+      "rule": "如果食谱希望每一勺沙拉里都有大小相近的小方块，用 dice 最直接。丁有大有小，关键是接近小立方体。",
+      "note": "dice 的 c 读 /s/。过去式 diced 末尾的 d 读 /t/。diced cucumber 指黄瓜丁。写 dicing 时要去掉原形末尾的 e。",
+      "examples": [
+        {"before": "", "word": "Dice", "after": " the cucumber for the salad.", "zh": "把黄瓜切成丁，拌沙拉用。"},
+        {"before": "He ", "word": "dices", "after": " the potatoes before cooking them.", "zh": "他把土豆切成丁再煮。"},
+        {"before": "We ", "word": "diced", "after": " a red pepper.", "zh": "我们把一个红甜椒切成了丁。"},
+        {"before": "Mia is ", "word": "dicing", "after": " an apple.", "zh": "米娅正在把一个苹果切成丁。"}
+      ],
+      "wrong": {"bad": "He dice the potatoes every morning.", "good": "He dices the potatoes every morning."}
+    },
+    {
+      "id": "peel",
+      "photo": "banana",
+      "label": "去掉外皮，里面变形了吗？",
+      "overview": {"ipa": "piːl", "meaning": "剥皮，削皮", "usage": "把要去皮的水果或蔬菜直接放在后面"},
+      "rule": "剥香蕉、削土豆，用的工具不同，都能说 peel。说完 Peel the banana.，香蕉还可以是完整的一根。",
+      "note": "peel a banana 以香蕉为宾语。要把取下来的外皮说出来，可以用 peel the skin off a banana。peel 也是名词，banana peel 就是香蕉皮。",
+      "examples": [
+        {"before": "", "word": "Peel", "after": " the banana first.", "zh": "先把香蕉皮剥掉。"},
+        {"before": "He ", "word": "peels", "after": " an orange for his sister.", "zh": "他给妹妹剥橙子。"},
+        {"before": "I ", "word": "peeled", "after": " the potatoes this morning.", "zh": "我今天早上削了土豆皮。"},
+        {"before": "They are ", "word": "peeling", "after": " hard-boiled eggs.", "zh": "他们正在剥水煮蛋的壳。"}
+      ],
+      "wrong": {"bad": "She is peelling an orange.", "good": "She is peeling an orange."}
+    }
+  ],
+  "phrases": [
+    {"id": "cut", "en": "cut it in half", "zh": "把它对半切"},
+    {"id": "cut", "en": "cut into pieces", "zh": "切成块"},
+    {"id": "cut", "en": "cut the grass", "zh": "割草"},
+    {"id": "cut", "en": "cut out a star", "zh": "剪出一个星形"},
+    {"id": "slice", "en": "slice the bread", "zh": "把面包切片"},
+    {"id": "slice", "en": "slice thinly", "zh": "切成薄片"},
+    {"id": "slice", "en": "slice thickly", "zh": "切成厚片"},
+    {"id": "slice", "en": "a slice of pizza", "zh": "一块比萨"},
+    {"id": "chop", "en": "chop an onion", "zh": "切洋葱"},
+    {"id": "chop", "en": "roughly chop", "zh": "粗切"},
+    {"id": "chop", "en": "finely chop", "zh": "切碎"},
+    {"id": "chop", "en": "chopped herbs", "zh": "切碎的香草"},
+    {"id": "dice", "en": "dice a potato", "zh": "把土豆切丁"},
+    {"id": "dice", "en": "dice the cucumber", "zh": "把黄瓜切丁"},
+    {"id": "dice", "en": "diced tomatoes", "zh": "番茄丁"},
+    {"id": "dice", "en": "diced apples", "zh": "苹果丁"},
+    {"id": "peel", "en": "peel an apple", "zh": "给苹果削皮"},
+    {"id": "peel", "en": "peel a banana", "zh": "剥香蕉皮"},
+    {"id": "peel", "en": "peeled potatoes", "zh": "削了皮的土豆"},
+    {"id": "peel", "en": "banana peel", "zh": "香蕉皮"}
+  ],
+  "pairs": [
+    {
+      "id": "halves",
+      "label": "份数和形状",
+      "title": "“分成两半”和“切成片”分别告诉了你什么？",
+      "a": {
+        "id": "cut",
+        "photo": "half",
+        "en": "cut in half",
+        "zh": "对半切",
+        "sentence": {"before": "We ", "word": "cut", "after": " the apple in half.", "zh": "我们把苹果切成了两半。"}
+      },
+      "b": {
+        "id": "slice",
+        "photo": "bread",
+        "en": "slice the bread",
+        "zh": "把面包切片",
+        "sentence": {"before": "We ", "word": "slice", "after": " the bread for sandwiches.", "zh": "我们把面包切成片做三明治。"}
+      },
+      "tip": "in half 给出两份一样大的结果。slice 说的是片状，没说一共几片。想用 cut 表示切片，也可以说 Cut the bread into slices."
+    },
+    {
+      "id": "shape",
+      "label": "黄瓜片和黄瓜丁",
+      "title": "同一根黄瓜，平铺在面包上，还是拌进沙拉里？",
+      "a": {
+        "id": "slice",
+        "photo": "cucumber",
+        "en": "sliced the cucumber",
+        "zh": "把黄瓜切成了片",
+        "sentence": {"before": "We ", "word": "sliced", "after": " the cucumber into thin rounds.", "zh": "我们把黄瓜切成了薄薄的圆片。"}
+      },
+      "b": {
+        "id": "dice",
+        "photo": "cubes",
+        "en": "diced the cucumber",
+        "zh": "把黄瓜切成了丁",
+        "sentence": {"before": "We ", "word": "diced", "after": " the cucumber for the salad.", "zh": "我们把黄瓜切成了丁，用来拌沙拉。"}
+      },
+      "tip": "一片片可以平铺，一粒粒小方丁可以用勺子舀。做沙拉也可以用黄瓜片，真正决定用词的是你要的形状。"
+    },
+    {
+      "id": "size",
+      "label": "切块和切丁",
+      "title": "切成小块，就一定是 dice 吗？",
+      "a": {
+        "id": "chop",
+        "photo": "carrot",
+        "en": "chop into chunks",
+        "zh": "切成块",
+        "sentence": {"before": "", "word": "Chop", "after": " the carrots into chunks for the soup.", "zh": "把胡萝卜切成块，用来做汤。"}
+      },
+      "b": {
+        "id": "dice",
+        "photo": "cubes",
+        "en": "dice the cucumber",
+        "zh": "把黄瓜切丁",
+        "sentence": {"before": "", "word": "Dice", "after": " the cucumber into small cubes.", "zh": "把黄瓜切成小方丁。"}
+      },
+      "tip": "chop 对形状的要求比较宽。细小的碎末也能说 finely chopped。要点明方丁，直接说 dice 就够了，into small cubes 把形状又说了一遍。"
+    },
+    {
+      "id": "skin",
+      "label": "外皮和果肉",
+      "title": "剥好皮之后，还能是一整根吗？",
+      "a": {
+        "id": "peel",
+        "photo": "banana",
+        "en": "peel a banana",
+        "zh": "剥香蕉皮",
+        "sentence": {"before": "Can you ", "word": "peel", "after": " a banana without breaking it?", "zh": "你能剥掉香蕉皮，同时让香蕉保持完整吗？"}
+      },
+      "b": {
+        "id": "cut",
+        "photo": "half",
+        "en": "cut an apple in half",
+        "zh": "把苹果切成两半",
+        "sentence": {"before": "Can you ", "word": "cut", "after": " an apple in half with the skin on?", "zh": "你能把苹果连皮切成两半吗？"}
+      },
+      "tip": "peel 交代去掉外层，没说要分成几份。cut in half 交代切成两半，没说一定要去皮。with the skin on 表示保留外皮。"
+    },
+    {
+      "id": "thin",
+      "label": "切薄和切碎",
+      "title": "一杯柠檬水，一碗汤，要薄片还是碎末？",
+      "a": {
+        "id": "slice",
+        "photo": "lemon",
+        "en": "thinly sliced lemon",
+        "zh": "切成薄片的柠檬",
+        "sentence": {"before": "She ", "word": "sliced", "after": " the lemon thinly for the drinks.", "zh": "她把柠檬切成薄片，放进饮料里。"}
+      },
+      "b": {
+        "id": "chop",
+        "photo": "herbs",
+        "en": "finely chopped parsley",
+        "zh": "切碎的欧芹",
+        "sentence": {"before": "She ", "word": "chopped", "after": " the parsley finely for the soup.", "zh": "她把欧芹切得很碎，用来做汤。"}
+      },
+      "tip": "thinly 关注片的厚薄，finely 关注碎块有多细。读整句时可以把这两个词放在食材后面。"
+    },
+    {
+      "id": "prep",
+      "label": "先后顺序",
+      "title": "做苹果沙拉，怎样把两步连起来？",
+      "a": {
+        "id": "peel",
+        "photo": "apple",
+        "en": "peel the apples",
+        "zh": "给苹果削皮",
+        "sentence": {"before": "First, ", "word": "peel", "after": " the apples.", "zh": "先给苹果削皮。"}
+      },
+      "b": {
+        "id": "dice",
+        "photo": "salad",
+        "en": "dice them",
+        "zh": "把它们切成丁",
+        "sentence": {"before": "Then ", "word": "dice", "after": " them for the salad.", "zh": "再把它们切成丁，用来拌沙拉。"}
+      },
+      "tip": "看看第二张照片里的黄瓜丁。把第一张照片里的苹果也处理成这种形状。them 指前面提过的 apples，连起来说就是 Peel the apples and then dice them."
+    }
+  ],
+  "reading": [
+    {
+      "id": "cut",
+      "title": "四上第二单元 · cut",
+      "anchor": "w-4ddea119-2943-40c6-bc81-cbdeccd86bf9",
+      "zh": "用剪刀剪",
+      "question": "剪圆形和切苹果都能用 cut 吗？",
+      "example": {"before": "I ", "word": "cut", "after": " a circle out of cardboard.", "zh": "我从硬纸板上剪出了一个圆形。"},
+      "tip": "用剪刀剪、用刀切，英语都能用 cut。with 后面接工具，out of 后面接原材料。"
+    },
+    {
+      "id": "pick",
+      "title": "四上第二单元 · pick",
+      "anchor": "w-96d5a02d-c380-411a-be2d-e859f080ab35",
+      "zh": "摘苹果",
+      "question": "摘回来的苹果，能连皮切丁吗？",
+      "example": {"before": "We ", "word": "diced", "after": " the apples with the skin on.", "zh": "我们把苹果连皮切成了丁。"},
+      "tip": "with the skin on 交代保留外皮。切成丁说的是形状，有没有去皮可以另外说明。"
+    },
+    {
+      "id": "bake",
+      "title": "四下第一单元 · bake",
+      "anchor": "w-8438c2fd-96dc-4c93-9b1f-b35395da8e5c",
+      "zh": "烤面包",
+      "question": "面包烤好了，谁来把它切成片？",
+      "example": {"before": "Grandpa will ", "word": "slice", "after": " the bread when it cools.", "zh": "面包放凉后，爷爷会把它切成片。"},
+      "tip": "will 后面用动词原形。when it cools 指将来面包放凉的时候，时间从句里用一般现在时。"
+    }
+  ],
+  "extensions": [
+    {
+      "title": "剪下来，还是用得更少？",
+      "text": "看 cut 后面的小词。cut out 可以表示从纸上剪出形状，cut down on 则表示减少某种东西的用量或次数。",
+      "examples": [
+        {"en": "I cut out a paper flower.", "zh": "我剪出了一朵纸花。"},
+        {"en": "We cut down on food waste last year.", "zh": "我们去年减少了食物浪费。"}
+      ]
+    },
+    {
+      "title": "从剥果皮到揭贴纸，off 放在哪里？",
+      "text": "peel off 也能表示把薄薄的一层揭下来。说出贴纸的名字时，可以说 peel off the sticker 或 peel the sticker off。换成代词 it，要把它放在中间。",
+      "examples": [
+        {"en": "Can you peel off the sticker?", "zh": "你能把贴纸揭下来吗？"},
+        {"en": "I peeled it off the jar.", "zh": "我把它从罐子上揭了下来。"}
+      ]
+    }
+  ],
+  "links": [
+    {"route": "english-cook", "anchor": "kitchen", "label": "土豆切好了，蒸、煮、煎、烤怎么说"},
+    {"route": "english-grow", "anchor": "crop", "label": "番茄从栽种到采收，怎么写日记"},
+    {"route": "english-pour", "anchor": "lab", "label": "倒水和把杯子装满，用哪个动词"},
+    {"route": "english-melt", "anchor": "lab", "label": "盐放进水里，能说它融化了吗"}
+  ],
+  "sources": [
+    {"label": "剑桥词典 · cut 的用法（切、剪、割和过去式）", "url": "https://dictionary.cambridge.org/dictionary/english/cut"},
+    {"label": "剑桥词典 · slice 的用法（切成片和一片食物）", "url": "https://dictionary.cambridge.org/dictionary/english/slice"},
+    {"label": "剑桥词典 · chop 的用法（切块和切碎）", "url": "https://dictionary.cambridge.org/us/dictionary/english/chop"},
+    {"label": "剑桥词典 · dice 的用法（把食物切成小方块）", "url": "https://dictionary.cambridge.org/us/dictionary/english/dice"},
+    {"label": "剑桥词典 · peel 的用法（给蔬果去皮）", "url": "https://dictionary.cambridge.org/us/dictionary/english/peel"},
+    {"label": "剑桥词典 · in half 的用法（一分为二）", "url": "https://dictionary.cambridge.org/us/dictionary/english/in-half"},
+    {"label": "剑桥词典 · peel off 的用法（把一层东西揭下来）", "url": "https://dictionary.cambridge.org/dictionary/english/peel-off"},
+    {"label": "剑桥词典 · cut down 的用法（减少用量）", "url": "https://dictionary.cambridge.org/dictionary/english/cut-down"}
+  ],
+  "board": {
+    "intro": "三明治里要薄片，沙拉里要小方丁。换一种说法，看看砧板上的黄瓜有什么不同。",
+    "hint": "每次从一根完整的黄瓜开始。选好切法，再换一种比较。试试让外皮也跟着变化。",
+    "predict": "先读英文，猜猜成品是什么样。选中对应的操作，就能看图核对。",
+    "actions": [
+      {
+        "id": "cut",
+        "label": "对半切",
+        "shape": "两等份",
+        "clue": "找找 in half，它告诉你要分成几份。",
+        "tip": "单说 cut 没有规定形状。这句是 in half 把结果说清楚了。第二句的 cut 是过去式。",
+        "command": {"before": "", "word": "Cut", "after": " the cucumber in half.", "zh": "把黄瓜对半切。"},
+        "result": {"before": "I ", "word": "cut", "after": " the cucumber in half.", "zh": "我把黄瓜切成了两半。"}
+      },
+      {
+        "id": "slice",
+        "label": "切圆片",
+        "shape": "薄圆片",
+        "clue": "找找 rounds。想想一枚枚硬币的形状。",
+        "tip": "slice 本身只说明切成片。这次横着切，得到一片片圆形的黄瓜，称为 rounds。",
+        "command": {"before": "", "word": "Slice", "after": " the cucumber into rounds.", "zh": "把黄瓜切成圆片。"},
+        "result": {"before": "I ", "word": "sliced", "after": " the cucumber into rounds.", "zh": "我把黄瓜切成了圆片。"}
+      },
+      {
+        "id": "chop",
+        "label": "粗切成块",
+        "shape": "大小不一的块",
+        "clue": "roughly 表示粗略地。哪种切法不要求每块形状都一样？",
+        "tip": "roughly chop 是粗切，这次保留了大块。换成 finely chop 就要切得细碎。只听到 chop 时，不必猜每一块的形状。",
+        "command": {"before": "Roughly ", "word": "chop", "after": " the cucumber.", "zh": "把黄瓜粗切成块。"},
+        "result": {"before": "I ", "word": "chopped", "after": " the cucumber into chunks.", "zh": "我把黄瓜切成了块。"}
+      },
+      {
+        "id": "dice",
+        "label": "切成丁",
+        "shape": "小方丁",
+        "clue": "想想一颗颗小骰子的形状。",
+        "tip": "dice 点明了小方块。也可以用 cut，加上结果说 Cut the cucumber into small cubes.",
+        "command": {"before": "", "word": "Dice", "after": " the cucumber.", "zh": "把黄瓜切成丁。"},
+        "result": {"before": "I ", "word": "diced", "after": " the cucumber.", "zh": "我把黄瓜切成了丁。"}
+      },
+      {
+        "id": "peel",
+        "label": "削去外皮",
+        "shape": "去皮的整根黄瓜",
+        "clue": "这里只处理最外面的一层，黄瓜还是完整的。",
+        "tip": "peel 只表示去皮。听到 peeled cucumber 时，你知道它没了外皮，还不知道它有没有被切开。",
+        "command": {"before": "", "word": "Peel", "after": " the cucumber.", "zh": "给黄瓜去皮。"},
+        "result": {"before": "I ", "word": "peeled", "after": " the cucumber.", "zh": "我给黄瓜削了皮。"}
+      }
+    ],
+    "order": ["dice", "slice", "peel", "cut", "chop"],
+    "tasks": [
+      {
+        "id": "sandwich",
+        "title": "三明治",
+        "steps": ["peel", "slice"],
+        "done": "三明治用的去皮黄瓜片做好了！把两步连起来说，先用 peel，再用 slice。"
+      },
+      {
+        "id": "salad",
+        "title": "脆爽沙拉",
+        "steps": ["cut", "dice"],
+        "done": "这份沙拉用带皮黄瓜丁。第一步听 in half 判断份数，第二步听 dice 判断形状。"
+      },
+      {
+        "id": "soup",
+        "title": "黄瓜冷汤",
+        "steps": ["peel", "cut", "chop"],
+        "done": "黄瓜冷汤的配料备好了。最后一句的 roughly 提醒我们粗切，之后可以用搅拌机打成汤。"
+      }
+    ]
+  }
+}

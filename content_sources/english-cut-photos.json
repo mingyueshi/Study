@@ -1,0 +1,137 @@
+{
+  "half": {
+    "file": "half.jpg",
+    "alt": "苹果从中间切开，两半的切面都朝上，能看见果核和种子。",
+    "caption": "一个苹果，两个人平分。怎样说把它分成两半？",
+    "author": "Marius Iordache",
+    "url": "https://commons.wikimedia.org/wiki/File:Sliced_apple.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "cucumber": {
+    "file": "cucumber.jpg",
+    "alt": "一根黄瓜正在被切成圆片，已经切好的几片排在前面。",
+    "caption": "仔细看黄瓜的横截面。想给三明治铺上一层又薄又平的黄瓜，哪个动词能说清形状？",
+    "author": "Pranavathiyani G",
+    "url": "https://commons.wikimedia.org/wiki/File:Cucumber_Slices.JPG",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "bread": {
+    "file": "bread.jpg",
+    "alt": "白盘里放着三片方形面包，浅色的面包心外有一圈棕色的边。",
+    "caption": "一片、两片、三片。数一数盘里的面包片，表示“片”的词要怎么变？",
+    "author": "Saral Shots",
+    "url": "https://commons.wikimedia.org/wiki/File:Bread_slices.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "carrot": {
+    "file": "carrot.jpg",
+    "alt": "条纹盘里放着一堆短短的胡萝卜段，有大有小。",
+    "caption": "这些胡萝卜要放进炖菜里。想说切成大块，在动词后面怎样补充说明？",
+    "author": "gran",
+    "url": "https://commons.wikimedia.org/wiki/File:Sliced_carrots.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "cubes": {
+    "file": "cubes.jpg",
+    "alt": "玻璃碗里的黄瓜切成了小方丁，有些还带着深绿色的皮。",
+    "caption": "同样一根黄瓜，现在想让每一小块都接近方块的形状。该换哪一个动词？",
+    "author": "Alabama Extension / Janet Guynn",
+    "url": "https://commons.wikimedia.org/wiki/File:Diced_Cucumbers_and_other_Ingredients.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "banana": {
+    "file": "banana.jpg",
+    "alt": "一只手拿着香蕉，几条黄色的皮向下垂，露出完整的果肉。",
+    "caption": "香蕉的外皮变了，果肉还是一整根。这个动作怎么说？",
+    "author": "ProjectManhattan",
+    "url": "https://commons.wikimedia.org/wiki/File:Banana_in_hand_peeled.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "peel": {
+    "file": "peel.jpg",
+    "alt": "一只手握着土豆，另一只手正用削皮器削掉外皮。",
+    "caption": "剥香蕉和削土豆用的工具不同。它们去掉的都是哪一部分？",
+    "author": "Nenad Stojkovic",
+    "url": "https://commons.wikimedia.org/wiki/File:A_close-up_of_peeling_a_potato_-_50413611326.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "herbs": {
+    "file": "herbs.jpg",
+    "alt": "木砧板上有一小堆切得很碎的绿色欧芹叶。",
+    "caption": "想把欧芹撒在汤上，叶子要切得很细。哪个词可以和 finely 一起用？",
+    "author": "Kolforn (Wikimedia)",
+    "url": "https://commons.wikimedia.org/wiki/File:-2021-06-24_Chopped_parsley_%28Petroselinum_crispum%29%2C_Trimingham%2C_Norfolk.JPG",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "onion": {
+    "file": "onion.jpg",
+    "alt": "木砧板上有半个红洋葱，旁边是切成碎块的洋葱和一把刀。",
+    "caption": "看看完整的切面和旁边的碎块。哪一个动词能描述把洋葱切碎的动作？",
+    "author": "Robert Loescher",
+    "url": "https://commons.wikimedia.org/wiki/File:Chopped_red_onion.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "apple": {
+    "file": "apple.jpg",
+    "alt": "桌上的银色果碗里盛着好几个红苹果。",
+    "caption": "想把苹果去皮后拌进沙拉，先处理外皮，再改变果肉的形状。两个动作分别怎么说？",
+    "author": "George E. Koronaios",
+    "url": "https://commons.wikimedia.org/wiki/File:Red_apples_in_a_silver_bowl.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "lemon": {
+    "file": "lemon.jpg",
+    "alt": "浅色背景上放着一片圆形的黄柠檬，透过果肉能看见籽。",
+    "caption": "给冰茶加一片柠檬。英文里，表示切片的动词还能怎样表示一片？",
+    "author": "Garitzko",
+    "url": "https://commons.wikimedia.org/wiki/File:Slice_of_Lemon.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "cake": {
+    "file": "cake.jpg",
+    "alt": "白色糖霜盖在圆蛋糕上，切口处能看到几层夹心。",
+    "caption": "从这个圆蛋糕上切下一块，能看见里面的夹层。要请人帮忙切蛋糕，怎么开口？",
+    "author": "Scheinwerfermann",
+    "url": "https://commons.wikimedia.org/wiki/File:Pound_layer_cake.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "pizza": {
+    "file": "pizza.jpg",
+    "alt": "圆比萨切成了八块，三角形的比萨块之间留着空隙。",
+    "caption": "看看比萨块的形状。要两块比萨和要两片面包，能用同一个表示份量的词吗？",
+    "author": "igorovsyannykov",
+    "url": "https://commons.wikimedia.org/wiki/File:Pizza-3007395.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "salad": {
+    "file": "salad.jpg",
+    "alt": "白碗里的沙拉有带皮的黄瓜丁、番茄、彩椒和红洋葱。",
+    "caption": "在沙拉里找找绿色的黄瓜丁。把苹果也切成这样的形状，英语怎么说？",
+    "author": "Liat Portal / Foodie Disorder (HaJunkiyada)",
+    "url": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Israeli_Salad.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "scissors": {
+    "file": "scissors.jpg",
+    "alt": "有人正用红柄剪刀沿着圆形的线剪一张棕色硬纸板。",
+    "caption": "从一张硬纸板上剪下一个圆。哪一个动词既能说剪纸，也能说切水果？",
+    "author": "Personal Creations / Pamela Follett",
+    "url": "https://commons.wikimedia.org/wiki/File:Cutting_cardboard_rings_with_scissors_for_a_Christmas_holiday_decoration_%2815932032762%29.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  }
+}

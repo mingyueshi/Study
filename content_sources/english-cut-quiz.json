@@ -1,0 +1,317 @@
+{
+  "title": "要薄片、小方丁，还是只去皮？",
+  "intro": "先想想要做出什么样的成品，再看谁在做、什么时候做。填空和改错都要结合中文情境来选，改错只换画线的词。听辨可以重听，也可以展开原文。",
+  "fill": [
+    {
+      "id": "lunch", "target": "pair-halves",
+      "en": "Can you ___ the sandwich in half?", "answer": "cut",
+      "clue": "午餐只有一份三明治，两位朋友想一人分一半。",
+      "hints": {
+        "peel": "peel 说的是去掉外皮。两个朋友想把三明治分成几份？",
+        "cuts": "动作选对了。问句以 Can you 开头，后面的动词要用原形。"
+      },
+      "why": "cut the sandwich in half 就是把三明治对半切开。in half 已经说清楚了要分成相等的两份。"
+    },
+    {
+      "id": "rounds", "target": "pair-halves",
+      "en": "Could you ___ the tomato for our sandwiches?", "answer": "slice",
+      "clue": "你想在两片面包中间夹一片薄薄的带皮番茄。",
+      "hints": {
+        "peel": "番茄皮还要留着。我们想改变的是番茄的形状。",
+        "dice": "这个词切出来的是小方丁。现在想铺在面包上，哪种切法能得到一整片？"
+      },
+      "why": "slice the tomato 表示把番茄切片。也能用更宽泛的 cut 说清结果，例如 cut the tomato into thin slices。"
+    },
+    {
+      "id": "greens", "target": "pair-size",
+      "en": "Let's roughly ___ the spinach for the soup.", "answer": "chop",
+      "clue": "煮这锅汤只要把菠菜粗粗切成几段，长短不必一样。",
+      "hints": {
+        "dice": "dice 强调小方丁。把薄薄的菠菜叶切上几下，能得到立体的小方丁吗？",
+        "chopped": "roughly 说的是怎么切。先把它遮住，想想 Let's 后面要接什么词形。"
+      },
+      "why": "roughly chop 是粗切。这里的 roughly 提醒你不必切得很细、很整齐。"
+    },
+    {
+      "id": "potato", "target": "pair-shape",
+      "en": "We need to ___ the potatoes for this salad.", "answer": "dice",
+      "clue": "这道沙拉里的土豆要切成大小相近的小方块，方便一勺舀起好几颗。",
+      "hints": {
+        "slice": "切出来的一片片土豆比较扁。哪一个动词能直接说明要切成方丁？",
+        "peel": "土豆去皮后可以还是一整个。现在要的成品是一颗颗小方块。"
+      },
+      "why": "dice the potatoes 是把土豆切丁。也可以展开说 cut the potatoes into small cubes。"
+    },
+    {
+      "id": "egg", "target": "pair-skin",
+      "en": "How do you ___ a hard-boiled egg?", "answer": "peel",
+      "clue": "你想问怎样去掉煮熟的鸡蛋的壳，还能让里面的鸡蛋保持完整。",
+      "hints": {
+        "cut": "cut 可以表示切开鸡蛋。现在只要去掉外面的一层，鸡蛋要保持完整。",
+        "peeling": "想说剥壳，动词找对了。前面有 do you，接下来要用原形。"
+      },
+      "why": "peel a hard-boiled egg 是给煮熟的鸡蛋剥壳。peel 既可以说剥水果皮，也能说剥蛋壳。"
+    },
+    {
+      "id": "thread",
+      "en": "Grandma always ___ the thread with scissors.", "answer": "cuts",
+      "clue": "奶奶每次缝好纽扣，都会用剪刀把线剪断。讲讲她平时的习惯。",
+      "hints": {
+        "cutting": "单独用 cutting 还没把句子说完整。这里讲奶奶每次都做的事。",
+        "peels": "想想手里的线有没有要剥掉的外皮。with scissors 交代了用什么工具。"
+      },
+      "why": "cut 还可以表示剪断。讲奶奶平时的习惯，主语 Grandma 是第三人称单数，用 cuts。"
+    },
+    {
+      "id": "ham", "target": "pair-shape",
+      "en": "The deli worker always ___ the ham very thin.", "answer": "slices",
+      "clue": "这位熟食店店员每次切的火腿片都薄得能透光。",
+      "hints": {
+        "dices": "小方丁有厚度。very thin 表示很薄，想想火腿的形状。",
+        "slice": "动词意思对了。主语是一个人，讲他平时的做法，看看词尾少了什么。"
+      },
+      "why": "slice the ham very thin 表示把火腿切得很薄。主语是 the deli worker，动词用 slices。"
+    },
+    {
+      "id": "sauce", "target": "pair-thin",
+      "en": "Dad always ___ the parsley finely for this sauce.", "answer": "chops",
+      "clue": "爸爸做这款酱汁时，总把欧芹叶切成细碎的小末，拌进酱里。",
+      "hints": {
+        "peels": "要用的是切碎的叶子。想想欧芹叶上有需要剥下的一层硬皮吗？",
+        "chop": "动作找对了。这里说 Dad 平时怎么做，动词词尾要变一变。"
+      },
+      "why": "chop 可以粗切，也可以切碎。chops the parsley finely 里的 finely 说明切得很细。"
+    },
+    {
+      "id": "mango", "target": "pair-prep",
+      "en": "The chef usually ___ a mango for the salsa.", "answer": "dices",
+      "clue": "厨师做这款莎莎酱时，通常把已经去皮的芒果肉切成一粒粒小方丁。",
+      "hints": {
+        "peels": "芒果已经去掉皮了。现在要让果肉变成什么形状？",
+        "slices": "想象片状的芒果和方方的芒果丁。莎莎酱里用的是哪一种？"
+      },
+      "why": "dice a mango 是把芒果切丁。平时这样做的是一位厨师，所以用第三人称单数 dices。"
+    },
+    {
+      "id": "orange", "target": "pair-prep",
+      "en": "My sister ___ an orange for me every morning.", "answer": "peels",
+      "clue": "姐姐每天早上都会帮我把橙子皮剥掉，整个橙子留给我。",
+      "hints": {
+        "dices": "切丁后会剩下许多小方块。这里我拿到的还是一个完整的橙子。",
+        "peel": "every morning 说的是每天的习惯。主语 my sister 只有一个人。"
+      },
+      "why": "peel an orange 是剥橙子皮。peels an orange for me 里的 for me 说的是为谁剥。"
+    },
+    {
+      "id": "ribbon", "target": "pair-skin",
+      "en": "The mayor ___ the ribbon yesterday.", "answer": "cut",
+      "clue": "昨天新图书馆开门了，市长在开馆仪式上剪了彩。",
+      "hints": {
+        "cuts": "如果正在介绍市长平时做什么，可以用 cuts。现在说的是 yesterday。",
+        "peeled": "peel 指剥掉外层。剪彩要把一整条彩带剪断。"
+      },
+      "why": "cut the ribbon 可以表示剪彩。cut 的过去式还是 cut，这里靠 yesterday 看出事情已经发生了。"
+    },
+    {
+      "id": "toast", "target": "pair-thin",
+      "en": "I ___ the bread for toast this morning.", "answer": "sliced",
+      "clue": "回想今天早上的事。我把面包切成一片片，准备放进烤面包机。",
+      "hints": {
+        "diced": "面包丁适合撒在汤上。想想烤面包机的长槽里通常放什么形状的面包。",
+        "slicing": "这里没有 was。要讲今天早上已经做完的事，找一找过去式。"
+      },
+      "why": "slice the bread 是把面包切片。slice 结尾已经有 e，过去式只加 d，写成 sliced。"
+    },
+    {
+      "id": "garlic",
+      "en": "We ___ the garlic finely last night.", "answer": "chopped",
+      "clue": "回忆昨晚做饭。蒜瓣已经剥好，我们又把它切成很细的蒜末。",
+      "hints": {
+        "peeled": "剥掉蒜皮的动作已经完成了。finely 说明下一步要把蒜切得很细。",
+        "chopping": "用 chopping 说当时正在切，需要在前面加 were。现在只要讲昨晚做完的事。"
+      },
+      "why": "last night 提醒我们用过去式。chop 变成 chopped 时要双写末尾的 p，再加 ed。"
+    },
+    {
+      "id": "cheese", "target": "pair-size",
+      "en": "We ___ the cheese for the party yesterday.", "answer": "diced",
+      "clue": "昨天准备聚会小食时，我们把一大块奶酪切成大小相近的小方丁。",
+      "hints": {
+        "sliced": "sliced 表示切成了片。现在奶酪的长、宽、高差不多。",
+        "dices": "yesterday 指向过去。即使说平时的事，主语 we 后面也不接 dices。"
+      },
+      "why": "dice 突出小方丁这种形状。讲昨天做的事用 diced。相同的拼写还可以出现在 diced cheese 里，表示切成丁的奶酪。"
+    },
+    {
+      "id": "pears",
+      "en": "Who ___ these pears yesterday?", "answer": "peeled",
+      "clue": "梨都还完整，梨皮却已经不见了。你想知道昨天是谁给它们去的皮。",
+      "hints": {
+        "sliced": "切过片的梨会变成许多片。再看看梨现在还完整吗？",
+        "peels": "动词意思对了。问的是昨天做过的事，注意过去式。"
+      },
+      "why": "peeled 是 peel 的过去式。这里 Who 本身就是动作的发出者，可以直接问 Who peeled these pears yesterday?"
+    }
+  ],
+  "fix": [
+    {
+      "id": "cool-rounds", "photo": "cucumber", "target": "pair-shape",
+      "en": "The cook is ___ a cucumber for the sandwiches.", "wrong": "dicing", "answer": "slicing",
+      "clue": "厨师正在准备三明治里的黄瓜，每一片都是薄薄的圆片。",
+      "hints": {
+        "dicing": "dicing 得到的是小方丁。看看这些黄瓜，哪一种切法能保留圆圆的横截面？",
+        "slices": "要表达正在切片，is 后面应接动词的 -ing 形式。"
+      },
+      "why": "is slicing 强调正在切片。slice 去掉末尾的 e，再加 ing，就变成 slicing。"
+    },
+    {
+      "id": "onion", "photo": "onion", "target": "pair-thin",
+      "en": "Dad is ___ an onion for the soup.", "wrong": "peeling", "answer": "chopping",
+      "clue": "洋葱的外皮已经去掉。爸爸正在把洋葱切成碎块，准备放进汤里。",
+      "hints": {
+        "peeling": "peeling 是正在去皮。洋葱皮已经去掉了，接下来要说怎么把它变成一堆碎块。",
+        "chops": "如果说爸爸平时做什么，可以用 Dad chops。这里已有 is，要说眼下正在做的事。"
+      },
+      "why": "chop an onion 表示把洋葱切碎或切成块。chop 变成 chopping 要双写 p，再加 ing。"
+    },
+    {
+      "id": "snack", "photo": "banana", "target": "pair-skin",
+      "en": "I'm ___ a banana for my snack.", "wrong": "cutting", "answer": "peeling",
+      "clue": "课间我正用手把香蕉皮一条条剥下来。",
+      "hints": {
+        "cutting": "这里没有把香蕉切开。想想手上剥下来的是什么。",
+        "peel": "I'm 是 I am 的缩写。这里要说正在做的动作，应该给 peel 加上什么？"
+      },
+      "why": "peel a banana 表示剥香蕉皮。peel 直接加 ing，写成 peeling。"
+    },
+    {
+      "id": "paper", "photo": "scissors", "target": "pair-skin",
+      "en": "Someone is ___ a circle out of cardboard.", "wrong": "peeling", "answer": "cutting",
+      "clue": "有人正用剪刀从一张硬纸板上剪下一个圆。",
+      "hints": {
+        "peeling": "从底纸上揭下贴纸可以说 peeling off a sticker。这里剪刀正沿着圆弧剪开纸板。",
+        "cuts": "动作意思对了。看看 Someone 后面已经有了 is，怎样说正在剪？"
+      },
+      "why": "cut a circle out of cardboard 是从硬纸板上剪下一个圆。cut 变成 cutting 要双写 t，再加 ing。"
+    },
+    {
+      "id": "cubes", "photo": "cubes", "target": "pair-shape",
+      "en": "Mia is ___ a cucumber for the salad.", "wrong": "slicing", "answer": "dicing",
+      "clue": "这次要做沙拉，米娅正在准备一碗黄瓜丁，每一颗都像个小方块。",
+      "hints": {
+        "slicing": "slicing 说的是切片。想一想沙拉里要加的是薄片还是小方块。",
+        "diced": "diced 可以说已经切好了。现在主语是 Mia，前面有 is，要说她正在切。"
+      },
+      "why": "is dicing 表示正在切丁。和 slice 变成 slicing 一样，dice 也先去掉词尾的 e，再加 ing。"
+    },
+    {
+      "id": "herbs", "photo": "herbs", "target": "pair-size",
+      "en": "I ___ the parsley a few minutes ago.", "wrong": "chop", "answer": "chopped",
+      "clue": "几分钟前，我把欧芹叶切成了细碎的末，还没有撒到汤上。",
+      "hints": {
+        "chop": "动作对了。a few minutes ago 提醒你，切欧芹这一步是在什么时候完成的？",
+        "peeled": "想想欧芹的叶子。这里要切成碎末，有一层皮需要剥掉吗？"
+      },
+      "why": "chopped 是 chop 的过去式。a few minutes ago 表示几分钟前。单说 chopped parsley 就是切碎的欧芹。"
+    },
+    {
+      "id": "cake", "photo": "cake", "target": "pair-halves",
+      "en": "Leo ___ a piece of cake for me yesterday.", "wrong": "cuts", "answer": "cut",
+      "clue": "昨天过生日时，利奥从整个蛋糕上给我切下了一块。",
+      "hints": {
+        "peeled": "peel 说的是剥掉外层。想想圆蛋糕上少的一块是怎么分出来的。",
+        "cuts": "Leo 虽然是一个人，但昨天的事要用过去式。回忆一下 cut 的过去式怎么写。"
+      },
+      "why": "cut a piece of cake 是切一块蛋糕。yesterday 说明动作发生在过去，cut 的拼写不变。"
+    },
+    {
+      "id": "potatoes", "photo": "peel",
+      "en": "Every day, the cook ___ the potatoes before boiling them.", "wrong": "peel", "answer": "peels",
+      "clue": "这位厨师每天都会把土豆去皮，再把土豆整颗下锅煮。",
+      "hints": {
+        "peel": "看看谁做这个动作。the potatoes 是好几个土豆，但做事的是一位厨师。",
+        "dices": "切成小方丁以后还能把整颗土豆下锅吗？"
+      },
+      "why": "这里的 the cook 指一位厨师，讲日常习惯要用 peels。before boiling them 表示在煮这些土豆之前。"
+    }
+  ],
+  "listen": [
+    {
+      "id": "two-halves", "photo": "half", "target": "pair-halves",
+      "sentence": "I cut the apple in half and gave half to Sam.",
+      "clue": "听清苹果是怎么分的，再听我给了萨姆多少。",
+      "answer": "我把苹果对半切开，给了萨姆一半。",
+      "hints": {
+        "我把苹果切成四份，给了萨姆一份。": "再听 in half，想想对半切一次会得到几份。",
+        "我把苹果对半切开，两半都给了萨姆。": "切法听对了。留意 gave 后面的 half，要是两半都给了他可以说 both halves。"
+      },
+      "why": "cut the apple in half 说怎么切，gave half to Sam 说把多少给了谁。gave 是过去式，和它并列的 cut 这里也是过去式。"
+    },
+    {
+      "id": "loaf", "photo": "bread", "target": "pair-thin",
+      "sentence": "Could you slice the bread a little thicker next time?",
+      "clue": "说话人希望下一次做什么调整？",
+      "answer": "下次可以把面包切得稍厚一点吗？",
+      "hints": {
+        "下次可以把面包切得稍薄一点吗？": "听清 thicker 和 thinner 中间的音，前者是更厚，后者是更薄。",
+        "下次可以把面包切成小方丁吗？": "再听开头 Could you 后面的动作。说话人还提到了厚度。"
+      },
+      "why": "slice 表示切片，切的片可以厚一点，也可以薄一点。a little thicker 就是稍厚一点。"
+    },
+    {
+      "id": "stew", "photo": "carrot", "target": "pair-size",
+      "sentence": "We chopped the carrots into large chunks for the stew.",
+      "clue": "听清胡萝卜切成了多大，准备用来做什么。",
+      "answer": "我们把胡萝卜切成大块，准备用来做炖菜。",
+      "hints": {
+        "我们把胡萝卜切成碎末，准备用来做炖菜。": "chopped 可以指切块，也可以指切碎。再听 into 后面说的大小。",
+        "我们把胡萝卜切成大块，准备用来做沙拉。": "大小听对了。再听句尾 for the stew，stew 是慢慢炖出来的菜。"
+      },
+      "why": "chopped the carrots into large chunks 把切法和结果放在了一起。large chunks 是大块，不能只听到 chopped 就想到碎末。"
+    },
+    {
+      "id": "fruit", "photo": "apple",
+      "sentence": "You don't have to peel the apples for this pie.",
+      "clue": "听听做这个派时，去皮这一步有没有硬性要求。",
+      "answer": "做这个派，苹果不一定要去皮。",
+      "hints": {
+        "做这个派，苹果绝对不能去皮。": "don't have to 说的是可以不做。要表达禁止，可以用 mustn't。",
+        "做这个派，苹果都得先去皮。": "再听 have to 前面有没有否定词。"
+      },
+      "why": "peel the apples 是给苹果去皮。don't have to 表示没有必要，这一步可以按自己的喜好决定。"
+    },
+    {
+      "id": "tea", "photo": "lemon",
+      "sentence": "I sliced one lemon for two glasses of iced tea.",
+      "clue": "留意柠檬的数量，也听听一共有几杯冰茶。",
+      "answer": "我把一个柠檬切了片，给两杯冰茶用。",
+      "hints": {
+        "我把两个柠檬切了片，给一杯冰茶用。": "再听一遍。one 后面是哪种水果？two 后面又是什么？",
+        "我把一个柠檬去皮了，给两杯冰茶用。": "数量听对了。sliced 说的是形状有变化，再想想切完的柠檬是什么样。"
+      },
+      "why": "sliced one lemon 是把一个柠檬切片。two glasses of iced tea 说的是冰茶的杯数，句子没有说柠檬一共切成几片。"
+    },
+    {
+      "id": "topping", "photo": "pizza",
+      "sentence": "Could you dice a green pepper for the next pizza?",
+      "clue": "听清要怎样准备配料，还有这份配料用在哪张比萨上。",
+      "answer": "能把一个青椒切丁，给下一张比萨用吗？",
+      "hints": {
+        "能把一个青椒切片，给下一张比萨用吗？": "再听动作是 dice 还是 slice。注意开头的辅音。",
+        "能把一个青椒切丁，给这张比萨用吗？": "动作对了。the next pizza 指接下来要做的那一张。"
+      },
+      "why": "dice a green pepper 是把一个青椒切成小方丁。照片里是一张做好的比萨。这里说的是下一张。"
+    },
+    {
+      "id": "bowl", "photo": "salad", "target": "pair-prep",
+      "sentence": "I diced the cucumber without removing the skin.",
+      "clue": "黄瓜最后是什么形状？黄瓜皮还在吗？",
+      "answer": "我把黄瓜连皮切成了丁。",
+      "hints": {
+        "我把黄瓜去皮后切成了丁。": "形状对了。without 表示没做后面那件事，removing the skin 是去皮。",
+        "我把黄瓜连皮切成了片。": "黄瓜皮还在，这一点听对了。再听 diced，这个词表示哪种形状？"
+      },
+      "why": "diced 说黄瓜变成了小方丁，without removing the skin 说明黄瓜皮保留着。切丁和去皮是两件可以分开说的事。"
+    }
+  ]
+}

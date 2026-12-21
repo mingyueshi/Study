@@ -1,0 +1,90 @@
+{
+  "intro": "“请把面包切片”和“请给我一片面包”都能用 slice。看看它前后的词，哪一句说动作，哪一句说份数？",
+  "scenes": [
+    {
+      "id": "bread", "label": "面包", "caption": "面包切好了。分给大家时，每人要几片？",
+      "tip": "slice the bread 说动作。a slice of bread 里，slice 是能数的名词。要两片时，给 slice 加上 s，bread 保持原样。",
+      "lines": [
+        {
+          "id": "action", "prompt": "请人帮忙把面包切片。",
+          "en": "Could you slice the bread for me?", "zh": "能帮我把面包切片吗？",
+          "meaning": "表示“把……切成片”的动作", "hint": "Could you 后面接动词原形。这里的 slice 说的是怎么切。"
+        },
+        {
+          "id": "one", "prompt": "每个盘子放一片面包。",
+          "en": "Put a slice of bread on each plate.", "zh": "每个盘子里放一片面包。",
+          "meaning": "表示一片", "hint": "a slice 表示一片，of 后面接食物名。each plate 指每个盘子。"
+        },
+        {
+          "id": "two", "prompt": "做三明治要两片面包。",
+          "en": "I need two slices of bread for my sandwich.", "zh": "我需要两片面包来做三明治。",
+          "meaning": "表示两片", "hint": "两片用 two slices，注意听 slices 末尾多出的一个音节。"
+        }
+      ]
+    },
+    {
+      "id": "cake", "label": "蛋糕", "caption": "想象六个人分享这个蛋糕。留一块、带两块，英文怎么说？",
+      "tip": "piece 可以泛指一块。切下来的那块蛋糕，也常说 a slice of cake。这里用 piece 练习报份数。",
+      "lines": [
+        {
+          "id": "action", "prompt": "六个人每人一块，蛋糕一共要切成几块？",
+          "en": "Let's cut the cake into six pieces.", "zh": "我们把蛋糕切成六块吧。",
+          "meaning": "表示切成六块", "hint": "cut 后面先放要切的东西，再用 into 说切完的结果。数的是块数。"
+        },
+        {
+          "id": "two", "prompt": "想带两块蛋糕回家。",
+          "en": "Can I take two pieces of cake home?", "zh": "我能带两块蛋糕回家吗？",
+          "meaning": "表示两块", "hint": "带回家的是两块，数的是 piece，所以用复数 pieces。"
+        },
+        {
+          "id": "one", "prompt": "给米娅留一块蛋糕。",
+          "en": "Save a piece of cake for Mia.", "zh": "给米娅留一块蛋糕。",
+          "meaning": "表示一块", "hint": "save 在这里是留出。a piece of cake 表示一块蛋糕。"
+        }
+      ]
+    },
+    {
+      "id": "pizza", "label": "比萨", "caption": "大家合点一张比萨。先说怎么分，再算算吃完后还剩几块。",
+      "tip": "已经说过在分比萨，就可以省去 of pizza。剩一块说 one slice is left，剩两块说 two slices are left。",
+      "lines": [
+        {
+          "id": "action", "prompt": "请店员把一张比萨切成八块。",
+          "en": "Please cut the pizza into eight slices.", "zh": "请把比萨切成八块。",
+          "meaning": "表示切成八块", "hint": "比萨上切下来的扇形块也叫 slice。into eight slices 说的是切完共有八块。"
+        },
+        {
+          "id": "two", "prompt": "八块比萨吃了六块，还剩多少？",
+          "en": "We ate six, so two slices are left.", "zh": "我们吃了六块，还剩两块。",
+          "meaning": "表示两块", "hint": "八减六还剩两块。主语 two slices 是复数，后面用 are。"
+        },
+        {
+          "id": "one", "prompt": "还剩两块，又吃了一块，现在只剩几块？",
+          "en": "Now only one slice is left.", "zh": "现在只剩下一块了。",
+          "meaning": "表示一块", "hint": "两块又吃了一块。one slice 是单数，后面用 is。"
+        }
+      ]
+    },
+    {
+      "id": "half", "label": "苹果", "caption": "把苹果分给两个人，每人拿到一样多。",
+      "tip": "in half 表示平分成两份。half 作名词时，复数要把 f 变成 v，再加 es，写成 halves。两半合起来又是一个完整的苹果。",
+      "lines": [
+        {
+          "id": "action", "prompt": "把这个苹果对半切开。",
+          "en": "Cut the apple in half.", "zh": "把苹果切成两半。",
+          "meaning": "表示对半分", "hint": "cut ... in half 说的是把一个整体分成相等的两份。这个搭配里用 half。"
+        },
+        {
+          "id": "one", "prompt": "给弟弟其中一半。",
+          "en": "I gave one half to my little brother.", "zh": "我把其中一半给了弟弟。",
+          "meaning": "表示其中的一半", "hint": "one half 指切开后的其中一份。half 在这里是名词。"
+        },
+        {
+          "id": "two", "prompt": "把两半苹果重新拼起来。",
+          "en": "We put both halves back together.", "zh": "我们把两半苹果重新拼在一起。",
+          "meaning": "指切开的两半", "hint": "both 表示两者都，后面用复数 halves。"
+        }
+      ]
+    }
+  ],
+  "tip": "说份数，先数 slice 或 piece，再用 of 接食物名。试着把一片面包换成两片蛋糕。"
+}

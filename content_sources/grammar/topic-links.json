@@ -26,6 +26,11 @@
       "sample": "look at · see · watch · read"
     },
     {
+      "route": "english-cut",
+      "focus": "切法与形状",
+      "sample": "slice a cucumber · chop herbs · dice a potato"
+    },
+    {
       "route": "english-melt",
       "focus": "融化和溶解",
       "sample": "ice melts · salt dissolves · water freezes"
@@ -187,7 +192,8 @@
         "english-open",
         "english-pour",
         "english-rise",
-        "english-melt"
+        "english-melt",
+        "english-cut"
       ],
       "reference": "词性、主谓结构和四种句子用途"
     },

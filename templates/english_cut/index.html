@@ -1,0 +1,21 @@
+{% extends 'grammar/_verb_topic.html' %}
+{% load static %}
+{% block verb_title %}cut、slice、chop、dice、peel，切片、切块、切丁都能说 cut 吗？{% endblock %}
+{% block verb_hero %}
+  {% include 'grammar/_topic_hero.html' with title="cut、slice、chop、dice、peel，切片、切块、切丁都能说 cut 吗？" intro="同一根黄瓜，夹进三明治要薄片，拌进沙拉要方丁。只说 Cut the cucumber. 能听出想要哪一种吗？" only %}
+{% endblock %}
+{% block activity_styles %}
+<link rel="stylesheet" href="{% static 'english_cut/cut.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'english_cut/portions.css' %}?v=1">
+{% endblock %}
+{% block activity_scripts %}
+<script src="{% static 'english_cut/board.js' %}?v=1" defer></script>
+<script src="{% static 'english_cut/portions.js' %}?v=1" defer></script>
+{% endblock %}
+{% block observation %}{% include 'english_cut/_board.html' %}{% endblock %}
+{% block cards_heading %}五个动词，哪个能说清切完的形状？{% endblock %}
+{% block activity %}{% include 'english_cut/_portions.html' %}{% endblock %}
+{% block textbook %}{% include 'english_cut/_reading.html' %}{% endblock %}
+{% block observation_link %}<a href="#board">在砧板上换种切法</a>{% endblock %}
+{% block activity_link %}<a href="#portions">切片还是一片</a>{% endblock %}
+{% block textbook_link %}<a href="#reading">从词卡说到生活</a>{% endblock %}

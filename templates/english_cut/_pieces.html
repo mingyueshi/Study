@@ -1,0 +1,14 @@
+<svg width="40" height="32" viewBox="0 0 50 40" aria-hidden="true" fill="#cfef98" stroke="#317747" stroke-width="2.5" stroke-linejoin="round">
+  {% if shape == 'cut' %}
+    <path d="M20 9H13a11 11 0 0 0 0 22h7zM30 9h7a11 11 0 0 1 0 22h-7z"/>
+  {% elif shape == 'slice' %}
+    <ellipse cx="13" cy="14" rx="10" ry="8"/><ellipse cx="25" cy="21" rx="10" ry="8"/><ellipse cx="37" cy="28" rx="10" ry="8"/>
+  {% elif shape == 'chop' %}
+    <path d="M5 12L19 6L24 20L10 26ZM33 4L47 10L40 20L29 16ZM25 25L41 23L38 36L22 34Z"/>
+  {% elif shape == 'dice' %}
+    <path d="M5 5h12v12H5zM24 4h12v12H24zM12 23h12v12H12zM31 22h12v12H31z"/>
+  {% else %}
+    <rect x="3" y="6" width="44" height="17" rx="8.5" fill="#efffcc"/>
+    <path d="M5 30Q24 39 42 29" fill="none" stroke-width="5" stroke-linecap="round"/>
+  {% endif %}
+</svg>
