@@ -1,0 +1,54 @@
+<section class="sp-section" id="replies" aria-labelledby="replies-title">
+  <h2 id="replies-title">{{ replies.title }}</h2>
+  <p class="sp-intro">{{ replies.intro }}</p>
+  <nav class="sp-switch" aria-label="选择对话">
+    {% for scene in replies.scenes %}
+    <a href="#reply-{{ scene.id }}" data-reply-tab="{{ scene.id }}">{{ scene.label }}</a>
+    {% endfor %}
+  </nav>
+  {% for scene in replies.scenes %}
+  <article id="reply-{{ scene.id }}" data-reply-scene="{{ scene.id }}" aria-labelledby="reply-{{ scene.id }}-title">
+    <div data-sp-unit>
+      <h3 id="reply-{{ scene.id }}-title">{{ scene.label }}</h3>
+      <figure>
+        {% include 'english_speaking/_photo.html' with photo=scene.photo %}
+        <figcaption>{{ scene.caption }} <a class="sp-credit" href="#credit-{{ scene.photo.id }}">照片来源</a></figcaption>
+      </figure>
+      <button type="button" class="sp-sentence" data-sp-say="{{ scene.prompt.en }}" aria-label="朗读开场白 {{ scene.prompt.en }}">
+        <span lang="en">{{ scene.prompt.en }}</span>
+        <span class="sp-zh">{{ scene.prompt.zh }}</span>
+        {% include 'english_speaking/_speaker.html' %}
+      </button>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+    <div>
+      <p class="sp-prompt">{{ scene.goal }}</p>
+      <div class="sp-switch reply-actions" hidden>
+        <button type="button" data-reply-check>三句一起看</button>
+        <button type="button" data-reply-reset>重新选</button>
+        <span role="status">已展开 <b data-reply-count>0</b> / 3 句</span>
+      </div>
+      {% for option in scene.options %}
+      <div class="reply-turn" data-sp-unit>
+        <button type="button" class="reply-say" data-sp-say="{{ option.en }}" aria-label="朗读回应 {{ option.en }}" hidden>
+          {% include 'english_speaking/_speaker.html' %}
+        </button>
+        <details data-reply-option="{{ option.id }}">
+          <summary><span lang="en">{{ option.before }}<strong>{{ option.word }}</strong>{{ option.after }}</span></summary>
+          <p class="reply-zh">{{ option.zh }}</p>
+          <p data-reply-feedback>{{ option.feedback }}</p>
+          <p class="reply-next">对方可能这样接</p>
+          <button type="button" class="sp-sentence" data-sp-say="{{ option.next.en }}" aria-label="朗读接话 {{ option.next.en }}">
+            <span lang="en">{{ option.next.en }}</span>
+            <span class="sp-zh">{{ option.next.zh }}</span>
+            {% include 'english_speaking/_speaker.html' %}
+          </button>
+        </details>
+        <p class="sp-audio-status" data-sp-audio role="status"></p>
+      </div>
+      {% endfor %}
+      <p class="sp-takeaway" data-reply-tip>{{ scene.tip }}</p>
+    </div>
+  </article>
+  {% endfor %}
+</section>

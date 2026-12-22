@@ -150,13 +150,16 @@ make test-deploy
 make test-frontend
 ```
 
-在已恢复课程和诗词资料的本地服务上，设置 `PLAYWRIGHT_MODULE` 指向本机 Playwright 模块（已在模块搜索路径时可省略）。同时检查桌面竖屏下的目录、翻页按钮和地图标注。回归英语速查、切法与份量、冰和盐、升降、倒水、开关、买卖、赶车、厨房、指路、整理和清洁、从种下到收获、比赛胜负、做和创造、学与教、寻找、五感或穿戴专题时，用下方对应脚本检查桌面竖屏和宽屏。
+在已恢复课程和诗词资料的本地服务上，设置 `PLAYWRIGHT_MODULE` 指向本机 Playwright 模块（已在模块搜索路径时可省略）。同时检查桌面竖屏下的目录、翻页按钮和地图标注。回归英语速查、英语里的「好」、切法与份量、冰和盐、升降、倒水、开关、买卖、赶车、厨房、指路、整理和清洁、从种下到收获、比赛胜负、做和创造、学与教、寻找、五感或穿戴专题时，用下方对应脚本检查桌面竖屏和宽屏。
 
 ```sh
 node scripts/test_sidebar_layout_browser.cjs http://127.0.0.1:8012 chromium
 node scripts/test_english_overviews_browser.cjs http://127.0.0.1:8012 chromium
 node scripts/test_english_overviews_browser.cjs http://127.0.0.1:8012 webkit
 node scripts/test_english_overviews_browser.cjs http://127.0.0.1:8012 firefox
+node scripts/test_english_good_browser.cjs http://127.0.0.1:8012 chromium
+node scripts/test_english_good_browser.cjs http://127.0.0.1:8012 webkit
+node scripts/test_english_good_browser.cjs http://127.0.0.1:8012 firefox
 node scripts/test_english_cut_browser.cjs http://127.0.0.1:8012 chromium
 node scripts/test_english_cut_browser.cjs http://127.0.0.1:8012 webkit
 node scripts/test_english_cut_browser.cjs http://127.0.0.1:8012 firefox

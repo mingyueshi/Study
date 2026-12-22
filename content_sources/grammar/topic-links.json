@@ -26,6 +26,11 @@
       "sample": "look at · see · watch · read"
     },
     {
+      "route": "english-good",
+      "focus": "评价、动作和回应",
+      "sample": "a good swimmer · swims well · sounds great"
+    },
+    {
       "route": "english-cut",
       "focus": "切法与形状",
       "sample": "slice a cucumber · chop herbs · dice a potato"
@@ -193,7 +198,8 @@
         "english-pour",
         "english-rise",
         "english-melt",
-        "english-cut"
+        "english-cut",
+        "english-good"
       ],
       "reference": "词性、主谓结构和四种句子用途"
     },
@@ -233,7 +239,8 @@
     "adjectives": {
       "topics": [
         "english-comparison",
-        "english-senses"
+        "english-senses",
+        "english-good"
       ],
       "reference": "形容词的位置和不规则词形补充"
     },

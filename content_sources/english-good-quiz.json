@@ -1,0 +1,317 @@
+{
+  "title": "这个「好」在夸谁，又在说什么？",
+  "intro": "先看说话人想表达什么，再看空位前后的词。几个说法都能用时，选最贴合题目指定语气的那一个。改错只换画线词。听辨可以重听，也可以展开原文。",
+  "fill": [
+    {
+      "id": "puzzles", "target": "pair-skill",
+      "en": "Leo is ___ at solving puzzles.", "answer": "good",
+      "clue": "利奥总能解开最难的谜题。你要介绍他擅长的事。",
+      "hints": {
+        "well": "可以把 well 放在动作后面，说 Leo solves puzzles well. 现在空位后面还有 at。",
+        "nice": "说 Leo is nice 能夸他人好。这里要介绍的是他的本领，注意 at 后面的事。"
+      },
+      "why": "be good at 表示擅长。at 后面可以接名词 puzzles，也可以像这里一样接 solving puzzles。"
+    },
+    {
+      "id": "song", "target": "pair-skill",
+      "en": "I know this song very ___.", "answer": "well",
+      "clue": "只听了前两个音，你就认出了这首歌。用标准书面英语说明自己对它很熟。",
+      "hints": {
+        "good": "a very good song 说歌本身很好。空位放在 know this song 后面，要说你有多熟悉它。",
+        "great": "a great song 能夸这首歌很棒。再看一眼句子的动词，你要补充说明的是 know。"
+      },
+      "why": "know something well 表示熟悉某事。this song 放在 know 和 well 之间，整句是「这首歌我很熟」。"
+    },
+    {
+      "id": "seat", "target": "pair-kind",
+      "en": "It was so ___ of you to give up your seat.", "answer": "nice",
+      "clue": "同学把自己的座位让了出来，你想夸他真体贴。",
+      "hints": {
+        "well": "well 可以说身体健康。这里要评价同学主动让座的举动。",
+        "nicely": "nicely 能修饰动作，例如 ask nicely。这里 was 后面要放形容词，夸对方体贴。"
+      },
+      "why": "It was nice of you to ... 可以用来感谢对方的好意。give up your seat 是把自己的座位让出来。"
+    },
+    {
+      "id": "saturday", "target": "pair-plan",
+      "en": "Saturday morning is ___ with me.", "answer": "fine",
+      "clue": "朋友问周六上午能不能一起排练。你查过日历，想平静地说「我这边没问题」。",
+      "hints": {
+        "great": "great 可以表示你很喜欢这个安排。这里仅需确认时间合适，选语气平和的说法。",
+        "well": "I'm well 常用来谈身体。要说某个安排你能接受，想想和 with me 连用的搭配。"
+      },
+      "why": "Saturday morning is fine with me. 表示周六上午对我来说可以。换成 That’s fine with me. 也能接住对方的提议。"
+    },
+    {
+      "id": "idea", "target": "pair-praise",
+      "en": "What a ___ idea!", "answer": "great",
+      "clue": "朋友提议把纸箱改成小剧场。三个词都能放进去。按通常语气，哪个最接近「这主意太棒了」？",
+      "hints": {
+        "nice": "a nice idea 能友好地赞赏对方。还想再热烈一些，哪个词本身就有「极好」的意思？",
+        "good": "a good idea 很自然，表示认可。在相同语调下，再往上夸一层可以换哪个词？"
+      },
+      "why": "good、nice 都能夸主意好。这里想表达特别兴奋，great 最贴切。实际说话时，语调也会影响别人听到的热情。"
+    },
+    {
+      "id": "luck",
+      "en": "Please wish me ___ luck!", "answer": "good",
+      "clue": "马上要上场比赛了，你想请朋友祝你好运。补全最常用的祝福语。",
+      "hints": {
+        "nice": "出门前可以祝别人 Have a nice day! 换成 luck，通常用哪个词来搭配？",
+        "well": "wish me well 本身就可以表示祝我顺利。现在后面还有名词 luck，要把「好运」这两个词连起来。"
+      },
+      "why": "good luck 是好运。还可以直接对即将上场的朋友说 Good luck!"
+    },
+    {
+      "id": "warm",
+      "en": "This blanket is ___ and warm.", "answer": "nice",
+      "clue": "你刚从雪地里进屋，裹上毯子，想用一个口语搭配说「这毯子盖着真暖和」。",
+      "hints": {
+        "finely": "finely 可以说毯子织得很细密，例如 finely woven。现在要表达的是暖和带来的舒服感觉。",
+        "great": "great 和 warm 可以分别夸毯子很棒、很暖。题目要用一个整体搭配说「暖得舒服」。"
+      },
+      "why": "口语里 nice and 后面接形容词，可以说某种感觉正合心意。nice and warm 就是暖融融的。"
+    },
+    {
+      "id": "recovery", "target": "pair-health",
+      "en": "I hope you get ___ soon.", "answer": "well",
+      "clue": "同学请病假，你给他写了一张卡片，祝他早日康复。",
+      "hints": {
+        "good": "get good at 可以说逐渐擅长某件事。康复卡上要补全一句祝人恢复健康的常用话。",
+        "fine": "同学好转后可以回你 I'm fine now. 这里是你在祝福他，看看空位前面的 get。"
+      },
+      "why": "get well 是恢复健康。这里 well 是形容词。只写 Get well soon! 就是「早日康复！」"
+    },
+    {
+      "id": "printer",
+      "en": "The printer works just ___.", "answer": "fine",
+      "clue": "刚换了墨盒，打印出的字很清楚。你想用 just 后的常见口语搭配说「用起来完全没问题」。",
+      "hints": {
+        "well": "The printer works well. 很自然。这句话保留了 just，要组成「完全没问题」的常用搭配。",
+        "good": "a good printer 说的是一台好打印机。现在要说机器运转得怎么样。"
+      },
+      "why": "works just fine 表示运转完全正常。这里 fine 作副词，说明 works 的情况。"
+    },
+    {
+      "id": "joy",
+      "en": "Hearing you sing brings me ___ joy.", "answer": "great",
+      "clue": "听到妹妹开口唱歌，你想说歌声给自己带来了极大的快乐。",
+      "hints": {
+        "greatly": "greatly 是副词，例如 I greatly enjoyed it. 空位紧挨着名词 joy，要用形容词。",
+        "nice": "nice 可以说某种体验令人愉快。这里 joy 本身就表示快乐，空位要表示程度很深。"
+      },
+      "why": "great joy 是极大的快乐。great 放在表示感受的名词前，可以强调感受有多强烈。"
+    },
+    {
+      "id": "exercise",
+      "en": "Regular exercise is ___ for you.", "answer": "good",
+      "clue": "写运动海报时，你想说明经常运动对人有益。找出表示「对……有好处」的常用搭配。",
+      "hints": {
+        "fine": "fine for you 可以说对你来说没问题。这里还要明确说出经常运动对人有好处。",
+        "nice": "nice 可以让人想到运动时的愉快感。这里要强调益处，注意后面的 for you。"
+      },
+      "why": "be good for someone 表示对某人有好处。和 be good at 对比一下，for 后面是受益的人，at 后面是擅长的事。"
+    },
+    {
+      "id": "drums",
+      "en": "Ella plays the drums. She sings as ___.", "answer": "well",
+      "clue": "乐队在招人，你要告诉大家埃拉会打鼓，还会唱歌。第二句末尾要补出「也」。",
+      "hints": {
+        "fine": "sing just fine 可以说唱得没问题。这里要补充另一项本领，看看空位前的 as。",
+        "good": "a good singer 是好歌手。这里没在评价唱得好不好，想想放在句末表示「也」的两个词。"
+      },
+      "why": "句末的 as well 可以换成 too。She sings as well. 在这段话里是「她也会唱歌」。"
+    },
+    {
+      "id": "meeting",
+      "en": "It was ___ to meet your sister yesterday.", "answer": "nice",
+      "clue": "昨天第一次见到朋友的姐姐，今天你发消息说很高兴认识她。",
+      "hints": {
+        "well": "想说身体好，可以说 I was well. 这里要说昨天见面这件事令你愉快。",
+        "nicely": "nicely 能说动作做得好，例如 She spoke nicely. 这里要用形容词说见面时的感受。"
+      },
+      "why": "初次见面可以说 Nice to meet you. 回想昨天的见面，能说 It was nice to meet ...，注意 was。"
+    },
+    {
+      "id": "ticket",
+      "en": "Can you read the ___ print on this ticket?", "answer": "fine",
+      "clue": "票上有一行特别小的说明，你想请旁边的人看看能不能读清楚。",
+      "hints": {
+        "great": "great 可以表示很大或极好。现在要说字小得难看清。",
+        "nice": "nice 可以夸字印得好看，题目却在提醒你看字的大小。"
+      },
+      "why": "fine print 指印得很小的字，常用来写票据、广告或合同里的细则。此处 fine 表示细小。"
+    },
+    {
+      "id": "museum",
+      "en": "We had a ___ time at the science museum!", "answer": "great",
+      "clue": "回家后你仍兴奋地讲着太空模拟器，想感叹「我们玩得太开心了！」",
+      "hints": {
+        "greatly": "greatly 可以修饰动词。看看 a 和 time 之间能放一个什么词来形容这段时光。",
+        "well": "well 可以说做得好，也能表示人身体健康。这里要夸这段时光特别愉快。"
+      },
+      "why": "have a great time 表示玩得非常开心。这里说的是已经结束的参观，用 had。"
+    }
+  ],
+  "fix": [
+    {
+      "id": "swimmer", "photo": "swim", "target": "pair-skill",
+      "en": "Lin is a ___ swimmer.", "wrong": "well", "answer": "good",
+      "clue": "在校队介绍里夸小林是个游泳好手。画线的词要形容 swimmer。",
+      "hints": {
+        "well": "如果写 Lin swims well. 就是在说明动作。这里 swimmer 指人，要夸这个人的游泳本领。",
+        "nicely": "nicely 可以修饰动作。a 和 swimmer 之间要放能形容这个人的词。"
+      },
+      "why": "a good swimmer 是游泳好手。把 swimmer 换成动词 swims，就可以说 Lin swims well."
+    },
+    {
+      "id": "soup", "photo": "soup",
+      "en": "This tomato soup smells ___.", "wrong": "nicely", "answer": "nice",
+      "clue": "还没动勺子，你已经闻到了番茄汤的香味。你想夸汤闻起来很香。",
+      "hints": {
+        "nicely": "汤能主动去闻东西吗？这里 smells 把汤和你闻到的特点连起来，后面接形容词。",
+        "well": "The dog can smell well. 可以说狗的嗅觉灵敏。你想形容的是汤的气味。"
+      },
+      "why": "smells nice 表示闻起来很香。nice 说的是汤给人的感觉，和 looks nice 的用法相似。"
+    },
+    {
+      "id": "guitar", "photo": "guitar", "target": "pair-skill",
+      "en": "Mia plays the guitar very ___.", "wrong": "good", "answer": "well",
+      "clue": "给校刊写一句规范的英文介绍，说明米娅吉他弹得很好。",
+      "hints": {
+        "good": "可以说 Mia is a good guitarist. 校刊这句话已经用了 plays，要选修饰动作的副词。",
+        "nice": "a nice guitar 可以形容吉他。现在要说明米娅弹得怎么样。"
+      },
+      "why": "plays the guitar very well 是吉他弹得很好。口语里偶尔能听到用 good 修饰动作，标准书面表达选 well。"
+    },
+    {
+      "id": "thin-lines", "photo": "art",
+      "en": "Use a small brush to paint ___ lines.", "wrong": "finely", "answer": "fine",
+      "clue": "画拱门的边缘时，你想请同伴用小画笔画出细线。要说清线条的粗细。",
+      "hints": {
+        "finely": "finely 可以说做得细致，例如 finely drawn。现在要直接形容名词 lines。",
+        "great": "great 可以赞叹线画得棒，却没有交代这些线要多细。"
+      },
+      "why": "fine lines 在绘画里可以指纤细的线条。用形容词 fine 修饰名词 lines。"
+    },
+    {
+      "id": "cheer", "photo": "cheer",
+      "en": "The fans let out a ___ cheer.", "wrong": "greatly", "answer": "great",
+      "clue": "进球的一刻，看台上爆发出一阵巨大的欢呼声。空位说明欢呼声有多响。",
+      "hints": {
+        "greatly": "greatly 是副词。a 和名词 cheer 之间需要一个能说明声音大小的形容词。",
+        "well": "well 可以说某个动作做得好。留意 a，后面的 cheer 在这里表示一阵欢呼声。"
+      },
+      "why": "let out a great cheer 表示发出一阵响亮的欢呼。这里 great 突出了声音的强度。"
+    },
+    {
+      "id": "teacher", "photo": "teacher", "target": "pair-kind",
+      "en": "A ___ teacher can make a hard lesson easy.", "wrong": "well", "answer": "good",
+      "clue": "这位老师很会讲解，能把难课讲得简单。你要用一个词肯定老师的教学能力。",
+      "hints": {
+        "well": "The teacher explains things well. 能说老师讲得好。现在空位在 teacher 前面。",
+        "nicely": "nicely 可以说老师讲话的方式。要评价老师的教学能力，想想形容一位好老师的说法。"
+      },
+      "why": "a good teacher 在这里强调老师教得好。若说 a nice teacher，听的人更容易想到这位老师亲切、好相处。"
+    },
+    {
+      "id": "doctor", "photo": "doctor",
+      "en": "Do you feel ___ enough to go back to school?", "wrong": "nicely", "answer": "well",
+      "clue": "孩子病后复诊，医生想问「你觉得身体恢复到能回学校上课了吗？」",
+      "hints": {
+        "nicely": "nicely 可以和 recovering 连用，表示恢复得不错。这里用 feel，接下来要说孩子的身体状况。",
+        "greatly": "greatly 表示大大地。这里 enough 已经说了程度，还缺一个表示健康状态的词。"
+      },
+      "why": "feel well 表示感觉身体好。well enough to ... 表示身体状况已经允许做某事，这里说的是能回去上课。"
+    },
+    {
+      "id": "friends", "photo": "friends",
+      "en": "It's so ___ to see you again!", "wrong": "nicely", "answer": "nice",
+      "clue": "两个朋友坐下来聊天。一个人想说「又见到你真开心！」",
+      "hints": {
+        "nicely": "这里在说见面令人开心。看看 It's 后面，要用形容词表达这件事带来的感受。",
+        "well": "问候身体时可能听到 I'm well. 这里说的是重逢的喜悦。"
+      },
+      "why": "It's so nice to see you again! 适合见到老朋友时说。初次认识常说 Nice to meet you."
+    }
+  ],
+  "listen": [
+    {
+      "id": "time", "photo": "clock", "target": "pair-plan",
+      "sentence": "Half past four is fine with me.",
+      "clue": "两个人正在约见面时间。听听对方能接受几点。",
+      "answer": "四点半我可以。",
+      "hints": {
+        "四点整我可以。": "再听开头的 half past，这里还要从整点往后数半个小时。",
+        "四点半我不方便。": "时间听对了。再听后面的 fine with me，是在接受还是拒绝？"
+      },
+      "why": "half past four 是四点半，fine with me 表明这个时间对我来说合适。"
+    },
+    {
+      "id": "medal", "photo": "medal", "target": "pair-feeling",
+      "sentence": "I feel good about winning my first medal.",
+      "clue": "说话人提到第一枚奖牌。听听这句话在谈感受还是身体。",
+      "answer": "拿到第一枚奖牌，我很开心。",
+      "hints": {
+        "拿到第一枚奖牌后，我身体恢复了。": "注意 about 接的是一件事。说话人在谈对这件事的感受。",
+        "我希望以后能拿到第一枚奖牌。": "再听开头 I feel，找找句子里有没有表示将来愿望的词。"
+      },
+      "why": "feel good about something 表示对某件事感觉不错。这里让人开心的是赢得了自己的第一枚奖牌。"
+    },
+    {
+      "id": "piano", "photo": "piano", "target": "pair-praise",
+      "sentence": "That was a nice tune. Could you play it again?",
+      "clue": "听完钢琴曲，听众想请演奏者做什么？",
+      "answer": "曲子很好听，能再弹一遍吗？",
+      "hints": {
+        "曲子很好听，能换一首吗？": "再听 it 指哪首曲子，以及句尾的 again。",
+        "钢琴很漂亮，能再弹一遍吗？": "听清 nice 后面的名词。tune 说的是旋律。"
+      },
+      "why": "a nice tune 是一段好听的旋律。play it again 指把刚才那首曲子再弹一遍。"
+    },
+    {
+      "id": "school-picnic", "photo": "picnic", "target": "pair-plan",
+      "sentence": "A picnic by the river sounds great!",
+      "clue": "听听说话人喜欢哪一个提议。",
+      "answer": "去河边野餐，听起来太棒了！",
+      "hints": {
+        "去河边游泳，听起来太棒了！": "留意句子开头的活动。picnic 是带上吃的去户外聚餐。",
+        "去河边野餐，听起来不太可行。": "活动听对了。听到 sounds great 时，说话人对这个主意是什么态度？"
+      },
+      "why": "by the river 交代地点，sounds great 是热情地赞同。说话人听到的是一个提议。"
+    },
+    {
+      "id": "concert", "photo": "stage", "target": "pair-feeling",
+      "sentence": "I didn't feel well before I went on stage.",
+      "clue": "说话人回忆上台的经历。听清什么时候、感觉怎样。",
+      "answer": "上台前我身体不太舒服。",
+      "hints": {
+        "上台后我身体不太舒服。": "感觉听对了。before 说的是上台之前，之后要用 after。",
+        "上台前我对自己的表现很满意。": "听听 didn't 后面接的是哪两个词。这里在说身体状态，也没有提到对表演的评价。"
+      },
+      "why": "didn't feel well 表示当时身体不适。before I went on stage 把时间定在了上台前。"
+    },
+    {
+      "id": "park", "photo": "park", "target": "pair-health",
+      "sentence": "I fell in the park, but I'm fine now.",
+      "clue": "朋友正在报平安。听清先前发生了什么，以及朋友现在的情况。",
+      "answer": "我在公园里摔了一跤，不过现在没事了。",
+      "hints": {
+        "我在公园里摔了一跤，现在还很难受。": "留意 but，它表示转折。再听后面用来让人放心的那一句。",
+        "我现在很好，打算去公园散步。": "听开头的 fell，它是 fall 的过去式，说的是发生过的事。"
+      },
+      "why": "fell 表示摔倒了，I'm fine now. 是在向朋友报平安。"
+    },
+    {
+      "id": "team", "photo": "team", "target": "pair-praise",
+      "sentence": "You did a great job today, team!",
+      "clue": "训练结束，教练把队员们叫到一起。听听在夸谁、夸哪一天的表现。",
+      "answer": "队员们，你们今天表现得太棒了！",
+      "hints": {
+        "队长，你今天表现得太棒了！": "you 可以指一个人，也可以指一群人。再听听最后教练怎样称呼大家。",
+        "队员们，你们昨天表现得太棒了！": "did 说的是做过的事。听听后面的时间词，做过的事也可能刚刚发生。"
+      },
+      "why": "did a great job 是在热情地表扬做得好。今天的训练已经结束了，所以 did 和 today 可以一起用。"
+    }
+  ]
+}

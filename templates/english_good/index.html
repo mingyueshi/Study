@@ -1,0 +1,21 @@
+{% extends 'grammar/_verb_topic.html' %}
+{% load static %}
+{% block verb_title %}good、nice、well、fine、great，英语里的「好」怎么说？{% endblock %}
+{% block verb_hero %}
+  {% include 'grammar/_topic_hero.html' with title="good、nice、well、fine、great，英语里的「好」怎么说？" intro="“她是游泳好手”和“她游得好”都在夸她，为什么一句用 good，另一句用 well？朋友说 “I’m good, thanks.” 时，是在报平安，还是说不用再添汤了？" only %}
+{% endblock %}
+{% block activity_styles %}
+<link rel="stylesheet" href="{% static 'english_good/good.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'english_good/replies.css' %}?v=1">
+{% endblock %}
+{% block activity_scripts %}
+<script src="{% static 'english_good/studio.js' %}?v=1" defer></script>
+<script src="{% static 'english_good/replies.js' %}?v=1" defer></script>
+{% endblock %}
+{% block observation %}{% include 'english_good/_studio.html' %}{% endblock %}
+{% block cards_heading %}五个词，听听“好”在说谁{% endblock %}
+{% block activity %}{% include 'english_good/_replies.html' %}{% endblock %}
+{% block textbook %}{% include 'english_good/_reading.html' %}{% endblock %}
+{% block observation_link %}<a href="#studio">一张照片，三种夸法</a>{% endblock %}
+{% block activity_link %}<a href="#replies">听上句，选回应</a>{% endblock %}
+{% block textbook_link %}<a href="#reading">回到课文找线索</a>{% endblock %}

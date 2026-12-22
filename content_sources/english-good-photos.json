@@ -1,0 +1,17 @@
+{
+  "swim": {"topic": "learn", "caption": "一只手在水下向前伸，另一只手刚出水。试着比画一下划水的动作。"},
+  "guitar": {"topic": "learn", "caption": "手指按在吉他弦上。要知道弹得怎么样，还得听一听。"},
+  "art": {"topic": "make", "caption": "找一找男孩手中的画笔。笔尖正落在哪个拱门上？"},
+  "friends": {"topic": "speaking", "caption": "朋友们面对面坐在长桌旁。见面时，你会怎样开口？"},
+  "clock": {"topic": "buy", "caption": "看一看闹钟的指针。假如朋友约你下午见面，你几点有空？"},
+  "cheer": {"topic": "speaking", "caption": "小观众们脸上涂着彩绘。想象你也在看台上，会喊些什么？"},
+  "soup": {"topic": "senses", "caption": "碗里盛着番茄汤。尝过一口后，你想对做汤的人说什么？"},
+  "park": {"topic": "go", "caption": "公园里有小路和长椅。你会怎样向朋友介绍这个地方？"},
+  "doctor": {"topic": "looking", "caption": "医生正在用听诊器检查。要知道孩子感觉如何，还可以问问孩子。"},
+  "medal": {"topic": "win", "caption": "金牌放在衬着红绒布的盒子里。你会对获奖的人说些什么？"},
+  "teacher": {"topic": "learn", "caption": "老师身后挂着彩色单词表。想一想，你会怎样介绍自己的老师？"},
+  "team": {"topic": "speaking", "caption": "队员们肩搭着肩围成一圈。想象你是其中一员，你会怎样鼓励大家？"},
+  "stage": {"topic": "speaking", "caption": "舞台上立着话筒。假如你刚看完一场演出，你会怎么评价它？"},
+  "picnic": {"topic": "go", "caption": "野餐布上摆着食物和餐具。朋友提议一起野餐，你会怎样接话？"},
+  "piano": {"topic": "senses", "caption": "音乐厅里摆着三角钢琴。听完一首曲子，你想夸琴声还是夸演奏的人？"}
+}

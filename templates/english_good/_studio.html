@@ -1,0 +1,59 @@
+<section class="sp-section" id="studio" aria-labelledby="studio-title">
+  <h2 id="studio-title">一张照片，三种夸法</h2>
+  <p class="sp-intro">选张照片，听一听彩色词前后有什么不同，再遮住英文拼一拼。</p>
+  <nav class="sp-switch" aria-label="选择照片" hidden data-studio-menu>
+    {% for scene in studio %}<a href="#studio-{{ scene.id }}" data-studio-tab="{{ scene.id }}">{{ scene.title }}</a>{% endfor %}
+  </nav>
+  {% for scene in studio %}
+  <article id="studio-{{ scene.id }}" class="gd-scene" data-studio-scene="{{ scene.id }}" data-sp-unit>
+    <figure>
+      {% include 'english_speaking/_photo.html' with photo=scene.photo priority=forloop.first %}
+      <figcaption>
+        <h3>{{ scene.title }}</h3>
+        <p>{{ scene.question }}</p>
+        <a class="sp-credit" href="#credit-{{ scene.id }}">照片来源</a>
+      </figcaption>
+    </figure>
+    <div class="gd-stage">
+      <div class="gd-toolbar" hidden>
+        <div class="sp-switch" role="group" aria-label="{{ scene.title }}的练习方式">
+          <button type="button" data-studio-mode="read" aria-pressed="true">对照听读</button>
+          <button type="button" data-studio-mode="build" aria-pressed="false">遮住拼句</button>
+        </div>
+        <span data-studio-progress></span>
+      </div>
+      <div data-studio-reading>
+        {% for line in scene.lines %}
+        <div class="gd-line sp-{{ line.example.family }}">
+          <p><b>{{ line.label }}</b></p>
+          {% include 'english_speaking/_sentence.html' with example=line.example %}
+          <p class="gd-tip">{{ line.tip }}</p>
+        </div>
+        {% endfor %}
+      </div>
+      <div data-studio-build hidden>
+        {% for line in scene.lines %}
+        <div data-studio-step hidden>
+          <h3 tabindex="-1">第 {{ forloop.counter }} 句 · {{ line.label }}</h3>
+          <p>{{ line.zh }}</p>
+          <div class="gd-answer" data-studio-answer aria-live="polite" lang="en"></div>
+          <p data-studio-feedback role="status">按英文语序点选词块，标点会自动补上。</p>
+          <div class="gd-tiles" data-studio-tiles aria-label="待选词块" role="group">
+            {% for part in line.parts %}<button type="button" lang="en">{{ part }}</button>{% endfor %}
+          </div>
+          <div class="gd-solution sp-{{ line.example.family }}" data-studio-solution hidden>
+            {% include 'english_speaking/_sentence.html' with example=line.example %}
+            <p>{{ line.tip }}</p>
+          </div>
+          <div class="sp-switch">
+            <button type="button" data-studio-reset>这句重拼</button>
+            <button type="button" data-studio-next hidden>{% if forloop.last %}再练这一组{% else %}下一句 →{% endif %}</button>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </div>
+  </article>
+  {% endfor %}
+</section>

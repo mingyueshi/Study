@@ -1,0 +1,118 @@
+{
+  "title": "I’m good, thanks. 是「我很好」还是「不用了」？",
+  "intro": "先听对方说什么，再选一句回应。展开看看对方会怎么接。和家人分角色读一轮，换个说法再试试。",
+  "scenes": [
+    {
+      "id": "greeting",
+      "label": "朋友问好",
+      "caption": "两位朋友刚坐下，其中一位先开口问候。",
+      "prompt": {"en": "How are you today?", "zh": "你今天怎么样？"},
+      "goal": "你想说自己很好，也问问朋友过得怎么样。哪些回答能做到这两点？",
+      "options": [
+        {
+          "en": "I'm good, thanks.",
+          "zh": "我挺好的，谢谢。",
+          "feedback": "美式口语里这样说很自然。加一句 How about you? 就能问问对方。",
+          "next": {"en": "Glad to hear it!", "zh": "听你这么说我很开心！"}
+        },
+        {
+          "en": "I'm well, thank you. How are you?",
+          "zh": "我很好，谢谢。你怎么样？",
+          "feedback": "你也问候了朋友。well 在这里是形容词，可以说身体好，也能用于一般的问候。",
+          "next": {"en": "I'm a little tired today.", "zh": "我今天有点累。"}
+        },
+        {
+          "en": "I'm fine, thanks. And you?",
+          "zh": "我挺好的，谢谢。你呢？",
+          "feedback": "你也问候了朋友。fine 很常用，简短的 And you? 就能把同一个问题问回去。",
+          "next": {"en": "I'm excited about the game!", "zh": "我很期待那场比赛！"}
+        }
+      ],
+      "tip": "三句都能回应问候。试着把 And you? 接在第一句后面，再听听朋友会怎样回答。"
+    },
+    {
+      "id": "plan",
+      "label": "约个时间",
+      "caption": "和朋友约好去滑冰，现在要定个碰头的时间。",
+      "prompt": {"en": "Can we meet at four to go skating?", "zh": "我们四点碰面去滑冰，好吗？"},
+      "goal": "四点你有空，而且已经等不及了。哪一句把这份期待也说出来了？",
+      "options": [
+        {
+          "en": "Four is fine with me.",
+          "zh": "我四点没问题。",
+          "feedback": "你同意了这个时间。fine with me 表示「我可以接受」，语气轻快时也很友好。",
+          "next": {"en": "See you at four!", "zh": "四点见！"}
+        },
+        {
+          "en": "That sounds great! I can't wait!",
+          "zh": "听起来太棒了！我等不及了！",
+          "feedback": "你答应了，还说出了期待。great 夸这个提议好，I can't wait! 更能让朋友听出你的兴奋。",
+          "next": {"en": "Me neither! I'll bring my skates.", "zh": "我也等不及了！我会带上溜冰鞋。"}
+        },
+        {
+          "en": "Four works well for me.",
+          "zh": "四点对我来说很合适。",
+          "feedback": "你说明了时间合适。well 在这里修饰 works，说明这个安排很合适。",
+          "next": {"en": "Let's meet by the gate.", "zh": "我们在大门口碰面吧。"}
+        }
+      ],
+      "tip": "三句都表示同意。试试笑着说第一句，再平静地说一遍。光看 fine 这个词，能断定对方不情愿吗？"
+    },
+    {
+      "id": "soup",
+      "label": "还要汤吗",
+      "caption": "喝完一碗番茄汤，主人拿起汤勺，准备再给你添一些。",
+      "prompt": {"en": "Would you like some more soup?", "zh": "你还想再来点汤吗？"},
+      "goal": "你已经吃饱了。怎样道谢，还能让主人知道不用添汤？",
+      "options": [
+        {
+          "en": "Yes, please. It's great!",
+          "zh": "好呀，麻烦您了。汤太好喝了！",
+          "feedback": "你夸了汤，还答应再来一点。主人一听到 Yes, please 就要添汤了。",
+          "next": {"en": "Here you go.", "zh": "来，给你。"}
+        },
+        {
+          "en": "I'm good, thanks.",
+          "zh": "不用了，谢谢。",
+          "feedback": "你礼貌地谢绝了。对方在问要不要再添，这里的 good 表示自己已经够了。",
+          "next": {"en": "All right. I'll put the soup away.", "zh": "好的，我把汤收起来。"}
+        },
+        {
+          "en": "No, thank you. That was a nice meal.",
+          "zh": "不用了，谢谢。这顿饭吃得很愉快。",
+          "feedback": "你明确谢绝了，还夸了这顿饭。担心对方没听懂时，可以直接用 No, thank you.",
+          "next": {"en": "I'm glad you enjoyed it!", "zh": "很高兴你喜欢！"}
+        }
+      ],
+      "tip": "回到「朋友问好」，找出一模一样的回答。一个人问你的近况，另一个人问你还要不要汤，中文自然就变了。"
+    },
+    {
+      "id": "meeting",
+      "label": "初次见面",
+      "caption": "新老师走进教室，第一次向全班介绍自己。",
+      "prompt": {"en": "Hello! I'm Ms. Lee, your new teacher.", "zh": "大家好！我是你们的新老师李老师。"},
+      "goal": "你以前没见过李老师，想说很高兴认识她。哪些说法合适？",
+      "options": [
+        {
+          "en": "Nice to meet you, Ms. Lee.",
+          "zh": "李老师，很高兴认识您。",
+          "feedback": "初次见面常这样打招呼。nice 表达认识对方的愉快，带上称呼也很亲切。",
+          "next": {"en": "Nice to meet you, too.", "zh": "我也很高兴认识你。"}
+        },
+        {
+          "en": "It's good to see you again!",
+          "zh": "很高兴又见到您！",
+          "feedback": "这句适合重逢。again 的意思是「又」，老师可能以为你们以前见过。",
+          "next": {"en": "Have we met before?", "zh": "我们以前见过吗？"}
+        },
+        {
+          "en": "It's great to meet you!",
+          "zh": "认识您真是太好了！",
+          "feedback": "这句也适合初次见面。用 great 可以把见到老师的高兴劲儿说出来。",
+          "next": {"en": "I'm happy to meet you, too!", "zh": "我也很高兴认识你！"}
+        }
+      ],
+      "tip": "第一次见面可以用 nice，也可以用 great。下次再见面，换成 Good to see you again! 就很自然了。"
+    }
+  ]
+}

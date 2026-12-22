@@ -1,0 +1,425 @@
+{
+  "cards": [
+    {
+      "id": "good",
+      "photo": "swim",
+      "label": "游泳好手",
+      "pos": "adj. 形容词",
+      "overview": {"ipa": "ɡʊd", "meaning": "好的，出色的", "usage": "放在名词前，或用 be good at 说擅长什么"},
+      "rule": "夸一个人是游泳好手，可以说 a good swimmer。想说擅长哪件事，用 be good at，后面接名词或动词的 -ing 形式。",
+      "forms": ["good", "better", "best"],
+      "note": "at 后面可以放 swimming，for 后面可以说对谁有益。The soup tastes good. 评价的是汤的味道，tastes 在这里把汤和它的特点连起来。",
+      "examples": [
+        {"before": "Mia is a ", "word": "good", "after": " swimmer.", "zh": "米娅是个游泳好手。"},
+        {"before": "She is ", "word": "good", "after": " at swimming.", "zh": "她擅长游泳。"},
+        {"before": "Swimming is ", "word": "good", "after": " for us.", "zh": "游泳对我们有好处。"},
+        {"before": "This soup tastes ", "word": "good", "after": ".", "zh": "这汤尝起来不错。"}
+      ],
+      "wrong": {"bad": "She is good at swim.", "good": "She is good at swimming."}
+    },
+    {
+      "id": "nice",
+      "photo": "friends",
+      "label": "一句暖心的话",
+      "pos": "adj. 形容词",
+      "overview": {"ipa": "naɪs", "meaning": "友善的，令人愉快的", "usage": "夸人友善，也用来形容愉快的体验"},
+      "rule": "有人挪开书包给你让座，可以用 nice 夸这份心意。初次见面时，一句 Nice to meet you. 就能表达见到对方的喜悦。",
+      "forms": ["nice", "nicer", "nicest"],
+      "note": "be nice to someone 说平时怎样待人。It was nice of you to ... 点出哪件事让你觉得对方体贴。nice and warm 连起来说，表示暖和得很舒服。",
+      "examples": [
+        {"before": "It was ", "word": "nice", "after": " of you to save me a seat.", "zh": "你真贴心，给我留了个座位。"},
+        {"before": "Be ", "word": "nice", "after": " to the new student.", "zh": "对新同学友好一点。"},
+        {"before": "", "word": "Nice", "after": " to meet you.", "zh": "很高兴认识你。"},
+        {"before": "The room is ", "word": "nice", "after": " and warm.", "zh": "屋里暖洋洋的，很舒服。"}
+      ],
+      "wrong": {"bad": "It was nice of you help me.", "good": "It was nice of you to help me."}
+    },
+    {
+      "id": "well",
+      "photo": "guitar",
+      "label": "弹得好，身体也好",
+      "pos": "adv. 副词\nadj. 形容词",
+      "overview": {"ipa": "wel", "meaning": "做得好，身体健康的", "usage": "说明动作做得怎样，也可在 feel、get 后说身体状况"},
+      "rule": "听一段演奏，说弹得怎么样，用 well 修饰 plays。问候刚生过病的同学，well 又能表示身体好。",
+      "forms": ["well", "better", "best"],
+      "note": "说“弹吉他弹得好”，先把 plays the guitar 说完，再加 well。Get well soon! 里的 well 是形容词。句末 as well 还可以表示“也”。",
+      "examples": [
+        {"before": "Leo plays the guitar ", "word": "well", "after": ".", "zh": "利奥吉他弹得好。"},
+        {"before": "The two singers work ", "word": "well", "after": " together.", "zh": "两位歌手配合得很好。"},
+        {"before": "I feel ", "word": "well", "after": " again.", "zh": "我感觉身体又好了。"},
+        {"before": "Leo plays the piano as ", "word": "well", "after": ".", "zh": "利奥也弹钢琴。"}
+      ],
+      "wrong": {"bad": "Leo plays well the guitar.", "good": "Leo plays the guitar well."}
+    },
+    {
+      "id": "fine",
+      "photo": "clock",
+      "label": "这个时间我可以",
+      "pos": "adj. 形容词\nadv. 副词",
+      "overview": {"ipa": "faɪn", "meaning": "可以的，没事的，顺利地", "usage": "用 fine with me 接受安排，也能说明情况正常"},
+      "rule": "朋友问三点能不能见面。你说 Three is fine with me. 就是同意了这个时间。别人担心你时，I’m fine. 能让对方放心。",
+      "forms": ["fine", "finer", "finest"],
+      "note": "The clock works fine. 里的 fine 作副词，常见于口语。finer 和 finest 常用来比精细程度或品质，比如 a finer line（一条更细的线）。说病后好些了，通常用 better。",
+      "examples": [
+        {"before": "Three is ", "word": "fine", "after": " with me.", "zh": "三点我可以。"},
+        {"before": "I'm ", "word": "fine", "after": ", thanks.", "zh": "我挺好的，谢谢。"},
+        {"before": "The clock works just ", "word": "fine", "after": ".", "zh": "这钟走得好好的。"},
+        {"before": "Use a pencil to draw a ", "word": "fine", "after": " line.", "zh": "用铅笔画一条细线。"}
+      ],
+      "wrong": {"bad": "Three o'clock fine with me.", "good": "Three o'clock is fine with me."}
+    },
+    {
+      "id": "great",
+      "photo": "cheer",
+      "label": "忍不住大声夸",
+      "pos": "adj. 形容词",
+      "overview": {"ipa": "ɡreɪt", "meaning": "很棒的，极好的", "usage": "强烈赞赏时放在名词前，也可以单说 Great!"},
+      "rule": "队友进球了，喊 Great shot! 就能把兴奋传给他。想夸具体的表现，可以接上你看到的细节。",
+      "forms": ["great", "greater", "greatest"],
+      "note": "great 也能说程度大，如 great joy（极大的喜悦）。greater 和 greatest 能比较程度或成就。口语中夸得更热烈，常说 really great。",
+      "examples": [
+        {"before": "", "word": "Great", "after": " shot!", "zh": "好球！"},
+        {"before": "You did a ", "word": "great", "after": " job today!", "zh": "你今天表现得太棒了！"},
+        {"before": "We had a ", "word": "great", "after": " time at the game.", "zh": "我们看比赛看得很开心。"},
+        {"before": "The news brought us ", "word": "great", "after": " joy.", "zh": "这个消息让我们非常开心。"}
+      ],
+      "wrong": {"bad": "We had great time.", "good": "We had a great time."}
+    }
+  ],
+  "studio": [
+    {
+      "id": "swim",
+      "title": "游泳池",
+      "question": "米娅是游泳好手，她游得好。看看 swimmer 换成 swims 后，“好”放在哪里？",
+      "lines": [
+        {
+          "label": "夸这个人",
+          "parts": ["Mia", "is", "a", "good", "swimmer"],
+          "end": ".",
+          "zh": "米娅是个游泳好手。",
+          "tip": "先说 Mia is，把 good 放在表示人的名词 swimmer 前面。"
+        },
+        {
+          "label": "说动作",
+          "parts": ["Mia", "swims", "well"],
+          "end": ".",
+          "zh": "米娅游得好。",
+          "tip": "让 Mia 直接做动作。swims 是动词，well 说明她游得怎么样。"
+        },
+        {
+          "label": "为表现喝彩",
+          "parts": ["What", "a", "great", "race"],
+          "end": "!",
+          "zh": "这场比赛太精彩了！",
+          "tip": "想象她刚游完全程。用 What a 开头，great 夸的是整场比赛。"
+        }
+      ]
+    },
+    {
+      "id": "guitar",
+      "title": "吉他演奏",
+      "question": "听完利奥的演奏，你想介绍这位乐手，还是想夸他弹得好？",
+      "lines": [
+        {
+          "label": "夸这个人",
+          "parts": ["Leo", "is", "a", "good", "guitarist"],
+          "end": ".",
+          "zh": "利奥是个出色的吉他手。",
+          "tip": "用 is 介绍身份。guitarist 是吉他手，a good guitarist 要连在一起。"
+        },
+        {
+          "label": "说动作",
+          "parts": ["Leo", "plays", "the guitar", "well"],
+          "end": ".",
+          "zh": "利奥弹吉他弹得好。",
+          "tip": "先说 Leo plays the guitar，再补上表示弹得怎么样的 well。"
+        },
+        {
+          "label": "为表现喝彩",
+          "parts": ["What", "a", "great", "show"],
+          "end": "!",
+          "zh": "多精彩的一场演出啊！",
+          "tip": "用 What a 引出感叹，great 放在 show 前面。"
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "title": "画室",
+      "question": "看画架前的本。要表扬画画的人、他的画技，还是刚完成的作品？",
+      "lines": [
+        {
+          "label": "夸这个人",
+          "parts": ["Ben", "is", "a", "good", "painter"],
+          "end": ".",
+          "zh": "本是个出色的画家。",
+          "tip": "先说 Ben is，再用 a good painter 介绍这个人。"
+        },
+        {
+          "label": "说动作",
+          "parts": ["Ben", "paints", "well"],
+          "end": ".",
+          "zh": "本画得好。",
+          "tip": "paints 是本做的动作。表示画得好，把 well 放在 paints 后。"
+        },
+        {
+          "label": "为表现喝彩",
+          "parts": ["What", "a", "great", "painting"],
+          "end": "!",
+          "zh": "这幅画太棒了！",
+          "tip": "用 What a 开头，great 紧挨着作品 painting。"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {"id": "good", "en": "a good swimmer", "zh": "游泳好手"},
+    {"id": "good", "en": "be good at drawing", "zh": "擅长画画"},
+    {"id": "good", "en": "be good for your eyes", "zh": "对眼睛有益"},
+    {"id": "good", "en": "Good luck!", "zh": "祝你好运！"},
+    {"id": "good", "en": "a good idea", "zh": "一个好主意"},
+    {"id": "nice", "en": "Nice to meet you.", "zh": "很高兴认识你。"},
+    {"id": "nice", "en": "Nice to see you again.", "zh": "很高兴又见到你。"},
+    {"id": "nice", "en": "be nice to others", "zh": "友善待人"},
+    {"id": "nice", "en": "a nice day", "zh": "愉快的一天"},
+    {"id": "nice", "en": "nice and warm", "zh": "暖和又舒服"},
+    {"id": "well", "en": "play the guitar well", "zh": "吉他弹得好"},
+    {"id": "well", "en": "Well done!", "zh": "干得好！"},
+    {"id": "well", "en": "Get well soon!", "zh": "祝你早日康复！"},
+    {"id": "well", "en": "sleep well", "zh": "睡得好"},
+    {"id": "well", "en": "as well", "zh": "也，还"},
+    {"id": "fine", "en": "That's fine with me.", "zh": "我没问题。"},
+    {"id": "fine", "en": "I'm fine, thanks.", "zh": "我挺好的，谢谢。"},
+    {"id": "fine", "en": "work just fine", "zh": "运转得很正常"},
+    {"id": "fine", "en": "a fine line", "zh": "一条细线"},
+    {"id": "fine", "en": "fine sand", "zh": "细沙"},
+    {"id": "great", "en": "a great idea", "zh": "一个绝妙的主意"},
+    {"id": "great", "en": "Great job!", "zh": "干得漂亮！"},
+    {"id": "great", "en": "have a great time", "zh": "玩得很开心"},
+    {"id": "great", "en": "That sounds great!", "zh": "听起来太棒了！"},
+    {"id": "great", "en": "great joy", "zh": "极大的喜悦"}
+  ],
+  "pairs": [
+    {
+      "id": "skill",
+      "label": "特长与表现",
+      "title": "会画画，和今天画得好，关注点一样吗？",
+      "tip": "good at 后面说擅长的事，painting 在这里表示画画这项活动。painted well 报告一次表现，哪怕平时很少画，今天也可能画得好。",
+      "a": {
+        "id": "good",
+        "photo": "art",
+        "en": "be good at painting",
+        "zh": "擅长绘画",
+        "sentence": {"before": "Ben is ", "word": "good", "after": " at painting.", "zh": "本擅长绘画。"}
+      },
+      "b": {
+        "id": "well",
+        "photo": "art",
+        "en": "paint well",
+        "zh": "画得好",
+        "sentence": {"before": "Ben painted ", "word": "well", "after": " today.", "zh": "本今天画得很好。"}
+      }
+    },
+    {
+      "id": "kind",
+      "label": "本领与善意",
+      "title": "夸老师教得好，还是感谢老师照顾你？",
+      "tip": "a good teacher 可以概括老师的教学、本领和品格。用 nice of her to 加上具体的动作，能让人听出你在感谢她做的那件事。好老师也可以很亲切，这两种评价可以同时成立。",
+      "a": {
+        "id": "good",
+        "photo": "teacher",
+        "en": "a good teacher",
+        "zh": "一位好老师",
+        "sentence": {"before": "She's a ", "word": "good", "after": " teacher. She makes math easy.", "zh": "她是位好老师，能把数学讲得很简单。"}
+      },
+      "b": {
+        "id": "nice",
+        "photo": "teacher",
+        "en": "nice of her",
+        "zh": "她真体贴",
+        "sentence": {"before": "It was ", "word": "nice", "after": " of her to wait for me.", "zh": "她特意等我，真体贴。"}
+      }
+    },
+    {
+      "id": "health",
+      "label": "康复与报平安",
+      "title": "生病时的祝福，和没事时的回应，怎么说？",
+      "tip": "祝别人恢复健康，常说 Get well soon! 怎么回应关心，要看实际情况。I’m fine. 可以表示没事，I’m well. 也能表示身体好。两者都可以用来回答问候。",
+      "a": {
+        "id": "well",
+        "photo": "doctor",
+        "en": "get well",
+        "zh": "恢复健康",
+        "sentence": {"before": "Get ", "word": "well", "after": " soon!", "zh": "祝你早日康复！"}
+      },
+      "b": {
+        "id": "fine",
+        "photo": "friends",
+        "en": "I'm fine.",
+        "zh": "我没事。",
+        "sentence": {"before": "I'm ", "word": "fine", "after": " now. Thanks for asking.", "zh": "我现在没事了，谢谢关心。"}
+      }
+    },
+    {
+      "id": "plan",
+      "label": "可以与期待",
+      "title": "约好去野餐，哪一句只是在确认时间？",
+      "tip": "fine with me 回答时间是否合适。sounds great 往往还传达期待。语气也很重要，不能只听见 fine 就认定对方不开心。",
+      "a": {
+        "id": "fine",
+        "photo": "clock",
+        "en": "fine with me",
+        "zh": "我没问题",
+        "sentence": {"before": "Saturday is ", "word": "fine", "after": " with me.", "zh": "星期六我可以。"}
+      },
+      "b": {
+        "id": "great",
+        "photo": "picnic",
+        "en": "sounds great",
+        "zh": "听起来太棒了",
+        "sentence": {"before": "A picnic sounds ", "word": "great", "after": "!", "zh": "去野餐太棒了！"}
+      }
+    },
+    {
+      "id": "praise",
+      "label": "两种赞美",
+      "title": "看完演出，两句赞美有什么不同？",
+      "tip": "两句都能夸这场演出。nice 常给人温和的肯定，great 往往更热烈。表情、语调和具体细节也会影响听者的感受。",
+      "a": {
+        "id": "nice",
+        "photo": "stage",
+        "en": "a nice show",
+        "zh": "一场令人愉快的演出",
+        "sentence": {"before": "That was a ", "word": "nice", "after": " show.", "zh": "那场演出真不错。"}
+      },
+      "b": {
+        "id": "great",
+        "photo": "stage",
+        "en": "a great show",
+        "zh": "一场精彩的演出",
+        "sentence": {"before": "That was a ", "word": "great", "after": " show!", "zh": "那场演出太精彩了！"}
+      }
+    },
+    {
+      "id": "feeling",
+      "label": "感觉与身体",
+      "title": "同样跟在 feel 后面，想告诉对方什么？",
+      "tip": "feel 在这里连接人和状态。good 可以讲好心情，也能说身体感觉不错。well 在康复语境里更明确地指身体健康。不能看见动词就一律改成副词。",
+      "a": {
+        "id": "good",
+        "photo": "medal",
+        "en": "feel good about it",
+        "zh": "对此感觉不错",
+        "sentence": {"before": "I feel ", "word": "good", "after": " about my race.", "zh": "我对自己这场比赛挺满意。"}
+      },
+      "b": {
+        "id": "well",
+        "photo": "doctor",
+        "en": "feel well",
+        "zh": "身体感觉好",
+        "sentence": {"before": "I feel ", "word": "well", "after": " enough to go back to school.", "zh": "我觉得身体已经好到可以回学校了。"}
+      }
+    }
+  ],
+  "reading": [
+    {
+      "id": "4b-u3-d3",
+      "anchor": "dialogue-166354fe-6371-42eb-bd1f-0fb5c6f6dd20",
+      "speaker": "小鸡",
+      "source": {"before": "Oh, no. I'm not ", "word": "good", "after": " at swimming.", "zh": "哦不，我不擅长游泳。"},
+      "question": "换成小鸭的强项，怎么说？",
+      "extra": {"before": "The duck is ", "word": "good", "after": " at swimming.", "zh": "小鸭擅长游泳。"},
+      "tip": "去掉 not，把主语换成小鸭，am 也跟着换成 is。at 后仍用 swimming。"
+    },
+    {
+      "id": "4b-u3-d2",
+      "anchor": "dialogue-6e5576d9-f470-4b41-9270-f83c3bdc71f8",
+      "speaker": "Sam",
+      "source": {"before": "She's dancing ", "word": "well", "after": ".", "zh": "她跳得真好。"},
+      "question": "如果要夸她是个好舞者呢？",
+      "extra": {"before": "She's a ", "word": "good", "after": " dancer.", "zh": "她是个好舞者。"},
+      "tip": "dancing 说她正在做什么，dancer 才是跳舞的人。两句里的 She’s 都是 She is。"
+    },
+    {
+      "id": "4b-u2-d2",
+      "anchor": "dialogue-b4f25099-542c-487c-a8f5-b6558b4ff399",
+      "speaker": "Lingling",
+      "source": {
+        "before": "Dear Amy, get ",
+        "word": "well",
+        "after": " soon. Don't be sad. We can do it next time!",
+        "zh": "亲爱的 Amy，祝你早日康复。别难过，我们下次再一起看！"
+      },
+      "question": "把祝福换成一句关心的话呢？",
+      "extra": {"before": "Are you feeling ", "word": "well", "after": " today?", "zh": "你今天身体感觉好吗？"},
+      "tip": "Amy 生病了。这里 get 表示变得，well 说的是恢复到怎样的状态。"
+    },
+    {
+      "id": "4b-u6-d2",
+      "anchor": "dialogue-0d5795a5-7dcc-4a5d-adc5-0596ddb63dac",
+      "speaker": "Amy",
+      "source": {"before": "Oh, that dress is ", "word": "nice", "after": "!", "zh": "哦，那条裙子真好看！"},
+      "question": "把 nice 放到 dress 前面呢？",
+      "extra": {"before": "That's a ", "word": "nice", "after": " dress!", "zh": "那是一条漂亮的裙子！"},
+      "tip": "原句用 is 引出特点。改写后，nice 放在 dress 前面，别漏掉 a。"
+    }
+  ],
+  "extensions": [
+    {
+      "title": "看到 better，能猜出原来是 good 还是 well 吗？",
+      "text": "good 和 well 的比较级、最高级都是 better、best。找它在说谁。第一句的 better 说明 singer，原级是 good。第二句的 better 说明 sings，原级是 well。说“她唱得最好”，可以说 She sings best.",
+      "examples": [
+        {"en": "Mia is a better singer now.", "zh": "米娅现在是个更出色的歌手了。"},
+        {"en": "Mia sings better now.", "zh": "米娅现在唱得更好了。"}
+      ]
+    },
+    {
+      "title": "fine 和 finely，差一个词尾会怎样？",
+      "text": "fine 可以作形容词，描述颗粒很细。finely 是副词，这里表示切得很细。口语里的 It works fine. 也很自然，fine 本身就可以表示“运行正常”。",
+      "examples": [
+        {"en": "The beach has fine sand.", "zh": "海滩上的沙很细。"},
+        {"en": "Chop the onion finely.", "zh": "把洋葱切碎。"}
+      ]
+    }
+  ],
+  "links": [
+    {"route": "english-senses", "label": "味道好，为什么说 tastes good？", "anchor": "pair-aroma"},
+    {"route": "english-comparison", "label": "比一比，继续学比较级和最高级"},
+    {"route": "english-cut", "label": "到虚拟砧板试试 chop 和 dice", "anchor": "board"},
+    {
+      "route": "grammar",
+      "label": "查形容词的位置和用法",
+      "query": {"chapter": "adjectives"}
+    }
+  ],
+  "sources": [
+    {"label": "Cambridge Dictionary · good", "url": "https://dictionary.cambridge.org/us/dictionary/english/good"},
+    {"label": "Cambridge Dictionary · nice", "url": "https://dictionary.cambridge.org/us/dictionary/english/nice"},
+    {"label": "Cambridge Dictionary · well", "url": "https://dictionary.cambridge.org/us/dictionary/english/well"},
+    {"label": "Cambridge Dictionary · fine", "url": "https://dictionary.cambridge.org/us/dictionary/english/fine"},
+    {
+      "label": "Cambridge Dictionary · great",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/great"
+    },
+    {
+      "label": "Cambridge Dictionary · I’m good 的两种回应",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/i-m-good"
+    },
+    {
+      "label": "Cambridge Grammar · well 作副词和形容词",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/well"
+    },
+    {
+      "label": "Cambridge Grammar · 副词的比较级和最高级",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/comparison"
+    },
+    {
+      "label": "Cambridge Dictionary · finely",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/finely"
+    },
+    {
+      "label": "Cambridge Grammar · 句末的 as well",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/word-order-as-well"
+    }
+  ]
+}

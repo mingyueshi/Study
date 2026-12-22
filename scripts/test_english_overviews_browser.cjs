@@ -11,6 +11,7 @@ const topics = [
   ['looking', 'lk', 'find', ['look', 'see', 'watch', 'read', 'visit', 'stare']],
   ['negation', 'neg', 'cups', ["don't", "didn't", 'not', 'no']],
   ['speaking', 'sp', 'sports', ['say', 'tell', 'speak', 'talk']],
+  ['good', 'sp', 'studio', ['good', 'nice', 'well', 'fine', 'great']],
   ['cut', 'sp', 'board', ['cut', 'slice', 'chop', 'dice', 'peel']],
   ['melt', 'sp', 'lab', ['melt', 'freeze', 'dissolve', 'evaporate', 'condense']],
   ['rise', 'sp', 'field', ['rise', 'raise', 'fall', 'lower', 'drop']],

@@ -1,0 +1,23 @@
+<section class="sp-section" id="reading" aria-labelledby="reading-title">
+  <h2 id="reading-title">回到课文，找出“好”在说什么</h2>
+  <p class="sp-intro">先听四年级下册的课文原句，再展开看自编的另一种说法。</p>
+  <div class="gd-reading">
+    {% for item in reading %}
+    <article data-sp-unit>
+      <header>
+        <h3>《{{ item.title }}》</h3>
+        <a class="sp-more" href="{{ item.url }}">第 {{ item.unit }} 单元原文 →</a>
+      </header>
+      <p>{{ item.speaker }} · 课文原句</p>
+      <div class="sp-{{ item.source.family }}">{% include 'english_speaking/_sentence.html' with example=item.source %}</div>
+      <details class="sp-compare">
+        <summary>{{ item.question }}</summary>
+        <p>自编拓展</p>
+        <div class="sp-{{ item.extra.family }}">{% include 'english_speaking/_sentence.html' with example=item.extra %}</div>
+        <p class="sp-tip">{{ item.tip }}</p>
+      </details>
+      <p class="sp-audio-status" data-sp-audio role="status"></p>
+    </article>
+    {% endfor %}
+  </div>
+</section>

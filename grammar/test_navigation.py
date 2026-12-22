@@ -35,13 +35,13 @@ class GrammarNavigationTests(TestCase):
             'basics': ['english-prepositions', 'english-looking', 'english-speaking', 'english-bring', 'english-borrow',
                        'english-wear', 'english-senses', 'english-find', 'english-learn', 'english-make',
                        'english-win', 'english-grow', 'english-clean', 'english-directions', 'english-cook', 'english-catch',
-                       'english-buy', 'english-open', 'english-pour', 'english-rise', 'english-melt', 'english-cut'],
+                       'english-buy', 'english-open', 'english-pour', 'english-rise', 'english-melt', 'english-cut', 'english-good'],
             'nouns': ['english-shop', 'plurals'],
             'articles': ['english-shop', 'english-go'],
             'pronouns': ['pronouns'],
             'be-verb': ['english-sentence-lab', 'english-negation'],
             'tenses': ['english-timeline'],
-            'adjectives': ['english-comparison', 'english-senses'],
+            'adjectives': ['english-comparison', 'english-senses', 'english-good'],
             'sentences': ['english-sentence-lab', 'english-negation'],
         }
         for chapter_id, routes in expected.items():
