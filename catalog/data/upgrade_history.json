@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "01b86a55e3f34786184a5b37bc712d8e8965542b",
+      "date": "2026-12-22",
+      "title": "移除重复的 WordNet 词义树并修复朗读按钮错位"
+    },
+    {
       "revision": "d93b8475d8b37b8a34a0fcbb6e7ddc2396788d49",
       "date": "2026-12-21",
       "title": "新增英语切法与份量专题、虚拟砧板和实景分食练习"
