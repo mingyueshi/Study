@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "a85fc472a8046ecefa7b2877544d7cbb42a23376",
+      "date": "2026-12-22",
+      "title": "新增英语「好」的五词辨析专题、实景拼句和情境对话"
+    },
+    {
       "revision": "01b86a55e3f34786184a5b37bc712d8e8965542b",
       "date": "2026-12-22",
       "title": "移除重复的 WordNet 词义树并修复朗读按钮错位"
