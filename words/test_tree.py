@@ -4,56 +4,6 @@ from django.core.exceptions import ImproperlyConfigured
 from django.test import SimpleTestCase, TestCase
 
 from .families import SOURCE, load_spelling_root, validate as validate_families
-from .models import ScenarioWord
-from .tree import MAX_DEPTH, find_branch, find_path, iter_words, load_tree, validate
-
-REAL_SCENARIOS = True  # 树数据与场景词库共同演进；页面测试直接用真实树数据。
-
-
-class TreeDataTests(SimpleTestCase):
-    """数据契约：根枝干、引用完整、无环、深度上限、场景词覆盖。"""
-
-    def setUp(self):
-        self.tree = load_tree()
-
-    def test_schema_and_source(self):
-        self.assertEqual(self.tree["schema_version"], 1)
-        self.assertEqual(self.tree["source"]["name"], "Open English Wordnet 2025")
-
-    def test_roots_unique_and_labeled(self):
-        keys = [root["key"] for root in self.tree["roots"]]
-        self.assertGreaterEqual(len(keys), 5)
-        self.assertEqual(len(keys), len(set(keys)))
-        for root in self.tree["roots"]:
-            self.assertTrue(root["zh"] and root["emoji"])
-
-    def test_nodes_reference_children_validly(self):
-        def walk(node, seen, depth):
-            self.assertLessEqual(depth, MAX_DEPTH, node["id"])
-            self.assertNotIn(node["id"], seen, node["id"])
-            self.assertTrue(node["en"] and node["gloss"] or node["zh"])
-            for child in node["children"]:
-                walk(child, seen | {node["id"]}, depth + 1)
-
-        for root in self.tree["roots"]:
-            walk(root, set(), 0)
-
-    def test_every_leaf_word_is_scenario_word(self):
-        """树里每个叶词都必须存在于场景词库（防树数据与词库漂移）。"""
-        from pathlib import Path
-
-        payload = json.loads((Path(__file__).parent / "tree_data" / "tree.json").read_text(encoding="utf-8"))
-        words = []
-
-        def walk(node):
-            words.extend(node["words"])
-            for child in node["children"]:
-                walk(child)
-
-        for root in payload["roots"]:
-            walk(root)
-        self.assertTrue(all(word["en"].strip() for word in words))
-        self.assertGreaterEqual(len(words), 100)
 
 
 class SpellingFamiliesTests(SimpleTestCase):
@@ -106,95 +56,77 @@ class SpellingFamiliesTests(SimpleTestCase):
         self.assertEqual(empty.context['match_count'], 0)
 
 
-class TreePageTests(TestCase):
-    """页面：真实场景词库联动的深链与根切换。"""
+class TreePageTests(SimpleTestCase):
+    """两种词族不需要访问场景词库，旧词义链接仍有去处。"""
 
-    def test_page_renders_first_root_by_default(self):
-        response = self.client.get("/words/tree/")
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "词以类聚")
-        self.assertContains(response, "WordNet 词义树")
-        self.assertContains(response, "?root=spelling")
-        self.assertContains(response, "tree-branch")
+    def test_default_page_starts_with_spelling_without_a_session(self):
+        response = self.client.get('/words/tree/')
+        self.assertContains(response, '词以类聚')
+        self.assertContains(response, 'data-root-key="spelling"')
+        self.assertContains(response, '16 组 · 80 词')
+        self.assertContains(response, 'data-family-memory')
+        self.assertNotIn('sessionid', response.cookies)
+        self.assertEqual(self.client.post('/words/tree/').status_code, 405)
 
-    def test_legacy_word_link_keeps_wordnet_for_a_word_in_both_trees(self):
-        response = self.client.get("/words/tree/?word=cat")
-        self.assertContains(response, 'data-root-key="animal"')
+    def test_both_views_offer_only_spelling_and_morphology(self):
+        for root in ('spelling', 'morphology'):
+            with self.subTest(root=root):
+                page = self.client.get('/words/tree/', {'root': root})
+                self.assertContains(page, f'data-root-key="{root}"')
+                self.assertContains(page, '?root=spelling')
+                self.assertContains(page, '?root=morphology')
+                self.assertContains(page, 'aria-current="page"', count=1)
+                self.assertContains(page, 'href="/words/"')
+                for text in ('WordNet', '词义树', 'data-scene-url', 'data-scene=', '去场景页学会它'):
+                    self.assertNotContains(page, text)
+
+    def test_retired_categories_and_unknown_branches_open_spelling(self):
+        for query in ('root=animal', 'root=vehicle', 'branch=oewn-01505702-n', 'branch=unknown'):
+            with self.subTest(query=query):
+                page = self.client.get('/words/tree/?' + query)
+                self.assertContains(page, 'data-root-key="spelling"')
+                self.assertNotContains(page, 'oewn-')
+                self.assertEqual(page.context['active_branch'], '')
+
+    def test_old_word_links_lead_to_the_scene_card(self):
+        for params, target in [
+            ({'word': 'cat'}, '/words/?word=cat'),
+            ({'root': 'vehicle', 'word': 'plane', 'branch': 'oewn-03515727-n'}, '/words/?word=plane'),
+            ({'branch': 'oewn-01505702-n', 'word': 'kite'}, '/words/?word=kite'),
+        ]:
+            with self.subTest(params=params):
+                response = self.client.get('/words/tree/', params)
+                self.assertRedirects(response, target, fetch_redirect_response=False)
+
+    def test_spelling_branch_without_root_still_opens_its_own_card(self):
+        response = self.client.get('/words/tree/?branch=spelling-at&word=cat')
+        self.assertEqual(response.context['active_branch'], 'spelling-at')
+        self.assertEqual(response.context['selected_word']['en'], 'cat')
         self.assertContains(response, 'data-say="cat"')
-        self.assertContains(response, "去场景页学会它")
 
-    def test_root_switch(self):
-        response = self.client.get("/words/tree/?root=vehicle")
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "交通工具")
+    def test_morphology_prefers_entry_then_family_then_course_order(self):
+        for params, family in [
+            ({'branch': 'morph-root'}, 'phon'),
+            ({'branch': 'morph-root-tele'}, 'tele'),
+            ({'branch': 'morph-root-tele', 'entry': 'root-phon-telephone'}, 'phon'),
+        ]:
+            with self.subTest(params=params):
+                page = self.client.get('/words/tree/', {'word': 'telephone', **params})
+                self.assertEqual(page.context['active_branch'], f'morph-root-{family}')
+                self.assertEqual(page.context['selected_word']['morph_id'], f'root-{family}-telephone')
 
-    def test_search_links_open_each_wordnet_occurrence_in_its_own_branch(self):
-        response = self.client.get('/words/tree/', {'q': 'APPLE'})
-        links = [row['url'] for row in response.context['search_results'] if row['en'] == 'apple']
-        self.assertGreaterEqual(len(links), 2)
-        for link in links:
-            with self.subTest(link=link):
-                result = self.client.get(link)
-                self.assertEqual(result.context['selected_word']['en'], 'apple')
-                self.assertEqual(result.context['path_ids'][-1], result.wsgi_request.GET['branch'])
+    def test_default_search_uses_spelling_and_ignores_retired_scope(self):
+        page = self.client.get('/words/tree/?q=cat&within=oewn-01505702-n')
+        self.assertEqual(page.context['within'], '')
+        link = page.context['search_results'][0]['url']
+        self.assertIn('root=spelling', link)
+        self.assertEqual(self.client.get(link).context['selected_word']['en'], 'cat')
 
-    def test_deep_link_word_card_fully_populated(self):
-        from words.services import state_payload
 
-        state = state_payload({"guest_key": "tree-test"})
-        if not state["words"]:
-            self.skipTest("场景词库为空")
-        # 词义树只收录部分场景词，不能假定第一张词卡也在树上。
-        tree_words = {w["en"] for w in iter_words(load_tree()["roots"])}
-        candidate = next((w for w in state["words"] if w["ipa"] and w["zh"] and w["en"] in tree_words), None)
-        self.assertIsNotNone(candidate, "词义树应有可从场景词库读取的词卡")
-        response = self.client.get("/words/tree/", {"word": candidate["en"]})
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.context["selected_word"]["en"], candidate["en"])
-        self.assertContains(response, "去场景页学会它")
-        self.assertContains(response, f"word={candidate['en']}")
-
-    def test_unknown_word_falls_back_to_first_root(self):
-        response = self.client.get("/words/tree/?word=zzz-not-a-word")
-        self.assertEqual(response.status_code, 200)
-
-    def test_page_is_read_only(self):
-        before = ScenarioWord.objects.count()
-        self.client.get("/words/tree/")
-        self.assertEqual(ScenarioWord.objects.count(), before)
-
-    def test_word_chips_carry_tree_data_attributes(self):
-        """词 chip 携带 data-en 等属性，前端词墙/词卡据此免刷新渲染。"""
-        response = self.client.get("/words/tree/?root=animal")
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'data-en="dog"')
-        self.assertContains(response, 'data-branch-id=')
-
-    def test_branch_deep_link_opens_path(self):
-        tree = load_tree()
-        child = tree["roots"][0]["children"][0]
-        response = self.client.get(f"/words/tree/?branch={child['id']}")
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, f'id="{child["id"]}"')
-        self.assertContains(response, "<details open")
-
-    def test_unknown_branch_falls_back_to_first_root(self):
-        response = self.client.get("/words/tree/?branch=zzz-not-a-node")
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "tree-branch")
-
-    def test_find_path_returns_branch(self):
-        tree = load_tree()
-        word = tree["roots"][0]["children"][0]["children"][0]["words"][0]["en"] \
-            if tree["roots"][0]["children"] else tree["roots"][0]["words"][0]["en"]
-        root, path = find_path(tree["roots"], word)
-        self.assertIsNotNone(root)
-        self.assertTrue(path)
-
-    def test_find_branch_returns_path_including_target(self):
-        tree = load_tree()
-        child = tree["roots"][0]["children"][0]
-        root, path = find_branch(tree["roots"], child["id"])
-        self.assertIsNotNone(root)
-        self.assertEqual(path[-1], child["id"])
-        self.assertEqual(path[0], tree["roots"][0]["id"])
+class TreeEntryTests(TestCase):
+    def test_english_home_links_to_both_word_families(self):
+        page = self.client.get('/', {'area': 'english'})
+        self.assertContains(page, 'href="/words/tree/"')
+        self.assertContains(page, '拼写家族')
+        self.assertContains(page, '词根词缀')
+        self.assertNotContains(page, 'WordNet 词义树')

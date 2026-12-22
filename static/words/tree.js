@@ -1,6 +1,6 @@
 /* 词以类聚：枝干一点直达词墙，点词出卡，全程不刷新页面。
    服务端把整棵树（含每个词的中文/音标 data-*）渲染进 DOM，这里只做面板渲染与状态同步；
-   无 JS 时树仍可用原生 details 折叠浏览，?word= / ?branch= 深链由服务端展开路径。 */
+   无 JS 时树仍可用原生 details 折叠浏览，服务端会按链接展开对应的家族和例词。 */
 'use strict';
 
 (() => {
@@ -13,7 +13,6 @@
   const rootKey = shell.dataset.rootKey || '';
   const rootZh = shell.dataset.rootZh || '';
   const rootEmoji = shell.dataset.rootEmoji || '';
-  const sceneUrl = shell.dataset.sceneUrl;
   const dictUrl = shell.dataset.dictUrl || '/dictionary/';
   const outline = board.querySelector('[data-tree-outline]') || board;
   const params = new URLSearchParams(location.search);
@@ -45,7 +44,7 @@
     const id = details.closest('.tree-branch')?.id;
     if (!id) return;
     if (id in saved && !details.hasAttribute('data-path-open')) details.open = saved[id];
-    else if (rootKey !== 'spelling' && !['branch', 'word', 'entry'].some(key => params.get(key))
+    else if (rootKey === 'morphology' && !['branch', 'word', 'entry'].some(key => params.get(key))
       && details.closest('.tree-branch').parentElement.parentElement === outline) details.open = true;
     details.addEventListener('toggle', () => { saved[id] = details.open; save(); });
   });
@@ -56,8 +55,6 @@
     zh: chip.dataset.zh || '',
     ipa: chip.dataset.ipa || '',
     emoji: chip.dataset.emoji || '',
-    scene: chip.dataset.scene || '',
-    status: chip.dataset.status || '',
     ending: chip.dataset.ending || '',
     morphId: chip.dataset.morphId || '',
     nodeId: chip.dataset.nodeId || '',
@@ -86,8 +83,6 @@
   // 一个 details 的直属词（:scope > 避开嵌套枝干）
   const ownChips = (details) =>
     Array.from(details.querySelectorAll(':scope > .tree-node-words .tree-word'));
-  const rootOwnChips = () =>
-    Array.from(outline.querySelectorAll(':scope > .tree-root-words .tree-word'));
 
   // 枝干子树全部词：直属 + 子枝递归
   const subtreeChips = (details) => {
@@ -98,7 +93,7 @@
     return rows;
   };
 
-  // 词 chip 所在枝干（li.tree-branch）；根直属词返回 null
+  // 词 chip 所在枝干（li.tree-branch）
   const containingBranch = (chip) => chip.closest('.tree-branch');
 
   const markOn = (word) => {
@@ -173,9 +168,9 @@
 
   const groupsOf = (branchLi) => {
     const groups = [];
-    const own = branchLi ? ownChips(branchLi.querySelector('details')) : rootOwnChips();
+    const own = branchLi ? ownChips(branchLi.querySelector('details')) : [];
     const active = branchLi?.querySelector('summary')?.dataset;
-    if (own.length) groups.push({ title: active?.branchIpa || active?.branchMeaning ? active.branchZh : '本级', ipa: active?.branchIpa, meaning: active?.branchMeaning, chips: own });
+    if (own.length) groups.push({ title: active.branchZh, ipa: active.branchIpa, meaning: active.branchMeaning, chips: own });
     const lis = branchLi
       ? branchLi.querySelectorAll(':scope > details > ul.tree-nodes > li.tree-branch')
       : outline.querySelectorAll(':scope > .tree-nodes > li.tree-branch');
@@ -315,16 +310,7 @@
     if (data.zh) card.append(el('p', 'tree-word-zh', data.zh));
     const morphWord = morphEntries.get(data.morphId);
     if (morphWord) card.append(renderMorphology(morphWord));
-    if (data.scene) card.append(el('p', 'tree-word-scene', `场景：${data.scene}`));
-    if (data.status && data.status !== '来源一致') {
-      card.append(el('p', 'tree-word-status', data.status));
-    }
     const actions = el('div', 'tree-word-actions');
-    if (sceneUrl) {
-      const scene = el('a', 'button small', '去场景页学会它 →');
-      scene.href = `${sceneUrl}?word=${encodeURIComponent(data.en)}`;
-      actions.append(scene);
-    }
     const dict = el('a', 'button small ghost', '查词典 →');
     dict.href = `${dictUrl}?q=${encodeURIComponent(data.en)}`;
     const locate = el('button', 'button small ghost', '定位到树上 ↑');

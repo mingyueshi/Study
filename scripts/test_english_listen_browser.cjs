@@ -52,8 +52,18 @@ async function contrasts(page) {
   await checkLayout(page, '.ph-guess, .ph-contrast-card');
 }
 
+async function checkListenButton(page, selector) {
+  const button = page.locator(selector);
+  assert.ok(await button.evaluate(el =>
+    el.clientHeight > 0 && el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1
+  ), selector + ' 的文字应完整显示在按钮内');
+  await button.click();
+  assert.equal(await page.evaluate(() => window.spoken.at(-1).text), await button.getAttribute('data-say'));
+}
+
 async function spelling(page) {
   await page.goto('/words/tree/?branch=spelling-ight');
+  await checkListenButton(page, '.family-memory-listen');
   await page.locator('.family-memory-flip').first().click();
   await page.click('[data-family-view=spell]');
   assert.equal(await page.isVisible('#tree-panel'), false);
@@ -98,6 +108,8 @@ async function spelling(page) {
   assert.equal(await page.isVisible('[data-tree-outline]'), true);
   await page.goto('/words/tree/?root=spelling&word=cat');
   assert.equal(await page.isVisible('#tree-panel .tree-word-card'), true);
+  await page.goto('/words/tree/?root=morphology&entry=prefix-un-unhappy');
+  await checkListenButton(page, '.morph-example .say-chip');
 }
 
 async function relay(page) {

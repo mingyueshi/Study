@@ -234,9 +234,6 @@ chinesebook-data: ## 从语文教材源生成数据与图片资产（需 node）
 study-topics-data: ## 从 content_sources/ 生成数学、历史、地理、天文、文学和科学专题
 	$(PYTHON) scripts/build_study_topics.py
 
-word-tree: ## 重新生成词以类聚的 WordNet 上下位树（words/tree_data/tree.json）
-	$(PYTHON) scripts/build_word_tree.py
-
 polyphone-data: ## 从 CC-CEDICT 重新生成多音字数据（hanzi/polyphone_data/polyphones.json）
 	$(PYTHON) scripts/build_polyphones.py
 
@@ -249,7 +246,7 @@ ancient-text: ## 重新生成古文经典资料包 01e（--source 传本地克�
 unihan18-package: ## 重新生成 Unihan 18.0.0 全量属性资料包 01f（辅助文件缓存目录见 scripts/build_unihan18_package.py）
 	$(PYTHON) scripts/build_unihan18_package.py
 
-.PHONY: help install run test test-frontend test-content-sources check makemigrations migrate seed superuser shell repair-data content-data writing-data questionbank-data grammar-data phrases-data mathbook-data chinesebook-data study-topics-data phoneme-audio word-tree ancient-text unihan18-package
+.PHONY: help install run test test-frontend test-content-sources check makemigrations migrate seed superuser shell repair-data content-data writing-data questionbank-data grammar-data phrases-data mathbook-data chinesebook-data study-topics-data phoneme-audio ancient-text unihan18-package
 .PHONY: env deploy update build start stop restart down status logs check-deploy manage admin app-shell container-shell backup backups backup-export backup-import restore test-deploy test-docker polyphone-data
 
 .PHONY: db-shell db-logs db-update
