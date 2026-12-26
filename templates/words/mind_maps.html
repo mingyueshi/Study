@@ -2,10 +2,10 @@
 {% block title %}{{ current.en }} · 英语单词思维导图 · 乐学堂{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'study_topics/reading.css' %}?v=37b1aaceb767">
-<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=ce647345c708">
+<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=9916dfe07ad9">
 <script src="{% static 'speech.js' %}" defer></script>
 <script src="{% static 'tts.js' %}" defer></script>
-<script src="{% static 'words/mind_maps.js' %}?v=702388bb9867" defer></script>
+<script src="{% static 'words/mind_maps.js' %}?v=97ebd3764481" defer></script>
 {{ maps|json_script:'mind-maps-data' }}
 <div class="mm" data-map="{{ current.id }}" data-selected="{{ selected.id|default:'' }}" data-mode="look">
   <svg class="mm-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -73,6 +73,15 @@
         {% elif current.id == 'water' %}
         <a href="{% url 'english-melt' %}">冰化成水怎么说？</a>
         <a href="{% url 'english-pour' %}">倒水和水流动有什么区别？</a>
+        {% elif current.id == 'light' %}
+        <a href="{% url 'english-open' %}">开灯和开门都用 open 吗？</a>
+        <a href="?map=sun&amp;node=sunlight">拆一拆 sunlight</a>
+        {% elif current.id == 'tree' %}
+        <a href="{% url 'english-grow' %}">种树和树长大怎么说？</a>
+        <a href="{% url 'english-rise' %}">叶子落下用哪个动词？</a>
+        {% elif current.id == 'breakfast' %}
+        <a href="{% url 'english-cut' %}">面包切片怎么说？</a>
+        <a href="{% url 'english-shop' %}">去英语小商店点单</a>
         {% endif %}
         <a href="{% url 'scenario-words' %}">场景单词</a>
       </nav>
@@ -81,7 +90,10 @@
       <section class="mm-sheet" aria-label="{{ current.en }} 思维导图">
         <div class="mm-prompt">
           <h2 id="mm-question">{{ current.question }}</h2>
-          <div class="mm-progress" hidden><span role="status" id="mm-count"></span><button type="button" data-restart>重新开始</button></div>
+          <div class="mm-progress" hidden>
+            {% if current.photo_prompt %}<label class="mm-photo-toggle" hidden><input type="checkbox" autocomplete="off">只看照片</label>{% endif %}
+            <span role="status" id="mm-count"></span><button type="button" data-restart>重新开始</button>
+          </div>
         </div>
         <p role="status" class="mm-speech" hidden></p>
         <div class="mm-exercise" hidden>
@@ -128,7 +140,9 @@
       <details class="mm-credits">
         <summary>照片来源与许可</summary>
         <ol>{% for node in current.nodes %}
-          <li>{{ node.zh }} · <a href="{{ node.photo.url }}" target="_blank" rel="noopener noreferrer">{{ node.photo.author }}</a> · <a href="{{ node.photo.license_url }}" target="_blank" rel="noopener noreferrer">{{ node.photo.license }}</a></li>
+          <li>{{ node.zh }} · <a href="{{ node.photo.url }}" target="_blank" rel="noopener noreferrer">{{ node.photo.author }}</a>
+            {% if node.photo.author_url %} · <a href="{{ node.photo.author_url }}" target="_blank" rel="noopener noreferrer">{{ node.photo.author_url }}</a>{% endif %}
+            · <a href="{{ node.photo.license_url }}" target="_blank" rel="noopener noreferrer">{{ node.photo.license }}</a></li>
         {% endfor %}</ol>
       </details>
       <section class="mm-print" aria-label="打印学习单">
@@ -138,7 +152,7 @@
           <div class="mm-paper-hub"><b lang="en">{{ current.en }}</b>/{{ current.ipa }}/<br>{{ current.zh }}</div>
           {% for node in current.nodes %}<article data-key="{{ node.id }}"><img src="{{ node.photo.src }}" alt="{{ node.photo.alt }}">
           <div><b>{{ node.group }} · {{ node.zh }}</b><strong lang="en">{{ node.en }}</strong><p>{{ node.sentence }}</p>
-          <small>{{ node.photo.author }} · {{ node.photo.license }}</small></div>
+          <small>{{ node.photo.author }}{% if node.photo.author_url %} · <a href="{{ node.photo.author_url }}">{{ node.photo.author_url }}</a>{% endif %} · {{ node.photo.license }}</small></div>
         </article>{% endfor %}</div>
       </section>
     </div>

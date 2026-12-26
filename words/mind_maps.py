@@ -11,8 +11,12 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
 
 SOURCE = settings.BASE_DIR / 'content_sources' / 'english-mind-maps.json'
-MAP_SIZES = {'take': 6, 'school': 8, 'happy': 8, 'play': 6, 'sun': 6, 'water': 8}
-QUIZ_MAPS = {'play', 'sun', 'water'}
+MAP_SIZES = {
+    'take': 6, 'school': 8, 'happy': 8, 'play': 6, 'sun': 6, 'water': 8,
+    'light': 6, 'tree': 8, 'breakfast': 6,
+}
+PHOTO_MAPS = {'light', 'tree', 'breakfast'}
+QUIZ_MAPS = {'play', 'sun', 'water'} | PHOTO_MAPS
 SCHOOL_WORDS = ('teacher', 'student', 'read', 'write', 'book', 'notebook', 'classroom', 'library')
 MAP_FIELDS = ('id', 'en', 'zh', 'ipa', 'question', 'label', 'guide')
 NODE_FIELDS = ('id', 'en', 'zh', 'ipa', 'group', 'hint', 'note', 'sentence', 'translation', 'photo')
@@ -54,12 +58,17 @@ def resolve_photo(ref, manifests):
     require(re.fullmatch(r'[a-zA-Z0-9_-]+\.(?:jpe?g|webp|png)', filename), f'照片文件名 {ref}')
     src = f'english_{topic.replace("-", "_")}/photos/{filename}'
     require((SOURCE.parents[1] / 'static' / src).is_file(), f'缺少本地照片 {src}')
+    fields = PHOTO_FIELDS
+    if 'author_url' in item:
+        check_fields(item, ('author_url',), f'照片 {ref}')
+        fields += ('author_url',)
     try:
-        for field in ('url', 'license_url'):
-            https_url(item[field])
+        for field in fields:
+            if field == 'url' or field.endswith('_url'):
+                https_url(item[field])
     except ValidationError as exc:
-        raise ImproperlyConfigured(f'思维导图照片 {ref} 需要 HTTPS 出处和许可链接') from exc
-    return {'src': static(src), **{field: item[field] for field in PHOTO_FIELDS}}
+        raise ImproperlyConfigured(f'思维导图照片 {ref} 的出处、署名和许可链接需要 HTTPS') from exc
+    return {'src': static(src), **{field: item[field] for field in fields}}
 
 
 def sentence_quiz(row, location):
@@ -86,6 +95,10 @@ def validate(data):
     for chart, (key, size) in zip(data, MAP_SIZES.items()):
         check_fields(chart, MAP_FIELDS, key)
         require(chart['id'] == key and chart['en'].casefold() == key, f'中心词 {key}')
+        if key in PHOTO_MAPS:
+            check_fields(chart, ('photo_prompt',), key)
+            require(re.search('[一-龥]', chart['photo_prompt']) and not re.search('[A-Za-z]', chart['photo_prompt']),
+                    f'{key} 看图回忆指引需要中文，不能透露英文答案')
         rows = chart.get('nodes')
         require(isinstance(rows, list) and len(rows) == size, f'{key} 需要 {size} 个分支')
         if key == 'school':

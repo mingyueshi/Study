@@ -730,5 +730,421 @@
         }
       }
     ]
+  },
+  {
+    "id": "light",
+    "en": "light",
+    "zh": "光、点亮、轻",
+    "ipa": "laɪt",
+    "question": "灯、羽毛和浅蓝色的车，为什么都能用 light 来说？",
+    "label": "一词多义",
+    "guide": "横着读，每行换一种用法。先找光和灯，再找点亮的动作，最后比较颜色与轻重。",
+    "photo_prompt": "看着照片说出带中心词的短语。想想它在说光、动作，还是颜色和重量。",
+    "nodes": [
+      {
+        "id": "daylight",
+        "en": "natural light",
+        "zh": "自然光",
+        "ipa": "ˈnætʃərəl laɪt",
+        "group": "光和灯",
+        "hint": "白天不开灯，窗外照进来的光也能让屋里亮起来。",
+        "note": "这里的 light 指光线，通常不加 a。natural light 是自然光，像从窗外照进来的阳光。",
+        "sentence": "The room is full of natural light.",
+        "translation": "房间里充满了自然光。",
+        "photo": "mindmaps/daylight",
+        "quiz": {
+          "answer": "natural",
+          "others": [
+            "traffic",
+            "red"
+          ]
+        }
+      },
+      {
+        "id": "candle",
+        "en": "light a candle",
+        "zh": "点燃一支蜡烛",
+        "ipa": "laɪt ə ˈkændəl",
+        "group": "点亮",
+        "hint": "生日蛋糕上有小火苗。说说大人刚才把什么点着了。",
+        "note": "这里的 light 是动词。点燃一支蜡烛说 light a candle，点燃蛋糕上那些蜡烛就用 light the candles。",
+        "sentence": "Dad will light a candle on the cake.",
+        "translation": "爸爸要在蛋糕上点燃一支蜡烛。",
+        "photo": "bring/cake",
+        "quiz": {
+          "answer": "candle",
+          "others": [
+            "lamp",
+            "match"
+          ]
+        }
+      },
+      {
+        "id": "light-blue",
+        "en": "light blue",
+        "zh": "浅蓝色",
+        "ipa": "ˌlaɪt ˈbluː",
+        "group": "颜色",
+        "hint": "看前面那辆车的颜色，想象在蓝色里调进一点白色。",
+        "note": "light 放在颜色前面表示颜色浅。浅蓝色是 light blue，深蓝色是 dark blue。",
+        "sentence": "The van is light blue.",
+        "translation": "这辆面包车是浅蓝色的。",
+        "photo": "mindmaps/light-blue",
+        "quiz": {
+          "answer": "blue",
+          "others": [
+            "green",
+            "pink"
+          ]
+        }
+      },
+      {
+        "id": "traffic-light",
+        "en": "traffic light",
+        "zh": "交通信号灯",
+        "ipa": "ˈtræfɪk laɪt",
+        "group": "光和灯",
+        "hint": "路口有红、黄、绿三种灯，抬头看，哪一盏亮着？",
+        "note": "light 也可以指一盏灯。一个交通信号灯可以说 a traffic light，路口的一组信号灯可以说 traffic lights。",
+        "sentence": "The traffic light is red.",
+        "translation": "交通信号灯现在是红灯。",
+        "photo": "mindmaps/traffic-light",
+        "quiz": {
+          "answer": "traffic",
+          "others": [
+            "natural",
+            "moon"
+          ]
+        }
+      },
+      {
+        "id": "light-up",
+        "en": "light up",
+        "zh": "照亮",
+        "ipa": "laɪt ʌp",
+        "group": "点亮",
+        "hint": "天黑了，沿着弯道看，路灯把原本暗的路面变亮了。",
+        "note": "路灯本身会发光。说它们照亮了什么，可以把那样东西放在 light up 后面，比如 light up the road。",
+        "sentence": "The streetlights light up the road.",
+        "translation": "路灯照亮了道路。",
+        "photo": "mindmaps/light-up",
+        "quiz": {
+          "answer": "up",
+          "others": [
+            "off",
+            "down"
+          ]
+        }
+      },
+      {
+        "id": "feather",
+        "en": "as light as a feather",
+        "zh": "像羽毛一样轻",
+        "ipa": "əz laɪt əz ə ˈfeðɚ",
+        "group": "重量",
+        "hint": "想象把它放在手心，几乎感觉不到重量。用它来形容很轻的东西。",
+        "note": "这里的 light 和 heavy 意思相反。两个 as 中间放 light，后面用一根羽毛作比较。",
+        "sentence": "My scarf is as light as a feather.",
+        "translation": "我的围巾像羽毛一样轻。",
+        "photo": "mindmaps/feather",
+        "quiz": {
+          "answer": "feather",
+          "others": [
+            "rock",
+            "brick"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "tree",
+    "en": "tree",
+    "zh": "树",
+    "ipa": "triː",
+    "question": "一棵树上，哪里吸水，哪里开花，种子又藏在哪里？",
+    "label": "从根到果",
+    "guide": "先找树根和树枝伸向哪里，再摸一摸树干外的树皮。沿枝头找叶、花、果，最后找种子。",
+    "photo_prompt": "从树的局部照片认出名称，试着说出它长在什么地方。",
+    "nodes": [
+      {
+        "id": "root",
+        "en": "root",
+        "zh": "树根",
+        "ipa": "ruːt",
+        "group": "伸进土里",
+        "hint": "它通常藏在土里，帮树吸收水分，还能把树固定在土里。",
+        "note": "一条根是 a root。树通常有许多根，合起来说 roots。照片里有些根露出了地面。",
+        "sentence": "A thick root sticks out of the ground.",
+        "translation": "一条粗树根露出了地面。",
+        "photo": "mindmaps/root",
+        "quiz": {
+          "answer": "root",
+          "others": [
+            "leaf",
+            "blossom"
+          ]
+        }
+      },
+      {
+        "id": "trunk",
+        "en": "trunk",
+        "zh": "树干",
+        "ipa": "trʌŋk",
+        "group": "支撑",
+        "hint": "找树身中间粗粗的那一段，许多枝条从它上面分出去。",
+        "note": "从树根往上看，树的主干是 trunk。要说某棵树的树干，可以用 the trunk of the tree。",
+        "sentence": "This tree has a thick trunk.",
+        "translation": "这棵树有粗壮的树干。",
+        "photo": "mindmaps/trunk",
+        "quiz": {
+          "answer": "trunk",
+          "others": [
+            "leaf",
+            "seed"
+          ]
+        }
+      },
+      {
+        "id": "leaf",
+        "en": "leaf",
+        "zh": "树叶",
+        "ipa": "liːf",
+        "group": "长在枝头",
+        "hint": "秋天它可能变成红色，一片片从树上飘落。",
+        "note": "一片树叶是 one leaf，两片要说 two leaves。把末尾的 f 换成 ves，读音也从 /f/ 变成 /vz/。",
+        "sentence": "A red leaf falls from the tree.",
+        "translation": "一片红叶从树上落下。",
+        "photo": "rise/leaf",
+        "quiz": {
+          "answer": "leaf",
+          "others": [
+            "branch",
+            "seed"
+          ]
+        }
+      },
+      {
+        "id": "fruit",
+        "en": "fruit",
+        "zh": "果实",
+        "ipa": "fruːt",
+        "group": "挂在枝头",
+        "hint": "它长在枝头，咬开苹果，里面还藏着小籽。",
+        "note": "fruit 可以指植物结出的果实。说“树结果”可以用 bear fruit，像这棵挂着苹果的树。",
+        "sentence": "Apple trees bear fruit.",
+        "translation": "苹果树会结果。",
+        "photo": "grow/apples",
+        "quiz": {
+          "answer": "fruit",
+          "others": [
+            "bark",
+            "roots"
+          ]
+        }
+      },
+      {
+        "id": "branch",
+        "en": "branch",
+        "zh": "树枝",
+        "ipa": "bræntʃ",
+        "group": "往外伸",
+        "hint": "它从树干旁边伸出去，叶子和花可以长在上面。",
+        "note": "树干是 trunk，从树干伸出去的枝条是 branch。一根说 a branch，多根说 branches。",
+        "sentence": "A branch reaches out from the trunk.",
+        "translation": "一根树枝从树干上伸出来。",
+        "photo": "mindmaps/branch",
+        "quiz": {
+          "answer": "branch",
+          "others": [
+            "seed",
+            "root"
+          ]
+        }
+      },
+      {
+        "id": "bark",
+        "en": "bark",
+        "zh": "树皮",
+        "ipa": "bɑrk",
+        "group": "包在外面",
+        "hint": "想象用手沿着树干表面摸一摸，能摸到一道道凹凸的纹路。",
+        "note": "树干外面的保护层叫 bark。说“一小块树皮”可以用 a piece of bark。",
+        "sentence": "The bark feels rough.",
+        "translation": "树皮摸起来很粗糙。",
+        "photo": "mindmaps/bark",
+        "quiz": {
+          "answer": "bark",
+          "others": [
+            "blossom",
+            "fruit"
+          ]
+        }
+      },
+      {
+        "id": "blossom",
+        "en": "blossom",
+        "zh": "果树的花",
+        "ipa": "ˈblɑːsəm",
+        "group": "开花",
+        "hint": "看看绿叶间白色的花瓣。苹果长出来之前，枝头先开出了什么？",
+        "note": "flower 泛指花。说果树上开的花，常用 blossom。苹果花可以说 apple blossom。",
+        "sentence": "I see a white apple blossom.",
+        "translation": "我看见一朵白色的苹果花。",
+        "photo": "mindmaps/blossom",
+        "quiz": {
+          "answer": "blossom",
+          "others": [
+            "seed",
+            "leaf"
+          ]
+        }
+      },
+      {
+        "id": "seed",
+        "en": "seed",
+        "zh": "种子",
+        "ipa": "siːd",
+        "group": "藏在果里",
+        "hint": "切开苹果，果核里小小的棕色颗粒有机会长成新树。",
+        "note": "苹果籽是 apple seed。说一粒用 an apple seed，几粒就用 apple seeds。",
+        "sentence": "Each apple seed is small and brown.",
+        "translation": "每粒苹果籽都小小的，呈棕色。",
+        "photo": "mindmaps/seed",
+        "quiz": {
+          "answer": "seed",
+          "others": [
+            "branch",
+            "root"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "breakfast",
+    "en": "breakfast",
+    "zh": "早餐",
+    "ipa": "ˈbrekfəst",
+    "question": "牛奶和茶都说“一杯”，英语也一样吗？",
+    "label": "食物计量",
+    "guide": "先说容器或形状，再用 of 接上食物。试着把一片面包换成两片，哪个词要变？",
+    "photo_prompt": "看实物，先说容器或形状，再连着食物一起说出完整短语。",
+    "nodes": [
+      {
+        "id": "bread",
+        "en": "a slice of bread",
+        "zh": "一片面包",
+        "ipa": "ə slaɪs əv bred",
+        "group": "切成片",
+        "hint": "面包切得薄薄的，拿起其中一片。数的是切出来的薄片。",
+        "note": "一片面包说 a slice of bread。两片变成 two slices of bread，变成复数的是 slice。",
+        "sentence": "I put jam on a slice of bread.",
+        "translation": "我在一片面包上抹果酱。",
+        "photo": "cut/bread",
+        "quiz": {
+          "answer": "slice",
+          "others": [
+            "bowl",
+            "jar"
+          ]
+        }
+      },
+      {
+        "id": "milk",
+        "en": "a glass of milk",
+        "zh": "一杯牛奶",
+        "ipa": "ə ɡlæs əv mɪlk",
+        "group": "玻璃杯",
+        "hint": "白色的饮料装在透明的直口杯里，杯子没有把手。",
+        "note": "看看杯壁，玻璃杯可以说 glass。两杯牛奶是 two glasses of milk，注意 glasses 的读音。",
+        "sentence": "I drink a glass of milk with breakfast.",
+        "translation": "我吃早餐时喝一杯牛奶。",
+        "photo": "pour/milk",
+        "quiz": {
+          "answer": "glass",
+          "others": [
+            "jar",
+            "slice"
+          ]
+        }
+      },
+      {
+        "id": "cereal",
+        "en": "a bowl of cereal",
+        "zh": "一碗早餐麦片",
+        "ipa": "ə boʊl əv ˈsɪriəl",
+        "group": "用勺吃",
+        "hint": "找找勺子。这件餐具口大底小，里面装着金黄的玉米片。",
+        "note": "cereal 可以指早餐麦片。碗里装着麦片，就说 a bowl of cereal。换成汤，试试 a bowl of soup。",
+        "sentence": "I have a bowl of cereal for breakfast.",
+        "translation": "我早餐吃一碗麦片。",
+        "photo": "mindmaps/cereal",
+        "quiz": {
+          "answer": "bowl",
+          "others": [
+            "slice",
+            "bottle"
+          ]
+        }
+      },
+      {
+        "id": "jam",
+        "en": "a jar of jam",
+        "zh": "一罐果酱",
+        "ipa": "ə dʒɑr əv dʒæm",
+        "group": "广口罐",
+        "hint": "这种罐子开口宽，可以伸进勺子舀果酱。想想容器和果酱开头相同的音。",
+        "note": "jar 是罐子，jam 是果酱。两个词都从 /dʒ/ 开始，读到最后听听哪个词是闭着嘴唇收尾的。",
+        "sentence": "There is a jar of jam on the table.",
+        "translation": "桌上有一罐果酱。",
+        "photo": "mindmaps/jam",
+        "quiz": {
+          "answer": "jar",
+          "others": [
+            "slice",
+            "glass"
+          ]
+        }
+      },
+      {
+        "id": "tea",
+        "en": "a cup of tea",
+        "zh": "一杯茶",
+        "ipa": "ə kʌp əv tiː",
+        "group": "带把杯",
+        "hint": "杯子旁边有一个小把手。看看你会用手指捏住哪里。",
+        "note": "喝热茶用的带把小杯常叫 cup。说“一杯茶”可以用 a cup of tea。换成咖啡就是 a cup of coffee。",
+        "sentence": "Would you like a cup of tea?",
+        "translation": "你想喝杯茶吗？",
+        "photo": "mindmaps/tea",
+        "quiz": {
+          "answer": "cup",
+          "others": [
+            "slice",
+            "jar"
+          ]
+        }
+      },
+      {
+        "id": "juice",
+        "en": "a bottle of juice",
+        "zh": "一瓶果汁",
+        "ipa": "ə ˈbɑːtəl əv dʒuːs",
+        "group": "用瓶装",
+        "hint": "看手里拿的容器，开口比下面的瓶身窄。果汁还没有倒进杯子。",
+        "note": "bottle 是瓶子。果汁装在瓶子里，可以说 a bottle of juice。倒进玻璃杯里，就可以说 a glass of juice。",
+        "sentence": "I open a bottle of juice.",
+        "translation": "我打开一瓶果汁。",
+        "photo": "mindmaps/juice",
+        "quiz": {
+          "answer": "bottle",
+          "others": [
+            "cup",
+            "slice"
+          ]
+        }
+      }
+    ]
   }
 ]

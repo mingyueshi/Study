@@ -15,6 +15,8 @@
   const prompt = $('#mm-question');
   const message = $('#mm-message');
   const quiz = $('.mm-quiz');
+  const photoToggle = $('.mm-photo-toggle');
+  const photosOnly = () => mode === 'recall' && photoToggle?.querySelector('input').checked;
   const talk = $('.mm-talk');
   const rounds = {};
   const school = map.id === 'school';
@@ -71,7 +73,10 @@
 
   function credit(container, photo) {
     container.replaceChildren();
-    for (const [name, url] of [[photo.author, photo.url], [photo.license, photo.license_url]]) {
+    const links = [[photo.author, photo.url]];
+    if (photo.author_url) links.push([photo.author_url, photo.author_url]);
+    links.push([photo.license, photo.license_url]);
+    for (const [name, url] of links) {
       const a = element('a', name);
       a.href = url;
       a.target = '_blank';
@@ -226,6 +231,7 @@
 
   function paint() {
     const complete = round && round.done.size === round.pool.length;
+    if (photoToggle) photoToggle.hidden = mode !== 'recall' || Boolean(complete);
     $('.mm-finish').hidden = !complete;
     bank.hidden = mode !== 'fit' || complete;
     quiz.hidden = mode !== 'quiz' || Boolean(complete);
@@ -239,7 +245,7 @@
         $('[data-retry]').hidden = !n;
         $('[data-retry]').textContent = '再练这 ' + n + ' 个';
       } else if (mode === 'recall') {
-        message.textContent = '先自己想一想。需要线索时，点分支旁的问号。';
+        message.textContent = photosOnly() ? map.photo_prompt : '先自己想一想。需要线索时，点分支旁的问号。';
       } else if (mode === 'fit') {
         message.textContent = '先选英文，再点照片。也可以直接拖过去。';
       }
@@ -253,6 +259,8 @@
     }
   }
 
+  photoToggle?.addEventListener('change', paint);
+
   function paintCard(card, index) {
     const node = nodes[index];
     const outside = Boolean(round && !round.pool.includes(node));
@@ -261,6 +269,9 @@
     card.classList.toggle('is-lit', done);
     card.classList.toggle('is-resting', outside);
     card.classList.toggle('is-blank', hidden);
+    const photoOnly = Boolean(hidden && photosOnly());
+    card.classList.toggle('is-photo', photoOnly);
+    card.querySelector('.mm-copy').hidden = photoOnly;
     card.querySelector('.mm-card').disabled = done || outside;
     card.querySelector('.mm-card').setAttribute('aria-haspopup', mode === 'fit' ? 'false' : 'dialog');
     card.querySelector('strong').textContent = hidden ? '···' : node.en;
@@ -268,6 +279,7 @@
     audio.hidden = hidden || outside;
     const hint = card.querySelector('.mm-hint');
     hint.hidden = !hidden || mode !== 'recall';
+    hint.setAttribute('aria-label', photoOnly ? '提示 · 第 ' + (index + 1) + ' 张照片' : '提示 · ' + node.zh);
     card.querySelector('.mm-group').textContent = done ? '✓ ' + node.group : node.group;
   }
 
@@ -339,7 +351,6 @@
       message.textContent = node.zh + ' · ' + node.hint;
       message.scrollIntoView({block: 'nearest'});
     }, 'mm-hint');
-    hint.setAttribute('aria-label', '提示 · ' + node.zh);
     card.append(hint);
     const open = card.querySelector('.mm-card');
     open.addEventListener('click', () => mode === 'fit' ? match(node) : openDetail(node));

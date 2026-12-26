@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const url = new URL('/words/maps/', process.argv[2] || 'http://127.0.0.1:8012');
 const maps = require('../content_sources/english-mind-maps.json');
+const photos = require('../content_sources/english-mindmaps-photos.json');
 const engine = process.argv[3] || 'chromium';
 const mode = (page, name) => page.locator(`.mm-modes [data-mode="${name}"]`).click();
 const branch = (page, id) => page.locator(`.mm-branch[data-key="${id}"]`);
@@ -23,6 +24,29 @@ async function open(page, map) {
   assert.equal(await page.locator('.mm-board .mm-lines path').count(), map.nodes.length);
   assert.equal(await page.locator('.mm-card img').evaluateAll(images => images.every(img => img.naturalWidth && img.alt)), true);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  if (map.id === 'breakfast') {
+    // 大字下中心词的两个端点也要留在圆形底色内。
+    const inside = await page.evaluate(async () => {
+      const doc = document.documentElement;
+      const old = doc.dataset.readingSize;
+      doc.dataset.readingSize = 'large';
+      await document.fonts.ready;
+      const {x, y, width, height} = document.querySelector('.mm-hub').getBoundingClientRect();
+      const label = document.querySelector('.mm-hub strong').getBoundingClientRect();
+      if (old) doc.dataset.readingSize = old;
+      else delete doc.dataset.readingSize;
+      return [label.left, label.right].every(px => [label.top, label.bottom].every(py =>
+        Math.hypot((px - x) / width - .5, (py - y) / height - .5) < .5));
+    });
+    assert(inside, 'breakfast 超出中心圆');
+  }
+}
+
+async function checkCredit(view, node) {
+  const [topic, key] = node.photo.split('/');
+  if (topic === 'mindmaps' && photos[key].author_url) {
+    assert(await view.locator('figcaption a[href="' + photos[key].author_url + '"]').isVisible());
+  }
 }
 
 async function checkCards(page, map) {
@@ -32,6 +56,7 @@ async function checkCards(page, map) {
     assert.deepEqual(await page.evaluate(() => window.spoken.at(-1)), [node.en, 'en-US']);
     await card.locator('.mm-card').press('Enter');
     assert.equal(await page.innerText('#mm-term'), node.en);
+    await checkCredit(page.locator('.mm-dialog'), node);
     assert.equal(new URL(page.url()).searchParams.get('node'), node.id);
     await page.locator('.mm-example').click();
     assert.deepEqual(await page.evaluate(() => window.spoken.at(-1)), [node.sentence, 'en-US']);
@@ -46,18 +71,46 @@ async function recall(page, map) {
   await mode(page, 'recall');
   assert.equal(await page.locator('.mm-branch.is-blank').count(), map.nodes.length);
   const first = map.nodes[0];
+  const toggle = page.getByRole('checkbox', {name: '只看照片'});
+  if (map.photo_prompt) {
+    await toggle.press('Space');
+    assert.equal(await page.innerText('#mm-message'), map.photo_prompt);
+    assert.equal(await page.locator('.mm-branch.is-photo img:visible').count(), map.nodes.length);
+    assert.equal(await page.locator('.mm-branch .mm-copy:visible, .mm-branch .mm-audio:visible').count(), 0);
+    await mode(page, 'look');
+    assert(await toggle.isHidden());
+    assert.equal(await page.locator('.mm-branch .mm-copy:visible').count(), map.nodes.length);
+    await mode(page, 'recall');
+    assert(await toggle.isChecked());
+    assert.equal(await page.locator('.mm-branch.is-photo').count(), map.nodes.length);
+  } else {
+    assert.equal(await page.locator('.mm-photo-toggle').count(), 0);
+  }
   await branch(page, first.id).locator('.mm-hint').click();
   assert.match(await page.innerText('#mm-message'), new RegExp(first.hint));
   for (const node of map.nodes) {
     const card = branch(page, node.id);
-    assert.equal(await card.locator('strong').innerText(), '···');
+    if (map.photo_prompt) {
+      assert(await card.locator('.mm-copy').isHidden());
+      assert(!(await card.locator('.mm-hint').getAttribute('aria-label')).includes(node.zh));
+    } else {
+      assert.equal(await card.locator('strong').innerText(), '···');
+    }
     await card.locator('.mm-card').click();
     await page.locator('.mm-rate [data-rate="got"]').click();
     assert(await card.locator('.mm-audio').isVisible());
+    assert.equal(await card.locator('strong').innerText(), node.en);
   }
   await page.locator('[data-retry]').click();
   assert.equal(await page.locator('.mm-branch.is-blank').count(), 1);
   assert(await branch(page, first.id).locator('.mm-card:focus').count());
+  if (map.photo_prompt) {
+    assert.equal(await page.locator('.mm-branch.is-photo').count(), 1);
+    await toggle.uncheck();
+    assert(await branch(page, first.id).locator('.mm-zh').isVisible());
+    assert.equal(await branch(page, first.id).locator('strong').innerText(), '···');
+    assert.equal(await page.innerText('#mm-count'), '已完成 0 / 1');
+  }
   await branch(page, first.id).locator('.mm-card').click();
   await page.locator('[data-rate="later"]').click();
   assert(await page.locator('[data-retry]').isVisible());
@@ -101,6 +154,7 @@ async function quiz(page, map) {
     const translation = await part.locator('h3').innerText();
     const current = map.nodes.find(item => item.translation === translation);
     assert(current);
+    await checkCredit(part, current);
     const {answer, others} = current.quiz;
     const options = await choices.allTextContents();
     assert.deepEqual([...options].sort(), [answer, ...others].sort());
@@ -167,6 +221,7 @@ async function speak(page, map) {
       const translation = await prompt.locator('h3').innerText();
       const item = map.nodes.find(n => n.translation === translation);
       assert(item);
+      await checkCredit(page.locator('.mm-talk'), item);
       await prompt.locator('.mm-primary').click();
       assert.equal(await prompt.locator('strong').innerText(), item.sentence);
       assert.deepEqual(await page.evaluate(() => window.spoken.at(-1)), [item.sentence, 'en-US']);

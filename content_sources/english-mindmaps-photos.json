@@ -79,5 +79,141 @@
     "url": "https://commons.wikimedia.org/wiki/File:RayBan_sunglasses_(Unsplash).jpg",
     "license": "CC0 1.0",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "daylight": {
+    "file": "daylight.jpg",
+    "alt": "日光从客厅的大窗户照进来，扶手椅旁的木地板上有一大片亮光。",
+    "caption": "沿着地板上的亮光往上看，光从哪里来？",
+    "author": "Shixart1985",
+    "url": "https://commons.wikimedia.org/wiki/File:Cozy_living_room_with_tropical_patterned_armchair_and_natural_light_from_large_windows.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "traffic-light": {
+    "file": "traffic-light.jpg",
+    "alt": "蓝天下悬着一盏交通信号灯，上面的红灯亮着，下面两盏灯都没亮。",
+    "caption": "从上往下数，亮的是第几盏灯？",
+    "author": "Kevin Payravi, Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:LED_traffic_light_on_red.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "light-up": {
+    "file": "light-up.jpg",
+    "alt": "夜里，几盏路灯沿着弯道排开，暖黄色的灯光照亮了路面。",
+    "caption": "顺着路面上的亮光看，这条路往哪边拐？",
+    "author": "PatInver",
+    "url": "https://commons.wikimedia.org/wiki/File:Highway_overpass_streetlights_at_night_-_British_Columbia.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "light-blue": {
+    "file": "light-blue.jpg",
+    "alt": "路边停着一辆浅蓝色的面包车，后面还露出一辆蓝色车的车头。",
+    "caption": "比一比两辆车，哪一辆的蓝色更浅？",
+    "author": "Tiia Monto",
+    "url": "https://commons.wikimedia.org/wiki/File:Light_blue_car.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "feather": {
+    "file": "feather.jpg",
+    "alt": "一根白色羽毛落在红褐色的泥地上，边缘散开几缕细丝。",
+    "caption": "想一想，微风吹过时，羽毛和旁边的小石子哪个更容易被吹走？",
+    "author": "Waran R Samay",
+    "url": "https://commons.wikimedia.org/wiki/File:White_colour_feather.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "root": {
+    "file": "root.jpg",
+    "alt": "一棵大树的根露在地面上，从树干底部向四周伸进草丛和泥土里。",
+    "caption": "沿着右边那条粗根往前看，找找它从哪里开始分岔。",
+    "author": "Adam01010",
+    "url": "https://commons.wikimedia.org/wiki/File:Exposed_tree_roots_in_Centennial_Park,_Moncton,_New_Brunswick.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "trunk": {
+    "file": "trunk.jpg",
+    "alt": "从树下往上看，画面中央一根粗壮的红褐色树干高高耸立，两侧伸出树枝。",
+    "caption": "从下往上指一指，哪一部分撑起了两边的树枝？",
+    "author": "SheepTester",
+    "url": "https://commons.wikimedia.org/wiki/File:El_Palo_Alto_trunk_and_branch.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "bark": {
+    "file": "bark.jpg",
+    "alt": "灰褐色的橡树皮上布满深浅不一的沟纹，表面凹凸不平。",
+    "caption": "找一条深色的沟纹，看看它两边的树皮是平的还是凸起的。",
+    "author": "Kurt Kaiser",
+    "url": "https://commons.wikimedia.org/wiki/File:Oak_tree_bark_texture.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "branch": {
+    "file": "branch.jpg",
+    "alt": "草地上的大树向两侧伸出粗壮的树枝，右边一根低枝伸到野餐桌上方。",
+    "caption": "从树干右侧出发，沿着伸向野餐桌的那根树枝指一指。",
+    "author": "Kahuroa",
+    "url": "https://commons.wikimedia.org/wiki/File:Pohutukawabranches.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "blossom": {
+    "file": "blossom.jpg",
+    "alt": "一簇苹果花开在绿叶间，白色花瓣微微泛粉，花心里有金黄色的花蕊。",
+    "caption": "挑一朵朝向你的花，找找花瓣中间的花蕊。",
+    "author": "Bev Sykes",
+    "url": "https://commons.wikimedia.org/wiki/File:Apple_Blossom.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "seed": {
+    "file": "seed.jpg",
+    "alt": "许多深浅不一的棕色苹果籽堆在一起，每粒一头圆，一头尖。",
+    "caption": "挑出一粒苹果籽，看看它的两头有什么不同。",
+    "author": "Santeri Viinamäki",
+    "url": "https://commons.wikimedia.org/wiki/File:Apple_seeds_20180928.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "cereal": {
+    "file": "cereal.jpg",
+    "alt": "白碗里盛着金黄色的玉米片和牛奶，一把勺子的柄从右边伸出来。",
+    "caption": "沿着白色的碗沿画一圈，看看碗里装了什么。",
+    "author": "JIP",
+    "url": "https://commons.wikimedia.org/wiki/File:Corn_flakes_in_a_bowl.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "tea": {
+    "file": "tea.jpg",
+    "alt": "一只带把的白瓷杯里盛着红茶，杯碟上放着小勺，后面有一把白茶壶。",
+    "caption": "看前面这只茶杯，杯把在左边还是右边？",
+    "author": "Hortensja Bukietowa",
+    "url": "https://commons.wikimedia.org/wiki/File:Cupof_tea003.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "jam": {
+    "file": "jam.jpg",
+    "alt": "一只敞口玻璃罐里装着深红色的果酱，一把小勺插在果酱里。",
+    "caption": "看看罐口有多宽，想一想怎样把果酱舀出来。",
+    "author": "Ewelina Podrez-Siama",
+    "author_url": "https://ms-fox.pl/",
+    "url": "https://commons.wikimedia.org/wiki/File:Homemade_Red_currant_jam_in_a_jar_(Vegan,_KETO,_LCHF,_Low_Carb,_Gluten_free,_FIT)_-_52774784554.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "juice": {
+    "file": "juice.jpg",
+    "alt": "一只手握着一瓶橙汁，瓶盖已经拧开，右边放着一只玻璃杯。",
+    "caption": "从瓶身往上看，哪里开始变细了？",
+    "author": "Shixart1985",
+    "url": "https://commons.wikimedia.org/wiki/File:Close-up_of_a_person_holding_a_bottle_of_orange_juice.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
   }
 }
