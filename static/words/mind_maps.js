@@ -1,4 +1,4 @@
-/* 同一张图的回忆、配对、口述分别保留本页练习进度，不改词卡的掌握标记。 */
+/* 同一张图的回忆、配对、补句、口述分别保留本页练习进度，不改词卡的掌握标记。 */
 (() => {
   'use strict';
   const root = document.querySelector('.mm');
@@ -14,6 +14,7 @@
   const bank = $('.mm-bank');
   const prompt = $('#mm-question');
   const message = $('#mm-message');
+  const quiz = $('.mm-quiz');
   const talk = $('.mm-talk');
   const rounds = {};
   const school = map.id === 'school';
@@ -130,8 +131,9 @@
     photo.alt = node.photo.alt;
     credit($('.mm-dialog figcaption'), node.photo);
     $('#mm-term').textContent = node.en;
-    $('.mm-pair button').dataset.say = node.en;
-    $('.mm-pair button').setAttribute('aria-label', '朗读 ' + node.en);
+    const speaker = dialog.querySelector('.mm-pair button');
+    speaker.dataset.say = node.en;
+    speaker.setAttribute('aria-label', '朗读 ' + node.en);
     $('.mm-meaning').textContent = '/' + node.ipa + '/　' + node.zh;
     $('.mm-example').dataset.say = node.sentence;
     $('.mm-example span').textContent = node.sentence;
@@ -178,6 +180,7 @@
     look: map.question,
     recall: '看图说英语，再点照片核对。',
     fit: '把英文放回对应的照片旁。',
+    quiz: '看照片，选出符合中文意思的部分，补全句子。',
     talk: school ? '选一个人、一种动作、一样物品和一个地点。' : '看照片和中文，试着说出完整的一句话。',
   };
 
@@ -189,6 +192,7 @@
 
   function focusExercise() {
     const first = mode === 'recall' ? $('.mm-branch.is-blank .mm-card')
+      : mode === 'quiz' ? quiz.querySelector('button:not(:disabled)')
       : mode === 'fit' ? bank.querySelector('button') : talk.querySelector('button');
     first.focus({preventScroll: true});
     first.scrollIntoView({block: 'nearest', behavior: 'instant'});
@@ -212,7 +216,7 @@
     $('.mm-search').hidden = mode !== 'look';
     $('.mm-more').hidden = mode !== 'look';
     $('.mm-instruction').hidden = mode !== 'look';
-    $('.mm-field').hidden = mode === 'talk';
+    $('.mm-field').hidden = mode === 'talk' || mode === 'quiz';
     $('.mm-exercise').hidden = mode === 'look' || builder();
     $('.mm-progress').hidden = mode === 'look' || builder();
     $('.mm-credits').hidden = mode !== 'look';
@@ -224,6 +228,7 @@
     const complete = round && round.done.size === round.pool.length;
     $('.mm-finish').hidden = !complete;
     bank.hidden = mode !== 'fit' || complete;
+    quiz.hidden = mode !== 'quiz' || Boolean(complete);
     talk.hidden = mode !== 'talk' || Boolean(complete);
     message.textContent = '';
     if (round) {
@@ -239,8 +244,9 @@
         message.textContent = '先选英文，再点照片。也可以直接拖过去。';
       }
     }
-    if (mode !== 'talk') cards.forEach(paintCard);
+    if (!$('.mm-field').hidden) cards.forEach(paintCard);
     if (!bank.hidden) drawBank();
+    if (!quiz.hidden) fillSentence();
     if (!talk.hidden) {
       if (builder()) buildSchool();
       else speakSentence();
@@ -272,6 +278,7 @@
     round.done.add(node.id);
     round.revealed = false;
     round.chosen = null;
+    round.question = null;
     paint();
     if (round.done.size === round.pool.length) {
       $('.mm-finish button:not([hidden])').focus();
@@ -352,8 +359,7 @@
     });
   });
 
-  function speakSentence() {
-    const node = round.pool[round.done.size];
+  function practicePhoto(node) {
     const figure = element('figure');
     const image = element('img');
     image.src = node.photo.src;
@@ -361,6 +367,58 @@
     const caption = element('figcaption');
     credit(caption, node.photo);
     figure.append(image, caption);
+    return figure;
+  }
+
+  function fillSentence() {
+    const node = round.pool[round.done.size];
+    const {answer, others, before, after} = node.quiz;
+    // 切到别的练习再回来时，选择顺序、试过的选项和已答对的句子都保留。
+    const question = round.question ??= {options: shuffle([answer, ...others]), tried: new Set()};
+    const part = element('div', '', 'mm-speaking');
+    const line = element('strong', '', 'mm-gap');
+    line.lang = 'en';
+    const gap = element('span', round.revealed ? answer : '___');
+    if (!round.revealed) gap.setAttribute('aria-label', 'blank');
+    line.append(before, gap, after);
+    const prompt = element('div', '', 'mm-pair');
+    prompt.append(line);
+    part.append(element('h3', node.translation), prompt);
+    if (round.revealed) {
+      gap.className = 'is-filled';
+      prompt.append(sayButton(node.sentence));
+      const next = round.done.size + 1 === round.pool.length ? '查看结果' : '下一题';
+      part.append(element('p', '答对了！' + node.note), button(next, () => finishItem(node, false), 'mm-primary'));
+    } else {
+      const options = element('div', '', 'mm-options');
+      options.setAttribute('role', 'group');
+      options.setAttribute('aria-label', '选择填空内容');
+      for (const option of question.options) {
+        const choice = button(option, () => {
+          if (option === answer) {
+            round.revealed = true;
+            fillSentence();
+            quiz.querySelector('.mm-primary').focus();
+          } else {
+            question.tried.add(option);
+            round.again.add(node);
+            choice.disabled = true;
+            message.textContent = '再试试。' + node.hint;
+            options.querySelector('button:not(:disabled)').focus();
+          }
+        });
+        choice.lang = 'en';
+        choice.disabled = question.tried.has(option);
+        options.append(choice);
+      }
+      part.append(options);
+    }
+    message.textContent = !round.revealed && question.tried.size ? '再试试。' + node.hint : '';
+    quiz.replaceChildren(practicePhoto(node), part);
+  }
+
+  function speakSentence() {
+    const node = round.pool[round.done.size];
     const part = element('div', '', 'mm-speaking');
     part.append(element('h3', node.translation), element('p', '试着用“' + node.zh + '”的英文说一遍。'));
     if (!round.revealed) {
@@ -380,7 +438,7 @@
       actions.append(button('再练一次', () => finishItem(node, true)), button('我说出来了', () => finishItem(node, false), 'mm-primary'));
       part.append(pair, element('p', node.note), actions);
     }
-    talk.replaceChildren(figure, part);
+    talk.replaceChildren(practicePhoto(node), part);
   }
 
   // 每对选项对应一根分支。整句要随动词、宾语一起变，不能把词卡简单拼起来。

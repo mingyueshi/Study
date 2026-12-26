@@ -5,6 +5,8 @@
     "zh": "拿、乘、拍等",
     "ipa": "teɪk",
     "question": "拍照、乘车、记笔记，怎么都用上了 take？",
+    "label": "一词多用",
+    "guide": "把 take 和后面的词一起记，换个搭配，动作也会变。",
     "nodes": [
       {
         "id": "photo",
@@ -108,6 +110,8 @@
         "explanation": "在笔记本里写字，介词用 in。"
       }
     },
+    "label": "校园联想",
+    "guide": "从人物、动作、物品和地点各挑一个词，到「说一说」里组句子。",
     "nodes": [
       {
         "id": "teacher",
@@ -213,6 +217,8 @@
     "zh": "开心的",
     "ipa": "ˈhæpi",
     "question": "见到朋友、画完一幅画，怎么说出不同的开心？",
+    "label": "单词关系",
+    "guide": "先看 happy 的近义词和反义词，再看看它怎样变成名词和副词。",
     "nodes": [
       {
         "id": "glad",
@@ -309,6 +315,419 @@
         "sentence": "We are a happy family.",
         "translation": "我们是幸福的一家人。",
         "photo": "mindmaps/family"
+      }
+    ]
+  },
+  {
+    "id": "play",
+    "en": "play",
+    "zh": "玩、演奏等",
+    "ipa": "pleɪ",
+    "question": "踢球、弹琴、玩积木，play 后面怎么接？",
+    "label": "活动搭配",
+    "guide": "先说踢球和下棋，再说弹琴和玩积木，听听中心词后面多了哪个小词。",
+    "nodes": [
+      {
+        "id": "soccer",
+        "en": "play soccer",
+        "zh": "踢足球",
+        "ipa": "pleɪ ˈsɑkɚ",
+        "group": "球类",
+        "hint": "守门员扑过来了！想想球员用脚把球踢向哪里。",
+        "note": "说踢足球这项运动，play 后面直接接 soccer。要说踢一下眼前这个球，可以说 kick the ball。",
+        "sentence": "Let's play soccer after school!",
+        "translation": "放学后我们去踢足球吧！",
+        "photo": "win/soccer",
+        "quiz": {
+          "answer": "play",
+          "others": [
+            "play the",
+            "play with"
+          ]
+        }
+      },
+      {
+        "id": "basketball",
+        "en": "play basketball",
+        "zh": "打篮球",
+        "ipa": "pleɪ ˈbæskɪtbɔl",
+        "group": "球类",
+        "hint": "看球员托着球的那只手，球要投进哪个圈里？",
+        "note": "打篮球说 play basketball。要是说手里拿着一个篮球，指的是球本身，就用 a basketball。",
+        "sentence": "We play basketball in the gym.",
+        "translation": "我们在体育馆里打篮球。",
+        "photo": "win/basketball",
+        "quiz": {
+          "answer": "play",
+          "others": [
+            "play with",
+            "play the"
+          ]
+        }
+      },
+      {
+        "id": "chess",
+        "en": "play chess",
+        "zh": "下国际象棋",
+        "ipa": "pleɪ tʃes",
+        "group": "棋类",
+        "hint": "棋盘上有王和后，还有马。轮到你走哪一步了？",
+        "note": "说下国际象棋，像说打球一样，play 直接接棋名。想说和谁下，就在 play chess 后面加 with 和人名。",
+        "sentence": "I play chess with Grandpa.",
+        "translation": "我和爷爷下国际象棋。",
+        "photo": "learn/chess",
+        "quiz": {
+          "answer": "play",
+          "others": [
+            "play the",
+            "play with"
+          ]
+        }
+      },
+      {
+        "id": "piano",
+        "en": "play the piano",
+        "zh": "弹钢琴",
+        "ipa": "pleɪ ðə piˈænoʊ",
+        "group": "乐器",
+        "hint": "手指落在黑白琴键上。说会弹这种乐器时，中间常有个小词。",
+        "note": "说自己会弹钢琴，常用 play the piano。你也可能听到有人说 play piano。",
+        "sentence": "Can you play the piano?",
+        "translation": "你会弹钢琴吗？",
+        "photo": "learn/piano",
+        "quiz": {
+          "answer": "play the",
+          "others": [
+            "play with",
+            "do the"
+          ]
+        }
+      },
+      {
+        "id": "guitar",
+        "en": "play the guitar",
+        "zh": "弹吉他",
+        "ipa": "pleɪ ðə ɡɪˈtɑr",
+        "group": "乐器",
+        "hint": "一只手按住琴弦，另一只手拨弦。想想它和弹钢琴的说法有什么相同之处。",
+        "note": "把 play the piano 里的 piano 换成 guitar，就能说弹吉他。想强调弹的是自己的吉他，还可以说 play my guitar。",
+        "sentence": "You sing, and I'll play the guitar.",
+        "translation": "你来唱歌，我来弹吉他。",
+        "photo": "learn/guitar",
+        "quiz": {
+          "answer": "play the",
+          "others": [
+            "do the",
+            "play with"
+          ]
+        }
+      },
+      {
+        "id": "blocks",
+        "en": "play with blocks",
+        "zh": "玩积木",
+        "ipa": "pleɪ wɪð blɑks",
+        "group": "玩具",
+        "hint": "彩色小块可以一层层往上搭。想想用什么玩具来搭。",
+        "note": "这里 with 后面接拿来玩的东西。玩积木是 play with blocks，换成一个球就是 play with a ball。",
+        "sentence": "I like to play with blocks.",
+        "translation": "我喜欢玩积木。",
+        "photo": "make/blocks",
+        "quiz": {
+          "answer": "play with",
+          "others": [
+            "play the",
+            "play at"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "sun",
+    "en": "sun",
+    "zh": "太阳",
+    "ipa": "sʌn",
+    "question": "把太阳放在词的开头，怎样从清晨想到傍晚？",
+    "label": "拆词联想",
+    "guide": "横着看每一对，先读 sun，再读后半段。找一找，哪一个中间留了空格？",
+    "nodes": [
+      {
+        "id": "sunrise",
+        "en": "sunrise",
+        "zh": "日出",
+        "ipa": "ˈsʌnˌraɪz",
+        "group": "清晨",
+        "hint": "天刚亮，海平线上露出太阳。后半段是“升起”。",
+        "note": "把 sun 和 rise 连起来就是 sunrise。说“日出时”可以用 at sunrise。",
+        "sentence": "We watch the sunrise by the sea.",
+        "translation": "我们在海边看日出。",
+        "photo": "rise/sunrise",
+        "quiz": {
+          "answer": "rise",
+          "others": [
+            "set",
+            "flower"
+          ]
+        }
+      },
+      {
+        "id": "sunlight",
+        "en": "sunlight",
+        "zh": "阳光",
+        "ipa": "ˈsʌnˌlaɪt",
+        "group": "林间",
+        "hint": "看树干之间斜斜的亮线。后半段是“光”。",
+        "note": "sun 加 light，想到太阳照下来的光。说“一束阳光”用 a ray of sunlight。",
+        "sentence": "I see sunlight through the trees.",
+        "translation": "我看见从树间透过来的阳光。",
+        "photo": "mindmaps/sunlight",
+        "quiz": {
+          "answer": "light",
+          "others": [
+            "rise",
+            "set"
+          ]
+        }
+      },
+      {
+        "id": "sun-hat",
+        "en": "sun hat",
+        "zh": "遮阳帽",
+        "ipa": "ˈsʌn ˌhæt",
+        "group": "戴在头上",
+        "hint": "有一圈宽宽的帽檐。写的时候，两部分中间空一格。",
+        "note": "先认出 hat，再看帽子用来遮什么。这种帽子可以写成两个词 sun hat。",
+        "sentence": "She wears a sun hat with a ribbon.",
+        "translation": "她戴着一顶系着饰带的遮阳帽。",
+        "photo": "wear/hat",
+        "quiz": {
+          "answer": "hat",
+          "others": [
+            "flower",
+            "light"
+          ]
+        }
+      },
+      {
+        "id": "sunset",
+        "en": "sunset",
+        "zh": "日落",
+        "ipa": "ˈsʌnˌset",
+        "group": "傍晚",
+        "hint": "山后还留着晚霞。后半段表示太阳落下去。",
+        "note": "太阳升起用 rise，落下用 set。把 sun 放在前面连写，日出是 sunrise，日落是 sunset。",
+        "sentence": "The sky turns orange at sunset.",
+        "translation": "日落时，天空变成了橙色。",
+        "photo": "mindmaps/sunset",
+        "quiz": {
+          "answer": "set",
+          "others": [
+            "rise",
+            "light"
+          ]
+        }
+      },
+      {
+        "id": "sunflower",
+        "en": "sunflower",
+        "zh": "向日葵",
+        "ipa": "ˈsʌnˌflaʊɚ",
+        "group": "花园",
+        "hint": "金黄的花瓣围着圆圆的花盘。后半段是“花”。",
+        "note": "sun 加 flower，像画一朵太阳形状的花。说一朵向日葵用 a sunflower。",
+        "sentence": "This sunflower looks like the sun.",
+        "translation": "这朵向日葵看起来像太阳。",
+        "photo": "grow/sunflower",
+        "quiz": {
+          "answer": "flower",
+          "others": [
+            "light",
+            "set"
+          ]
+        }
+      },
+      {
+        "id": "sunglasses",
+        "en": "sunglasses",
+        "zh": "太阳镜",
+        "ipa": "ˈsʌnˌɡlæsɪz",
+        "group": "戴在眼前",
+        "hint": "找一对深色镜片。后半段是“眼镜”，记得用复数。",
+        "note": "把 sun 和 glasses 连写。即使只有一副，末尾的 s 也要保留。一副太阳镜是 a pair of sunglasses。",
+        "sentence": "My sunglasses are on the sand.",
+        "translation": "我的太阳镜在沙滩上。",
+        "photo": "mindmaps/sunglasses",
+        "quiz": {
+          "answer": "glasses",
+          "others": [
+            "flowers",
+            "sets"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "water",
+    "en": "water",
+    "zh": "水",
+    "ipa": "ˈwɑtɚ",
+    "question": "从天空到地面，你能认出水的八种模样吗？",
+    "label": "水的模样",
+    "guide": "每次看同一行的两张照片，比一比水在哪里、长什么样，再说出两个英文名。",
+    "nodes": [
+      {
+        "id": "cloud",
+        "en": "cloud",
+        "zh": "云",
+        "ipa": "klaʊd",
+        "group": "抬头看",
+        "hint": "抬头看树梢上方，蓝天里飘着一团团像棉花的东西。",
+        "note": "空中许多细小的水滴或冰晶聚在一起，我们就能看见云。指一朵说 a cloud，指好几朵说 clouds。",
+        "sentence": "A white cloud floats above the trees.",
+        "translation": "一朵白云飘在树梢上方。",
+        "photo": "melt/cloud",
+        "quiz": {
+          "answer": "cloud",
+          "others": [
+            "puddle",
+            "river"
+          ]
+        }
+      },
+      {
+        "id": "ice",
+        "en": "ice",
+        "zh": "冰",
+        "ipa": "aɪs",
+        "group": "固态的水",
+        "hint": "桌上这块东西硬硬的，能透过一点光，放进饮料里能让它变凉。",
+        "note": "说冰这种东西时，ice 通常不可数。一块冰用 a piece of ice，两块冰就把 piece 变成复数，说 two pieces of ice。",
+        "sentence": "There is a piece of ice on the table.",
+        "translation": "桌上有一块冰。",
+        "photo": "melt/ice",
+        "quiz": {
+          "answer": "ice",
+          "others": [
+            "snow",
+            "rain"
+          ]
+        }
+      },
+      {
+        "id": "dew",
+        "en": "dew",
+        "zh": "露水",
+        "ipa": "duː",
+        "group": "静静的水",
+        "hint": "昨晚没下雨，清晨的草叶上却挂着几颗亮晶晶的小水珠。",
+        "note": "清晨草叶上凝成的露水叫 dew，通常不可数。要数一颗颗的露珠，就说 a drop of dew、two drops of dew。",
+        "sentence": "The morning dew shines on the grass.",
+        "translation": "清晨的露水在草叶上闪闪发亮。",
+        "photo": "melt/dew",
+        "quiz": {
+          "answer": "dew",
+          "others": [
+            "rain",
+            "puddle"
+          ]
+        }
+      },
+      {
+        "id": "stream",
+        "en": "stream",
+        "zh": "小溪",
+        "ipa": "striːm",
+        "group": "流动的水",
+        "hint": "听，林子里有潺潺的水声。跟着石头之间那股窄窄的水流走一走。",
+        "note": "林间这样的小水流可以叫 a stream。The stream flows into a river. 这条小溪流入一条河。",
+        "sentence": "A little stream flows over the rocks.",
+        "translation": "一条小溪从石头上流过。",
+        "photo": "pour/stream",
+        "quiz": {
+          "answer": "stream",
+          "others": [
+            "river",
+            "puddle"
+          ]
+        }
+      },
+      {
+        "id": "rain",
+        "en": "rain",
+        "zh": "雨",
+        "ipa": "reɪn",
+        "group": "抬头看",
+        "hint": "水滴从天上落下来，打在屋顶上，溅起小水花。",
+        "note": "听见雨声可以说 hear the rain。想数落下来的雨滴，就用 raindrop，一滴是 a raindrop，两滴是 two raindrops。",
+        "sentence": "I can hear the rain on the roof.",
+        "translation": "我能听见雨打在屋顶上的声音。",
+        "photo": "pour/rain",
+        "quiz": {
+          "answer": "rain",
+          "others": [
+            "cloud",
+            "dew"
+          ]
+        }
+      },
+      {
+        "id": "snow",
+        "en": "snow",
+        "zh": "雪",
+        "ipa": "snoʊ",
+        "group": "固态的水",
+        "hint": "冬天戴上手套，把地上白白的、松松的东西捧起来，轻轻团成球。",
+        "note": "捧在手里的雪用 snow，通常不可数。团成一个雪球就能说 a snowball。想说一片雪花，用 a snowflake。",
+        "sentence": "The child holds snow in both hands.",
+        "translation": "孩子用双手捧着雪。",
+        "photo": "melt/snow",
+        "quiz": {
+          "answer": "snow",
+          "others": [
+            "ice",
+            "dew"
+          ]
+        }
+      },
+      {
+        "id": "puddle",
+        "en": "puddle",
+        "zh": "水洼",
+        "ipa": "ˈpʌdəl",
+        "group": "静静的水",
+        "hint": "雨停了，路上浅浅的一小片积水像面镜子，树枝在里面倒了过来。",
+        "note": "地面上一小洼水叫 a puddle。看见水里的倒影用 in the puddle，跳过水洼则说 jump over the puddle。",
+        "sentence": "I see a tree reflected in a puddle.",
+        "translation": "我看见一棵树倒映在水洼里。",
+        "photo": "melt/puddle",
+        "quiz": {
+          "answer": "puddle",
+          "others": [
+            "stream",
+            "cloud"
+          ]
+        }
+      },
+      {
+        "id": "river",
+        "en": "river",
+        "zh": "河流",
+        "ipa": "ˈrɪvɚ",
+        "group": "流动的水",
+        "hint": "水面比林间那条宽多了，上面有船，还有一座桥连着两岸。",
+        "note": "river 通常比 stream 更宽大。照片里这条河是黄河，英文叫 the Yellow River，名字里的两个词都用大写字母开头。",
+        "sentence": "There are boats on the wide river.",
+        "translation": "宽阔的河面上有几条船。",
+        "photo": "pour/river",
+        "quiz": {
+          "answer": "river",
+          "others": [
+            "stream",
+            "puddle"
+          ]
+        }
       }
     ]
   }

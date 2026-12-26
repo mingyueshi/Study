@@ -2,10 +2,10 @@
 {% block title %}{{ current.en }} · 英语单词思维导图 · 乐学堂{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'study_topics/reading.css' %}?v=37b1aaceb767">
-<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=92d5c6bc3a66">
+<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=ce647345c708">
 <script src="{% static 'speech.js' %}" defer></script>
 <script src="{% static 'tts.js' %}" defer></script>
-<script src="{% static 'words/mind_maps.js' %}?v=87293073f4ec" defer></script>
+<script src="{% static 'words/mind_maps.js' %}?v=702388bb9867" defer></script>
 {{ maps|json_script:'mind-maps-data' }}
 <div class="mm" data-map="{{ current.id }}" data-selected="{{ selected.id|default:'' }}" data-mode="look">
   <svg class="mm-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -14,6 +14,7 @@
     <symbol id="mm-recall" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4m-2-4v-5l-2.5-3m2.5 3 2.5-3"/></symbol>
     <symbol id="mm-fit" viewBox="0 0 24 24"><path d="M3 5h5a3 3 0 1 1 6 0h4v5a3 3 0 1 1 0 6v5h-6a3 3 0 1 0-5 0H3z"/></symbol>
     <symbol id="mm-talk" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4zM7 9h10m-10 4h6"/></symbol>
+    <symbol id="mm-quiz" viewBox="0 0 24 24"><path d="M4 6l2 2 4-5m3 4h7M4 16l2 2 4-5m3 4h7"/></symbol>
   </svg>
   <header class="mm-top">
     <h1><svg viewBox="0 0 48 48" aria-hidden="true"><path stroke="currentColor" stroke-width="3" d="m10 10 14 14 14-14M10 38l14-14 14 14"/><circle cx="24" cy="24" r="10" fill="currentColor"/><circle cx="10" cy="10" r="6" fill="#ed9d40"/><circle cx="38" cy="10" r="6" fill="#55aa98"/><circle cx="10" cy="38" r="6" fill="#72a3cd"/><circle cx="38" cy="38" r="6" fill="#df7d66"/></svg>英语单词思维导图</h1>
@@ -21,6 +22,7 @@
       <button type="button" data-mode="look" aria-pressed="true"><svg aria-hidden="true"><use href="#mm-eye"/></svg>看一看</button>
       <button type="button" data-mode="recall" aria-pressed="false"><svg aria-hidden="true"><use href="#mm-recall"/></svg>想一想</button>
       <button type="button" data-mode="fit" aria-pressed="false"><svg aria-hidden="true"><use href="#mm-fit"/></svg>拼一拼</button>
+      {% if current.nodes.0.quiz %}<button type="button" data-mode="quiz" aria-pressed="false"><svg aria-hidden="true"><use href="#mm-quiz"/></svg>选一选</button>{% endif %}
       <button type="button" data-mode="talk" aria-pressed="false"><svg aria-hidden="true"><use href="#mm-talk"/></svg>说一说</button>
     </div>
   </header>
@@ -30,7 +32,7 @@
         <h2>选择导图</h2>
         {% for map in maps %}
         <a href="?map={{ map.id }}" class="mm-map-link" {% if current.id == map.id %}aria-current="page"{% endif %}>
-          <span class="mm-number">0{{ forloop.counter }}</span><span><b lang="en">{{ map.en }}</b><small>{% if map.id == 'take' %}一词多用{% elif map.id == 'school' %}校园联想{% else %}单词关系{% endif %}</small></span>
+          <span class="mm-number">{{ forloop.counter|stringformat:"02d" }}</span><span><b lang="en">{{ map.en }}</b><small>{{ map.label }}</small></span>
           <span aria-hidden="true">›</span>
         </a>
         {% endfor %}
@@ -59,9 +61,18 @@
         {% elif current.id == 'school' %}
         <a href="{% url 'english-sentence-lab' %}">英语造句实验室</a>
         <a href="{% url 'english-learn' %}">learn 和 study 怎么分？</a>
-        {% else %}
+        {% elif current.id == 'happy' %}
         <a href="{% url 'english-senses' %}">feel 后面接什么？</a>
         <a href="{% url 'words-tree' %}?root=morphology&amp;word=unhappy">拆一拆 unhappy</a>
+        {% elif current.id == 'play' %}
+        <a href="{% url 'english-win' %}">赢比赛和打败对手怎么说？</a>
+        <a href="{% url 'english-learn' %}">怎么说学弹钢琴？</a>
+        {% elif current.id == 'sun' %}
+        <a href="{% url 'english-rise' %}">太阳升起用哪个动词？</a>
+        <a href="{% url 'english-wear' %}">戴帽子和戴眼镜怎么说？</a>
+        {% elif current.id == 'water' %}
+        <a href="{% url 'english-melt' %}">冰化成水怎么说？</a>
+        <a href="{% url 'english-pour' %}">倒水和水流动有什么区别？</a>
         {% endif %}
         <a href="{% url 'scenario-words' %}">场景单词</a>
       </nav>
@@ -104,8 +115,9 @@
             {% endfor %}
           </div>
         </div>
+        <section class="mm-quiz" aria-label="看图补句" hidden></section>
         <section class="mm-talk" aria-label="说一说" hidden></section>
-        <p class="mm-instruction">{% if current.id == "take" %}把 take 和后面的词一起记，换个搭配，动作也会变。{% elif current.id == "school" %}从人物、动作、物品和地点各挑一个词，到「说一说」里组句子。{% else %}先看 happy 的近义词和反义词，再看看它怎样变成名词和副词。{% endif %}点照片看例句，点喇叭听发音。</p>
+        <p class="mm-instruction">{{ current.guide }}点照片看例句，点喇叭听发音。</p>
       </section>
       <noscript>
         <style>.mm-modes,.mm-exercise,.mm-print-tools,.mm-search,.mm-instruction,.mm-audio,.mm-settings{display:none}</style>
@@ -124,7 +136,7 @@
         <div class="mm-paper mm-size-{{ current.nodes|length }}">
           <svg class="mm-lines" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
           <div class="mm-paper-hub"><b lang="en">{{ current.en }}</b>/{{ current.ipa }}/<br>{{ current.zh }}</div>
-          {% for node in current.nodes %}<article><img src="{{ node.photo.src }}" alt="{{ node.photo.alt }}">
+          {% for node in current.nodes %}<article data-key="{{ node.id }}"><img src="{{ node.photo.src }}" alt="{{ node.photo.alt }}">
           <div><b>{{ node.group }} · {{ node.zh }}</b><strong lang="en">{{ node.en }}</strong><p>{{ node.sentence }}</p>
           <small>{{ node.photo.author }} · {{ node.photo.license }}</small></div>
         </article>{% endfor %}</div>

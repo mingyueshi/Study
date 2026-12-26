@@ -11,11 +11,11 @@ from . import mind_maps
 
 
 class MindMapContentTests(SimpleTestCase):
-    def test_three_maps_are_ready_for_photo_prompts_and_bilingual_examples(self):
+    def test_six_maps_are_ready_for_photo_prompts_and_bilingual_examples(self):
         data = mind_maps.read_json(mind_maps.SOURCE)
         maps = mind_maps.validate(data)
         self.assertEqual([(chart['en'], len(chart['nodes'])) for chart in maps],
-                         [('take', 6), ('School', 8), ('happy', 8)])
+                         [('take', 6), ('School', 8), ('happy', 8), ('play', 6), ('sun', 6), ('water', 8)])
         self.assertEqual([n['id'] for n in maps[1]['nodes']],
                          ['teacher', 'student', 'read', 'write', 'book', 'notebook', 'classroom', 'library'])
         self.assertEqual(json.loads(json.dumps(maps)), maps)
@@ -39,7 +39,7 @@ class MindMapContentTests(SimpleTestCase):
                 data[0]['nodes'][0][field] = value
                 with self.assertRaises(ImproperlyConfigured):
                     mind_maps.validate(data)
-        for field in ('id', 'en'):
+        for field in ('id', 'en', 'zh', 'photo'):
             with self.subTest(duplicate=field):
                 data = mind_maps.read_json(mind_maps.SOURCE)
                 nodes = data[-1]['nodes']
@@ -50,6 +50,42 @@ class MindMapContentTests(SimpleTestCase):
         data[1]['nodes'].reverse()
         with self.assertRaisesRegex(ImproperlyConfigured, 'School'):
             mind_maps.validate(data)
+
+    def test_quizzes_restore_the_original_sentence_including_compound_words_and_spaces(self):
+        maps = mind_maps.validate(mind_maps.read_json(mind_maps.SOURCE))
+        for chart in maps:
+            for node in chart['nodes']:
+                if chart['id'] not in {'play', 'sun', 'water'}:
+                    self.assertNotIn('quiz', node)
+                    continue
+                with self.subTest(chart=chart['id'], node=node['id']):
+                    q = node['quiz']
+                    self.assertEqual(q['before'] + q['answer'] + q['after'], node['sentence'])
+                    self.assertEqual(len({*q['others'], q['answer']}), 3)
+                    if chart['id'] == 'sun':
+                        self.assertTrue(q['before'].endswith('sun ' if node['id'] == 'sun-hat' else 'sun'))
+                    elif chart['id'] == 'water':
+                        self.assertEqual(q['answer'], node['en'])
+                    else:
+                        self.assertTrue(node['en'].startswith(q['answer'] + ' '))
+
+    def test_quiz_rejects_missing_ambiguous_and_invalid_choices(self):
+        for edit in [None, {}, {'answer': 'see'}, {'others': ['set', 'set']},
+                     {'others': ['rise', 'set']}, {'others': ['set']}, {'others': [[], 'set']},
+                     {'others': ['<div>', 'set']}]:
+            with self.subTest(edit=edit):
+                data = mind_maps.read_json(mind_maps.SOURCE)
+                data[4]['nodes'][0]['quiz'] = edit
+                if edit:
+                    data[4]['nodes'][0]['quiz'] = {'answer': 'rise', 'others': ['light', 'set'], **edit}
+                with self.assertRaisesRegex(ImproperlyConfigured, 'sun/sunrise'):
+                    mind_maps.validate(data)
+        for sentence in ('We watch the sun.', 'Two sunrises.', 'A sunrise and another sunrise.'):
+            with self.subTest(sentence=sentence):
+                data = mind_maps.read_json(mind_maps.SOURCE)
+                data[4]['nodes'][0]['sentence'] = sentence
+                with self.assertRaisesRegex(ImproperlyConfigured, '唯一定位'):
+                    mind_maps.validate(data)
 
     def test_school_has_one_phrase_for_each_action_and_object(self):
         data = mind_maps.read_json(mind_maps.SOURCE)
@@ -85,15 +121,18 @@ class MindMapPageTests(SimpleTestCase):
 
     @override_settings(ALLOWED_HOSTS=['study.example.com'], STATIC_URL='/study-assets/')
     def test_relative_navigation_and_local_photos_follow_the_site_configuration(self):
-        for key in ('take', 'school', 'happy'):
+        for key in mind_maps.MAP_SIZES:
             with self.subTest(key=key):
                 page = self.client.get(reverse('word-mind-maps'), {'map': key},
                                        secure=True, HTTP_HOST='study.example.com')
                 current = page.context['current']
                 self.assertContains(page, f'data-map="{key}"')
                 self.assertContains(page, f'data-say="{current["en"]}"')
+                self.assertContains(page, escape(current['guide']))
+                self.assertContains(page, 'data-mode="quiz"', count=int(key in mind_maps.QUIZ_MAPS))
                 for chart in page.context['maps']:
                     self.assertContains(page, f'href="?map={chart["id"]}"')
+                    self.assertContains(page, f'<small>{escape(chart["label"])}</small>')
                 for node in current['nodes']:
                     photo = node['photo']
                     self.assertTrue(photo['src'].startswith('/study-assets/english_'))

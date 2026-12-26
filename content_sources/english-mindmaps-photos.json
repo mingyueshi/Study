@@ -52,5 +52,32 @@
     "url": "https://commons.wikimedia.org/wiki/File:A_family_having_fun.jpg",
     "license": "Public domain",
     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "sunset": {
+    "file": "sunset.jpg",
+    "alt": "傍晚，太阳落到群山背后，山脊上方的天空还泛着橙黄色的光。",
+    "caption": "从山脊往上看，天空的颜色怎样变化？",
+    "author": "Adriel Kloppenburg",
+    "url": "https://commons.wikimedia.org/wiki/File:Sunset_with_mountain_landscape._(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "sunlight": {
+    "file": "sunlight.jpg",
+    "alt": "几束阳光从高大的树木之间斜射下来，照亮了林间的地面。",
+    "caption": "沿着一束光往下看，找找它照亮了哪一块地面。",
+    "author": "Gerda Arendt",
+    "url": "https://commons.wikimedia.org/wiki/File:Sun_rays_through_fir_forest,_Gro%C3%9Fer_Feldberg.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "sunglasses": {
+    "file": "sunglasses.jpg",
+    "alt": "一副黑框太阳镜立在沙滩上，两片深色镜片朝向镜头，远处是大海。",
+    "caption": "数一数，一副太阳镜有几片镜片？",
+    "author": "Ethan Robertson",
+    "url": "https://commons.wikimedia.org/wiki/File:RayBan_sunglasses_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   }
 }

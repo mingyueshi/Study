@@ -36,11 +36,18 @@
 .mm-map-link:hover, .mm-map-link[aria-current] { background: var(--soft); }
 .mm-map-link[aria-current] { border-color: var(--green); }
 .mm-number { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; font-weight: 800; color: #225446; background: #c4e6d9; font-size: .94em; }
-.mm-map-link:nth-of-type(2) .mm-number { background: #d6e8fa; color: #28547e; }
-.mm-map-link:nth-of-type(3) .mm-number { background: #ffe7bb; color: #874815; }
+.mm-map-link:is(:nth-of-type(2),:nth-of-type(6)) .mm-number { background: #d6e8fa; color: #28547e; }
+.mm-map-link:is(:nth-of-type(3),:nth-of-type(5)) .mm-number { background: #ffe7bb; color: #874815; }
+.mm-map-link:nth-of-type(4) .mm-number { background: #e9ddfc; color: #70419a; }
 .mm-map-link span:last-child { margin-left: auto; color: var(--muted); font-size: 1.35em; }
 .mm-map-link b { display: block; font-size: 1.14em; }
 .mm-map-link small { color: var(--muted); font-size: var(--small); }
+@media (min-width: 1000px) and (max-height: 1100px) {
+  .mm-map-link { padding: 6px 8px; gap: 10px; }
+  .mm-map-link b { display: inline-block; margin-right: 8px; }
+  .mm-map-link small { display: inline-block; }
+  .mm-number { width: 34px; height: 34px; flex-shrink: 0; }
+}
 .mm-side :is(.mm-search, .mm-settings, .mm-more) { border-top: 1px solid var(--line); padding-top: 14px; }
 .mm-side :is(input,select) { width: 100%; margin-top: 6px; min-height: 42px; padding: 6px 9px; background: var(--paper); border: 1px solid var(--line); border-radius: 9px; accent-color: var(--green); font-size: var(--small); }
 .mm-settings summary { cursor: pointer; padding: 6px 0; }
@@ -90,6 +97,16 @@
 .mm-size-6 .mm-branch:nth-of-type(4), .mm-size-8 .mm-branch:nth-of-type(n+7) { --twig: #ad87c9; --label: #78429a; }
 .mm-size-6 .mm-branch:nth-of-type(5) { --twig: #e18e7d; --label: #a34838; }
 .mm-size-6 .mm-branch:nth-of-type(6) { --twig: #91ae58; --label: #546f20; }
+/* 同类搭配同色，sun 和 water 的左右照片按行配对。 */
+.mm[data-map="play"] .mm-branch:nth-of-type(2),
+.mm[data-map="sun"] .mm-branch:nth-of-type(4),
+.mm[data-map="water"] .mm-branch:nth-of-type(5) { --twig: #449888; --label: #206557; }
+.mm[data-map="sun"] .mm-branch:nth-of-type(5),
+.mm[data-map="water"] .mm-branch:is(:nth-of-type(2),:nth-of-type(6)) { --twig: #669bd1; --label: #265e93; }
+.mm[data-map="sun"] .mm-branch:nth-of-type(6),
+.mm[data-map="water"] .mm-branch:is(:nth-of-type(3),:nth-of-type(7)) { --twig: #d99642; --label: #92500d; }
+.mm[data-map="play"] .mm-branch:nth-of-type(5),
+.mm[data-map="water"] .mm-branch:nth-of-type(4) { --twig: #ad87c9; --label: #78429a; }
 .mm .mm-card {
   display: flex; align-items: stretch; text-align: left; min-width: 0; width: 100%; gap: clamp(10px,1.25cqw,22px);
   background: var(--card); border: 2px solid color-mix(in srgb, var(--twig) 54%, var(--card)); border-radius: 18px;
@@ -98,6 +115,8 @@
 .mm-card:not(:disabled):hover, .is-target .mm-card, .is-lit .mm-card { border-color: var(--twig); box-shadow: 0 5px 16px color-mix(in srgb,var(--twig) 23%, transparent); }
 .mm-card img { width: 38%; min-height: clamp(100px,10.3cqw,168px); object-fit: cover; border-radius: 11px; align-self: stretch; aspect-ratio: 1.25; }
 .mm-size-8 .mm-card img { min-height: clamp(90px,8.5cqw,138px); }
+.mm[data-map="play"] [data-key="blocks"] img { object-position: center 87%; }
+.mm[data-map="water"] [data-key="stream"] img { object-position: center 70%; }
 .mm-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; justify-content: center; padding: 4px 4px 4px 0; min-width: 0; flex: 1; }
 .mm-group { color: var(--label); font-size: calc(.76 * var(--base)); line-height: 1.5; font-weight: 750; padding-inline: 9px; margin-bottom: 4px; border-radius: 6px; background: color-mix(in srgb,var(--twig) 15%, var(--card)); }
 .mm-copy strong { font-size: clamp(calc(1.05 * var(--base)),calc(1.75cqw * var(--reading-scale, 1)),calc(1.62 * var(--base))); line-height: 1.17; font-weight: 760; text-wrap: balance; }
@@ -128,7 +147,7 @@
 .mm-finish { margin-top: 14px; }
 /* 单词和整句分开点读，照片保持原始比例。 */
 .mm-dialog { width: min(900px,94vw); max-height: 90dvh; border: 0; border-radius: 22px; padding: 0; background: var(--card); color: var(--ink); box-shadow: 0 20px 80px #071c1740; overflow-wrap: anywhere; }
-.mm-dialog[open], .mm[data-map]:not([data-map="school"]) .mm-talk { display: grid; grid-template-columns: 43% minmax(0,1fr); align-items: center; }
+.mm-dialog[open], .mm-quiz, .mm[data-map]:not([data-map="school"]) .mm-talk { display: grid; grid-template-columns: 43% minmax(0,1fr); align-items: center; }
 .mm-dialog::backdrop { background: #102a26a6; }
 .mm button.mm-close { position: absolute; right: 10px; top: 10px; font-size: 1.65em; line-height: 1; }
 .mm-dialog form { position: absolute; inset: 0 0 auto auto; z-index: 1; }
@@ -147,10 +166,19 @@
 .mm-note, .mm-speaking p { margin: 14px 0; line-height: 1.65; }
 .mm-browse { justify-content: space-between; font-size: var(--small); color: var(--green-dark); }
 .mm-rate { margin-top: 18px; }
-.mm-talk { padding: 0 clamp(16px, 3cqw, 44px) 26px; }
-.mm-talk figure { padding-left: 0; }
+.mm-talk, .mm-quiz { padding: 0 clamp(16px, 3cqw, 44px) 26px; }
+:is(.mm-talk,.mm-quiz) figure { padding-left: 0; }
 .mm-speaking { padding: 18px; }
 .mm-speaking .mm-pair { background: var(--soft); padding: 14px; border-radius: 12px; }
+.mm-quiz .mm-pair { margin-block: 16px; }
+.mm-gap { font-size: 1.35em; line-height: 1.55; }
+.mm-gap span { display: inline-block; min-width: 3em; text-align: center; color: var(--green-dark); border-bottom: 2px solid var(--green); }
+.mm-gap span:not(.is-filled) { color: transparent; }
+.mm-gap .is-filled { display: inline; }
+.mm-options { display: flex; flex-wrap: wrap; gap: 10px; }
+.mm-options button { border: 2px solid var(--line); border-radius: 12px; padding: 9px 16px; min-height: 46px; font-weight: 700; }
+.mm-options button:enabled:hover { background: var(--soft); border-color: var(--green); }
+.mm-options button:disabled { color: var(--muted); text-decoration: line-through; }
 .mm-choices { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 2cqw; }
 .mm-choices fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .mm-choices legend { color: var(--muted); font-size: var(--small); font-weight: 700; }
@@ -178,6 +206,10 @@
   .mm-group { padding-inline: 6px; font-size: calc(.72 * var(--base)); }
 }
 @media (orientation:portrait) and (min-height: 1150px) {
+  .mm-quiz { grid-template-columns: 1fr; }
+  .mm-quiz figure, .mm-quiz .mm-speaking { padding: 8px 12px; }
+  .mm-quiz figure img { max-height: 31vh; }
+  .mm-options button { flex: 1 0 auto; }
   .mm .mm-card { flex-direction: column; }
   .mm .mm-card img { width: 100%; height: clamp(135px,20cqw,275px); min-height: 0; aspect-ratio: 16 / 10; }
   .mm-copy { align-items: start; padding: 0 8px 8px; flex: 1; }
@@ -199,8 +231,8 @@
   .mm .mm-card { flex-direction: row; }
   .mm .mm-card img { width: 34%; min-height: 105px; height: auto; }
   .mm-choices { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .mm[data-map]:not([data-map="school"]) .mm-talk { grid-template-columns: 1fr; }
-  .mm-talk figure, .mm-speaking { padding: 8px 0; }
+  .mm-quiz, .mm[data-map]:not([data-map="school"]) .mm-talk { grid-template-columns: 1fr; }
+  :is(.mm-talk,.mm-quiz) figure, .mm-speaking { padding: 8px 0; }
   .mm-field { padding-left: 6px; }
 }
 @media (max-width: 760px) {

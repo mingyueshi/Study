@@ -11,9 +11,10 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
 
 SOURCE = settings.BASE_DIR / 'content_sources' / 'english-mind-maps.json'
-MAP_SIZES = {'take': 6, 'school': 8, 'happy': 8}
+MAP_SIZES = {'take': 6, 'school': 8, 'happy': 8, 'play': 6, 'sun': 6, 'water': 8}
+QUIZ_MAPS = {'play', 'sun', 'water'}
 SCHOOL_WORDS = ('teacher', 'student', 'read', 'write', 'book', 'notebook', 'classroom', 'library')
-MAP_FIELDS = ('id', 'en', 'zh', 'ipa', 'question')
+MAP_FIELDS = ('id', 'en', 'zh', 'ipa', 'question', 'label', 'guide')
 NODE_FIELDS = ('id', 'en', 'zh', 'ipa', 'group', 'hint', 'note', 'sentence', 'translation', 'photo')
 PHOTO_FIELDS = ('alt', 'author', 'url', 'license', 'license_url')
 KEY = r'[a-z][a-z0-9-]*'
@@ -61,6 +62,23 @@ def resolve_photo(ref, manifests):
     return {'src': static(src), **{field: item[field] for field in PHOTO_FIELDS}}
 
 
+def sentence_quiz(row, location):
+    """只挖掉目标词里的指定部分，保留例句中原有的空格和标点。"""
+    quiz = row.get('quiz')
+    check_fields(quiz, ('answer',), f'{location} 补句')
+    others = quiz.get('others')
+    require(isinstance(others, list) and len(others) == 2, f'{location} 需要两个干扰项')
+    answer = quiz['answer']
+    options = [answer, *others]
+    require(all(isinstance(text, str) and re.fullmatch(r"[a-z]+(?: [a-z]+)*", text)
+                for text in options) and len(set(options)) == 3, f'{location} 需要三个不同的英文选项')
+    term, sentence = row['en'], row['sentence']
+    matches = list(re.finditer(r'\b' + re.escape(term) + r'\b', sentence))
+    require(len(matches) == 1 and term.count(answer) == 1, f'{location} 无法唯一定位补句答案')
+    start = matches[0].start() + term.index(answer)
+    return {'answer': answer, 'others': others, 'before': sentence[:start], 'after': sentence[start + len(answer):]}
+
+
 def validate(data):
     """检查深链接和练习依赖的节点身份，返回可直接渲染、序列化的数据。"""
     require(isinstance(data, list) and len(data) == len(MAP_SIZES), '导图数量')
@@ -77,19 +95,28 @@ def validate(data):
             for pair, pattern in patterns.items():
                 check_fields(pattern, ('phrase', 'activity', 'explanation'), f'School {pair}')
                 require(pair.split('-')[1] in pattern['phrase'].split(), f'School {pair} 缺少物品名')
-        nodes, ids, words = [], set(), set()
+        nodes, ids, words, clues, photos = [], set(), set(), set(), set()
         for index, row in enumerate(rows):
             check_fields(row, NODE_FIELDS, f'{key} 分支 {index + 1}')
             node_id, word = row['id'], row['en'].strip().casefold()
             require(re.fullmatch(KEY, node_id) and node_id not in ids, f'{key} 分支 ID 无效或重复：{node_id}')
             require(word not in words, f'{key} 重复英文选项：{word}')
+            require(row['zh'].strip() not in clues, f'{key} 重复中文线索')
             require(re.search('[一-龥]', row['hint']) and not re.search('[A-Za-z]', row['hint']),
                     f'{key}/{node_id} 需要中文提示')
             if key == 'school':
                 require(node_id == word == SCHOOL_WORDS[index], f'School 造句位置 {index + 1}')
+            photo = resolve_photo(row['photo'], manifests)
+            require(photo['url'] not in photos, f'{key} 分支照片重复')
+            require(('quiz' in row) == (key in QUIZ_MAPS), f'{key}/{node_id} 补句配置不符')
+            node = {**row, 'photo': photo}
+            if key in QUIZ_MAPS:
+                node['quiz'] = sentence_quiz(row, f'{key}/{node_id}')
             ids.add(node_id)
             words.add(word)
-            nodes.append({**row, 'photo': resolve_photo(row['photo'], manifests)})
+            clues.add(row['zh'].strip())
+            photos.add(photo['url'])
+            nodes.append(node)
         maps.append({**chart, 'nodes': nodes})
     return maps
 

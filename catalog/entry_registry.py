@@ -297,7 +297,7 @@ SPECIAL_ENTRIES = (
      'blurb': 'I 和 me 怎么选？从人称、物主等八类代词入手，看音标和双语例句，跟着家长一起开口练。'},
     {'route': 'word-mind-maps', 'subject': '英语', 'area': 'english', 'icon': 'pairs', 'color': 'english',
      'name': '英语单词思维导图', 'tag': '看图想单词 →',
-     'blurb': '看照片学 take 的搭配，用 School 图里的词造句，再找一找和 happy 意思相近、相反的词。遮住英文，你还记得几个？'},
+     'blurb': '踢球、弹琴、玩积木，play 后面怎么接？看照片学 take、School、happy、play、sun、water 六组词，遮住英文回忆，再试着说一句话。'},
     {'route': 'english-mnemonics', 'subject': '英语', 'area': 'english', 'icon': 'phrases', 'color': 'english',
      'name': '英语口诀', 'tag': '记一句，试一题 →',
      'blurb': 'a 还是 an？借入用 borrow 还是 lend？用中文短口诀记住区别，对照英文例句，再换一道题试试。'},

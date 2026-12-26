@@ -86,6 +86,64 @@ async function fit(page, map) {
   assert(await page.locator('.mm-bank button:focus').count());
 }
 
+async function quiz(page, map) {
+  if (!map.nodes[0].quiz) {
+    assert.equal(await page.locator('.mm-modes [data-mode="quiz"]').count(), 0);
+    return;
+  }
+  await mode(page, 'quiz');
+  const part = page.locator('.mm-quiz');
+  const choices = part.locator('.mm-options button');
+  const pick = text => part.getByRole('button', {name: text, exact: true}).press('Enter');
+  const seen = new Set();
+  let retry;
+  for (const index of map.nodes.keys()) {
+    const translation = await part.locator('h3').innerText();
+    const current = map.nodes.find(item => item.translation === translation);
+    assert(current);
+    const {answer, others} = current.quiz;
+    const options = await choices.allTextContents();
+    assert.deepEqual([...options].sort(), [answer, ...others].sort());
+    assert.equal(await part.locator('.mm-gap').textContent(), current.sentence.replace(current.en, current.en.replace(answer, '___')));
+    assert.equal(await part.locator('[data-say]').count(), 0);
+    assert(await page.locator('.mm-field').isHidden());
+    if (!index) {
+      retry = current;
+      for (const wrong of others) await pick(wrong);
+      assert((await page.innerText('#mm-message')).includes(current.hint));
+      assert.equal(await page.innerText('#mm-count'), '已完成 0 / ' + map.nodes.length);
+      await mode(page, 'recall');
+      await mode(page, 'quiz');
+      assert.deepEqual(await choices.allTextContents(), options);
+      assert.equal(await part.locator('.mm-options button:disabled').count(), 2);
+    }
+    await pick(answer);
+    assert.equal(await part.locator('.mm-gap').textContent(), current.sentence);
+    assert.equal(await part.locator('.mm-primary:focus').count(), 1);
+    await part.locator('.mm-audio').click();
+    assert.deepEqual(await page.evaluate(() => window.spoken.at(-1)), [current.sentence, 'en-US']);
+    if (!index) {
+      await mode(page, 'look');
+      await mode(page, 'quiz');
+      assert.equal(await part.locator('.mm-gap').textContent(), current.sentence);
+    }
+    await part.locator('.mm-primary').press('Enter');
+    seen.add(current.id);
+  }
+  assert.equal(seen.size, map.nodes.length);
+  await page.locator('[data-retry]').press('Enter');
+  assert.equal(await part.locator('h3').innerText(), retry.translation);
+  assert.equal(await page.innerText('#mm-count'), '已完成 0 / 1');
+  assert.equal(await part.locator('.mm-options button:focus').count(), 1);
+  assert.equal(await part.locator('.mm-options button:enabled').count(), 3);
+  await pick(retry.quiz.answer);
+  await part.locator('.mm-primary').press('Enter');
+  assert(await page.locator('[data-retry]').isHidden());
+  await page.locator('[data-again]').click();
+  assert.equal(await page.innerText('#mm-count'), '已完成 0 / ' + map.nodes.length);
+  assert.equal(await choices.count(), 3);
+}
+
 async function speak(page, map) {
   await mode(page, 'talk');
   if (map.id === 'school') {
@@ -104,20 +162,21 @@ async function speak(page, map) {
     assert.equal(seen.size, 16);
   } else {
     const seen = new Set();
+    const prompt = page.locator('.mm-talk .mm-speaking');
     for (let i = 0; i < map.nodes.length; i++) {
-      const translation = await page.innerText('.mm-speaking h3');
+      const translation = await prompt.locator('h3').innerText();
       const item = map.nodes.find(n => n.translation === translation);
       assert(item);
-      await page.locator('.mm-speaking .mm-primary').click();
-      assert.equal(await page.innerText('.mm-speaking strong'), item.sentence);
+      await prompt.locator('.mm-primary').click();
+      assert.equal(await prompt.locator('strong').innerText(), item.sentence);
       assert.deepEqual(await page.evaluate(() => window.spoken.at(-1)), [item.sentence, 'en-US']);
-      await page.locator('.mm-speaking .mm-rate button').nth(i ? 1 : 0).click();
+      await prompt.locator('.mm-rate button').nth(i ? 1 : 0).click();
       seen.add(item.id);
     }
     assert.equal(seen.size, map.nodes.length);
     await page.locator('[data-retry]').click();
     assert.equal(await page.innerText('#mm-count'), '已完成 0 / 1');
-    assert(await page.locator('.mm-speaking button:focus').count());
+    assert(await prompt.locator('button:focus').count());
   }
 }
 
@@ -138,9 +197,10 @@ async function main() {
         await checkCards(page, map);
         await recall(page, map);
         await fit(page, map);
+        await quiz(page, map);
         await speak(page, map);
         assert.deepEqual(errors, []);
-        console.log(width, height, map.en, '点读、回忆、配对和口述通过');
+        console.log(width, height, map.en, map.nodes[0].quiz ? '点读、回忆、配对、补句和口述通过' : '点读、回忆、配对和口述通过');
       }
     }
   } finally {
