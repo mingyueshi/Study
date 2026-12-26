@@ -2230,5 +2230,593 @@
         }
       }
     ]
+  },
+  {
+    "id": "weather",
+    "en": "weather",
+    "zh": "天气",
+    "ipa": "ˈweðɚ",
+    "question": "看窗外的天气，出门带什么？",
+    "label": "看天选物",
+    "guide": "先看左边的天空、路面和旗子，说出天气。再从右边选一样东西，想想用它做什么。",
+    "photo_prompt": "左边看天气，右边找物品。遮住一边，试着说出另一边的搭档。",
+    "nodes": [
+      {
+        "id": "sunny",
+        "en": "sunny",
+        "zh": "晴朗的",
+        "ipa": "ˈsʌni",
+        "group": "看阳光",
+        "hint": "阳光明亮，树梢映在蓝天上。",
+        "note": "太阳是 sun。先多写一个 n，再加 y，就变成了描述天气的 sunny。",
+        "sentence": "It is sunny today.",
+        "translation": "今天阳光明媚。",
+        "photo": "mindmaps/sunny",
+        "quiz": {
+          "answer": "sunny",
+          "others": [
+            "rainy",
+            "snowy"
+          ]
+        },
+        "partner": {
+          "id": "cap",
+          "prompt": "想挡住照到眼睛的阳光。哪样东西戴在头上，前面伸出一道帽檐？"
+        }
+      },
+      {
+        "id": "rainy",
+        "en": "rainy",
+        "zh": "多雨的，下雨的",
+        "ipa": "ˈreɪni",
+        "group": "找水花",
+        "hint": "水从棚沿往下滴，街面的积水上溅起水花。",
+        "note": "雨是 rain，加上 y 变成 rainy。一个雨天可以说 a rainy day。",
+        "sentence": "We read indoors on rainy days.",
+        "translation": "下雨天我们在屋里读书。",
+        "photo": "mindmaps/rainy",
+        "quiz": {
+          "answer": "rainy",
+          "others": [
+            "windy",
+            "sunny"
+          ]
+        },
+        "partner": {
+          "id": "umbrella",
+          "prompt": "雨点往下落，手里撑开什么可以挡住雨水？"
+        }
+      },
+      {
+        "id": "windy",
+        "en": "windy",
+        "zh": "有风的",
+        "ipa": "ˈwɪndi",
+        "group": "看旗子",
+        "hint": "看不见风，可是旗子被吹得展开了。",
+        "note": "风是 wind，加上 y 变成 windy。说今天有风，可以从 It is 开始。",
+        "sentence": "The flag waves on a windy day.",
+        "translation": "有风的日子里，旗子随风飘动。",
+        "photo": "mindmaps/windy",
+        "quiz": {
+          "answer": "windy",
+          "others": [
+            "snowy",
+            "rainy"
+          ]
+        },
+        "partner": {
+          "id": "kite",
+          "prompt": "有微风时，哪样玩具能让你牵着一根线，把它放上天空？"
+        }
+      },
+      {
+        "id": "snowy",
+        "en": "snowy",
+        "zh": "多雪的，积雪的",
+        "ipa": "ˈsnoʊi",
+        "group": "找白雪",
+        "hint": "树木之间的小路变白了，两边堆着厚厚的雪。",
+        "note": "雪是 snow，加上 y 变成 snowy。它还可以描述盖着雪的地方，比如 a snowy path。",
+        "sentence": "We walk along a snowy path.",
+        "translation": "我们沿着一条积雪的小路走。",
+        "photo": "mindmaps/snowy",
+        "quiz": {
+          "answer": "snowy",
+          "others": [
+            "sunny",
+            "windy"
+          ]
+        },
+        "partner": {
+          "id": "gloves",
+          "prompt": "想捏个雪球，哪样东西能套在双手上保暖？"
+        }
+      },
+      {
+        "id": "cap",
+        "en": "cap",
+        "zh": "鸭舌帽",
+        "ipa": "kæp",
+        "group": "挡阳光",
+        "hint": "帽子前面伸出一块弯弯的帽檐，能给眼睛遮阳。",
+        "note": "hat 是帽子的常用说法。照片里这种前面有帽檐的棒球帽叫 baseball cap。",
+        "sentence": "I wear a cap to shade my eyes.",
+        "translation": "我戴鸭舌帽给眼睛遮阳。",
+        "photo": "mindmaps/cap",
+        "quiz": {
+          "answer": "cap",
+          "others": [
+            "kite",
+            "gloves"
+          ]
+        },
+        "partner": {
+          "id": "sunny",
+          "prompt": "戴上帽子遮一遮刺眼的阳光。左边哪张照片里阳光最明亮？"
+        }
+      },
+      {
+        "id": "umbrella",
+        "en": "umbrella",
+        "zh": "雨伞",
+        "ipa": "ʌmˈbrelə",
+        "group": "挡雨水",
+        "hint": "红色的伞面撑开了，下面有一根弯弯的手柄。",
+        "note": "umbrella 的第一个音是元音，一把伞说 an umbrella。",
+        "sentence": "I open my umbrella in the rain.",
+        "translation": "我在雨中撑开雨伞。",
+        "photo": "mindmaps/umbrella",
+        "quiz": {
+          "answer": "umbrella",
+          "others": [
+            "cap",
+            "kite"
+          ]
+        },
+        "partner": {
+          "id": "rainy",
+          "prompt": "水滴打在伞面上，地上的水花也溅起来了。左边是哪种天气？"
+        }
+      },
+      {
+        "id": "kite",
+        "en": "kite",
+        "zh": "风筝",
+        "ipa": "kaɪt",
+        "group": "迎着风",
+        "hint": "一根细线牵着天上的彩色三角形。",
+        "note": "放风筝用 fly a kite。说手里牵着的风筝，可以用 my kite。",
+        "sentence": "I fly my kite in the park.",
+        "translation": "我在公园里放风筝。",
+        "photo": "mindmaps/kite",
+        "quiz": {
+          "answer": "kite",
+          "others": [
+            "cap",
+            "umbrella"
+          ]
+        },
+        "partner": {
+          "id": "windy",
+          "prompt": "风筝要借风飞起来。左边哪种天气能让旗子也飘起来？"
+        }
+      },
+      {
+        "id": "gloves",
+        "en": "gloves",
+        "zh": "手套",
+        "ipa": "ɡlʌvz",
+        "group": "暖双手",
+        "hint": "一只套左手，一只套右手，每根手指都有自己的位置。",
+        "note": "一只手套叫 a glove。一副有两只，所以说 a pair of gloves。",
+        "sentence": "I wear gloves to make snowballs.",
+        "translation": "我戴着手套捏雪球。",
+        "photo": "wear/gloves",
+        "quiz": {
+          "answer": "gloves",
+          "others": [
+            "kite",
+            "umbrella"
+          ]
+        },
+        "partner": {
+          "id": "snowy",
+          "prompt": "戴好手套去捏雪球。左边哪张照片里的小路上积了雪？"
+        }
+      }
+    ]
+  },
+  {
+    "id": "job",
+    "en": "job",
+    "zh": "职业，工作",
+    "ipa": "dʒɑːb",
+    "question": "看看他们在做什么，能猜出职业吗？",
+    "label": "职业与工作",
+    "guide": "先看左边的人在做什么，再找右边的成品、交通工具或用具。试着把同一行的两个词放进一句话里。",
+    "photo_prompt": "左边看动作猜职业，右边认物品。说说谁做出了它，或者谁在工作时会用到它。",
+    "nodes": [
+      {
+        "id": "baker",
+        "en": "baker",
+        "zh": "面包师",
+        "ipa": "ˈbeɪkɚ",
+        "group": "在炉边",
+        "hint": "长长的木铲把面饼送进热炉子里。",
+        "note": "烘烤用 bake。它已经有结尾的 e，再加一个 r 就得到 baker。",
+        "sentence": "The baker puts the dough in the oven.",
+        "translation": "面包师把面团送进烤炉。",
+        "photo": "mindmaps/baker",
+        "quiz": {
+          "answer": "baker",
+          "others": [
+            "pilot",
+            "painter"
+          ]
+        },
+        "partner": {
+          "id": "bread",
+          "prompt": "面团在烤炉里烤得金黄。面包师做出的这种食物叫什么？"
+        }
+      },
+      {
+        "id": "pilot",
+        "en": "pilot",
+        "zh": "飞行员",
+        "ipa": "ˈpaɪlət",
+        "group": "在驾驶舱",
+        "hint": "坐在飞机驾驶舱里，面前有许多仪表和开关。",
+        "note": "pilot 指驾驶飞机的人。把飞行员和飞机连起来说，试试 A pilot flies a plane.",
+        "sentence": "The pilot checks the controls before takeoff.",
+        "translation": "飞行员在起飞前检查操纵装置。",
+        "photo": "mindmaps/pilot",
+        "quiz": {
+          "answer": "pilot",
+          "others": [
+            "farmer",
+            "baker"
+          ]
+        },
+        "partner": {
+          "id": "plane",
+          "prompt": "飞行员检查完仪表，准备起飞。哪种交通工具有机翼，能飞上天空？"
+        }
+      },
+      {
+        "id": "painter",
+        "en": "painter",
+        "zh": "画家",
+        "ipa": "ˈpeɪntɚ",
+        "group": "在画布前",
+        "hint": "面对湖面，手里的笔正把景色画在画布上。",
+        "note": "画画可以用 paint，加上 er 就是 painter。这个词也能指油漆工，这里看画布就知道是在说画家。",
+        "sentence": "The painter paints the lake.",
+        "translation": "画家正在画这片湖。",
+        "photo": "mindmaps/painter",
+        "quiz": {
+          "answer": "painter",
+          "others": [
+            "pilot",
+            "farmer"
+          ]
+        },
+        "partner": {
+          "id": "brush",
+          "prompt": "画家想蘸一点蓝颜料画湖水。哪件用具有细长的笔杆和柔软的笔毛？"
+        }
+      },
+      {
+        "id": "farmer",
+        "en": "farmer",
+        "zh": "农民",
+        "ipa": "ˈfɑːrmɚ",
+        "group": "在稻田",
+        "hint": "弯下腰收割成熟的水稻，身前是一片金黄的稻穗。",
+        "note": "农场是 farm，后面加 er 就得到 farmer。试着把工作地点和人连起来记。",
+        "sentence": "The farmer grows rice.",
+        "translation": "这位农民种水稻。",
+        "photo": "mindmaps/farmer",
+        "quiz": {
+          "answer": "farmer",
+          "others": [
+            "painter",
+            "pilot"
+          ]
+        },
+        "partner": {
+          "id": "tractor",
+          "prompt": "要把犁拉过田地，农民可以开哪种后轮很大的机器？"
+        }
+      },
+      {
+        "id": "bread",
+        "en": "bread",
+        "zh": "面包",
+        "ipa": "bred",
+        "group": "烤好的食物",
+        "hint": "几个圆面包烤得金黄，外皮上还留着浅色的花纹。",
+        "note": "bread 通常作不可数名词。说一条面包用 a loaf of bread，一片用 a slice of bread。",
+        "sentence": "The baker makes fresh bread.",
+        "translation": "面包师做出新鲜的面包。",
+        "photo": "cook/oven",
+        "quiz": {
+          "answer": "bread",
+          "others": [
+            "brush",
+            "tractor"
+          ]
+        },
+        "partner": {
+          "id": "baker",
+          "prompt": "从揉面到出炉，谁的工作是烤面包？"
+        }
+      },
+      {
+        "id": "plane",
+        "en": "plane",
+        "zh": "飞机",
+        "ipa": "pleɪn",
+        "group": "飞上天空",
+        "hint": "白色的机身两边伸出长长的机翼，起飞时还能看见轮子。",
+        "note": "这里的 plane 是 airplane 的简短说法。坐飞机去旅行可以说 travel by plane。",
+        "sentence": "The plane takes off from the runway.",
+        "translation": "飞机从跑道上起飞。",
+        "photo": "catch/plane",
+        "quiz": {
+          "answer": "plane",
+          "others": [
+            "tractor",
+            "brush"
+          ]
+        },
+        "partner": {
+          "id": "pilot",
+          "prompt": "飞机沿着跑道加速，谁坐在驾驶舱里操纵这架飞机？"
+        }
+      },
+      {
+        "id": "brush",
+        "en": "brush",
+        "zh": "画笔",
+        "ipa": "brʌʃ",
+        "group": "蘸颜料",
+        "hint": "一头有浅色的笔毛，另一头的笔杆上还沾着颜料。",
+        "note": "brush 可以指多种刷子。画画用的这一支也可以叫 paintbrush。",
+        "sentence": "The painter dips the brush in blue paint.",
+        "translation": "画家用画笔蘸了一点蓝颜料。",
+        "photo": "mindmaps/brush",
+        "quiz": {
+          "answer": "brush",
+          "others": [
+            "plane",
+            "tractor"
+          ]
+        },
+        "partner": {
+          "id": "painter",
+          "prompt": "谁用这支笔蘸着颜料，把湖面的景色画在画布上？"
+        }
+      },
+      {
+        "id": "tractor",
+        "en": "tractor",
+        "zh": "拖拉机",
+        "ipa": "ˈtræktɚ",
+        "group": "拉农具",
+        "hint": "绿色车身下面，后轮比前轮大，车后还连着农具。",
+        "note": "开拖拉机可以说 drive a tractor。记住结尾写作 or，读起来和 farmer 末尾的 er 很像。",
+        "sentence": "The tractor pulls a plow across the field.",
+        "translation": "拖拉机拉着犁穿过田地。",
+        "photo": "mindmaps/tractor",
+        "quiz": {
+          "answer": "tractor",
+          "others": [
+            "plane",
+            "brush"
+          ]
+        },
+        "partner": {
+          "id": "farmer",
+          "prompt": "谁在田里种庄稼，耕地时可能会用到拖拉机？"
+        }
+      }
+    ]
+  },
+  {
+    "id": "rhyme",
+    "en": "rhyme",
+    "zh": "押韵",
+    "ipa": "raɪm",
+    "question": "小船和山羊，念起来哪里像？",
+    "label": "听音找韵",
+    "guide": "听同一行的两个词。从重读的元音到词尾，读音相同就押韵。哪一对的词尾读音相同，拼法却不同？",
+    "photo_prompt": "左边说一个，右边找押韵的那个。试试只换开头的音，能不能从小船变出山羊？",
+    "nodes": [
+      {
+        "id": "boat",
+        "en": "boat",
+        "zh": "小船",
+        "ipa": "boʊt",
+        "group": "浮在水上",
+        "hint": "红色的小船浮在蓝色水面上，水里还能看见倒影。",
+        "note": "boat 和 goat 都以 /oʊt/ 收尾。先念 boat，把开头的 /b/ 换成 /ɡ/，听听小船变成了什么。",
+        "sentence": "The red boat floats on the water.",
+        "translation": "红色的小船浮在水面上。",
+        "photo": "mindmaps/boat",
+        "quiz": {
+          "answer": "boat",
+          "others": [
+            "bee",
+            "goat"
+          ]
+        },
+        "partner": {
+          "id": "goat",
+          "prompt": "和小船押韵的动物，头上有两只向后弯的角。它是谁？"
+        }
+      },
+      {
+        "id": "mouse",
+        "en": "mouse",
+        "zh": "老鼠",
+        "ipa": "maʊs",
+        "group": "细尾巴",
+        "hint": "小小的前爪凑到嘴边，细长的尾巴拖在身后。",
+        "note": "mouse 和 house 都以 /aʊs/ 收尾。读 mouse 时先闭上嘴唇发 /m/，再张嘴。",
+        "sentence": "The mouse has a long tail.",
+        "translation": "这只老鼠有一条长尾巴。",
+        "photo": "mindmaps/mouse",
+        "quiz": {
+          "answer": "mouse",
+          "others": [
+            "house",
+            "shell"
+          ]
+        },
+        "partner": {
+          "id": "house",
+          "prompt": "小老鼠顺着台阶爬到门口。哪种能住人的建筑和老鼠押韵？"
+        }
+      },
+      {
+        "id": "bee",
+        "en": "bee",
+        "zh": "蜜蜂",
+        "ipa": "biː",
+        "group": "花心采蜜",
+        "hint": "小虫停在粉色的花上，腿上还带着花粉。",
+        "note": "bee 末尾的 ee 和 key 末尾的 ey 都读 /iː/。先合上嘴唇发 /b/，再把 /iː/ 拉长一点。",
+        "sentence": "A bee lands on a flower.",
+        "translation": "一只蜜蜂落在花朵上。",
+        "photo": "mindmaps/bee",
+        "quiz": {
+          "answer": "bee",
+          "others": [
+            "bell",
+            "key"
+          ]
+        },
+        "partner": {
+          "id": "key",
+          "prompt": "和蜜蜂押韵的东西有齿，插进锁里转一转就能开门。它是什么？"
+        }
+      },
+      {
+        "id": "shell",
+        "en": "shell",
+        "zh": "贝壳",
+        "ipa": "ʃel",
+        "group": "沙地纹路",
+        "hint": "沙地上有个橘红色的小扇子，壳上的纹路从一端散开。",
+        "note": "shell 开头的 sh 合起来发一个音 /ʃ/。保留后面的 /el/，把开头换成 /b/，就能读出 bell。",
+        "sentence": "I find a shell on the sand.",
+        "translation": "我在沙地上找到一枚贝壳。",
+        "photo": "mindmaps/shell",
+        "quiz": {
+          "answer": "shell",
+          "others": [
+            "boat",
+            "house"
+          ]
+        },
+        "partner": {
+          "id": "bell",
+          "prompt": "哪件东西有手柄，摇一摇会叮当响，读起来还和贝壳押韵？"
+        }
+      },
+      {
+        "id": "goat",
+        "en": "goat",
+        "zh": "山羊",
+        "ipa": "ɡoʊt",
+        "group": "头上有角",
+        "hint": "一身白毛，头上两只长角向后弯。",
+        "note": "goat 和 boat 只差第一个字母。试着连读两遍 goat, boat，听清相同的 /oʊt/。",
+        "sentence": "The goat has two horns.",
+        "translation": "这只山羊有两只角。",
+        "photo": "mindmaps/goat",
+        "quiz": {
+          "answer": "goat",
+          "others": [
+            "boat",
+            "key"
+          ]
+        },
+        "partner": {
+          "id": "boat",
+          "prompt": "把山羊的开头换一个音，哪样红色的东西能浮在水面上？"
+        }
+      },
+      {
+        "id": "house",
+        "en": "house",
+        "zh": "房子",
+        "ipa": "haʊs",
+        "group": "门前台阶",
+        "hint": "上几级台阶就到门廊，门前还有花草。",
+        "note": "house 表示房子时，结尾读 /s/。轻轻呼气发 /h/，再接上和 mouse 一样的 /aʊs/。",
+        "sentence": "There are steps in front of the house.",
+        "translation": "房子前面有几级台阶。",
+        "photo": "go/home",
+        "quiz": {
+          "answer": "house",
+          "others": [
+            "mouse",
+            "bee"
+          ]
+        },
+        "partner": {
+          "id": "mouse",
+          "prompt": "和房子押韵的小动物，前爪很小，尾巴细长。它是谁？"
+        }
+      },
+      {
+        "id": "key",
+        "en": "key",
+        "zh": "钥匙",
+        "ipa": "kiː",
+        "group": "开门用",
+        "hint": "金属制成，一端有齿，另一端留着穿钥匙圈的孔。",
+        "note": "key 的 ey 在这个词里读 /iː/。闭眼听 key 和 bee，它们的尾音一样，拼写却不同。",
+        "sentence": "I turn the key in the lock.",
+        "translation": "我在锁里转动钥匙。",
+        "photo": "mindmaps/key",
+        "quiz": {
+          "answer": "key",
+          "others": [
+            "goat",
+            "mouse"
+          ]
+        },
+        "partner": {
+          "id": "bee",
+          "prompt": "和钥匙押韵的小虫，常在花间飞来飞去采花蜜。它是谁？"
+        }
+      },
+      {
+        "id": "bell",
+        "en": "bell",
+        "zh": "手摇铃",
+        "ipa": "bel",
+        "group": "摇一摇",
+        "hint": "握住深色木柄轻轻一摇，金属铃就能发出声音。",
+        "note": "bell 和 shell 都以 ell 结尾，读 /el/。两个 l 在这里合起来发一个 /l/ 音。",
+        "sentence": "I ring the bell.",
+        "translation": "我摇响手铃。",
+        "photo": "senses/bell",
+        "quiz": {
+          "answer": "bell",
+          "others": [
+            "shell",
+            "house"
+          ]
+        },
+        "partner": {
+          "id": "shell",
+          "prompt": "手铃的声音传到海边。沙地上哪样有扇形花纹的东西和铃押韵？"
+        }
+      }
+    ]
   }
 ]

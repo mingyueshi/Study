@@ -15,6 +15,8 @@
   const prompt = $('#mm-question');
   const message = $('#mm-message');
   const quiz = $('.mm-quiz');
+  const listen = $('.mm-listen');
+  const listenToggle = $('.mm-listen-toggle');
   const photoToggle = $('.mm-photo-toggle');
   const spellToggle = $('.mm-spell-toggle');
   const photosOnly = () => mode === 'recall' && photoToggle?.querySelector('input').checked;
@@ -40,17 +42,23 @@
     const trigger = event.target.closest('[data-say]');
     if (!trigger) return;
     event.stopPropagation(); // 由这里传入失败处理，避免页面级点读委托再读一遍。
+    readEnglish(trigger.dataset.say);
+  });
+
+  function readEnglish(text) {
     stopAudio();
     const id = speech;
     const status = $(dialog.open ? '.mm-dialog .mm-speech' : '.mm-sheet .mm-speech');
     const fail = () => {
       if (id !== speech) return;
-      status.textContent = '暂时无法点读。可以先看英文跟读，或在朗读设置中选择其他发音人。';
+      status.textContent = mode === 'listen' && !round.revealed
+        ? '暂时无法点读。可以点“中文提示”继续，或在朗读设置中选择其他发音人。'
+        : '暂时无法点读。可以先看英文跟读，或在朗读设置中选择其他发音人。';
       status.hidden = false;
     };
     if (!window.TTS) return fail();
-    window.TTS.speak(trigger.dataset.say, {lang: 'en-US', onerror: fail});
-  });
+    window.TTS.speak(text, {lang: 'en-US', onerror: fail});
+  }
 
   function element(tag, text, className) {
     const el = document.createElement(tag);
@@ -188,6 +196,7 @@
     look: map.question,
     recall: '看图说英语，再点照片核对。',
     fit: '把英文放回对应的照片旁。',
+    listen: '听一个单词，选出对应的照片。',
     partner: '看照片，按提示找出它的英文搭档。',
     quiz: '看照片，选出符合中文意思的部分，补全句子。',
     talk: school ? '选一个人、一种动作、一样物品和一个地点。' : '看照片和中文，试着说出完整的一句话。',
@@ -201,6 +210,7 @@
 
   function focusExercise() {
     const first = mode === 'recall' ? $('.mm-branch.is-blank .mm-card')
+      : mode === 'listen' ? listen.querySelector('[data-replay]')
       : choosing() ? quiz.querySelector('.mm-spell input, .mm-options button:enabled')
       : mode === 'fit' ? bank.querySelector('button') : talk.querySelector('button');
     first.focus({preventScroll: true});
@@ -216,16 +226,16 @@
 
   function change(next) {
     stopAudio();
-    mode = root.dataset.mode = next;
+    mode = root.dataset.mode = next === 'fit' && listenToggle?.querySelector('input').checked ? 'listen' : next;
     if (mode !== 'look' && !builder() && !rounds[mode]) rounds[mode] = newRound(nodes);
     round = rounds[mode];
     root.querySelectorAll('.mm-modes button').forEach(el => {
-      el.setAttribute('aria-pressed', String(el.dataset.mode === mode));
+      el.setAttribute('aria-pressed', String(el.dataset.mode === next));
     });
     $('.mm-search').hidden = mode !== 'look';
     $('.mm-more').hidden = mode !== 'look';
     $('.mm-instruction').hidden = mode !== 'look';
-    $('.mm-field').hidden = mode === 'talk' || choosing();
+    $('.mm-field').hidden = mode === 'talk' || mode === 'listen' || choosing();
     $('.mm-exercise').hidden = mode === 'look' || builder();
     $('.mm-progress').hidden = mode === 'look' || builder();
     $('.mm-credits').hidden = mode !== 'look';
@@ -235,6 +245,7 @@
   function paint() {
     const complete = round && round.done.size === round.pool.length;
     if (photoToggle) photoToggle.hidden = mode !== 'recall' || Boolean(complete);
+    if (listenToggle) listenToggle.hidden = mode !== 'fit' && mode !== 'listen';
     if (spellToggle) spellToggle.hidden = mode !== 'quiz' || complete || round.revealed;
     prompt.textContent = spelling() && !complete
       ? '看照片和中文，拼出缺少的单词。' : instructions[mode];
@@ -258,6 +269,10 @@
     }
     if (!$('.mm-field').hidden) cards.forEach(paintCard);
     if (!bank.hidden) drawBank();
+    if (listen) {
+      listen.hidden = mode !== 'listen' || complete;
+      if (!listen.hidden) listenForWord();
+    }
     if (!quiz.hidden) {
       quiz.setAttribute('aria-label', mode === 'partner' ? '找搭档' : '看图补句');
       if (mode === 'partner') findPartner();
@@ -270,6 +285,7 @@
   }
 
   photoToggle?.addEventListener('change', paint);
+  listenToggle?.addEventListener('change', () => change('fit'));
   spellToggle?.addEventListener('change', () => {
     if (round.question) round.question.showChoices = false;
     paint();
@@ -410,7 +426,61 @@
     stopAudio();
     round.revealed = true;
     paint();
-    quiz.querySelector('.mm-primary').focus();
+    (mode === 'listen' ? listen : quiz).querySelector('.mm-primary').focus();
+  }
+
+  function listenForWord() {
+    const node = round.pool[round.done.size];
+    // 同行搭档一定出现，押韵词要听清开头才好分辨。重练时也从全图取图。
+    const pair = byId.get(node.partner.id);
+    const others = nodes.filter(item => item !== node && item !== pair);
+    const question = currentQuestion([node, pair, ...shuffle(others).slice(0, 2)]);
+    const actions = element('div', '', 'mm-listen-actions');
+    const grid = element('div', '', 'mm-listen-grid');
+    grid.setAttribute('role', 'group');
+    grid.setAttribute('aria-label', '选择听到的单词对应的照片');
+    function feedback() {
+      const retry = question.tried.size ? '再试试。' : '';
+      message.textContent = retry + (question.hinted ? node.zh + ' · ' + node.hint : '');
+    }
+    if (round.revealed) {
+      const word = element('strong', node.en);
+      word.lang = 'en';
+      actions.append(word, element('span', '/' + node.ipa + '/　' + node.zh),
+        sayButton(node.en), nextButton(node));
+    } else {
+      const replay = button('再听一遍', () => readEnglish(node.en), 'mm-primary');
+      replay.dataset.replay = '';
+      replay.prepend($('.mm-hub svg').cloneNode(true));
+      const hint = button('中文提示', () => {
+        question.hinted = true;
+        round.again.add(node);
+        feedback();
+      });
+      hint.dataset.hint = '';
+      actions.append(replay, hint);
+      feedback();
+    }
+    question.options.forEach((option, index) => {
+      const figure = practicePhoto(option);
+      const image = figure.querySelector('img');
+      const pick = button('', () => {
+        if (option === node) return revealAnswer();
+        question.tried.add(option);
+        round.again.add(node);
+        pick.disabled = true;
+        feedback();
+        grid.querySelector('button:enabled').focus();
+      }, 'mm-pick');
+      pick.disabled = round.revealed || question.tried.has(option);
+      const correct = round.revealed && option === node;
+      pick.classList.toggle('is-correct', correct);
+      image.replaceWith(pick);
+      pick.append(image, element('span', correct ? '✓ ' + node.en : String(index + 1)));
+      grid.append(figure);
+    });
+    listen.replaceChildren(actions, grid);
+    if (!round.revealed) readEnglish(node.en);
   }
 
   function optionsFor(node, choices, answer, hint, label) {
@@ -511,8 +581,16 @@
       const sentence = element('strong', target.sentence);
       sentence.lang = 'en';
       example.append(sentence, sayButton(target.sentence));
-      model.append(element('h3', '找对了！试着读一读。'), example,
-        element('p', target.translation), nextButton(node));
+      if (map.id === 'rhyme') {
+        const pair = button('听一对　/' + node.ipa + '/　/' + target.ipa + '/');
+        pair.dataset.pairAudio = '';
+        pair.dataset.say = node.en + ', ' + target.en + '.';
+        pair.prepend($('.mm-hub svg').cloneNode(true));
+        model.append(pair);
+      } else {
+        model.append(element('h3', '找对了！试着读一读。'));
+      }
+      model.append(example, element('p', target.translation), nextButton(node));
       quiz.replaceChildren(partnerCard(node), partnerCard(target), model);
     } else {
       // 即便只重练一道题，也从整张导图的另一列给出选项。

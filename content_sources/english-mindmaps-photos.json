@@ -539,5 +539,177 @@
     "url": "https://commons.wikimedia.org/wiki/File:20130824_grecia_263b_(9640353800).jpg",
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "sunny": {
+    "file": "sunny.jpg",
+    "alt": "蓝天中阳光明亮，左下方能看到深色的树梢。",
+    "caption": "在照片里找找最亮的地方，再看看树梢的颜色。",
+    "author": "TheUltimateGrass",
+    "url": "https://commons.wikimedia.org/wiki/File:The_Sun_behind_some_Trees.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "rainy": {
+    "file": "rainy.jpg",
+    "alt": "雨水从黄色棚沿流下，街道的积水上溅起一片水花。",
+    "caption": "从棚沿看到路面，找出两处正在下雨的线索。",
+    "author": "Christophe95",
+    "url": "https://commons.wikimedia.org/wiki/File:Heavy_rain_in_Hanoi.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "windy": {
+    "file": "windy.jpg",
+    "alt": "一面蓝黄相间的旗子从旗杆向右飘起，旗面上起了波纹。",
+    "caption": "指一指旗子飘向哪边，猜猜风往哪边吹。",
+    "author": "Petey21（原作）、Itzuvit（改作）",
+    "url": "https://commons.wikimedia.org/wiki/File:Swedish_flag-2.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "snowy": {
+    "file": "snowy.jpg",
+    "alt": "白雪盖住了树木之间的小路，路两旁的雪堆得更高。",
+    "caption": "沿着小路看一看，哪里堆着厚厚的白雪？",
+    "author": "Reshaiq Bayramli",
+    "url": "https://commons.wikimedia.org/wiki/File:A_snow-covered_rural_road.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "cap": {
+    "file": "cap.jpg",
+    "alt": "木桌上放着一顶蓝色棒球帽，帽檐向前伸出。",
+    "caption": "找一找帽子上能给眼睛遮阳的部分。",
+    "author": "Will Daan",
+    "url": "https://commons.wikimedia.org/wiki/File:Blue_baseball_cap_on_wooden_table.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "umbrella": {
+    "file": "umbrella.jpg",
+    "alt": "一把撑开的红伞斜放着，弯曲的木柄和伞面边缘抵着地面。",
+    "caption": "从弯弯的手柄沿着伞杆，找到能挡雨的部分。",
+    "author": "DLG Images",
+    "author_url": "https://www.directline.com/",
+    "url": "https://commons.wikimedia.org/wiki/File:Red_Umbrella_1.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "kite": {
+    "file": "kite.jpg",
+    "alt": "蓝天中飞着一只彩色的三角风筝，一根白线从风筝连向左下方。",
+    "caption": "顺着白线找到风筝，再用手指描出它的轮廓。",
+    "author": "Jonathunder",
+    "url": "https://commons.wikimedia.org/wiki/File:DeltaKite.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "baker": {
+    "file": "baker.jpg",
+    "alt": "一位面包师侧身站在炉口，用木铲把扁圆的面饼送进烤炉。",
+    "caption": "顺着木铲看，面饼要送到哪里去？",
+    "author": "travelwayoflife",
+    "url": "https://commons.wikimedia.org/wiki/File:Baking_Bread_Communal_Oven,_2011.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "pilot": {
+    "file": "pilot.jpg",
+    "alt": "飞机驾驶舱里，左座的飞行员背对镜头，右手伸向仪表板下方。",
+    "caption": "找到左边座位上的人，再看看前方一排排的仪表。",
+    "author": "Viault",
+    "url": "https://commons.wikimedia.org/wiki/File:B737-original_crew_in_cockpit_during_flight.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "painter": {
+    "file": "painter.jpg",
+    "alt": "一位画家背对镜头在湖边作画，手中的画笔正落在画布上。",
+    "caption": "找一找，湖对岸的尖顶高楼在画上哪里？",
+    "author": "Marc Merlin",
+    "url": "https://commons.wikimedia.org/wiki/File:Plein_air_painter_at_Piedmont_Park,_looking_across_Lake_Clara_Meer_at_the_Midtown_Atlanta_skyline.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "farmer": {
+    "file": "farmer.jpg",
+    "alt": "一位戴深色头巾的农民弯腰收割水稻，身前是一片金黄的稻穗。",
+    "caption": "她弯下腰，一只手拢住了什么？",
+    "author": "Nanditha Gogate, WELL Labs",
+    "url": "https://commons.wikimedia.org/wiki/File:Farmer_manually_harvesting_rice_in_Raichur,_Karnataka.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "brush": {
+    "file": "brush.jpg",
+    "alt": "一支画笔横放在深色桌面上，左端是浅色笔毛，橙黄色的笔杆上沾着颜料。",
+    "caption": "哪一端用来蘸颜料？再找找手握的位置。",
+    "author": "Maauprp1",
+    "url": "https://commons.wikimedia.org/wiki/File:PAINTBRUSH.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "tractor": {
+    "file": "tractor.jpg",
+    "alt": "一辆绿色拖拉机停在田里，后轮比前轮大，车后连着红色的犁。",
+    "caption": "从驾驶室往下看，比较前后两个轮子的大小。",
+    "author": "Martin Pettitt",
+    "url": "https://commons.wikimedia.org/wiki/File:John_Deere_6920_S_tractor.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "boat": {
+    "file": "boat.jpg",
+    "alt": "一艘红色小船浮在蓝色的水面上，水里映着红色的倒影。",
+    "caption": "先指一指船头，再在水里找找它的倒影。",
+    "author": "Tim Green",
+    "url": "https://commons.wikimedia.org/wiki/File:Little_red_boat_(4274492028).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "goat": {
+    "file": "goat.jpg",
+    "alt": "一只白山羊站在木墙旁，两只长角向后弯。",
+    "caption": "数一数山羊头上的角，再看看木墙上的影子。",
+    "author": "Klaus Nahr",
+    "url": "https://commons.wikimedia.org/wiki/File:White_Goat_With_Large_Horns.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "mouse": {
+    "file": "mouse.jpg",
+    "alt": "一只灰褐色的小老鼠蹲在碎石地上，两只前爪凑到嘴边，细尾巴伸向身后。",
+    "caption": "从尖尖的鼻子往后看，找找它的圆耳朵。",
+    "author": "Florean Fortescue",
+    "url": "https://commons.wikimedia.org/wiki/File:Mus_musculus_mit_Walnuss.JPG",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "bee": {
+    "file": "bee.jpg",
+    "alt": "一只蜜蜂停在粉色花朵的黄色花心上，后腿上有一团橙黄色的花粉。",
+    "caption": "找找蜜蜂透明的翅膀和肚子上的条纹。",
+    "author": "Emran Kassim",
+    "url": "https://commons.wikimedia.org/wiki/File:Apis_mellifera_on_a_flower_20091108.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "key": {
+    "file": "key.jpg",
+    "alt": "一把老式金属钥匙横放着，左端有齿，右端的圆柄上有个孔。",
+    "caption": "试着比画一下，哪一头要插进锁孔里？",
+    "author": "Asghar Mughal",
+    "url": "https://commons.wikimedia.org/wiki/File:Old_Key.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "shell": {
+    "file": "shell.jpg",
+    "alt": "一枚橘红色的扇形贝壳立在沙地上，壳面上还沾着沙粒。",
+    "caption": "从贝壳窄的一端出发，沿着凸起的纹路向外画一画。",
+    "author": "Bernard Spragg. NZ",
+    "url": "https://commons.wikimedia.org/wiki/File:Scallop_shell._(22635350606).jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   }
 }

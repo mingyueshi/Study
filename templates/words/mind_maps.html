@@ -2,10 +2,10 @@
 {% block title %}{{ current.en }} · 英语单词思维导图 · 乐学堂{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'study_topics/reading.css' %}?v=37b1aaceb767">
-<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=d0c168e65adf">
+<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=a049f1d317c9">
 <script src="{% static 'speech.js' %}" defer></script>
 <script src="{% static 'tts.js' %}" defer></script>
-<script src="{% static 'words/mind_maps.js' %}?v=64f743ec8df4" defer></script>
+<script src="{% static 'words/mind_maps.js' %}?v=239c3fd74b24" defer></script>
 {{ maps|json_script:'mind-maps-data' }}
 <div class="mm" data-map="{{ current.id }}" data-selected="{{ selected.id|default:'' }}" data-mode="look">
   <svg class="mm-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -102,6 +102,15 @@
         {% elif current.id == 'shape' %}
         <a href="{% url 'english-cut' %}">换种切法，形状会变吗？</a>
         <a href="?map=play&amp;node=chess">在棋盘上下棋怎么说？</a>
+        {% elif current.id == 'weather' %}
+        <a href="?map=water&amp;node=rain">从雨天回到雨滴</a>
+        <a href="{% url 'english-wear' %}">戴帽子和戴手套怎么说？</a>
+        {% elif current.id == 'job' %}
+        <a href="?map=food&amp;node=flour">面包师用的面粉从哪儿来？</a>
+        <a href="{% url 'english-grow' %}">农民种庄稼怎么说？</a>
+        {% elif current.id == 'rhyme' %}
+        <a href="{% url 'phonetics' %}">听一听元音和辅音</a>
+        <a href="?map=baby&amp;node=duckling">换个方法记动物和幼崽</a>
         {% endif %}
         <a href="{% url 'scenario-words' %}">场景单词</a>
       </nav>
@@ -112,6 +121,7 @@
           <h2 id="mm-question">{{ current.question }}</h2>
           <div class="mm-progress" hidden>
             {% if current.photo_prompt %}<label class="mm-photo-toggle" hidden><input type="checkbox" autocomplete="off">只看照片</label>{% endif %}
+            {% if can_listen %}<label class="mm-listen-toggle" hidden><input type="checkbox" autocomplete="off">听音找图</label>{% endif %}
             {% if can_spell %}<label class="mm-spell-toggle" hidden><input type="checkbox" autocomplete="off">自己拼写</label>{% endif %}
             <span role="status" id="mm-count"></span><button type="button" data-restart>重新开始</button>
           </div>
@@ -148,6 +158,7 @@
             {% endfor %}
           </div>
         </div>
+        {% if can_listen %}<section class="mm-listen" aria-label="听音找图" hidden></section>{% endif %}
         <section class="mm-quiz" aria-label="看图补句" hidden></section>
         <section class="mm-talk" aria-label="说一说" hidden></section>
         <p class="mm-instruction">{{ current.guide }}点照片看例句，点喇叭听发音。</p>

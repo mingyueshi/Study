@@ -6,6 +6,7 @@ const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const url = new URL('/words/maps/', process.argv[2] || 'http://127.0.0.1:8012');
 const maps = require('../content_sources/english-mind-maps.json');
 const photos = require('../content_sources/english-mindmaps-photos.json');
+const listenMaps = ['weather', 'job', 'rhyme'];
 const engine = process.argv[3] || 'chromium';
 const mode = (page, name) => page.locator(`.mm-modes [data-mode="${name}"]`).click();
 const branch = (page, id) => page.locator(`.mm-branch[data-key="${id}"]`);
@@ -18,6 +19,7 @@ async function open(page, map) {
     window.spoken = [];
     window.SpeechKit.speak = (text, options) => {
       window.spoken.push([text, options.lang]);
+      window.lastSpeechError = options.onerror;
       if (window.noAudio) options.onerror({error: 'not-supported'});
     };
   });
@@ -65,6 +67,7 @@ async function checkCards(page, map) {
   await page.evaluate(() => { window.noAudio = true; });
   await page.locator('.mm-hub').click();
   assert(await page.locator('.mm-sheet .mm-speech').isVisible());
+  await page.evaluate(() => { window.noAudio = false; });
 }
 
 async function recall(page, map) {
@@ -139,6 +142,88 @@ async function fit(page, map) {
   assert(await page.locator('.mm-bank button:focus').count());
 }
 
+async function listen(page, map) {
+  const toggle = page.locator('.mm-listen-toggle input');
+  if (!listenMaps.includes(map.id)) {
+    assert.equal(await toggle.count(), 0);
+    return;
+  }
+  const part = page.locator('.mm-listen');
+  const choices = part.locator('.mm-listen-grid button.mm-pick');
+  const status = page.locator('.mm-sheet .mm-speech');
+  const sources = await page.locator('.mm-branch').evaluateAll(cards =>
+    Object.fromEntries(cards.map(card => [card.dataset.key, card.querySelector('img').src])));
+  const images = () => choices.locator('img').evaluateAll(items => items.map(img => img.alt && img.naturalWidth && img.src));
+  const retry = new Set();
+  const seen = new Set();
+  await page.evaluate(() => { window.spoken = []; });
+  await toggle.press('Space');
+  assert.equal(await page.locator('.mm').getAttribute('data-mode'), 'listen');
+  assert.equal(await page.locator('.mm-modes [data-mode="fit"]').getAttribute('aria-pressed'), 'true');
+  assert(await part.isVisible());
+  assert(await page.locator('.mm-field').isHidden());
+  assert(await page.locator('.mm-bank').isHidden());
+
+  async function answer(index) {
+    const spoken = await page.evaluate(() => window.spoken.splice(0));
+    const node = map.nodes.find(item => item.en === spoken[0]?.[0]);
+    assert(node, '出题时应自动朗读导图中的单词');
+    assert.deepEqual(spoken, [[node.en, 'en-US']]);
+    const text = await page.innerText('.mm-sheet');
+    assert(!text.includes(node.en) && !text.includes(node.zh) && !text.includes(node.translation));
+    const options = await images();
+    assert.equal(await choices.count(), 4);
+    assert.equal(new Set(options).size, 4);
+    assert(options.every(src => Object.values(sources).includes(src)));
+    assert(options.includes(sources[node.partner.id]));
+    const correct = options.indexOf(sources[node.id]);
+    assert(correct >= 0);
+    if (index === undefined) assert(retry.delete(node.id));
+    else seen.add(node.id);
+    if (index === 0) {
+      retry.add(node.id);
+      await page.evaluate(() => { window.oldError = window.lastSpeechError; window.noAudio = true; });
+      await part.locator('[data-replay]').press('Enter');
+      assert.deepEqual(await page.evaluate(() => window.spoken), [[node.en, 'en-US']]);
+      assert(await status.isVisible());
+      const wrong = choices.nth((correct + 1) % 4);
+      await wrong.press('Space');
+      assert(await wrong.isDisabled());
+      assert.equal(await page.innerText('#mm-count'), '已完成 0 / 8');
+      await mode(page, 'look');
+      await page.evaluate(() => { window.noAudio = false; window.oldError({error: 'not-supported'}); });
+      assert(await status.isHidden());
+      assert(await toggle.isHidden());
+      await mode(page, 'fit');
+      assert(await toggle.isChecked());
+      assert.deepEqual(await images(), options);
+      assert(await wrong.isDisabled());
+    }
+    if (index === 1) {
+      retry.add(node.id);
+      await part.locator('[data-hint]').press('Enter');
+      const hint = await page.innerText('.mm-sheet');
+      assert(hint.includes(node.zh) || hint.includes(node.hint));
+      assert(!hint.includes(node.en));
+    }
+    await choices.nth(correct).press('Enter');
+    assert((await part.innerText()).includes(node.en));
+    assert.equal(await part.locator('.mm-primary:focus').count(), 1);
+    await page.evaluate(() => { window.spoken = []; });
+    await part.locator('.mm-primary').press('Enter');
+  }
+  for (const index of map.nodes.keys()) await answer(index);
+  assert.equal(seen.size, map.nodes.length);
+  await page.locator('[data-retry]').press('Enter');
+  assert.equal(await page.innerText('#mm-count'), '已完成 0 / 2');
+  while (retry.size) await answer();
+  assert(await page.locator('[data-retry]').isHidden());
+  await page.locator('[data-again]').press('Enter');
+  await toggle.uncheck();
+  assert(await part.isHidden());
+  assert.equal(await page.locator('.mm-bank button:visible').count(), map.nodes.length);
+}
+
 async function quiz(page, map) {
   if (!map.nodes[0].quiz) {
     assert.equal(await page.locator('.mm-modes [data-mode="quiz"]').count(), 0);
@@ -200,7 +285,7 @@ async function quiz(page, map) {
 
 async function spelling(page, map) {
   const toggle = page.getByRole('checkbox', {name: '自己拼写'});
-  if (!['baby', 'food', 'shape'].includes(map.id)) {
+  if (!['baby', 'food', 'shape', ...listenMaps].includes(map.id)) {
     assert.equal(await page.locator('.mm-spell-toggle').count(), 0);
     return;
   }
@@ -289,6 +374,7 @@ async function partner(page, map) {
   }
   await mode(page, 'partner');
   const part = page.getByRole('region', {name: '找搭档'});
+  const pairAudio = part.locator('[data-pair-audio]');
   const choices = part.locator('.mm-options button');
   const terms = part.locator('.mm-partner-card strong');
   const pick = text => part.getByRole('button', {name: text, exact: true}).press('Enter');
@@ -305,6 +391,7 @@ async function partner(page, map) {
     assert.equal(await part.locator('h3').innerText(), cue.partner.prompt);
     assert.equal(await part.locator('img').count(), 1);
     assert.equal(await part.locator('[data-say]').getAttribute('data-say'), cue.en);
+    assert.equal(await pairAudio.count(), 0);
     if (!index) {
       retry = cue;
       await pick(options.find(text => text !== target.en));
@@ -333,6 +420,12 @@ async function partner(page, map) {
     for (const text of [cue.en, target.en, target.sentence]) {
       await part.getByRole('button', {name: '朗读 ' + text, exact: true}).click();
       assert.deepEqual(await page.evaluate(() => window.spoken.at(-1)), [text, 'en-US']);
+    }
+    if (map.id === 'rhyme') {
+      await pairAudio.press('Enter');
+      assert.deepEqual(await page.evaluate(() => window.spoken.at(-1)), [cue.en + ', ' + target.en + '.', 'en-US']);
+    } else {
+      assert.equal(await pairAudio.count(), 0);
     }
     await part.locator('.mm-primary').press('Enter');
     seen.add(cue.id);
@@ -388,6 +481,7 @@ async function speak(page, map) {
 }
 
 async function main() {
+  for (const id of listenMaps) assert(maps.some(map => map.id === id), '缺少听音导图 ' + id);
   const browser = await playwright[engine].launch({channel: process.env.PLAYWRIGHT_CHANNEL});
   try {
     const page = await browser.newPage({reducedMotion: 'reduce'});
@@ -427,12 +521,14 @@ async function main() {
         await checkCards(page, map);
         await recall(page, map);
         await fit(page, map);
+        await listen(page, map);
         await quiz(page, map);
         await spelling(page, map);
         await partner(page, map);
         await speak(page, map);
         assert.deepEqual(errors, []);
-        console.log(width, height, map.en, '点读、回忆、配对' + (map.nodes[0].quiz ? '、补句' : '')
+        console.log(width, height, map.en, '点读、回忆、配对' + (listenMaps.includes(map.id) ? '、听音找图' : '')
+          + (map.nodes[0].quiz ? '、补句' : '')
           + (map.nodes[0].partner ? '、找搭档' : '') + (await page.locator('.mm-spell-toggle').count() ? '、拼写' : '')
           + '和口述通过');
       }
