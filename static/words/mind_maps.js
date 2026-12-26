@@ -1,4 +1,4 @@
-/* 同一张图的回忆、配对、补句、口述分别保留本页练习进度，不改词卡的掌握标记。 */
+/* 同一张图的各项练习分别保留本页进度，不改词卡的掌握标记。 */
 (() => {
   'use strict';
   const root = document.querySelector('.mm');
@@ -17,6 +17,7 @@
   const quiz = $('.mm-quiz');
   const photoToggle = $('.mm-photo-toggle');
   const photosOnly = () => mode === 'recall' && photoToggle?.querySelector('input').checked;
+  const choosing = () => mode === 'quiz' || mode === 'partner';
   const talk = $('.mm-talk');
   const rounds = {};
   const school = map.id === 'school';
@@ -185,6 +186,7 @@
     look: map.question,
     recall: '看图说英语，再点照片核对。',
     fit: '把英文放回对应的照片旁。',
+    partner: '看照片，按提示找出它的英文搭档。',
     quiz: '看照片，选出符合中文意思的部分，补全句子。',
     talk: school ? '选一个人、一种动作、一样物品和一个地点。' : '看照片和中文，试着说出完整的一句话。',
   };
@@ -197,7 +199,7 @@
 
   function focusExercise() {
     const first = mode === 'recall' ? $('.mm-branch.is-blank .mm-card')
-      : mode === 'quiz' ? quiz.querySelector('button:not(:disabled)')
+      : choosing() ? quiz.querySelector('.mm-options button:enabled')
       : mode === 'fit' ? bank.querySelector('button') : talk.querySelector('button');
     first.focus({preventScroll: true});
     first.scrollIntoView({block: 'nearest', behavior: 'instant'});
@@ -221,7 +223,7 @@
     $('.mm-search').hidden = mode !== 'look';
     $('.mm-more').hidden = mode !== 'look';
     $('.mm-instruction').hidden = mode !== 'look';
-    $('.mm-field').hidden = mode === 'talk' || mode === 'quiz';
+    $('.mm-field').hidden = mode === 'talk' || choosing();
     $('.mm-exercise').hidden = mode === 'look' || builder();
     $('.mm-progress').hidden = mode === 'look' || builder();
     $('.mm-credits').hidden = mode !== 'look';
@@ -234,7 +236,7 @@
     if (photoToggle) photoToggle.hidden = mode !== 'recall' || Boolean(complete);
     $('.mm-finish').hidden = !complete;
     bank.hidden = mode !== 'fit' || complete;
-    quiz.hidden = mode !== 'quiz' || Boolean(complete);
+    quiz.hidden = !choosing() || Boolean(complete);
     talk.hidden = mode !== 'talk' || Boolean(complete);
     message.textContent = '';
     if (round) {
@@ -252,7 +254,11 @@
     }
     if (!$('.mm-field').hidden) cards.forEach(paintCard);
     if (!bank.hidden) drawBank();
-    if (!quiz.hidden) fillSentence();
+    if (!quiz.hidden) {
+      quiz.setAttribute('aria-label', mode === 'partner' ? '找搭档' : '看图补句');
+      if (mode === 'partner') findPartner();
+      else fillSentence();
+    }
     if (!talk.hidden) {
       if (builder()) buildSchool();
       else speakSentence();
@@ -381,11 +387,77 @@
     return figure;
   }
 
+  function nextButton(node) {
+    const next = round.done.size + 1 === round.pool.length ? '查看结果' : '下一题';
+    return button(next, () => finishItem(node, false), 'mm-primary');
+  }
+
+  function optionsFor(node, choices, answer, hint, label) {
+    // 只在第一次出题时打乱，切换练习后保留选项顺序和试错记录。
+    const question = round.question ??= {options: shuffle(choices), tried: new Set()};
+    const options = element('div', '', 'mm-options');
+    options.setAttribute('role', 'group');
+    options.setAttribute('aria-label', label);
+    const feedback = '再试试。' + hint;
+    if (question.tried.size) message.textContent = feedback;
+    for (const option of question.options) {
+      const choice = button(option, () => {
+        if (option === answer) {
+          stopAudio();
+          round.revealed = true;
+          paint();
+          quiz.querySelector('.mm-primary').focus();
+        } else {
+          question.tried.add(option);
+          round.again.add(node);
+          choice.disabled = true;
+          message.textContent = feedback;
+          options.querySelector('button:enabled').focus();
+        }
+      });
+      choice.lang = 'en';
+      choice.disabled = question.tried.has(option);
+      options.append(choice);
+    }
+    return options;
+  }
+
+  function partnerCard(node) {
+    const card = element('div', '', 'mm-partner-card');
+    const term = element('div', '', 'mm-pair');
+    const word = element('strong', node.en);
+    word.lang = 'en';
+    term.append(word, element('span', node.zh), sayButton(node.en));
+    card.append(practicePhoto(node), term);
+    return card;
+  }
+
+  function findPartner() {
+    const node = round.pool[round.done.size];
+    const target = byId.get(node.partner.id);
+    if (round.revealed) {
+      const model = element('div', '', 'mm-partner-model');
+      const example = element('div', '', 'mm-pair');
+      const sentence = element('strong', target.sentence);
+      sentence.lang = 'en';
+      example.append(sentence, sayButton(target.sentence));
+      model.append(element('h3', '找对了！试着读一读。'), example,
+        element('p', target.translation), nextButton(node));
+      quiz.replaceChildren(partnerCard(node), partnerCard(target), model);
+    } else {
+      // 即便只重练一道题，也从整张导图的另一列给出选项。
+      const half = nodes.length / 2;
+      const column = nodes.indexOf(node) < half ? nodes.slice(half) : nodes.slice(0, half);
+      const part = element('div', '', 'mm-speaking');
+      part.append(element('h3', node.partner.prompt),
+        optionsFor(node, column.map(item => item.en), target.en, target.hint, '选择英文搭档'));
+      quiz.replaceChildren(partnerCard(node), part);
+    }
+  }
+
   function fillSentence() {
     const node = round.pool[round.done.size];
     const {answer, others, before, after} = node.quiz;
-    // 切到别的练习再回来时，选择顺序、试过的选项和已答对的句子都保留。
-    const question = round.question ??= {options: shuffle([answer, ...others]), tried: new Set()};
     const part = element('div', '', 'mm-speaking');
     const line = element('strong', '', 'mm-gap');
     line.lang = 'en';
@@ -398,33 +470,10 @@
     if (round.revealed) {
       gap.className = 'is-filled';
       prompt.append(sayButton(node.sentence));
-      const next = round.done.size + 1 === round.pool.length ? '查看结果' : '下一题';
-      part.append(element('p', '答对了！' + node.note), button(next, () => finishItem(node, false), 'mm-primary'));
+      part.append(element('p', '答对了！' + node.note), nextButton(node));
     } else {
-      const options = element('div', '', 'mm-options');
-      options.setAttribute('role', 'group');
-      options.setAttribute('aria-label', '选择填空内容');
-      for (const option of question.options) {
-        const choice = button(option, () => {
-          if (option === answer) {
-            round.revealed = true;
-            fillSentence();
-            quiz.querySelector('.mm-primary').focus();
-          } else {
-            question.tried.add(option);
-            round.again.add(node);
-            choice.disabled = true;
-            message.textContent = '再试试。' + node.hint;
-            options.querySelector('button:not(:disabled)').focus();
-          }
-        });
-        choice.lang = 'en';
-        choice.disabled = question.tried.has(option);
-        options.append(choice);
-      }
-      part.append(options);
+      part.append(optionsFor(node, [answer, ...others], answer, node.hint, '选择填空内容'));
     }
-    message.textContent = !round.revealed && question.tried.size ? '再试试。' + node.hint : '';
     quiz.replaceChildren(practicePhoto(node), part);
   }
 
@@ -534,6 +583,16 @@
   window.addEventListener('afterprint', () => root.classList.remove('mm-blank-print'));
   window.addEventListener('pagehide', stopAudio);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopAudio(); });
+
+  // 等共用侧栏分配好高度后再定位。只移动还停在顶部的目录，不打断手动滚动。
+  const directoryResize = new ResizeObserver(() => {
+    const active = $('.mm-map-link[aria-current]');
+    const list = active.closest('.sl-scroll');
+    if (!list?.clientHeight || list.scrollTop) return;
+    const offset = active.getBoundingClientRect().bottom - list.getBoundingClientRect().bottom;
+    if (offset > 0) list.scrollTop += offset + 12;
+  });
+  directoryResize.observe($('.mm-side'));
 
   change('look');
   if (root.dataset.selected) openDetail(byId.get(root.dataset.selected));

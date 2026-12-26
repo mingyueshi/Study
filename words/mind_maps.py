@@ -14,8 +14,10 @@ SOURCE = settings.BASE_DIR / 'content_sources' / 'english-mind-maps.json'
 MAP_SIZES = {
     'take': 6, 'school': 8, 'happy': 8, 'play': 6, 'sun': 6, 'water': 8,
     'light': 6, 'tree': 8, 'breakfast': 6,
+    'hand': 6, 'move': 6, 'home': 8,
 }
-PHOTO_MAPS = {'light', 'tree', 'breakfast'}
+PARTNER_MAPS = {'hand', 'move', 'home'}
+PHOTO_MAPS = {'light', 'tree', 'breakfast'} | PARTNER_MAPS
 QUIZ_MAPS = {'play', 'sun', 'water'} | PHOTO_MAPS
 SCHOOL_WORDS = ('teacher', 'student', 'read', 'write', 'book', 'notebook', 'classroom', 'library')
 MAP_FIELDS = ('id', 'en', 'zh', 'ipa', 'question', 'label', 'guide')
@@ -130,6 +132,16 @@ def validate(data):
             clues.add(row['zh'].strip())
             photos.add(photo['url'])
             nodes.append(node)
+        for index, node in enumerate(nodes):
+            location = f"{key}/{node['id']} 找搭档"
+            require(('partner' in node) == (key in PARTNER_MAPS), f'{location} 配置不符')
+            if key in PARTNER_MAPS:
+                partner = node['partner']
+                check_fields(partner, ('id', 'prompt'), location)
+                opposite = nodes[(index + size // 2) % size]
+                require(partner['id'] == opposite['id'], f'{location} 应与同行分支互指')
+                require(re.search('[一-龥]', partner['prompt']) and not re.search('[A-Za-z]', partner['prompt']),
+                        f'{location} 需要中文问题，不能透露英文答案')
         maps.append({**chart, 'nodes': nodes})
     return maps
 

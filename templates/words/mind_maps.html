@@ -2,10 +2,10 @@
 {% block title %}{{ current.en }} · 英语单词思维导图 · 乐学堂{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'study_topics/reading.css' %}?v=37b1aaceb767">
-<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=9916dfe07ad9">
+<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=b8162b94f380">
 <script src="{% static 'speech.js' %}" defer></script>
 <script src="{% static 'tts.js' %}" defer></script>
-<script src="{% static 'words/mind_maps.js' %}?v=97ebd3764481" defer></script>
+<script src="{% static 'words/mind_maps.js' %}?v=f269df3d630a" defer></script>
 {{ maps|json_script:'mind-maps-data' }}
 <div class="mm" data-map="{{ current.id }}" data-selected="{{ selected.id|default:'' }}" data-mode="look">
   <svg class="mm-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -15,6 +15,7 @@
     <symbol id="mm-fit" viewBox="0 0 24 24"><path d="M3 5h5a3 3 0 1 1 6 0h4v5a3 3 0 1 1 0 6v5h-6a3 3 0 1 0-5 0H3z"/></symbol>
     <symbol id="mm-talk" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4zM7 9h10m-10 4h6"/></symbol>
     <symbol id="mm-quiz" viewBox="0 0 24 24"><path d="M4 6l2 2 4-5m3 4h7M4 16l2 2 4-5m3 4h7"/></symbol>
+    <symbol id="mm-partner" viewBox="0 0 24 24"><path d="M10 8l3-3a5 5 0 0 1 7 7l-3 3M14 16l-3 3a5 5 0 0 1-7-7l3-3M8 16l8-8"/></symbol>
   </svg>
   <header class="mm-top">
     <h1><svg viewBox="0 0 48 48" aria-hidden="true"><path stroke="currentColor" stroke-width="3" d="m10 10 14 14 14-14M10 38l14-14 14 14"/><circle cx="24" cy="24" r="10" fill="currentColor"/><circle cx="10" cy="10" r="6" fill="#ed9d40"/><circle cx="38" cy="10" r="6" fill="#55aa98"/><circle cx="10" cy="38" r="6" fill="#72a3cd"/><circle cx="38" cy="38" r="6" fill="#df7d66"/></svg>英语单词思维导图</h1>
@@ -22,6 +23,7 @@
       <button type="button" data-mode="look" aria-pressed="true"><svg aria-hidden="true"><use href="#mm-eye"/></svg>看一看</button>
       <button type="button" data-mode="recall" aria-pressed="false"><svg aria-hidden="true"><use href="#mm-recall"/></svg>想一想</button>
       <button type="button" data-mode="fit" aria-pressed="false"><svg aria-hidden="true"><use href="#mm-fit"/></svg>拼一拼</button>
+      {% if current.nodes.0.partner %}<button type="button" data-mode="partner" aria-pressed="false"><svg aria-hidden="true"><use href="#mm-partner"/></svg>找搭档</button>{% endif %}
       {% if current.nodes.0.quiz %}<button type="button" data-mode="quiz" aria-pressed="false"><svg aria-hidden="true"><use href="#mm-quiz"/></svg>选一选</button>{% endif %}
       <button type="button" data-mode="talk" aria-pressed="false"><svg aria-hidden="true"><use href="#mm-talk"/></svg>说一说</button>
     </div>
@@ -82,6 +84,15 @@
         {% elif current.id == 'breakfast' %}
         <a href="{% url 'english-cut' %}">面包切片怎么说？</a>
         <a href="{% url 'english-shop' %}">去英语小商店点单</a>
+        {% elif current.id == 'hand' %}
+        <a href="{% url 'english-clean' %}">洗手和擦桌子用哪个词？</a>
+        <a href="?map=sun&amp;node=sunlight">再拆一个合成词 sunlight</a>
+        {% elif current.id == 'move' %}
+        <a href="{% url 'english-go' %}">去散步、去游泳怎么说？</a>
+        <a href="{% url 'english-win' %}">跑赢对手怎么说？</a>
+        {% elif current.id == 'home' %}
+        <a href="{% url 'english-prepositions' %}">在房间里用哪个介词？</a>
+        <a href="{% url 'english-go' %}">回家为什么说 go home？</a>
         {% endif %}
         <a href="{% url 'scenario-words' %}">场景单词</a>
       </nav>
@@ -152,7 +163,7 @@
           <div class="mm-paper-hub"><b lang="en">{{ current.en }}</b>/{{ current.ipa }}/<br>{{ current.zh }}</div>
           {% for node in current.nodes %}<article data-key="{{ node.id }}"><img src="{{ node.photo.src }}" alt="{{ node.photo.alt }}">
           <div><b>{{ node.group }} · {{ node.zh }}</b><strong lang="en">{{ node.en }}</strong><p>{{ node.sentence }}</p>
-          <small>{{ node.photo.author }}{% if node.photo.author_url %} · <a href="{{ node.photo.author_url }}">{{ node.photo.author_url }}</a>{% endif %} · {{ node.photo.license }}</small></div>
+          <small><a href="{{ node.photo.url }}">{{ node.photo.author }}</a>{% if node.photo.author_url %} · <a href="{{ node.photo.author_url }}">{{ node.photo.author_url }}</a>{% endif %} · <a href="{{ node.photo.license_url }}">{{ node.photo.license }}</a></small></div>
         </article>{% endfor %}</div>
       </section>
     </div>

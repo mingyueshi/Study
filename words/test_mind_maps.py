@@ -11,12 +11,12 @@ from . import mind_maps
 
 
 class MindMapContentTests(SimpleTestCase):
-    def test_nine_maps_are_ready_for_photo_prompts_and_bilingual_examples(self):
+    def test_maps_are_ready_for_photo_prompts_and_bilingual_examples(self):
         data = mind_maps.read_json(mind_maps.SOURCE)
         maps = mind_maps.validate(data)
         self.assertEqual([(chart['en'], len(chart['nodes'])) for chart in maps],
                          [('take', 6), ('School', 8), ('happy', 8), ('play', 6), ('sun', 6), ('water', 8),
-                          ('light', 6), ('tree', 8), ('breakfast', 6)])
+                          ('light', 6), ('tree', 8), ('breakfast', 6), ('hand', 6), ('move', 6), ('home', 8)])
         self.assertEqual([n['id'] for n in maps[1]['nodes']],
                          ['teacher', 'student', 'read', 'write', 'book', 'notebook', 'classroom', 'library'])
         self.assertEqual(json.loads(json.dumps(maps)), maps)
@@ -79,12 +79,41 @@ class MindMapContentTests(SimpleTestCase):
         data = mind_maps.read_json(mind_maps.SOURCE)
         charts = mind_maps.validate(data)
         urls = [node['photo']['url'] for chart in charts for node in chart['nodes']]
-        self.assertEqual(len(set(urls)), 62)
+        self.assertEqual(len(set(urls)), 82)
         self.assertEqual([chart['id'] for chart in charts if chart.get('photo_prompt')],
-                         ['light', 'tree', 'breakfast'])
+                         ['light', 'tree', 'breakfast', 'hand', 'move', 'home'])
+        breakfast = next(chart for chart in data if chart['id'] == 'breakfast')
         for prompt in ('', '先找 a glass of milk', '123', None):
             with self.subTest(prompt=prompt), self.assertRaisesRegex(ImproperlyConfigured, 'breakfast'):
-                data[-1]['photo_prompt'] = prompt
+                breakfast['photo_prompt'] = prompt
+                mind_maps.validate(data)
+
+    def test_associations_work_in_both_directions(self):
+        maps = mind_maps.validate(mind_maps.read_json(mind_maps.SOURCE))
+        pairs = {
+            'hand': [('wash', 'dry'), ('shake', 'hold'), ('handbag', 'handprint')],
+            'move': [('walk', 'run'), ('crawl', 'climb'), ('swim', 'fly')],
+            'home': [('bedroom', 'bed'), ('kitchen', 'fridge'), ('bathroom', 'bathtub'), ('living-room', 'sofa')],
+        }
+        for chart in maps:
+            nodes = {node['id']: node for node in chart['nodes']}
+            if chart['id'] not in pairs:
+                self.assertFalse(any('partner' in node for node in nodes.values()))
+                continue
+            for left, right in pairs[chart['id']]:
+                self.assertEqual(nodes[left]['partner']['id'], right)
+                self.assertEqual(nodes[right]['partner']['id'], left)
+                self.assertNotEqual(nodes[left]['partner']['prompt'], nodes[right]['partner']['prompt'])
+
+    def test_partner_must_be_present_reciprocal_and_prompt_in_chinese(self):
+        for edit in [None, {}, {'id': 'bedroom'}, {'id': 'sofa'}, {'id': 'missing'},
+                     {'prompt': '选 bed'}, {'prompt': '123'}, {'prompt': '<b>床</b>'}]:
+            data = mind_maps.read_json(mind_maps.SOURCE)
+            first = next(chart for chart in data if chart['id'] == 'home')['nodes'][0]
+            partner = first.pop('partner')
+            if edit is not None:
+                first['partner'] = {**partner, **edit} if edit else {}
+            with self.subTest(edit=edit), self.assertRaisesRegex(ImproperlyConfigured, 'home/bedroom 找搭档'):
                 mind_maps.validate(data)
 
     def test_quiz_rejects_missing_ambiguous_and_invalid_choices(self):
@@ -130,6 +159,9 @@ class MindMapPageTests(SimpleTestCase):
     def test_photographer_website_is_linked_in_credits_and_print(self):
         page = self.client.get(reverse('word-mind-maps'), {'map': 'breakfast'})
         self.assertContains(page, 'href="https://ms-fox.pl/"', count=2)
+        for node in page.context['current']['nodes']:
+            self.assertContains(page, f'href="{escape(node["photo"]["url"])}"', count=2)
+            self.assertContains(page, f'<a href="{escape(node["photo"]["license_url"])}">')
 
     def test_get_is_read_only_and_defaults_to_take(self):
         url = reverse('word-mind-maps')
@@ -153,6 +185,7 @@ class MindMapPageTests(SimpleTestCase):
                 self.assertContains(page, f'data-say="{current["en"]}"')
                 self.assertContains(page, escape(current['guide']))
                 self.assertContains(page, 'data-mode="quiz"', count=int(key in mind_maps.QUIZ_MAPS))
+                self.assertContains(page, 'data-mode="partner"', count=int(key in mind_maps.PARTNER_MAPS))
                 self.assertContains(page, 'class="mm-photo-toggle"', count=int(key in mind_maps.PHOTO_MAPS))
                 for chart in page.context['maps']:
                     self.assertContains(page, f'href="?map={chart["id"]}"')

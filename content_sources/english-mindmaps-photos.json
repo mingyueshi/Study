@@ -215,5 +215,131 @@
     "url": "https://commons.wikimedia.org/wiki/File:Close-up_of_a_person_holding_a_bottle_of_orange_juice.jpg",
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "dry": {
+    "file": "dry.jpg",
+    "alt": "水池边，一个孩子正用白色的擦手纸擦干湿漉漉的双手。",
+    "caption": "两手之间的白纸能把手上的水吸走吗？",
+    "author": "USDAgov",
+    "url": "https://commons.wikimedia.org/wiki/File:Kids_Cooking_(Team_Nutrition)_(20210809-FNS-UNC-0003).jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "shake": {
+    "file": "shake.jpg",
+    "alt": "两个人从左右两边伸出手，在中间握手，左边的人戴着手表。",
+    "caption": "从左边的手表往右看，两只手是怎样握在一起的？",
+    "author": "Lucas",
+    "url": "https://commons.wikimedia.org/wiki/File:Shake_hand.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "hold": {
+    "file": "hold.jpg",
+    "alt": "两个穿粉色衣服的孩子沿着公园小路并肩走，两只小手牵在一起。",
+    "caption": "顺着两个孩子垂下的手臂往下看，两只小手在做什么？",
+    "author": "Nenad Stojković (Shixart1985)",
+    "url": "https://commons.wikimedia.org/wiki/File:Two_children_holding_hands_while_walking_along_a_path_covered_in_grass_in_a_park_during_daylight.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "handbag": {
+    "file": "handbag.jpg",
+    "alt": "一只深绿色的手提包直立着，包口上方有两个弯弯的短提手。",
+    "caption": "要用一只手把这个包提起来，你会握住哪里？",
+    "author": "LeatherLuxe",
+    "url": "https://commons.wikimedia.org/wiki/File:LeatherLuxe_Handbag.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "handprint": {
+    "file": "handprint.jpg",
+    "alt": "水泥地上并排留着两个手印，能看出手掌和张开的手指。",
+    "caption": "看看左边的印子，哪一道是拇指留下的？",
+    "author": "JYB Devot",
+    "url": "https://commons.wikimedia.org/wiki/File:Handprints_Tarapoto_Peru_IMG_20261003_114545_005_mod.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "walk": {
+    "file": "walk.jpg",
+    "alt": "一位撑白伞的行人迈开双腿，正向画面左边走去。",
+    "caption": "看看白伞下面，哪只脚的脚跟抬起来了？",
+    "author": "Lily Lvnatikk",
+    "url": "https://commons.wikimedia.org/wiki/File:Crossing_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "crawl": {
+    "file": "crawl.jpg",
+    "alt": "一条棕色的毛毛虫贴着灰色的路面向前爬。",
+    "caption": "沿着毛毛虫的身体看一看，它离地面有多高？",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "url": "https://commons.wikimedia.org/wiki/File:Hairy_caterpillar_on_asphalt,_Quebec_City.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "climb": {
+    "file": "climb.jpg",
+    "alt": "一个系着安全带的孩子抓着绿色岩点，双脚踩在蓝色攀岩墙上。",
+    "caption": "看看孩子的两只脚，哪一只踩得更高？",
+    "author": "Shixart1985",
+    "url": "https://commons.wikimedia.org/wiki/File:Kid_climbs_a_rock_wall_during_a_sports_event.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "fly": {
+    "file": "fly.jpg",
+    "alt": "一只海鸥在蓝天下展开双翅，朝右飞去。",
+    "caption": "从一边的翅尖看到另一边，找找海鸥的尾巴。",
+    "author": "Michael N Haddad",
+    "url": "https://commons.wikimedia.org/wiki/File:Seagull_flying_in_blue_sky.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "fridge": {
+    "file": "fridge.jpg",
+    "alt": "冰箱门向左打开，门架上摆着几瓶饮料，里面的搁板上放着番茄和葡萄。",
+    "caption": "找找红番茄和绿葡萄，它们在同一层吗？",
+    "author": "W.carter",
+    "url": "https://commons.wikimedia.org/wiki/File:Open_refrigerator_with_food_at_night.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "bathroom": {
+    "file": "bathroom.jpg",
+    "alt": "从门口望进卫生间，左边是镜子和洗手池，右边是浴缸，后面还有马桶。",
+    "caption": "找找这个房间里哪三样东西都是粉色的。",
+    "author": "LittleDwangs (Mike Shaw)",
+    "url": "https://commons.wikimedia.org/wiki/File:Pink_bathroom_suite,_Skaill_House,_Orkney.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "bathtub": {
+    "file": "bathtub.jpg",
+    "alt": "白色浴缸的边上搭着一条白毛巾，右边立着银色的水龙头。",
+    "caption": "顺着缸沿看一圈，找找搭在上面的毛巾。",
+    "author": "User:Mattes",
+    "url": "https://commons.wikimedia.org/wiki/File:AUT_%E2%80%94_Tirol_%E2%80%94_Bezirk_Kitzb%C3%BChel_%E2%80%94_Gemeinde_Thiersee_%E2%80%94_Hinterthiersee_%E2%80%94_Hinterthiersee_74_(freistehende_Badewanne)_%E2%80%94_2024-06-16_Mattes.jpg",
+    "license": "CC BY 2.0 DE",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/de/"
+  },
+  "living-room": {
+    "file": "living-room.jpg",
+    "alt": "客厅里，棕色沙发和墙上的电视机隔着茶几相对，窗边挂着深色窗帘。",
+    "caption": "想象你坐在沙发上，往前看能看到什么？",
+    "author": "Shixart1985",
+    "url": "https://commons.wikimedia.org/wiki/File:Modern_living_room_with_stylish_furniture_and_a_view_of_the_outdoors_in_a_cozy_apartment_setting.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "sofa": {
+    "file": "sofa.jpg",
+    "alt": "一张棕色沙发正对着镜头，两边的扶手向外卷，中间并排放着三块坐垫。",
+    "caption": "从一边的扶手数到另一边，中间有几块坐垫？",
+    "author": "Booby05",
+    "url": "https://commons.wikimedia.org/wiki/File:Chesterfield_Buckingham_sofa.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
   }
 }

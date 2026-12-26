@@ -1146,5 +1146,501 @@
         }
       }
     ]
+  },
+  {
+    "id": "hand",
+    "en": "hand",
+    "zh": "手",
+    "ipa": "hænd",
+    "question": "握手和牵手，英语里换哪个动词？",
+    "label": "手的联想",
+    "guide": "伸出手比一比。第一行看先后，第二行看动作，第三行把两个小词拼起来。",
+    "photo_prompt": "看手里有什么、两个人怎样站，再找一找手留下的印子。",
+    "nodes": [
+      {
+        "id": "wash",
+        "en": "wash your hands",
+        "zh": "洗手",
+        "ipa": "wɑːʃ jʊr hændz",
+        "group": "先洗净",
+        "hint": "想一想，手上搓出肥皂泡时，你在做什么？",
+        "note": "对别人说“洗洗你的手”，用 wash your hands。说自己洗手，把 your 换成 my。",
+        "sentence": "Please wash your hands with soap.",
+        "translation": "请用肥皂洗手。",
+        "photo": "clean/hands",
+        "quiz": {
+          "answer": "wash",
+          "others": [
+            "dry",
+            "wave"
+          ]
+        },
+        "partner": {
+          "id": "dry",
+          "prompt": "冲掉泡沫，手上还有水。拿张纸，接着做什么？"
+        }
+      },
+      {
+        "id": "shake",
+        "en": "shake hands",
+        "zh": "握手",
+        "ipa": "ʃeɪk hændz",
+        "group": "见面时",
+        "hint": "两个人面对面，各伸出一只手，握住后轻轻上下动一动。",
+        "note": "两个人各伸出一只手，合起来用复数 hands。和谁握手，可以说 shake hands with 加上那个人。",
+        "sentence": "We shake hands before the game.",
+        "translation": "我们在比赛前握手。",
+        "photo": "mindmaps/shake",
+        "quiz": {
+          "answer": "shake",
+          "others": [
+            "wash",
+            "clap"
+          ]
+        },
+        "partner": {
+          "id": "hold",
+          "prompt": "打过招呼后，两个人并肩散步，一路拉着彼此的手，动作换成了什么？"
+        }
+      },
+      {
+        "id": "handbag",
+        "en": "handbag",
+        "zh": "手提包",
+        "ipa": "ˈhændbæɡ",
+        "group": "手里提",
+        "hint": "摸摸弯弯的提手，里面可以装钥匙和钱包。",
+        "note": "hand 是手，bag 是包。把手提的包想成 hand 加 bag，连起来写成 handbag。",
+        "sentence": "My keys are in my handbag.",
+        "translation": "我的钥匙在手提包里。",
+        "photo": "mindmaps/handbag",
+        "quiz": {
+          "answer": "bag",
+          "others": [
+            "print",
+            "writing"
+          ]
+        },
+        "partner": {
+          "id": "handprint",
+          "prompt": "放下包，把手掌按在湿泥上再抬起来，留下的是什么？"
+        }
+      },
+      {
+        "id": "dry",
+        "en": "dry your hands",
+        "zh": "把手擦干",
+        "ipa": "draɪ jʊr hændz",
+        "group": "再擦干",
+        "hint": "用纸或毛巾吸掉水珠，手就不湿了。",
+        "note": "dry 在这里是动词，意思是“弄干”。还可以说 My hands are dry. 这时 dry 说的是手已经干了。",
+        "sentence": "You can dry your hands with a paper towel.",
+        "translation": "你可以用擦手纸把手擦干。",
+        "photo": "mindmaps/dry",
+        "quiz": {
+          "answer": "dry",
+          "others": [
+            "wave",
+            "clap"
+          ]
+        },
+        "partner": {
+          "id": "wash",
+          "prompt": "往前想一步，擦干之前，先用水和肥皂做什么？"
+        }
+      },
+      {
+        "id": "hold",
+        "en": "hold hands",
+        "zh": "牵手",
+        "ipa": "hoʊld hændz",
+        "group": "并肩走",
+        "hint": "两个人朝着同一个方向走，手一直拉在一起。",
+        "note": "hold 有“握住”的意思。一起走时手拉着手，用 hold hands。换成 shake hands，就变成了握手。",
+        "sentence": "The children hold hands as they walk.",
+        "translation": "孩子们走路时手牵着手。",
+        "photo": "mindmaps/hold",
+        "quiz": {
+          "answer": "hold",
+          "others": [
+            "wash",
+            "dry"
+          ]
+        },
+        "partner": {
+          "id": "shake",
+          "prompt": "换个场景，初次见面时面对面伸手，握住后轻轻摇一下，怎么说？"
+        }
+      },
+      {
+        "id": "handprint",
+        "en": "handprint",
+        "zh": "手印",
+        "ipa": "ˈhændprɪnt",
+        "group": "按一下",
+        "hint": "手掌已经抬起来了，地上还能看出五根手指的形状。",
+        "note": "把 hand 和表示“印迹”的 print 连起来。一个手印是 a handprint，照片里有 two handprints。",
+        "sentence": "I can see a handprint on the left.",
+        "translation": "我能看到左边有一个手印。",
+        "photo": "mindmaps/handprint",
+        "quiz": {
+          "answer": "print",
+          "others": [
+            "bag",
+            "ball"
+          ]
+        },
+        "partner": {
+          "id": "handbag",
+          "prompt": "同样以“手”开头，哪个词指有提手、可以装东西的包？"
+        }
+      }
+    ]
+  },
+  {
+    "id": "move",
+    "en": "move",
+    "zh": "移动",
+    "ipa": "muːv",
+    "question": "看脚、看手、看周围，你能认出六种移动方式吗？",
+    "label": "动作对照",
+    "guide": "每行比一比。脚步变快了，方向变了，或者从水里到了空中，动词怎么换？",
+    "photo_prompt": "观察人和动物的动作，再看它们是在地面、墙上、水里还是空中。",
+    "nodes": [
+      {
+        "id": "walk",
+        "en": "walk",
+        "zh": "走路",
+        "ipa": "wɔːk",
+        "group": "一步一步",
+        "hint": "一步接一步向前走，总有一只脚踩着地面。",
+        "note": "走路用 walk。想说“去散步”，可以把 walk 当名词，说 go for a walk。",
+        "sentence": "I walk across the street.",
+        "translation": "我走到街对面。",
+        "photo": "mindmaps/walk",
+        "quiz": {
+          "answer": "walk",
+          "others": [
+            "fly",
+            "swim"
+          ]
+        },
+        "partner": {
+          "id": "run",
+          "prompt": "步子加快，双脚有一瞬间都离开地面，朝终点冲去，换哪个动作？"
+        }
+      },
+      {
+        "id": "crawl",
+        "en": "crawl",
+        "zh": "爬行",
+        "ipa": "krɔːl",
+        "group": "贴地向前",
+        "hint": "毛毛虫的身体贴近地面，一点一点往前挪。",
+        "note": "贴着地面向前爬用 crawl。试着用两根手指在桌上做一做这个动作。",
+        "sentence": "A caterpillar can crawl along the ground.",
+        "translation": "毛毛虫能贴着地面往前爬。",
+        "photo": "mindmaps/crawl",
+        "quiz": {
+          "answer": "crawl",
+          "others": [
+            "fly",
+            "swim"
+          ]
+        },
+        "partner": {
+          "id": "climb",
+          "prompt": "想象自己在攀岩，手抓住岩点，脚往高处踩，用哪个动词？"
+        }
+      },
+      {
+        "id": "swim",
+        "en": "swim",
+        "zh": "游泳",
+        "ipa": "swɪm",
+        "group": "水里",
+        "hint": "手臂划水，双脚打水，身体在水中向前。",
+        "note": "说“会游泳”用 can swim。约朋友“去游泳”，用 go swimming，写 swimming 时记得双写 m。",
+        "sentence": "I can swim across the pool.",
+        "translation": "我能游到泳池对面。",
+        "photo": "go/swim",
+        "quiz": {
+          "answer": "swim",
+          "others": [
+            "climb",
+            "crawl"
+          ]
+        },
+        "partner": {
+          "id": "fly",
+          "prompt": "从水里换到空中，海鸥展开翅膀怎样前进？"
+        }
+      },
+      {
+        "id": "run",
+        "en": "run",
+        "zh": "跑步",
+        "ipa": "rʌn",
+        "group": "迈步冲刺",
+        "hint": "想想赛跑时的脚步，蹬地、腾空，再落地。",
+        "note": "run 是跑，跑步的人是 runner。看看照片，能数出几位 runners 吗？",
+        "sentence": "They run along the road.",
+        "translation": "他们沿着公路跑。",
+        "photo": "borrow/run",
+        "quiz": {
+          "answer": "run",
+          "others": [
+            "fly",
+            "swim"
+          ]
+        },
+        "partner": {
+          "id": "walk",
+          "prompt": "跑完慢下来，一步一步往前走，用哪个动词？"
+        }
+      },
+      {
+        "id": "climb",
+        "en": "climb",
+        "zh": "攀爬",
+        "ipa": "klaɪm",
+        "group": "往高处去",
+        "hint": "手抓牢，脚踩稳，沿着墙上的岩点一步步往上。",
+        "note": "爬墙可以说 climb a wall，爬树可以说 climb a tree。读到词尾的 b 时不发音。",
+        "sentence": "I can climb this wall.",
+        "translation": "我能爬上这面墙。",
+        "photo": "mindmaps/climb",
+        "quiz": {
+          "answer": "climb",
+          "others": [
+            "swim",
+            "fly"
+          ]
+        },
+        "partner": {
+          "id": "crawl",
+          "prompt": "回到平地上，像毛毛虫那样贴着地面往前爬，怎么说？"
+        }
+      },
+      {
+        "id": "fly",
+        "en": "fly",
+        "zh": "飞翔",
+        "ipa": "flaɪ",
+        "group": "空中",
+        "hint": "看海鸥张开的翅膀，脚下是空的。",
+        "note": "说“鸟会飞”用 Birds can fly. 放风筝也能用这个词，试着说 fly a kite。",
+        "sentence": "Seagulls can fly high in the sky.",
+        "translation": "海鸥能在高空飞翔。",
+        "photo": "mindmaps/fly",
+        "quiz": {
+          "answer": "fly",
+          "others": [
+            "crawl",
+            "swim"
+          ]
+        },
+        "partner": {
+          "id": "swim",
+          "prompt": "离开天空，跳进泳池，用手划水、用脚打水，换哪个动作？"
+        }
+      }
+    ]
+  },
+  {
+    "id": "home",
+    "en": "home",
+    "zh": "家",
+    "ipa": "hoʊm",
+    "question": "从一张床能想到哪个房间？从厨房又能想到什么？",
+    "label": "房间配物",
+    "guide": "看左边的房间，猜右边的物品。再倒过来，用“The + 物品 + is in the + 房间”说说它在哪里。",
+    "photo_prompt": "房间全景说房间名，单件物品的特写说物品名。想想它们怎样配成对。",
+    "nodes": [
+      {
+        "id": "bedroom",
+        "en": "bedroom",
+        "zh": "卧室",
+        "ipa": "ˈbedruːm",
+        "group": "睡觉的房间",
+        "hint": "找一找睡觉的地方。旁边虽然有书桌，最重要的线索是床。",
+        "note": "bed 加上 room，合成 bedroom。说“在卧室里”用 in the bedroom。",
+        "sentence": "There is a desk in my bedroom.",
+        "translation": "我的卧室里有一张书桌。",
+        "photo": "clean/room",
+        "quiz": {
+          "answer": "bedroom",
+          "others": [
+            "kitchen",
+            "bathroom"
+          ]
+        },
+        "partner": {
+          "id": "bed",
+          "prompt": "晚上回到卧室，躺在哪件家具上睡觉？"
+        }
+      },
+      {
+        "id": "kitchen",
+        "en": "kitchen",
+        "zh": "厨房",
+        "ipa": "ˈkɪtʃən",
+        "group": "做饭的房间",
+        "hint": "有炉灶、橱柜和水槽，可以在这里做饭。",
+        "note": "厨房里的东西可以用 in the kitchen 来说位置。记住 kitchen 自己就是房间名。",
+        "sentence": "We cook dinner in the kitchen.",
+        "translation": "我们在厨房里做晚饭。",
+        "photo": "bring/kitchen",
+        "quiz": {
+          "answer": "kitchen",
+          "others": [
+            "bedroom",
+            "bathroom"
+          ]
+        },
+        "partner": {
+          "id": "fridge",
+          "prompt": "在厨房里，哪件电器能让牛奶保持冰凉？"
+        }
+      },
+      {
+        "id": "bathroom",
+        "en": "bathroom",
+        "zh": "浴室",
+        "ipa": "ˈbæθruːm",
+        "group": "洗浴的房间",
+        "hint": "看看镜子、洗手池和浴缸都装在哪个房间。",
+        "note": "bath 加 room 合成 bathroom。在美式英语里，带马桶和洗手池的卫生间也可以叫 bathroom。",
+        "sentence": "There is a mirror in the bathroom.",
+        "translation": "浴室里有一面镜子。",
+        "photo": "mindmaps/bathroom",
+        "quiz": {
+          "answer": "bathroom",
+          "others": [
+            "bedroom",
+            "kitchen"
+          ]
+        },
+        "partner": {
+          "id": "bathtub",
+          "prompt": "在浴室里，往哪个大容器里放满温水就能泡澡？"
+        }
+      },
+      {
+        "id": "living-room",
+        "en": "living room",
+        "zh": "客厅",
+        "ipa": "ˈlɪvɪŋ ruːm",
+        "group": "会客的房间",
+        "hint": "沙发、茶几和电视放在一起，一家人可以坐在这里聊天。",
+        "note": "living room 写成两个词。对比一下，bedroom 和 bathroom 中间都没有空格。",
+        "sentence": "We watch TV in the living room.",
+        "translation": "我们在客厅看电视。",
+        "photo": "mindmaps/living-room",
+        "quiz": {
+          "answer": "living room",
+          "others": [
+            "bathroom",
+            "kitchen"
+          ]
+        },
+        "partner": {
+          "id": "sofa",
+          "prompt": "客厅里，哪件带靠背和软垫的长家具能让好几个人一起坐？"
+        }
+      },
+      {
+        "id": "bed",
+        "en": "bed",
+        "zh": "床",
+        "ipa": "bed",
+        "group": "躺下来",
+        "hint": "找到枕头和铺平的床罩，想想晚上要躺在哪里。",
+        "note": "bed 指床。把 bed 和 room 连写，就从一件家具变成了一个房间。",
+        "sentence": "There are pillows on the bed.",
+        "translation": "床上有枕头。",
+        "photo": "make/bed",
+        "quiz": {
+          "answer": "bed",
+          "others": [
+            "fridge",
+            "bathtub"
+          ]
+        },
+        "partner": {
+          "id": "bedroom",
+          "prompt": "看到床和枕头，想一想，平时睡觉的房间叫什么？"
+        }
+      },
+      {
+        "id": "fridge",
+        "en": "fridge",
+        "zh": "冰箱",
+        "ipa": "frɪdʒ",
+        "group": "冷藏食物",
+        "hint": "拉开门，里面亮着灯，瓶子和蔬果分层摆放，摸起来凉凉的。",
+        "note": "fridge 是 refrigerator 的常用短称。说“在冰箱里”用 in the fridge。",
+        "sentence": "The fridge is in the kitchen.",
+        "translation": "冰箱在厨房里。",
+        "photo": "mindmaps/fridge",
+        "quiz": {
+          "answer": "fridge",
+          "others": [
+            "bed",
+            "sofa"
+          ]
+        },
+        "partner": {
+          "id": "kitchen",
+          "prompt": "从冰箱取出食材，在哪个有炉灶的房间里做饭？"
+        }
+      },
+      {
+        "id": "bathtub",
+        "en": "bathtub",
+        "zh": "浴缸",
+        "ipa": "ˈbæθtʌb",
+        "group": "泡个澡",
+        "hint": "有高高的缸沿和放水的龙头，里面能装下一个正在泡澡的人。",
+        "note": "bath 后面接 tub 是泡澡的浴缸，接 room 就是放浴缸的房间。",
+        "sentence": "The bathtub is in the bathroom.",
+        "translation": "浴缸在浴室里。",
+        "photo": "mindmaps/bathtub",
+        "quiz": {
+          "answer": "bathtub",
+          "others": [
+            "sofa",
+            "bed"
+          ]
+        },
+        "partner": {
+          "id": "bathroom",
+          "prompt": "把浴缸和洗手池、镜子放在一起，你想到了哪个房间？"
+        }
+      },
+      {
+        "id": "sofa",
+        "en": "sofa",
+        "zh": "沙发",
+        "ipa": "ˈsoʊfə",
+        "group": "坐下来",
+        "hint": "看两边的扶手和中间一排软坐垫，几个人可以并排坐下。",
+        "note": "一张沙发说 a sofa。坐在沙发上用 on the sofa，沙发在客厅里用 in the living room。",
+        "sentence": "The sofa is in the living room.",
+        "translation": "沙发在客厅里。",
+        "photo": "mindmaps/sofa",
+        "quiz": {
+          "answer": "sofa",
+          "others": [
+            "fridge",
+            "bathtub"
+          ]
+        },
+        "partner": {
+          "id": "living-room",
+          "prompt": "想象把沙发搬到茶几旁边。一家人看电视、招待客人的房间叫什么？"
+        }
+      }
+    ]
   }
 ]
