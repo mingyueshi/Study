@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="320" height="200" rx="0" fill="#d3eef5"/><path d="M0 153Q150 129 320 146V200H0Z" fill="#fef0d1"/><g transform="translate(48 16) rotate(4) scale(1.03)"><rect x="0" y="0" width="148" height="156" rx="8" fill="#fffefd" stroke="#254353" stroke-width="4"/><rect x="18" y="16" width="112" height="24" rx="3" fill="#177769"/><path d="M22 60H118M22 81H104M22 102H118M22 123H84" fill="none" stroke="#8ba4b5" stroke-width="6"/></g>
+<path d="M208 120L263 170" fill="none" stroke="#254353" stroke-width="25"/>
+<path d="M208 120L263 170" fill="none" stroke="#f46258" stroke-width="14"/>
+<circle cx="177" cy="87" r="55" fill="#177769" stroke="#254353" stroke-width="4"/>
+<circle cx="177" cy="87" r="45" fill="#e2f6ff" stroke="#254353" stroke-width="4"/>
+<path d="M151 78H189M151 94H202" fill="none" stroke="#37436d" stroke-width="7"/>
+<path d="M152 110q6 -9 12 0t12 0t12 0" fill="none" stroke="#f46258" stroke-width="4"/>
+<g transform="translate(270 52) rotate(0) scale(0.9)"><path d="M0 -14Q1 -2 10 0Q1 2 0 14Q-1 2 -10 0Q-1 -2 0 -14" fill="#fffefd"/></g>
+</svg>

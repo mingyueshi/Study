@@ -1,0 +1,34 @@
+<p class="lesson-question">{{ lesson.hint }}</p>
+<div class="pedigree" role="group" aria-label="{{ lesson.zh }} 的单词家谱">
+  {% include 'words/tree_relative.html' with node=nodes.0 %}
+  <ul class="pedigree-branches">
+    {% for branch in nodes.0.children %}
+    <li>
+      {% include 'words/tree_relative.html' with node=branch %}
+      {% if branch.children %}
+      <ul class="pedigree-twigs">
+        {% for child in branch.children %}<li>{% include 'words/tree_relative.html' with node=child %}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+<p class="pedigree-key">顺着线从上往下看，<mark>彩色字母</mark>是这一步新增或替换的部分。点单词听读音。</p>
+<section id="tree-panel" aria-label="单词讲解" aria-live="polite">
+  {% for node in nodes %}
+  <article class="relative-card" data-relative-card="{{ node.en }}"{% if not node.selected %} hidden{% endif %}>
+    <div>
+      <h3 lang="en">{% if node.parent %}<span>{{ node.parent }} →</span> {% endif %}{% include 'words/tree_segments.html' %}</h3>
+      <p class="relative-meaning">{{ node.pos }} · {{ node.zh }}</p>
+      <p>{{ node.note }}</p>
+      <div class="lesson-tools">
+        <button type="button" class="tree-tool" data-pronounce="{{ node.speech|default:node.en }}" hidden>听单词</button>
+        <a href="{% url 'dictionary' %}?q={{ node.en }}">查词典 →</a>
+      </div>
+    </div>
+    {% include 'words/tree_sentence.html' %}
+    {% include 'words/tree_related.html' with related=node.related %}
+  </article>
+  {% endfor %}
+</section>

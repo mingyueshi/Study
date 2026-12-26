@@ -1,0 +1,7 @@
+<div class="growth-period">
+  <div class="growth-row">
+    <b>{{ label }} <small>{{ period.start|date:"n/j" }} – {{ period.end|date:"n/j" }}</small></b>
+    <span>{% if period.total %}独立答对 {{ period.solo }} / {{ period.total }} 次 · {{ period.rate|floatformat:"-1" }}%{% else %}暂无作答{% endif %}</span>
+  </div>
+  <div class="growth-meter" aria-hidden="true">{% if period.total %}<span style="width:{{ period.rate|floatformat:'-1u' }}%"></span>{% endif %}</div>
+</div>

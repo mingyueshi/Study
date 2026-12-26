@@ -399,7 +399,7 @@ SPECIAL_ENTRIES = (
      'blurb': '春风、夏蝉、秋月、冬雪——按季节读诗，也按思乡、送别、边塞这些心情找。'},
     {'route': 'words-tree', 'subject': '英语', 'area': 'english', 'icon': 'tree', 'color': 'english',
      'name': '词以类聚', 'tag': '看单词的结构 →',
-     'blurb': '在拼写家族里翻卡、听音拼词，在词根词缀树里拆词、读例句，认识派生词。'},
+     'blurb': '查一个词，逛拼写家族、词根词缀树和单词家谱，听拼读辨析。去构词实验室试词缀，到复合词工坊拼词，再做专项练习。'},
     {'route': 'idiom-scenes', 'subject': '语文', 'area': 'chinese', 'icon': 'idioms', 'color': 'chinese',
      'name': '场景成语', 'tag': '看看生活里的成语 →',
      'blurb': '从学习、心情和身边的小事出发，读懂成语，学会在一句话里用它。'},

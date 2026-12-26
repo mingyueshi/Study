@@ -1,0 +1,495 @@
+/* 专题自练。题面、讲解和知识点来自课程文件。 */
+'use strict';
+
+(() => {
+  const root = document.querySelector('.tree-practice');
+  if (!root) return;
+  const get = key => root.querySelector('[data-' + key + ']');
+  const questions = JSON.parse(document.getElementById('tree-question-data').textContent);
+  const byId = new Map(questions.map(q => [q.id, q]));
+  const links = [...document.querySelectorAll('[data-practice-kind]')];
+  const names = new Map(links.map(link => [link.dataset.practiceKind, link.querySelector('span').textContent]));
+  const sizes = [...root.querySelectorAll('[data-round-size]')];
+  const storageKey = 'words_tree_mistakes_v1:' + root.dataset.owner;
+  const form = get('exercise');
+  const spelling = get('spell');
+  const submit = get('submit');
+  const listen = get('listen');
+  const preview = get('preview');
+  const next = get('next');
+  const options = get('options');
+  let kind = root.dataset.kind;
+  let size = root.dataset.size;
+  let round, review, index, missed, assisted, question, answer, checked, hinted;
+  let playId = 0;
+  let canSave = true;
+  let mistakes = new Set();
+
+  let dailySize = 0;
+  let resume = null, originId = null;
+  const tracker = createTreeReview(root, questions, byId, () => mistakes, start);
+  const listening = q => q.kind === 'listen' || q.transfer_mode === 'listen';
+  let hintIndex, completed, storyKey;
+  const writing = createTreeWriting({get, byId, button, shuffle, setAnswer, stopAudio, choose(key) {
+    storyKey = key;
+    configure(true);
+  }});
+
+  function storageUnavailable() {
+    canSave = false;
+    get('storage').classList.add('unavailable');
+    get('storage').textContent = root.dataset.owner === 'guest'
+      ? '浏览器暂时无法保存错题，仍可在当前页面重练。' : '浏览器无法保存本机错题，登录账号仍可同步新作答。';
+  }
+
+  function readMistakes() {
+    if (!canSave) return;
+    try {
+      const stored = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      mistakes = new Set(Array.isArray(stored) ? stored.filter(id => byId.has(id)) : []);
+      tracker.restoreMistakes(mistakes);
+    } catch (err) {
+      if (err instanceof SyntaxError) mistakes.clear();
+      else storageUnavailable();
+    }
+  }
+
+  function updateReview() {
+    get('mistakes').textContent = mistakes.size;
+    get('review').disabled = !mistakes.size;
+  }
+
+  function record(correct) {
+    readMistakes();
+    if (correct) mistakes.delete(question.id);
+    else mistakes.add(question.id);
+    if (canSave) {
+      try { localStorage.setItem(storageKey, JSON.stringify([...mistakes])); }
+      catch { storageUnavailable(); }
+    }
+    updateReview();
+    tracker.record(question, answer, correct, hinted, dailySize);
+  }
+
+  window.addEventListener('storage', event => {
+    if (event.key === storageKey || event.key === null) {
+      readMistakes();
+      updateReview();
+    }
+    tracker.changed(event.key);
+  });
+
+  function shuffle(items) {
+    const list = [...items];
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list;
+  }
+
+  // 混合轮每次从各题型取一题，轮内不重复。
+  function draw(first) {
+    const groups = [...names.keys()].filter(key => key !== 'all' && (kind === 'all' || kind === key))
+      .map(key => shuffle(questions.filter(q => q.kind === key)));
+    const list = [];
+    while (groups.some(group => group.length)) {
+      for (const group of shuffle(groups)) if (group.length) list.push(group.pop());
+    }
+    const at = list.findIndex(q => q.id === first);
+    if (at > 0) list.unshift(...list.splice(at, 1));
+    return size === 'all' ? list : list.slice(0, Number(size));
+  }
+
+  function stopAudio() {
+    playId++;
+    writing.stopReading();
+    window.TTS?.stopSequence();
+  }
+
+  function speak(text, failed) {
+    stopAudio();
+    const id = playId;
+    const onerror = () => { if (id === playId) failed(); };
+    if (window.TTS) window.TTS.speak(text, {onerror});
+    else onerror();
+  }
+
+  function revealHint(failed = false) {
+    hinted = true;
+    get('hint-text').hidden = false;
+    if (question.kind === 'fill') {
+      const steps = [question.hint, question.hint2, question.formation];
+      hintIndex++;
+      get('hint-text').textContent = steps.slice(0, hintIndex).join('　');
+      get('hint').hidden = hintIndex === steps.length;
+      get('hint').textContent = hintIndex === 1 ? '再看构词提示' : '看变化和答案';
+      return;
+    }
+    get('hint-text').textContent = (failed ? '暂时无法朗读，请根据提示选择。' : '提示 · ') + question.hint;
+    get('hint').hidden = true;
+    unlockOptions();
+  }
+
+  function unlockOptions() {
+    for (const option of options.children) option.disabled = false;
+  }
+
+  function setAnswer(value) {
+    answer = value;
+    submit.disabled = !value;
+    preview.disabled = !value && question.kind !== 'meaning';
+  }
+
+  function button(text) {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.textContent = text;
+    return el;
+  }
+
+  function choices(q) {
+    const buttons = shuffle(q.choices).map((choice, i) => {
+      const el = button(choice);
+      el.dataset.letter = String.fromCharCode(65 + i);
+      el.setAttribute('aria-pressed', 'false');
+      if ((q.transfer_mode || q.kind) !== 'meaning') el.lang = 'en';
+      el.disabled = listening(q);
+      el.onclick = () => {
+        for (const other of buttons) other.setAttribute('aria-pressed', String(other === el));
+        setAnswer(choice);
+      };
+      return el;
+    });
+    options.replaceChildren(...buttons);
+  }
+
+  function builder(q) {
+    const parts = shuffle(q.choices);
+    // 两块看图拼词保留两种随机排列，避免每次倒序就能答对。
+    if (q.kind === 'build' && parts.join('') === q.answer) parts.push(parts.shift());
+    const placed = parts.map(() => '');
+    let dragging = '';
+    const makePiece = (text, slot) => {
+      const el = button(text);
+      el.lang = 'en';
+      el.ondragstart = event => {
+        dragging = slot == null ? text : placed[slot];
+        event.dataTransfer.effectAllowed = 'move';
+        event.dataTransfer.setData('text/plain', dragging);
+      };
+      el.ondragend = () => { dragging = ''; };
+      return el;
+    };
+    const slots = parts.map((_, i) => {
+      const slot = makePiece('', i);
+      slot.dataset.slot = i;
+      slot.ondragover = event => {
+        if (dragging && !checked) {
+          event.preventDefault();
+          slot.classList.add('drop-target');
+        }
+      };
+      slot.ondragleave = () => slot.classList.remove('drop-target');
+      slot.ondrop = event => {
+        event.preventDefault();
+        slot.classList.remove('drop-target');
+        if (!dragging || checked) return;
+        const previous = placed.indexOf(dragging);
+        if (previous >= 0) placed[previous] = placed[i];
+        placed[i] = dragging;
+        dragging = '';
+        refresh();
+      };
+      slot.onclick = () => {
+        const part = placed[i];
+        if (!part) return;
+        placed[i] = '';
+        refresh();
+        pieces[parts.indexOf(part)].focus({preventScroll: true});
+      };
+      return slot;
+    });
+    const pieces = parts.map((part, i) => {
+      const el = makePiece(part, null);
+      el.dataset.piece = part;
+      el.onclick = () => {
+        placed[placed.indexOf('')] = part;
+        refresh();
+        (pieces.slice(i).find(b => !b.disabled) || pieces.find(b => !b.disabled) || submit).focus({preventScroll: true});
+      };
+      return el;
+    });
+    function refresh() {
+      slots.forEach((slot, i) => {
+        slot.textContent = placed[i] || i + 1;
+        slot.setAttribute('aria-label', '位置 ' + (i + 1) + (placed[i] ? '，撤回 ' + placed[i] : '，空'));
+        slot.draggable = Boolean(placed[i]);
+        slot.classList.toggle('filled', slot.draggable);
+      });
+      pieces.forEach((piece, i) => {
+        piece.disabled = placed.includes(parts[i]);
+        piece.draggable = !piece.disabled;
+      });
+      get('assembled').textContent = placed.some(Boolean) ? '拼出的词 · ' + placed.map(p => p || '…').join('') : '';
+      get('clear').disabled = !placed.some(Boolean);
+      setAnswer(placed.every(Boolean) ? placed.join('') : '');
+    }
+    get('clear').onclick = () => {
+      placed.fill('');
+      refresh();
+      pieces[0].focus({preventScroll: true});
+    };
+    get('slots').replaceChildren(...slots);
+    get('pieces').replaceChildren(...pieces);
+    refresh();
+  }
+
+  function progress(done) {
+    get('turn').textContent = '第 ' + (index + 1) + ' / ' + round.length + ' 题';
+    get('progress').max = round.length;
+    get('progress').value = done;
+    get('score').textContent = '答对 ' + (done - missed.length) + ' 题';
+  }
+
+  function showImage(image, q) {
+    image.hidden = !q;
+    image.alt = q ? q.alt : '';
+    if (q) image.src = q.image;
+    else image.removeAttribute('src');
+  }
+
+  function showQuestion(focus) {
+    stopAudio();
+    checked = hinted = false;
+    question = round[index];
+    const q = question;
+    setAnswer('');
+    progress(index);
+    form.dataset.question = q.id;
+    get('kind-name').textContent = names.get(q.kind);
+    get('kind-name').hidden = !review && kind !== 'all';
+    get('prompt').textContent = q.prompt;
+    get('target').hidden = !q.target || q.kind === 'reading';
+    get('target').textContent = q.target;
+    showImage(get('picture'), q.kind === 'picture' && q);
+    showImage(get('result-image'), null);
+    listen.hidden = !listening(q) && q.kind !== 'homophone';
+    listen.textContent = q.kind === 'homophone' ? '听句子' : '听单词';
+    hintIndex = 0;
+    get('hint').textContent = q.kind === 'fill' ? '看词性提示' : '看提示';
+    writing.show(q, completed);
+    preview.hidden = !['odd', 'form', 'meaning', 'apply', 'context'].includes(q.kind);
+    preview.textContent = q.kind === 'meaning' ? '听单词' : '听所选单词';
+    get('actions').hidden = get('hint').hidden = false;
+    get('hint-text').hidden = get('result').hidden = true;
+    get('speech-error').textContent = '';
+    const build = q.kind === 'build' || q.kind === 'picture';
+    get('builder').hidden = get('clear').hidden = !build;
+    options.hidden = build || !spelling.hidden;
+    options.replaceChildren();
+    if (build) builder(q);
+    else if (!options.hidden) choices(q);
+    if (focus) {
+      get('prompt').focus({preventScroll: true});
+      form.scrollIntoView({block: 'nearest'});
+    }
+  }
+
+  function showRound(title) {
+    tracker.round(Boolean(dailySize));
+    // 长题面先留出作答空间，复习工具仍在本页并跟随键盘阅读顺序。
+    const live = get('practice-live');
+    const hub = get('review-hub');
+    if (['reading', 'correct', 'fill'].includes(kind)) live.append(hub);
+    else live.prepend(hub);
+    get('round-title').textContent = review ? title : names.get(kind);
+    get('setup').hidden = review;
+    get('reading-picker').hidden = review || kind !== 'reading';
+    get('sizes').hidden = kind === 'reading';
+    get('leave-review').hidden = !review;
+    get('leave-review').textContent = resume ? '返回原练习' : '返回专项练习';
+    get('finish').hidden = true;
+    get('round').hidden = false;
+  }
+
+  function start(list, {isReview = true, focus = true, title = '错题重练', target = 0,
+                        back = null, origin = null} = {}) {
+    if (!list.length) return;
+    resume = back;
+    originId = origin;
+    round = list;
+    index = assisted = 0;
+    missed = [];
+    completed = new Set();
+    review = isReview;
+    dailySize = target;
+    showRound(title);
+    showQuestion(focus);
+  }
+
+  function follow(activity) {
+    // 追加的练习单独计分，返回时从刚答过的那道题继续，保留原轮次和今日进度。
+    const saved = {round, index, assisted, missed, completed, review, dailySize, originId, title: get('round-title').textContent};
+    const back = resume || (() => {
+      resume = null;
+      ({round, index, assisted, missed, completed, review, dailySize, originId} = saved);
+      showRound(saved.title);
+      advanceRound();
+    });
+    start(activity.list, {title: activity.title, origin: activity.origin, back});
+  }
+
+  function configure(focus) {
+    const url = new URL(location.href);
+    const first = focus ? null : url.searchParams.get('question');
+    if (!focus && kind === 'reading') {
+      storyKey = size === 'all' ? 'all' : byId.get(first)?.passage || url.searchParams.get('passage');
+    }
+    if (kind === 'reading') storyKey = writing.select(storyKey);
+    for (const link of links) {
+      const key = link.dataset.practiceKind;
+      if (key === kind) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+      const param = key === 'reading' ? '&passage=' + (storyKey || 'strong') : '&size=' + size;
+      link.href = '?root=practice&kind=' + key + param + '#tree-workspace';
+    }
+    // 小题组只显示实际能抽到的题数。回到普通题组时保留此前的每轮题数。
+    const count = kind === 'all' ? questions.length : questions.filter(q => q.kind === kind).length;
+    const active = Number(size) >= count ? 'all' : size;
+    for (const el of sizes) {
+      const value = el.dataset.roundSize;
+      el.hidden = value !== 'all' && Number(value) >= count;
+      if (value === 'all') el.textContent = count <= 20 ? '全部 ' + count + ' 题' : '全部';
+      el.setAttribute('aria-pressed', String(value === active));
+    }
+    if (focus) {
+      url.searchParams.set('kind', kind);
+      url.searchParams.delete('plan');
+      url.searchParams.delete('passage');
+      url.searchParams.delete('size');
+      if (kind === 'reading') url.searchParams.set('passage', storyKey);
+      else url.searchParams.set('size', size);
+      url.searchParams.delete('question');
+      history.replaceState(history.state, '', url);
+    } else if (document.getElementById('tree-personal')) {
+      const list = JSON.parse(document.getElementById('tree-personal').textContent).map(id => byId.get(id));
+      const offset = list.indexOf(byId.get(first));
+      if (offset > 0) list.push(...list.splice(0, offset));
+      start(list, {title: '个人复习清单', focus: false});
+      return;
+    }
+    start(kind === 'reading' ? writing.readingRound(first) : draw(first), {isReview: false, focus});
+  }
+
+  for (const el of sizes) el.onclick = () => {
+    if (el.getAttribute('aria-pressed') === 'true') return;
+    size = el.dataset.roundSize;
+    configure(true);
+  };
+  for (const link of links) link.onclick = event => {
+    if (event.button !== 0 || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+    event.preventDefault();
+    kind = link.dataset.practiceKind;
+    configure(true);
+  };
+
+  listen.onclick = () => {
+    listen.textContent = '再听一遍';
+    if (!checked) unlockOptions();
+    speak(question.speech, () => {
+      if (!checked) revealHint(true);
+      else get('speech-error').textContent = '暂时无法朗读，可以先看音标和解析。';
+    });
+  };
+  get('hint').onclick = () => {
+    stopAudio();
+    revealHint();
+  };
+  preview.onclick = () => speak(question.kind === 'meaning' ? question.target : answer, () => {
+    get('speech-error').textContent = '暂时无法朗读，可以先看提示。';
+  });
+
+  form.onsubmit = event => {
+    event.preventDefault();
+    if (checked || !answer) return;
+    stopAudio();
+    checked = true;
+    const correct = question.kind === 'correct'
+      ? question.marks.includes(answer.mark) && answer.word === question.answer && answer.reason === 0
+      : answer === question.answer;
+    if (question.passage) completed.add(question.id);
+    if (!correct) missed.push(question);
+    else if (hinted) assisted++;
+    record(correct);
+    progress(index + 1);
+    for (const el of options.children) {
+      el.disabled = true;
+      el.classList.toggle('is-right', el.textContent === question.answer);
+      el.classList.toggle('is-wrong', !correct && el.textContent === answer);
+    }
+    spelling.disabled = true;
+    for (const el of get('builder').querySelectorAll('button')) {
+      el.disabled = true;
+      el.draggable = false;
+    }
+    get('actions').hidden = true;
+    get('speech-error').textContent = '';
+    get('hint-text').hidden = true;
+    get('result').hidden = false;
+    get('result').classList.toggle('is-wrong', !correct);
+    get('verdict').textContent = (correct ? (hinted ? '看提示后答对了！' : '答对了！') : '再想一想，正确答案是 ') + question.answer;
+    if (!correct && question.kind === 'correct' && answer.word === question.answer) {
+      get('verdict').textContent = '单词已经改对了，再核对位置和原因。';
+    }
+    get('explanation').textContent = question.explanation;
+    writing.feedback(question, answer, completed, !review && kind === 'reading');
+    showImage(get('result-image'), question.image && question.kind !== 'picture' && question);
+    const activity = tracker.followUp(question, round.slice(index + 1), originId);
+    get('follow').hidden = !activity;
+    if (activity) {
+      get('follow').textContent = activity.label;
+      get('follow').onclick = () => follow(activity);
+    }
+    get('source').href = question.url;
+    get('explore').href = '?root=explore&q=' + encodeURIComponent(question.word) + '#tree-results';
+    get('hear-answer').textContent = question.speech.includes(' ') ? '听完整句子' : '听单词';
+    next.textContent = index + 1 < round.length ? '下一题 →' : '看结果 →';
+    next.focus({preventScroll: true});
+    get('result').scrollIntoView({block: 'nearest'});
+  };
+  get('hear-answer').onclick = () => speak(question.speech, () => {
+    get('speech-error').textContent = '暂时无法朗读，可以先看解析。';
+  });
+
+  function advanceRound() {
+    if (++index < round.length) return showQuestion(true);
+    stopAudio();
+    tracker.round(false);
+    get('round').hidden = true;
+    get('finish').hidden = false;
+    const correct = round.length - missed.length;
+    get('total').textContent = '本轮完成 · 答对 ' + correct + ' / ' + round.length + ' 题';
+    get('summary').textContent = '独立答对 ' + (correct - assisted) + ' 题，看提示后答对 ' + assisted
+      + ' 题。' + (missed.length ? '本轮答错 ' + missed.length + ' 题，可以再练一次。' : '这一轮全部答对了！');
+    get('redo').hidden = !missed.length;
+    get('another').textContent = resume ? '返回原练习' : review ? '继续专项练习' :
+      kind === 'reading' && storyKey !== 'all' ? '读下一篇 →' : '再来一轮';
+    get('total').focus();
+  }
+  next.onclick = () => { if (checked) advanceRound(); };
+  get('review').onclick = () => start(shuffle([...mistakes].map(id => byId.get(id))));
+  get('redo').onclick = () => start(shuffle(missed), {back: resume, origin: originId});
+  get('leave-review').onclick = get('another').onclick = () => {
+    if (resume) resume();
+    else if (!review && kind === 'reading' && storyKey !== 'all') writing.nextStory();
+    else configure(true);
+  };
+
+  readMistakes();
+  tracker.restoreMistakes(mistakes);
+  updateReview();
+  configure(false);
+  get('practice-live').hidden = false;
+  get('practice-static').hidden = true;
+})();

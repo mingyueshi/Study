@@ -1,0 +1,470 @@
+/* 访客隔离上下文。词题和讲解由测试服务直接提供，发音使用可控回调。 */
+const assert = require('node:assert/strict');
+const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const baseURL = process.argv[2] || 'http://127.0.0.1:8012';
+const engine = process.argv[3] || 'chromium';
+const tree = '/words/tree/?root=';
+const practice = tree + 'practice';
+
+async function lab(page) {
+  await page.goto('/words/tree/');
+  await page.getByRole('link', {name: '构词实验室', exact: true}).click();
+  await page.locator('[data-lab-word]:visible').first().waitFor();
+  const words = () => page.locator('[data-lab-word]:visible').allTextContents().then(items => items.map(w => w.trim()));
+  assert.deepEqual(await words(), ['happy', 'unhappy', 'unhappiness']);
+  for (const length of [1, 2, 3]) {
+    await page.locator('[data-lab-next]').press('Enter');
+    assert.equal((await words()).length, length);
+  }
+  assert.equal(await page.locator('[data-lab-word] mark').last().innerText(), 'iness');
+  await page.locator('[data-lab-say="unhappy"]').click();
+  assert.equal(await page.evaluate(() => window.spoken.at(-1).text), 'unhappy');
+  await page.locator('.lab-example button').click();
+  const sentence = await page.locator('.lab-example [lang="en"]').innerText();
+  assert.equal(await page.evaluate(() => window.spoken.at(-1).text), sentence);
+  await page.evaluate(() => window.spoken.at(-1).onerror());
+  assert.match(await page.locator('[data-lab-status]').innerText(), /暂时无法朗读/);
+  const select = (name, value) => page.locator('#lab-' + name).selectOption(value);
+  const combine = async expect => {
+    assert.ok(await page.locator('[data-lab-result]').isHidden());
+    await page.locator('[data-lab-build]').click();
+    await page.locator('[data-lab-result="' + expect + '"]:visible').waitFor();
+  };
+  await select('prefix', 'im');
+  await combine('invalid');
+  await page.locator('[data-lab-suggestion]').click();
+  assert.equal((await words()).at(-1), 'unhappiness');
+  await select('prefix', 're');
+  await select('suffix', '');
+  await combine('unknown');
+  await select('base', 'read');
+  await select('prefix', 'un');
+  await select('suffix', 'able');
+  await combine('valid');
+  assert.deepEqual(await words(), ['read', 'readable', 'unreadable']);
+  await page.locator('.lab-links a').first().click();
+  await page.locator('[data-relative-card="unreadable"]:visible').waitFor();
+  await page.getByRole('link', {name: '专项练习', exact: true}).click();
+  await page.locator('[data-round-title]').waitFor();
+}
+
+async function dragAndType(page) {
+  await page.goto(practice + '&kind=build&size=5&question=build-prediction');
+  const piece = part => page.locator('[data-piece="' + part + '"]');
+  const slot = i => page.locator('[data-slot="' + i + '"]');
+  const submit = page.locator('[data-submit]');
+  await piece('dict').dragTo(slot(0));
+  await piece('pre').dragTo(slot(1));
+  await slot(1).dragTo(slot(0));
+  assert.equal(await slot(0).innerText(), 'pre');
+  assert.equal(await slot(1).innerText(), 'dict');
+  await slot(1).press('Enter');
+  assert.ok(await submit.isDisabled());
+  await page.locator('[data-clear]').click();
+  for (const part of ['pre', 'dict', 'ion']) await piece(part).press('Enter');
+  await submit.press('Enter');
+  assert.match(await page.locator('[data-verdict]').innerText(), /答对了！prediction/);
+  await page.locator('[data-round-size="20"]').click();
+  assert.match(await page.locator('[data-turn]').innerText(), /1 \/ 20/);
+  await page.locator('[data-practice-kind="spell"]').click();
+  assert.equal(new URL(page.url()).searchParams.get('kind'), 'spell');
+  const input = page.locator('[data-spell]');
+  await input.fill('   ');
+  assert.ok(await submit.isDisabled());
+  await input.fill('123');
+  await input.press('Enter');
+  assert.ok(await page.locator('[data-result]').isHidden());
+  await input.fill('wrongword');
+  await input.press('Enter');
+  const id = await page.locator('[data-exercise]').getAttribute('data-question');
+  assert.equal(await page.locator('[data-mistakes]').textContent(), '1');
+  await page.reload();
+  await page.locator('[data-review]').click();
+  assert.equal(await page.locator('[data-exercise]').getAttribute('data-question'), id);
+  await input.fill('  ' + id.slice(6).toUpperCase() + '  ');
+  await input.press('Enter');
+  assert.equal(await page.locator('[data-mistakes]').textContent(), '0');
+  await page.locator('[data-next]').click();
+  assert.match(await page.locator('[data-total]').textContent(), /1 \/ 1/);
+  await page.locator('[data-another]').click();
+  assert.ok(await page.locator('[data-review]').isDisabled());
+}
+
+async function allQuestions(page) {
+  await page.goto(practice + '&size=all');
+  const totals = await page.evaluate(() => {
+    const questions = JSON.parse(document.getElementById('tree-question-data').textContent);
+    const get = key => document.querySelector('[data-' + key + ']');
+    const click = key => get(key).click();
+    const check = (ok, msg) => { if (!ok) throw Error(get('exercise').dataset.question + ' ' + msg); };
+    const coverage = new Set();
+    const wrong = new Set();
+    const kinds = new Set();
+    function attempt(retry) {
+      const id = get('exercise').dataset.question;
+      const q = questions.find(item => item.id === id);
+      check(retry ? wrong.delete(id) : !coverage.has(id), '错题或题序');
+      coverage.add(id);
+      const miss = !kinds.has(q.kind);
+      if (miss) wrong.add(id);
+      kinds.add(q.kind);
+      check(get('prompt').textContent === q.prompt && get('submit').disabled, '初始题干和按钮');
+      if (q.kind === 'listen' || q.transfer_mode === 'listen') {
+        check([...get('options').children].every(b => b.disabled), '听音前可答');
+        click('listen');
+        check(window.spoken.at(-1).text === q.speech, '听音');
+        if (miss) {
+          window.spoken.at(-1).onerror();
+          check(get('hint-text').textContent.includes(q.hint), '无声回退');
+        }
+      }
+      if (q.kind === 'homophone') {
+        check(!get('listen').hidden && get('listen').textContent === '听句子', '同音词听句子');
+        click('listen');
+        check(window.spoken.at(-1).text === q.speech && q.speech.includes(' '), '同音词语境');
+      }
+      if (['apply', 'context'].includes(q.kind) || q.transfer_mode === 'sentence') {
+        check(get('listen').hidden, '提交前隐藏整句朗读');
+      }
+      check(get('picture').hidden === (q.kind !== 'picture') && get('result-image').hidden, '配图时机');
+      if (q.kind === 'correct') {
+        get('typo').children[q.marks[0]].click();
+        get('spell').value = miss ? q.typo : q.answer;
+        get('spell').dispatchEvent(new Event('input'));
+        [...get('reasons').children].find(b => b.textContent === q.reasons[0]).click();
+      } else if (['spell', 'fill', 'reading'].includes(q.transfer_mode || q.kind)) {
+        check(!get('spell').hidden && get('options').hidden && get('listen').hidden, '键入题不提前给出答案');
+        if (q.base) check(get('stem').textContent === q.base, '显示词基');
+        get('spell').value = miss ? 'incorrect' : q.answer;
+        get('spell').dispatchEvent(new Event('input'));
+      } else if (['build', 'picture'].includes(q.kind)) {
+        const pieces = [...get('pieces').children];
+        if (q.kind === 'build') check(pieces.map(p => p.textContent).join('') !== q.answer, '构词未打乱');
+        else check(get('picture').getAttribute('src') === q.image && pieces.length === 2, '图片与词块');
+        for (const part of miss ? q.choices.slice().reverse() : q.choices) {
+          pieces.find(p => p.dataset.piece === part).click();
+        }
+      } else {
+        const choice = [...get('options').children].find(b => (b.textContent !== q.answer) === miss);
+        choice.click();
+        if (['odd', 'meaning', 'form', 'apply', 'context'].includes(q.kind)) {
+          click('preview');
+          check(window.spoken.at(-1).text === (q.target && q.kind === 'meaning' ? q.target : choice.textContent), '选项点读');
+        }
+      }
+      if (retry) click('hint');
+      click('submit');
+      check(!get('result').hidden && get('result').classList.contains('is-wrong') === miss, '判定');
+      check(get('explanation').textContent === q.explanation && get('source').getAttribute('href') === q.url, '解析和链接');
+      if (['split', 'context'].includes(q.kind)) {
+        check(!get('result-image').hidden && get('result-image').getAttribute('src') === q.image, '答后插图');
+      }
+      check(new URL(get('explore').href).searchParams.get('q') === q.word, '一词多学');
+      click('hear-answer');
+      check(window.spoken.at(-1).text === q.speech, '答案点读');
+      check([document.documentElement, get('exercise'), get('result'), ...get('exercise').querySelectorAll('button')]
+        .every(el => !el.clientWidth || el.scrollWidth <= el.clientWidth + 2), '横向溢出');
+      click('next');
+    }
+    for (let i = 0; i < questions.length; i++) attempt(false);
+    check(get('total').textContent.includes('920 / 935') && wrong.size === 15, '混合轮统计');
+    click('redo');
+    for (let i = 0; i < 15; i++) attempt(true);
+    check(get('summary').textContent.includes('看提示后答对 15 题') && get('redo').hidden, '错题反馈');
+    return [coverage.size, kinds.size, wrong.size, get('mistakes').textContent];
+  });
+  assert.deepEqual(totals, [935, 15, 0, '0']);
+}
+
+async function dailyReview(page) {
+  await page.goto(practice + '&kind=form&question=form-planning');
+  await page.evaluate(() => {
+    localStorage.removeItem('words_tree_review_v1:guest');
+    localStorage.setItem('words_tree_mistakes_v1:guest', JSON.stringify(['form-planning', 'form-writer']));
+  });
+  await page.reload();
+  await page.locator('[data-daily]').press('Enter');
+  assert.equal(await page.locator('[data-exercise]').getAttribute('data-question'), 'form-writer');
+  await page.locator('[data-hint]').click();
+  await page.locator('[data-options] button').filter({hasText: /^writer$/}).click();
+  await page.locator('[data-submit]').click();
+  assert.match(await page.locator('[data-daily-progress]').textContent(), /1 \/ 5/);
+  await page.reload();
+  await page.locator('[data-daily]').click();
+  assert.equal(await page.locator('[data-exercise]').getAttribute('data-question'), 'form-planning');
+  await page.locator('[data-options] button').filter({hasText: /^planned$/}).click();
+  await page.locator('[data-submit]').click();
+  await page.locator('[data-analysis] summary').click();
+  const card = page.locator('[data-skill=double]');
+  await card.waitFor();
+  assert.match(await card.innerText(), /答错 1/);
+  assert.match(await page.locator('[data-skill=drop-e]').innerText(), /提示答对 1/);
+  assert.match(await card.locator('a').first().getAttribute('href'), /family-plan&word=planning/);
+  await card.locator('button').press('Enter');
+  assert.equal(await page.locator('[data-round-title]').innerText(), '双写末尾辅音');
+  assert.equal(await page.locator('[data-exercise]').getAttribute('data-question'), 'form-planning');
+  await page.locator('[data-options] button').filter({hasText: /^planning$/}).click();
+  await page.locator('[data-submit]').click();
+  assert.equal(await page.locator('[data-mistakes]').textContent(), '0');
+  await page.reload();
+  assert.match(await page.locator('[data-daily-progress]').textContent(), /2 \/ 5/);
+}
+
+async function compoundAndTransfer(page) {
+  await page.evaluate(() => {
+    localStorage.removeItem('words_tree_review_v1:guest');
+    localStorage.removeItem('words_tree_mistakes_v1:guest');
+  });
+  const get = key => page.locator('[data-' + key + ']');
+  await page.goto(practice + '&kind=picture&question=picture-sunflower');
+  await get('picture').evaluate(image => image.decode());
+  await page.locator('[data-piece=sun]').dragTo(page.locator('[data-slot="0"]'));
+  await page.locator('[data-piece=flower]').press('Enter');
+  await get('submit').press('Enter');
+  assert.match(await get('verdict').innerText(), /答对了！sunflower/);
+  await page.goto(practice + '&kind=form&question=form-planning&size=5');
+  const answer = async word => {
+    await get('options').getByRole('button', {name: new RegExp(word + '$')}).press('Enter');
+    await get('submit').press('Enter');
+  };
+  await answer('planned');
+  await get('follow').click();
+  await answer('planning');
+  assert.match(await get('transfer-status').innerText(), /原题已改对.*独立答对 0 \/ 2/);
+  await get('follow').click();
+  assert.match(await get('turn').innerText(), /1 \/ 2/);
+  await answer('running');
+  assert.ok(await get('contrast').isHidden());
+  await get('next').click();
+  await get('hint').click();
+  await answer('swimming');
+  assert.match(await get('contrast').innerText(), /planning.*running.*swimming/s);
+  assert.match(await get('transfer-status').innerText(), /独立答对 1 \/ 2/);
+  await get('next').click();
+  await get('another').click();
+  assert.match(await get('turn').innerText(), /2 \/ 5/);
+  assert.equal(await get('mistakes').innerText(), '0');
+  await page.reload();
+  await page.locator('[data-transfer-log] summary').click();
+  const row = page.locator('[data-origin="form-planning"]');
+  assert.match(await row.innerText(), /换词后独立答对 1 \/ 2.*running 独立答对.*swimming 提示答对/s);
+  assert.equal(await get('rule').locator('option').count(), 60);
+  await get('rule').selectOption('double-ing');
+  await get('start-rule').click();
+  await answer('running');
+  assert.ok(await get('contrast').isHidden());
+  await get('next').click();
+  await answer('swimming');
+  assert.match(await get('transfer-status').innerText(), /独立答对 2 \/ 2/);
+  await page.reload();
+  await answer('planned');
+  await page.locator('[data-transfer-log] summary').click();
+  assert.match(await row.innerText(), /先改对原题/);
+  assert.doesNotMatch(await row.innerText(), /独立答对 2/);
+
+  // 先改对 teacher，再独立完成 actor，最后才改对同组的 learner。
+  await page.evaluate(() => {
+    const item = (question_id, outcome) => ({question_id, outcome, day: '2026-12-26', due: '2026-12-27',
+      step: 0, daily_size: 0});
+    localStorage.setItem('words_tree_review_v1:guest', JSON.stringify([
+      item('form-learner', 'solo'), item('form-learner', 'miss'), item('transfer-actor', 'solo'),
+      item('form-teacher', 'solo'), item('form-teacher', 'miss'),
+    ]));
+  });
+  await page.reload();
+  await page.locator('[data-transfer-log] summary').click();
+  await page.locator('[data-origin=form-teacher] button').click();
+  await answer('painter');
+  assert.match(await get('transfer-status').innerText(), /teacher.*独立答对 2 \/ 2/);
+  await page.locator('[data-transfer-log] summary').click();
+  await page.locator('[data-origin=form-learner]').getByText(/独立答对 1 \/ 2/).waitFor();
+
+  await page.goto(practice + '&kind=spell&question=spell-cat&size=5');
+  const type = async word => {
+    await get('spell').fill(word);
+    await get('spell').press('Enter');
+  };
+  await type('mistake');
+  await get('follow').click();
+  await type('cat');
+  await get('follow').click();
+  assert.equal(await get('exercise').getAttribute('data-question'), 'transfer-hat');
+  await type('HAT');
+  assert.ok(await get('contrast').isHidden());
+  await get('next').click();
+  await get('hint').click();
+  await type('mat');
+  assert.match(await get('contrast').innerText(), /cat.*hat.*mat/);
+  assert.match(await get('transfer-status').innerText(), /独立答对 1 \/ 2/);
+  await get('next').click();
+  await get('another').click();
+  assert.match(await get('turn').innerText(), /2 \/ 5/);
+
+  await page.goto(practice + '&kind=transfer&question=transfer-kindness');
+  assert.equal(await get('stem').innerText(), 'kind');
+  assert.ok(await get('listen').isHidden());
+  await type('kind');
+  assert.match(await get('writing-feedback').innerText(), /词形要换/);
+  await get('hear-answer').click();
+  assert.match(await page.evaluate(() => window.spoken.at(-1).text), /her kindness to the lost kitten/);
+}
+
+async function writingExercises(page) {
+  await page.goto(practice + '&kind=fill&question=fill-rewritten');
+  const input = page.locator('[data-spell]');
+  const hint = page.locator('[data-hint]');
+  const clue = page.locator('[data-hint-text]');
+  const feedback = page.locator('[data-writing-feedback]');
+  for (let i = 0; i < 2; i++) {
+    await hint.press('Enter');
+    assert.doesNotMatch(await clue.innerText(), /rewritten/);
+  }
+  await hint.press('Enter');
+  assert.match(await clue.innerText(), /write → rewrite → rewritten/);
+  await input.fill('REWRITTEN');
+  await input.press('Enter');
+  assert.match(await page.locator('[data-verdict]').innerText(), /看提示后答对/);
+  await page.goto(practice + '&kind=fill&question=fill-careless');
+  await input.fill('carefully');
+  await input.press('Enter');
+  assert.match(await feedback.innerText(), /词形要换/);
+
+  await page.goto(practice + '&kind=correct&question=correct-running');
+  await page.locator('[data-typo] button').nth(3).press('Enter');
+  await input.fill('running');
+  assert.ok(await page.locator('[data-submit]').isDisabled());
+  const q = await page.evaluate(() => JSON.parse(document.getElementById('tree-question-data').textContent)
+    .find(item => item.id === 'correct-running'));
+  await page.getByRole('button', {name: q.reasons[1], exact: true}).click();
+  await page.locator('[data-submit]').click();
+  assert.match(await feedback.innerText(), /拼写正确.*再想想原因/);
+  assert.deepEqual(await page.locator('[data-comparison] > div').allTextContents(), ['runing', 'running']);
+  assert.ok(await page.locator('[data-replay-fix]').isHidden());
+  await page.locator('[data-hear-answer]').click();
+  assert.deepEqual(await page.evaluate(() => window.spoken.map(s => s.text)), [q.speech]);
+
+  await page.goto(practice + '&kind=reading&question=reading-strength');
+  assert.equal(await page.locator('[data-exercise]').getAttribute('data-question'), 'reading-strength');
+  assert.equal(await page.locator('[data-reading-choice]').inputValue(), 'strong');
+  await page.locator('[data-translate]').click();
+  assert.ok(await page.locator('.line-zh').first().isVisible());
+  await page.locator('[data-translate]').click();
+  assert.ok(await page.locator('.line-zh').first().isHidden());
+  await page.locator('[data-reading-choice]').selectOption('all');
+  assert.match(await page.locator('[data-turn]').innerText(), /1 \/ 90/);
+  // 逐句走完全部文章。对照每一段朗读，未填的空只读 blank。
+  await page.evaluate(() => {
+    const stories = JSON.parse(document.getElementById('tree-passage-data').textContent);
+    const bank = new Map(JSON.parse(document.getElementById('tree-question-data').textContent).map(q => [q.id, q]));
+    const get = key => document.querySelector('[data-' + key + ']');
+    const check = (ok, msg) => { if (!ok) throw Error(get('exercise').dataset.question + ' ' + msg); };
+    for (const story of Object.values(stories)) {
+      const done = new Set();
+      const hear = () => {
+        get('narrate').click();
+        for (const line of story.lines) {
+          const expected = !line.question || done.has(line.question)
+            ? line.en : bank.get(line.question).target.replace('___', 'blank');
+          const last = window.spoken.at(-1);
+          check(last.text === expected, '短文朗读与当前进度不符');
+          last.onend();
+        }
+      };
+      for (const line of story.lines.filter(row => row.question)) {
+        check(get('exercise').dataset.question === line.question, '短文题序');
+        check(get('story-title').textContent === story.title, '短文标题');
+        check(get('lines').querySelectorAll('.line-gap').length === 3 - done.size, '未作答的空');
+        hear();
+        get('spell').value = bank.get(line.question).answer;
+        get('spell').dispatchEvent(new Event('input'));
+        get('submit').click();
+        done.add(line.question);
+        check(get('lines').querySelector('.reading-active mark').textContent === get('spell').value, '原文还原');
+        hear();
+        get('next').click();
+      }
+    }
+    check(get('total').textContent.includes('90 / 90'), '全部短文');
+  });
+}
+
+async function fallback(browser) {
+  const plain = await browser.newPage({baseURL, javaScriptEnabled: false});
+  await plain.goto(tree + 'lab');
+  await plain.locator('#lab-prefix').selectOption('im');
+  await plain.locator('[data-lab-build]').click();
+  assert.ok(await plain.locator('[data-lab-suggestion]').isVisible());
+  await plain.goto(practice + '&kind=build&question=build-prediction');
+  const sample = plain.locator('[data-practice-static]');
+  assert.ok(await sample.isVisible());
+  await sample.locator('summary').click();
+  assert.match(await sample.innerText(), /prediction/);
+  await sample.getByText('下一题 →').click();
+  assert.notEqual(new URL(plain.url()).searchParams.get('question'), 'build-prediction');
+  await plain.goto(practice + '&kind=picture&question=picture-sunflower');
+  assert.ok(await sample.locator('img').isVisible());
+  await plain.goto(practice + '&kind=transfer&question=transfer-running');
+  await sample.locator('summary').click();
+  assert.match(await sample.innerText(), /swimming/);
+  await plain.goto(practice + '&kind=transfer&question=transfer-kindness');
+  assert.match(await sample.innerText(), /词基 kind/);
+  assert.doesNotMatch(await sample.innerText(), /kindness/);
+  await sample.getByText('看答案和解析').click();
+  assert.match(await sample.innerText(), /kindness/);
+  await plain.goto(practice + '&kind=reading&passage=strong');
+  assert.match(await sample.innerText(), /A Strong Paper Bridge/);
+  assert.doesNotMatch(await sample.innerText(), /stronger|strength/);
+  await sample.getByText('看答案和解析').click();
+  assert.match(await sample.innerText(), /stronger/);
+  await sample.getByText('选短文').click();
+  assert.equal(await sample.locator('a[href*="passage="]').count(), 30);
+  await plain.close();
+
+  const offline = await browser.newPage({baseURL});
+  await offline.addInitScript(() => {
+    Object.defineProperty(window, 'speechSynthesis', {value: undefined});
+    Object.defineProperty(window, 'localStorage', {get: () => { throw new Error('storage unavailable'); }});
+  });
+  await offline.goto(practice + '&kind=listen&question=listen-cow');
+  await offline.locator('[data-listen]').click();
+  assert.match(await offline.locator('[data-hint-text]').innerText(), /奶牛/);
+  await offline.getByRole('button', {name: /snow/}).click();
+  await offline.locator('[data-submit]').click();
+  assert.match(await offline.locator('[data-storage]').innerText(), /无法保存/);
+  await offline.locator('[data-review]').click();
+  assert.equal(await offline.locator('[data-exercise]').getAttribute('data-question'), 'listen-cow');
+  await offline.close();
+}
+
+(async () => {
+  const browser = await playwright[engine].launch();
+  try {
+    for (const viewport of [{width: 1080, height: 1920}, {width: 1920, height: 1080}]) {
+      const page = await browser.newPage({baseURL, viewport, reducedMotion: 'reduce'});
+      page.setDefaultTimeout(7000);
+      page.setDefaultNavigationTimeout(20000);
+      const errors = [];
+      page.on('pageerror', e => errors.push(e.message));
+      await page.addInitScript(() => {
+        window.spoken = [];
+        window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+        Object.defineProperty(window, 'speechSynthesis', {value: {
+          speak: item => window.spoken.push(item), getVoices: () => [], cancel() {},
+        }});
+      });
+      await lab(page);
+      await dragAndType(page);
+      await allQuestions(page);
+      await dailyReview(page);
+      await compoundAndTransfer(page);
+      await writingExercises(page);
+      assert.deepEqual(errors, []);
+      await page.close();
+      console.log(engine, viewport.width, '构词实验、935 题、拖放、键盘、今日复习、薄弱点和举一反三通过');
+    }
+    await fallback(browser);
+    console.log(engine, '无脚本、朗读与存储不可用通过');
+  } finally {
+    await browser.close();
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });

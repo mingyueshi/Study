@@ -11,10 +11,13 @@ class MorphologyDataTests(SimpleTestCase):
     def test_families_have_traceable_examples_and_stable_ids(self):
         root = load_morphology_root()
         words = list(iter_words([root]))
-        self.assertEqual(root["family_count"], 24)
-        self.assertEqual(root["total"], 96)
-        self.assertEqual(len({word["morph_id"] for word in words}), 96)
-        self.assertEqual(len({word["en"] for word in words}), 94)
+        self.assertEqual(root["family_count"], 105)
+        self.assertEqual([(c["id"], len(c["children"]), c["total"]) for c in root["children"]],
+                         [("morph-prefix", 25, 125), ("morph-suffix", 30, 150), ("morph-root", 50, 250)])
+        self.assertEqual(root["total"], 525)
+        self.assertEqual(len({word["morph_id"] for word in words}), 525)
+        self.assertEqual(len({word["en"] for word in words}), 503)
+        self.assertEqual(len({word["example"]["en"] for word in words}), 525)
         self.assertTrue(all(word["sources"] for word in words))
 
     def test_rejects_broken_spelling_focus_reference_and_example(self):
@@ -47,13 +50,39 @@ class MorphologyDataTests(SimpleTestCase):
         self.assertEqual([part["text"] for part in words["root-phon-telephone"]["parts"] if part["focus"]], ["phone"])
         self.assertEqual([part["text"] for part in words["root-tele-telephone"]["parts"] if part["focus"]], ["tele"])
 
+    def test_new_families_distinguish_spelling_changes_and_combining_forms(self):
+        words = {word["morph_id"]: word for word in iter_words([load_morphology_root()])}
+        self.assertIn("双写", words["suffix-y-sunny"]["note"])
+        self.assertEqual([part["text"] for part in words["suffix-er-driver"]["parts"]], ["driv", "er"])
+        for entry, expected in (
+            ("suffix-y-sunny", "y"),
+            ("root-graph-biography", "graphy"),
+            ("root-micro-microscope", "micro"),
+            ("root-scope-microscope", "scope"),
+            ("prefix-bi-biped", "bi"),
+            ("root-ped-biped", "ped"),
+            ("suffix-ise-crystallise", "ise"),
+            ("root-electr-electromagnet", "electro"),
+        ):
+            with self.subTest(entry=entry):
+                self.assertEqual([part["text"] for part in words[entry]["parts"] if part["focus"]], [expected])
+        # 关联链接由 kind 和 text 决定，不能把传记中的 -graphy 链到天气形容词。
+        for entry in ("root-graph-biography", "root-bio-biography"):
+            self.assertEqual([p["text"] for p in words[entry]["parts"]], ["bio", "graphy"])
+
+    def test_shared_examples_keep_the_same_parts_across_families(self):
+        splits = {}
+        for word in iter_words([load_morphology_root()]):
+            parts = [(part["kind"], part["text"]) for part in word["parts"]]
+            self.assertEqual(splits.setdefault(word["en"], parts), parts, word["morph_id"])
+
 
 class MorphologyPageTests(SimpleTestCase):
     """构词数据独立于数据库，访客 GET 不需要场景词导入或创建会话。"""
 
     def test_index_is_available_without_database_queries(self):
         response = self.client.get("/words/tree/?root=morphology")
-        self.assertContains(response, "24 个家族 · 96 条例词")
+        self.assertContains(response, "105 个家族 · 525 条例词")
         self.assertContains(response, 'id="word-morphology-data"', count=1)
         self.assertContains(response, 'aria-current="page"', count=1)
         self.assertNotIn("sessionid", response.cookies)
@@ -88,3 +117,18 @@ class MorphologyPageTests(SimpleTestCase):
         self.assertEqual(len(links), 2)
         self.assertEqual({self.client.get(link).context['selected_word']['morph_id'] for link in links},
                          {'root-phon-telephone', 'root-tele-telephone'})
+
+    def test_prediction_search_and_scoped_links_focus_on_each_part(self):
+        page = self.client.get('/words/tree/', {'root': 'morphology', 'q': 'prediction'})
+        self.assertEqual(page.context['match_count'], 3)
+        for family, focus in (('prefix-pre', 'pre'), ('root-dict', 'dict'), ('suffix-ion', 'ion')):
+            with self.subTest(family=family):
+                branch = 'morph-' + family
+                scoped = self.client.get('/words/tree/', {'root': 'morphology', 'q': 'prediction', 'within': branch})
+                result, = scoped.context['search_results']
+                card = self.client.get(result['url'])
+                word = card.context['selected_word']
+                self.assertEqual(card.context['within'], branch)
+                self.assertEqual(word['morph_id'], family + '-prediction')
+                self.assertEqual([p['text'] for p in word['parts']], ['pre', 'dict', 'ion'])
+                self.assertEqual([p['text'] for p in word['parts'] if p['focus']], [focus])

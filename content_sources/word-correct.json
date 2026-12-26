@@ -1,0 +1,610 @@
+{
+  "schema_version": 1,
+  "questions": [
+    {
+      "word": "happiness",
+      "typo": "happyness",
+      "parts": ["happ", ["y", "i"], "ness"],
+      "skill": "y-i",
+      "sentence": "The new puppy brought us great happiness.",
+      "prompt": "这只新来的小狗给我们带来了极大的快乐。",
+      "hint": "先找表示感受的名词词尾，再看它前面那个字母。",
+      "reasons": ["接名词词尾前要把 y 变成 i", "接名词词尾前要去掉一个 p", "名词词尾只写一个 s"],
+      "spelling": "happy 的 y 前面是辅音字母 p。加 -ness 前把 y 改成 i，得到 happiness。"
+    },
+    {
+      "word": "running",
+      "typo": "runing",
+      "parts": ["run", ["", "n"], "ing"],
+      "skill": "double",
+      "sentence": "Two rabbits are running across the grass.",
+      "prompt": "两只兔子正在草地上奔跑。",
+      "hint": "短促地读一读这个动作，留意元音后面有几个辅音字母。",
+      "reasons": ["接进行时词尾前要双写 n", "接进行时词尾前要双写 u", "进行时的词尾还要加 e"],
+      "spelling": "run 里短元音后只有一个辅音字母 n。先双写 n 再接 -ing，得到 running。"
+    },
+    {
+      "word": "writing",
+      "typo": "writeing",
+      "parts": ["writ", ["e", ""], "ing"],
+      "skill": "drop-e",
+      "sentence": "I am writing a postcard to my cousin.",
+      "prompt": "我正在给表姐写明信片。",
+      "hint": "原来的动作词末尾有个不发音的字母。",
+      "reasons": ["接进行时词尾前要去掉 e", "接进行时词尾前要双写 t", "进行时的词尾要多写一个 n"],
+      "spelling": "write 末尾的 e 不发音。这里先去掉 e，再接 -ing，得到 writing。"
+    },
+    {
+      "word": "knew",
+      "typo": "knowed",
+      "parts": ["kn", ["o", "e"], "w", ["ed", ""]],
+      "skill": "tense",
+      "sentence": "Only Lina knew the answer to the last riddle.",
+      "prompt": "当时只有莉娜知道最后一道谜语的答案。",
+      "hint": "留意「当时」。表示「知道」的动词过去式需要单独记。",
+      "reasons": ["过去式要换元音，去掉多加的词尾", "过去式要双写最后的 w", "过去式要把 w 换成 i"]
+    },
+    {
+      "word": "unhappy",
+      "typo": "imhappy",
+      "parts": [["im", "un"], "happy"],
+      "skill": "negative",
+      "sentence": "Mia felt unhappy when the picnic was cancelled.",
+      "prompt": "野餐取消了，米娅很不开心。",
+      "hint": "保留表示「开心的」的部分，检查表示相反意思的开头。",
+      "reasons": ["表示否定的前缀选错了", "形容词末尾的 y 应改成 i", "形容词还要加名词词尾"]
+    },
+    {
+      "word": "beautifully",
+      "typo": "beautifuly",
+      "parts": ["beautiful", ["", "l"], "y"],
+      "skill": "suffix",
+      "sentence": "A bird sang beautifully outside my window.",
+      "prompt": "窗外有只鸟唱得很动听。",
+      "hint": "把表示「优美的」的形容词和表示方式的词尾分别读出来。",
+      "reasons": ["形容词和副词词尾相接，少了一个 l", "变副词时要去掉形容词中的 i", "变副词时要双写形容词中的 f"],
+      "spelling": "beautiful 的结尾有一个 l，接上 -ly 又有一个 l。两个都保留，写成 beautifully。"
+    },
+    {
+      "word": "inventor",
+      "typo": "inventer",
+      "parts": ["invent", ["e", "o"], "r"],
+      "skill": "suffix",
+      "sentence": "The young inventor showed us a folding boat.",
+      "prompt": "这位小发明家给我们看了一艘折叠船。",
+      "hint": "做发明的人和发明出来的东西，用的词尾不同。",
+      "reasons": ["表示人的词尾中元音字母选错了", "这里需要表示发明成果的词尾", "表示人的词尾前要双写 t"]
+    },
+    {
+      "word": "successful",
+      "typo": "successfull",
+      "parts": ["successful", ["l", ""]],
+      "skill": "suffix",
+      "sentence": "Our first flight was successful.",
+      "prompt": "我们的首次飞行成功了。",
+      "hint": "注意表示特点的词尾，和表示「满的」的独立单词比一比。",
+      "reasons": ["形容词词尾多写了一个 l", "名词结尾多写了一个 s", "形容词词尾前少写了一个 f"],
+      "spelling": "success 接形容词词尾 -ful 得到 successful。名词末尾的两个 s 都保留，-ful 只有一个 l。"
+    },
+    {
+      "word": "unkind",
+      "typo": "imkind",
+      "parts": [["im", "un"], "kind"],
+      "skill": "negative",
+      "sentence": "It was unkind to laugh at his mistake.",
+      "prompt": "嘲笑他的错误是很不友善的。",
+      "hint": "先认出表示「友善的」的形容词，再检查前面的两个字母。",
+      "reasons": ["要用另一种表示否定的前缀", "要用表示重复动作的前缀", "要用表示做事方式的后缀"]
+    },
+    {
+      "word": "impolite",
+      "typo": "mispolite",
+      "parts": [["mis", "im"], "polite"],
+      "skill": "negative",
+      "sentence": "It is impolite to push past people in a queue.",
+      "prompt": "排队时从别人身边挤过去很不礼貌。",
+      "hint": "想想这里要表达「没有礼貌」还是「把事情做错了」。",
+      "reasons": ["要用表示否定的前缀", "要用表示提前的前缀", "要加表示做事方式的词尾"]
+    },
+    {
+      "word": "unsafe",
+      "typo": "imsafe",
+      "parts": [["im", "un"], "safe"],
+      "skill": "negative",
+      "sentence": "The loose step made the stairs unsafe.",
+      "prompt": "那级松动的台阶让楼梯变得不安全。",
+      "hint": "找出表示「安全的」的部分，它前面的字母能搭配这个词吗？",
+      "reasons": ["否定前缀与这个形容词不搭", "词尾不发音的 e 要去掉", "要换成表示安全的名词"]
+    },
+    {
+      "word": "unfriendly",
+      "typo": "imfriendly",
+      "parts": [["im", "un"], "friendly"],
+      "skill": "negative",
+      "sentence": "The guard looked unfriendly, but he offered to help.",
+      "prompt": "门卫看上去不友好，却主动提出帮忙。",
+      "hint": "结尾这两个字母在这里是形容词的一部分。",
+      "reasons": ["开头要换一种否定前缀", "形容词结尾的两个字母要去掉", "形容词末尾的 y 要变成 i"]
+    },
+    {
+      "word": "unreadable",
+      "typo": "imreadable",
+      "parts": [["im", "un"], "readable"],
+      "skill": "negative",
+      "sentence": "A splash of ink made the last line unreadable.",
+      "prompt": "溅上去的墨水让最后一行字无法辨认。",
+      "hint": "把表示「能读的」的部分圈出来，再看前缀。",
+      "reasons": ["要换成能和这个词搭配的否定前缀", "要加表示再读一遍的前缀", "要把词尾换成表示读者的后缀"]
+    },
+    {
+      "word": "unwashed",
+      "typo": "imwashed",
+      "parts": [["im", "un"], "washed"],
+      "skill": "negative",
+      "sentence": "A pile of unwashed socks lay under the bed.",
+      "prompt": "床下放着一堆没洗的袜子。",
+      "hint": "袜子还没洗。留意表示「还没有」的那部分。",
+      "reasons": ["要换掉表示否定的前缀", "要把表示状态的词尾改成复数", "要把动词末尾的 h 双写"]
+    },
+    {
+      "word": "uncomfortable",
+      "typo": "imcomfortable",
+      "parts": [["im", "un"], "comfortable"],
+      "skill": "negative",
+      "sentence": "The wooden seat was uncomfortable.",
+      "prompt": "那张木椅坐起来不舒服。",
+      "hint": "试着把开头两个字母遮住，读一读剩下的形容词。",
+      "reasons": ["这个形容词需要另一种否定前缀", "形容词结尾的 e 要去掉", "这里要用说明动作方式的词尾"]
+    },
+    {
+      "word": "unfinished",
+      "typo": "imfinished",
+      "parts": [["im", "un"], "finished"],
+      "skill": "negative",
+      "sentence": "I put my unfinished puzzle on a tray.",
+      "prompt": "我把还没拼完的拼图放在一个托盘上。",
+      "hint": "先找到表示「已完成的」的部分。",
+      "reasons": ["开头需要换成表示尚未完成的前缀", "末尾要换成正在进行的形式", "动词末尾的 h 需要双写"]
+    },
+    {
+      "word": "impatient",
+      "typo": "unpatient",
+      "parts": [["un", "im"], "patient"],
+      "skill": "negative",
+      "sentence": "The long wait made the children impatient.",
+      "prompt": "等得太久，孩子们都不耐烦了。",
+      "hint": "念到表示「有耐心的」的词时，注意开头的双唇动作。",
+      "reasons": ["要换成和这个形容词搭配的否定前缀", "结尾要换成表示耐心的名词词尾", "要加上说明做事方式的词尾"]
+    },
+    {
+      "word": "unpack",
+      "typo": "impack",
+      "parts": [["im", "un"], "pack"],
+      "skill": "prefix",
+      "sentence": "Please unpack your bag and put the books away.",
+      "prompt": "请把包里的东西拿出来，把书放好。",
+      "hint": "先想想把东西装进包里怎么说，再表示反向动作。",
+      "reasons": ["开头要表示撤销原来的动作", "开头要表示再做一次", "结尾要表示已经做完"]
+    },
+    {
+      "word": "unlock",
+      "typo": "imlock",
+      "parts": [["im", "un"], "lock"],
+      "skill": "prefix",
+      "sentence": "Use the small key to unlock the box.",
+      "prompt": "用小钥匙把盒子的锁打开。",
+      "hint": "想一想给盒子上锁之后，怎样用前缀表示相反的动作。",
+      "reasons": ["需要表示解除动作的前缀", "需要表示提前的前缀", "需要表示重复的前缀"]
+    },
+    {
+      "word": "disagree",
+      "typo": "imagree",
+      "parts": [["im", "dis"], "agree"],
+      "skill": "negative",
+      "sentence": "We disagree about the best route home.",
+      "prompt": "我们对哪条回家路线最好有不同意见。",
+      "hint": "看开头。末尾连续两个相同的元音字母都该保留。",
+      "reasons": ["要换成能表示意见相反的前缀", "要改用表示重复的前缀", "结尾要去掉一个 e"]
+    },
+    {
+      "word": "dislike",
+      "typo": "imlike",
+      "parts": [["im", "dis"], "like"],
+      "skill": "negative",
+      "sentence": "I dislike the smell of wet socks.",
+      "prompt": "我不喜欢湿袜子的气味。",
+      "hint": "保留表示「喜欢」的动作词，把意思反过来。",
+      "reasons": ["前缀要换成能表示不喜欢的那一个", "前缀要换成表示再做一次的那一个", "结尾的 e 要去掉"]
+    },
+    {
+      "word": "misspell",
+      "typo": "imspell",
+      "parts": [["im", "mis"], "spell"],
+      "skill": "prefix",
+      "sentence": "I sometimes misspell my own address.",
+      "prompt": "我有时会把自己的地址拼错。",
+      "hint": "地址写了出来，问题在于有字母写错了。",
+      "reasons": ["要用表示做错的前缀", "要用表示再做一次的前缀", "原动词结尾多写了一个 l"]
+    },
+    {
+      "word": "misunderstand",
+      "typo": "imunderstand",
+      "parts": [["im", "mis"], "understand"],
+      "skill": "prefix",
+      "sentence": "People may misunderstand a joke in a text message.",
+      "prompt": "人们可能会误解短信里的玩笑。",
+      "hint": "这里说的是理解有误，先检查动词开头。",
+      "reasons": ["开头要表示把事情弄错", "开头要表示重新做一次", "末尾要换成过去式"]
+    },
+    {
+      "word": "undercooked",
+      "typo": "imcooked",
+      "parts": [["im", "under"], "cooked"],
+      "skill": "prefix",
+      "sentence": "The rice was still hard because it was undercooked.",
+      "prompt": "米饭没煮透，所以吃起来还是硬的。",
+      "hint": "米饭已经煮过了，想一想火候够不够。",
+      "reasons": ["前缀应表示程度不足", "前缀应表示程度过头", "词尾应表示正在进行"]
+    },
+    {
+      "word": "underwater",
+      "typo": "unwater",
+      "parts": ["un", ["", "der"], "water"],
+      "skill": "prefix",
+      "sentence": "We watched the turtles through an underwater window.",
+      "prompt": "我们透过一扇水下的窗户观察海龟。",
+      "hint": "想一想窗户和水面谁高谁低。",
+      "reasons": ["表示位置的前缀没写全", "表示相反意思的前缀多写了", "表示工具的词尾少了一段"]
+    },
+    {
+      "word": "helper",
+      "typo": "helpor",
+      "parts": ["help", ["o", "e"], "r"],
+      "skill": "suffix",
+      "sentence": "Our class needs a helper to hand out the maps.",
+      "prompt": "我们班需要一名帮手来发地图。",
+      "hint": "看看表示人的词尾里用了哪个元音字母。",
+      "reasons": ["表示帮手的词尾选错了元音字母", "表示帮手的词尾前要双写 p", "应该用表示有帮助的形容词词尾"]
+    },
+    {
+      "word": "reader",
+      "typo": "reador",
+      "parts": ["read", ["o", "e"], "r"],
+      "skill": "suffix",
+      "sentence": "My brother is a keen reader of comics.",
+      "prompt": "我弟弟是个热爱读漫画的读者。",
+      "hint": "这里要称呼读书的人，留意最后两个字母。",
+      "reasons": ["表示人的词尾选错了元音字母", "拼接前应该双写 d", "应该用表示能读懂的形容词词尾"]
+    },
+    {
+      "word": "teacher",
+      "typo": "teachor",
+      "parts": ["teach", ["o", "e"], "r"],
+      "skill": "suffix",
+      "sentence": "Our art teacher showed us how to mix colours.",
+      "prompt": "我们的美术老师给我们演示了怎样调色。",
+      "hint": "帮助别人学本领的人，词尾和表示「读者」的词一样。",
+      "reasons": ["表示教师的词尾中有个元音写错了", "表示教师的词尾前要双写 h", "应该用表示正在教学的词尾"]
+    },
+    {
+      "word": "collector",
+      "typo": "collecter",
+      "parts": ["collect", ["e", "o"], "r"],
+      "skill": "suffix",
+      "sentence": "A stamp collector gave us these old stamps.",
+      "prompt": "一位集邮爱好者把这些旧邮票送给了我们。",
+      "hint": "注意这里称呼的是收藏东西的人。",
+      "reasons": ["表示收藏者的词尾中有个元音写错了", "要换成表示整套藏品的词尾", "接表示人的词尾前要双写 t"]
+    },
+    {
+      "word": "creator",
+      "typo": "createer",
+      "parts": ["creat", ["ee", "o"], "r"],
+      "skill": "suffix",
+      "sentence": "Meet the creator of our school mascot.",
+      "prompt": "来认识一下我们学校吉祥物的创作者吧。",
+      "hint": "先找出表示「创造」的动作词，再看原词末尾和后缀的交界处。",
+      "reasons": ["原词结尾要去掉 e，再选表示人的另一种词尾", "原词末尾要双写 t，再接表示人的词尾", "要改成表示作品的名词词尾"]
+    },
+    {
+      "word": "printer",
+      "typo": "printor",
+      "parts": ["print", ["o", "e"], "r"],
+      "skill": "suffix",
+      "sentence": "The printer ran out of paper again.",
+      "prompt": "打印机的纸又用完了。",
+      "hint": "这个词尾也能用来表示工具。",
+      "reasons": ["表示设备的词尾中有个元音写错了", "应该换成表示正在打印的词尾", "接词尾前要双写 t"]
+    },
+    {
+      "word": "cyclist",
+      "typo": "cycleor",
+      "parts": ["cycl", ["eor", "ist"]],
+      "skill": "suffix",
+      "sentence": "The cyclist stopped at the red light.",
+      "prompt": "那位骑自行车的人在红灯前停了下来。",
+      "hint": "看看表示骑车的动词怎样变成称呼骑车人的名词。",
+      "reasons": ["先去掉 e，再换成表示这类人的词尾", "保留 e，接表示比赛项目的词尾", "保留原词并加上复数词尾"]
+    },
+    {
+      "word": "artist",
+      "typo": "arter",
+      "parts": ["art", ["er", "ist"]],
+      "skill": "suffix",
+      "sentence": "The artist painted a night scene by the river.",
+      "prompt": "这位艺术家画了一幅河边的夜景。",
+      "hint": "想一想表示从事某类创作的人的词尾。",
+      "reasons": ["称呼艺术家时要换一个表示人的词尾", "表示这门艺术本身时要加复数词尾", "表示人时要先双写 t"]
+    },
+    {
+      "word": "planner",
+      "typo": "planor",
+      "parts": ["plan", ["", "n"], ["o", "e"], "r"],
+      "skill": "double",
+      "sentence": "I wrote the match date in my planner.",
+      "prompt": "我把比赛日期记在了计划簿里。",
+      "hint": "留意短元音后面的 n 和表示物品的词尾。",
+      "reasons": ["先双写 n，再换成表示这种物品的词尾", "先双写 a，再保留现在的词尾", "只要把末尾的 r 双写"]
+    },
+    {
+      "word": "friendship",
+      "typo": "friendness",
+      "parts": ["friend", ["ness", "ship"]],
+      "skill": "suffix",
+      "sentence": "Our friendship began on the school bus.",
+      "prompt": "我们的友谊从校车上开始。",
+      "hint": "要说的是两个人之间的关系。",
+      "reasons": ["要换成表示关系的名词词尾", "要加上表示友好的形容词词尾", "要把指人的名词变成复数"]
+    },
+    {
+      "word": "movement",
+      "typo": "moveness",
+      "parts": ["move", ["ness", "ment"]],
+      "skill": "suffix",
+      "sentence": "I saw a slight movement behind the curtain.",
+      "prompt": "我看见窗帘后面有什么东西微微动了一下。",
+      "hint": "这个空里要放一个表示动作的名词。",
+      "reasons": ["表示动作的名词词尾选错了", "变名词要双写 v", "要加表示做事方式的词尾"]
+    },
+    {
+      "word": "agreement",
+      "typo": "agreeness",
+      "parts": ["agree", ["ness", "ment"]],
+      "skill": "suffix",
+      "sentence": "The two teams reached an agreement on the rules.",
+      "prompt": "两队就比赛规则达成了一致。",
+      "hint": "两个 e 都要保留，检查它们后面的名词词尾。",
+      "reasons": ["表示达成一致的名词词尾要换掉", "要把两个 e 减成一个", "要用表示不同意的前缀"]
+    },
+    {
+      "word": "prediction",
+      "typo": "predictment",
+      "parts": ["predict", ["ment", "ion"]],
+      "skill": "suffix",
+      "sentence": "Make a prediction about which boat will win.",
+      "prompt": "预测一下哪艘船会获胜。",
+      "hint": "这个名词和表示「发明物」的词有相同的结尾。",
+      "reasons": ["表示预测结果的名词词尾选错了", "要把末尾的 t 双写", "要换成表示可预测的形容词词尾"]
+    },
+    {
+      "word": "collection",
+      "typo": "collectness",
+      "parts": ["collect", ["ness", "ion"]],
+      "skill": "suffix",
+      "sentence": "We saw a collection of toy trains.",
+      "prompt": "我们看到了一整套玩具火车藏品。",
+      "hint": "要说的是一套藏品，留意动作词后面的部分。",
+      "reasons": ["要换成表示一组藏品的名词词尾", "要换成表示收藏者的名词词尾", "接名词词尾前要双写 t"]
+    },
+    {
+      "word": "management",
+      "typo": "manageion",
+      "parts": ["manage", ["ion", "ment"]],
+      "skill": "suffix",
+      "sentence": "Good time management helps me finish my homework early.",
+      "prompt": "良好的时间管理能帮我早早做完作业。",
+      "hint": "注意时间管理这个短语中第二个词的结尾。",
+      "reasons": ["保留 e，换成表示管理的名词词尾", "去掉 e，接表示经理的词尾", "保留 e，换成表示能做到的形容词词尾"]
+    },
+    {
+      "word": "measurement",
+      "typo": "measureness",
+      "parts": ["measure", ["ness", "ment"]],
+      "skill": "suffix",
+      "sentence": "Please write each measurement in the table.",
+      "prompt": "请把每次测量的结果写进表格。",
+      "hint": "先看表示「测量」的动词，再找表示结果的名词词尾。",
+      "reasons": ["保留 e，换成表示测量结果的词尾", "去掉 e，换成表示可以测量的词尾", "原词末尾的 e 要双写"]
+    },
+    {
+      "word": "improvement",
+      "typo": "improveness",
+      "parts": ["improve", ["ness", "ment"]],
+      "skill": "suffix",
+      "sentence": "The new path is a big improvement.",
+      "prompt": "这条新铺的小路是一大改进。",
+      "hint": "先认出「改进」这个动作，再看表示改进成果的结尾。",
+      "reasons": ["保留 e，换用另一个名词词尾", "去掉 e，接表示正在进行的词尾", "去掉 e，再双写 v"]
+    },
+    {
+      "word": "decision",
+      "typo": "decidement",
+      "parts": ["deci", ["dement", "sion"]],
+      "skill": "form",
+      "sentence": "We made our final decision after the vote.",
+      "prompt": "投票后我们作出了最终决定。",
+      "hint": "这个名词要把动词末尾的两个字母一起换掉。",
+      "reasons": ["动词末尾和名词词尾都要调整", "只需在原来的名词词尾后面再加 s", "只需把动词末尾的 d 双写"]
+    },
+    {
+      "word": "observation",
+      "typo": "observeion",
+      "parts": ["observ", ["e", "at"], "ion"],
+      "skill": "drop-e",
+      "sentence": "I wrote down one observation about the ants.",
+      "prompt": "我记下了一条观察蚂蚁时的发现。",
+      "hint": "检查表示「观察」的动词末尾和名词词尾相接的地方。",
+      "reasons": ["去掉 e 后要补全名词词尾", "保留 e，只把 v 双写", "保留 e，在末尾加上复数词尾"]
+    },
+    {
+      "word": "cloudy",
+      "typo": "cloudly",
+      "parts": ["cloud", ["l", ""], "y"],
+      "skill": "suffix",
+      "sentence": "It was cloudy all afternoon.",
+      "prompt": "整个下午都多云。",
+      "hint": "用表示「云」的名词形容天气，注意词尾有几个字母。",
+      "reasons": ["形容天气的词尾多写了一个字母", "加形容词词尾前要双写 d", "要换成表示没有云的词尾"]
+    },
+    {
+      "word": "colourful",
+      "typo": "colourly",
+      "parts": ["colour", ["ly", "ful"]],
+      "skill": "suffix",
+      "sentence": "We made a colourful kite from scraps of paper.",
+      "prompt": "我们用碎纸做了一只色彩鲜艳的风筝。",
+      "hint": "这个词要说明风筝色彩丰富。",
+      "reasons": ["需要能表示富有某种特点的词尾", "需要能表示缺少某种特点的词尾", "需要表示做事方式的词尾"]
+    },
+    {
+      "word": "sunny",
+      "typo": "sunly",
+      "parts": ["sun", ["l", "n"], "y"],
+      "skill": "double",
+      "sentence": "We found a sunny spot for our picnic.",
+      "prompt": "我们找了一个阳光充足的地方野餐。",
+      "hint": "读表示「太阳」的词，看看末尾的辅音字母。",
+      "reasons": ["加形容词词尾前应该双写 n", "加形容词词尾前应该双写 u", "应该改用表示没有阳光的词尾"]
+    },
+    {
+      "word": "rainy",
+      "typo": "rainly",
+      "parts": ["rain", ["l", ""], "y"],
+      "skill": "suffix",
+      "sentence": "I wear these boots on rainy days.",
+      "prompt": "下雨天我穿这双靴子。",
+      "hint": "表示「雨」的名词后面只需要再加一个字母。",
+      "reasons": ["形容天气的词尾多了一个字母", "加形容词词尾前要双写 n", "表示雨水的名词要先变复数"]
+    },
+    {
+      "word": "cheerful",
+      "typo": "cheerment",
+      "parts": ["cheer", ["ment", "ful"]],
+      "skill": "suffix",
+      "sentence": "We heard a cheerful voice behind us.",
+      "prompt": "我们听到身后传来一个欢快的声音。",
+      "hint": "这里要用一个形容词来描写声音。",
+      "reasons": ["需要表示具有某种特点的形容词词尾", "需要表示缺少某种特点的形容词词尾", "需要另一个表示人的名词词尾"]
+    },
+    {
+      "word": "hopeless",
+      "typo": "imhope",
+      "parts": [["im", ""], "hope", ["", "less"]],
+      "skill": "suffix",
+      "sentence": "The situation seemed hopeless until we found the missing page.",
+      "prompt": "在我们找到缺失的那一页之前，情况看起来毫无希望。",
+      "hint": "先找出表示「希望」的词，再看看应该把「没有」放在哪一端。",
+      "reasons": ["去掉开头多出的部分，改用表示缺少的后缀", "去掉开头多出的部分，改用表示充满的后缀", "把前缀换成表示重复的前缀"]
+    },
+    {
+      "word": "restless",
+      "typo": "imrest",
+      "parts": [["im", ""], "rest", ["", "less"]],
+      "skill": "suffix",
+      "sentence": "The children grew restless during the long wait.",
+      "prompt": "漫长的等待中，孩子们渐渐坐不住了。",
+      "hint": "要描述孩子们无法安静下来的状态。",
+      "reasons": ["把表示缺少的意思放到词尾", "把表示再做一次的意思放到词首", "换成表示让人放松的形容词词尾"]
+    },
+    {
+      "word": "led",
+      "typo": "leaded",
+      "parts": ["le", ["a", ""], "d", ["ed", ""]],
+      "skill": "tense",
+      "sentence": "Yesterday Sam led our team across the field.",
+      "prompt": "昨天萨姆带领我们队穿过了运动场。",
+      "hint": "这里表示昨天做了带队这个动作，过去式需要单独记。",
+      "reasons": ["过去式要调整中间的元音字母，去掉多加的词尾", "过去式应双写最后的 d", "过去式只要多写一个 e"]
+    },
+    {
+      "word": "researches",
+      "typo": "researchs",
+      "parts": ["research", ["", "e"], "s"],
+      "skill": "tense",
+      "sentence": "He researches insects in the rainforest.",
+      "prompt": "他在雨林中研究昆虫。",
+      "hint": "主语是一个人。想想动词原形最后两个字母发什么音。",
+      "reasons": ["一般现在时中，这个动词的词尾少了一个元音字母", "一般现在时中，这个动词的 h 要双写", "主语只有一个人，动词结尾的 s 要去掉"]
+    },
+    {
+      "word": "experiments",
+      "typo": "experimentes",
+      "parts": ["experiment", ["e", ""], "s"],
+      "skill": "plural",
+      "sentence": "Three experiments showed how seeds grow in the dark.",
+      "prompt": "三个实验展示了种子在黑暗中如何生长。",
+      "hint": "数一数有几个实验，再看看名词最后一个字母是什么。",
+      "reasons": ["这个名词的复数词尾多了一个 e", "这个名词变复数前要双写 t", "这里说的是一个实验，要去掉复数词尾"]
+    },
+    {
+      "word": "leadership",
+      "typo": "leadship",
+      "parts": ["lead", ["", "er"], "ship"],
+      "skill": "suffix",
+      "sentence": "Our captain showed good leadership during the match.",
+      "prompt": "我们的队长在比赛中展现出很好的领导能力。",
+      "hint": "先想一想带领大家的人叫什么，再从这个名词往下变。",
+      "reasons": ["漏了表示带队人的那一段", "要把动词先改成过去式", "要把最后的词尾换成复数词尾"]
+    },
+    {
+      "word": "successes",
+      "typo": "succeedes",
+      "parts": ["succe", ["ed", "ss"], "es"],
+      "skill": "plural",
+      "sentence": "The team celebrated two big successes this year.",
+      "prompt": "今年，团队庆祝了两项重大成功。",
+      "hint": "这里数的是成功的事。先检查动词有没有变成名词。",
+      "reasons": ["加复数词尾前应先换成名词形式", "表示多少时动词应该先变成过去式", "只要把最后的复数词尾去掉"]
+    },
+    {
+      "word": "strengthen",
+      "typo": "strongen",
+      "parts": ["str", ["o", "e"], "ng", ["", "th"], "en"],
+      "skill": "form",
+      "sentence": "We added two beams to strengthen the bridge.",
+      "prompt": "我们加了两根横梁来加固这座桥。",
+      "hint": "先找出表示「强度」的名词，接着把它变成表示「加强」的动词。",
+      "reasons": ["加动词词尾前漏了变成名词这一步", "应当把形容词先变成比较级", "应当把形容词先变成副词"]
+    },
+    {
+      "word": "peacefully",
+      "typo": "peacely",
+      "parts": ["peace", ["", "ful"], "ly"],
+      "skill": "suffix",
+      "sentence": "The baby slept peacefully in the cot.",
+      "prompt": "宝宝在小床里安稳地睡着了。",
+      "hint": "先从表示「安宁」的名词得到形容词，再说明睡得怎样。",
+      "reasons": ["中间缺少构成形容词的那部分", "原词结尾的 e 需要删掉", "原词结尾的 e 需要双写"]
+    },
+    {
+      "word": "unknown",
+      "typo": "unknow",
+      "parts": ["unknow", ["", "n"]],
+      "skill": "spelling",
+      "sentence": "The spaceship landed on an unknown planet.",
+      "prompt": "飞船降落在一颗未知的星球上。",
+      "hint": "想想「已知的」怎么拼，再给它加上表示否定的开头。",
+      "reasons": ["加否定前缀时，后面的形容词没写全", "这里只需要换一个否定前缀", "要把后面的动词改成过去式"]
+    },
+    {
+      "word": "communication",
+      "typo": "communicateation",
+      "parts": ["communicat", ["eat", ""], "ion"],
+      "skill": "drop-e",
+      "sentence": "Bees use dance as a form of communication.",
+      "prompt": "蜜蜂用舞蹈作为一种交流方式。",
+      "hint": "看看动词末尾已经有哪些字母，检查连接处是否多写了一段。",
+      "reasons": ["接名词词尾时多留了 e，还重复了一段", "动词结尾的 t 应该双写", "末尾要换成表示沟通者的词尾"]
+    }
+  ]
+}

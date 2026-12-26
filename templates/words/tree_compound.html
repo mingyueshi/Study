@@ -1,0 +1,103 @@
+{% load static %}
+<section class="tree-compound" id="tree-workspace" data-root-key="compound" aria-labelledby="compound-title">
+  <header class="compound-head">
+    <h2 id="compound-title">复合词工坊</h2>
+    <div class="tree-tools">
+      {% if compound_split %}
+      <a class="tree-tool" href="?root=compound&amp;word={{ compound.en }}#tree-workspace" data-back-to-pair>回到拼词</a>
+      {% elif compound %}
+      <a class="tree-tool" href="?root=compound&amp;word={{ compound.en }}&amp;mode=split#tree-workspace" data-compound-split>拆一拆</a>
+      {% endif %}
+      <a class="tree-tool" href="{{ compound_next }}" data-compound-next>{% if compound_split %}换一题{% else %}下一词{% endif %} →</a>
+    </div>
+  </header>
+  {% if compound_fallback %}<p>没有找到指定的词，先从 {{ compound.en }} 开始吧。</p>{% endif %}
+
+  {% if compound_split %}
+  <div class="compound-split" data-split-at="{{ compound.left|length }}" data-answer="{{ compound.zh }}" data-hint="{{ compound.left_zh }}">
+    <div class="compound-head">
+      <h3 lang="en">{{ compound.en }}</h3>
+      <button class="tree-tool" type="button" data-compound-say="{{ compound.en }}" hidden>听单词</button>
+    </div>
+    <div data-split-game hidden>
+      <p data-split-task>点第一个词的最后一个字母，把长词分成两块。</p>
+      <div class="compound-letters">
+        {% for letter in compound.en %}
+        {% if not forloop.last %}<button type="button" data-cut="{{ forloop.counter }}" aria-label="在第 {{ forloop.counter }} 个字母 {{ letter }} 后拆开">{{ letter }}</button>{% else %}<span>{{ letter }}</span>{% endif %}
+        {% endfor %}
+      </div>
+      <div class="compound-meanings" hidden>
+        <p><b class="compound-left" lang="en">{{ compound.left }}</b> {{ compound.left_zh }} ＋ <b class="compound-right" lang="en">{{ compound.right }}</b> {{ compound.right_zh }}</p>
+        <p>它们合起来是什么意思？</p>
+        <div class="tree-tools">
+          {% for meaning in compound_options %}<button type="button" class="tree-tool" data-meaning="{{ meaning }}">{{ meaning }}</button>{% endfor %}
+        </div>
+      </div>
+      <p data-split-feedback role="status"></p>
+    </div>
+    <noscript><p>先找出两个短词，再猜猜合起来是什么意思。展开下方的答案核对。</p></noscript>
+  </div>
+  {% else %}
+  <form action="{% url 'words-tree' %}#tree-workspace" method="get" class="compound-pair" data-compound-form autocomplete="off">
+    <input type="hidden" name="root" value="compound">
+    {% for part in compound_parts %}
+    <div class="compound-piece compound-{{ part.name }}">
+      <div class="compound-head">
+        <label for="compound-{{ part.name }}">{{ part.label }}</label>
+        <button type="button" data-compound-cycle="{{ part.name }}" aria-label="换一个能拼上的{{ part.label }}" hidden>换一个 ↻</button>
+      </div>
+      <select id="compound-{{ part.name }}" name="{{ part.name }}" lang="en" aria-describedby="compound-{{ part.name }}-zh">
+        {% for en,zh in part.options %}<option value="{{ en }}" data-zh="{{ zh }}"{% if en == part.selected %} selected{% endif %}>{{ en }}</option>{% endfor %}
+      </select>
+      <strong id="compound-{{ part.name }}-zh" data-part-note hidden></strong>
+    </div>
+    {% if forloop.first %}<b aria-hidden="true">＋</b>{% endif %}
+    {% endfor %}
+    <button class="button" type="submit" data-compound-build>拼一拼</button>
+  </form>
+  <p data-compound-preview role="status"></p>
+  {{ compound_pairings|json_script:"compound-pairings" }}
+  {% endif %}
+
+  <p role="status" data-compound-audio></p>
+  {% if compound %}
+  {% if compound_split %}<details data-split-answer><summary>看拆词答案和解析</summary>{% endif %}
+  <article data-compound-result="valid">
+    <img src="{% static 'words/compounds/' %}{{ compound.en }}.svg" width="320" height="240" alt="{{ compound.zh }}插图">
+    <div class="compound-copy">
+      <div class="compound-term">
+        <h3 lang="en" data-compound-word><span class="compound-left">{{ compound.left }}</span><span class="compound-right">{{ compound.right }}</span></h3>
+        {% if not compound_split %}<button type="button" class="tree-tool" data-compound-say="{{ compound.en }}" hidden>听单词</button>{% endif %}
+      </div>
+      <p class="compound-parts"><span lang="en">{{ compound.left }}</span>（{{ compound.left_zh }}）＋ <span lang="en">{{ compound.right }}</span>（{{ compound.right_zh }}）</p>
+      <p class="compound-sense"><strong>{{ compound.zh }}</strong> <span>{{ compound.kind_name }}</span></p>
+      <p>{{ compound.note }}</p>
+      <div class="compound-example">
+        <p lang="en">{{ compound.example.en }}</p>
+        <p>{{ compound.example.zh }}</p>
+      </div>
+      <div class="tree-tools">
+        <button type="button" class="tree-tool" data-compound-say="{{ compound.example.en }}" hidden>听例句</button>
+        <a class="tree-tool" href="{% url 'dictionary' %}?q={{ compound.en }}">查词典 →</a>
+        {% if compound_split %}<a class="tree-tool" href="{{ compound_next }}">再拆一个 →</a>{% endif %}
+      </div>
+    </div>
+    {% include 'words/tree_related.html' with related=compound_related %}
+  </article>
+  {% if compound_split %}</details>{% endif %}
+  {% else %}
+  <p data-compound-result="unknown"><b lang="en">{{ compound_left }} + {{ compound_right }}</b> 的组合暂未收录。试着保留一边，换另一块拼拼看。</p>
+  {% endif %}
+
+  {% if not compound_split %}
+  <nav class="compound-nearby" aria-label="试试其他搭配"{% if not compound_nearby %} hidden{% endif %}>
+    <strong>还可以这样拼</strong>
+    <div class="tree-tools">
+      {% for item in compound_nearby %}
+      <a class="tree-tool" href="?root=compound&amp;word={{ item.en }}#tree-workspace" lang="en"><span class="compound-left">{{ item.left }}</span> + <span class="compound-right">{{ item.right }}</span></a>
+      {% endfor %}
+    </div>
+  </nav>
+  {% endif %}
+  <p class="tree-source">这里学习两个词合写的复合词。有些意思一拼就懂，有些需要联想，还有些要把整词记住。拆词帮助记忆，词源可能另有故事。</p>
+</section>

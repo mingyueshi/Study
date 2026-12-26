@@ -1,0 +1,34 @@
+<details class="study-reading-group"{% if lab_demo %} open{% endif %}>
+  <summary>字母变化演示（{{ lab_demos|length }}）</summary>
+  <nav class="study-reading-links" aria-label="字母变化演示">
+    {% regroup lab_demos by kind_name as kinds %}
+    {% for group in kinds %}
+    <details class="tree-side-families"{% if group.grouper == lab_demo.kind_name %} open{% endif %}>
+      <summary>{{ group.grouper }}（{{ group.list|length }}）</summary>
+      <div class="study-reading-links">
+        {% for item in group.list %}
+        <a href="{{ item.url }}" data-demo-link="{{ item.base }}"{% if item == lab_demo %} aria-current="true"{% endif %}><span lang="en">{{ item.base }} → {{ item.target }}</span></a>
+        {% endfor %}
+      </div>
+    </details>
+    {% endfor %}
+  </nav>
+</details>
+<details class="study-reading-group" open>
+  <summary>词基示范（{{ lab_bases|length }}）</summary>
+  <nav class="study-reading-links" aria-label="构词示范">
+    {% regroup lab_bases by topic as topics %}
+    {% for group in topics %}
+    <details class="tree-side-families"{% if group.grouper == lab_topic %} open{% endif %}>
+      <summary>{{ group.grouper }}（{{ group.list|length }}）</summary>
+      <div class="study-reading-links">
+        {% for item in group.list %}
+        <a href="{{ item.url }}" data-lab-base="{{ item.en }}"{% if item.en == lab_base %} aria-current="true"{% endif %}>
+          <span lang="en">{{ item.en }}</span><small>{{ item.zh }}</small>
+        </a>
+        {% endfor %}
+      </div>
+    </details>
+    {% endfor %}
+  </nav>
+</details>

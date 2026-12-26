@@ -1,0 +1,142 @@
+{{ questions|json_script:"tree-question-data" }}
+{{ passages|json_script:"tree-passage-data" }}
+{{ review_skills|json_script:"tree-skill-data" }}
+{{ review_intervals|json_script:"tree-review-intervals" }}
+{{ review_history|json_script:"tree-history-data" }}
+{% if personal %}{{ personal|json_script:"tree-personal" }}{% endif %}
+<section id="tree-workspace" class="tree-practice" aria-label="专项练习"
+         data-owner="{% if user.is_authenticated %}user-{{ user.pk }}{% else %}guest{% endif %}"
+         data-save-url="{% url 'words-tree-attempt' %}"
+         data-kind="{{ practice_kind }}" data-size="{{ practice_size }}">
+  <div data-practice-static>
+    <h2>{% if personal %}个人复习清单{% else %}专项练习{% endif %} · {{ sample_kind }}</h2>
+    {% if sample_passage %}
+    <details><summary>选短文</summary>
+      {% for key, passage in passages.items %}
+        {% ifchanged passage.topic %}<h3>{{ passage.topic }}</h3>{% endifchanged %}
+        <a class="tree-tool" href="?root=practice&amp;kind=reading&amp;passage={{ key }}#tree-workspace">{{ passage.zh }}</a>
+      {% endfor %}
+    </details>
+    <h3>{{ sample_passage.title }} · {{ sample_passage.zh }}</h3>
+    <img class="practice-image" src="{{ sample_passage.image }}" alt="{{ sample_passage.zh }}情境图">
+    {% for line in sample_passage.lines %}
+    <p lang="en"{% if line.question == sample_question.id %} class="reading-active"{% endif %}>{{ line.masked }}</p>
+    {% endfor %}
+    <details><summary>看中文</summary>{% for line in sample_passage.lines %}<p>{{ line.zh }}</p>{% endfor %}</details>
+    {% endif %}
+    <p>{{ sample_question.prompt }}</p>
+    {% if sample_question.base %}<p>词基 <b lang="en">{{ sample_question.base }}</b></p>{% endif %}
+    {% if sample_question.target and not sample_passage %}<p lang="en">{{ sample_question.target }}</p>{% endif %}
+    {% if sample_question.typo %}
+    <p>找出 <del lang="en">{{ sample_question.typo }}</del> 中的错误，写出正确单词，再说说原因。</p>
+    <p>{{ sample_reasons|join:" · " }}</p>
+    {% endif %}
+    {% if sample_question.hint2 %}<details><summary>看提示</summary><p>{{ sample_question.hint }}</p><p>{{ sample_question.hint2 }}</p></details>{% endif %}
+    {% if sample_question.kind == 'picture' %}<img class="practice-image" src="{{ sample_question.image }}" alt="{{ sample_question.alt }}">{% endif %}
+    {% if sample_question.kind == 'listen' or sample_question.transfer_mode == 'listen' %}<p>{{ sample_question.hint }}</p>{% endif %}
+    {% if sample_choices %}<p>{% for choice in sample_choices %}{{ choice }}{% if not forloop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+    <details><summary>看答案和解析</summary>
+      <p><b>{{ sample_question.answer }}</b> · {{ sample_question.explanation }}</p>
+      {% if sample_question.formation %}<p lang="en">{{ sample_question.formation }}</p>{% endif %}
+      {% if sample_question.typo %}<p>{{ sample_question.reasons.0 }}</p><a href="{{ sample_question.lab_url }}">构词实验室</a>{% endif %}
+      {% if sample_passage %}<p lang="en">{{ sample_question.speech }}</p>{% endif %}
+      {% if sample_question.image and sample_question.kind != 'picture' %}<img class="practice-image" loading="lazy" src="{{ sample_question.image }}" alt="{{ sample_question.alt }}">{% endif %}
+      {% if sample_question.contrast %}<p>{{ sample_question.contrast }}</p>{% endif %}
+      <a href="{{ sample_question.url }}">回看原课</a>
+      <a href="?root=explore&amp;q={{ sample_question.word|urlencode }}#tree-results">一词多学</a>
+    </details>
+    <a class="tree-tool" href="?root=practice&amp;{% if personal %}plan=personal{% else %}kind={{ practice_kind }}{% endif %}&amp;question={{ next_question.id }}#tree-workspace">下一题 →</a>
+    <p>开启 JavaScript 后可以听音、拖动、检查答案和重练错题。</p>
+  </div>
+  <div data-practice-live hidden>
+    {% if user.is_authenticated %}{% csrf_token %}{% endif %}
+    {% include 'words/tree_review.html' %}
+    <header class="practice-head">
+      <h2 data-round-title>专项练习</h2>
+      <div class="practice-tools" data-setup>
+        <div class="practice-sizes" data-sizes role="group" aria-label="每轮题数">
+          {% for size in practice_sizes %}
+          <button class="tree-tool" type="button" data-round-size="{{ size }}">{% if size == 'all' %}全部{% else %}{{ size }} 题{% endif %}</button>
+          {% endfor %}
+        </div>
+        <button class="tree-tool" type="button" data-review>重练错题（<span data-mistakes>0</span>）</button>
+      </div>
+      <button class="tree-tool" type="button" data-leave-review hidden>返回专项练习</button>
+    </header>
+    <div class="reading-picker" data-reading-picker hidden>
+      <label for="reading-choice">选短文</label>
+      <select id="reading-choice" data-reading-choice></select>
+      <button type="button" class="tree-tool" data-reading-next>下一篇 →</button>
+    </div>
+    <div data-round>
+      <div class="practice-track">
+        <span data-turn></span>
+        <progress data-progress value="0" max="10" aria-label="本轮已作答"></progress>
+        <span data-score></span>
+      </div>
+      <form data-exercise autocomplete="off">
+        <div class="practice-question">
+          <img class="practice-image" data-picture hidden alt="">
+          <p data-kind-name></p>
+          <h3 data-prompt tabindex="-1"></h3>
+          <p data-target lang="en" hidden></p>
+          <button type="button" data-listen class="button" hidden>听单词</button>
+          <div class="practice-options" role="group" aria-label="备选答案" data-options hidden></div>
+          {% include 'words/tree_writing.html' %}
+          <input type="text" id="practice-input" data-spell lang="en" aria-label="拼写英文单词" maxlength="48" autocomplete="off"
+                 placeholder="在这里拼出单词" spellcheck="false" autocapitalize="off" autocorrect="off" hidden>
+          <div data-fix-why hidden>
+            <p class="fix-label">③ 说原因</p>
+            <div data-reasons role="group" aria-label="选择修改原因"></div>
+          </div>
+          <div data-builder hidden>
+            <p>将下方词块拖入空位，或依次点选。点已放好的词块可撤回。</p>
+            <div class="practice-pieces" data-slots role="group" aria-label="构词位置"></div>
+            <div class="practice-pieces" data-pieces role="group" aria-label="可用词块"></div>
+            <p data-assembled aria-live="polite"></p>
+          </div>
+        </div>
+        <p data-hint-text role="status" hidden></p>
+        <div class="practice-tools" data-actions>
+          <button type="submit" class="button" data-submit disabled>检查答案</button>
+          <button type="button" class="tree-tool" data-preview hidden>听所选单词</button>
+          <button type="button" class="tree-tool" data-hint>看提示</button>
+          <button type="button" class="tree-tool" data-clear hidden>重新拼</button>
+        </div>
+      </form>
+      <section class="practice-feedback" data-result hidden aria-label="答案与讲解">
+        <img class="practice-image" data-result-image hidden alt="">
+        <div role="status">
+          <h3 data-verdict></h3>
+          <p data-writing-feedback hidden></p>
+          <div data-comparison hidden></div>
+          <p data-explanation></p>
+          <p data-contrast hidden></p>
+          <p data-review-tip></p>
+          <p data-transfer-status hidden></p>
+        </div>
+        <div class="practice-tools">
+          <button type="button" class="button" data-next>下一题 →</button>
+          <button type="button" class="tree-tool" data-follow hidden></button>
+          <button type="button" class="tree-tool" data-hear-answer>听读音</button>
+          <button type="button" class="tree-tool" data-replay-fix hidden>再看字母变化</button>
+          <a data-fix-lab target="_blank" rel="noopener" hidden>构词实验室 ↗</a>
+          <a data-open-passage target="_blank" rel="noopener" hidden>练整篇 ↗</a>
+          <a data-source target="_blank" rel="noopener">回看原课 ↗</a>
+          <a data-explore target="_blank" rel="noopener">一词多学 ↗</a>
+        </div>
+      </section>
+      <p data-speech-error role="status"></p>
+    </div>
+    <section class="practice-finish" data-finish hidden>
+      <h3 tabindex="-1" data-total></h3>
+      <p data-summary></p>
+      <div class="practice-tools">
+        <button type="button" class="button" data-redo>重练本轮错题</button>
+        <button type="button" class="tree-tool" data-another>再来一轮</button>
+        {% if personal %}<a class="tree-tool" href="{% url 'words-tree-growth' %}#personal">查看复习清单</a>{% endif %}
+      </div>
+    </section>
+    <p class="practice-note" data-storage role="status">切换题型或题数会重新开始。{% if user.is_authenticated %}复习进度随账号保存。{% else %}游客的错题和复习进度仅保存在本浏览器。{% endif %}答对后移出错题。</p>
+  </div>
+</section>

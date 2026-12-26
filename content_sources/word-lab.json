@@ -1,0 +1,851 @@
+{
+  "schema_version": 1,
+  "prefixes": {
+    "un": "不，或解除原来的动作", "im": "不", "mis": "做错了", "re": "再一次",
+    "over": "过度", "under": "在……下面，或程度不足", "out": "超过", "en": "使进入某种状态", "co": "共同",
+    "dis": "不，或与原意相反"
+  },
+  "suffixes": {
+    "ness": "性质或状态", "ly": "常说明方式，也能构成形容词", "ful": "有这种特点",
+    "less": "缺少", "er": "做事的人或物，也能表示比较", "or": "做事的人", "able": "能够，适合",
+    "ment": "动作或结果", "ing": "表示动作进行中、活动名称或特点", "ed": "过去的动作或相关状态",
+    "ion": "动作或结果", "ive": "有某种特点", "ship": "关系、身份或能力", "ty": "性质或状态",
+    "y": "有这种特点", "ist": "从事某项活动的人",
+    "ation": "动作、过程或结果", "ee": "接受动作的人，如接受培训的学员",
+    "es": "有些动词的第三人称单数或名词复数词尾",
+    "s": "常表示名词复数，也可用于动词第三人称单数", "est": "在一组里程度最高",
+    "en": "变得或使变得", "al": "与某事有关的", "ant": "有某种特点",
+    "ary": "与某事有关的", "ative": "有某种能力或倾向"
+  },
+  "lessons": [
+    {
+      "base": "happy",
+      "tip": "happy 也有「幸福的」意思。它的 y 前面是辅音字母 p。接 -ness 或 -ly 时，先把 y 换成 i。只在开头加 un- 时，词尾还写 y。",
+      "forms": [["un","ness","unhappiness"], ["un","","unhappy"], ["","ness","happiness"], ["","ly","happily"], ["un","ly","unhappily"]],
+      "mistakes": [
+        ["im","","unhappy","想说「不开心的」，happy 前面要用 un-。试着换掉 im-。"],
+        ["im","ness","unhappiness","要说「不快乐」这种感受，先用 un- 得到 unhappy，再把 y 换成 i 接 -ness。"],
+        ["im","ly","unhappily","先用 unhappy 说心情不好，再用 -ly 说明做事时的心情。这里不用 im-。"],
+        ["","ful","happy","表示「开心的」直接用 happy。它已经可以形容人，无须再加 -ful。"],
+        ["","ment","happiness","把 happy 变成表示「幸福」的名词要用 -ness。试试看 y 会怎么变。"]
+      ]
+    },
+    {
+      "base": "kind",
+      "tip": "把 un- 拿掉，再看看 kindness 和 unkindness 分别会让人有什么感受。",
+      "forms": [["un","ness","unkindness"], ["un","","unkind"], ["","ness","kindness"], ["","ly","kindly"], ["un","ly","unkindly"]],
+      "mistakes": [["im","","unkind","表示「不友善的」用 unkind。kind 表示「友善的」时，常用 un- 表达相反的意思。"], ["im","ness","unkindness","要说「不友善」这种表现，先在 kind 前用 un-，然后才加 -ness。"]]
+    },
+    {
+      "base": "polite",
+      "tip": "读 impolite 时，m 和 p 都要合上双唇。再听听词尾，polite 接 -ly 时仍写 e。",
+      "forms": [["im","ly","impolitely"], ["im","","impolite"], ["","ly","politely"], ["","ness","politeness"]],
+      "mistakes": [["un","","impolite","日常说「不礼貌的」，更常用 impolite。试试把 un- 换成 im-。"], ["mis","","impolite","mis- 常用来表示把事做错了。想说「不礼貌的」，在 polite 前加 im-。"], ["","ful","polite","形容一个人有礼貌，直接说 polite 就可以了。"]]
+    },
+    {
+      "base": "care",
+      "tip": "一个人端着热汤走过来，你希望他是 careful 还是 careless？试着只换后缀。",
+      "forms": [["","ful","careful"], ["","less","careless"]],
+      "mistakes": [["","ly","careful","要说「小心地」，先把 care 变成形容词 careful，再加 -ly 得到 carefully。先试第一步。"]]
+    },
+    {
+      "base": "help",
+      "tip": "helper 指帮忙的人，helpful 可以形容人或东西。试着把两者放进不同的句子里。",
+      "forms": [["","ful","helpful"], ["","less","helpless"], ["","er","helper"]],
+      "mistakes": [["","or","helper","说「帮手」时，help 要接 -er。对比 act 加 -or 构成的 actor。"]]
+    },
+    {
+      "base": "safe",
+      "tip": "safe 接 -ty 得到 safety，只在词尾加两个字母。接 -ly 得到 safely，也保留 e。",
+      "forms": [["un","ly","unsafely"], ["un","","unsafe"], ["","ty","safety"], ["","ly","safely"]],
+      "mistakes": [["im","","unsafe","看到有危险的设施，可以说 It is unsafe. 给 safe 加的否定前缀是 un-。"]]
+    },
+    {
+      "base": "friend",
+      "tip": "friendly 虽然以 -ly 结尾，却是形容词。要表示「不友善的」，先得到 friendly 再加 un-。",
+      "forms": [["un","ly","unfriendly"], ["","ly","friendly"], ["","ship","friendship"]],
+      "mistakes": [["im","ly","unfriendly","想说一个人不友善，要在 friendly 前加 un-。"], ["","ness","friendship","两个人之间的「友谊」用 friendship 表示。若说「友善」这种品质，可以用 friendliness。"]]
+    },
+    {
+      "base": "joy",
+      "tip": "joy 中的 y 前面是元音字母 o。enjoy 接 -able 或 -ment 时，y 都留在原处。",
+      "forms": [["en","able","enjoyable"], ["en","","enjoy"], ["en","ment","enjoyment"], ["","ful","joyful"]],
+      "mistakes": [["","able","enjoyable","想形容一次旅行「令人愉快」，先从 joy 走到 enjoy，再试试 -able。"]]
+    },
+    {
+      "base": "read",
+      "tip": "先给 read 加 -able，再加 un-，就能用 unreadable 形容难以辨认的字迹。这个词要先看右边的变化。",
+      "forms": [["un","able","unreadable"], ["","able","readable"], ["","er","reader"], ["re","","reread"], ["mis","","misread"]],
+      "mistakes": [["","or","reader","读书的人是 reader。这里 read 接 -er。"], ["im","able","unreadable","想说「字迹难以辨认」，在 readable 前面用 un-。"]]
+    },
+    {
+      "base": "write",
+      "tip": "只加前缀 re- 时，write 的 e 还在。接 -er 或 -ing 时，先去掉末尾的 e。",
+      "forms": [["","er","writer"], ["","ing","writing"], ["re","","rewrite"]],
+      "mistakes": [["","or","writer","想说「作家」，先去掉 write 末尾的 e，再接 -er。"], ["","ed","write","write 的过去式是 wrote，过去分词是 written。它们需要单独记，不能直接套用 -ed。"]]
+    },
+    {
+      "base": "teach",
+      "tip": "teacher 指人，teaching 可以指活动。试着说说是谁在做哪件事。",
+      "forms": [["","er","teacher"], ["","ing","teaching"], ["","able","teachable"]],
+      "mistakes": [["","or","teacher","表示「教师」用 teacher。注意词尾写 -er。"], ["","ed","teach","teach 的过去式和过去分词都写 taught。这个动词不能直接接 -ed 表示过去。"]]
+    },
+    {
+      "base": "learn",
+      "tip": "把 re- 放在 learn 前面，再接 -ing。猜猜这和第一次学有什么不同。",
+      "forms": [["re","ing","relearning"], ["re","","relearn"], ["","ing","learning"], ["","er","learner"]],
+      "mistakes": [["","or","learner","正在学某项本领的人用 learner 表示。试试把 -or 换成 -er。"]]
+    },
+    {
+      "base": "spell",
+      "tip": "mis- 末尾和 spell 开头都有 s。组成 misspell 时，两个 s 和两个 l 都要写。",
+      "forms": [["mis","ing","misspelling"], ["mis","","misspell"], ["mis","ed","misspelled"], ["","ing","spelling"], ["","er","speller"]],
+      "mistakes": [["im","","misspell","「拼错」说的是动作出了错，选表示「错误地」的 mis-。"]]
+    },
+    {
+      "base": "understand",
+      "tip": "understand 表示理解整个意思。误会别人的意思时，试着加上 mis-。",
+      "forms": [["mis","ing","misunderstanding"], ["mis","","misunderstand"], ["","able","understandable"]],
+      "mistakes": [["","ed","understand","understand 的过去式是 understood，和 stand 变成 stood 一样，要单独记。"], ["im","","misunderstand","想说「误解」，要在 understand 前加 mis-，这里说的是理解错了。"]]
+    },
+    {
+      "base": "create",
+      "tip": "create 接 -or、-ion、-ive 时都去掉 e。比较创造者、创造出的作品和有创造力这三种意思。",
+      "forms": [["","ive","creative"], ["","ion","creation"], ["","or","creator"]],
+      "mistakes": [["","er","creator","说创造者用 creator。先去掉 create 最后的 e，再接 -or。"]]
+    },
+    {
+      "base": "play",
+      "tip": "play 末尾 y 前面是元音字母 a，变成 player 时 y 不变。和 happy → happiness 放在一起看看。",
+      "forms": [["re","","replay"], ["","er","player"], ["","ful","playful"]],
+      "mistakes": [["","or","player","说「玩家」或「运动员」，在 play 后接 -er。"]]
+    },
+    {
+      "base": "run",
+      "tip": "run 这个单音节词以短元音加一个辅音收尾。接 -er 或 -ing 时，双写末尾的 n。",
+      "forms": [["","er","runner"], ["","ing","running"], ["out","","outrun"]],
+      "mistakes": [["","ed","run","run 的过去式是 ran，过去分词是 run。不能把规则动词的 -ed 套在这里。"], ["","or","runner","说「跑步的人」，先双写 n，再接 -er。"]]
+    },
+    {
+      "base": "swim",
+      "tip": "swim 像 run 一样是单音节词，以短元音加一个辅音收尾。接 -er 或 -ing 时，双写末尾的 m。",
+      "forms": [["","ing","swimming"], ["","er","swimmer"]],
+      "mistakes": [["","ed","swim","讲昨天游了泳，要用 swam。swim 的过去分词是 swum，这两种变化都不能靠加 -ed 得到。"]]
+    },
+    {
+      "base": "move",
+      "tip": "move 接 -ment 保留 e，接 -ing 时去掉 e。比较 movable 和 immovable，注意两个 m 的来历。",
+      "forms": [["im","able","immovable"], ["","able","movable"], ["","ment","movement"], ["","ing","moving"], ["un","ing","unmoving"]],
+      "mistakes": [["","ness","movement","描述一个动作时常用名词 movement。从动词 move 出发，试试 -ment。"]]
+    },
+    {
+      "base": "dance",
+      "tip": "dance 加 -able 保留 e，帮助提示 c 读 /s/。接 -er 或 -ing 时，后面的 e 或 i 已经能给出提示。",
+      "forms": [["","able","danceable"], ["","er","dancer"], ["","ing","dancing"]],
+      "mistakes": [["","or","dancer","说「舞蹈演员」用 dancer。去掉 dance 的 e，接 -er。"]]
+    },
+    {
+      "base": "act",
+      "tip": "act 的 t 在 actor、action 和 active 里都还在。听听这三个词中它的读音有什么不同。",
+      "forms": [["","ion","action"], ["","or","actor"], ["","ive","active"]],
+      "mistakes": [["","er","actor","表示舞台或电影里的「演员」通常用 actor，后缀写 -or。"]]
+    },
+    {
+      "base": "cycle",
+      "tip": "cycle 和 recycle 接 -ing 时都去掉末尾的 e。加 re- 还能让话题从骑车转向回收。",
+      "forms": [["re","able","recyclable"], ["re","","recycle"], ["re","ing","recycling"], ["","ing","cycling"], ["","ist","cyclist"]],
+      "mistakes": [["","or","cyclist","表示骑自行车的人，常用 cyclist。注意 cycle 去掉 e 再接 -ist。"]]
+    },
+    {
+      "base": "use",
+      "tip": "use 接 -ful 和 -less 时保留 e。reuse 接 -able 时，去掉最后的 e。",
+      "forms": [["re","able","reusable"], ["re","","reuse"], ["","ful","useful"], ["","less","useless"]],
+      "mistakes": [["","ment","use","表示「用途」可以直接用 use 作名词。说「使用」这个动作时，它又能作动词。"]]
+    },
+    {
+      "base": "cook",
+      "tip": "把 over- 换成 under-，判断食物是做过了头，还是没做够。加 -ed 再描述食物的状态。",
+      "forms": [["over","ed","overcooked"], ["over","","overcook"], ["under","","undercook"], ["under","ed","undercooked"], ["","ed","cooked"]],
+      "mistakes": [["im","ed","undercooked","想说食物做了但还没熟透，可以用 undercooked。under- 提示火候不足。"]]
+    },
+    {
+      "base": "wash",
+      "tip": "washed 说明已经洗过，washable 说明可以洗。试着给 washed 加 un-，猜猜这件衣服洗过没有。",
+      "forms": [["un","ed","unwashed"], ["","ed","washed"], ["","able","washable"]],
+      "mistakes": [["im","ed","unwashed","想说「还没洗过的」，给 washed 加 un-，得到 unwashed。"]]
+    },
+    {
+      "base": "work",
+      "tip": "先把 work 变成 worker，再加表示「共同」的 co-。看看加前缀以后，这个人和你是什么关系。",
+      "forms": [["co","er","coworker"], ["","er","worker"]],
+      "mistakes": [["","or","worker","说「工作的人」时，用 work 加 -er 得到 worker。"]]
+    },
+    {
+      "base": "pack",
+      "tip": "unpack 表示把装好的东西取出来，repack 表示把东西重新装好。想想旅行时先做哪个动作。",
+      "forms": [["un","ing","unpacking"], ["un","","unpack"], ["re","","repack"], ["re","ed","repacked"]],
+      "mistakes": [["im","","unpack","把行李打开并取出物品要说 unpack。这个动作可以用 un- 表示反向。"]]
+    },
+    {
+      "base": "lock",
+      "tip": "在 lock 前加 un- 表示解除锁住的状态。比较 locked 和 unlocked，看看哪扇门还需要钥匙。",
+      "forms": [["un","ed","unlocked"], ["un","","unlock"], ["un","ing","unlocking"], ["","ed","locked"], ["","er","locker"]],
+      "mistakes": [["im","","unlock","解除上锁这个动作，选 un- 得到 unlock。"], ["im","ed","unlocked","描述门没有上锁，用 unlocked。这里的前缀是 un-。"]]
+    },
+    {
+      "base": "build",
+      "tip": "build 接 -er 指人，接 -ing 可以指建好的建筑物。再看看 re- 怎样改变动作的意思。",
+      "forms": [["re","","rebuild"], ["","er","builder"], ["","ing","building"]],
+      "mistakes": [["","ed","build","build 的过去式和过去分词都是 built。把词尾的 d 换成 t，不能直接加 -ed。"], ["re","ed","rebuild","rebuild 的过去式和过去分词都是 rebuilt，和 build 变成 built 一样。"]]
+    },
+    {
+      "base": "plant",
+      "tip": "看见一棵小苗需要换地方，可以用 replant。比较 replanting 和 replanted，动作发生的时间有什么不同？",
+      "forms": [["re","ing","replanting"], ["re","","replant"], ["re","ed","replanted"], ["","ing","planting"], ["","er","planter"]],
+      "mistakes": [["","or","planter","想说「花盆」或「种植者」，plant 接 -er 得到 planter。"]]
+    },
+    {
+      "base": "cloud",
+      "tip": "画一幅 cloudy 的天空，再把云朵擦掉。现在可以用 cloudless 来形容它了。",
+      "forms": [["","less","cloudless"], ["","y","cloudy"]],
+      "mistakes": [["","ly","cloudy","形容天气多云，直接在 cloud 后接 -y。这里不需要 -ly。"]]
+    },
+    {
+      "base": "grow",
+      "tip": "regrow 表示重新生长，outgrow 可以表示长得太快、衣服穿不下了。试着只换前缀。",
+      "forms": [["out","","outgrow"], ["re","","regrow"], ["","er","grower"]],
+      "mistakes": [["","ed","grow","grow 的过去式是 grew，过去分词是 grown。它们需要单独记，不能直接接 -ed。"], ["re","ed","regrow","regrow 也像 grow 一样变化，过去式是 regrew，过去分词是 regrown。"]]
+    },
+    {
+      "base": "colour",
+      "tip": "这里用英式拼写 colour。接 -ful 时要保留 u，后缀 -ful 里只有一个 l。",
+      "forms": [["","ful","colourful"], ["","less","colourless"], ["","ing","colouring"]],
+      "mistakes": [["","ly","colourful","想形容一幅画「色彩丰富」，用 colourful。先给 colour 加 -ful。"]]
+    },
+    {
+      "base": "believe",
+      "tip": "先用 -able 形容故事可信，再用 un- 翻转意思。直接给 believe 加 dis-，说的则是一个人不相信。",
+      "forms": [["un", "able", "unbelievable"], ["", "able", "believable"], ["", "er", "believer"], ["dis", "", "disbelieve"], ["dis", "ed", "disbelieved"], ["", "ed", "believed"]],
+      "mistakes": [
+        ["im", "able", "unbelievable", "表达「难以置信的」，在 believable 前选 un-。试着先拼出「可信的」。"],
+        ["", "or", "believer", "说相信某件事的人，believe 去掉末尾的 e，再接表示人的 -er。"]
+      ]
+    },
+    {
+      "base": "agree",
+      "tip": "给 agree 加 dis- 说看法不同，再加 -ment 把这种情况叫作「分歧」。比较 agreeing 和 agreement，两个 e 都还在。",
+      "forms": [["dis", "ment", "disagreement"], ["dis", "", "disagree"], ["dis", "ed", "disagreed"], ["", "ment", "agreement"], ["", "ed", "agreed"], ["", "ing", "agreeing"]],
+      "mistakes": [
+        ["im", "", "disagree", "说「不同意」，英语常给 agree 加 dis-，保留原来的两个 e。"],
+        ["", "ness", "agreement", "想说「达成一致」，可以用 reach an agreement。表示一致意见的名词在 agree 后加 -ment。"]
+      ]
+    },
+    {
+      "base": "count",
+      "tip": "mis- 放在动作前，说明数得有误。un- 放在 countable 前，说明名词的用法。把这两个前缀分别试一试。",
+      "forms": [["mis", "ed", "miscounted"], ["mis", "", "miscount"], ["", "able", "countable"], ["un", "able", "uncountable"], ["", "ed", "counted"], ["", "ing", "counting"]],
+      "mistakes": [
+        ["im", "able", "uncountable", "语法里说「不可数的」，在 countable 前面用 un-，保留整个 countable。"],
+        ["mis", "ment", "miscounted", "开头的 mis- 已经表示数错了。说昨天发生的动作，末尾要选表示过去的 -ed。"]
+      ]
+    },
+    {
+      "base": "answer",
+      "tip": "先比较 answered 和 answerable，再分别加 un-。一个问题可以暂时没人答，却完全有办法回答。",
+      "forms": [["un", "able", "unanswerable"], ["", "able", "answerable"], ["", "ed", "answered"], ["un", "ed", "unanswered"], ["", "ing", "answering"]],
+      "mistakes": [
+        ["im", "able", "unanswerable", "说问题没法回答，先选 -able，再在整个词前加 un-。"],
+        ["", "ment", "answer", "问题的「答案」直接用名词 answer。试着读一读 the answer to the question。"]
+      ]
+    },
+    {
+      "base": "check",
+      "tip": "给 check 加 re-，表示再查一次。再加 -ed，说明已经复查过了。看看这两步有没有改变中间的 ck。",
+      "forms": [["re", "ed", "rechecked"], ["re", "", "recheck"], ["", "ed", "checked"], ["un", "ed", "unchecked"], ["", "ing", "checking"]],
+      "mistakes": [
+        ["im", "ed", "unchecked", "如果一件物品「还没有检查过」，给 checked 加 un-，注意前缀的位置。"],
+        ["re", "ment", "recheck", "想请别人再核对一次，用动作词 recheck 就可以。这里的「再」由前缀 re- 表示。"]
+      ]
+    },
+    {
+      "base": "plan",
+      "tip": "分别试试 -ed、-ing 和 -er。plan 的短元音后只有一个辅音字母，三次都要先双写 n。再给 planned 加 un- 试试。",
+      "forms": [["un", "ed", "unplanned"], ["", "ed", "planned"], ["", "ing", "planning"], ["", "er", "planner"]],
+      "mistakes": [
+        ["", "or", "planner", "说计划簿时，双写 plan 的 n，接 -er。可以把它和 runner 放在一起记。"],
+        ["im", "ed", "unplanned", "说计划之外的事情，在 planned 前面加 un-。不用改动中间的两个 n。"]
+      ]
+    },
+    {
+      "base": "love",
+      "tip": "对照 lovely 和 lovingly。前者形容事物令人愉快，后者可以说明做事时充满爱意。loving 里的 e 去了哪里？",
+      "forms": [["un", "ed", "unloved"], ["", "ed", "loved"], ["", "ing", "loving"], ["", "ly", "lovely"], ["", "able", "lovable"]],
+      "mistakes": [
+        ["im", "ed", "unloved", "表示「没有得到关爱的」，可以在 loved 前加 un-。后面的 d 仍要留着。"],
+        ["", "ment", "love", "要说家人之间的爱，love 本身就能当名词，例如 a family full of love。"]
+      ]
+    },
+    {
+      "base": "comfort",
+      "tip": "试着给座椅贴标签。舒服的椅子用 comfortable，坐着难受的用 uncomfortable。要说「不适」这种感觉，可以用名词 discomfort。",
+      "forms": [["un", "able", "uncomfortable"], ["", "able", "comfortable"], ["dis", "", "discomfort"], ["", "ing", "comforting"], ["", "ed", "comforted"]],
+      "mistakes": [
+        ["im", "able", "uncomfortable", "表达「不舒服的」，把 un- 放在 comfortable 前。注意两个词的 -able 都保留。"],
+        ["", "ness", "comfort", "说舒适这种感觉，本来就有名词 comfort。比如 sit in comfort 表示舒舒服服地坐着。"]
+      ]
+    },
+    {
+      "base": "rest",
+      "tip": "听一听 restful 和 restless。前者可以形容让人放松的音乐，后者可以形容静不下来的听众。",
+      "forms": [["", "less", "restless"], ["", "ful", "restful"], ["", "ed", "rested"], ["", "ing", "resting"]],
+      "mistakes": [
+        ["im", "", "restless", "想描述一个人坐不住，可以在 rest 末尾加 -less，把它变成形容词。"],
+        ["", "ment", "rest", "表示「休息一会儿」可以直接用 have a rest。rest 本身就能当名词。"]
+      ]
+    },
+    {
+      "base": "like",
+      "tip": "想说过去不喜欢，先在 like 前加 dis-，再在末尾添 d。试试换成 -ing，这时 e 还保留吗？",
+      "forms": [["dis", "ed", "disliked"], ["dis", "", "dislike"], ["dis", "ing", "disliking"], ["", "ed", "liked"], ["", "ing", "liking"]],
+      "mistakes": [
+        ["im", "", "dislike", "描述自己的喜好时，可以给 like 加 dis- 表示不喜欢，例如 dislike loud music。"],
+        ["dis", "ness", "dislike", "想说「对某物的厌恶」，dislike 也能用作名词，例如 a dislike of loud music。"]
+      ]
+    },
+    {
+      "base": "cheer",
+      "tip": "同一座剧院，有观众时能听见 cheerful voices，空荡荡时看起来也许很 cheerless。比较这两个后缀带来的变化。",
+      "forms": [["", "ful", "cheerful"], ["", "less", "cheerless"], ["", "ing", "cheering"], ["", "ed", "cheered"]],
+      "mistakes": [
+        ["im", "", "cheerless", "想形容一个地方气氛冷清，可以把 -less 放在 cheer 后面。"],
+        ["", "ment", "cheerful", "要形容欢快的声音，试试能表示特点的 -ful。读一读 a cheerful voice。"]
+      ]
+    },
+    {
+      "base": "trust",
+      "tip": "试试 dis- 和 mis-。这两个前缀用在 trust 前都能表示不信任。再比较 trusted 和 trusting，谁信任谁呢？",
+      "forms": [["dis", "ed", "distrusted"], ["dis", "", "distrust"], ["mis", "", "mistrust"], ["", "ed", "trusted"], ["", "ing", "trusting"]],
+      "mistakes": [
+        ["im", "", "distrust", "想直接表达「不信任」，可以给 trust 加 dis-，也可以试试 mis-。"],
+        ["dis", "ment", "distrust", "表示「不信任」这种感觉，distrust 本身就能作名词，可以说 a feeling of distrust。"]
+      ]
+    },
+    {
+      "base": "invent",
+      "tip": "给 invent 依次试试 -or、-ion 和 -ive。一个说人，一个说发明的东西，还有一个可以夸人点子多。",
+      "forms": [["", "or", "inventor"], ["", "ion", "invention"], ["", "ive", "inventive"], ["re", "", "reinvent"], ["re", "ed", "reinvented"], ["re", "ion", "reinvention"]],
+      "mistakes": [
+        ["", "er", "inventor", "表示「发明家」时，invent 选表示人的 -or。想想 actor 结尾的两个字母。"],
+        ["", "ment", "invention", "想给做出来的新东西取名，给 invent 接 -ion，和动作词末尾的 t 连起来写成 tion。"]
+      ]
+    },
+    {
+      "base": "discover",
+      "tip": "给 discovered 加 un-，看它能不能形容一个还没有被发现的地方。再换成 re-，想想这次是谁又找到了它。",
+      "forms": [["", "ed", "discovered"], ["un", "ed", "undiscovered"], ["", "er", "discoverer"], ["re", "", "rediscover"], ["re", "ed", "rediscovered"]],
+      "mistakes": [
+        ["", "or", "discoverer", "指「发现者」时在 discover 后再接 -er，别把它结尾原有的 er 换掉。"],
+        ["im", "ed", "undiscovered", "描述还没被发现的洞穴，先把 discover 变成 discovered，再用 un- 表示「还没有」。"]
+      ]
+    },
+    {
+      "base": "explore",
+      "tip": "explore 末尾的 e 遇到 -er、-ing 和 -ation 都要让出位置。先拼 explored，再在开头加 un- 看意思怎么变。",
+      "forms": [["", "er", "explorer"], ["", "ed", "explored"], ["un", "ed", "unexplored"], ["", "ing", "exploring"], ["", "ation", "exploration"]],
+      "mistakes": [
+        ["", "or", "explorer", "指「探险家」时选 -er。先去掉 explore 末尾的 e，再接上这个后缀。"],
+        ["", "ion", "exploration", "说「太空探索」时，要把 explore 的 e 换成完整的 -ation，听听中间多出来的声音。"]
+      ]
+    },
+    {
+      "base": "measure",
+      "tip": "measure 接 -ment 保留 e，接 -able 则去掉 e。给 measurable 加 im-，会看到两个 m 连在一起。",
+      "forms": [["", "ment", "measurement"], ["", "able", "measurable"], ["im", "able", "immeasurable"], ["", "ed", "measured"], ["", "ing", "measuring"]],
+      "mistakes": [
+        ["", "ness", "measurement", "要说量出来的「测量结果」，在 measure 后接 -ment。注意保留末尾的 e。"],
+        ["mis", "able", "immeasurable", "要说喜悦大到无法估量，给 measurable 加 im-。mis- 常表示把事情做错了。"]
+      ]
+    },
+    {
+      "base": "predict",
+      "tip": "prediction 可以指一次预测。换成 -able 可以说事情能预料到，再加 un- 试试。",
+      "forms": [["", "able", "predictable"], ["un", "able", "unpredictable"], ["", "ion", "prediction"], ["", "ed", "predicted"], ["un", "ed", "unpredicted"]],
+      "mistakes": [
+        ["", "ment", "prediction", "make a prediction 里的名词由 predict 接 -ion 构成。想想 invention 也有这样的结尾。"],
+        ["im", "able", "unpredictable", "要形容天气「变幻莫测」，先拼出 predictable，再在开头放 un-。"]
+      ]
+    },
+    {
+      "base": "collect",
+      "tip": "试着用 -or 称呼收集的人，用 -ion 给整套藏品取个名字。再看看包裹还没被取走时怎样说。",
+      "forms": [["", "or", "collector"], ["", "ion", "collection"], ["", "ed", "collected"], ["un", "ed", "uncollected"], ["", "ing", "collecting"]],
+      "mistakes": [
+        ["", "er", "collector", "称呼「收藏家」时，collect 后面接 -or。注意它跟 teacher 结尾的元音字母不同。"],
+        ["", "ness", "collection", "指一整套藏品，试着给 collect 接 -ion。后面能用 of 说明收集了什么。"]
+      ]
+    },
+    {
+      "base": "manage",
+      "tip": "manage 接 -ment 时保留 e，接 -er 时先去掉 e。想说管理出了差错，试试在最前面添上 mis-。",
+      "forms": [["", "er", "manager"], ["", "ment", "management"], ["", "able", "manageable"], ["un", "able", "unmanageable"], ["mis", "", "mismanage"], ["mis", "ment", "mismanagement"]],
+      "mistakes": [
+        ["", "or", "manager", "说商店的「经理」时，给 manage 去掉结尾 e，再接上表示人的 -er。"],
+        ["", "ion", "management", "谈时间管理时，给 manage 接 -ment。留意连接处的 e 还在。"]
+      ]
+    },
+    {
+      "base": "develop",
+      "tip": "看 develop 的结尾。接 -er 或 -ed 时只写一个 p。换上 re-，想想这块地方以前是否已经开发过。",
+      "forms": [["", "er", "developer"], ["", "ment", "development"], ["", "ed", "developed"], ["re", "", "redevelop"], ["re", "ed", "redeveloped"], ["re", "ment", "redevelopment"]],
+      "mistakes": [
+        ["", "or", "developer", "指软件开发人员，develop 后面用 -er。试着把它跟 manager 的结尾放在一起看。"],
+        ["", "ion", "development", "要说「开发过程」，给 develop 接 -ment，原词最后的 p 只写一次。"]
+      ]
+    },
+    {
+      "base": "organise",
+      "tip": "这里用英式常见的 s 拼写。给 organise 换 -er 和 -ation，比较「组织者」和「组织」。再试试 re- 能加在哪里。",
+      "forms": [["", "er", "organiser"], ["", "ed", "organised"], ["dis", "ed", "disorganised"], ["", "ation", "organisation"], ["re", "", "reorganise"], ["re", "ation", "reorganisation"]],
+      "mistakes": [
+        ["", "or", "organiser", "给活动的「组织者」做姓名牌，结尾写 -er。先去掉 organise 的 e。"],
+        ["", "ment", "organisation", "要说「机构」这个名词，organise 要去掉 e 再接 -ation，注意有个 a。"]
+      ]
+    },
+    {
+      "base": "employ",
+      "tip": "employ 末尾的 y 前是元音字母 o。换上 -er、-ee 或 -ment 时，y 都留下来。哪个词尾指受雇的人？",
+      "forms": [["", "ee", "employee"], ["", "er", "employer"], ["", "ment", "employment"], ["un", "ment", "unemployment"], ["", "ed", "employed"], ["un", "ed", "unemployed"]],
+      "mistakes": [
+        ["", "or", "employer", "如果你想说提供工作的一方，保留 employ 的 y，接表示人的 -er。"],
+        ["", "ness", "employment", "表示就业状态时，在 employ 后接 -ment。find employment 说的是找到工作。"]
+      ]
+    },
+    {
+      "base": "paint",
+      "tip": "试着在 painted 前加两个不同的开头。un- 可以形容从没涂过漆的木板，re- 则让我们想到又刷了一遍漆。",
+      "forms": [["", "er", "painter"], ["", "ed", "painted"], ["un", "ed", "unpainted"], ["re", "", "repaint"], ["re", "ed", "repainted"]],
+      "mistakes": [
+        ["", "or", "painter", "想说画画的人，给 paint 接 -er。注意这个词也可以表示油漆工。"],
+        ["im", "ed", "unpainted", "描述一块还没涂过漆的木板，在 painted 前面加 un- 来表示「没涂过」。"]
+      ]
+    },
+    {
+      "base": "print",
+      "tip": "把 mis- 和 re- 分别放在 print 前，想想是先发现了印刷错误，还是先重新印了一张。",
+      "forms": [["", "er", "printer"], ["", "ed", "printed"], ["mis", "", "misprint"], ["re", "", "reprint"], ["re", "ed", "reprinted"]],
+      "mistakes": [
+        ["", "or", "printer", "说电脑旁的打印机时，在 print 后面接 -er。和表示人时一样，这个词尾也能指工具。"],
+        ["mis", "or", "misprint", "要说「印错日期」这个动作，给 print 加 mis- 就够了，末尾不用再加表示人的词缀。"]
+      ]
+    },
+    {
+      "base": "hope",
+      "tip": "看 hope 最后的 e。后面是 -ful 或 -less 时保留它，接 -ing 时去掉它。听听 hoping 和 hopping 有什么不同。",
+      "forms": [["", "ful", "hopeful"], ["", "less", "hopeless"], ["", "ing", "hoping"]],
+      "mistakes": [
+        ["", "ness", "hope", "说“还有希望”可以用 There is still hope。hope 本身就能作名词，无需再接 -ness。"],
+        ["im", "", "hopeless", "如果要说形势已经没有希望，可以把“缺少”的意思放到词尾，用 -less。"]
+      ]
+    },
+    {
+      "base": "fear",
+      "tip": "两个小词尾可以把害怕变成两种不同的状态。想一想，害怕打雷的小猫会用 fearful 还是 fearless 来形容？",
+      "forms": [["", "less", "fearless"], ["", "ful", "fearful"], ["", "ed", "feared"]],
+      "mistakes": [
+        ["un", "", "fearless", "形容勇敢无畏的人，常把 -less 加在 fear 后面，意思是没有恐惧。"],
+        ["", "ly", "fearful", "要说“小猫很害怕”，在 The kitten is 后面需要形容词。先给 fear 加 -ful。"]
+      ]
+    },
+    {
+      "base": "speak",
+      "tip": "说错一个词时，可以在 speak 前加 mis-。把两边的字母连起来数一数，接缝处应该有几个 s？",
+      "forms": [["mis", "", "misspeak"], ["", "er", "speaker"], ["", "ing", "speaking"]],
+      "mistakes": [
+        ["", "ed", "speak", "讲昨天发言的事，speak 的过去式是 spoke，过去分词是 spoken。它们的元音会变，不能套用规则的 -ed。"],
+        ["", "or", "speaker", "会上发言的人和播放声音的扬声器都可以叫 speaker。这里表示人或设备的词尾写 -er。"]
+      ]
+    },
+    {
+      "base": "think",
+      "tip": "先找动脑筋的人 thinker，再想一想 rethink。哪个词在说人？哪个词在建议重新考虑？",
+      "forms": [["re", "", "rethink"], ["", "er", "thinker"], ["", "ing", "thinking"]],
+      "mistakes": [
+        ["", "ed", "think", "昨天“想过”一件事，用 thought。把 think 和 thought 配成一对记，不要在 think 后面直接接 -ed。"],
+        ["", "ful", "think", "形容体贴周到的人，要先从 think 找到名词 thought，再加 -ful，得到 thoughtful。可以回到家谱沿这条线找。"]
+      ]
+    },
+    {
+      "base": "art",
+      "tip": "把 -ist 加到 art 末尾，可以从艺术这门活动找到从事艺术创作的人。再回到家谱里找形容艺术才能的词。",
+      "forms": [["", "ist", "artist"]],
+      "mistakes": [
+        ["", "er", "artist", "这里想说画画、雕塑的艺术家，用 -ist 来表示从事这类创作的人。"]
+      ]
+    },
+    {
+      "base": "skate",
+      "tip": "skate 里的 e 碰到 -er 或 -ing 时要去掉。写过去式时，直接在原来的 e 后加 d 就行。",
+      "forms": [["", "er", "skater"], ["", "ing", "skating"], ["", "ed", "skated"]],
+      "mistakes": [
+        ["", "ist", "skater", "说冰场上的滑冰者，通常把 skate 末尾的 e 去掉，再接表示人的 -er。"]
+      ]
+    },
+    {
+      "base": "train",
+      "tip": "把 trainer 和 trainee 并排读一遍。一个教别人，一个跟着学。再给 trained 和 train 分别换个开头，看看谁没受过训练，谁要再学一次。",
+      "forms": [["un", "ed", "untrained"], ["", "ed", "trained"], ["", "er", "trainer"], ["", "ee", "trainee"], ["re", "", "retrain"], ["re", "ing", "retraining"]],
+      "mistakes": [
+        ["", "or", "trainer", "在运动场上指导队员训练的人常叫 trainer。表示教练，这里用 -er。"],
+        ["im", "ed", "untrained", "要说“没有受过训练”，先得到 trained 再在前面加 un-。这里表示否定的前缀要换一换。"]
+      ]
+    },
+    {
+      "base": "walk",
+      "tip": "walk 可以接 -er 指人，也可以接 -ing 指步行这项活动。走完一段路后，试试用带 -ed 的词讲刚才的经历。",
+      "forms": [["", "ing", "walking"], ["", "er", "walker"], ["", "ed", "walked"]],
+      "mistakes": [
+        ["", "or", "walker", "指徒步的人时用 walker。这个动作后面搭配表示人的 -er。"],
+        ["", "ment", "walk", "想说“散一次步”，walk 本身就能作名词。试着把它放进 go for a walk。"]
+      ]
+    },
+    {
+      "base": "bake",
+      "tip": "先把 bake 变成 baked，再在前面加 over-。如果饼干比预想的还硬，哪个小词块能让人想到烤得太久？",
+      "forms": [["over", "ed", "overbaked"], ["", "ed", "baked"], ["", "er", "baker"], ["", "ing", "baking"]],
+      "mistakes": [
+        ["", "or", "baker", "在面包房里做面包的人叫 baker。把 bake 末尾的 e 去掉，再接 -er。"]
+      ]
+    },
+    {
+      "base": "clean",
+      "tip": "clean 可以形容干净，也可以表示打扫。试着用 cleaner 指一个人，再换成 cleaning 说这个人做的事。",
+      "forms": [["un", "", "unclean"], ["", "er", "cleaner"], ["", "ing", "cleaning"], ["", "ed", "cleaned"]],
+      "mistakes": [
+        ["im", "", "unclean", "形容不干净的东西时，clean 前面常放 un-。换个开头再读一遍。"],
+        ["", "or", "cleaner", "要给清洁工或清洁器取名，这里的词尾用 -er。读到 cleaner 时，看句子辨别是人、器具还是“更干净的”。"]
+      ]
+    },
+    {
+      "base": "home",
+      "tip": "家是 home。在它后面加 -less 表示缺少可以居住的家。和“想家的”相比，这个词说的是居住处境。",
+      "forms": [["", "less", "homeless"]],
+      "mistakes": [
+        ["im", "", "homeless", "想说一个人无家可归，用表示缺少的后缀 -less 来说明他没有住处。"],
+        ["", "ness", "homeless", "要说“无家可归”这种处境，先得到 homeless，随后才给这个形容词加 -ness，成为 homelessness。"]
+      ]
+    },
+    {
+      "base": "sun",
+      "tip": "sun 变成 sunny 时要双写 n。换成 sunless，n 的数量跟着变了吗？比较一下两种天气。",
+      "forms": [["", "y", "sunny"], ["", "less", "sunless"]],
+      "mistakes": [
+        ["", "ly", "sunny", "形容阳光充足的日子，用 sunny。这里给 sun 双写 n 再接 -y。"],
+        ["un", "", "sunless", "形容一整天都不见阳光，可以把表示“没有”的 -less 放在 sun 后面。"]
+      ]
+    },
+    {
+      "base": "rain",
+      "tip": "a rainy day 描写这一天的天气。It is raining 说雨正在下。看看这两个词的结尾分别是什么。",
+      "forms": [["", "y", "rainy"], ["", "ing", "raining"]],
+      "mistakes": [
+        ["", "ly", "rainy", "要在 day 前面形容多雨的天气，给名词 rain 接一个 -y 就可以。"],
+        ["", "ness", "rain", "说“昨晚下了很多雨”，可以用 a lot of rain。rain 本身就能表示雨水，无需另添名词词尾。"]
+      ]
+    },
+    {
+      "base": "snow",
+      "tip": "看窗外，雪正在下可以说 It is snowing。看到白茫茫的山顶时，试试用 snowy 来形容它。",
+      "forms": [["", "ing", "snowing"], ["", "y", "snowy"]],
+      "mistakes": [
+        ["", "ly", "snowy", "要形容一片积雪的田野，选能把 snow 变成形容词的 -y，放在 field 前面。"],
+        ["", "ness", "snow", "要说雪本身，直接用名词 snow。试试 a blanket of snow，意思是白毯般的一层雪。"]
+      ]
+    },
+    {
+      "base": "storm",
+      "tip": "storm 是一场暴风雨。要把它放到 night 前，形容这个夜晚风雨交加，可以在词尾接一个字母。",
+      "forms": [["", "y", "stormy"]],
+      "mistakes": [
+        ["", "ly", "stormy", "描述风雨交加的夜晚时，用 stormy night。所需的形容词只加 -y。"]
+      ]
+    },
+    {
+      "base": "water",
+      "tip": "把 under- 放在 water 前，表示位置在水面以下。对比家谱里的 waterproof，一个说潜到哪里，一个说能不能防水。",
+      "forms": [["under", "", "underwater"]],
+      "mistakes": [
+        ["un", "", "underwater", "要表达“在水下”，用表示位置的 under-。un- 常表示否定，不能代替 under-。"]
+      ]
+    },
+    {
+      "base": "light",
+      "tip": "想象一条完全照不进光的隧道。用表示缺少的词尾，把光 light 变成形容隧道的词。",
+      "forms": [["", "less", "lightless"]],
+      "mistakes": [
+        ["un", "", "lightless", "要描写没有一丝光的地方，可以把 -less 接在 light 后面，得到 lightless。"]
+      ]
+    },
+    {
+      "base": "change",
+      "tip": "change 接 -able 时保留 e，帮助 g 继续读 /dʒ/。unchangeable 指不能变，unchanged 指到现在还没变。想想两者有什么不同。",
+      "forms": [["un", "able", "unchangeable"], ["", "able", "changeable"], ["", "ed", "changed"], ["un", "ed", "unchanged"], ["", "ing", "changing"]],
+      "mistakes": [
+        ["im", "able", "unchangeable", "要说某件事不可能改变，在 changeable 前加 un- 表示否定。"],
+        ["", "ment", "change", "说“一个改变”可以直接用 a change。这个动词本来就能作名词。"]
+      ]
+    },
+    {
+      "base": "improve",
+      "tip": "把变好的过程和取得的进步分别写出来。improving 和 improvement 里，哪个保留了 improve 末尾的 e？",
+      "forms": [["", "ment", "improvement"], ["", "ed", "improved"], ["un", "ed", "unimproved"], ["", "ing", "improving"]],
+      "mistakes": [
+        ["", "ness", "improvement", "要说一次改进或进步，可以给 improve 加名词词尾 -ment。末尾的 e 这次保留下来。"],
+        ["", "ion", "improvement", "描述成绩上的进步，用 improvement。这里让 improve 和 -ment 做搭档。"]
+      ]
+    },
+    {
+      "base": "achieve",
+      "tip": "achieve 遇到 -ment 保留 e，遇到 -able 去掉 e。想一想，给 achievable 加 un- 后，目标还能实现吗？",
+      "forms": [["un", "able", "unachievable"], ["", "able", "achievable"], ["", "ment", "achievement"], ["", "er", "achiever"], ["", "ed", "achieved"]],
+      "mistakes": [
+        ["", "or", "achiever", "说一位取得好成绩的人，常用 high achiever。把 achieve 最后的 e 去掉，再接 -er。"],
+        ["", "ion", "achievement", "表示实现目标后取得的成果，给 achieve 接 -ment，组成名词 achievement。"]
+      ]
+    },
+    {
+      "base": "start",
+      "tip": "游戏中断后，要再玩一次就点 restart。加上 -ed 或 -ing 后，怎样区分已经重新开始和正在重新开始？",
+      "forms": [["re", "ed", "restarted"], ["re", "", "restart"], ["re", "ing", "restarting"], ["", "er", "starter"], ["", "ed", "started"], ["", "ing", "starting"]],
+      "mistakes": [
+        ["", "or", "starter", "赛跑发令员是让比赛开始的人。这里用 -er 得到 starter。"],
+        ["", "ment", "start", "要说“一个好开端”，可以直接用 a good start。这里的 start 也是一个名词。"]
+      ]
+    },
+    {
+      "base": "finish",
+      "tip": "finish 以 sh 结尾。说一节课几点结束时，动词后面多写 -es。想形容一幅没画完的画，试着在 finished 前面加个词块。",
+      "forms": [["un", "ed", "unfinished"], ["", "ed", "finished"], ["", "er", "finisher"], ["", "ing", "finishing"], ["", "es", "finishes"]],
+      "mistakes": [
+        ["im", "ed", "unfinished", "表示一件作品还没有完成，在 finished 前加 un-。"],
+        ["", "or", "finisher", "跑到终点的人叫 finisher。把表示人的 -er 接在 finish 后面。"]
+      ]
+    },
+    {
+      "base": "try",
+      "tip": "try 和 retry 都以辅音字母加 y 结尾。遇到 -ed 或 -es 时把 y 换成 i，遇到 -ing 又怎样写？",
+      "forms": [["re", "ed", "retried"], ["re", "", "retry"], ["re", "ing", "retrying"], ["", "ed", "tried"], ["", "ing", "trying"], ["", "es", "tries"]],
+      "mistakes": [
+        ["", "ment", "try", "说“试一次”，try 可以直接作名词，比如 give it a try。"]
+      ]
+    },
+    {
+      "base": "know",
+      "tip": "know 的过去式是 knew，过去分词是 known。known 也能作形容词，表示「已知的」。把这两个词分别和 know 比一比。",
+      "forms": [],
+      "changes": [["knew", "过去式"], ["known", "表示已知"], ["unknown", "加 un-"], ["knowledge", "名词形式"], ["knowledgeable", "加 -able"]],
+      "mistakes": [
+        ["", "ed", "knew", "说「我当时知道答案」，要单独记住 know 的过去式 knew。留意中间的 o 换成了 e。"],
+        ["un", "", "unknown", "想形容一颗未知的星球，先找到形容词 known，再在它前面加 un-。"],
+        ["", "ness", "knowledge", "说「有关海洋的知识」时用 knowledge。这个名词的拼写和读音都要单独记。"]
+      ]
+    },
+    {
+      "base": "imagine",
+      "tip": "故事里虚构的朋友是 imaginary，能想出新故事的人是 imaginative。比较这两个形容词的结尾。",
+      "forms": [["", "ation", "imagination"], ["", "ative", "imaginative"], ["", "ary", "imaginary"], ["", "ed", "imagined"]],
+      "changes": [["imaginatively", "再加 -ly"]],
+      "mistakes": [
+        ["", "ment", "imagination", "想说「发挥你的想象力」，用名词 imagination。把词尾 e 换成 -ation。"],
+        ["", "ly", "imaginatively", "描述一个人怎样富有创意地安排舞台，先得到形容词 imaginative，再接 -ly。"]
+      ]
+    },
+    {
+      "base": "decide",
+      "tip": "decide 可以接 to 表示决定做什么。要说「作出决定」，用 make a decision。仔细比较两个词最后几个字母。",
+      "forms": [],
+      "changes": [["decision", "名词形式"], ["decisive", "形容词形式"], ["indecisive", "加 in-"], ["decisively", "加 -ly"]],
+      "mistakes": [
+        ["", "ment", "decision", "说「作出一个决定」时用名词 decision。把 decide 末尾的 de 换成 sion 来记。"],
+        ["", "ful", "decisive", "形容一个人果断，用 decisive。比较 decide 和 decisive，末尾的 de 换成了 sive。"],
+        ["", "ly", "decisively", "想说「果断地」，先把动词变成形容词 decisive，再加 -ly。"]
+      ]
+    },
+    {
+      "base": "guess",
+      "tip": "guess 末尾本来就有两个 s。比较 guessed 和 guessing，看看加词尾时保留了几个 s。",
+      "forms": [["", "ed", "guessed"], ["", "ing", "guessing"], ["", "er", "guesser"]],
+      "changes": [["guessers", "再加 -s"], ["guesswork", "合写两个词"]],
+      "mistakes": [
+        ["", "or", "guesser", "猜谜游戏里负责猜的人叫 guesser。保留两个 s，再加表示人的 -er。"],
+        ["", "ment", "guesswork", "说「这完全是靠猜的」时，可以用 guesswork。把 guess 和 work 合写成一个词。"]
+      ]
+    },
+    {
+      "base": "peace",
+      "tip": "peaceful 可以形容安静的房间。想说宝宝怎样安睡，再看看 peacefully 多了哪两个字母。",
+      "forms": [["", "ful", "peaceful"]],
+      "changes": [["peacefully", "再加 -ly"], ["peacefulness", "再加 -ness"], ["peacemaker", "合写两个词"], ["peacemakers", "再加 -s"]],
+      "mistakes": [
+        ["", "ly", "peacefully", "说明宝宝睡得很安稳，先从 peace 得到 peaceful，再加 -ly。交界处有两个 l。"],
+        ["", "ness", "peacefulness", "想从形容词「宁静的」得到表示这种特点的名词，要把 -ness 接在 peaceful 后面。"]
+      ]
+    },
+    {
+      "base": "beauty",
+      "tip": "先用 beautiful 夸画很美，再用 beautifully 夸画得很美。第一步留意 y，第二步数一数 l。",
+      "forms": [["", "ful", "beautiful"]],
+      "changes": [["beautifully", "再加 -ly"], ["beautify", "变成动词"], ["beautified", "过去式"], ["beautician", "表示职业"]],
+      "demo": "beautifully",
+      "mistakes": [
+        ["", "ly", "beautifully", "想夸小提琴拉得优美，先把 beauty 的 y 换成 i，接 -ful 得到 beautiful，再接 -ly。"],
+        ["", "ness", "beauty", "想说花园的「美」，beauty 本身就是名词，可以说 the beauty of the garden。"],
+        ["", "ed", "beautified", "说「昨天美化了校园」，先找到动词 beautify，再把最后一个 y 换成 i，接上 -ed。"]
+      ]
+    },
+    {
+      "base": "quiet",
+      "tip": "quiet 能形容脚步声很轻。比较两个人的脚步声用 quieter，描述怎样走路用 quietly。",
+      "forms": [["", "ly", "quietly"], ["", "ness", "quietness"], ["", "er", "quieter"], ["", "en", "quieten"]],
+      "changes": [["quietened", "再加 -ed"]],
+      "mistakes": [
+        ["", "ful", "quiet", "形容一间安静的教室，直接说 a quiet classroom。quiet 已经是形容词。"],
+        ["", "ment", "quietness", "说「清晨的寂静」，可以在 quiet 后加 -ness，把特点说成一种状态。"]
+      ]
+    },
+    {
+      "base": "patient",
+      "tip": "先比较 patient 和 patience，一个形容人有耐心，一个说耐心这种品质。再看看哪两个词都能加 im-。",
+      "forms": [["im", "ly", "impatiently"], ["im", "", "impatient"], ["", "ly", "patiently"]],
+      "changes": [["patience", "名词形式"], ["impatience", "加 im-"]],
+      "mistakes": [
+        ["un", "", "impatient", "形容排队时等得不耐烦，用 impatient。读到开头的 m 和 p 时，嘴唇都要合上。"],
+        ["un", "ly", "impatiently", "说「不耐烦地」要先选形容词 impatient，再加 -ly 表示动作的方式。"],
+        ["", "ness", "patience", "夸某人有耐心，可以说 have patience。把 patient 最后的 t 换成 ce。"]
+      ]
+    },
+    {
+      "base": "observe",
+      "tip": "observer 说的是观察的人，observation 可以指观察到的情况。两次都先去掉了不发音的 e。",
+      "forms": [["", "ation", "observation"], ["", "er", "observer"], ["", "ing", "observing"], ["", "ant", "observant"]],
+      "changes": [["observations", "再加 -s"]],
+      "mistakes": [
+        ["", "or", "observer", "想给观察鸟类的人一个称呼，用 observer。observe 去掉末尾的 e，再接 -er。"],
+        ["", "ion", "observation", "记录一条观察所得，用 observation。去掉 e 后要接完整的 -ation，别丢了 a 和 t。"]
+      ]
+    },
+    {
+      "base": "experiment",
+      "tip": "同样从 experiment 出发，加 -s 可以数实验，加 -er 可以说做实验的人。先想想句子里要数什么。",
+      "forms": [["", "al", "experimental"], ["", "s", "experiments"], ["", "er", "experimenter"], ["", "ing", "experimenting"]],
+      "changes": [["experimentally", "再加 -ly"]],
+      "mistakes": [
+        ["", "es", "experiments", "做了三次实验，说 three experiments。experiment 的复数直接加 s。"],
+        ["", "ly", "experimentally", "想说明「用实验的方法」，先接 -al 得到 experimental，接着加 -ly。"]
+      ]
+    },
+    {
+      "base": "research",
+      "tip": "research 可以说研究工作，也能说某人研究什么。用作动词时，比较 she researches 和 they research。",
+      "forms": [["", "er", "researcher"], ["", "es", "researches"], ["", "ed", "researched"], ["", "ing", "researching"]],
+      "changes": [["researchers", "再加 -s"]],
+      "mistakes": [
+        ["", "s", "researches", "一般现在时讲「他研究昆虫」，research 是动词。末尾是 ch，要接 -es。"],
+        ["", "or", "researcher", "介绍一位研究人员时，用 researcher。表示人的词尾在这里选 -er。"]
+      ]
+    },
+    {
+      "base": "test",
+      "tip": "看看 tested 前加 un- 和 re- 有什么不同。untested 表示还没测试过，retested 说又测试了一次。",
+      "forms": [["re", "ed", "retested"], ["", "ed", "tested"], ["un", "ed", "untested"], ["", "ing", "testing"], ["re", "", "retest"]],
+      "mistakes": [
+        ["im", "ed", "untested", "形容一个还没试过的办法，要在 tested 前加 un-，得到 untested。"],
+        ["re", "es", "retested", "说「昨天又测了一次」时，用 re- 表示再次，把 -ed 接在 retest 后面表示过去。"]
+      ]
+    },
+    {
+      "base": "communicate",
+      "tip": "交流时消息传错了，可以说 miscommunication。先从 communicate 得到名词，再看 mis- 改变了什么。",
+      "forms": [["mis", "ion", "miscommunication"], ["", "ion", "communication"], ["", "or", "communicator"], ["", "ing", "communicating"], ["", "ive", "communicative"]],
+      "mistakes": [
+        ["", "er", "communicator", "说「善于沟通的人」可以用 a good communicator。去掉末尾的 e，再接 -or。"],
+        ["", "ation", "communication", "communicate 已经带有 at，去掉 e 后接 -ion 就得到 communication。"],
+        ["un", "ion", "miscommunication", "消息传错了，要在名词 communication 前面用表示「弄错」的 mis-。"]
+      ]
+    },
+    {
+      "base": "design",
+      "tip": "先看设计师 designer，再看好几位设计师 designers。想说重新设计，又该在哪一头增加字母？",
+      "forms": [["re", "ed", "redesigned"], ["", "er", "designer"], ["", "ed", "designed"], ["re", "", "redesign"]],
+      "changes": [["designers", "再加 -s"]],
+      "mistakes": [
+        ["", "or", "designer", "设计海报的人叫 designer。保留 design 的全部字母，再接 -er。"],
+        ["", "es", "designers", "说多位设计师，先在 design 后加 -er 表示人，再给 designer 加 s。"]
+      ]
+    },
+    {
+      "base": "serve",
+      "tip": "server 可以给你端来食物，serving 可以用来数食物的份数。再比较 service，说说你对服务的感受。",
+      "forms": [["", "er", "server"], ["", "ing", "serving"]],
+      "changes": [["servings", "再加 -s"], ["service", "名词形式"], ["services", "加 -s"]],
+      "mistakes": [
+        ["", "or", "server", "说餐厅里给客人上菜的服务员，可以用 server。去掉 e，再接 -er。"],
+        ["", "ment", "service", "想说餐厅的服务很好，用名词 service。留住 serv，单独记住结尾的 ice。"]
+      ]
+    },
+    {
+      "base": "lead",
+      "tip": "今天我带队，用 lead。昨天我带队，用 led。拼写少了 a，元音也变了，试着听一听。",
+      "forms": [["", "er", "leader"], ["", "ing", "leading"]],
+      "changes": [["led", "过去式"], ["leaders", "再加 -s"], ["leadership", "再加 -ship"]],
+      "demo": "led",
+      "mistakes": [
+        ["", "ed", "led", "说「昨天带队」时，lead 的过去式是 led。这个词和 red 押韵。"],
+        ["", "ship", "leadership", "想说「领导能力」，先用 -er 得到 leader，再在表示人的名词后面接 -ship。"],
+        ["", "or", "leader", "带队的人叫 leader。保留 lead 中的 ea，再接 -er。"]
+      ]
+    },
+    {
+      "base": "succeed",
+      "tip": "说「成功了」用动词 succeeded，谈「一次成功」用名词 success。把成功的尝试说成 a successful attempt。",
+      "forms": [["", "ed", "succeeded"], ["", "ing", "succeeding"]],
+      "changes": [["success", "名词形式"], ["successful", "加 -ful"], ["successes", "加 -es"]],
+      "demo": "successful",
+      "mistakes": [
+        ["", "ful", "successful", "形容一次成功的尝试，先把动词 succeed 换成名词 success，再接 -ful。"],
+        ["", "ment", "success", "说一件事取得了成功，常用名词 success。对照 succeed，末尾的 ed 换成了 ss。"],
+        ["", "es", "successes", "数好几件成功的事，先找到名词 success。这个名词以 ss 结尾，复数要接 -es。"]
+      ]
+    },
+    {
+      "base": "strong",
+      "tip": "比较两座桥用 stronger。想说桥的强度用 strength，给桥加固又可以用 strengthen。留意中间的 o 和 e。",
+      "forms": [["", "er", "stronger"], ["", "est", "strongest"], ["", "ly", "strongly"]],
+      "changes": [["strength", "名词形式"], ["strengthen", "加 -en"]],
+      "demo": "strengthen",
+      "mistakes": [
+        ["", "en", "strengthen", "想说「加强」，先从 strong 得到名词 strength，再给它接上 -en。"],
+        ["", "ness", "strength", "谈一根绳子的强度，常用名词 strength。比较 strong，元音字母换成 e，词尾多了 th。"]
+      ]
+    },
+    {
+      "base": "quick",
+      "tip": "quicker 表示比较起来更快，quicken 表示加快。末尾只差一个字母，留意它们在句子里的位置。",
+      "forms": [["", "er", "quicker"], ["", "est", "quickest"], ["", "ly", "quickly"], ["", "en", "quicken"]],
+      "changes": [["quickened", "再加 -ed"]],
+      "mistakes": [
+        ["", "ed", "quickened", "说「脚步加快了」时，先用 quicken 表示加快，再接 -ed 表示过去。"],
+        ["", "ful", "quick", "说一次很快的回答，用 a quick answer。quick 已经能放在名词前。"]
+      ]
+    },
+    {
+      "base": "slow",
+      "tip": "slowly 能说明车开得怎样。说速度明显放缓时，可以把 slow down 合写成名词 slowdown。",
+      "forms": [["", "er", "slower"], ["", "est", "slowest"], ["", "ly", "slowly"]],
+      "changes": [["slowdown", "合写两个词"], ["slowdowns", "再加 -s"]],
+      "mistakes": [
+        ["", "en", "slow", "要给司机提个醒，可以直接说 Slow down! 这里 slow 本身就能作动词。"],
+        ["", "ful", "slow", "形容一列慢车，直接说 a slow train，slow 本身就能修饰名词。"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{% load static %}
+{% if user.is_authenticated and not is_practice and not is_explore and not lab_fallback and not compound_fallback %}
+  {% if is_spelling or is_morphology or lesson or lab_word or compound %}
+  <div hidden data-tree-visit="{% url 'words-tree-visit' %}" data-owner="user-{{ user.pk }}"
+       data-root="{{ selected_root.key }}"{% if lesson and query and not word_query %} data-search-only{% endif %}
+       data-reference="{% if is_lab %}{{ lab_base }}{% elif is_compound %}{{ compound.en }}{% elif lesson.kind %}{{ lesson.id }}{% elif lesson %}{{ lesson.zh }}{% endif %}">{% csrf_token %}</div>
+  <script src="{% static 'words/tree_visits.js' %}?v=6d47544bd0f7" defer></script>
+  {% endif %}
+{% endif %}

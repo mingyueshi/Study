@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#64d5e5"/><stop offset="1" stop-color="#e2f6ff"/></linearGradient></defs>
+<path d="M0 0H320V240H0Z" fill="url(#sky)"/>
+<circle cx="52" cy="87" r="11" fill="none" stroke="#e2f6ff" stroke-width="3"/>
+<circle cx="34" cy="56" r="6" fill="none" stroke="#e2f6ff" stroke-width="3"/>
+<circle cx="67" cy="30" r="4" fill="none" stroke="#e2f6ff" stroke-width="3"/>
+<circle cx="278" cy="117" r="8" fill="none" stroke="#e2f6ff" stroke-width="3"/>
+<circle cx="268" cy="88" r="4" fill="none" stroke="#e2f6ff" stroke-width="3"/>
+<path d="M0 194Q86 224 154 200T320 191V240H0Z" fill="#ffe1ac"/>
+<g opacity="0.14"><ellipse cx="160" cy="212" rx="71" ry="10" fill="#254353"/></g>
+<path d="M113 178L60 105Q42 69 81 72Q87 39 115 51Q132 23 154 42Q182 26 197 49Q232 40 234 72Q279 62 264 107L207 178L213 193H105Z" fill="#ff9fb0" stroke="#254353" stroke-width="4"/>
+<path d="M81 73L131 166M116 53L144 166M155 44L158 166M197 51L172 166M234 74L187 166M109 179H207" fill="none" stroke="#bd6144" stroke-width="4"/>
+<circle cx="159" cy="143" r="29" fill="#fffefd" stroke="#254353" stroke-width="4"/>
+<circle cx="150" cy="133" r="8" fill="#e2f6ff"/>
+</svg>

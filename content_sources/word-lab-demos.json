@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "groups": [
+    {
+      "base": "walk",
+      "question": "散步这项活动和散步的人，英文结尾有什么不同？",
+      "steps": [
+        {"word": "walking", "kind": "regular", "parts": ["walk", ["", "ing"]], "note": "在 walk 后加 -ing，表示步行这项活动。词尾已有 l 和 k 两个辅音字母，k 只写一次。"},
+        {"word": "walker", "kind": "regular", "parts": ["walk", ["", "er"]], "note": "回到 walk，这次加 -er，就能说正在散步或徒步的人。"}
+      ]
+    },
+    {
+      "base": "care",
+      "question": "从「小心的」到「小心地」，为什么中间会出现两个 l？",
+      "steps": [
+        {"word": "careful", "kind": "regular", "parts": ["care", ["", "ful"]], "note": "保留 care 末尾的 e，加上 -ful。这个后缀只有一个 l，可以用 careful 形容一位细心的同学。"},
+        {"word": "carefully", "kind": "regular", "parts": ["careful", ["", "ly"]], "note": "用副词说明他怎样做事。careful 末尾有一个 l，-ly 又带来一个 l，两个都要写。"}
+      ]
+    },
+    {
+      "base": "teach",
+      "question": "老师的英文里，哪几个字母表示「做这件事的人」？",
+      "steps": [
+        {"word": "teacher", "kind": "regular", "parts": ["teach", ["", "er"]], "note": "保留 teach 的全部字母，再写 -er。动词说的是教，名词指教课的人。对照 inventor，表示人的词尾也可能是 -or。"}
+      ]
+    },
+    {
+      "base": "invent",
+      "question": "发明家带来了一件发明。表示人和物的两个词，哪里不同？",
+      "steps": [
+        {"word": "inventor", "kind": "regular", "parts": ["invent", ["", "or"]], "note": "在 invent 后接 -or，表示想出了新东西的人。这个词要记住用 o。"},
+        {"word": "invention", "kind": "regular", "parts": ["invent", ["", "ion"]], "note": "再从 invent 出发，接 -ion。你能指着桌上那件新工具说出这个词吗？"}
+      ]
+    },
+    {
+      "base": "play",
+      "question": "把比赛录像再放一遍，和参加比赛的选手，分别要在 play 的哪一端加字母？",
+      "steps": [
+        {"word": "replay", "kind": "regular", "parts": [["", "re"], "play"], "note": "把 play 整体向右移，左边放进 re-，表示再放一次。"},
+        {"word": "player", "kind": "regular", "parts": ["play", ["", "er"]], "note": "回到 play，在右边加 -er 表示选手。y 的前面是元音字母 a，这里的 y 保留。"}
+      ]
+    },
+    {
+      "base": "polite",
+      "question": "加哪两个字母，可以把「有礼貌」变成它的反义词？",
+      "steps": [
+        {"word": "impolite", "kind": "regular", "parts": [["", "im"], "polite"], "note": "给 polite 左边留两个空位，填入 im-。试着读一读，发 m 和 p 时双唇都要合拢。"},
+        {"word": "impolitely", "kind": "regular", "parts": ["impolite", ["", "ly"]], "note": "想说明说话的方式时，在 impolite 后加 -ly。这一步保留 e。"}
+      ]
+    },
+    {
+      "base": "agree",
+      "question": "两个人意见不同，怎样把「不同意」变成表示「分歧」的名词？",
+      "steps": [
+        {"word": "disagree", "kind": "regular", "parts": [["", "dis"], "agree"], "note": "把 agree 向右移三个位置，在前面填入 dis-，意思就反过来了。"},
+        {"word": "disagreement", "kind": "regular", "parts": ["disagree", ["", "ment"]], "note": "disagree 后加 -ment，两个 e 都保留。这个名词可以用来说大家在哪件事情上有分歧。"}
+      ]
+    },
+    {
+      "base": "manage",
+      "question": "怎样从「管理」变到「容易处理的」？留意最后的 e。",
+      "steps": [
+        {"word": "manageable", "kind": "regular", "parts": ["manage", ["", "able"]], "note": "接上 -able，这里保留 e，帮助 g 保持在 manage 里的读音。"},
+        {"word": "unmanageable", "kind": "regular", "parts": [["", "un"], "manageable"], "note": "在 manageable 前面放 un-，表示难以处理。右边的 -able 原样保留。"}
+      ]
+    },
+    {
+      "base": "beauty",
+      "question": "用一个词夸画很美，再用一个词夸画得很美。y 和 l 各有什么变化？",
+      "steps": [
+        {"word": "beautiful", "kind": "spelling", "parts": ["beaut", ["y", "i"], ["", "ful"]], "note": "先把 beauty 末尾的 y 换成 i，再加 -ful。形容画很美时，末尾只写一个 l。"},
+        {"word": "beautifully", "kind": "regular", "parts": ["beautiful", ["", "ly"]], "note": "说画得很美时，在 beautiful 后加 -ly。把词尾连起来读，两个 l 分别来自 -ful 和 -ly。"}
+      ]
+    },
+    {
+      "base": "happy",
+      "question": "「快乐」可以形容心情，也可以是一个名词。换成名词时，y 去哪儿了？",
+      "steps": [
+        {"word": "happiness", "kind": "spelling", "parts": ["happ", ["y", "i"], ["", "ness"]], "note": "y 前面是辅音字母 p。这里先把 y 换成 i，再加 -ness。保留词中原有的两个 p。"},
+        {"word": "happily", "kind": "spelling", "parts": ["happ", ["y", "i"], ["", "ly"]], "note": "再看 happy。这次 y 也换成 i，接的是 -ly，用来说明做事时多么开心。"}
+      ]
+    },
+    {
+      "base": "run",
+      "question": "跑步的人和跑步这项运动，为什么中间都要写两个 n？",
+      "steps": [
+        {"word": "runner", "kind": "spelling", "parts": ["run", ["", "n"], ["", "er"]], "note": "run 只有一个音节，短元音只用一个字母 u 表示，后面只有一个 n。再写一次 n，加 -er 表示跑步的人。"},
+        {"word": "running", "kind": "spelling", "parts": ["run", ["", "n"], ["", "ing"]], "note": "从 run 再试一次。加 -ing 之前也要双写 n。对照 walking，那里 k 前面还有 l。"}
+      ]
+    },
+    {
+      "base": "write",
+      "question": "想表示写作的人，或书写这件事，末尾不发音的 e 还留着吗？",
+      "steps": [
+        {"word": "writer", "kind": "spelling", "parts": ["writ", ["e", ""], ["", "er"]], "note": "先去掉 write 末尾不发音的 e，再加 -er。现在你看到的 e 属于后缀。"},
+        {"word": "writing", "kind": "spelling", "parts": ["writ", ["e", ""], ["", "ing"]], "note": "从 write 出发，去掉 e 再接 -ing。中间的 t 只写一次。"}
+      ]
+    },
+    {
+      "base": "move",
+      "question": "可以移动的和不能移动的，两步分别要改动哪一端？",
+      "steps": [
+        {"word": "movable", "kind": "spelling", "parts": ["mov", ["e", ""], ["", "able"]], "note": "这里采用 movable 的写法。先去掉 e，再接表示「能够」的 -able。也能见到保留 e 的拼法 moveable。"},
+        {"word": "immovable", "kind": "regular", "parts": [["", "im"], "movable"], "note": "在 movable 前面加 im-。前缀末尾和原词开头各有一个 m，合起来就有两个。"}
+      ]
+    },
+    {
+      "base": "try",
+      "question": "昨天试过和正在尝试，这两次的 y 都要换掉吗？",
+      "steps": [
+        {"word": "tried", "kind": "spelling", "parts": ["tr", ["y", "i"], ["", "ed"]], "note": "过去式里，把辅音字母 r 后面的 y 变成 i，再加 -ed。"},
+        {"word": "trying", "kind": "regular", "parts": ["try", ["", "ing"]], "note": "再从 try 出发，接 -ing 时保留 y。比较 tried 和 trying，注意两种词尾的区别。"}
+      ]
+    },
+    {
+      "base": "plan",
+      "question": "我们正在计划旅行。写出「正在计划」时，最后哪个字母要重复？",
+      "steps": [
+        {"word": "planning", "kind": "spelling", "parts": ["plan", ["", "n"], ["", "ing"]], "note": "plan 只有一个音节，短元音用一个 a 表示，后面只有 n。先把 n 双写，再加 -ing。"},
+        {"word": "planned", "kind": "spelling", "parts": ["plan", ["", "n"], ["", "ed"]], "note": "回到 plan。把 n 双写，再加 -ed。这里用来形容已经计划好的活动。"}
+      ]
+    },
+    {
+      "base": "hope",
+      "question": "表示「正在盼望」与「抱有希望的」时，哪个词保留了 e？",
+      "steps": [
+        {"word": "hoping", "kind": "spelling", "parts": ["hop", ["e", ""], ["", "ing"]], "note": "hope 作动词时可以表示盼望，接 -ing 时去掉 e，p 只写一个。"},
+        {"word": "hopeful", "kind": "regular", "parts": ["hope", ["", "ful"]], "note": "用 hope 表示希望，加 -ful 形容一个人抱有希望。这次 e 留了下来。"}
+      ]
+    },
+    {
+      "base": "believe",
+      "question": "从「相信」到「令人难以置信的」，先动词尾还是先动词头？",
+      "steps": [
+        {"word": "believable", "kind": "spelling", "parts": ["believ", ["e", ""], ["", "able"]], "note": "先改右边。这里去掉 believe 末尾的 e，接 -able，表示让人觉得可信。"},
+        {"word": "unbelievable", "kind": "regular", "parts": [["", "un"], "believable"], "note": "再挪出左边的空位，填上 un-，完整保留 believable。试着说说什么事让你难以置信。"}
+      ]
+    },
+    {
+      "base": "sun",
+      "question": "从太阳到晴朗，再比较两天的日照。哪一步双写，哪一步换字母？",
+      "steps": [
+        {"word": "sunny", "kind": "spelling", "parts": ["sun", ["", "n"], ["", "y"]], "note": "sun 的末尾再添一个 n，然后接 -y。这个形容词可以说天气晴朗。"},
+        {"word": "sunnier", "kind": "spelling", "parts": ["sunn", ["y", "i"], ["", "er"]], "note": "比较两天的日照时，双写的 n 保留。把 y 变成 i，再加表示比较的 -er。"}
+      ]
+    },
+    {
+      "base": "communicate",
+      "question": "把「交流」这个动作换成名词，前面哪些字母完全没动？",
+      "steps": [
+        {"word": "communication", "kind": "spelling", "parts": ["communicat", ["e", ""], ["", "ion"]], "note": "先对齐 communicat 这段拼写。末尾的 e 去掉，再接 -ion。听一听，结尾的 tion 合起来读。"},
+        {"word": "miscommunication", "kind": "regular", "parts": [["", "mis"], "communication"], "note": "把 communication 整体向右移三格，前面加 mis-。比如两个人把约定的日期听岔了，沟通就出了差错。"}
+      ]
+    },
+    {
+      "base": "imagine",
+      "question": "想象力和富有想象力的，怎样把一个动词变成这两个词？",
+      "steps": [
+        {"word": "imagination", "kind": "spelling", "parts": ["imagin", ["e", ""], ["", "ation"]], "note": "在拼写上，去掉末尾的 e，再加 -ation，就得到表示想象力的名词。"},
+        {"word": "imaginative", "kind": "spelling", "parts": ["imagin", ["e", ""], ["", "ative"]], "note": "回到 imagine。去掉 e，这次接 -ative，能用来形容想法很有创意。"}
+      ]
+    },
+    {
+      "base": "know",
+      "question": "昨天就知道和一直都知道，分别用 know 的哪种形式？把两种拼法都和原形比较。",
+      "steps": [
+        {"word": "knew", "kind": "special", "parts": ["kn", ["o", "e"], "w"], "note": "过去式 knew 要单独记。和原形相比，中间的 o 换成了 e。knew 和 new 同音。"},
+        {"word": "known", "kind": "special", "parts": ["know", ["", "n"]], "note": "再从原形 know 看过去分词 known，末尾多一个 n。一直知道可以说 have always known。家谱例句里的 known 用作形容词，表示已知的。"}
+      ]
+    },
+    {
+      "base": "lead",
+      "question": "带路这件事发生在昨天。哪个字母会消失，元音听起来又有什么不同？",
+      "steps": [
+        {"word": "led", "kind": "special", "parts": ["le", ["a", ""], "d"], "note": "带领的过去式要记成 led。对齐两端的 l 和 d，原来中间的 ea 只留下 e。读出来和 red 押韵。"}
+      ]
+    },
+    {
+      "base": "decide",
+      "question": "英文里「作决定」用 make a 加一个名词。你能从 decide 找到这个名词吗？",
+      "steps": [
+        {"word": "decision", "kind": "special", "parts": ["deci", ["de", "sion"]], "note": "比较拼写，保留 deci，把结尾 de 换成 sion。把 decide 和 decision 成对记，注意读音也发生了变化。"}
+      ]
+    },
+    {
+      "base": "succeed",
+      "question": "从做到一件事，到一次成功，再到一场成功的演出，哪一步要换字母？",
+      "steps": [
+        {"word": "success", "kind": "special", "parts": ["succe", ["ed", "ss"]], "note": "对照动词和名词，保留 succe，最后两个字母 ed 换成 ss。这里的 ed 本来就是动词原形的一部分。"},
+        {"word": "successful", "kind": "regular", "parts": ["success", ["", "ful"]], "note": "在名词 success 后加 -ful，得到可以形容演出的词。两个 s 都保留，末尾的 l 只有一个。"}
+      ]
+    },
+    {
+      "base": "strong",
+      "question": "从强壮到力量，再到加强，哪一步连词中间的元音也变了？",
+      "steps": [
+        {"word": "strength", "kind": "special", "parts": ["str", ["o", "e"], "ng", ["", "th"]], "note": "这个名词要单独记。先找出保留下来的 str 和 ng，中间的 o 变成 e，末尾还多了 th。"},
+        {"word": "strengthen", "kind": "regular", "parts": ["strength", ["", "en"]], "note": "在 strength 后加 -en，得到表示「加强」的动词。读到末尾时也别漏掉 th 的拼写。"}
+      ]
+    },
+    {
+      "base": "speak",
+      "question": "从「说话」到「口头的」，中间的两个元音字母会变成什么？",
+      "steps": [
+        {"word": "spoken", "kind": "special", "parts": ["sp", ["ea", "o"], "k", ["", "en"]], "note": "过去分词 spoken 要单独记。ea 换成 o，k 往前移一格，末尾多出 en。这里用它来形容口头表达。"},
+        {"word": "unspoken", "kind": "regular", "parts": [["", "un"], "spoken"], "note": "在 spoken 前加 un-，表示没有说出口的。想想两个人怎样不说话就能达成默契。"}
+      ]
+    },
+    {
+      "base": "think",
+      "question": "把「思考」换成「一个想法」时，能直接在原词后面加字母吗？",
+      "steps": [
+        {"word": "thought", "kind": "special", "parts": ["th", ["ink", "ought"]], "note": "比较两个词，开头的 th 一样，后面要记成 ought。thought 在这里是名词，也可以作 think 的过去式。"},
+        {"word": "thoughtful", "kind": "regular", "parts": ["thought", ["", "ful"]], "note": "在 thought 后加 -ful。能想到别人的需要，我们可以夸这个人很体贴。"}
+      ]
+    },
+    {
+      "base": "patient",
+      "question": "有耐心的和耐心，一个形容人，一个说品质。词尾哪里不一样？",
+      "steps": [
+        {"word": "patience", "kind": "special", "parts": ["patien", ["t", "ce"]], "note": "对照拼写，名词把末尾的 t 换成 ce。试着把 be patient 和 have patience 一起记。"},
+        {"word": "impatience", "kind": "regular", "parts": [["", "im"], "patience"], "note": "在 patience 前面放 im-，就能说不耐烦的心情。后半部分仍写 ce。"}
+      ]
+    },
+    {
+      "base": "build",
+      "question": "一座桥去年重建了。怎样在同一个词里说出「再一次」和「已发生」？",
+      "steps": [
+        {"word": "rebuild", "kind": "regular", "parts": [["", "re"], "build"], "note": "先将 build 向右移两格，在左边加 re-，说明重新建造。"},
+        {"word": "rebuilt", "kind": "special", "parts": ["rebuil", ["d", "t"]], "note": "过去式要跟 build 的过去式 built 一起记。re- 留着，末尾 d 换成 t。"}
+      ]
+    },
+    {
+      "base": "grow",
+      "question": "一株植物又长出了叶子。如果说的是过去的事，该换哪个字母？",
+      "steps": [
+        {"word": "regrow", "kind": "regular", "parts": [["", "re"], "grow"], "note": "把 grow 整体往右移，开头加 re-。这里说原来失去的部分又长出来。"},
+        {"word": "regrew", "kind": "special", "parts": ["regr", ["o", "e"], "w"], "note": "和 grow 的过去式 grew 一样，过去式 regrew 里的 o 变成 e。留意开头表示「再一次」的 re-。"}
+      ]
+    }
+  ]
+}

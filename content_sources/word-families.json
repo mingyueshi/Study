@@ -29,6 +29,62 @@
       {"en": "rack", "ipa": "/ræk/", "zh": "架子"},
       {"en": "snack", "ipa": "/snæk/", "zh": "零食"}
     ]},
+    {"ending": "ad", "ipa": "/æd/", "words": [
+      {"en": "dad", "ipa": "/dæd/", "zh": "爸爸"},
+      {"en": "sad", "ipa": "/sæd/", "zh": "难过的"},
+      {"en": "bad", "ipa": "/bæd/", "zh": "坏的"},
+      {"en": "mad", "ipa": "/mæd/", "zh": "生气的"},
+      {"en": "glad", "ipa": "/ɡlæd/", "zh": "高兴的"}
+    ]},
+    {"ending": "am", "ipa": "/æm/", "words": [
+      {"en": "jam", "ipa": "/dʒæm/", "zh": "果酱"},
+      {"en": "ham", "ipa": "/hæm/", "zh": "火腿"},
+      {"en": "dam", "ipa": "/dæm/", "zh": "水坝"},
+      {"en": "ram", "ipa": "/ræm/", "zh": "公羊"},
+      {"en": "slam", "ipa": "/slæm/", "zh": "砰地关上"}
+    ]},
+    {"ending": "and", "ipa": "/ænd/", "words": [
+      {"en": "hand", "ipa": "/hænd/", "zh": "手"},
+      {"en": "sand", "ipa": "/sænd/", "zh": "沙子"},
+      {"en": "land", "ipa": "/lænd/", "zh": "陆地"},
+      {"en": "band", "ipa": "/bænd/", "zh": "乐队"},
+      {"en": "stand", "ipa": "/stænd/", "zh": "站立"}
+    ]},
+    {"ending": "ash", "ipa": "/æʃ/", "words": [
+      {"en": "cash", "ipa": "/kæʃ/", "zh": "现金"},
+      {"en": "dash", "ipa": "/dæʃ/", "zh": "猛冲"},
+      {"en": "flash", "ipa": "/flæʃ/", "zh": "闪光"},
+      {"en": "splash", "ipa": "/splæʃ/", "zh": "溅起水花"},
+      {"en": "crash", "ipa": "/kræʃ/", "zh": "撞击"}
+    ]},
+    {"ending": "ag", "ipa": "/æɡ/", "words": [
+      {"en": "bag", "ipa": "/bæɡ/", "zh": "包"},
+      {"en": "tag", "ipa": "/tæɡ/", "zh": "标签"},
+      {"en": "rag", "ipa": "/ræɡ/", "zh": "抹布"},
+      {"en": "wag", "ipa": "/wæɡ/", "zh": "摇摆"},
+      {"en": "flag", "ipa": "/flæɡ/", "zh": "旗子"}
+    ]},
+    {"ending": "ank", "ipa": "/æŋk/", "words": [
+      {"en": "bank", "ipa": "/bæŋk/", "zh": "银行"},
+      {"en": "tank", "ipa": "/tæŋk/", "zh": "水箱"},
+      {"en": "sank", "ipa": "/sæŋk/", "zh": "沉了下去"},
+      {"en": "thank", "ipa": "/θæŋk/", "zh": "感谢"},
+      {"en": "blank", "ipa": "/blæŋk/", "zh": "空白的"}
+    ]},
+    {"ending": "ang", "ipa": "/æŋ/", "words": [
+      {"en": "bang", "ipa": "/bæŋ/", "zh": "砰的一声"},
+      {"en": "rang", "ipa": "/ræŋ/", "zh": "响了"},
+      {"en": "sang", "ipa": "/sæŋ/", "zh": "唱了"},
+      {"en": "hang", "ipa": "/hæŋ/", "zh": "悬挂"},
+      {"en": "gang", "ipa": "/ɡæŋ/", "zh": "一伙人"}
+    ]},
+    {"ending": "ast", "ipa": "/ɑːst/", "words": [
+      {"en": "fast", "ipa": "/fɑːst/", "zh": "快的"},
+      {"en": "last", "ipa": "/lɑːst/", "zh": "最后的"},
+      {"en": "past", "ipa": "/pɑːst/", "zh": "过去"},
+      {"en": "cast", "ipa": "/kɑːst/", "zh": "投掷"},
+      {"en": "blast", "ipa": "/blɑːst/", "zh": "一阵强风"}
+    ]},
     {"ending": "en", "ipa": "/en/", "words": [
       {"en": "pen", "ipa": "/pen/", "zh": "笔"},
       {"en": "ten", "ipa": "/ten/", "zh": "十"},
@@ -42,6 +98,48 @@
       {"en": "wet", "ipa": "/wet/", "zh": "湿的"},
       {"en": "get", "ipa": "/ɡet/", "zh": "得到"},
       {"en": "jet", "ipa": "/dʒet/", "zh": "喷气式飞机"}
+    ]},
+    {"ending": "ell", "ipa": "/el/", "words": [
+      {"en": "bell", "ipa": "/bel/", "zh": "铃铛"},
+      {"en": "shell", "ipa": "/ʃel/", "zh": "贝壳"},
+      {"en": "well", "ipa": "/wel/", "zh": "水井"},
+      {"en": "tell", "ipa": "/tel/", "zh": "告诉"},
+      {"en": "smell", "ipa": "/smel/", "zh": "闻到"}
+    ]},
+    {"ending": "est", "ipa": "/est/", "words": [
+      {"en": "nest", "ipa": "/nest/", "zh": "鸟巢"},
+      {"en": "rest", "ipa": "/rest/", "zh": "休息"},
+      {"en": "best", "ipa": "/best/", "zh": "最好的"},
+      {"en": "test", "ipa": "/test/", "zh": "测验"},
+      {"en": "west", "ipa": "/west/", "zh": "西方"}
+    ]},
+    {"ending": "ed", "ipa": "/ed/", "words": [
+      {"en": "bed", "ipa": "/bed/", "zh": "床"},
+      {"en": "red", "ipa": "/red/", "zh": "红色的"},
+      {"en": "led", "ipa": "/led/", "zh": "带领了"},
+      {"en": "fed", "ipa": "/fed/", "zh": "喂了"},
+      {"en": "shed", "ipa": "/ʃed/", "zh": "小棚屋"}
+    ]},
+    {"ending": "end", "ipa": "/end/", "words": [
+      {"en": "bend", "ipa": "/bend/", "zh": "弯曲"},
+      {"en": "lend", "ipa": "/lend/", "zh": "借出"},
+      {"en": "send", "ipa": "/send/", "zh": "发送"},
+      {"en": "blend", "ipa": "/blend/", "zh": "混合"},
+      {"en": "spend", "ipa": "/spend/", "zh": "花费"}
+    ]},
+    {"ending": "ent", "ipa": "/ent/", "words": [
+      {"en": "tent", "ipa": "/tent/", "zh": "帐篷"},
+      {"en": "sent", "ipa": "/sent/", "zh": "寄出了"},
+      {"en": "went", "ipa": "/went/", "zh": "去了"},
+      {"en": "bent", "ipa": "/bent/", "zh": "弯曲的"},
+      {"en": "rent", "ipa": "/rent/", "zh": "租金"}
+    ]},
+    {"ending": "ess", "ipa": "/es/", "words": [
+      {"en": "dress", "ipa": "/dres/", "zh": "连衣裙"},
+      {"en": "chess", "ipa": "/tʃes/", "zh": "国际象棋"},
+      {"en": "press", "ipa": "/pres/", "zh": "按压"},
+      {"en": "guess", "ipa": "/ɡes/", "zh": "猜测"},
+      {"en": "mess", "ipa": "/mes/", "zh": "一团糟"}
     ]},
     {"ending": "ig", "ipa": "/ɪɡ/", "words": [
       {"en": "pig", "ipa": "/pɪɡ/", "zh": "猪"},
@@ -64,6 +162,55 @@
       {"en": "kit", "ipa": "/kɪt/", "zh": "一套用具"},
       {"en": "bit", "ipa": "/bɪt/", "zh": "一小块"}
     ]},
+    {"ending": "ill", "ipa": "/ɪl/", "words": [
+      {"en": "hill", "ipa": "/hɪl/", "zh": "小山"},
+      {"en": "fill", "ipa": "/fɪl/", "zh": "装满"},
+      {"en": "pill", "ipa": "/pɪl/", "zh": "药片"},
+      {"en": "will", "ipa": "/wɪl/", "zh": "将要"},
+      {"en": "still", "ipa": "/stɪl/", "zh": "静止的"}
+    ]},
+    {"ending": "ick", "ipa": "/ɪk/", "words": [
+      {"en": "kick", "ipa": "/kɪk/", "zh": "踢"},
+      {"en": "pick", "ipa": "/pɪk/", "zh": "摘"},
+      {"en": "sick", "ipa": "/sɪk/", "zh": "生病的"},
+      {"en": "stick", "ipa": "/stɪk/", "zh": "木棍"},
+      {"en": "thick", "ipa": "/θɪk/", "zh": "厚的"}
+    ]},
+    {"ending": "ink", "ipa": "/ɪŋk/", "words": [
+      {"en": "pink", "ipa": "/pɪŋk/", "zh": "粉红色"},
+      {"en": "sink", "ipa": "/sɪŋk/", "zh": "洗手池"},
+      {"en": "link", "ipa": "/lɪŋk/", "zh": "连接"},
+      {"en": "think", "ipa": "/θɪŋk/", "zh": "思考"},
+      {"en": "drink", "ipa": "/drɪŋk/", "zh": "喝"}
+    ]},
+    {"ending": "ing", "ipa": "/ɪŋ/", "words": [
+      {"en": "ring", "ipa": "/rɪŋ/", "zh": "响铃"},
+      {"en": "sing", "ipa": "/sɪŋ/", "zh": "唱歌"},
+      {"en": "king", "ipa": "/kɪŋ/", "zh": "国王"},
+      {"en": "swing", "ipa": "/swɪŋ/", "zh": "秋千"},
+      {"en": "spring", "ipa": "/sprɪŋ/", "zh": "春天"}
+    ]},
+    {"ending": "ish", "ipa": "/ɪʃ/", "words": [
+      {"en": "fish", "ipa": "/fɪʃ/", "zh": "鱼"},
+      {"en": "dish", "ipa": "/dɪʃ/", "zh": "盘子"},
+      {"en": "wish", "ipa": "/wɪʃ/", "zh": "愿望"},
+      {"en": "swish", "ipa": "/swɪʃ/", "zh": "嗖的一声"},
+      {"en": "squish", "ipa": "/skwɪʃ/", "zh": "挤扁"}
+    ]},
+    {"ending": "ip", "ipa": "/ɪp/", "words": [
+      {"en": "lip", "ipa": "/lɪp/", "zh": "嘴唇"},
+      {"en": "sip", "ipa": "/sɪp/", "zh": "小口喝"},
+      {"en": "zip", "ipa": "/zɪp/", "zh": "拉链"},
+      {"en": "tip", "ipa": "/tɪp/", "zh": "尖端"},
+      {"en": "ship", "ipa": "/ʃɪp/", "zh": "轮船"}
+    ]},
+    {"ending": "id", "ipa": "/ɪd/", "words": [
+      {"en": "kid", "ipa": "/kɪd/", "zh": "小孩"},
+      {"en": "lid", "ipa": "/lɪd/", "zh": "盖子"},
+      {"en": "hid", "ipa": "/hɪd/", "zh": "藏了起来"},
+      {"en": "did", "ipa": "/dɪd/", "zh": "做了"},
+      {"en": "slid", "ipa": "/slɪd/", "zh": "滑动了"}
+    ]},
     {"ending": "og", "ipa": "/ɒɡ/", "words": [
       {"en": "dog", "ipa": "/dɒɡ/", "zh": "狗"},
       {"en": "fog", "ipa": "/fɒɡ/", "zh": "雾"},
@@ -77,6 +224,34 @@
       {"en": "mop", "ipa": "/mɒp/", "zh": "拖把"},
       {"en": "pop", "ipa": "/pɒp/", "zh": "啪的一声"},
       {"en": "stop", "ipa": "/stɒp/", "zh": "停下"}
+    ]},
+    {"ending": "ot", "ipa": "/ɒt/", "words": [
+      {"en": "hot", "ipa": "/hɒt/", "zh": "热的"},
+      {"en": "dot", "ipa": "/dɒt/", "zh": "小圆点"},
+      {"en": "pot", "ipa": "/pɒt/", "zh": "锅"},
+      {"en": "lot", "ipa": "/lɒt/", "zh": "一批"},
+      {"en": "spot", "ipa": "/spɒt/", "zh": "斑点"}
+    ]},
+    {"ending": "ock", "ipa": "/ɒk/", "words": [
+      {"en": "rock", "ipa": "/rɒk/", "zh": "岩石"},
+      {"en": "sock", "ipa": "/sɒk/", "zh": "短袜"},
+      {"en": "lock", "ipa": "/lɒk/", "zh": "锁"},
+      {"en": "clock", "ipa": "/klɒk/", "zh": "钟"},
+      {"en": "block", "ipa": "/blɒk/", "zh": "积木块"}
+    ]},
+    {"ending": "ong", "ipa": "/ɒŋ/", "words": [
+      {"en": "song", "ipa": "/sɒŋ/", "zh": "歌曲"},
+      {"en": "long", "ipa": "/lɒŋ/", "zh": "长的"},
+      {"en": "strong", "ipa": "/strɒŋ/", "zh": "强壮的"},
+      {"en": "wrong", "ipa": "/rɒŋ/", "zh": "错误的"},
+      {"en": "gong", "ipa": "/ɡɒŋ/", "zh": "锣"}
+    ]},
+    {"ending": "oss", "ipa": "/ɒs/", "words": [
+      {"en": "loss", "ipa": "/lɒs/", "zh": "损失"},
+      {"en": "boss", "ipa": "/bɒs/", "zh": "老板"},
+      {"en": "cross", "ipa": "/krɒs/", "zh": "穿过"},
+      {"en": "floss", "ipa": "/flɒs/", "zh": "牙线"},
+      {"en": "toss", "ipa": "/tɒs/", "zh": "轻轻抛出"}
     ]},
     {"ending": "ug", "ipa": "/ʌɡ/", "words": [
       {"en": "bug", "ipa": "/bʌɡ/", "zh": "小虫"},
@@ -92,6 +267,41 @@
       {"en": "bun", "ipa": "/bʌn/", "zh": "小圆面包"},
       {"en": "spun", "ipa": "/spʌn/", "zh": "转了起来"}
     ]},
+    {"ending": "uck", "ipa": "/ʌk/", "words": [
+      {"en": "duck", "ipa": "/dʌk/", "zh": "鸭子"},
+      {"en": "luck", "ipa": "/lʌk/", "zh": "运气"},
+      {"en": "tuck", "ipa": "/tʌk/", "zh": "塞好"},
+      {"en": "truck", "ipa": "/trʌk/", "zh": "卡车"},
+      {"en": "stuck", "ipa": "/stʌk/", "zh": "卡住的"}
+    ]},
+    {"ending": "ump", "ipa": "/ʌmp/", "words": [
+      {"en": "jump", "ipa": "/dʒʌmp/", "zh": "跳"},
+      {"en": "bump", "ipa": "/bʌmp/", "zh": "撞上"},
+      {"en": "pump", "ipa": "/pʌmp/", "zh": "打气筒"},
+      {"en": "lump", "ipa": "/lʌmp/", "zh": "一小块"},
+      {"en": "dump", "ipa": "/dʌmp/", "zh": "倾倒"}
+    ]},
+    {"ending": "ut", "ipa": "/ʌt/", "words": [
+      {"en": "cut", "ipa": "/kʌt/", "zh": "切"},
+      {"en": "nut", "ipa": "/nʌt/", "zh": "坚果"},
+      {"en": "hut", "ipa": "/hʌt/", "zh": "小屋"},
+      {"en": "shut", "ipa": "/ʃʌt/", "zh": "关上"},
+      {"en": "but", "ipa": "/bʌt/", "zh": "但是"}
+    ]},
+    {"ending": "ush", "ipa": "/ʌʃ/", "words": [
+      {"en": "rush", "ipa": "/rʌʃ/", "zh": "赶紧去"},
+      {"en": "brush", "ipa": "/brʌʃ/", "zh": "刷子"},
+      {"en": "crush", "ipa": "/krʌʃ/", "zh": "压碎"},
+      {"en": "blush", "ipa": "/blʌʃ/", "zh": "脸红"},
+      {"en": "hush", "ipa": "/hʌʃ/", "zh": "安静下来"}
+    ]},
+    {"ending": "ust", "ipa": "/ʌst/", "words": [
+      {"en": "dust", "ipa": "/dʌst/", "zh": "灰尘"},
+      {"en": "must", "ipa": "/mʌst/", "zh": "必须"},
+      {"en": "trust", "ipa": "/trʌst/", "zh": "信任"},
+      {"en": "crust", "ipa": "/krʌst/", "zh": "面包皮"},
+      {"en": "rust", "ipa": "/rʌst/", "zh": "铁锈"}
+    ]},
     {"ending": "ake", "ipa": "/eɪk/", "words": [
       {"en": "cake", "ipa": "/keɪk/", "zh": "蛋糕"},
       {"en": "bake", "ipa": "/beɪk/", "zh": "烘烤"},
@@ -105,6 +315,244 @@
       {"en": "same", "ipa": "/seɪm/", "zh": "相同的"},
       {"en": "tame", "ipa": "/teɪm/", "zh": "驯服"},
       {"en": "flame", "ipa": "/fleɪm/", "zh": "火焰"}
+    ]},
+    {"ending": "ain", "ipa": "/eɪn/", "words": [
+      {"en": "rain", "ipa": "/reɪn/", "zh": "雨"},
+      {"en": "train", "ipa": "/treɪn/", "zh": "火车"},
+      {"en": "grain", "ipa": "/ɡreɪn/", "zh": "谷粒"},
+      {"en": "main", "ipa": "/meɪn/", "zh": "主要的"},
+      {"en": "plain", "ipa": "/pleɪn/", "zh": "平原"}
+    ]},
+    {"ending": "ay", "ipa": "/eɪ/", "words": [
+      {"en": "day", "ipa": "/deɪ/", "zh": "一天"},
+      {"en": "hay", "ipa": "/heɪ/", "zh": "干草"},
+      {"en": "may", "ipa": "/meɪ/", "zh": "可以"},
+      {"en": "pay", "ipa": "/peɪ/", "zh": "付款"},
+      {"en": "way", "ipa": "/weɪ/", "zh": "路"}
+    ]},
+    {"ending": "ail", "ipa": "/eɪl/", "words": [
+      {"en": "tail", "ipa": "/teɪl/", "zh": "尾巴"},
+      {"en": "nail", "ipa": "/neɪl/", "zh": "指甲"},
+      {"en": "mail", "ipa": "/meɪl/", "zh": "邮件"},
+      {"en": "sail", "ipa": "/seɪl/", "zh": "帆"},
+      {"en": "trail", "ipa": "/treɪl/", "zh": "小径"}
+    ]},
+    {"ending": "ate", "ipa": "/eɪt/", "words": [
+      {"en": "gate", "ipa": "/ɡeɪt/", "zh": "大门"},
+      {"en": "late", "ipa": "/leɪt/", "zh": "迟到的"},
+      {"en": "date", "ipa": "/deɪt/", "zh": "日期"},
+      {"en": "plate", "ipa": "/pleɪt/", "zh": "盘子"},
+      {"en": "skate", "ipa": "/skeɪt/", "zh": "滑冰"}
+    ]},
+    {"ending": "ace", "ipa": "/eɪs/", "words": [
+      {"en": "face", "ipa": "/feɪs/", "zh": "脸"},
+      {"en": "race", "ipa": "/reɪs/", "zh": "赛跑"},
+      {"en": "place", "ipa": "/pleɪs/", "zh": "地方"},
+      {"en": "space", "ipa": "/speɪs/", "zh": "太空"},
+      {"en": "lace", "ipa": "/leɪs/", "zh": "鞋带"}
+    ]},
+    {"ending": "ee", "ipa": "/iː/", "words": [
+      {"en": "bee", "ipa": "/biː/", "zh": "蜜蜂"},
+      {"en": "tree", "ipa": "/triː/", "zh": "树"},
+      {"en": "three", "ipa": "/θriː/", "zh": "三"},
+      {"en": "free", "ipa": "/friː/", "zh": "自由的"},
+      {"en": "knee", "ipa": "/niː/", "zh": "膝盖"}
+    ]},
+    {"ending": "eep", "ipa": "/iːp/", "words": [
+      {"en": "keep", "ipa": "/kiːp/", "zh": "保持"},
+      {"en": "beep", "ipa": "/biːp/", "zh": "嘟嘟响"},
+      {"en": "sheep", "ipa": "/ʃiːp/", "zh": "绵羊"},
+      {"en": "sleep", "ipa": "/sliːp/", "zh": "睡觉"},
+      {"en": "sweep", "ipa": "/swiːp/", "zh": "打扫"}
+    ]},
+    {"ending": "eat", "ipa": "/iːt/", "words": [
+      {"en": "meat", "ipa": "/miːt/", "zh": "肉"},
+      {"en": "heat", "ipa": "/hiːt/", "zh": "热量"},
+      {"en": "seat", "ipa": "/siːt/", "zh": "座位"},
+      {"en": "beat", "ipa": "/biːt/", "zh": "敲打"},
+      {"en": "treat", "ipa": "/triːt/", "zh": "款待"}
+    ]},
+    {"ending": "eam", "ipa": "/iːm/", "words": [
+      {"en": "team", "ipa": "/tiːm/", "zh": "队伍"},
+      {"en": "dream", "ipa": "/driːm/", "zh": "梦"},
+      {"en": "cream", "ipa": "/kriːm/", "zh": "奶油"},
+      {"en": "steam", "ipa": "/stiːm/", "zh": "蒸汽"},
+      {"en": "stream", "ipa": "/striːm/", "zh": "小溪"}
+    ]},
+    {"ending": "each", "ipa": "/iːtʃ/", "words": [
+      {"en": "beach", "ipa": "/biːtʃ/", "zh": "海滩"},
+      {"en": "peach", "ipa": "/piːtʃ/", "zh": "桃子"},
+      {"en": "teach", "ipa": "/tiːtʃ/", "zh": "教"},
+      {"en": "reach", "ipa": "/riːtʃ/", "zh": "够到"},
+      {"en": "bleach", "ipa": "/bliːtʃ/", "zh": "漂白"}
+    ]},
+    {"ending": "een", "ipa": "/iːn/", "words": [
+      {"en": "green", "ipa": "/ɡriːn/", "zh": "绿色的"},
+      {"en": "seen", "ipa": "/siːn/", "zh": "看见过"},
+      {"en": "teen", "ipa": "/tiːn/", "zh": "青少年"},
+      {"en": "queen", "ipa": "/kwiːn/", "zh": "女王"},
+      {"en": "screen", "ipa": "/skriːn/", "zh": "屏幕"}
+    ]},
+    {"ending": "eet", "ipa": "/iːt/", "words": [
+      {"en": "feet", "ipa": "/fiːt/", "zh": "脚（复数）"},
+      {"en": "meet", "ipa": "/miːt/", "zh": "见面"},
+      {"en": "sweet", "ipa": "/swiːt/", "zh": "甜的"},
+      {"en": "street", "ipa": "/striːt/", "zh": "街道"},
+      {"en": "sheet", "ipa": "/ʃiːt/", "zh": "床单"}
+    ]},
+    {"ending": "ook", "ipa": "/ʊk/", "words": [
+      {"en": "book", "ipa": "/bʊk/", "zh": "书"},
+      {"en": "cook", "ipa": "/kʊk/", "zh": "做饭"},
+      {"en": "look", "ipa": "/lʊk/", "zh": "看"},
+      {"en": "hook", "ipa": "/hʊk/", "zh": "钩子"},
+      {"en": "took", "ipa": "/tʊk/", "zh": "拿了"}
+    ]},
+    {"ending": "ool", "ipa": "/uːl/", "words": [
+      {"en": "pool", "ipa": "/puːl/", "zh": "游泳池"},
+      {"en": "cool", "ipa": "/kuːl/", "zh": "凉爽的"},
+      {"en": "tool", "ipa": "/tuːl/", "zh": "工具"},
+      {"en": "school", "ipa": "/skuːl/", "zh": "学校"},
+      {"en": "stool", "ipa": "/stuːl/", "zh": "凳子"}
+    ]},
+    {"ending": "oon", "ipa": "/uːn/", "words": [
+      {"en": "moon", "ipa": "/muːn/", "zh": "月亮"},
+      {"en": "spoon", "ipa": "/spuːn/", "zh": "勺子"},
+      {"en": "soon", "ipa": "/suːn/", "zh": "很快"},
+      {"en": "noon", "ipa": "/nuːn/", "zh": "正午"},
+      {"en": "balloon", "ipa": "/bəˈluːn/", "zh": "气球"}
+    ]},
+    {"ending": "all", "ipa": "/ɔːl/", "words": [
+      {"en": "ball", "ipa": "/bɔːl/", "zh": "球"},
+      {"en": "tall", "ipa": "/tɔːl/", "zh": "高的"},
+      {"en": "wall", "ipa": "/wɔːl/", "zh": "墙"},
+      {"en": "fall", "ipa": "/fɔːl/", "zh": "落下"},
+      {"en": "small", "ipa": "/smɔːl/", "zh": "小的"}
+    ]},
+    {"ending": "aw", "ipa": "/ɔː/", "words": [
+      {"en": "paw", "ipa": "/pɔː/", "zh": "爪子"},
+      {"en": "saw", "ipa": "/sɔː/", "zh": "锯子"},
+      {"en": "draw", "ipa": "/drɔː/", "zh": "画"},
+      {"en": "straw", "ipa": "/strɔː/", "zh": "吸管"},
+      {"en": "claw", "ipa": "/klɔː/", "zh": "尖爪"}
+    ]},
+    {"ending": "ar", "ipa": "/ɑː/", "words": [
+      {"en": "car", "ipa": "/kɑː/", "zh": "汽车"},
+      {"en": "far", "ipa": "/fɑː/", "zh": "远的"},
+      {"en": "jar", "ipa": "/dʒɑː/", "zh": "广口瓶"},
+      {"en": "bar", "ipa": "/bɑː/", "zh": "长条"},
+      {"en": "star", "ipa": "/stɑː/", "zh": "星星"}
+    ]},
+    {"ending": "air", "ipa": "/eə/", "words": [
+      {"en": "hair", "ipa": "/heə/", "zh": "头发"},
+      {"en": "pair", "ipa": "/peə/", "zh": "一双"},
+      {"en": "fair", "ipa": "/feə/", "zh": "集市"},
+      {"en": "chair", "ipa": "/tʃeə/", "zh": "椅子"},
+      {"en": "stair", "ipa": "/steə/", "zh": "一级台阶"}
+    ]},
+    {"ending": "are", "ipa": "/eə/", "words": [
+      {"en": "care", "ipa": "/keə/", "zh": "关心"},
+      {"en": "share", "ipa": "/ʃeə/", "zh": "分享"},
+      {"en": "dare", "ipa": "/deə/", "zh": "敢于"},
+      {"en": "spare", "ipa": "/speə/", "zh": "备用的"},
+      {"en": "stare", "ipa": "/steə/", "zh": "盯着看"}
+    ]},
+    {"ending": "ear", "ipa": "/ɪə/", "words": [
+      {"en": "hear", "ipa": "/hɪə/", "zh": "听见"},
+      {"en": "near", "ipa": "/nɪə/", "zh": "在附近"},
+      {"en": "fear", "ipa": "/fɪə/", "zh": "害怕"},
+      {"en": "dear", "ipa": "/dɪə/", "zh": "亲爱的"},
+      {"en": "year", "ipa": "/jɪə/", "zh": "年"}
+    ]},
+    {"ending": "oat", "ipa": "/əʊt/", "words": [
+      {"en": "boat", "ipa": "/bəʊt/", "zh": "小船"},
+      {"en": "goat", "ipa": "/ɡəʊt/", "zh": "山羊"},
+      {"en": "coat", "ipa": "/kəʊt/", "zh": "外套"},
+      {"en": "float", "ipa": "/fləʊt/", "zh": "漂浮"},
+      {"en": "throat", "ipa": "/θrəʊt/", "zh": "喉咙"}
+    ]},
+    {"ending": "ow", "ipa": "/əʊ/", "words": [
+      {"en": "snow", "ipa": "/snəʊ/", "zh": "雪"},
+      {"en": "grow", "ipa": "/ɡrəʊ/", "zh": "生长"},
+      {"en": "show", "ipa": "/ʃəʊ/", "zh": "展示"},
+      {"en": "blow", "ipa": "/bləʊ/", "zh": "吹"},
+      {"en": "slow", "ipa": "/sləʊ/", "zh": "慢的"}
+    ]},
+    {"ending": "old", "ipa": "/əʊld/", "words": [
+      {"en": "cold", "ipa": "/kəʊld/", "zh": "冷的"},
+      {"en": "fold", "ipa": "/fəʊld/", "zh": "折叠"},
+      {"en": "hold", "ipa": "/həʊld/", "zh": "握住"},
+      {"en": "gold", "ipa": "/ɡəʊld/", "zh": "黄金"},
+      {"en": "sold", "ipa": "/səʊld/", "zh": "卖出了"}
+    ]},
+    {"ending": "ose", "ipa": "/əʊz/", "words": [
+      {"en": "nose", "ipa": "/nəʊz/", "zh": "鼻子"},
+      {"en": "rose", "ipa": "/rəʊz/", "zh": "玫瑰"},
+      {"en": "hose", "ipa": "/həʊz/", "zh": "软管"},
+      {"en": "those", "ipa": "/ðəʊz/", "zh": "那些"},
+      {"en": "chose", "ipa": "/tʃəʊz/", "zh": "选择了"}
+    ]},
+    {"ending": "ound", "ipa": "/aʊnd/", "words": [
+      {"en": "round", "ipa": "/raʊnd/", "zh": "圆的"},
+      {"en": "sound", "ipa": "/saʊnd/", "zh": "声音"},
+      {"en": "found", "ipa": "/faʊnd/", "zh": "找到了"},
+      {"en": "pound", "ipa": "/paʊnd/", "zh": "英镑"},
+      {"en": "ground", "ipa": "/ɡraʊnd/", "zh": "地面"}
+    ]},
+    {"ending": "own", "ipa": "/aʊn/", "words": [
+      {"en": "down", "ipa": "/daʊn/", "zh": "向下"},
+      {"en": "town", "ipa": "/taʊn/", "zh": "城镇"},
+      {"en": "brown", "ipa": "/braʊn/", "zh": "棕色的"},
+      {"en": "crown", "ipa": "/kraʊn/", "zh": "王冠"},
+      {"en": "clown", "ipa": "/klaʊn/", "zh": "小丑"}
+    ]},
+    {"ending": "out", "ipa": "/aʊt/", "words": [
+      {"en": "shout", "ipa": "/ʃaʊt/", "zh": "喊叫"},
+      {"en": "scout", "ipa": "/skaʊt/", "zh": "童子军"},
+      {"en": "trout", "ipa": "/traʊt/", "zh": "鳟鱼"},
+      {"en": "snout", "ipa": "/snaʊt/", "zh": "动物的口鼻部"},
+      {"en": "sprout", "ipa": "/spraʊt/", "zh": "发芽"}
+    ]},
+    {"ending": "oy", "ipa": "/ɔɪ/", "words": [
+      {"en": "toy", "ipa": "/tɔɪ/", "zh": "玩具"},
+      {"en": "boy", "ipa": "/bɔɪ/", "zh": "男孩"},
+      {"en": "joy", "ipa": "/dʒɔɪ/", "zh": "喜悦"},
+      {"en": "enjoy", "ipa": "/ɪnˈdʒɔɪ/", "zh": "享受"},
+      {"en": "annoy", "ipa": "/əˈnɔɪ/", "zh": "使烦恼"}
+    ]},
+    {"ending": "ice", "ipa": "/aɪs/", "words": [
+      {"en": "nice", "ipa": "/naɪs/", "zh": "友好的"},
+      {"en": "rice", "ipa": "/raɪs/", "zh": "米饭"},
+      {"en": "mice", "ipa": "/maɪs/", "zh": "老鼠（复数）"},
+      {"en": "price", "ipa": "/praɪs/", "zh": "价格"},
+      {"en": "twice", "ipa": "/twaɪs/", "zh": "两次"}
+    ]},
+    {"ending": "ide", "ipa": "/aɪd/", "words": [
+      {"en": "hide", "ipa": "/haɪd/", "zh": "躲藏"},
+      {"en": "ride", "ipa": "/raɪd/", "zh": "骑"},
+      {"en": "side", "ipa": "/saɪd/", "zh": "一侧"},
+      {"en": "wide", "ipa": "/waɪd/", "zh": "宽的"},
+      {"en": "slide", "ipa": "/slaɪd/", "zh": "滑梯"}
+    ]},
+    {"ending": "ine", "ipa": "/aɪn/", "words": [
+      {"en": "nine", "ipa": "/naɪn/", "zh": "九"},
+      {"en": "line", "ipa": "/laɪn/", "zh": "线"},
+      {"en": "fine", "ipa": "/faɪn/", "zh": "身体好的"},
+      {"en": "mine", "ipa": "/maɪn/", "zh": "我的（东西）"},
+      {"en": "shine", "ipa": "/ʃaɪn/", "zh": "发光"}
+    ]},
+    {"ending": "ite", "ipa": "/aɪt/", "words": [
+      {"en": "kite", "ipa": "/kaɪt/", "zh": "风筝"},
+      {"en": "bite", "ipa": "/baɪt/", "zh": "咬"},
+      {"en": "white", "ipa": "/waɪt/", "zh": "白色的"},
+      {"en": "write", "ipa": "/raɪt/", "zh": "写"},
+      {"en": "quite", "ipa": "/kwaɪt/", "zh": "相当"}
+    ]},
+    {"ending": "ind", "ipa": "/aɪnd/", "words": [
+      {"en": "mind", "ipa": "/maɪnd/", "zh": "头脑"},
+      {"en": "find", "ipa": "/faɪnd/", "zh": "找到"},
+      {"en": "kind", "ipa": "/kaɪnd/", "zh": "友善的"},
+      {"en": "blind", "ipa": "/blaɪnd/", "zh": "失明的"},
+      {"en": "grind", "ipa": "/ɡraɪnd/", "zh": "磨碎"}
     ]},
     {"ending": "ight", "ipa": "/aɪt/", "words": [
       {"en": "light", "ipa": "/laɪt/", "zh": "光"},

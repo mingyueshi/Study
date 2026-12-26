@@ -1,0 +1,29 @@
+<section class="review-hub" aria-label="我的复习" data-review-hub>
+  <div class="review-row">
+    <div>
+      <h3>今日复习 <span data-daily-progress></span></h3>
+      <p data-daily-note></p>
+    </div>
+    <button class="button" type="button" data-daily>开始复习</button>
+  </div>
+  <details data-analysis>
+    <summary>我的薄弱点 <span data-skill-count></span></summary>
+    <p>每个知识点看最近 10 次作答，次数不足就看已有记录。先看错题，再看看哪些题用过提示。</p>
+    <div class="review-groups" data-groups></div>
+    <p>独立答对后，间隔 1、3、7、14、30 天复习。答错或看提示后答对，明天再练。同一天重复答对不会加长间隔。</p>
+  </details>
+  <details data-transfer-log>
+    <summary>举一反三 <span data-transfer-count></span></summary>
+    <p>先改对原题，再用同一条规律练两个新词。每个新词看改对原题后的最近一次作答，使用提示会单独标记。</p>
+    <div class="review-groups" data-transfer-rows></div>
+    <div class="review-picker">
+      <label for="tree-transfer-rule">自选规律</label>
+      <select id="tree-transfer-rule" data-rule></select>
+      <button class="tree-tool" type="button" data-start-rule>练这两题</button>
+    </div>
+  </details>
+</section>
+<div class="review-sync" role="status">
+  <span data-save-state></span>
+  <button type="button" class="tree-tool" data-retry-save hidden>重试保存</button>
+</div>

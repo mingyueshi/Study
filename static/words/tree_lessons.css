@@ -1,0 +1,111 @@
+/* 家谱和辨析复用阅读区与词树的按钮、侧栏、搜索样式。 */
+.word-lesson {
+  --lesson-accent: #19634f;
+  --lesson-line: #80ac98;
+  padding: clamp(14px, 2.2vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: calc(17px * var(--reading-scale, 1));
+  line-height: 1.65;
+}
+.word-lesson [hidden] { display: none; }
+.word-lesson :is(p, h2, h3, ul) { margin: 0; }
+.word-lesson a:focus-visible, .word-lesson button:focus-visible { outline: 3px solid #286cba; outline-offset: 3px; }
+.word-lesson .tree-tool { justify-content: center; font-size: .95em; font-weight: 650; text-decoration: none; }
+.lesson-head, .lesson-head nav, .lesson-tools, .contrast-options { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.lesson-head { justify-content: space-between; margin-bottom: 16px; }
+.lesson-head p { color: var(--green-dark); font-weight: 700; font-size: .92em; }
+.lesson-head h2 { font-size: 1.75em; line-height: 1.35; }
+.lesson-question { font-size: 1.08em; }
+.lesson-tools { gap: 12px; margin-top: 12px; }
+.lesson-tools a { color: var(--green-dark); text-decoration: underline; text-underline-offset: .18em; }
+.lesson-audio-status:empty { display: none; }
+.lesson-audio-status:not(:empty) { margin-top: 12px; font-weight: 700; }
+.word-lesson mark { color: #8a3d06; background: #ffe2ad; padding-block: .04em; border-radius: .15em; }
+.pedigree {
+  max-width: 1080px;
+  margin: 18px auto 0;
+  padding: 22px clamp(8px, 2cqi, 28px);
+  border-radius: 18px;
+  background: radial-gradient(#d6e7d9 .9px, transparent 1px) 0 0/16px 16px, #f3f9f1;
+}
+.pedigree ul { padding: 0; list-style: none; }
+.relative-word {
+  display: grid;
+  align-content: center;
+  min-height: 74px;
+  max-width: 290px;
+  margin-inline: auto;
+  padding: 8px 9px;
+  background: #fff;
+  border: 1px solid #9dc6b1;
+  color: #1f443a;
+  text-align: center;
+  line-height: 1.36;
+  text-decoration: none;
+  border-radius: 14px;
+  box-shadow: 0 3px 0 #cde3d5;
+}
+.relative-word b { font-size: clamp(18px, 2.4cqi, 24px); }
+.relative-word span { margin-top: 3px; font-size: .89em; }
+.pedigree > .relative-word { background: #d4eee1; max-width: 235px; }
+.pedigree > .relative-word b { font-size: 1.55em; }
+.relative-word:hover { border-color: var(--lesson-accent); box-shadow: 0 3px 0 #82b096; }
+.relative-word[aria-current] { color: white; background: var(--lesson-accent); border-color: var(--lesson-accent); }
+.relative-word[aria-current] mark { color: #ffe295; background: transparent; }
+.pedigree-branches { display: flex; position: relative; padding-top: 20px !important; }
+.pedigree-branches > li { position: relative; flex: 1 1 0; min-width: 0; padding: 20px 8px 0; }
+.pedigree-branches::before, .pedigree-branches > li::before, .pedigree-branches > li::after,
+.pedigree-twigs li::before, .pedigree-twigs li::after { content: ''; position: absolute; border: 0 solid var(--lesson-line); }
+.pedigree-branches::before, .pedigree-branches > li::before { top: 0; left: 50%; height: 20px; border-left-width: 2px; }
+.pedigree-branches > li::after { top: 0; inset-inline: 0; border-top-width: 2px; }
+.pedigree-branches > li:first-child::after { left: 50%; }
+.pedigree-branches > li:last-child::after { right: calc(50% - 2px); }
+.pedigree-twigs { max-width: 290px; margin-inline: auto !important; }
+.pedigree-twigs li { position: relative; padding: 13px 0 0 25px; }
+.pedigree-twigs li::before { top: 0; left: 9px; width: 16px; height: calc(50% + 6px); border-width: 0 0 2px 2px; border-bottom-left-radius: 9px; }
+.pedigree-twigs li:not(:last-child)::after { top: 0; bottom: 0; left: 9px; border-left-width: 2px; }
+.pedigree-twigs .relative-word { min-height: 62px; }
+.pedigree-twigs b { font-size: clamp(17px, 2.2cqi, 22px); }
+.word-lesson .pedigree-key { margin: 11px 0 18px; color: var(--muted); font-size: .91em; }
+.relative-card, .contrast-pair { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.relative-card { border-top: 1px solid var(--line); padding-top: 16px; align-items: center; }
+.relative-card h3 { font-size: 1.38em; }
+.relative-card h3 span { color: var(--muted); font-size: .8em; }
+.word-lesson .relative-meaning { margin: 5px 0; color: var(--green-dark); font-weight: 700; }
+.lesson-sentence { text-align: left; padding: 16px 18px; border-radius: 12px; background: #edf5ff; color: #294563; }
+.lesson-sentence [lang="en"] { font-size: 1.2em; font-weight: 650; }
+.lesson-sentence button { margin-top: 10px; }
+.contrast-word { display: flex; flex-direction: column; align-items: center; padding: 20px; border-radius: 16px; background: #edf8ed; color: #244634; }
+.contrast-word:nth-child(2) { background: #f4f0fc; color: #48376a; }
+.contrast-word[aria-current] { box-shadow: inset 0 0 0 3px var(--lesson-accent); }
+.contrast-word h3 { font-size: clamp(32px, 5cqi, 50px); line-height: 1.35; }
+.word-lesson .contrast-ipa { font-size: 1.2em; margin: 6px 0; }
+.contrast-word .lesson-sentence { margin-top: 14px; background: #ffffffd9; width: 100%; }
+.word-lesson .contrast-hint { margin: 18px 0; border-left: 4px solid var(--lesson-line); padding-inline: 14px; }
+.contrast-quiz { padding: 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--soft); }
+.contrast-quiz h3 { font-size: 1.24em; }
+.contrast-quiz [role="status"] { margin: 12px 0; }
+.contrast-options button.tree-tool { min-width: 120px; font-size: 1.23em; }
+.contrast-options button:disabled { opacity: .65; cursor: default; }
+.contrast-options button.is-answer { color: white; background: var(--lesson-accent); opacity: 1; }
+.contrast-quiz [data-quiz-again] { margin-top: 12px; }
+@container tree-main (max-width: 850px) {
+  .pedigree-branches > li { padding-inline: 4px; }
+  .pedigree-twigs li { padding-left: 16px; }
+  .pedigree-twigs li::before, .pedigree-twigs li:not(:last-child)::after { left: 5px; }
+  .pedigree-twigs li::before { width: 11px; }
+  .contrast-word { padding: 15px; }
+}
+@container tree-main (max-width: 610px) {
+  .relative-card, .contrast-pair { grid-template-columns: minmax(0, 1fr); }
+  .pedigree-branches { display: block; padding-top: 0 !important; width: min(100%, 290px); margin-inline: auto !important; }
+  .pedigree-branches > li { padding: 15px 0 0 24px; }
+  .pedigree-branches::before { display: none; }
+  .pedigree-branches > li::before { left: 7px; height: 100%; }
+  .pedigree-branches > li:last-child::before { height: 52px; }
+  .pedigree-branches > li::after { left: 7px !important; top: 52px; width: 17px; }
+  .pedigree > .relative-word { max-width: 290px; }
+}

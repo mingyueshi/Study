@@ -19,6 +19,7 @@
   const searchBranch = sidebar.querySelector('[name="branch"]');
   const searchScope = sidebar.querySelector('[name="within"]');
   const clearSearch = document.querySelector('[data-tree-clear-search]');
+  const linkMap = JSON.parse(document.getElementById('tree-links-data')?.textContent || '{}');
   const morphPayload = document.getElementById('word-morphology-data');
   const morphology = morphPayload ? JSON.parse(morphPayload.textContent) : {entries: [], families: []};
   const morphEntries = new Map(morphology.entries.map(word => [word.morph_id, word]));
@@ -326,6 +327,17 @@
     back.type = 'button';
     actions.append(dict, locate, back);
     card.append(actions);
+    if (linkMap[data.en]?.length) {
+      const related = el('nav', 'tree-related');
+      related.setAttribute('aria-label', '还可以这样学');
+      related.append(el('strong', '', '还可以这样学'));
+      for (const item of linkMap[data.en]) {
+        const link = el('a', '', item.title);
+        link.href = item.url;
+        related.append(link);
+      }
+      card.append(related);
+    }
     panel.replaceChildren(card);
     const branch = findBranch(data.nodeId);
     openPath(branch);

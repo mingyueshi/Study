@@ -1,0 +1,1385 @@
+{
+  "schema_version": 1,
+  "parts": {
+    "air": "空中",
+    "apple": "苹果",
+    "arm": "手臂",
+    "back": "背部",
+    "bag": "包",
+    "ball": "球",
+    "base": "垒包",
+    "basket": "篮子",
+    "bath": "洗澡",
+    "bed": "床",
+    "bell": "铃",
+    "berry": "浆果",
+    "bike": "自行车",
+    "bird": "鸟",
+    "black": "黑色的",
+    "blue": "蓝色的",
+    "board": "板",
+    "boat": "船",
+    "book": "书；本子",
+    "bow": "弓",
+    "box": "箱子",
+    "bridge": "桥",
+    "brush": "刷子",
+    "butter": "黄油",
+    "cake": "糕饼",
+    "castle": "城堡",
+    "chair": "椅子",
+    "class": "班级",
+    "coat": "外套",
+    "corn": "玉米",
+    "cross": "横穿",
+    "cup": "杯子",
+    "cut": "剪",
+    "door": "门",
+    "dragon": "龙",
+    "drop": "滴",
+    "ear": "耳朵",
+    "earth": "泥土",
+    "fall": "落下",
+    "fire": "火",
+    "fish": "鱼",
+    "flake": "薄片",
+    "flower": "花",
+    "fly": "苍蝇",
+    "foot": "脚",
+    "forest": "森林",
+    "glasses": "眼镜",
+    "goal": "球门",
+    "gold": "金子",
+    "grass": "草",
+    "ground": "场地",
+    "gull": "鸥",
+    "hair": "头发",
+    "hand": "手",
+    "hat": "帽子",
+    "hopper": "跳跃的动物",
+    "horse": "马",
+    "house": "房屋",
+    "humming": "嗡嗡作响的",
+    "jelly": "果冻",
+    "keeper": "看守者",
+    "lady": "女士",
+    "life": "生命",
+    "light": "光；灯",
+    "mail": "邮件",
+    "man": "人",
+    "mark": "标记",
+    "mat": "垫子",
+    "melon": "瓜",
+    "mill": "磨坊",
+    "moon": "月亮",
+    "motor": "发动机",
+    "note": "笔记",
+    "pack": "背包",
+    "paint": "颜料",
+    "pan": "平底锅",
+    "paste": "糊状物",
+    "pecker": "啄东西的动物",
+    "pine": "松树",
+    "place": "地方",
+    "plane": "飞机",
+    "play": "玩耍",
+    "pop": "砰地爆开",
+    "port": "港口",
+    "pot": "壶",
+    "race": "比赛",
+    "rail": "铁轨",
+    "rain": "雨",
+    "ring": "环",
+    "rise": "升起",
+    "road": "道路",
+    "room": "房间",
+    "sail": "帆",
+    "sand": "沙子",
+    "school": "学校",
+    "sea": "海",
+    "set": "落下",
+    "shelf": "架子",
+    "shell": "壳",
+    "ship": "船",
+    "side": "旁边",
+    "skate": "滑行",
+    "snow": "雪",
+    "space": "太空",
+    "spoon": "勺子",
+    "star": "星星",
+    "step": "台阶",
+    "storm": "暴风雨",
+    "story": "故事",
+    "straw": "稻草",
+    "suit": "一套衣服",
+    "sun": "太阳",
+    "swim": "游泳",
+    "tea": "茶",
+    "text": "课文",
+    "thunder": "雷声",
+    "tooth": "牙齿",
+    "volley": "凌空击球",
+    "walk": "步行",
+    "water": "水",
+    "way": "道路",
+    "weed": "杂草",
+    "wheel": "轮子",
+    "white": "白色的",
+    "wind": "风",
+    "wood": "木头",
+    "worm": "蠕虫",
+    "yard": "院子"
+  },
+  "groups": [
+    {
+      "topic": "太阳与星月",
+      "words": [
+        {
+          "en": "sunflower",
+          "left": "sun",
+          "right": "flower",
+          "zh": "向日葵",
+          "kind": "image",
+          "note": "向日葵的花盘让人想到太阳。看看图里的花瓣，像不像一圈阳光？",
+          "example": {
+            "en": "A tall sunflower grows beside our gate.",
+            "zh": "我们家大门旁长着一株高高的向日葵。"
+          }
+        },
+        {
+          "en": "sunlight",
+          "left": "sun",
+          "right": "light",
+          "zh": "阳光",
+          "kind": "plain",
+          "note": "阳光来自太阳。换成 moon，照过来的又是什么光？",
+          "example": {
+            "en": "The kitten sleeps in the sunlight.",
+            "zh": "小猫在阳光下睡觉。"
+          }
+        },
+        {
+          "en": "sunrise",
+          "left": "sun",
+          "right": "rise",
+          "zh": "日出",
+          "kind": "plain",
+          "note": "太阳从地平线上升起。把 rise 换成 set，时间就从清晨转到了傍晚。",
+          "example": {
+            "en": "We watched the sunrise from a hill.",
+            "zh": "我们在小山上看日出。"
+          }
+        },
+        {
+          "en": "sunset",
+          "left": "sun",
+          "right": "set",
+          "zh": "日落",
+          "kind": "plain",
+          "note": "太阳落山可以说 The sun sets. 把 sun 和 set 合起来，就能给这个景象取名。",
+          "example": {
+            "en": "The sky turned pink at sunset.",
+            "zh": "日落时天空变成了粉红色。"
+          }
+        },
+        {
+          "en": "sunhat",
+          "left": "sun",
+          "right": "hat",
+          "zh": "遮阳帽",
+          "kind": "plain",
+          "note": "帽檐能遮住阳光。这里 sun 说的是戴帽子的用途。",
+          "example": {
+            "en": "Put on your sunhat before we go out.",
+            "zh": "出门前戴好遮阳帽。"
+          }
+        },
+        {
+          "en": "moonlight",
+          "left": "moon",
+          "right": "light",
+          "zh": "月光",
+          "kind": "plain",
+          "note": "月亮反射的阳光照到地面，我们把这柔和的光叫作月光。",
+          "example": {
+            "en": "The lake shone in the moonlight.",
+            "zh": "湖面在月光下闪闪发亮。"
+          }
+        },
+        {
+          "en": "starlight",
+          "left": "star",
+          "right": "light",
+          "zh": "星光",
+          "kind": "plain",
+          "note": "星星发出的光照到我们这里，就有了星光。读一读 sunlight、moonlight 和 starlight。",
+          "example": {
+            "en": "We could see the path by starlight.",
+            "zh": "借着星光，我们看得见小路。"
+          }
+        },
+        {
+          "en": "starfish",
+          "left": "star",
+          "right": "fish",
+          "zh": "海星",
+          "kind": "image",
+          "note": "伸展开的腕让海星看起来像星星。虽然词尾有 fish，海星属于棘皮动物。",
+          "example": {
+            "en": "A starfish clung to the rock.",
+            "zh": "一只海星紧紧贴着岩石。"
+          }
+        },
+        {
+          "en": "mooncake",
+          "left": "moon",
+          "right": "cake",
+          "zh": "月饼",
+          "kind": "image",
+          "note": "想到中秋赏月时吃的糕点，就能把月亮和月饼联系起来。",
+          "example": {
+            "en": "We shared a mooncake after dinner.",
+            "zh": "晚饭后我们分吃了一块月饼。"
+          }
+        },
+        {
+          "en": "lighthouse",
+          "left": "light",
+          "right": "house",
+          "zh": "灯塔",
+          "kind": "image",
+          "note": "想到海边一座高高的塔，顶上的灯光给船只指引方向。",
+          "example": {
+            "en": "A lighthouse stands on the island.",
+            "zh": "岛上矗立着一座灯塔。"
+          }
+        }
+      ]
+    },
+    {
+      "topic": "风雨与冰雪",
+      "words": [
+        {
+          "en": "rainbow",
+          "left": "rain",
+          "right": "bow",
+          "zh": "彩虹",
+          "kind": "image",
+          "note": "雨后出现的彩色弧线像一把弓。这里的 bow 读音和 go 押韵。",
+          "example": {
+            "en": "A rainbow stretched across the sky.",
+            "zh": "一道彩虹横跨天空。"
+          }
+        },
+        {
+          "en": "raincoat",
+          "left": "rain",
+          "right": "coat",
+          "zh": "雨衣",
+          "kind": "plain",
+          "note": "雨天穿它能挡雨。rain 告诉我们这件外套用在什么天气。",
+          "example": {
+            "en": "My yellow raincoat kept me dry.",
+            "zh": "我的黄色雨衣让我没淋湿。"
+          }
+        },
+        {
+          "en": "raindrop",
+          "left": "rain",
+          "right": "drop",
+          "zh": "雨滴",
+          "kind": "plain",
+          "note": "drop 在这里表示一滴水。从天上落下的一滴雨水就是 raindrop。",
+          "example": {
+            "en": "A raindrop landed on my nose.",
+            "zh": "一滴雨落在我的鼻尖上。"
+          }
+        },
+        {
+          "en": "rainforest",
+          "left": "rain",
+          "right": "forest",
+          "zh": "雨林",
+          "kind": "plain",
+          "note": "雨林是降雨丰富的森林，许多植物在这里生长。",
+          "example": {
+            "en": "Tall trees fill the rainforest.",
+            "zh": "雨林里长满了高大的树木。"
+          }
+        },
+        {
+          "en": "snowman",
+          "left": "snow",
+          "right": "man",
+          "zh": "雪人",
+          "kind": "image",
+          "note": "把雪堆成人的形状，给它安上一根胡萝卜当鼻子。",
+          "example": {
+            "en": "Our snowman has a red scarf.",
+            "zh": "我们的雪人围着一条红围巾。"
+          }
+        },
+        {
+          "en": "snowball",
+          "left": "snow",
+          "right": "ball",
+          "zh": "雪球",
+          "kind": "plain",
+          "note": "把雪团成一个球。前半说材料，后半说形状。",
+          "example": {
+            "en": "I rolled a snowball down the slope.",
+            "zh": "我把一个雪球滚下了斜坡。"
+          }
+        },
+        {
+          "en": "snowflake",
+          "left": "snow",
+          "right": "flake",
+          "zh": "雪花",
+          "kind": "plain",
+          "note": "一片轻飘飘的雪花可以落在手套上。用 flake 想象小而薄的一片。",
+          "example": {
+            "en": "A snowflake melted on my hand.",
+            "zh": "一片雪花在我手上融化了。"
+          }
+        },
+        {
+          "en": "snowboard",
+          "left": "snow",
+          "right": "board",
+          "zh": "滑雪单板",
+          "kind": "plain",
+          "note": "两只脚都固定在同一块板上，在雪坡上滑行。试着和 skateboard 比一比。",
+          "example": {
+            "en": "She carried her snowboard to the lift.",
+            "zh": "她抱着滑雪单板走向缆车。"
+          }
+        },
+        {
+          "en": "thunderstorm",
+          "left": "thunder",
+          "right": "storm",
+          "zh": "雷雨",
+          "kind": "plain",
+          "note": "能听到雷声的风暴叫雷暴，常伴有闪电和阵雨。",
+          "example": {
+            "en": "We stayed indoors during the thunderstorm.",
+            "zh": "雷雨期间我们待在室内。"
+          }
+        },
+        {
+          "en": "windmill",
+          "left": "wind",
+          "right": "mill",
+          "zh": "风车",
+          "kind": "plain",
+          "note": "风吹动叶片，把力量传给磨坊里的机器。想想风车的叶片为什么会转。",
+          "example": {
+            "en": "The old windmill has four sails.",
+            "zh": "那座老风车有四片风叶。"
+          }
+        }
+      ]
+    },
+    {
+      "topic": "花园里的动物",
+      "words": [
+        {
+          "en": "butterfly",
+          "left": "butter",
+          "right": "fly",
+          "zh": "蝴蝶",
+          "kind": "special",
+          "note": "看到这对大翅膀了吗？整词指蝴蝶。把两个词拆开有助于记拼写，意思要整体记。",
+          "example": {
+            "en": "A butterfly landed on a leaf.",
+            "zh": "一只蝴蝶落在一片叶子上。"
+          }
+        },
+        {
+          "en": "dragonfly",
+          "left": "dragon",
+          "right": "fly",
+          "zh": "蜻蜓",
+          "kind": "special",
+          "note": "整词指蜻蜓。记住它细长的身体和两对翅膀，别把它认成一只小龙。",
+          "example": {
+            "en": "A dragonfly hovered above the pond.",
+            "zh": "一只蜻蜓悬停在池塘上方。"
+          }
+        },
+        {
+          "en": "firefly",
+          "left": "fire",
+          "right": "fly",
+          "zh": "萤火虫",
+          "kind": "image",
+          "note": "夜里的小亮点像一点火光。萤火虫会发光，和瓢虫一样属于甲虫。",
+          "example": {
+            "en": "I saw a firefly beside the path.",
+            "zh": "我在小路旁看到一只萤火虫。"
+          }
+        },
+        {
+          "en": "ladybird",
+          "left": "lady",
+          "right": "bird",
+          "zh": "瓢虫",
+          "kind": "special",
+          "note": "整词指瓢虫。看看圆圆的翅鞘和小斑点，记住它是一种甲虫。美式英语也说 ladybug。",
+          "example": {
+            "en": "A ladybird crawled up the stem.",
+            "zh": "一只瓢虫沿着茎往上爬。"
+          }
+        },
+        {
+          "en": "blackbird",
+          "left": "black",
+          "right": "bird",
+          "zh": "乌鸫",
+          "kind": "special",
+          "note": "这里说的是乌鸫这种鸟，图里是黑羽黄嘴的雄鸟。分开写 a black bird 可以泛指一只黑色的鸟。",
+          "example": {
+            "en": "A blackbird sang in the apple tree.",
+            "zh": "一只乌鸫在苹果树上歌唱。"
+          }
+        },
+        {
+          "en": "birdhouse",
+          "left": "bird",
+          "right": "house",
+          "zh": "鸟屋",
+          "kind": "plain",
+          "note": "这是给鸟住的小屋子，开口通常很小。想想谁能从那个小洞钻进去。",
+          "example": {
+            "en": "We hung a birdhouse in the garden.",
+            "zh": "我们在花园里挂了一个鸟屋。"
+          }
+        },
+        {
+          "en": "woodpecker",
+          "left": "wood",
+          "right": "pecker",
+          "zh": "啄木鸟",
+          "kind": "plain",
+          "note": "啄木鸟常用喙敲击树干。pecker 里的 peck 就有「啄」的意思。",
+          "example": {
+            "en": "A woodpecker tapped the tree trunk.",
+            "zh": "一只啄木鸟敲着树干。"
+          }
+        },
+        {
+          "en": "hummingbird",
+          "left": "humming",
+          "right": "bird",
+          "zh": "蜂鸟",
+          "kind": "plain",
+          "note": "蜂鸟快速拍动翅膀时会发出嗡嗡声。humming 提醒你留意这种声音。",
+          "example": {
+            "en": "A hummingbird drank nectar from a flower.",
+            "zh": "一只蜂鸟从花中吸食花蜜。"
+          }
+        },
+        {
+          "en": "earthworm",
+          "left": "earth",
+          "right": "worm",
+          "zh": "蚯蚓",
+          "kind": "plain",
+          "note": "在潮湿的泥土里常能找到这种细长的动物。earth 在这里说的是土壤。",
+          "example": {
+            "en": "An earthworm wriggled in the soil.",
+            "zh": "一条蚯蚓在泥土里扭动。"
+          }
+        },
+        {
+          "en": "grasshopper",
+          "left": "grass",
+          "right": "hopper",
+          "zh": "蚱蜢",
+          "kind": "image",
+          "note": "留意它长长的后腿。把它想成草丛里的跳高选手，就容易记住了。",
+          "example": {
+            "en": "A grasshopper jumped over my shoe.",
+            "zh": "一只蚱蜢从我的鞋子上跳了过去。"
+          }
+        }
+      ]
+    },
+    {
+      "topic": "海洋与水边",
+      "words": [
+        {
+          "en": "seahorse",
+          "left": "sea",
+          "right": "horse",
+          "zh": "海马",
+          "kind": "image",
+          "note": "海马的头有点像马头，生活在海里。它其实是一种鱼。",
+          "example": {
+            "en": "The seahorse curled its tail around a plant.",
+            "zh": "海马用尾巴缠住了一株水草。"
+          }
+        },
+        {
+          "en": "seashell",
+          "left": "sea",
+          "right": "shell",
+          "zh": "海贝壳",
+          "kind": "plain",
+          "note": "从海里冲到沙滩上的贝壳，常常有好看的花纹。",
+          "example": {
+            "en": "I found a striped seashell on the beach.",
+            "zh": "我在海滩上捡到一个带条纹的贝壳。"
+          }
+        },
+        {
+          "en": "seaweed",
+          "left": "sea",
+          "right": "weed",
+          "zh": "海藻",
+          "kind": "image",
+          "note": "有些海藻在水中摇摆，看起来像一片草。海藻有很多种，形状各不相同。",
+          "example": {
+            "en": "Green seaweed covered the rocks.",
+            "zh": "绿色的海藻覆盖着岩石。"
+          }
+        },
+        {
+          "en": "seagull",
+          "left": "sea",
+          "right": "gull",
+          "zh": "海鸥",
+          "kind": "plain",
+          "note": "海岸附近常能见到的鸥，也会飞到内陆。sea 帮你联想到常见的地点。",
+          "example": {
+            "en": "A seagull flew over the boat.",
+            "zh": "一只海鸥从船上方飞过。"
+          }
+        },
+        {
+          "en": "sailboat",
+          "left": "sail",
+          "right": "boat",
+          "zh": "帆船",
+          "kind": "plain",
+          "note": "风吹在帆上，让船前进。找找图里的帆和船身。",
+          "example": {
+            "en": "A white sailboat crossed the bay.",
+            "zh": "一艘白色帆船驶过海湾。"
+          }
+        },
+        {
+          "en": "lifeboat",
+          "left": "life",
+          "right": "boat",
+          "zh": "救生艇",
+          "kind": "plain",
+          "note": "这艘船的任务是救人。life 帮你记住它保护的是什么。",
+          "example": {
+            "en": "The lifeboat reached the sailors in time.",
+            "zh": "救生艇及时赶到了水手们身边。"
+          }
+        },
+        {
+          "en": "waterfall",
+          "left": "water",
+          "right": "fall",
+          "zh": "瀑布",
+          "kind": "plain",
+          "note": "水从高处向下落，形成瀑布。合写的 waterfall 给这处景观取了名字。",
+          "example": {
+            "en": "We heard the waterfall before we saw it.",
+            "zh": "还没看到瀑布，我们就听见了它的声音。"
+          }
+        },
+        {
+          "en": "watermelon",
+          "left": "water",
+          "right": "melon",
+          "zh": "西瓜",
+          "kind": "image",
+          "note": "切开一片西瓜，想想果肉里有多少汁水。用多汁的特点来记这种瓜。",
+          "example": {
+            "en": "Dad cut the watermelon into slices.",
+            "zh": "爸爸把西瓜切成一片一片的。"
+          }
+        },
+        {
+          "en": "goldfish",
+          "left": "gold",
+          "right": "fish",
+          "zh": "金鱼",
+          "kind": "image",
+          "note": "想一想鱼鳞闪着金光的样子。金鱼也有红色、白色和黑色等颜色。",
+          "example": {
+            "en": "Our goldfish swam under a leaf.",
+            "zh": "我们的金鱼游到了一片叶子下面。"
+          }
+        },
+        {
+          "en": "jellyfish",
+          "left": "jelly",
+          "right": "fish",
+          "zh": "水母",
+          "kind": "image",
+          "note": "看起来软软的，像一团果冻。水母属于刺胞动物，名字里的 fish 容易让人猜错。",
+          "example": {
+            "en": "A jellyfish drifted past the window of the aquarium.",
+            "zh": "一只水母从水族馆的观景窗前漂过。"
+          }
+        }
+      ]
+    },
+    {
+      "topic": "学校与书本",
+      "words": [
+        {
+          "en": "classroom",
+          "left": "class",
+          "right": "room",
+          "zh": "教室",
+          "kind": "plain",
+          "note": "班里的同学一起上课的房间。和 bedroom 比一比，两种房间的用途有什么不同？",
+          "example": {
+            "en": "Our classroom has three big windows.",
+            "zh": "我们的教室有三扇大窗户。"
+          }
+        },
+        {
+          "en": "blackboard",
+          "left": "black",
+          "right": "board",
+          "zh": "黑板",
+          "kind": "plain",
+          "note": "用粉笔在上面写字。黑板也有深绿色的，颜色只是记忆线索。",
+          "example": {
+            "en": "The teacher drew a triangle on the blackboard.",
+            "zh": "老师在黑板上画了一个三角形。"
+          }
+        },
+        {
+          "en": "whiteboard",
+          "left": "white",
+          "right": "board",
+          "zh": "白板",
+          "kind": "plain",
+          "note": "白色的书写板上可以用专用笔画图，写完还能擦掉。",
+          "example": {
+            "en": "Please draw a circle on the whiteboard.",
+            "zh": "请在白板上画一个圆。"
+          }
+        },
+        {
+          "en": "schoolbag",
+          "left": "school",
+          "right": "bag",
+          "zh": "书包",
+          "kind": "plain",
+          "note": "用来装书本和文具的包，想想每天上学要带什么。",
+          "example": {
+            "en": "My ruler is in my schoolbag.",
+            "zh": "我的尺子在书包里。"
+          }
+        },
+        {
+          "en": "schoolyard",
+          "left": "school",
+          "right": "yard",
+          "zh": "校园空地",
+          "kind": "plain",
+          "note": "学校里的露天空地，同学们常在这里做游戏。",
+          "example": {
+            "en": "We played tag in the schoolyard.",
+            "zh": "我们在校园的空地上玩捉人游戏。"
+          }
+        },
+        {
+          "en": "schoolhouse",
+          "left": "school",
+          "right": "house",
+          "zh": "校舍",
+          "kind": "plain",
+          "note": "这是一栋供学生上课的房子。这个词常让人想到乡村的小学校。",
+          "example": {
+            "en": "The village schoolhouse has a blue door.",
+            "zh": "村里的校舍有一扇蓝色的门。"
+          }
+        },
+        {
+          "en": "notebook",
+          "left": "note",
+          "right": "book",
+          "zh": "笔记本",
+          "kind": "plain",
+          "note": "留着空白页让人写笔记的本子。这里说的是纸做的那一种。",
+          "example": {
+            "en": "I wrote the date in my notebook.",
+            "zh": "我在笔记本里写下了日期。"
+          }
+        },
+        {
+          "en": "textbook",
+          "left": "text",
+          "right": "book",
+          "zh": "教科书",
+          "kind": "plain",
+          "note": "课堂上用来学习某门学科的书。想想语文课文都印在哪里。",
+          "example": {
+            "en": "Open your textbook at page ten.",
+            "zh": "请把教科书翻到第十页。"
+          }
+        },
+        {
+          "en": "storybook",
+          "left": "story",
+          "right": "book",
+          "zh": "故事书",
+          "kind": "plain",
+          "note": "一本用来读故事的书。和 textbook 放在一起，看看书里通常写了什么。",
+          "example": {
+            "en": "We chose a storybook about a bear.",
+            "zh": "我们选了一本讲熊的故事书。"
+          }
+        },
+        {
+          "en": "bookmark",
+          "left": "book",
+          "right": "mark",
+          "zh": "书签",
+          "kind": "plain",
+          "note": "用一张小卡片在书里做标记，下次就知道从哪一页接着读。",
+          "example": {
+            "en": "A dry leaf makes a lovely bookmark.",
+            "zh": "一片干树叶可以做成漂亮的书签。"
+          }
+        }
+      ]
+    },
+    {
+      "topic": "家里的物件",
+      "words": [
+        {
+          "en": "bookshelf",
+          "left": "book",
+          "right": "shelf",
+          "zh": "书架",
+          "kind": "plain",
+          "note": "用来放书的架子。比较 book 和 shelf，哪个词告诉你这件家具的用途？",
+          "example": {
+            "en": "The red book is on the bookshelf.",
+            "zh": "那本红色的书在书架上。"
+          }
+        },
+        {
+          "en": "bedroom",
+          "left": "bed",
+          "right": "room",
+          "zh": "卧室",
+          "kind": "plain",
+          "note": "卧室是睡觉的房间。看看图中最显眼的家具是什么。",
+          "example": {
+            "en": "My bedroom faces the garden.",
+            "zh": "我的卧室朝着花园。"
+          }
+        },
+        {
+          "en": "bathroom",
+          "left": "bath",
+          "right": "room",
+          "zh": "浴室",
+          "kind": "plain",
+          "note": "浴室是家里洗澡的房间。出门在外，特别在美国，这个词也可以指洗手间。",
+          "example": {
+            "en": "There is a clean towel in the bathroom.",
+            "zh": "浴室里有一条干净的毛巾。"
+          }
+        },
+        {
+          "en": "doorbell",
+          "left": "door",
+          "right": "bell",
+          "zh": "门铃",
+          "kind": "plain",
+          "note": "在门口按一下，屋里就能听到铃声。想想按铃的人在哪里。",
+          "example": {
+            "en": "The doorbell rang twice.",
+            "zh": "门铃响了两次。"
+          }
+        },
+        {
+          "en": "doorstep",
+          "left": "door",
+          "right": "step",
+          "zh": "门阶",
+          "kind": "plain",
+          "note": "走进房子前，门口那一级台阶就是 doorstep。",
+          "example": {
+            "en": "A parcel was waiting on the doorstep.",
+            "zh": "门前的台阶上放着一个包裹。"
+          }
+        },
+        {
+          "en": "doormat",
+          "left": "door",
+          "right": "mat",
+          "zh": "门垫",
+          "kind": "plain",
+          "note": "摆在门口的小垫子，进门前可以在上面蹭掉鞋底的泥。",
+          "example": {
+            "en": "Please wipe your feet on the doormat.",
+            "zh": "请在门垫上蹭一蹭鞋底。"
+          }
+        },
+        {
+          "en": "mailbox",
+          "left": "mail",
+          "right": "box",
+          "zh": "信箱",
+          "kind": "plain",
+          "note": "装信件的箱子。这里说的是家门口接收信件的那一种。",
+          "example": {
+            "en": "A letter from Grandma was in the mailbox.",
+            "zh": "信箱里有一封奶奶寄来的信。"
+          }
+        },
+        {
+          "en": "armchair",
+          "left": "arm",
+          "right": "chair",
+          "zh": "扶手椅",
+          "kind": "plain",
+          "note": "靠在椅子上，两条手臂可以分别搭在左右扶手上。",
+          "example": {
+            "en": "Grandpa reads in his armchair.",
+            "zh": "爷爷坐在扶手椅上看书。"
+          }
+        },
+        {
+          "en": "fireplace",
+          "left": "fire",
+          "right": "place",
+          "zh": "壁炉",
+          "kind": "plain",
+          "note": "房间里专门生火取暖的地方，常设在墙里。",
+          "example": {
+            "en": "A small fire burned in the fireplace.",
+            "zh": "壁炉里燃着一小堆火。"
+          }
+        },
+        {
+          "en": "houseboat",
+          "left": "house",
+          "right": "boat",
+          "zh": "船屋",
+          "kind": "plain",
+          "note": "可以像房子一样住人的船。和 birdhouse 比一比，最后一个词分别告诉你它是什么。",
+          "example": {
+            "en": "The family lives on a houseboat.",
+            "zh": "这家人住在一艘船屋里。"
+          }
+        }
+      ]
+    },
+    {
+      "topic": "随身与洗漱",
+      "words": [
+        {
+          "en": "toothbrush",
+          "left": "tooth",
+          "right": "brush",
+          "zh": "牙刷",
+          "kind": "plain",
+          "note": "用来刷牙的刷子。虽然牙齿有很多颗，合写时前面仍用单数 tooth。",
+          "example": {
+            "en": "I put my toothbrush in a cup.",
+            "zh": "我把牙刷放在杯子里。"
+          }
+        },
+        {
+          "en": "toothpaste",
+          "left": "tooth",
+          "right": "paste",
+          "zh": "牙膏",
+          "kind": "plain",
+          "note": "挤在牙刷上的膏状物。对比 toothbrush 和 toothpaste，可以看出后半部分的作用。",
+          "example": {
+            "en": "She squeezed some toothpaste onto her brush.",
+            "zh": "她往牙刷上挤了些牙膏。"
+          }
+        },
+        {
+          "en": "hairbrush",
+          "left": "hair",
+          "right": "brush",
+          "zh": "发刷",
+          "kind": "plain",
+          "note": "用来梳理头发的刷子。要是把 hair 换成 tooth，刷子还会用在同一个地方吗？",
+          "example": {
+            "en": "My hairbrush is beside the mirror.",
+            "zh": "我的发刷在镜子旁边。"
+          }
+        },
+        {
+          "en": "haircut",
+          "left": "hair",
+          "right": "cut",
+          "zh": "理发",
+          "kind": "plain",
+          "note": "剪头发这件事可以用一个名词表示。也可以用它说刚剪好的发型。",
+          "example": {
+            "en": "I need a haircut before the holiday.",
+            "zh": "放假前我得去理个发。"
+          }
+        },
+        {
+          "en": "handbag",
+          "left": "hand",
+          "right": "bag",
+          "zh": "手提包",
+          "kind": "plain",
+          "note": "手提着走的包。想想它和背在身后的 backpack 有什么不同。",
+          "example": {
+            "en": "Mum keeps her keys in her handbag.",
+            "zh": "妈妈把钥匙放在手提包里。"
+          }
+        },
+        {
+          "en": "handbook",
+          "left": "hand",
+          "right": "book",
+          "zh": "手册",
+          "kind": "image",
+          "note": "把它想成需要时随手可查的一本书。手册通常介绍做法或规则。",
+          "example": {
+            "en": "Our club handbook explains the rules.",
+            "zh": "我们的俱乐部手册介绍了各项规则。"
+          }
+        },
+        {
+          "en": "backpack",
+          "left": "back",
+          "right": "pack",
+          "zh": "双肩背包",
+          "kind": "plain",
+          "note": "两条背带搭在肩上，包就背在身后。back 说的是它所在的位置。",
+          "example": {
+            "en": "My backpack is full of books.",
+            "zh": "我的双肩背包里装满了书。"
+          }
+        },
+        {
+          "en": "sunglasses",
+          "left": "sun",
+          "right": "glasses",
+          "zh": "太阳镜",
+          "kind": "plain",
+          "note": "挡住刺眼阳光的眼镜。注意 glasses 末尾的 es 也要保留。",
+          "example": {
+            "en": "I wore sunglasses at the beach.",
+            "zh": "我在海滩上戴了太阳镜。"
+          }
+        },
+        {
+          "en": "swimsuit",
+          "left": "swim",
+          "right": "suit",
+          "zh": "泳衣",
+          "kind": "plain",
+          "note": "下水游泳时穿的衣服。这个词把活动的名称放在前面。",
+          "example": {
+            "en": "She packed her swimsuit for the trip.",
+            "zh": "她把泳衣装进行李，准备出门旅行。"
+          }
+        },
+        {
+          "en": "earring",
+          "left": "ear",
+          "right": "ring",
+          "zh": "耳环",
+          "kind": "image",
+          "note": "想想挂在耳朵上的小圆环。现在各种形状的耳饰都可以叫 earring。",
+          "example": {
+            "en": "I found a silver earring under the bed.",
+            "zh": "我在床底下找到了一只银耳环。"
+          }
+        }
+      ]
+    },
+    {
+      "topic": "运动与游戏",
+      "words": [
+        {
+          "en": "football",
+          "left": "foot",
+          "right": "ball",
+          "zh": "足球",
+          "kind": "plain",
+          "note": "这里按英式英语说用脚踢的足球。这个词也能指足球运动。",
+          "example": {
+            "en": "He kicked the football into the net.",
+            "zh": "他把足球踢进了球网。"
+          }
+        },
+        {
+          "en": "basketball",
+          "left": "basket",
+          "right": "ball",
+          "zh": "篮球",
+          "kind": "plain",
+          "note": "把球投进篮筐。用哪个词能提醒你投篮的目标？",
+          "example": {
+            "en": "The basketball bounced off the rim.",
+            "zh": "篮球碰到篮筐边缘弹开了。"
+          }
+        },
+        {
+          "en": "baseball",
+          "left": "base",
+          "right": "ball",
+          "zh": "棒球",
+          "kind": "plain",
+          "note": "棒球比赛中，跑垒员依次跑向各个垒包。这里 base 指的是垒包。",
+          "example": {
+            "en": "She caught the baseball in her glove.",
+            "zh": "她用手套接住了棒球。"
+          }
+        },
+        {
+          "en": "volleyball",
+          "left": "volley",
+          "right": "ball",
+          "zh": "排球",
+          "kind": "plain",
+          "note": "打排球要在球落地前把它击回去。volley 帮你记住空中击球的动作。",
+          "example": {
+            "en": "The volleyball flew over the net.",
+            "zh": "排球飞过了球网。"
+          }
+        },
+        {
+          "en": "skateboard",
+          "left": "skate",
+          "right": "board",
+          "zh": "滑板",
+          "kind": "plain",
+          "note": "踩着带轮子的板滑行。想想它和 snowboard 分别适合在哪里用。",
+          "example": {
+            "en": "He carried his skateboard under one arm.",
+            "zh": "他把滑板夹在一只胳膊下。"
+          }
+        },
+        {
+          "en": "playground",
+          "left": "play",
+          "right": "ground",
+          "zh": "操场",
+          "kind": "plain",
+          "note": "可以玩耍和活动的场地。学校里常用这个词说操场。",
+          "example": {
+            "en": "We met in the playground after class.",
+            "zh": "下课后我们在操场上见面。"
+          }
+        },
+        {
+          "en": "sandcastle",
+          "left": "sand",
+          "right": "castle",
+          "zh": "沙堡",
+          "kind": "plain",
+          "note": "把潮湿的沙子堆成城堡。看看哪部分说材料，哪部分说造型。",
+          "example": {
+            "en": "We built a sandcastle with two towers.",
+            "zh": "我们堆了一座有两座塔楼的沙堡。"
+          }
+        },
+        {
+          "en": "paintbrush",
+          "left": "paint",
+          "right": "brush",
+          "zh": "画笔",
+          "kind": "plain",
+          "note": "用来蘸取颜料作画的刷子。试着换掉 paint，还能拼出哪种刷子？",
+          "example": {
+            "en": "I washed my paintbrush after art class.",
+            "zh": "美术课后我洗了画笔。"
+          }
+        },
+        {
+          "en": "racehorse",
+          "left": "race",
+          "right": "horse",
+          "zh": "赛马",
+          "kind": "plain",
+          "note": "专门参加速度比赛的马。这里说的是马，换成 horse race 就在说一场赛马比赛。",
+          "example": {
+            "en": "The racehorse ran past the crowd.",
+            "zh": "赛马从人群前奔过。"
+          }
+        },
+        {
+          "en": "goalkeeper",
+          "left": "goal",
+          "right": "keeper",
+          "zh": "守门员",
+          "kind": "plain",
+          "note": "球门前负责守住球门的队员。keeper 的任务是拦住来球。",
+          "example": {
+            "en": "The goalkeeper saved the shot.",
+            "zh": "守门员扑出了这次射门。"
+          }
+        }
+      ]
+    },
+    {
+      "topic": "茶点与水果",
+      "words": [
+        {
+          "en": "teapot",
+          "left": "tea",
+          "right": "pot",
+          "zh": "茶壶",
+          "kind": "plain",
+          "note": "用来泡茶的壶。看一看，壶嘴和壶把分别在什么位置？",
+          "example": {
+            "en": "There is hot tea in the teapot.",
+            "zh": "茶壶里有热茶。"
+          }
+        },
+        {
+          "en": "teacup",
+          "left": "tea",
+          "right": "cup",
+          "zh": "茶杯",
+          "kind": "plain",
+          "note": "用来喝茶的杯子。先从 teapot 里倒出茶，再用 teacup 喝。",
+          "example": {
+            "en": "A blue teacup stood on the tray.",
+            "zh": "托盘上放着一个蓝色的茶杯。"
+          }
+        },
+        {
+          "en": "teaspoon",
+          "left": "tea",
+          "right": "spoon",
+          "zh": "茶匙",
+          "kind": "plain",
+          "note": "可以放进茶杯里搅拌的小勺，也可以用来表示一小勺的量。",
+          "example": {
+            "en": "I stirred my tea with a teaspoon.",
+            "zh": "我用一把茶匙搅了搅茶。"
+          }
+        },
+        {
+          "en": "pancake",
+          "left": "pan",
+          "right": "cake",
+          "zh": "薄煎饼",
+          "kind": "plain",
+          "note": "把面糊倒进平底锅里，煎成一张薄饼。前半部分告诉你要用哪种锅。",
+          "example": {
+            "en": "She folded the pancake in half.",
+            "zh": "她把薄煎饼对折起来。"
+          }
+        },
+        {
+          "en": "cupcake",
+          "left": "cup",
+          "right": "cake",
+          "zh": "纸杯蛋糕",
+          "kind": "image",
+          "note": "一个人就能吃完的小蛋糕，外层的纸托看起来像个小杯子。",
+          "example": {
+            "en": "My cupcake has a cherry on top.",
+            "zh": "我的纸杯蛋糕顶上有一颗樱桃。"
+          }
+        },
+        {
+          "en": "popcorn",
+          "left": "pop",
+          "right": "corn",
+          "zh": "爆米花",
+          "kind": "plain",
+          "note": "玉米粒受热后砰砰爆开。试着一边念 pop，一边想象那阵声音。",
+          "example": {
+            "en": "We shared a bowl of popcorn.",
+            "zh": "我们分吃了一碗爆米花。"
+          }
+        },
+        {
+          "en": "pineapple",
+          "left": "pine",
+          "right": "apple",
+          "zh": "菠萝",
+          "kind": "special",
+          "note": "把 pine 和 apple 拼在一起，整词指菠萝。看看粗糙的外皮和头顶的绿叶，记住这种水果。",
+          "example": {
+            "en": "We cut the pineapple into small pieces.",
+            "zh": "我们把菠萝切成了小块。"
+          }
+        },
+        {
+          "en": "strawberry",
+          "left": "straw",
+          "right": "berry",
+          "zh": "草莓",
+          "kind": "special",
+          "note": "straw 帮你记住开头的拼写。整词指草莓，看到它时可以想想红色果实上的小点。",
+          "example": {
+            "en": "A ripe strawberry hung below the leaves.",
+            "zh": "一颗成熟的草莓垂在叶子下方。"
+          }
+        },
+        {
+          "en": "blueberry",
+          "left": "blue",
+          "right": "berry",
+          "zh": "蓝莓",
+          "kind": "plain",
+          "note": "看看成熟果实的蓝紫色。这里 blue 能帮助你辨认是哪种水果。",
+          "example": {
+            "en": "A blueberry rolled off the plate.",
+            "zh": "一颗蓝莓从盘子里滚了下来。"
+          }
+        },
+        {
+          "en": "blackberry",
+          "left": "black",
+          "right": "berry",
+          "zh": "黑莓",
+          "kind": "plain",
+          "note": "黑莓成熟时常呈紫黑色。留意许多小颗粒聚在一起的样子。",
+          "example": {
+            "en": "I picked a blackberry from the bush.",
+            "zh": "我从灌木丛上摘下一颗黑莓。"
+          }
+        }
+      ]
+    },
+    {
+      "topic": "出行与交通",
+      "words": [
+        {
+          "en": "airport",
+          "left": "air",
+          "right": "port",
+          "zh": "机场",
+          "kind": "image",
+          "note": "想象飞机像船只一样来来往往，机场就是这些飞机停靠和出发的地方。",
+          "example": {
+            "en": "We arrived at the airport early.",
+            "zh": "我们很早就到了机场。"
+          }
+        },
+        {
+          "en": "airplane",
+          "left": "air",
+          "right": "plane",
+          "zh": "飞机",
+          "kind": "plain",
+          "note": "表示飞机，美式英语常这样写。英式英语也常写成 aeroplane。",
+          "example": {
+            "en": "The airplane flew above the clouds.",
+            "zh": "飞机在云层上方飞行。"
+          }
+        },
+        {
+          "en": "railway",
+          "left": "rail",
+          "right": "way",
+          "zh": "铁路",
+          "kind": "plain",
+          "note": "把一条条铁轨连起来，就有了火车行驶的道路。",
+          "example": {
+            "en": "The railway runs through the valley.",
+            "zh": "铁路穿过山谷。"
+          }
+        },
+        {
+          "en": "roadside",
+          "left": "road",
+          "right": "side",
+          "zh": "路边",
+          "kind": "plain",
+          "note": "想想道路两边的树。合起来表示路边，常和 by 或 at 连用。",
+          "example": {
+            "en": "Wild flowers grew by the roadside.",
+            "zh": "野花在路边生长。"
+          }
+        },
+        {
+          "en": "motorbike",
+          "left": "motor",
+          "right": "bike",
+          "zh": "摩托车",
+          "kind": "plain",
+          "note": "想一想装有发动机的两轮车。这种车也可以叫 motorcycle。",
+          "example": {
+            "en": "A red motorbike stopped at the lights.",
+            "zh": "一辆红色摩托车在红绿灯前停了下来。"
+          }
+        },
+        {
+          "en": "wheelchair",
+          "left": "wheel",
+          "right": "chair",
+          "zh": "轮椅",
+          "kind": "plain",
+          "note": "带轮子的椅子能帮助人移动。比较一下它和 armchair 的结构。",
+          "example": {
+            "en": "She moved her wheelchair closer to the table.",
+            "zh": "她把轮椅移到离桌子更近的地方。"
+          }
+        },
+        {
+          "en": "crosswalk",
+          "left": "cross",
+          "right": "walk",
+          "zh": "人行横道",
+          "kind": "plain",
+          "note": "行人步行横穿马路的地方。美式英语常这样说，英式英语常说 pedestrian crossing。",
+          "example": {
+            "en": "We used the crosswalk near our school.",
+            "zh": "我们走了学校附近的人行横道。"
+          }
+        },
+        {
+          "en": "sidewalk",
+          "left": "side",
+          "right": "walk",
+          "zh": "人行道",
+          "kind": "plain",
+          "note": "沿着马路一侧供人行走的路。美式英语常这样说，英式英语常说 pavement。",
+          "example": {
+            "en": "They walked along the sidewalk.",
+            "zh": "他们沿着人行道走。"
+          }
+        },
+        {
+          "en": "footbridge",
+          "left": "foot",
+          "right": "bridge",
+          "zh": "人行桥",
+          "kind": "plain",
+          "note": "供行人步行通过的桥。foot 可以让你想起短语 on foot。",
+          "example": {
+            "en": "A wooden footbridge spans the stream.",
+            "zh": "一座木制人行桥横跨小溪。"
+          }
+        },
+        {
+          "en": "spaceship",
+          "left": "space",
+          "right": "ship",
+          "zh": "宇宙飞船",
+          "kind": "image",
+          "note": "像船在海上航行一样，它在太空中飞行。用熟悉的船来想象这种航天器。",
+          "example": {
+            "en": "The spaceship flew past the moon.",
+            "zh": "宇宙飞船从月球旁飞过。"
+          }
+        }
+      ]
+    }
+  ]
+}

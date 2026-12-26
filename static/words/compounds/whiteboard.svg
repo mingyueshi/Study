@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#bef4d5"/><stop offset="1" stop-color="#fff8d9"/></linearGradient></defs>
+<path d="M0 0H320V240H0Z" fill="url(#sky)"/>
+<g opacity="0.14"><ellipse cx="160" cy="210" rx="97" ry="10" fill="#254353"/></g>
+<rect x="29" y="26" width="262" height="172" rx="8" fill="#efaf62" stroke="#254353" stroke-width="4"/><rect x="40" y="36" width="240" height="151" rx="5" fill="#fffefd" stroke="#254353" stroke-width="4"/><rect x="20" y="192" width="280" height="14" rx="5" fill="#efaf62" stroke="#254353" stroke-width="4"/>
+<rect x="82" y="87" width="55" height="55" rx="2" fill="#bae5f6" stroke="#559bdd" stroke-width="4"/>
+<path d="M70 86L108 55L148 86Z" fill="#ff9fb0" stroke="#f46258" stroke-width="4"/>
+<circle cx="220" cy="71" r="21" fill="#ffcc45" stroke="#ff9740" stroke-width="4"/>
+<path d="M66 149H246" fill="none" stroke="#54b676" stroke-width="7"/>
+<rect x="181" y="174" width="67" height="12" rx="5" fill="#3f6db6" stroke="#254353" stroke-width="4"/>
+</svg>

@@ -1,0 +1,4 @@
+<a class="relative-word" href="{{ node.url }}" data-relative="{{ node.en }}" data-pronounce="{{ node.speech|default:node.en }}"{% if node.selected %} aria-current="true"{% endif %}>
+  <b lang="en">{% include 'words/tree_segments.html' %}</b>
+  <span>{{ node.zh }}</span>
+</a>

@@ -1,0 +1,93 @@
+<section class="tree-lab" id="tree-workspace" aria-labelledby="lab-title">
+  <header class="lab-bar">
+    <h2 id="lab-title">构词实验室</h2>
+    <div class="lab-controls">
+      {% if lab_demo %}<a href="#lab-combine" class="tree-tool" data-demo-combine>自己试着拼 ↓</a>{% endif %}
+      <a href="{{ lab_demo_start.url }}" class="tree-tool" data-demo-open{% if lab_demo %} hidden{% endif %}>看 <span lang="en">{{ lab_demo_start.base }}</span> 的字母变化</a>
+      <a href="{{ lab_next.url }}" class="tree-tool">换个示范 →</a>
+    </div>
+  </header>
+  {% if lab_fallback %}<p role="status">这个链接里的成分没找到，先从 happy 开始试试。</p>{% endif %}
+  {% if lab_demo %}{% include 'words/tree_lab_demo.html' %}{% endif %}
+  <form id="lab-combine" action="{% url 'words-tree' %}#tree-workspace" method="get" data-lab-form autocomplete="off">
+    <input type="hidden" name="root" value="lab">
+    <div class="lab-pieces">
+      {% for part in lab_parts %}
+      {% if not forloop.first %}<span aria-hidden="true">＋</span>{% endif %}
+      <div class="lab-{{ part.name }}">
+        <label for="lab-{{ part.name }}">{{ part.label }}</label>
+        <select name="{{ part.name }}" id="lab-{{ part.name }}" aria-describedby="lab-{{ part.name }}-note">
+          {% for option in part.options %}
+          <option value="{{ option.value }}" data-note="{{ option.note }}"{% if option.value == part.selected %} selected{% endif %}>{{ option.title }}</option>
+          {% endfor %}
+        </select>
+        <small id="lab-{{ part.name }}-note" data-part-note>{{ part.note }}</small>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="lab-controls">
+      <button class="button" type="submit" data-lab-build>试着组合</button>
+      <span data-lab-guide role="status">{% if lab_changes_only %}这组词要单独观察。点下方「还可以这样变」里的词，看看哪里不同。{% elif lab_change %}正在看「{{ lab_change }}」的变化。想试试别的组合，可以在上面选择词缀。{% else %}换一块，猜猜拼写和意思会怎么变。词缀可以选「不加」。{% endif %}</span>
+    </div>
+  </form>
+  <div data-lab-result="{{ lab_result }}" id="tree-panel">
+    {% if lab_word %}
+    {% if lab_steps|length > 1 %}
+    <div class="lab-bar">
+      <h3>从 <span lang="en">{{ lab_base }}</span> 出发</h3>
+      <button type="button" class="tree-tool" data-lab-next hidden>分步看</button>
+    </div>
+    {% endif %}
+    <ol class="lab-steps" aria-live="polite" aria-label="构词步骤">
+      {% for node in lab_steps %}
+      <li data-lab-step class="lab-{{ node.role }}">
+        <div class="lab-stage">{{ node.stage }}</div>
+        <div>
+          <p class="lab-term"><b lang="en" data-lab-word>{% include 'words/tree_segments.html' %}</b>
+            <button class="tree-tool" type="button" data-lab-say="{{ node.speech|default:node.en }}" aria-label="朗读 {{ node.en }}" hidden>听单词</button>
+          </p>
+          <p class="lab-meaning">{{ node.pos }} · {{ node.zh }}</p>
+        </div>
+        <p class="lab-note">{{ node.note }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+    <div class="lab-conclusion" data-lab-conclusion>
+      <p class="lab-tip">{{ lab_tip }}</p>
+      <div class="lab-example">
+        <div><p lang="en">{{ lab_word.example.en }}</p><p>{{ lab_word.example.zh }}</p></div>
+        <button type="button" class="tree-tool" data-lab-say="{{ lab_word.example.en }}" hidden>听例句</button>
+      </div>
+      <div class="lab-links">
+        {% if lab_word.entry %}<a href="{% url 'words-tree' %}?root=morphology&amp;entry={{ lab_word.entry }}#tree-panel">看构词卡 →</a>
+        {% else %}<a href="{% url 'words-tree' %}?root=family&amp;branch=family-{{ lab_base }}&amp;word={{ lab_word.en }}#tree-panel">看单词家谱 →</a>{% endif %}
+        <a href="{% url 'dictionary' %}?q={{ lab_word.en }}">查词典 →</a>
+        <a href="{{ lab_mistake }}" data-lab-mistake>看看容易选错的搭配 →</a>
+      </div>
+      {% include 'words/tree_related.html' with related=lab_related %}
+    </div>
+    {% else %}
+    <div class="lab-feedback">
+      {% if lab_correction %}
+      <h3>这里要换个搭配</h3>
+      <p>{{ lab_reason }}</p>
+      <a href="{{ lab_correction.url }}" class="tree-tool" data-lab-suggestion>试试 {{ lab_correction.word }} →</a>
+      {% else %}
+      <h3>这个组合暂未收录</h3>
+      <p>有些搭配只在特定的语境中使用。先看看下面已有的例词，再对照词典核实你的猜想。</p>
+      {% endif %}
+    </div>
+    {% endif %}
+    <p data-lab-status role="status"></p>
+  </div>
+  <div class="lab-choices">
+    <h3>还可以这样变</h3>
+    {% for base, choices in lab_choices.items %}
+    <div data-lab-choices="{{ base }}"{% if base != lab_base %} hidden{% endif %}>
+      {% for item in choices %}
+      <a class="tree-tool" lang="en" data-lab-choice href="{{ item.url }}"{% if item.change %} data-lab-change="{{ item.word }}"{% endif %}{% if lab_word.en == item.word %} aria-current="true"{% endif %}>{{ item.word }}</a>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</section>

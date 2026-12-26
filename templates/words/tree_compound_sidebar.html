@@ -1,0 +1,18 @@
+<details class="study-reading-group" open>
+  <summary>复合词（{{ compound_words|length }}）</summary>
+  <nav class="study-reading-links" aria-label="复合词目录">
+    {% regroup compound_words by topic as topics %}
+    {% for group in topics %}
+    <details class="tree-side-families"{% if group.grouper == compound_topic %} open{% endif %}>
+      <summary>{{ group.grouper }}（{{ group.list|length }}）</summary>
+      <div class="study-reading-links">
+        {% for item in group.list %}
+        <a href="?root=compound&amp;word={{ item.en }}{% if compound_split %}&amp;mode=split{% endif %}#tree-workspace" data-compound-link="{{ item.en }}"{% if item.en == compound.en %} aria-current="true"{% endif %}>
+          <span lang="en">{{ item.en }}</span>{% if not compound_split %}<small>{{ item.zh }}</small>{% endif %}
+        </a>
+        {% endfor %}
+      </div>
+    </details>
+    {% endfor %}
+  </nav>
+</details>

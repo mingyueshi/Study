@@ -1,12 +1,74 @@
-"""词以类聚。拼写家族和词根词缀树分别从课程文件读取例词。"""
+"""词以类聚的课程、构词实验和专项练习。"""
+from random import sample
 
+from django.contrib.auth.views import redirect_to_login
 from django.shortcuts import redirect, render
+from django.templatetags.static import static
 from django.urls import reverse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
 
+from .compounds import compound_context
 from .families import ROOT_KEY as SPELLING_ROOT_KEY, load_spelling_root
 from .morphology import ROOT_KEY as MORPHOLOGY_ROOT_KEY, load_data as load_morphology_data, load_morphology_root
+from .tree_connections import PRACTICE_KINDS, compound_links, explore_context, related_links, tree_url
+from .tree_growth import personal_questions
+from .tree_lab import lab_context
+from .tree_lab_demos import demo_context
+from .tree_lessons import LESSON_ROOTS, lesson_context, lesson_root
+from .tree_practice import get_questions
+from .tree_reading import get_passages
+from .tree_review import INTERVALS, review_history
+from .tree_skills import SKILLS
+
+
+def practice_context(request, personal=None):
+    questions = get_questions()
+    kind = request.GET.get('kind', '')
+    if personal or kind not in PRACTICE_KINDS:
+        kind = 'all'
+    sizes = ('5', '10', '20', 'all')
+    size = request.GET.get('size', '')
+    pool = [q for q in questions if kind == 'all' or q['kind'] == kind]
+    if personal:
+        indexed = {q['id']: q for q in pool}
+        pool = [indexed[qid] for qid in personal]
+    # 无脚本时仍可按题型逐道阅读并展开解析。
+    selected = request.GET.get('question')
+    passages = {
+        key: {**item, 'image': static(f'words/readings/{key}.svg')}
+        for key, item in get_passages().items()
+    }
+    first = next((q for q in pool if q['id'] == selected), None)
+    if first is None and kind == 'reading':
+        passage = request.GET.get('passage')
+        if passage not in passages and passage != 'all':
+            passage = 'strong'
+        first = next((q for q in pool if q['passage'] == passage), None)
+    first = first or pool[0]
+    sample_passage = None
+    if first['kind'] == 'reading':
+        article = passages[first['passage']]
+        gaps = {q['id']: q['target'] for q in questions if q.get('passage') == first['passage']}
+        sample_passage = {**article, 'lines': [
+            {**line, 'masked': gaps.get(line['question'], line['en'])} for line in article['lines']
+        ]}
+    choices = sample(first['choices'], len(first['choices']))
+    if first['kind'] == 'build' and ''.join(choices) == first['answer']:
+        choices.reverse()
+    return {
+        'review_history': review_history(request.user), 'review_skills': SKILLS, 'review_intervals': INTERVALS,
+        'questions': questions, 'practice_kind': kind, 'practice_size': size if size in sizes else '10',
+        'practice_sizes': sizes, 'personal': personal,
+        'practice_kinds': [
+            {'key': key, 'name': name, 'count': sum(key == 'all' or q['kind'] == key for q in questions)}
+            for key, name in PRACTICE_KINDS.items()
+        ],
+        'sample_question': first, 'sample_kind': PRACTICE_KINDS[first['kind']], 'sample_choices': choices,
+        'passages': passages, 'sample_passage': sample_passage,
+        'sample_reasons': sample(first['reasons'], len(first['reasons'])) if first['kind'] == 'correct' else [],
+        'next_question': pool[(pool.index(first) + 1) % len(pool)],
+    }
 
 
 def iter_paths(nodes, parents=()):
@@ -82,19 +144,65 @@ def tree_page(request):
     query = request.GET.get('q', '').strip()[:60]
     within = request.GET.get('within', '').strip()[:80]
 
+    if request.GET.get('scope') == 'all':
+        return redirect(tree_url('explore', 'tree-results', q=query))
+    if root_key == 'explore':
+        return render(request, 'words/tree.html', {
+            'selected_root': {'key': root_key, 'zh': '一词多学'}, 'is_explore': True,
+            **explore_context(query, request.GET.get('page')),
+        })
+    if root_key == 'compound':
+        context = compound_context(request)
+        word_card = context['compound']
+        return render(request, 'words/tree.html', {
+            'selected_root': {'key': root_key, 'zh': '复合词工坊'}, 'is_compound': True,
+            'compound_related': compound_links(word_card) if word_card else [], **context,
+        })
+    if root_key == 'lab':
+        context = lab_context(request)
+        context.update(demo_context(request, context))
+        result = context['lab_word']
+        # 实验室已保留原有的家谱或构词卡直达链接。
+        source = 'morphology' if result and result.get('entry') else 'family'
+        return render(request, 'words/tree.html', {
+            'selected_root': {'key': root_key, 'zh': '构词实验室'}, 'is_lab': True,
+            'lab_related': related_links(result['en'], root_key, exclude=source) if result else [], **context,
+        })
+    if root_key == 'practice':
+        personal = None
+        if request.GET.get('plan') == 'personal':
+            if not request.user.is_authenticated:
+                return redirect_to_login(request.get_full_path())
+            personal = personal_questions(request.user)
+            if not personal:
+                return redirect(reverse('words-tree-growth', fragment='personal'))
+        return render(request, 'words/tree.html', {
+            'selected_root': {'key': root_key, 'zh': '专项练习'}, 'is_practice': True,
+            **practice_context(request, personal),
+        })
+
     # 兼容省略 root 的家族链接。过去单独的 word 链接指向场景词。
     if not root_key:
         if branch == SPELLING_ROOT_KEY or branch.startswith('spelling-'):
             root_key = SPELLING_ROOT_KEY
         elif entry_id or branch == MORPHOLOGY_ROOT_KEY or branch.startswith('morph-'):
             root_key = MORPHOLOGY_ROOT_KEY
-    if word and root_key not in (SPELLING_ROOT_KEY, MORPHOLOGY_ROOT_KEY):
+        elif branch.partition('-')[0] in LESSON_ROOTS:
+            root_key = branch.partition('-')[0]
+    if word and root_key not in (SPELLING_ROOT_KEY, MORPHOLOGY_ROOT_KEY, *LESSON_ROOTS):
         return redirect(reverse('scenario-words', query={'word': word}))
 
     is_morphology = root_key == MORPHOLOGY_ROOT_KEY
-    root = load_morphology_root() if is_morphology else load_spelling_root()
+    if root_key in LESSON_ROOTS:
+        root = lesson_root(root_key)
+    else:
+        root = load_morphology_root() if is_morphology else load_spelling_root()
     paths = {path[-1]['id']: path for path in iter_paths([root])}
     path, selected_word = select_word(paths, branch, word, entry_id)
+    if root_key in LESSON_ROOTS:
+        if len(path) < 2:
+            path = (root, root['children'][0])
+        selected_word = selected_word or path[-1]['words'][0]
     path_ids = [node['id'] for node in path]
     if within not in paths:
         within = ''
@@ -116,11 +224,24 @@ def tree_page(request):
                           'forms': family['forms'], 'meaning': family['meaning']}
                          for category in root['children'] for family in category['children']],
         }
+    lesson, link_map = {}, {}
+    if root_key in LESSON_ROOTS:
+        lesson = lesson_context(root, path[-1], selected_word, query, within)
+        for node in lesson['nodes']:
+            node['related'] = related_links(node['en'], root_key)
+    else:
+        # 两棵树原地换卡，只下发本树需要的关联，不随页加载题库或工坊素材。
+        for item in iter_words([root]):
+            en = item['en']
+            if links := related_links(en, root['key']):
+                link_map[en] = links
     return render(request, 'words/tree.html', {
+        **lesson,
         'selected_root': root, 'path_ids': path_ids, 'active_branch': active_branch,
-        'query': query, 'within': within, 'search_results': results, 'match_count': match_count,
+        'word_query': word.lower(), 'query': query, 'within': within, 'search_results': results, 'match_count': match_count,
         'clear_search_url': reverse('words-tree', query=clear_params, fragment='tree-panel' if selected_word else 'tree-workspace'),
-        'selected_word': selected_word, 'is_spelling': not is_morphology, 'is_morphology': is_morphology,
+        'selected_word': selected_word, 'is_spelling': root['key'] == SPELLING_ROOT_KEY, 'is_morphology': is_morphology,
         'morphology_data': load_morphology_data() if is_morphology else None,
-        'morphology_payload': morphology_payload,
+        'morphology_payload': morphology_payload, 'link_map': link_map,
+        'selected_related': link_map.get(selected_word['en']) if selected_word else None,
     })

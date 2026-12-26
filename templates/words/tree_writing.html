@@ -1,0 +1,25 @@
+<section class="reading-story" data-story hidden aria-labelledby="story-title">
+  <div class="story-header">
+    <img data-story-image width="240" height="150" alt="">
+    <div>
+      <p data-story-topic></p>
+      <h4 id="story-title" data-story-title lang="en"></h4>
+      <p data-story-name hidden></p>
+      <div class="practice-tools">
+        <button class="tree-tool" type="button" data-translate aria-pressed="false">显示中文</button>
+        <button class="tree-tool" type="button" data-narrate>听整篇</button>
+      </div>
+    </div>
+  </div>
+  <div data-lines></div>
+  <p data-story-note></p>
+</section>
+<div class="writing-base" data-base-row hidden>
+  <span>词基 <b data-stem lang="en"></b></span>
+  <label for="practice-input" data-writing-label>写出合适的词形</label>
+</div>
+<div data-fix-where hidden>
+  <p class="fix-label">① 找错误 <span>点一个有问题的字母。漏字时，点缺口旁边的字母。</span></p>
+  <div data-typo role="group" aria-label="找出错拼的位置"></div>
+  <label class="fix-label" for="practice-input">② 改错误 <span>可以直接在框里删、改或补字母。</span></label>
+</div>

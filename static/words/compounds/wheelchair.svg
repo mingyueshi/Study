@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f0eaff"/><stop offset="1" stop-color="#ffefd5"/></linearGradient></defs>
+<path d="M0 0H320V240H0Z" fill="url(#sky)"/>
+<g opacity="0.14"><ellipse cx="160" cy="212" rx="122" ry="10" fill="#254353"/></g>
+<path d="M66 35H91L125 135H206L231 182H265" fill="none" stroke="#254353" stroke-width="13"/>
+<rect x="87" y="39" width="28" height="95" rx="5" fill="#559bdd" stroke="#254353" stroke-width="4"/>
+<rect x="98" y="107" width="116" height="29" rx="5" fill="#559bdd" stroke="#254353" stroke-width="4"/>
+<circle cx="215" cy="190" r="20" fill="#37436d" stroke="#254353" stroke-width="4"/>
+<circle cx="215" cy="190" r="9" fill="#bae5f6" stroke="#254353" stroke-width="4"/>
+<circle cx="111" cy="147" r="64" fill="#254353" stroke="#254353" stroke-width="4"/>
+<circle cx="111" cy="147" r="50" fill="#e2f6ff" stroke="#254353" stroke-width="4"/>
+<g transform="translate(111 147) rotate(0.0) scale(1)"><path d="M0 0V50" fill="none" stroke="#8ba4b5" stroke-width="3"/></g><g transform="translate(111 147) rotate(36.0) scale(1)"><path d="M0 0V50" fill="none" stroke="#8ba4b5" stroke-width="3"/></g><g transform="translate(111 147) rotate(72.0) scale(1)"><path d="M0 0V50" fill="none" stroke="#8ba4b5" stroke-width="3"/></g><g transform="translate(111 147) rotate(108.0) scale(1)"><path d="M0 0V50" fill="none" stroke="#8ba4b5" stroke-width="3"/></g><g transform="translate(111 147) rotate(144.0) scale(1)"><path d="M0 0V50" fill="none" stroke="#8ba4b5" stroke-width="3"/></g><g transform="translate(111 147) rotate(180.0) scale(1)"><path d="M0 0V50" fill="none" stroke="#8ba4b5" stroke-width="3"/></g><g transform="translate(111 147) rotate(216.0) scale(1)"><path d="M0 0V50" fill="none" stroke="#8ba4b5" stroke-width="3"/></g><g transform="translate(111 147) rotate(252.0) scale(1)"><path d="M0 0V50" fill="none" stroke="#8ba4b5" stroke-width="3"/></g><g transform="translate(111 147) rotate(288.0) scale(1)"><path d="M0 0V50" fill="none" stroke="#8ba4b5" stroke-width="3"/></g><g transform="translate(111 147) rotate(324.0) scale(1)"><path d="M0 0V50" fill="none" stroke="#8ba4b5" stroke-width="3"/></g>
+<circle cx="111" cy="147" r="13" fill="#559bdd" stroke="#254353" stroke-width="4"/>
+</svg>

@@ -1,0 +1,884 @@
+{
+  "schema_version": 1,
+  "groups": [
+    {
+      "id": "rime-at",
+      "topic": "spelling",
+      "skill": "spelling",
+      "title": "换掉开头的一个字母",
+      "origins": [
+        "spell-cat"
+      ],
+      "contrast": "把 cat 开头的 c 换成 h 得到 hat，换成 m 得到 mat。三个词的 -at 拼写和读音都相同。",
+      "questions": [
+        {
+          "word": "hat",
+          "peer": "cat",
+          "clue": "太阳很晒，出门前戴在头上。"
+        },
+        {
+          "word": "mat",
+          "peer": "cat",
+          "clue": "进门时，可以在上面蹭掉鞋底的泥。"
+        }
+      ]
+    },
+    {
+      "id": "rime-and",
+      "topic": "spelling",
+      "skill": "spelling",
+      "title": "听清鼻音后面的收尾",
+      "origins": [
+        "spell-hand"
+      ],
+      "contrast": "hand、sand、band 都以 -and 结尾。读到鼻音 /n/ 后，别忘了最后还有个 d。",
+      "questions": [
+        {
+          "word": "sand",
+          "peer": "hand",
+          "clue": "海边的小朋友用它堆城堡。"
+        },
+        {
+          "word": "band",
+          "peer": "hand",
+          "clue": "鼓手和吉他手一起排练，他们组成了一个小团体。"
+        }
+      ]
+    },
+    {
+      "id": "rime-ock",
+      "topic": "spelling",
+      "skill": "spelling",
+      "title": "短元音后面写几个字母",
+      "origins": [
+        "spell-clock"
+      ],
+      "contrast": "clock、rock、sock 的末尾都写 ck。两个字母合起来只发一个 /k/ 音。",
+      "questions": [
+        {
+          "word": "rock",
+          "peer": "clock",
+          "clue": "海浪拍打着岸边坚硬的石头。"
+        },
+        {
+          "word": "sock",
+          "peer": "clock",
+          "clue": "洗完衣服，一双里只剩下了一只。"
+        }
+      ]
+    },
+    {
+      "id": "rime-ish",
+      "topic": "spelling",
+      "skill": "spelling",
+      "title": "听到末尾的沙沙声",
+      "origins": [
+        "spell-fish"
+      ],
+      "contrast": "fish 里的 -ish 也能跟在 d 和 w 后面，写成 dish 和 wish。末尾的 /ʃ/ 用 sh 两个字母表示。",
+      "questions": [
+        {
+          "word": "dish",
+          "peer": "fish",
+          "clue": "用它盛菜，吃完饭要洗干净。"
+        },
+        {
+          "word": "wish",
+          "peer": "fish",
+          "clue": "吹灭生日蜡烛前，闭上眼睛在心里许一个。"
+        }
+      ]
+    },
+    {
+      "id": "rime-ake",
+      "topic": "spelling",
+      "skill": "spelling",
+      "title": "听不见的末尾字母",
+      "origins": [
+        "spell-cake"
+      ],
+      "contrast": "cake、lake 和 bake 都保留末尾不单独发音的 e。读一读这三个词，听听中间 a 的读音。",
+      "questions": [
+        {
+          "word": "lake",
+          "peer": "cake",
+          "clue": "群山之间的一大片水面上漂着小船。"
+        },
+        {
+          "word": "bake",
+          "peer": "cake",
+          "clue": "把揉好的面团送进烤箱做成面包。"
+        }
+      ]
+    },
+    {
+      "id": "rime-eam",
+      "topic": "spelling",
+      "skill": "spelling",
+      "title": "词头多一个音，词尾照旧",
+      "origins": [
+        "spell-dream"
+      ],
+      "contrast": "dream 的 -eam 在 steam 和 stream 里都能找到。把 st 换成 str，就从蒸汽变成了小溪。",
+      "questions": [
+        {
+          "word": "steam",
+          "peer": "dream",
+          "clue": "水烧开时，水壶嘴里冒出的气体。"
+        },
+        {
+          "word": "stream",
+          "peer": "dream",
+          "clue": "山坡上流下来的水绕过石头，汇成一条小水流。"
+        }
+      ]
+    },
+    {
+      "id": "rime-own",
+      "topic": "spelling",
+      "skill": "spelling",
+      "title": "一个词尾配上不同的开头",
+      "origins": [
+        "spell-crown"
+      ],
+      "contrast": "crown 的开头是 cr，town 的开头是 t，clown 的开头是 cl。它们的 -own 都读 /aʊn/。",
+      "questions": [
+        {
+          "word": "town",
+          "peer": "crown",
+          "clue": "这地方比村庄大，又没有大城市那么繁忙。"
+        },
+        {
+          "word": "clown",
+          "peer": "crown",
+          "clue": "他戴着红鼻子，踩着大鞋子逗大家笑。"
+        }
+      ]
+    },
+    {
+      "id": "rime-ight",
+      "topic": "spelling",
+      "skill": "spelling",
+      "title": "一个韵脚里的四个字母",
+      "origins": [
+        "spell-night"
+      ],
+      "contrast": "night、bright、flight 的 -ight 都读 /aɪt/。中间的 gh 不单独发音，拼写时却要留下来。",
+      "questions": [
+        {
+          "word": "bright",
+          "peer": "night",
+          "clue": "窗帘一拉开，屋子里一下子有了充足的光。"
+        },
+        {
+          "word": "flight",
+          "peer": "night",
+          "clue": "小鸟第一次离开树枝，拍着翅膀在空中前进。"
+        }
+      ]
+    },
+    {
+      "id": "compound-light",
+      "topic": "compound",
+      "skill": "split",
+      "title": "同一个词块，前后位置会变",
+      "origins": [
+        "split-sunlight",
+        "split-starlight"
+      ],
+      "contrast": "sun + light 和 star + light 说光来自哪里。moon + light → moonlight 也是这样。light + house → lighthouse 中，灯光的词块跑到了左边。",
+      "questions": [
+        {
+          "word": "moonlight",
+          "cuts": [
+            3,
+            5
+          ],
+          "hint": "先找表示月亮的词，再看看剩下的字母能不能表示光。"
+        },
+        {
+          "word": "lighthouse",
+          "cuts": [
+            4,
+            6
+          ],
+          "hint": "从后面找表示房屋的那个词，检查前面是不是完整的词。"
+        }
+      ]
+    },
+    {
+      "id": "compound-rain",
+      "topic": "compound",
+      "skill": "split",
+      "title": "从天气找到分界线",
+      "origins": [
+        "split-raindrop",
+        "split-rainforest"
+      ],
+      "contrast": "raindrop、rainforest 都从 rain 开始。rain + bow → rainbow 让人想起雨后的弧线，rain + coat → raincoat 说的是外套的用途。",
+      "questions": [
+        {
+          "word": "rainbow",
+          "cuts": [
+            3,
+            5
+          ],
+          "hint": "右边的部分表示弓，可以把它想成天边的弧线。"
+        },
+        {
+          "word": "raincoat",
+          "cuts": [
+            2,
+            5
+          ],
+          "hint": "找出后面表示外套的词，前面的词告诉你什么天气会穿它。"
+        }
+      ]
+    },
+    {
+      "id": "compound-sea",
+      "topic": "compound",
+      "skill": "split",
+      "title": "找到栖息地和动物的分界",
+      "origins": [
+        "split-seashell",
+        "split-seaweed"
+      ],
+      "contrast": "seashell、seaweed 的左边都能找到 sea。sea + horse → seahorse 借马头的形状记住海马，sea + gull → seagull 则提示常在海边见到这种鸟。",
+      "questions": [
+        {
+          "word": "seahorse",
+          "cuts": [
+            2,
+            4
+          ],
+          "hint": "看后面哪几个字母能组成陆地上一种会奔跑的动物的名字。"
+        },
+        {
+          "word": "seagull",
+          "cuts": [
+            2,
+            4
+          ],
+          "hint": "先找出表示大海的那个词，检查右边有没有留下表示鸥的完整单词。"
+        }
+      ]
+    },
+    {
+      "id": "compound-school",
+      "topic": "compound",
+      "skill": "context",
+      "title": "教室里，在哪儿写字",
+      "origins": [
+        "context-textbook",
+        "context-bookmark",
+        "context-whiteboard"
+      ],
+      "contrast": "textbook 用来读课文，notebook 用来记笔记。whiteboard 和 blackboard 的右边都是 board，书写工具却可能不同。",
+      "questions": [
+        {
+          "word": "notebook",
+          "sentence": "I opened my notebook to a blank page and wrote down the date.",
+          "prompt": "我把笔记本翻到空白页，写下了日期。",
+          "hint": "这里需要一本能让自己写笔记的本子。",
+          "reason": "空白页和记下日期说明要选能写笔记的本子。",
+          "distractors": [
+            "bookmark",
+            "schoolbag"
+          ]
+        },
+        {
+          "word": "blackboard",
+          "sentence": "Our teacher drew a map on the blackboard with a piece of chalk.",
+          "prompt": "老师用一支粉笔在黑板上画了张地图。",
+          "hint": "找出表示粉笔的词，想想这种笔适合在哪儿画图。",
+          "reason": "粉笔和画地图这两个线索指向教室里的黑板。",
+          "distractors": [
+            "whiteboard",
+            "bookshelf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compound-fruit",
+      "topic": "compound",
+      "skill": "context",
+      "title": "水果摊上的外形线索",
+      "origins": [
+        "context-strawberry",
+        "context-blueberry"
+      ],
+      "contrast": "strawberry、blueberry 和 blackberry 都保留 berry。pineapple 的后半部分虽然是 apple，整个词指的却是菠萝。",
+      "questions": [
+        {
+          "word": "blackberry",
+          "sentence": "I picked a ripe blackberry from a thorny bush and stained my fingers purple.",
+          "prompt": "我从带刺的灌木上摘了一颗成熟的黑莓，手指都染成了紫色。",
+          "hint": "这种浆果成熟时颜色很深，词的左半边说的是颜色。",
+          "reason": "灌木带刺，果汁把手指染成了紫色。找左边表示黑色的浆果名。",
+          "distractors": [
+            "strawberry",
+            "watermelon"
+          ]
+        },
+        {
+          "word": "pineapple",
+          "sentence": "Dad cut the spiky green crown off the pineapple before slicing the yellow fruit.",
+          "prompt": "爸爸切掉菠萝顶上尖尖的绿叶，再把黄色果肉切片。",
+          "hint": "哪种水果顶上有一簇像王冠的叶子？",
+          "reason": "尖尖的绿叶长在顶部，里面是黄色的果肉。整词指这种热带水果。",
+          "distractors": [
+            "blueberry",
+            "watermelon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compound-game",
+      "topic": "compound",
+      "skill": "context",
+      "title": "看动作，猜球类",
+      "origins": [
+        "context-baseball",
+        "context-basketball",
+        "context-goalkeeper"
+      ],
+      "contrast": "baseball 和 basketball 都以 ball 结尾。football 的前半部分提示用脚踢，volleyball 的前半部分提示球落地前就要击回去。",
+      "questions": [
+        {
+          "word": "football",
+          "sentence": "We played football after school and I kicked the ball into the goal.",
+          "prompt": "放学后我们踢足球，我把球踢进了球门。",
+          "hint": "在句子里找表示用脚踢和球门的词。",
+          "reason": "球被踢进了球门，这里说的是足球运动。",
+          "distractors": [
+            "baseball",
+            "basketball"
+          ]
+        },
+        {
+          "word": "volleyball",
+          "sentence": "In volleyball we use our hands to hit the ball over a high net.",
+          "prompt": "打排球时，我们用手把球击过高网。",
+          "hint": "这里有一张高网，球员用手击球。",
+          "reason": "要把球隔着高网击给对方，符合排球的玩法。",
+          "distractors": [
+            "basketball",
+            "baseball"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plural-change",
+      "topic": "irregular",
+      "skill": "plural",
+      "title": "表示多个时，词中间也会变",
+      "origins": [
+        "fill-swimsuits",
+        "fill-waterfalls",
+        "fill-experiments",
+        "correct-experiments",
+        "correct-successes",
+        "reading-snowflakes",
+        "reading-snowballs",
+        "reading-observations"
+      ],
+      "contrast": "对比一个和多个。experiment → experiments 加 s，success → successes 加 es。mouse → mice 和 foot → feet 都会改变中间的元音，不能只往末尾加 s。",
+      "questions": [
+        {
+          "word": "mice",
+          "peer": "rice",
+          "clue": "粮仓里有好几只。",
+          "from": "mouse"
+        },
+        {
+          "word": "feet",
+          "peer": "sweet",
+          "clue": "走过沙滩后，我的两只脚上都沾满了沙子。",
+          "from": "foot"
+        }
+      ]
+    },
+    {
+      "id": "past-vowels",
+      "topic": "irregular",
+      "skill": "tense",
+      "title": "说起昨天，听听中间的音",
+      "origins": [
+        "apply-led",
+        "correct-led",
+        "fill-knew",
+        "correct-knew"
+      ],
+      "contrast": "lead → led、know → knew 说的是过去的事。sing → sang 和 find → found 也要换掉词里的一部分，四组变化分别记。",
+      "questions": [
+        {
+          "word": "sang",
+          "peer": "bang",
+          "clue": "昨天清晨，小鸟在窗外唱了好一阵子。",
+          "from": "sing"
+        },
+        {
+          "word": "found",
+          "peer": "round",
+          "clue": "昨天终于在沙发下面找到了钥匙。",
+          "from": "find"
+        }
+      ]
+    },
+    {
+      "id": "past-short",
+      "topic": "irregular",
+      "skill": "tense",
+      "title": "把过去的动作放回句子",
+      "origins": [
+        "fill-outran",
+        "fill-regrew"
+      ],
+      "contrast": "outran 和 regrew 没有用 -ed。说起昨天带队和当时知道的事，分别用 lead → led、know → knew。留意这两个词各自变化的地方。",
+      "questions": [
+        {
+          "word": "led",
+          "sentence": "Last Friday Maya led our class to the new library.",
+          "prompt": "上周五，玛雅带着全班去了新图书馆。",
+          "hint": "主语后需要一个表示过去带路的动词。",
+          "reason": "上周五已经过去了。lead 的过去式是 led，写的时候少了 a。",
+          "distractors": [
+            "lead",
+            "leader"
+          ]
+        },
+        {
+          "word": "knew",
+          "sentence": "I knew the tune as soon as Dad played the first note.",
+          "prompt": "爸爸一奏出第一个音，我就知道是哪首曲子。",
+          "hint": "这是回想当时的事，留心后半句里表示演奏的过去式。",
+          "reason": "played 说的是当时的演奏。表示那一刻就知道，用 know 的过去式 knew。",
+          "distractors": [
+            "know",
+            "knowledge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "past-with-prefix",
+      "topic": "irregular",
+      "skill": "tense",
+      "title": "留住前缀，改变后面的动词",
+      "origins": [
+        "form-rebuilt"
+      ],
+      "contrast": "rebuild → rebuilt 保留 re-，把 build 换成 built。同样地，outrun → outran 留住 out-，regrow → regrew 留住 re-。后面的动词各有自己的过去式。",
+      "questions": [
+        {
+          "word": "outran",
+          "sentence": "Yesterday the little fox outran the farmer and vanished into the woods.",
+          "prompt": "昨天，小狐狸跑得比农夫快，一下子消失在树林里。",
+          "hint": "先找表示跑得更快的前缀，再想后面的动词怎样表示过去。",
+          "reason": "昨天跑赢了对方。保留 out-，把 run 换成 ran，得到 outran。",
+          "distractors": [
+            "outrun",
+            "runner"
+          ]
+        },
+        {
+          "word": "regrew",
+          "sentence": "The lizard regrew its tail over the next few months.",
+          "prompt": "接下来的几个月里，这只蜥蜴重新长出了尾巴。",
+          "hint": "要同时表示重新和事情已经发生。",
+          "reason": "说尾巴重新长出来，用 regrow。讲过去发生的事，保留 re-，把 grow 换成 grew，得到 regrew。",
+          "distractors": [
+            "regrow",
+            "regrowth"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "past-participle",
+      "topic": "irregular",
+      "skill": "tense",
+      "title": "名词前，过去分词也能描述特点",
+      "origins": [
+        "fill-rewritten",
+        "form-misspelled",
+        "form-undercooked"
+      ],
+      "contrast": "misspelled 和 undercooked 末尾有 -ed，rewritten 则是另一种变化。know → known、speak → spoken 也要单独记。放在名词前时，它们都能描述事物的特点。",
+      "questions": [
+        {
+          "word": "known",
+          "sentence": "The map shows all the known caves in the valley.",
+          "prompt": "这张地图标出了山谷中所有已知的洞穴。",
+          "hint": "洞穴已经被人发现了，名词前需要表示已知的词。",
+          "reason": "要说明哪些洞穴已经为人所知，用 know 的过去分词 known，末尾多一个 n。",
+          "distractors": [
+            "know",
+            "unknown"
+          ]
+        },
+        {
+          "word": "spoken",
+          "sentence": "Our project compares spoken English with written English.",
+          "prompt": "我们的课题比较英语口语和书面英语。",
+          "hint": "一边是写在纸上的，另一边是说出口的。",
+          "reason": "与 written English 对照的是 spoken English。speak 变为 spoken 后放在名词前，表示口头的。",
+          "distractors": [
+            "speaker",
+            "unspoken"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "root-watching",
+      "topic": "root",
+      "skill": "root",
+      "title": "从看这个动作，分出人和事",
+      "origins": [
+        "build-inspector",
+        "build-reinspect"
+      ],
+      "contrast": "inspector 是检查的人，reinspect 是再检查一次。inspection 指检查这件事。spectator 也有看的意思，但这个人是在观看演出或比赛。",
+      "questions": [
+        {
+          "entry": "root-spect-inspection",
+          "hint": "先找出表示仔细查看的动词。结尾说明这里说的是这件事。",
+          "distractors": [
+            "检查员",
+            "展示品"
+          ]
+        },
+        {
+          "entry": "root-spect-spectator",
+          "hint": "看比赛的人坐在看台上。注意表示人的词尾。",
+          "distractors": [
+            "裁判员",
+            "运动员"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "root-small",
+      "topic": "root",
+      "skill": "root",
+      "title": "看见表示微小的词根，再往后读",
+      "origins": [
+        "build-microbiology",
+        "meaning-microscope"
+      ],
+      "contrast": "microscope 帮助观察微小物体，microbiology 研究微生物。microchip 里的 micro- 提示尺寸，microwave 里的 micro- 则和波长有关，厨房里常用它指微波炉。",
+      "questions": [
+        {
+          "entry": "root-micro-microchip",
+          "hint": "先看表示微小的开头，再想想电子设备里的小薄片。",
+          "distractors": [
+            "扬声器",
+            "电源线"
+          ]
+        },
+        {
+          "entry": "root-micro-microwave",
+          "hint": "在厨房里，这个词常指靠电磁波加热食物的电器。",
+          "distractors": [
+            "搅拌机",
+            "电冰箱"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "root-measure",
+      "topic": "root",
+      "skill": "root",
+      "title": "量的是什么，看仪表名前半段",
+      "origins": [
+        "build-speedometer",
+        "build-pedometer",
+        "meaning-barometer"
+      ],
+      "contrast": "speedometer 量速度，pedometer 计步数，barometer 测气压。thermometer 的 therm 提示温度，altimeter 的 alt 提示高度。它们的 -meter 都和测量有关。",
+      "questions": [
+        {
+          "entry": "root-meter-thermometer",
+          "hint": "找出与冷热有关的部分，想想天气记录里用它测什么。",
+          "distractors": [
+            "雨量计",
+            "风速计"
+          ]
+        },
+        {
+          "entry": "root-meter-altimeter",
+          "hint": "开头和表示海拔的 altitude 有关。飞行时，驾驶员要知道飞机有多高。",
+          "distractors": [
+            "气压计",
+            "速度表"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "root-distance",
+      "topic": "root",
+      "skill": "root",
+      "title": "远处的声音和远处的景物",
+      "origins": [
+        "build-television"
+      ],
+      "contrast": "television 中的 tele- 提示距离。telephone 后面有声音的线索，帮助人们隔着很远说话。telescope 后面有看的线索，帮助人们观察远处的物体。",
+      "questions": [
+        {
+          "entry": "root-tele-telephone",
+          "hint": "留意和声音有关的部分。两个人可以用它隔着很远交谈。",
+          "distractors": [
+            "收音机",
+            "扩音器"
+          ]
+        },
+        {
+          "entry": "root-tele-telescope",
+          "hint": "后半部分与观察有关。想想站在山顶看远处的小船要用什么。",
+          "distractors": [
+            "显微镜",
+            "放大镜"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "root-corners",
+      "topic": "root",
+      "skill": "root",
+      "title": "前半段藏着几个角",
+      "origins": [
+        "meaning-hexagon"
+      ],
+      "contrast": "hexagon 的 hexa- 表示六。pentagon 的 penta- 表示五，octagon 的 octa- 表示八。把角数出来，就能核对这些平面图形各有几条边。",
+      "questions": [
+        {
+          "entry": "root-gon-pentagon",
+          "hint": "想象一座简笔画房子，方墙上有个三角屋顶。只沿着最外面的线数角。",
+          "distractors": [
+            "四边形",
+            "六边形"
+          ]
+        },
+        {
+          "entry": "root-gon-octagon",
+          "hint": "从正方形的四个角各剪掉一个小三角。原来的每条边都留一段，又多出几条新边？",
+          "distractors": [
+            "七边形",
+            "十边形"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chain-again",
+      "topic": "chain",
+      "skill": "tense",
+      "title": "先说再来一次，再标明时间",
+      "origins": [
+        "form-restarted",
+        "apply-repacked",
+        "apply-replanted",
+        "apply-rediscovered",
+        "apply-repainted",
+        "fill-retested",
+        "reading-repacked"
+      ],
+      "contrast": "像 pack → repack → repacked 一样，print → reprint → reprinted，check → recheck → rechecked。开头的 re- 表示再做一次，末尾的 -ed 表示这里讲的是过去的事。",
+      "questions": [
+        {
+          "word": "reprinted",
+          "sentence": "The date was wrong, so we reprinted the tickets yesterday.",
+          "prompt": "日期有误，所以昨天我们重新印了票。",
+          "hint": "票已经印过一次，昨天又印了一次，开头和结尾都要看。",
+          "reason": "print 前加 re- 表示重印。昨天已经重印了，再加 -ed，写成 reprinted。",
+          "distractors": [
+            "reprint",
+            "printer"
+          ]
+        },
+        {
+          "word": "rechecked",
+          "sentence": "After spotting a mistake, Tom rechecked every sum last night.",
+          "prompt": "发现一个错误后，汤姆昨晚重新检查了每道算式。",
+          "hint": "发现错误后又检查了一遍，时间是昨天晚上。",
+          "reason": "先用 recheck 说重新检查，再加 -ed 表示昨晚做了这件事，得到 rechecked。",
+          "distractors": [
+            "recheck",
+            "checklist"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chain-people",
+      "topic": "chain",
+      "skill": "plural",
+      "title": "做这件事的人，来了好几位",
+      "origins": [
+        "apply-workers",
+        "fill-bakers",
+        "reading-runners",
+        "reading-swimmers",
+        "reading-finishers"
+      ],
+      "contrast": "worker → workers 说的是多位工人。walk → walker → walkers，design → designer → designers。先用 -er 指人，再接 -s 表示人数超过一位。",
+      "questions": [
+        {
+          "word": "walkers",
+          "sentence": "Three walkers stopped beside the river to share some sandwiches.",
+          "prompt": "三位徒步者在河旁停下，分着吃了些三明治。",
+          "hint": "数词后面说的是几位正在徒步的人。",
+          "reason": "walk 接 -er 指徒步的人。三位要再加 -s，写成 walkers。",
+          "distractors": [
+            "walker",
+            "walkways"
+          ]
+        },
+        {
+          "word": "designers",
+          "sentence": "Two designers showed us their sketches for the new playground.",
+          "prompt": "两位设计师给我们看了新操场的设计草图。",
+          "hint": "能展示自己画的草图的是人，开头的数词告诉你有几位。",
+          "reason": "design 加 -er 得到表示人的 designer，再加 -s，写成复数 designers。",
+          "distractors": [
+            "designer",
+            "designed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chain-manner",
+      "topic": "chain",
+      "skill": "suffix",
+      "title": "先找到特点，再说明动作怎样做",
+      "origins": [
+        "fill-joyfully",
+        "correct-beautifully",
+        "correct-peacefully"
+      ],
+      "contrast": "joy → joyful → joyfully，care → careful → carefully，play → playful → playfully。接上 -ful 得到形容词，再接 -ly 说明动作怎样做。两个 l 都要保留。",
+      "questions": [
+        {
+          "word": "carefully",
+          "sentence": "Mina carefully lifted the tiny bird out of the box.",
+          "prompt": "米娜小心翼翼地把小鸟从盒子里捧了出来。",
+          "hint": "看她是怎样捧起小鸟的。要用副词，意思是十分留心。",
+          "reason": "care 加 -ful 变成 careful，再接 -ly 得到 carefully，说明她动作很小心。",
+          "distractors": [
+            "careful",
+            "carelessly"
+          ]
+        },
+        {
+          "word": "playfully",
+          "sentence": "The puppy playfully tugged at my shoelace.",
+          "prompt": "小狗闹着玩似的扯了扯我的鞋带。",
+          "hint": "这里说明小狗拉扯鞋带的方式，带着玩耍的意思。",
+          "reason": "play 先变成形容词 playful，再接 -ly，得到说明动作方式的 playfully。",
+          "distractors": [
+            "playful",
+            "playfulness"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill-weather",
+      "topic": "fill",
+      "skill": "y-i",
+      "title": "比较不同时候的天气，写出词尾的变化",
+      "origins": [
+        "fill-happily",
+        "fill-beautiful",
+        "fill-tries",
+        "correct-happiness",
+        "reading-sunniest",
+        "reading-sunnier"
+      ],
+      "contrast": "happy → happiness、sunny → sunnier 都把辅音字母后的 y 换成 i。比较天气时也是这样，rain → rainy → rainier，cloud → cloudy → cloudier。",
+      "questions": [
+        {
+          "word": "rainier",
+          "sentence": "This spring is rainier than last spring.",
+          "prompt": "今年春天比去年春天雨水更多。",
+          "hint": "先写出表示多雨的形容词，再根据 than 改为比较级。",
+          "reason": "rain 加 -y 得到 rainy。比较两年春天的雨量，把末尾的 y 换成 i 再加 -er，得到 rainier。"
+        },
+        {
+          "word": "cloudier",
+          "sentence": "The sky looks cloudier now than it did at noon.",
+          "prompt": "现在天空中的云看起来比中午更多了。",
+          "hint": "用表示多云的形容词比较两个时刻，想一想加词尾前哪个字母要变。",
+          "reason": "cloud 先变成 cloudy。比较现在和中午时，把 cloudy 末尾的 y 换成 i，再接 -er 得到 cloudier。"
+        }
+      ]
+    },
+    {
+      "id": "fill-quality",
+      "topic": "fill",
+      "skill": "suffix",
+      "title": "把一个特点写成名词",
+      "origins": [
+        "fill-quietness"
+      ],
+      "contrast": "quiet → quietness，kind → kindness，useful → usefulness。把 -ness 接到这些形容词后面，就能把安静、善良和实用性当作一件事来谈。",
+      "questions": [
+        {
+          "word": "kindness",
+          "sentence": "I thanked our neighbour for her kindness to the lost kitten.",
+          "prompt": "我感谢邻居善待那只迷路的小猫。请填一个表示善意的名词。",
+          "hint": "在 her 后面填表示善良这种品质的名词，词尾和表示安静的名词相同。",
+          "reason": "kind 形容人善良。接上 -ness 得到 kindness，指这份善意。"
+        },
+        {
+          "word": "usefulness",
+          "sentence": "The power cut showed us the usefulness of a small torch.",
+          "prompt": "这次停电让我们体会到了小手电筒的实用性。",
+          "hint": "先找到表示有用的形容词，再加一个把特点变成名词的后缀。",
+          "reason": "use 加 -ful 得到 useful。接上 -ness 变成名词 usefulness，表示实用性。"
+        }
+      ]
+    },
+    {
+      "id": "fill-not-yet",
+      "topic": "fill",
+      "skill": "negative",
+      "title": "写出还没做过的状态",
+      "origins": [
+        "fill-unemployed",
+        "correct-unwashed",
+        "correct-unfinished",
+        "reading-unwashed",
+        "reading-unpainted",
+        "reading-unexplored"
+      ],
+      "contrast": "washed → unwashed 表示还没洗过。answered → unanswered 和 tested → untested 也保留 -ed，前面的 un- 表示还没回答、还没测试。留意 unemployed 的用法，它指当时没有工作，不能据此说这个人从没工作过。",
+      "questions": [
+        {
+          "word": "unanswered",
+          "sentence": "The last question on my list is still unanswered.",
+          "prompt": "清单上的最后一个问题仍然没有得到回答。",
+          "hint": "说的是还没有人回答，先想被回答过怎样写，再加表示否定的前缀。",
+          "reason": "answer 先变成 answered。再在前面加 un- 得到 unanswered。这个问题还没有人回答，也许明天就有答案。"
+        },
+        {
+          "word": "untested",
+          "sentence": "We put a red sticker on each untested toy car.",
+          "prompt": "我们给每辆尚未测试的玩具车都贴上了红贴纸。",
+          "hint": "车还没有经过测试。用一个带否定前缀的词来修饰玩具车。",
+          "reason": "test 先加 -ed 得到 tested。在前面加 un-，写成 untested，说明这辆车还没测过。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+<div class="growth-columns growth-evidence">
+  <section class="growth-panel" id="personal" aria-labelledby="personal-title">
+    <div class="growth-row">
+      <h2 id="personal-title">个人复习清单</h2>
+      {% if mastery.plan %}<a class="button" href="{% url 'words-tree' %}?root=practice&amp;plan=personal#tree-workspace">开始练习 · {{ mastery.plan|length }} 题 →</a>{% endif %}
+    </div>
+    {% if mastery.plan %}
+    <p>优先复习隔天又答错的词。每个词义选一题，最多 10 题，单独计分。</p>
+    <ol class="growth-queue">
+      {% for item in mastery.plan %}
+      <li><a href="{{ item.link.url }}"><b lang="en">{{ item.link.word }}</b> · {{ item.link.kind }}</a><span>{{ item.reason }}</span></li>
+      {% endfor %}
+    </ol>
+    {% elif tried %}<p>目前没有需要加练的词。过几天再来检验记忆吧。</p>
+    {% else %}<p>完成<a href="{% url 'words-tree' %}?root=practice#tree-workspace">专项练习</a>后，这里会根据你的作答推荐要复习的词。</p>{% endif %}
+  </section>
+
+  <section class="growth-panel" id="changes" aria-labelledby="changes-title">
+    <h2 id="changes-title">这一周，我学会了哪些词？</h2>
+    <p>从本周一（{{ mastery.monday|date:'n 月 j 日' }}）起首次独立写对，最近一次书写也独立答对的词。</p>
+    <details id="new-words" {% if mastery.new|length <= 6 %}open{% endif %}>
+      <summary>本周新掌握的单词 · {{ mastery.new|length }} 个</summary>
+      <ul class="growth-proof">
+        {% for r in mastery.new %}
+        <li><a href="{{ r.link.lesson }}" lang="en">{{ r.link.word }}</a><span>{{ r.first_solo|date:'n 月 j 日' }} · {{ r.link.kind }} · 独立写对</span></li>
+        {% empty %}<li>试试独立拼写或语境填空。</li>{% endfor %}
+      </ul>
+    </details>
+    <details id="forgotten" {% if mastery.forgotten and mastery.forgotten|length <= 4 %}open{% endif %}>
+      <summary>容易遗忘的单词 · {{ mastery.forgotten|length }} 个</summary>
+      <ul class="growth-proof">
+        {% for r in mastery.forgotten %}
+        <li><a href="{{ r.link.url }}" lang="en">{{ r.link.word }}</a><span>{{ r.link.kind }} · {{ r.solo_day|date:'n/j' }} 独立答对，{{ r.last_day|date:'n/j' }} 答错</span></li>
+        {% empty %}<li>同一题独立答对后，隔天又答错才会列在这里。</li>{% endfor %}
+      </ul>
+    </details>
+    <details id="writing-gaps" {% if mastery.gaps and mastery.gaps|length <= 4 %}open{% endif %}>
+      <summary>会选，书写待加强 · {{ mastery.gaps|length }} 个</summary>
+      <ul class="growth-proof">
+        {% for r in mastery.gaps %}
+        <li><a href="{{ r.link.url }}">{{ r.link.word }} · 练书写</a><span>{{ r.choice.last_day|date:'n/j' }} 独立选对，{{ r.last_day|date:'n/j' }} {% if r.outcome == 'help' %}提示后写对{% else %}没写对{% endif %}</span></li>
+        {% empty %}<li>同一个词独立选对，最近一次书写答错或用过提示时，可以在这里重练。</li>{% endfor %}
+      </ul>
+    </details>
+    {% if mastery.pending %}
+    <details id="writing-pending">
+      <summary>会选，书写待验证 · {{ mastery.pending|length }} 个</summary>
+      <p>这些词还没有书写记录，选一个试试。</p>
+      <div class="growth-actions">{% for r in mastery.pending %}<a href="{{ r.link.url }}" lang="en">{{ r.link.word }}</a>{% endfor %}</div>
+    </details>
+    {% endif %}
+  </section>
+</div>
+
+<section class="growth-panel" id="word-map" aria-labelledby="map-title">
+  <div class="growth-row">
+    <h2 id="map-title">词汇掌握地图</h2>
+    <strong>{{ word_map.verified }} / {{ word_map.count }} 组有独立辨认或书写记录</strong>
+  </div>
+  <nav class="growth-actions map-tabs" aria-label="选择地图">
+    {% for root, title in word_map.tabs.items %}
+    <a href="?map={{ root }}&amp;day={{ day|date:'Y-m-d' }}#word-map" {% if root == word_map.root %}aria-current="page"{% endif %}>{{ title }}</a>
+    {% endfor %}
+  </nav>
+  <details class="map-guide">
+    <summary>怎样看这张图？</summary>
+    <p>“已认识”只表示浏览过该组课程。每组数字显示能独立辨认或书写的词数和全部词数。相同用法的词可以在不同课程里练习。没有相应练习或独立答对记录时，标为“待验证”。</p>
+    <p>最近一次独立选对标“会辨认”，独立输入正确标“会拼写”，在句子或短文里独立填对再标“会运用”。拼块、纠错和借助提示答对单独记录。</p>
+    <p>同一题相隔至少 7 天再次独立答对，期间没有答错或使用提示，标“记得牢”。点单词看原课，点日期看当天记录。</p>
+  </details>
+  <div class="map-layout">
+    <div>
+      <label class="map-filter" hidden>在本图查找 <input type="search" placeholder="英文单词或组名" autocomplete="off"></label>
+      <p class="map-empty" role="status" hidden>没有匹配的组，试试其他拼写。</p>
+      <div class="map-index" tabindex="0" role="region" aria-label="选择课程单元">
+      {% for topic, units in word_map.topics.items %}
+      <details {% if topic == word_map.selected.topic %}open{% endif %}>
+        <summary>{{ topic }} · {{ units|length }} 组</summary>
+        <div class="map-tiles">
+          {% for unit in units %}
+          <a href="?map={{ word_map.root }}&amp;unit={{ unit.id }}&amp;day={{ day|date:'Y-m-d' }}#word-map"
+             data-words="{% for card in unit.cards %}{{ card.word }} {% endfor %}"
+             {% if unit.id == word_map.selected.id %}aria-current="true"{% endif %}
+             class="{% if unit.verified %}map-verified{% elif unit.seen or unit.tried %}map-started{% endif %}">
+            <b lang="en">{{ unit.title }}</b> <small>{{ unit.verified }}/{{ unit.cards|length }}</small>
+          </a>
+          {% endfor %}
+        </div>
+      </details>
+      {% endfor %}
+      </div>
+    </div>
+    <div class="map-focus">
+      <div class="growth-row">
+        <h3><a href="{{ word_map.selected.url }}">{{ word_map.selected.label }}</a></h3>
+        <span>{% if word_map.selected.seen %}已认识 · 浏览过本组{% else %}本组暂无浏览记录{% endif %} · 独立答对 {{ word_map.selected.verified }}/{{ word_map.details|length }} 词</span>
+      </div>
+      {% for card in word_map.details %}
+      <article class="map-word" data-word="{{ card.word }}">
+        <div><a href="{{ card.lesson }}" lang="en">{{ card.word }}</a><small>{{ card.zh }}</small></div>
+        <div>
+          <div class="map-badges">
+            {% for label in card.badges %}<strong>{{ label }}</strong>{% empty %}<span>待验证</span>{% endfor %}
+          </div>
+          {% for row in card.proof %}
+          <small>
+            {% if row.retained %}{{ row.streak_start|date:'Y/n/j' }} 和{% endif %}
+            <a href="?day={{ row.last_day|date:'Y-m-d' }}&amp;map={{ word_map.root }}&amp;unit={{ word_map.selected.id }}#calendar">{{ row.last_day|date:'Y/n/j' }}</a>
+            · {{ row.link.kind }} · {% if row.outcome == 'miss' %}答错{% elif row.outcome == 'help' %}提示后答对{% else %}独立答对{% endif %}
+          </small>
+          {% endfor %}
+        </div>
+        {% if card.exercise %}<a href="{{ card.exercise.url }}">练一题 →</a>{% else %}<a href="{{ card.lesson }}">看词卡 →</a>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,1161 @@
+{
+  "schema_version": 1,
+  "groups": [
+    {
+      "id": "ending",
+      "title": "相同词尾，不同读音",
+      "pairs": [
+        {
+          "id": "snow-cow",
+          "hint": "snow 的尾音和 go 押韵，cow 的尾音和 now 押韵。试试把两种 ow 分开读。",
+          "words": [
+            {
+              "en": "snow",
+              "ipa": "/snəʊ/",
+              "zh": "雪",
+              "focus": "ow",
+              "sound": "əʊ",
+              "example": {
+                "en": "Snow covered the hills.",
+                "zh": "雪覆盖了山丘。"
+              }
+            },
+            {
+              "en": "cow",
+              "ipa": "/kaʊ/",
+              "zh": "奶牛",
+              "focus": "ow",
+              "sound": "aʊ",
+              "example": {
+                "en": "The cow is eating grass.",
+                "zh": "奶牛正在吃草。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bear-near",
+          "hint": "把 bear 和 chair 连起来读，再把 near 和 here 连起来读。两组的韵脚有什么不同？",
+          "words": [
+            {
+              "en": "bear",
+              "ipa": "/beə/",
+              "zh": "熊",
+              "focus": "ear",
+              "sound": "eə",
+              "example": {
+                "en": "The bear caught a fish.",
+                "zh": "熊抓到了一条鱼。"
+              }
+            },
+            {
+              "en": "near",
+              "ipa": "/nɪə/",
+              "zh": "在附近",
+              "focus": "ear",
+              "sound": "ɪə",
+              "example": {
+                "en": "We live near the park.",
+                "zh": "我们住在公园附近。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "food-good",
+          "hint": "food 里的 oo 听起来像 moon 里的 oo，good 里的 oo 更接近 book 里的 oo。",
+          "words": [
+            {
+              "en": "food",
+              "ipa": "/fuːd/",
+              "zh": "食物",
+              "focus": "ood",
+              "sound": "uːd",
+              "example": {
+                "en": "There is food in the bag.",
+                "zh": "包里有吃的。"
+              }
+            },
+            {
+              "en": "good",
+              "ipa": "/ɡʊd/",
+              "zh": "好的",
+              "focus": "ood",
+              "sound": "ʊd",
+              "example": {
+                "en": "That is a good idea.",
+                "zh": "那是个好主意。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "five-give",
+          "hint": "两个词最后的 e 都不单独发音。five 的 i 读字母名，give 里的 i 却和 sit 中的一样。",
+          "words": [
+            {
+              "en": "five",
+              "ipa": "/faɪv/",
+              "zh": "五",
+              "focus": "ive",
+              "sound": "aɪv",
+              "example": {
+                "en": "I can see five birds.",
+                "zh": "我能看见五只鸟。"
+              }
+            },
+            {
+              "en": "give",
+              "ipa": "/ɡɪv/",
+              "zh": "给",
+              "focus": "ive",
+              "sound": "ɪv",
+              "example": {
+                "en": "Please give me a pencil.",
+                "zh": "请给我一支铅笔。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "most-cost",
+          "hint": "most 中的 o 和 go 中的一样，cost 中的 o 和 hot 中的一样。后面的 st 保持不变。",
+          "words": [
+            {
+              "en": "most",
+              "ipa": "/məʊst/",
+              "zh": "大多数",
+              "focus": "ost",
+              "sound": "əʊst",
+              "example": {
+                "en": "Most birds have wings and can fly.",
+                "zh": "大多数鸟有翅膀，会飞。"
+              }
+            },
+            {
+              "en": "cost",
+              "ipa": "/kɒst/",
+              "zh": "花费",
+              "focus": "ost",
+              "sound": "ɒst",
+              "example": {
+                "en": "How much does the ticket cost?",
+                "zh": "这张票多少钱？"
+              }
+            }
+          ]
+        },
+        {
+          "id": "both-cloth",
+          "hint": "先听两个词末尾相同的 th，再听前面的元音。试着让 both 和 go 用同一个元音。",
+          "words": [
+            {
+              "en": "both",
+              "ipa": "/bəʊθ/",
+              "zh": "两者都",
+              "focus": "oth",
+              "sound": "əʊθ",
+              "example": {
+                "en": "Both shoes are wet.",
+                "zh": "两只鞋都湿了。"
+              }
+            },
+            {
+              "en": "cloth",
+              "ipa": "/klɒθ/",
+              "zh": "布",
+              "focus": "oth",
+              "sound": "ɒθ",
+              "example": {
+                "en": "Wipe the table with a cloth.",
+                "zh": "用布擦桌子。"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "homophone",
+      "title": "同音不同拼",
+      "pairs": [
+        {
+          "id": "right-write",
+          "hint": "两词单独读时听不出拼写。听句子，判断是在指方向，还是在说写字这个动作。",
+          "words": [
+            {
+              "en": "right",
+              "ipa": "/raɪt/",
+              "zh": "右边",
+              "focus": "ight",
+              "sound": "aɪt",
+              "example": {
+                "en": "Turn right at the corner.",
+                "zh": "在拐角处向右转。"
+              }
+            },
+            {
+              "en": "write",
+              "ipa": "/raɪt/",
+              "zh": "写",
+              "focus": "ite",
+              "sound": "aɪt",
+              "example": {
+                "en": "Write your name here.",
+                "zh": "把你的名字写在这里。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "see-sea",
+          "hint": "同一个长元音可以写成 ee 或 ea。想想句子里需要一个动作，还是一片水域。",
+          "words": [
+            {
+              "en": "see",
+              "ipa": "/siː/",
+              "zh": "看见",
+              "focus": "ee",
+              "sound": "iː",
+              "example": {
+                "en": "Can you see the moon?",
+                "zh": "你能看见月亮吗？"
+              }
+            },
+            {
+              "en": "sea",
+              "ipa": "/siː/",
+              "zh": "大海",
+              "focus": "ea",
+              "sound": "iː",
+              "example": {
+                "en": "The boat is out at sea.",
+                "zh": "船在海上。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sun-son",
+          "hint": "听听谁会升起，谁有年龄。中间的 u 和 o 在这两个词中都读 /ʌ/。",
+          "words": [
+            {
+              "en": "sun",
+              "ipa": "/sʌn/",
+              "zh": "太阳",
+              "focus": "u",
+              "sound": "ʌ",
+              "example": {
+                "en": "The sun rose over the lake.",
+                "zh": "太阳从湖面上升起。"
+              }
+            },
+            {
+              "en": "son",
+              "ipa": "/sʌn/",
+              "zh": "儿子",
+              "focus": "o",
+              "sound": "ʌ",
+              "example": {
+                "en": "Her son is six years old.",
+                "zh": "她的儿子六岁了。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "pair-pear",
+          "hint": "说一双、一对时常用 a pair of，能切开吃的水果写成 pear。",
+          "words": [
+            {
+              "en": "pair",
+              "ipa": "/peə/",
+              "zh": "一双",
+              "focus": "air",
+              "sound": "eə",
+              "example": {
+                "en": "I need a pair of socks.",
+                "zh": "我需要一双袜子。"
+              }
+            },
+            {
+              "en": "pear",
+              "ipa": "/peə/",
+              "zh": "梨",
+              "focus": "ear",
+              "sound": "eə",
+              "example": {
+                "en": "She cut the pear in half.",
+                "zh": "她把梨切成两半。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "meat-meet",
+          "hint": "听到汤里有什么时，想想食物。听到约定地点时，想想见面这个动作。",
+          "words": [
+            {
+              "en": "meat",
+              "ipa": "/miːt/",
+              "zh": "肉",
+              "focus": "ea",
+              "sound": "iː",
+              "example": {
+                "en": "The soup has no meat in it.",
+                "zh": "这汤里没有肉。"
+              }
+            },
+            {
+              "en": "meet",
+              "ipa": "/miːt/",
+              "zh": "见面",
+              "focus": "ee",
+              "sound": "iː",
+              "example": {
+                "en": "Let us meet at the gate.",
+                "zh": "我们在大门口见面吧。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "blue-blew",
+          "hint": "形容颜色用 blue。讲过去发生的事时，blow 的过去式写成 blew。",
+          "words": [
+            {
+              "en": "blue",
+              "ipa": "/bluː/",
+              "zh": "蓝色的",
+              "focus": "ue",
+              "sound": "uː",
+              "example": {
+                "en": "She wore a blue coat.",
+                "zh": "她穿了一件蓝色外套。"
+              }
+            },
+            {
+              "en": "blew",
+              "ipa": "/bluː/",
+              "zh": "吹了",
+              "focus": "ew",
+              "sound": "uː",
+              "example": {
+                "en": "The wind blew the leaves away.",
+                "zh": "风把树叶吹走了。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "one-won",
+          "hint": "说数量时写 one，说过去赢得比赛时写 won。单听声音无法选出正确拼法。",
+          "words": [
+            {
+              "en": "one",
+              "ipa": "/wʌn/",
+              "zh": "一",
+              "focus": "one",
+              "sound": "wʌn",
+              "example": {
+                "en": "Only one apple is left.",
+                "zh": "只剩下一个苹果了。"
+              }
+            },
+            {
+              "en": "won",
+              "ipa": "/wʌn/",
+              "zh": "赢了",
+              "focus": "won",
+              "sound": "wʌn",
+              "example": {
+                "en": "Our team won the game.",
+                "zh": "我们队赢了比赛。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "night-knight",
+          "hint": "knight 开头的 k 不发音。听后面的故事线索，分清是在说时间还是人物。",
+          "words": [
+            {
+              "en": "night",
+              "ipa": "/naɪt/",
+              "zh": "夜晚",
+              "focus": "n",
+              "sound": "n",
+              "example": {
+                "en": "The stars shine at night.",
+                "zh": "星星在夜晚闪耀。"
+              }
+            },
+            {
+              "en": "knight",
+              "ipa": "/naɪt/",
+              "zh": "骑士",
+              "focus": "kn",
+              "sound": "n",
+              "example": {
+                "en": "The knight rode a horse.",
+                "zh": "骑士骑着一匹马。"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "letters",
+      "title": "相同字母组合",
+      "pairs": [
+        {
+          "id": "bread-meat",
+          "hint": "bread 中的 ea 和 head 中的一样，而 meat 和 meet 同音。",
+          "words": [
+            {
+              "en": "bread",
+              "ipa": "/bred/",
+              "zh": "面包",
+              "focus": "ea",
+              "sound": "e",
+              "example": {
+                "en": "Dad sliced the bread.",
+                "zh": "爸爸把面包切成片。"
+              }
+            },
+            {
+              "en": "meat",
+              "ipa": "/miːt/",
+              "zh": "肉",
+              "focus": "ea",
+              "sound": "iː",
+              "example": {
+                "en": "We added meat to the soup.",
+                "zh": "我们往汤里加了肉。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "book-moon",
+          "hint": "book 的 oo 短而放松，moon 的 oo 通常更长。留意嘴唇和舌头位置的变化。",
+          "words": [
+            {
+              "en": "book",
+              "ipa": "/bʊk/",
+              "zh": "书",
+              "focus": "oo",
+              "sound": "ʊ",
+              "example": {
+                "en": "I borrowed a book.",
+                "zh": "我借了一本书。"
+              }
+            },
+            {
+              "en": "moon",
+              "ipa": "/muːn/",
+              "zh": "月亮",
+              "focus": "oo",
+              "sound": "uː",
+              "example": {
+                "en": "The moon looks round tonight.",
+                "zh": "今晚的月亮看上去圆圆的。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cloud-young",
+          "hint": "cloud 的 ou 像 cow 中的 ow，young 的 ou 却像 sun 中的 u。",
+          "words": [
+            {
+              "en": "cloud",
+              "ipa": "/klaʊd/",
+              "zh": "云",
+              "focus": "ou",
+              "sound": "aʊ",
+              "example": {
+                "en": "A cloud hid the sun.",
+                "zh": "一朵云遮住了太阳。"
+              }
+            },
+            {
+              "en": "young",
+              "ipa": "/jʌŋ/",
+              "zh": "年幼的",
+              "focus": "ou",
+              "sound": "ʌ",
+              "example": {
+                "en": "The young fox ran away.",
+                "zh": "小狐狸跑走了。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "field-pie",
+          "hint": "field 的 ie 和 see 的元音相同。pie 末尾的 ie 听起来像字母 I 的名字。",
+          "words": [
+            {
+              "en": "field",
+              "ipa": "/fiːld/",
+              "zh": "田野",
+              "focus": "ie",
+              "sound": "iː",
+              "example": {
+                "en": "A horse stood in the field.",
+                "zh": "一匹马站在田野里。"
+              }
+            },
+            {
+              "en": "pie",
+              "ipa": "/paɪ/",
+              "zh": "馅饼",
+              "focus": "ie",
+              "sound": "aɪ",
+              "example": {
+                "en": "We shared an apple pie.",
+                "zh": "我们分吃了一个苹果派。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "chair-school",
+          "hint": "chair 开头的 ch 读 /tʃ/，school 里的 ch 读 /k/。把 school 开头的 s 和后面的 /k/ 连起来读。",
+          "words": [
+            {
+              "en": "chair",
+              "ipa": "/tʃeə/",
+              "zh": "椅子",
+              "focus": "ch",
+              "sound": "tʃ",
+              "example": {
+                "en": "Please sit on this chair.",
+                "zh": "请坐在这把椅子上。"
+              }
+            },
+            {
+              "en": "school",
+              "ipa": "/skuːl/",
+              "zh": "学校",
+              "focus": "ch",
+              "sound": "k",
+              "example": {
+                "en": "We walk to school.",
+                "zh": "我们步行去上学。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "thin-this",
+          "hint": "舌尖轻轻靠近上下门牙。读 thin 开头时只送气，读 this 开头时感受声带振动。",
+          "words": [
+            {
+              "en": "thin",
+              "ipa": "/θɪn/",
+              "zh": "薄的",
+              "focus": "th",
+              "sound": "θ",
+              "example": {
+                "en": "The paper is very thin.",
+                "zh": "这张纸很薄。"
+              }
+            },
+            {
+              "en": "this",
+              "ipa": "/ðɪs/",
+              "zh": "这个",
+              "focus": "th",
+              "sound": "ð",
+              "example": {
+                "en": "This is my desk.",
+                "zh": "这是我的课桌。"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "final-e",
+      "title": "词尾多一个 e",
+      "pairs": [
+        {
+          "id": "cap-cape",
+          "hint": "只在 cap 末尾添一个 e，a 就读出了字母名。最后的 e 本身不单独读。",
+          "words": [
+            {
+              "en": "cap",
+              "ipa": "/kæp/",
+              "zh": "有帽舌的帽子",
+              "focus": "a",
+              "sound": "æ",
+              "example": {
+                "en": "My cap has a red star.",
+                "zh": "我的帽子上有一颗红星。"
+              }
+            },
+            {
+              "en": "cape",
+              "ipa": "/keɪp/",
+              "zh": "披风",
+              "focus": "a",
+              "sound": "eɪ",
+              "example": {
+                "en": "Her cape flew behind her.",
+                "zh": "她的披风在身后飘动。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "kit-kite",
+          "hint": "把 kit 和 kite 的开头和结尾连起来比。两个词都以 /t/ 收尾，中间的 i 读音发生了变化。",
+          "words": [
+            {
+              "en": "kit",
+              "ipa": "/kɪt/",
+              "zh": "一套用具",
+              "focus": "i",
+              "sound": "ɪ",
+              "example": {
+                "en": "I packed a first aid kit.",
+                "zh": "我装好了一套急救用品。"
+              }
+            },
+            {
+              "en": "kite",
+              "ipa": "/kaɪt/",
+              "zh": "风筝",
+              "focus": "i",
+              "sound": "aɪ",
+              "example": {
+                "en": "The kite rose above the trees.",
+                "zh": "风筝飞到了树梢上方。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "tap-tape",
+          "hint": "tap 中的 a 和 cat 的 a 一样。tape 里隔着一个 p 的 a 和 e 配合，读 /eɪ/。",
+          "words": [
+            {
+              "en": "tap",
+              "ipa": "/tæp/",
+              "zh": "轻敲",
+              "focus": "a",
+              "sound": "æ",
+              "example": {
+                "en": "Tap the drum twice.",
+                "zh": "轻敲两下鼓。"
+              }
+            },
+            {
+              "en": "tape",
+              "ipa": "/teɪp/",
+              "zh": "胶带",
+              "focus": "a",
+              "sound": "eɪ",
+              "example": {
+                "en": "I fixed the box with tape.",
+                "zh": "我用胶带修好了盒子。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "hop-hope",
+          "hint": "hop 的 o 和 hot 的 o 相同。hope 的 o 和 go 的 o 相同。想想两个词的意思有什么区别。",
+          "words": [
+            {
+              "en": "hop",
+              "ipa": "/hɒp/",
+              "zh": "单脚跳",
+              "focus": "o",
+              "sound": "ɒ",
+              "example": {
+                "en": "Can you hop on one foot?",
+                "zh": "你能单脚跳吗？"
+              }
+            },
+            {
+              "en": "hope",
+              "ipa": "/həʊp/",
+              "zh": "希望",
+              "focus": "o",
+              "sound": "əʊ",
+              "example": {
+                "en": "I hope it stays sunny.",
+                "zh": "我希望天气保持晴朗。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cub-cube",
+          "hint": "cube 中的 u 读字母名 /juː/。从小动物联想到积木，留意结尾的 /b/ 没变。",
+          "words": [
+            {
+              "en": "cub",
+              "ipa": "/kʌb/",
+              "zh": "幼兽",
+              "focus": "u",
+              "sound": "ʌ",
+              "example": {
+                "en": "The bear cub climbed a tree.",
+                "zh": "小熊爬上了一棵树。"
+              }
+            },
+            {
+              "en": "cube",
+              "ipa": "/kjuːb/",
+              "zh": "正方体",
+              "focus": "u",
+              "sound": "juː",
+              "example": {
+                "en": "Each face of a cube is a square.",
+                "zh": "正方体的每个面都是正方形。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "pin-pine",
+          "hint": "pin 加上 e 后，i 的读音像字母 I。再试试 kit 和 kite，看看是不是同一种变化。",
+          "words": [
+            {
+              "en": "pin",
+              "ipa": "/pɪn/",
+              "zh": "别针",
+              "focus": "i",
+              "sound": "ɪ",
+              "example": {
+                "en": "I found a pin in the box.",
+                "zh": "我在盒子里找到一枚别针。"
+              }
+            },
+            {
+              "en": "pine",
+              "ipa": "/paɪn/",
+              "zh": "松树",
+              "focus": "i",
+              "sound": "aɪ",
+              "example": {
+                "en": "A pine grows by the lake.",
+                "zh": "湖边长着一棵松树。"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vowel",
+      "title": "容易听混的元音",
+      "pairs": [
+        {
+          "id": "ship-sheep",
+          "hint": "试着保持开头和结尾不变。ship 的元音短而放松，sheep 的元音更靠前，通常也更长。",
+          "words": [
+            {
+              "en": "ship",
+              "ipa": "/ʃɪp/",
+              "zh": "船",
+              "focus": "i",
+              "sound": "ɪ",
+              "example": {
+                "en": "The ship left the port.",
+                "zh": "船离开了港口。"
+              }
+            },
+            {
+              "en": "sheep",
+              "ipa": "/ʃiːp/",
+              "zh": "绵羊",
+              "focus": "ee",
+              "sound": "iː",
+              "example": {
+                "en": "The sheep ate grass.",
+                "zh": "绵羊吃了草。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sit-seat",
+          "hint": "sit 是动作，seat 在这里是座位。把 sit 和 ship 放一组读，把 seat 和 sheep 放另一组读。",
+          "words": [
+            {
+              "en": "sit",
+              "ipa": "/sɪt/",
+              "zh": "坐",
+              "focus": "i",
+              "sound": "ɪ",
+              "example": {
+                "en": "Please sit beside me.",
+                "zh": "请坐在我旁边。"
+              }
+            },
+            {
+              "en": "seat",
+              "ipa": "/siːt/",
+              "zh": "座位",
+              "focus": "ea",
+              "sound": "iː",
+              "example": {
+                "en": "Is this seat free?",
+                "zh": "这个座位空着吗？"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fill-feel",
+          "hint": "两个词都以 /f/ 开头、以 /l/ 结尾。先听中间的元音，再想是装满东西还是说感受。",
+          "words": [
+            {
+              "en": "fill",
+              "ipa": "/fɪl/",
+              "zh": "装满",
+              "focus": "i",
+              "sound": "ɪ",
+              "example": {
+                "en": "Fill the bottle with water.",
+                "zh": "把瓶子装满水。"
+              }
+            },
+            {
+              "en": "feel",
+              "ipa": "/fiːl/",
+              "zh": "感觉",
+              "focus": "ee",
+              "sound": "iː",
+              "example": {
+                "en": "I feel happy today.",
+                "zh": "我今天感到很开心。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "full-fool",
+          "hint": "读 full 时嘴唇放松些。读 fool 时听听和 pool 押韵的长元音。",
+          "words": [
+            {
+              "en": "full",
+              "ipa": "/fʊl/",
+              "zh": "满的",
+              "focus": "u",
+              "sound": "ʊ",
+              "example": {
+                "en": "The basket is full.",
+                "zh": "篮子满了。"
+              }
+            },
+            {
+              "en": "fool",
+              "ipa": "/fuːl/",
+              "zh": "傻瓜",
+              "focus": "oo",
+              "sound": "uː",
+              "example": {
+                "en": "The king played the fool in the show.",
+                "zh": "国王在演出里扮演了傻瓜。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "pull-pool",
+          "hint": "pull 和 full 押韵，pool 和 cool 押韵。留意元音的音色和长短。",
+          "words": [
+            {
+              "en": "pull",
+              "ipa": "/pʊl/",
+              "zh": "拉",
+              "focus": "u",
+              "sound": "ʊ",
+              "example": {
+                "en": "Pull the rope slowly.",
+                "zh": "慢慢拉绳子。"
+              }
+            },
+            {
+              "en": "pool",
+              "ipa": "/puːl/",
+              "zh": "游泳池",
+              "focus": "oo",
+              "sound": "uː",
+              "example": {
+                "en": "We swam in the pool.",
+                "zh": "我们在游泳池里游泳。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bed-bad",
+          "hint": "从 bed 换到 bad 时，下巴再放低一点，嘴张得更开。两边的辅音保持不变。",
+          "words": [
+            {
+              "en": "bed",
+              "ipa": "/bed/",
+              "zh": "床",
+              "focus": "e",
+              "sound": "e",
+              "example": {
+                "en": "The cat slept under the bed.",
+                "zh": "猫睡在床底下。"
+              }
+            },
+            {
+              "en": "bad",
+              "ipa": "/bæd/",
+              "zh": "糟糕的",
+              "focus": "a",
+              "sound": "æ",
+              "example": {
+                "en": "The milk smells bad.",
+                "zh": "牛奶闻起来有股怪味。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "hat-hut",
+          "hint": "hat 和 cat 押韵，hut 和 cut 押韵。留意嘴张开的大小和元音位置。",
+          "words": [
+            {
+              "en": "hat",
+              "ipa": "/hæt/",
+              "zh": "帽子",
+              "focus": "a",
+              "sound": "æ",
+              "example": {
+                "en": "My hat fell off.",
+                "zh": "我的帽子掉了。"
+              }
+            },
+            {
+              "en": "hut",
+              "ipa": "/hʌt/",
+              "zh": "小屋",
+              "focus": "u",
+              "sound": "ʌ",
+              "example": {
+                "en": "We found a hut in the woods.",
+                "zh": "我们在树林里发现了一间小屋。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cap-cup",
+          "hint": "听清 /k/ 和 /p/ 之间的元音。一个戴在头上，一个用来盛水。",
+          "words": [
+            {
+              "en": "cap",
+              "ipa": "/kæp/",
+              "zh": "有帽舌的帽子",
+              "focus": "a",
+              "sound": "æ",
+              "example": {
+                "en": "I put my cap on the shelf.",
+                "zh": "我把帽子放在了架子上。"
+              }
+            },
+            {
+              "en": "cup",
+              "ipa": "/kʌp/",
+              "zh": "杯子",
+              "focus": "u",
+              "sound": "ʌ",
+              "example": {
+                "en": "Pour the milk into the cup.",
+                "zh": "把牛奶倒进杯子里。"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "silent",
+      "title": "不发音的字母",
+      "pairs": [
+        {
+          "id": "knee-knife",
+          "hint": "开头写着 kn，先发出来的却是 /n/。试着只发 /n/，再接上后面的音。",
+          "words": [
+            {
+              "en": "knee",
+              "ipa": "/niː/",
+              "zh": "膝盖",
+              "focus": "k",
+              "sound": "",
+              "example": {
+                "en": "He bent his knee.",
+                "zh": "他弯了弯膝盖。"
+              }
+            },
+            {
+              "en": "knife",
+              "ipa": "/naɪf/",
+              "zh": "小刀",
+              "focus": "k",
+              "sound": "",
+              "example": {
+                "en": "The knife is on the table.",
+                "zh": "小刀在桌上。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "write-wrist",
+          "hint": "词首的 wr 读 /r/。试着在空中写下 w，嘴里直接从 r 的音开始。",
+          "words": [
+            {
+              "en": "write",
+              "ipa": "/raɪt/",
+              "zh": "写",
+              "focus": "w",
+              "sound": "",
+              "example": {
+                "en": "Can you write a poem?",
+                "zh": "你能写一首诗吗？"
+              }
+            },
+            {
+              "en": "wrist",
+              "ipa": "/rɪst/",
+              "zh": "手腕",
+              "focus": "w",
+              "sound": "",
+              "example": {
+                "en": "I wear a watch on my wrist.",
+                "zh": "我手腕上戴着一块表。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lamb-thumb",
+          "hint": "这两个词在 /m/ 处闭唇收尾，最后的 b 不发音。",
+          "words": [
+            {
+              "en": "lamb",
+              "ipa": "/læm/",
+              "zh": "羊羔",
+              "focus": "b",
+              "sound": "",
+              "example": {
+                "en": "A lamb followed its mother.",
+                "zh": "一只羊羔跟在妈妈身后。"
+              }
+            },
+            {
+              "en": "thumb",
+              "ipa": "/θʌm/",
+              "zh": "拇指",
+              "focus": "b",
+              "sound": "",
+              "example": {
+                "en": "He raised his thumb.",
+                "zh": "他竖起了拇指。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "walk-talk",
+          "hint": "这两个词的结尾都读 /ɔːk/。拼写中有 l，朗读时不用发 /l/。",
+          "words": [
+            {
+              "en": "walk",
+              "ipa": "/wɔːk/",
+              "zh": "步行",
+              "focus": "l",
+              "sound": "",
+              "example": {
+                "en": "We walk home together.",
+                "zh": "我们一起走回家。"
+              }
+            },
+            {
+              "en": "talk",
+              "ipa": "/tɔːk/",
+              "zh": "交谈",
+              "focus": "l",
+              "sound": "",
+              "example": {
+                "en": "Let us talk after class.",
+                "zh": "下课后我们聊聊吧。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "listen-castle",
+          "hint": "两个词中间的 t 都不发音。试着放慢速度，听听 /s/ 后面接了什么。",
+          "words": [
+            {
+              "en": "listen",
+              "ipa": "/ˈlɪsən/",
+              "zh": "听",
+              "focus": "t",
+              "sound": "",
+              "example": {
+                "en": "Listen to the rain.",
+                "zh": "听听雨声。"
+              }
+            },
+            {
+              "en": "castle",
+              "ipa": "/ˈkɑːsəl/",
+              "zh": "城堡",
+              "focus": "t",
+              "sound": "",
+              "example": {
+                "en": "The castle stands on a hill.",
+                "zh": "城堡坐落在山上。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "light-night",
+          "hint": "把 igh 作为整体读成 /aɪ/。这里的 gh 不单独发音，最后的 t 要读出来。",
+          "words": [
+            {
+              "en": "light",
+              "ipa": "/laɪt/",
+              "zh": "光",
+              "focus": "gh",
+              "sound": "",
+              "example": {
+                "en": "The room was full of light.",
+                "zh": "房间里洒满了阳光。"
+              }
+            },
+            {
+              "en": "night",
+              "ipa": "/naɪt/",
+              "zh": "夜晚",
+              "focus": "gh",
+              "sound": "",
+              "example": {
+                "en": "An owl called in the night.",
+                "zh": "一只猫头鹰在夜里叫了起来。"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

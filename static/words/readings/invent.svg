@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="320" height="200" rx="0" fill="#d3eef5"/><path d="M0 153Q150 129 320 146V200H0Z" fill="#fef0d1"/><g transform="translate(90 124) rotate(0) scale(1.23)"><path d="M0 0Q-1 -21 4 -50" fill="none" stroke="#177769" stroke-width="6"/><path d="M0 -20Q-37 -16 -42 -50Q-4 -49 0 -20Z" fill="#54b676" stroke="#254353" stroke-width="4"/><path d="M2 -36Q4 -68 42 -72Q37 -37 2 -36Z" fill="#a2d962" stroke="#254353" stroke-width="4"/></g>
+<g transform="translate(90 124) rotate(0) scale(0.92)"><path d="M-46 0H46L35 57H-35Z" fill="#bd6144" stroke="#254353" stroke-width="4"/><rect x="-51" y="-7" width="102" height="19" rx="5" fill="#ff9740" stroke="#254353" stroke-width="4"/></g>
+<path d="M222 34H258V66Q281 72 281 94V171H199V94Q199 72 222 66Z" fill="#e2f6ff" stroke="#254353" stroke-width="4"/>
+<rect x="207" y="99" width="66" height="64" rx="2" fill="#64d5e5"/>
+<path d="M117 122Q149 5 229 20Q245 22 239 143" fill="none" stroke="#804436" stroke-width="9"/>
+<path d="M117 122Q149 5 229 20Q245 22 239 143" fill="none" stroke="#fff5ce" stroke-width="4"/>
+</svg>

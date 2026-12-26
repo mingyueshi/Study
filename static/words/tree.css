@@ -263,3 +263,27 @@ html[data-study-motion="gentle"] .family-memory-face, html[data-study-motion="of
 .tree-wall-group-title { flex-wrap: wrap; }
 @media (max-width: 900px) { .morph-intro { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .morph-intro { padding: 18px 16px; } }
+
+/* 同一个词的不同学法。词卡和全专题搜索共用链接样式。 */
+.tree-search-actions { display: grid; grid-template-columns: 1.15fr 1fr; gap: 6px; }
+.tree-related, .tree-routes, .tree-examples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.tree-related {
+  grid-column: 1 / -1; width: 100%; margin-top: 14px; padding-top: 12px;
+  border-top: 1px solid var(--line); font-size: calc(16px * var(--reading-scale, 1));
+}
+.tree-word-card .tree-related, .contrast-word .tree-related { justify-content: center; }
+.tree-related strong { flex-basis: 100%; }
+.tree-related a, .tree-routes a, .tree-examples a {
+  display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; padding: 6px 12px;
+  background: var(--white); border-radius: 12px; border: 1px solid var(--line); color: var(--green-dark);
+  text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px;
+}
+.tree-main :is(.tree-related, .tree-routes, .tree-examples) a:is(:hover, :focus-visible) {
+  background: var(--soft); border-color: currentColor;
+}
+.tree-explore { padding: clamp(14px, 2.2vw, 30px); background: var(--white); border: 1px solid var(--line); border-radius: 18px; }
+.tree-explore h2, .tree-explore h3 { margin: 0 0 10px; }
+.tree-explore h3 span { margin-inline-end: 8px; }
+.tree-explore small { font-weight: 500; color: var(--muted); }
+.tree-explore article { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 16px; }
+.tree-explore article + nav { margin-top: 24px; }

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#64799f"/><stop offset="1" stop-color="#37436d"/></linearGradient></defs>
+<path d="M0 0H320V240H0Z" fill="url(#sky)"/>
+<g transform="translate(153 98) rotate(0) scale(2.35)"><path d="M-38 6C-57 5 -50 -17 -33 -16C-34 -39 -1 -47 8 -22C22 -30 35 -22 35 -12C56 -11 58 5 43 6Z" fill="#8ba4b5" stroke="#254353" stroke-width="4"/></g>
+<path d="M66 135l-21 41m-6 13l-8 16" fill="none" stroke="#bae5f6" stroke-width="7"/>
+<path d="M106 135l-21 41m-6 13l-8 16" fill="none" stroke="#bae5f6" stroke-width="7"/>
+<path d="M224 135l-21 41m-6 13l-8 16" fill="none" stroke="#bae5f6" stroke-width="7"/>
+<path d="M264 135l-21 41m-6 13l-8 16" fill="none" stroke="#bae5f6" stroke-width="7"/>
+<path d="M144 86L114 151H149L132 208L206 126H166L191 86Z" fill="#ffcc45" stroke="#254353" stroke-width="4"/>
+</svg>

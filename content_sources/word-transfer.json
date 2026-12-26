@@ -1,0 +1,1094 @@
+{
+  "schema_version": 1,
+  "groups": [
+    {
+      "id": "double-ing",
+      "title": "进行时，末尾要双写吗",
+      "skill": "double",
+      "origins": [
+        "form-planning"
+      ],
+      "contrast": "比较 plan → planning、run → running、swim → swimming。三个词都只有一个音节，短元音用一个字母表示，后面也只有一个辅音字母。把这个辅音字母写两次，再加 -ing。再看 walk → walking，末尾有两个辅音字母。write → writing，先去掉不发音的 e。",
+      "questions": [
+        {
+          "word": "running",
+          "prompt": "狐狸正跑过田野。",
+          "sentence": "A fox is running across the field.",
+          "hint": "先找表示动作正在进行的词，再读一读原词里的短元音。",
+          "reason": "is 后面用进行时的 -ing 形式。run 末尾的 n 紧跟在短元音后，要再写一个 n。",
+          "distractors": [
+            "run"
+          ],
+          "misspelling": "runing"
+        },
+        {
+          "word": "swimming",
+          "prompt": "两只水獭正在桥下游泳。",
+          "sentence": "Two otters are swimming under the bridge.",
+          "hint": "想想进行时的词尾，再数一数原词最后的辅音字母。",
+          "reason": "are 后面要用 -ing 形式。swim 只有一个音节，短元音后只有一个 m，先双写 m。",
+          "distractors": [
+            "swim"
+          ],
+          "misspelling": "swiming"
+        }
+      ]
+    },
+    {
+      "id": "double-endings",
+      "title": "换个后缀，双写还在吗",
+      "skill": "double",
+      "origins": [
+        "form-running",
+        "build-runner",
+        "apply-runners"
+      ],
+      "contrast": "run → running 和 runner 都多写一个 n。换个词尾试试，plan → planned 也双写 n，swim → swimmer 则双写 m。",
+      "questions": [
+        {
+          "word": "planned",
+          "prompt": "我们昨天计划去河边野餐。",
+          "sentence": "Yesterday we planned a picnic by the river.",
+          "hint": "时间词说明动作已经发生，留意加过去式词尾前的最后一个字母。",
+          "reason": "Yesterday 提示要用过去式。plan 里的短元音后只有一个 n，先双写 n，再接 -ed。",
+          "distractors": [
+            "plan",
+            "planning"
+          ]
+        },
+        {
+          "word": "swimmer",
+          "prompt": "俱乐部里年龄最小的游泳选手六岁。",
+          "sentence": "The youngest swimmer in our club is six.",
+          "hint": "这里指一个人，想想表示人的后缀。",
+          "reason": "能说出年龄的是一位选手。swim 后面接表示人的 -er 时，短元音后的 m 要双写。",
+          "distractors": [
+            "swim"
+          ],
+          "misspelling": "swimer"
+        }
+      ]
+    },
+    {
+      "id": "double-limit",
+      "title": "双写还是直接接词尾",
+      "skill": "double",
+      "origins": [
+        "build-sunny",
+        "form-swimmers"
+      ],
+      "contrast": "sun → sunny、swim → swimmers、plan → planner 都双写了末尾辅音字母。walk → walking 保留 lk，两个不同的辅音字母已经在一起了。",
+      "questions": [
+        {
+          "word": "planner",
+          "prompt": "城镇规划师画了一张新公园的地图。",
+          "sentence": "The town planner drew a map of the new park.",
+          "hint": "谁在画图？要找表示人的名词，再检查词尾。",
+          "reason": "画地图的是规划师。plan 的短元音后面只有一个 n，双写 n 再接 -er。",
+          "distractors": [
+            "plan",
+            "planning"
+          ]
+        },
+        {
+          "word": "walking",
+          "prompt": "我们正在一起步行去图书馆。",
+          "sentence": "We are walking to the library together.",
+          "hint": "先观察原词末尾写了几个辅音字母。",
+          "reason": "walk 最后是 l 和 k。虽然 l 不发音，拼写时仍有两个辅音字母，直接加 -ing。",
+          "distractors": [
+            "walk"
+          ],
+          "misspelling": "walkking"
+        }
+      ]
+    },
+    {
+      "id": "silent-e-ing",
+      "title": "进行时，末尾的字母怎么办",
+      "skill": "drop-e",
+      "origins": [
+        "form-liking",
+        "apply-hoping",
+        "apply-measuring",
+        "apply-lovable"
+      ],
+      "contrast": "like → liking、move → moving、bake → baking，接 -ing 前去掉末尾不发音的 e。love → lovable 加 -able 也去 e。对照 see → seeing，两个 e 共同表示元音，两个都保留。",
+      "questions": [
+        {
+          "word": "moving",
+          "prompt": "云朵正向山坡飘去。",
+          "sentence": "The clouds are moving towards the hills.",
+          "hint": "进行时要加一个以元音字母开头的词尾，想想原词末尾的字母发不发音。",
+          "reason": "move 末尾的 e 不发音，去掉它再接 -ing，配合 are 表示正在移动。",
+          "distractors": [
+            "move"
+          ],
+          "misspelling": "moveing"
+        },
+        {
+          "word": "baking",
+          "prompt": "爸爸正在给邻居烤面包。",
+          "sentence": "Dad is baking bread for our neighbours.",
+          "hint": "找到表示正在做的词尾，再看看原词末尾的不发音字母。",
+          "reason": "bake 去掉末尾不发音的 e，留下 bak，再加 -ing，表示正在烤。",
+          "distractors": [
+            "bake"
+          ],
+          "misspelling": "bakeing"
+        }
+      ]
+    },
+    {
+      "id": "silent-e-person",
+      "title": "从动作变成做事的人",
+      "skill": "drop-e",
+      "origins": [
+        "form-writer",
+        "form-dancer",
+        "form-skater",
+        "apply-cyclist"
+      ],
+      "contrast": "write → writer、dance → dancer、bake → baker、explore → explorer。接表示人的 -er 时，原来末尾不发音的 e 要去掉，接缝处只留下一个 e。",
+      "questions": [
+        {
+          "word": "baker",
+          "prompt": "面包师从烤箱里取出一条热面包。",
+          "sentence": "The baker pulled a warm loaf from the oven.",
+          "hint": "这里是人把面包拿出来，注意别选表示店铺的词。",
+          "reason": "bakery 是面包店。要说面包师，bake 去掉不发音的 e，再加 -er。",
+          "distractors": [
+            "bakery"
+          ],
+          "misspelling": "bakeer"
+        },
+        {
+          "word": "explorer",
+          "prompt": "一位探险家在她的地图上标出了山洞。",
+          "sentence": "An explorer marked the cave on her map.",
+          "hint": "谁拥有这张地图？选择表示人的词，再检查接缝处。",
+          "reason": "exploration 指探险这件事。表示探险家时，explore 去掉末尾的 e，再加 -er。",
+          "distractors": [
+            "exploration"
+          ],
+          "misspelling": "exploreer"
+        }
+      ]
+    },
+    {
+      "id": "silent-e-vowels",
+      "title": "元音字母开头的后缀",
+      "skill": "drop-e",
+      "origins": [
+        "build-creation",
+        "build-reusable",
+        "build-creative",
+        "build-storage",
+        "meaning-guidance",
+        "form-creativity",
+        "form-activity",
+        "form-recyclable",
+        "form-observant",
+        "form-communicative",
+        "apply-reusable",
+        "apply-movable",
+        "apply-activate",
+        "apply-imaginary",
+        "apply-baker",
+        "apply-service"
+      ],
+      "contrast": "create → creation、bake → baker，去掉 e 再接后缀。measure → measurable、love → lovable，去掉 e 再加 -able。对照 change → changeable，保留 e 提示 g 的读音。",
+      "questions": [
+        {
+          "word": "lovable",
+          "prompt": "小狗既爱玩又讨人喜欢。",
+          "sentence": "Our new puppy is playful and lovable.",
+          "hint": "空格和前面的形容词并列。想一想表示值得喜爱的后缀。",
+          "reason": "这里用形容词，与 playful 并列。love 去掉 e 再加 -able，表示讨人喜欢的。",
+          "distractors": [
+            "love",
+            "lovingly"
+          ]
+        },
+        {
+          "word": "measurable",
+          "prompt": "差别虽小，却能测得出来。",
+          "sentence": "The difference was small but measurable.",
+          "hint": "用一个形容词和前面的形容词并列，表示能够被测量。",
+          "reason": "measure 表示测量，measurement 表示测量值。表示可测量的，要把 measure 的末尾 e 去掉，再加 -able。",
+          "distractors": [
+            "measure",
+            "measurement"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "y-weather",
+      "title": "天气变化和天气特点",
+      "skill": "y-i",
+      "origins": [
+        "form-rainier",
+        "form-stormiest"
+      ],
+      "contrast": "rainy → rainier、sunny → sunnier 表示比较。stormy → stormiest 表示最高程度。cloudy → cloudiness 表示多云的程度。这些词都先把辅音字母后面的 y 变成 i。",
+      "questions": [
+        {
+          "word": "sunnier",
+          "prompt": "阳台比厨房阳光更充足。",
+          "sentence": "Our balcony is sunnier than the kitchen.",
+          "hint": "留意比较两个地方的信号词，再看原词最后两个字母。",
+          "reason": "than 提示用比较级。sunny 里的 y 前是 n，先把 y 改成 i，再接 -er。",
+          "distractors": [
+            "sunny"
+          ],
+          "misspelling": "sunnyer"
+        },
+        {
+          "word": "cloudiness",
+          "prompt": "这张图展示了一周中云量的变化。",
+          "sentence": "The chart shows changes in cloudiness over a week.",
+          "hint": "这里在说天气的一种特征，需要名词。",
+          "reason": "cloudy 说明多云，表示云量时要用名词。y 前是 d，把 y 改为 i 再加 -ness。",
+          "distractors": [
+            "cloudy"
+          ],
+          "misspelling": "cloudyness"
+        }
+      ]
+    },
+    {
+      "id": "y-compare",
+      "title": "两者比较，还是选出最突出的一项",
+      "skill": "y-i",
+      "origins": [
+        "form-cloudier",
+        "form-sunniest",
+        "apply-sunnier"
+      ],
+      "contrast": "cloudy → cloudier 和 stormy → stormier 用来比较两者。sunny → sunniest 和 rainy → rainiest 用来表示最突出的一项。四个词都把辅音字母后的 y 变成了 i。",
+      "questions": [
+        {
+          "word": "stormier",
+          "prompt": "小船驶出海湾时，风暴越来越猛烈。",
+          "sentence": "The weather grew stormier as the boat left the bay.",
+          "hint": "天气在变化，想想该用比较级还是最高级。",
+          "reason": "grew 后面用比较级表示风暴越来越猛烈。stormy 把 y 变成 i 再接 -er。",
+          "distractors": [
+            "stormiest"
+          ],
+          "misspelling": "stormyer"
+        },
+        {
+          "word": "rainiest",
+          "prompt": "六月是全年雨水最多的月份。",
+          "sentence": "June was the rainiest month of the year.",
+          "hint": "把六月放到全年十二个月里比较，应该用哪一级？",
+          "reason": "the 和 of the year 说明要选出全年雨水最多的月份。rainy 把 y 变成 i 再接 -est。",
+          "distractors": [
+            "rainier"
+          ],
+          "misspelling": "rainyest"
+        }
+      ]
+    },
+    {
+      "id": "y-endings",
+      "title": "变成名词或过去式时的词尾",
+      "skill": "y-i",
+      "origins": [
+        "build-happiness",
+        "form-happiness",
+        "form-beautify",
+        "apply-unhappily"
+      ],
+      "contrast": "happy → happiness、friendly → friendliness，接 -ness 前 y 变 i。try → tried 也有这个变化。对照 try → trying，接 -ing 仍保留 y。",
+      "questions": [
+        {
+          "word": "friendliness",
+          "prompt": "我还记得新邻居的友善。",
+          "sentence": "I remember the friendliness of our new neighbours.",
+          "hint": "这里把一种待人的态度当作一件事来说。",
+          "reason": "friendly 是形容词。表示友善这种品质时，末尾的 y 前是辅音字母 l，把 y 换成 i 再加 -ness。",
+          "distractors": [
+            "friendly"
+          ],
+          "misspelling": "friendlyness"
+        },
+        {
+          "word": "tried",
+          "prompt": "昨天我尝试了一种折纸鹤的新方法。",
+          "sentence": "Yesterday I tried a new way to fold a crane.",
+          "hint": "找出时间线索，注意动词末尾那个字母之前是辅音还是元音。",
+          "reason": "Yesterday 提示用过去式。try 里的 y 前是 r，把 y 变成 i，再加 -ed。",
+          "distractors": [
+            "trying"
+          ],
+          "misspelling": "tryed"
+        }
+      ]
+    },
+    {
+      "id": "negative-im",
+      "title": "嘴唇合起来的否定前缀",
+      "skill": "negative",
+      "origins": [
+        "build-invisible",
+        "build-inaudible",
+        "apply-disliked"
+      ],
+      "contrast": "表示不喜欢用 dislike，表示看不见用 invisible。换到以 p 开头的 polite 和 patient，常见形式是 impolite 和 impatient。读到 m 和 p 时，双唇都会合起来。",
+      "questions": [
+        {
+          "word": "impatient",
+          "prompt": "排了一小时的队，本开始不耐烦了。",
+          "sentence": "After an hour in the queue, Ben grew impatient.",
+          "hint": "先判断意思是否变成相反，再想想开头那个音要怎样读。",
+          "reason": "patient 是有耐心的。这里等烦了，要选反义词。patient 以 p 开头，搭配 im-。",
+          "distractors": [
+            "patient",
+            "impatience"
+          ]
+        },
+        {
+          "word": "impolite",
+          "prompt": "没问过别人就看对方的日记很不礼貌。",
+          "sentence": "It is impolite to read someone else’s diary without asking.",
+          "hint": "这件事值得称赞吗？在表示礼貌的词前找合适的否定前缀。",
+          "reason": "在 polite 前面加 im-，表示不礼貌。p 和前面的 m 都要先合上双唇。",
+          "distractors": [
+            "polite"
+          ],
+          "misspelling": "inpolite"
+        }
+      ]
+    },
+    {
+      "id": "negative-dis",
+      "title": "态度相反的动词",
+      "skill": "negative",
+      "origins": [
+        "build-disagree",
+        "form-disagreement",
+        "form-distrusted",
+        "form-disorganised",
+        "apply-discomfort"
+      ],
+      "contrast": "agree → disagree、like → dislike、believe → disbelieve，dis- 让态度变了方向。再看 unhappy 和 impolite，否定前缀要跟具体的词一起记。",
+      "questions": [
+        {
+          "word": "dislike",
+          "prompt": "我不喜欢油漆味，就打开了窗户。",
+          "sentence": "I dislike the smell of paint, so I opened the window.",
+          "hint": "找出通风的原因。这里说的是不喜欢某种气味。",
+          "reason": "like 表示喜欢，加 dis- 就能说明不喜欢某物。这里需要谓语动词。",
+          "distractors": [
+            "like",
+            "disliking"
+          ]
+        },
+        {
+          "word": "disbelieve",
+          "prompt": "照片是假的，所以我们有充分的理由不相信这个故事。",
+          "sentence": "The photos were fake, so we had good reason to disbelieve the story.",
+          "hint": "照片的真假改变了说话的人对故事的态度。",
+          "reason": "这里需要表示不相信的动词。believe 前加 dis-，表示不相信某种说法。",
+          "distractors": [
+            "believe"
+          ],
+          "misspelling": "inbelieve"
+        }
+      ]
+    },
+    {
+      "id": "negative-un",
+      "title": "缺少某种状态",
+      "skill": "negative",
+      "origins": [
+        "meaning-nonverbal",
+        "form-unbelievable",
+        "form-unanswered",
+        "form-unexplored",
+        "form-unpainted",
+        "form-unchanged",
+        "form-unfinished",
+        "apply-unkind",
+        "apply-unreadable",
+        "apply-unwashed",
+        "apply-unknown",
+        "apply-unplanned",
+        "apply-unpredictable",
+        "apply-untested",
+        "apply-impolite"
+      ],
+      "contrast": "safe → unsafe、trained → untrained 和 finished → unfinished 都用 un- 表示不具备某种状态。对照 impolite（不礼貌的）、nonverbal（非言语的），把前缀和整词一起记。",
+      "questions": [
+        {
+          "word": "unsafe",
+          "prompt": "秋千坏了，不安全，我们就竖起了警示牌。",
+          "sentence": "The broken swing is unsafe, so we put up a warning sign.",
+          "hint": "警示牌说明秋千处于怎样的状态？",
+          "reason": "safe 是安全的。秋千坏了，提醒大家不要用，这里在 safe 前加 un-。",
+          "distractors": [
+            "safe"
+          ],
+          "misspelling": "imsafe"
+        },
+        {
+          "word": "untrained",
+          "prompt": "这只幼犬还没受过训练，一节课也没上过。",
+          "sentence": "The puppy is still untrained and has never had a lesson.",
+          "hint": "留意后半句，从没上过课说明它处于什么状态？",
+          "reason": "trained 表示受过训练的。前面加 un-，说明这只幼犬还没接受训练。",
+          "distractors": [
+            "trained",
+            "train"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "person-job",
+      "title": "职业名词的两个词尾",
+      "skill": "form",
+      "origins": [
+        "form-teacher",
+        "form-learner",
+        "form-trainer",
+        "form-manager",
+        "form-artist",
+        "form-employee",
+        "apply-explorer",
+        "apply-peacemaker"
+      ],
+      "contrast": "teach → teacher、paint → painter 用 -er，act → actor 用 -or。两个词尾都能表示做事的人，应该和动词配在一起记。",
+      "questions": [
+        {
+          "word": "painter",
+          "prompt": "画家把红色和白色混成了粉色。",
+          "sentence": "The painter mixed red and white to make pink.",
+          "hint": "谁会调配颜色？找出表示职业的名词。",
+          "reason": "混合颜料的是画家。paint 加 -er，表示画画的人。",
+          "distractors": [
+            "paint"
+          ],
+          "misspelling": "paintor"
+        },
+        {
+          "word": "actor",
+          "prompt": "一位身穿银色外套的演员扮演月亮。",
+          "sentence": "An actor in a silver coat played the moon.",
+          "hint": "想想谁能穿衣服、扮演角色。",
+          "reason": "action 表示动作，穿外套扮演角色的却是人。act 接 -or 表示演员。",
+          "distractors": [
+            "action"
+          ],
+          "misspelling": "acter"
+        }
+      ]
+    },
+    {
+      "id": "person-object",
+      "title": "从动作找出做事的人",
+      "skill": "form",
+      "origins": [
+        "form-collector",
+        "form-inventor",
+        "form-printer",
+        "apply-loudspeaker",
+        "apply-locker"
+      ],
+      "contrast": "collect → collector、create → creator 用 -or，read → reader 用 -er。分清做事的人和物品，creator 是创作者，creation 是作品，printer 也可以指打印机。",
+      "questions": [
+        {
+          "word": "reader",
+          "prompt": "一位小读者给作者寄了一封信。",
+          "sentence": "A young reader sent a letter to the author.",
+          "hint": "写信的人读过这本书。动词后接什么可以表示这个人？",
+          "reason": "read 是阅读这个动作。加 -er 就成了读书的人，可以作 sent 的主语。",
+          "distractors": [
+            "read"
+          ],
+          "misspelling": "reador"
+        },
+        {
+          "word": "creator",
+          "prompt": "这部动画的创作者教我们画里面的主角。",
+          "sentence": "The creator of this cartoon taught us how to draw its hero.",
+          "hint": "是谁来教我们？要分清人和作品。",
+          "reason": "creation 可以指作品，教画画的是创作它的人。create 去掉末尾的 e 后加 -or。",
+          "distractors": [
+            "creation"
+          ],
+          "misspelling": "creater"
+        }
+      ]
+    },
+    {
+      "id": "person-suffix",
+      "title": "从词尾找出人物",
+      "skill": "suffix",
+      "origins": [
+        "meaning-inventor",
+        "build-scientist",
+        "apply-trainee",
+        "apply-developer",
+        "apply-organiser",
+        "apply-employer"
+      ],
+      "contrast": "invent → inventor、communicate → communicator 用 -or，speak → speaker 用 -er。scientist 里的 -ist 也可以表示人。再比较 trainer（培训师）和 trainee（受训者）。",
+      "questions": [
+        {
+          "word": "speaker",
+          "prompt": "第一位发言人向听众致谢。",
+          "sentence": "The first speaker thanked the audience.",
+          "hint": "向听众道谢的是谁？要选发言的人。",
+          "reason": "speaking 可以指说话这项活动。speak 加 -er 指说话的人，这里是发言人。",
+          "distractors": [
+            "speaking"
+          ],
+          "misspelling": "speakor"
+        },
+        {
+          "word": "communicator",
+          "prompt": "教练善于沟通，能把每个动作都讲得很清楚。",
+          "sentence": "Our coach is a great communicator who explains every move clearly.",
+          "hint": "后面说出了这个人的本领，前面要填表示人的词。",
+          "reason": "communication 指交流这件事。communicate 去掉末尾的 e 加 -or，指善于传达意思的人。",
+          "distractors": [
+            "communication"
+          ],
+          "misspelling": "communicater"
+        }
+      ]
+    },
+    {
+      "id": "how-action",
+      "title": "动作是怎样完成的",
+      "skill": "form",
+      "origins": [
+        "form-carefully",
+        "form-safely",
+        "form-politely",
+        "form-colourfully",
+        "form-imaginatively",
+        "form-lovingly",
+        "form-comfortably",
+        "form-peacefully",
+        "form-cheerfully",
+        "form-quickly",
+        "apply-helplessly",
+        "apply-fearfully",
+        "apply-understandably",
+        "apply-creatively",
+        "apply-decisively",
+        "apply-beautifully",
+        "apply-restlessly",
+        "apply-slowly"
+      ],
+      "contrast": "careful → carefully、patient → patiently、quiet → quietly。形容词常说明人或事物的特点，换成副词就能说明动作怎样完成。",
+      "questions": [
+        {
+          "word": "patiently",
+          "prompt": "艾娃耐心地等蝴蝶落下来。",
+          "sentence": "Ava waited patiently for the butterfly to land.",
+          "hint": "要补充的是她怎样等，而不是她有哪种品质。",
+          "reason": "patient 是有耐心的，patience 指耐心。这里修饰 waited，要给形容词加 -ly，说明她等得很耐心。",
+          "distractors": [
+            "patient",
+            "patience"
+          ]
+        },
+        {
+          "word": "quietly",
+          "prompt": "利奥轻轻关上了身后的门。",
+          "sentence": "Leo quietly closed the door behind him.",
+          "hint": "空格紧挨着动词，试着问他怎样关门。",
+          "reason": "quiet 作形容词表示安静的，quietness 是安静这种状态。这里用副词修饰 closed，说明关门时几乎没出声。",
+          "distractors": [
+            "quiet",
+            "quietness"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "title": "有这种特点还是缺少它",
+      "skill": "form",
+      "origins": [
+        "form-helpful",
+        "form-hopeful",
+        "form-fearless",
+        "form-thoughtful",
+        "form-playful",
+        "form-useful",
+        "form-restless",
+        "form-successful",
+        "form-homesick",
+        "form-waterproof",
+        "apply-thoughtless",
+        "apply-cloudless"
+      ],
+      "contrast": "help → helpful、joy → joyful 都用 -ful 表示具有某种特点。fear → fearless、colour → colourless 用 -less 表示缺少某样东西。",
+      "questions": [
+        {
+          "word": "joyful",
+          "prompt": "我们听见花园里传来一声喜悦的呼喊。",
+          "sentence": "We heard a joyful shout from the garden.",
+          "hint": "要说明这一声呼喊有什么特点，找能修饰名词的词。",
+          "reason": "joy 是喜悦，接 -ful 构成形容词，说明这一声呼喊里充满喜悦。joyfully 通常说明人怎样做动作。",
+          "distractors": [
+            "joy",
+            "joyfully"
+          ]
+        },
+        {
+          "word": "colourless",
+          "prompt": "这种液体像纯水一样没有颜色。",
+          "sentence": "The liquid was colourless, just like pure water.",
+          "hint": "想一想纯水是什么样的，选一个描述这种特点的形容词。",
+          "reason": "colourful 表示色彩丰富的，colourfully 是副词。纯水没有颜色，要给 colour 加表示缺少的 -less。",
+          "distractors": [
+            "colourful",
+            "colourfully"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality-nouns",
+      "title": "把特点说成一种品质或状态",
+      "skill": "form",
+      "origins": [
+        "form-kindness",
+        "form-patience",
+        "form-leadership",
+        "apply-carelessness",
+        "apply-friendship",
+        "apply-strength"
+      ],
+      "contrast": "kind → kindness、polite → politeness 把特点变成名词。safe → safety 用了另一种词尾。先想句子需要什么词性，再核对具体写法。",
+      "questions": [
+        {
+          "word": "politeness",
+          "prompt": "裁判表扬了队员们的礼貌。",
+          "sentence": "The judge praised the players for their politeness.",
+          "hint": "在表示他们的这个词后，要填被表扬的品质。",
+          "reason": "their 后面需要名词。polite 是有礼貌的，保留 e 接 -ness，表示礼貌这种品质。politely 用来修饰动作。",
+          "distractors": [
+            "polite",
+            "politely"
+          ]
+        },
+        {
+          "word": "safety",
+          "prompt": "全班做了一张关于道路安全的海报。",
+          "sentence": "The class made a poster about road safety.",
+          "hint": "这张海报介绍的是一个主题，选一个能作主题名称的名词。",
+          "reason": "safe 作形容词表示安全的，safely 是安全地。road safety 指道路安全，后面这个词是名词。",
+          "distractors": [
+            "safe",
+            "safely"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "action-nouns",
+      "title": "动作、约定和成果",
+      "skill": "form",
+      "origins": [
+        "form-enjoyment",
+        "form-movement",
+        "form-decision",
+        "form-measurement",
+        "form-prediction",
+        "form-development",
+        "form-achievement",
+        "form-growth",
+        "form-discovery",
+        "form-knowledge",
+        "apply-invention",
+        "apply-improvement"
+      ],
+      "contrast": "measure → measurement、agree → agreement 常用 -ment 表示事情或结果。predict → prediction、collect → collection 则用 -ion。",
+      "questions": [
+        {
+          "word": "agreement",
+          "prompt": "两家俱乐部签了共用场地的协议。",
+          "sentence": "The two clubs signed an agreement to share the field.",
+          "hint": "签下的是一份什么东西？留意前面的冠词。",
+          "reason": "agree 表示同意，agreed 可表示同意了。an 后面要用名词，给 agree 加 -ment，表示一份协议。",
+          "distractors": [
+            "agree",
+            "agreed"
+          ]
+        },
+        {
+          "word": "collection",
+          "prompt": "我收藏的贝壳装满了三只盒子。",
+          "sentence": "My collection of shells fills three boxes.",
+          "hint": "装满盒子的是人、动作，还是收集到的一批东西？",
+          "reason": "collect 是收集，collector 是收藏者，接 -ion 得到的名词才表示这些收藏品。",
+          "distractors": [
+            "collect",
+            "collector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "possible",
+      "title": "怎样读懂形容词的意思",
+      "skill": "form",
+      "origins": [
+        "form-readable",
+        "form-understandable",
+        "form-washable",
+        "form-countable",
+        "form-friendly",
+        "form-experimental",
+        "apply-enjoyable",
+        "apply-artistic",
+        "apply-manageable",
+        "apply-changeable"
+      ],
+      "contrast": "比较 read → readable（易读的）和 predict → predictable（可预料的）。-able 常表示能做某事或能被怎样。再看 comfort → comfortable（舒适的），这个词说的是感受。",
+      "questions": [
+        {
+          "word": "predictable",
+          "prompt": "结局太容易预料了，我们都猜到了。",
+          "sentence": "The ending was so predictable that we all guessed it.",
+          "hint": "空格前表示程度，后面说明大家都猜到了。找表示特点的词。",
+          "reason": "predict 是预测这个动作，prediction 是一次预测。这里在 so 后用形容词，说明结局容易被猜到。",
+          "distractors": [
+            "predict",
+            "prediction"
+          ]
+        },
+        {
+          "word": "comfortable",
+          "prompt": "坐了一小时，这把椅子仍让人觉得舒服。",
+          "sentence": "This chair feels comfortable even after an hour.",
+          "hint": "这里说的是椅子给人的感觉，留意感官动词后面的词性。",
+          "reason": "feels 后用形容词说明椅子的特点。comfort 作名词可指舒适感，comfortably 则可以说明人坐得怎样。",
+          "distractors": [
+            "comfort",
+            "comfortably"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "describe",
+      "title": "是描述事物，还是说明方式",
+      "skill": "suffix",
+      "origins": [
+        "build-carefully",
+        "build-helpful",
+        "build-cloudless",
+        "meaning-seasonal",
+        "meaning-mountainous",
+        "meaning-magnetic",
+        "meaning-greenish",
+        "meaning-soundproof",
+        "meaning-lifelike"
+      ],
+      "contrast": "help → helpful、cheer → cheerful，形容词可以放在名词前。careful → carefully、creative → creatively，副词可以说明一个动作怎样完成。",
+      "questions": [
+        {
+          "word": "cheerful",
+          "prompt": "音乐教室里飘出一段欢快的曲调。",
+          "sentence": "A cheerful tune drifted out of the music room.",
+          "hint": "空格后面的词是曲调。这个空格要说曲调听起来怎样。",
+          "reason": "这里用形容词修饰 tune。cheer 接 -ful 表示欢快的，cheerfully 是说明动作方式的副词。",
+          "distractors": [
+            "cheer",
+            "cheerfully"
+          ]
+        },
+        {
+          "word": "creatively",
+          "prompt": "米娅很有创意地利用了剩下的布料。",
+          "sentence": "Mia used the leftover fabric creatively.",
+          "hint": "她是怎样利用布料的？找到能补充说明动作的词。",
+          "reason": "creative 表示有创意的，creativity 指创造力。用副词修饰 used，说明她利用布料的方式很有创意。",
+          "distractors": [
+            "creative",
+            "creativity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "noun-suffix",
+      "title": "看后缀辨认名词",
+      "skill": "suffix",
+      "origins": [
+        "build-improvement",
+        "build-friendship",
+        "build-possibility",
+        "meaning-childhood",
+        "meaning-freedom"
+      ],
+      "contrast": "improve → improvement、employ → employment 用 -ment 构成名词。quiet → quietness 用 -ness 表示一种状态。还有 friendship、childhood 等不同的名词词尾。",
+      "questions": [
+        {
+          "word": "employment",
+          "prompt": "新酒店给当地人提供就业机会。",
+          "sentence": "The new hotel offers employment to local people.",
+          "hint": "酒店提供的是一件什么事？这里需要表示工作的名词。",
+          "reason": "employ 是雇用，employed 可以表示受雇的。给 employ 加 -ment 得到名词，表示就业或工作。",
+          "distractors": [
+            "employ",
+            "employed"
+          ]
+        },
+        {
+          "word": "quietness",
+          "prompt": "我喜欢黎明时花园的宁静。",
+          "sentence": "I love the quietness of the garden at dawn.",
+          "hint": "空格前有冠词，后面说明是花园的某种状态。",
+          "reason": "quieter 表示更安静的，quietly 表示安静地。这里用带 -ness 的名词说出花园在黎明时的状态。",
+          "distractors": [
+            "quieter",
+            "quietly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "描述变化的程度",
+      "skill": "form",
+      "origins": [
+        "form-quieter",
+        "form-slower"
+      ],
+      "contrast": "quiet → quieter、quick → quicker，用 -er 比较两者。slow → slowest、strong → strongest，用 -est 找出一组中最突出的一个。",
+      "questions": [
+        {
+          "word": "strongest",
+          "prompt": "五根绳子里，这根最结实。",
+          "sentence": "Of the five ropes, this one is the strongest.",
+          "hint": "想想是在比较两根绳子，还是从五根里挑出一根。",
+          "reason": "Of the five ropes 限定了比较范围，the 后面用最高级。strong 加 -est 表示最结实的。",
+          "distractors": [
+            "strong",
+            "stronger"
+          ]
+        },
+        {
+          "word": "quicker",
+          "prompt": "火车比公共汽车快。",
+          "sentence": "The train is quicker than the bus.",
+          "hint": "看看两个交通工具中间有没有表示比较的线索。",
+          "reason": "这里用 than 引出比较对象，在 quick 后加 -er。最高级 quickest 适合说一组中最快的那一个。",
+          "distractors": [
+            "quick",
+            "quickest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "count-things",
+      "title": "一个和多个，词尾有什么不同",
+      "skill": "plural",
+      "origins": [
+        "form-snowflakes",
+        "form-walkways",
+        "form-cleaners",
+        "form-lighthouses",
+        "form-researchers",
+        "form-designers",
+        "form-servings",
+        "form-improvements",
+        "apply-dancers",
+        "apply-buildings",
+        "apply-snowballs",
+        "apply-observations",
+        "apply-achievements"
+      ],
+      "contrast": "snowflake → snowflakes、worker → workers 都在整个名词末尾加 -s。success → successes，末尾已经是 ss，复数要加 -es。",
+      "questions": [
+        {
+          "word": "workers",
+          "prompt": "三位工人在午饭前搭好了帐篷。",
+          "sentence": "Three workers put up the tent before lunch.",
+          "hint": "数一数搭帐篷的人有几位。",
+          "reason": "work 表示工作，worker 表示一位工人。Three 后用复数，要在表示人的词尾后再加 -s。",
+          "distractors": [
+            "work",
+            "worker"
+          ]
+        },
+        {
+          "word": "successes",
+          "prompt": "建成这座桥是她最了不起的成就之一。",
+          "sentence": "Building the bridge was one of her greatest successes.",
+          "hint": "表示其中之一时，后面的那一组要用单数还是复数？",
+          "reason": "one of 后面要给出一组成就。successful 是形容词，名词 success 以 ss 结尾，复数接 -es。",
+          "distractors": [
+            "success",
+            "successful"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "listen-rounded",
+      "title": "听一听，嘴唇收圆的元音",
+      "skill": "long-short",
+      "origins": [
+        "listen-ship",
+        "listen-seat",
+        "listen-fill"
+      ],
+      "contrast": "先比较 ship 里的 /ɪ/ 和 sheep 里的 /iː/，再换一组圆唇元音。full 和 pull 中间读 /ʊ/，fool 和 pool 中间读 /uː/。除了长短，还要留意音色。",
+      "questions": [
+        {
+          "word": "full",
+          "pair": "full-fool"
+        },
+        {
+          "word": "pool",
+          "pair": "pull-pool"
+        }
+      ]
+    },
+    {
+      "id": "listen-front",
+      "title": "听一听，舌头靠前的元音",
+      "skill": "long-short",
+      "origins": [
+        "listen-fool",
+        "listen-pull"
+      ],
+      "contrast": "full 和 fool 的元音有长短和音色的区别。换到另一组，ship 和 sit 中间读 /ɪ/，sheep 和 seat 中间读 /iː/。把两组词各慢读一遍。",
+      "questions": [
+        {
+          "word": "sheep",
+          "pair": "ship-sheep"
+        },
+        {
+          "word": "sit",
+          "pair": "sit-seat"
+        }
+      ]
+    },
+    {
+      "id": "sound-direction",
+      "title": "同音词，指路和比赛",
+      "skill": "homophone",
+      "origins": [
+        "homophone-sea",
+        "homophone-son"
+      ],
+      "contrast": "see 是看见，sea 是大海。另两对也要靠句意判断，right 指右边，write 是写，one 是数字一，won 是赢了。",
+      "questions": [
+        {
+          "word": "right",
+          "prompt": "在喷泉处向右转，再过桥。",
+          "sentence": "Turn right at the fountain and cross the bridge.",
+          "hint": "这是给别人指路，要找一个方向。",
+          "reason": "turn 后面说的是转弯的方向，喷泉是路标。",
+          "pair": "right-write"
+        },
+        {
+          "word": "won",
+          "prompt": "我们队以一分优势赢得决赛。",
+          "sentence": "Our team won the final by a single point.",
+          "hint": "看看队名和决赛之间缺少了哪一类词。",
+          "reason": "这里缺少说明比赛结果的动词，要用 win 的过去式。",
+          "pair": "one-won"
+        }
+      ]
+    },
+    {
+      "id": "sound-nature",
+      "title": "同音词，看见了哪样景物",
+      "skill": "homophone",
+      "origins": [
+        "homophone-write",
+        "homophone-one"
+      ],
+      "contrast": "right 和 write 读音相同，选词时要看是在说方向还是动作。see 是看见，sea 是大海。sun 是太阳，son 是儿子。",
+      "questions": [
+        {
+          "word": "see",
+          "prompt": "你能看见树上的猫头鹰吗？",
+          "sentence": "Can you see the owl in that tree?",
+          "hint": "在问对方能否用眼睛发现某样东西。",
+          "reason": "Can you 后面需要动词原形。这里说的是眼睛能做的事。",
+          "pair": "see-sea"
+        },
+        {
+          "word": "sun",
+          "prompt": "清晨的太阳融化了草上的霜。",
+          "sentence": "The morning sun melted the frost on the grass.",
+          "hint": "想想清晨是什么带来了光和热。",
+          "reason": "能照在草地上、使霜融化的是天上的太阳。",
+          "pair": "sun-son"
+        }
+      ]
+    },
+    {
+      "id": "sound-food",
+      "title": "同音词，餐桌上有什么",
+      "skill": "homophone",
+      "origins": [
+        "homophone-blew",
+        "homophone-knight"
+      ],
+      "contrast": "blue 是蓝色的，blew 是吹了。看到餐桌上的食物时，再分清 pair 表示一双，pear 是梨，meat 是肉，meet 是见面。",
+      "questions": [
+        {
+          "word": "pear",
+          "prompt": "妮娜把一个熟梨切成了四片。",
+          "sentence": "Nina cut a ripe pear into four slices.",
+          "hint": "想想什么东西能成熟，还能切成片。",
+          "reason": "ripe 表示成熟的。切成片的是一种水果。",
+          "pair": "pair-pear"
+        },
+        {
+          "word": "meat",
+          "prompt": "这碗汤里有蔬菜，没有肉。",
+          "sentence": "This soup contains vegetables but no meat.",
+          "hint": "和蔬菜放在一起比较的，应该也是一种食材。",
+          "reason": "no 后面需要名词，这里说明汤里没有哪一种食材。",
+          "pair": "meat-meet"
+        }
+      ]
+    },
+    {
+      "id": "sound-time",
+      "title": "同音词，颜色和时间",
+      "skill": "homophone",
+      "origins": [
+        "homophone-pair",
+        "homophone-meet"
+      ],
+      "contrast": "pair 和 pear 要看是在计数还是说水果。blue 表示蓝色的，blew 是吹了。night 指夜晚，knight 是骑士。",
+      "questions": [
+        {
+          "word": "blue",
+          "prompt": "我在盒子上系了一条蓝色的丝带。",
+          "sentence": "I tied a blue ribbon around the box.",
+          "hint": "找到丝带这个名词，看看它前面缺少的是什么。",
+          "reason": "ribbon 前填一个形容词，说明丝带的颜色。",
+          "pair": "blue-blew"
+        },
+        {
+          "word": "night",
+          "prompt": "我们看了一整夜星星。",
+          "sentence": "We watched the stars all night.",
+          "hint": "这里要说观星持续了多久。",
+          "reason": "all 后面加表示时间的名词，说明整个夜晚都在观星。",
+          "pair": "night-knight"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+<div class="contrast-pair" id="tree-panel">
+  {% for node in nodes %}
+  <article class="contrast-word" data-contrast-word="{{ node.en }}"{% if node.en == word_query %} aria-current="true"{% endif %}>
+    <h3 lang="en">{% include 'words/tree_segments.html' %}</h3>
+    <p class="contrast-ipa"><span lang="en">{{ node.ipa }}</span> · {{ node.zh }}</p>
+    <p class="contrast-sound">
+      <b lang="en">{{ node.focus }}</b>
+      {% if node.sound %}读 <b lang="en">/{{ node.sound }}/</b>{% else %}不单独发音{% endif %}
+    </p>
+    <div class="lesson-tools">
+      <button class="tree-tool" type="button" data-pronounce="{{ node.en }}" hidden>听单词</button>
+      <a href="{% url 'dictionary' %}?q={{ node.en }}">查词典 →</a>
+    </div>
+    {% include 'words/tree_sentence.html' %}
+    {% include 'words/tree_related.html' with related=node.related %}
+  </article>
+  {% endfor %}
+</div>
+<p class="contrast-hint">{{ lesson.hint }}</p>
+<section class="contrast-quiz" data-contrast-quiz data-kind="{{ lesson.kind }}" hidden aria-label="听辨练习">
+  <h3>{% if lesson.kind == 'homophone' %}听句子，选出句中用到的词{% else %}听一听，选出你听到的词{% endif %}</h3>
+  <p>{% if lesson.kind == 'homophone' %}这两个词读音相同，听听这句话在说什么。{% else %}可以重听，也可以看中文提示。{% endif %}</p>
+  <div class="lesson-tools">
+    <button type="button" class="button" data-quiz-listen>{% if lesson.kind == 'homophone' %}听句子{% else %}听单词{% endif %}</button>
+    <button type="button" class="tree-tool" data-quiz-hint>看中文提示</button>
+  </div>
+  <p data-quiz-feedback role="status">准备好后，先听或看提示，再选择。</p>
+  <div class="contrast-options" lang="en">
+    {% for node in nodes %}<button type="button" class="tree-tool" data-choice="{{ node.en }}" data-clue="{{ node.zh }}" disabled>{{ node.en }}</button>{% endfor %}
+  </div>
+  <button class="tree-tool" type="button" data-quiz-again hidden>再练一次 ↻</button>
+</section>
+<p class="tree-source">音标按常见英式读音标注。点读使用设备上的英语发音人，口音可能不同。</p>

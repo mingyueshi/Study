@@ -9,6 +9,7 @@
       <h1>我的学习<span>每一小步，都算数。</span></h1>
       <p class="learning-welcome-note">把好奇留下来，让学过的慢慢变成自己的。</p>
       <div class="learning-account-links">
+        <a href="{% url 'words-tree-growth' %}"><img src="{% static 'icons/book.svg' %}" alt="" width="24" height="24">我的词汇成长 <span aria-hidden="true">↗</span></a>
         <a href="{% url 'profile' %}">学习偏好 <span aria-hidden="true">↗</span></a>
         <a href="{% url 'rewards' %}"><img src="{% static 'icons/trophy.svg' %}" alt="" width="24" height="24">我的奖励 <span aria-hidden="true">↗</span></a>
       </div>

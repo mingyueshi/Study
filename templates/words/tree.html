@@ -1,12 +1,36 @@
 {% extends 'base.html' %}{% load static %}{% block title %}词以类聚 · 乐学堂{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'study_topics/reading.css' %}?v=37b1aaceb767">
-<link rel="stylesheet" href="{% static 'words/tree.css' %}?v=155e5391000e"><script src="{% static 'speech.js' %}" defer></script><script src="{% static 'tts.js' %}" defer></script><script src="{% static 'words/tree.js' %}?v=b829a0328fe6" defer></script>
+<link rel="stylesheet" href="{% static 'words/tree.css' %}?v=7e3cd3e6e470">
+<script src="{% static 'speech.js' %}" defer></script><script src="{% static 'tts.js' %}" defer></script>
+{% if is_compound %}
+<link rel="stylesheet" href="{% static 'words/tree_compound.css' %}?v=f79508834a4c">
+<script src="{% static 'words/tree_compound.js' %}?v=54f244f6e3e3" defer></script>
+{% elif is_lab %}
+<link rel="stylesheet" href="{% static 'words/tree_lab.css' %}?v=411357e5ef0f">
+<script src="{% static 'words/tree_lab.js' %}?v=bb57122a2658" defer></script>
+{% elif is_practice %}
+<link rel="stylesheet" href="{% static 'words/tree_practice.css' %}?v=64fba0f0f952">
+<script src="{% static 'words/tree_review_plan.js' %}?v=e976b37e3e11" defer></script>
+<script src="{% static 'words/tree_review.js' %}?v=eeb269e46b93" defer></script>
+<script src="{% static 'words/tree_writing.js' %}?v=3d446744e881" defer></script>
+<script src="{% static 'words/tree_practice.js' %}?v=3f72b78ac991" defer></script>
+{% elif lesson %}
+<link rel="stylesheet" href="{% static 'words/tree_lessons.css' %}?v=3a83148d4e2d">
+<script src="{% static 'words/tree_lessons.js' %}?v=443f05a3bf79" defer></script>
+{% elif not is_explore %}<script src="{% static 'words/tree.js' %}?v=531148a0017c" defer></script>{% endif %}
 <div class="tree-page">
   <header class="study-reading-hero">
     <h1>词以类聚</h1>
-    <p>读一读 cat 和 hat，听听共同的词尾。再拆开 unhappy，看看 un- 怎样改变词义。</p>
+    {% if selected_root.key == 'family' %}<p>从一个词出发，顺着连线看它怎样长出新词。点一个词听读音，再看它在句子里怎么用。</p>
+    {% elif selected_root.key == 'contrast' %}<p>先听两个词，再看标出的字母。试试能不能只靠声音分清它们，什么时候要听完整句话？</p>
+    {% elif is_compound %}<p>sun 和 flower 放在一起，长出了什么花？选两个词拼一拼，再看图猜意思。也可以拆开一个长词，找出藏在里面的两个短词。</p>
+    {% elif is_explore %}<p>一个词有几种学法？搜一搜英文或中文意思，选一条你感兴趣的线索继续学。</p>
+    {% elif is_lab %}<p>给 happy 加上 un- 和 -ness，会得到什么词？在构词实验室里换一换词的开头和结尾，看看哪里变了。</p>
+    {% elif is_practice %}<p>自己填词、找出错字，或读一篇小故事。打开「今日复习」练一小组，也可以从侧栏选择题型。</p>
+    {% else %}<p>读一读 cat 和 hat，听听共同的词尾。再拆开 unhappy，看看 un- 怎样改变词义。</p>{% endif %}
   </header>
+  {% if link_map %}{{ link_map|json_script:"tree-links-data" }}{% endif %}
   {% if is_morphology %}{{ morphology_payload|json_script:'word-morphology-data' }}{% endif %}
   <div class="study-reading-layout tree-layout" data-sidebar-layout=".tree-sidebar" data-sidebar-width="280px" data-sidebar-label="词树侧栏" data-sidebar-collapse-key="primary_sidebar_collapsed_v1:.tree-word-panel">
     {% include 'words/tree_sidebar.html' %}
@@ -25,6 +49,17 @@
         {% else %}<p>没有找到「{{ query }}」。可以换一个关键词或调整搜索范围。</p>{% endif %}
       </section>
       {% endif %}
+      {% if is_compound %}
+        {% include 'words/tree_compound.html' %}
+      {% elif is_explore %}
+        {% include 'words/tree_explore.html' %}
+      {% elif is_lab %}
+        {% include 'words/tree_lab.html' %}
+      {% elif is_practice %}
+        {% include 'words/tree_practice.html' %}
+      {% elif lesson %}
+        {% include 'words/tree_lesson.html' %}
+      {% else %}
       {% if is_morphology %}
       <details class="tree-intro"><summary>怎样看词根词缀树</summary>{% include 'words/morphology_intro.html' %}</details>
       {% endif %}
@@ -80,12 +115,15 @@
               <a class="button small ghost" href="{% url 'dictionary' %}?q={{ selected_word.en|urlencode }}">查词典 →</a>
               <button class="button small ghost tree-back" type="button" hidden>← 返回词墙</button>
             </div>
+            {% include 'words/tree_related.html' with related=selected_related %}
           </article>
         {% else %}<p class="tree-word-empty">点树上的单词，这里会显示词卡；选中的枝干里共 <b>{{ selected_root.total }}</b> 个词。</p>{% endif %}</section>
       </div>
       {% if is_morphology %}<details class="morph-sources"><summary>构词资料与使用说明</summary><ul>{% for note in morphology_data.limits %}<li>{{ note }}</li>{% endfor %}</ul><p>中文释义、说明与例句为学习编写，构词资料参照以下来源。外部资料需联网，本页内容和交互无需连接外部网站。</p><ul>{% for source in morphology_data.sources %}<li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title }} ↗</a></li>{% endfor %}</ul></details>
       {% else %}<p class="tree-source">例词按共同的拼写和读音分组，音标采用常见英式标法。</p>{% endif %}
+      {% endif %}
     </div>
   </div>
 </div>
+{% include 'words/tree_visit.html' %}
 {% endblock %}

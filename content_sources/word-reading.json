@@ -1,0 +1,1339 @@
+{
+  "schema_version": 1,
+  "passages": [
+    {
+      "base": "write",
+      "topic": "校园与学习",
+      "title": "The Mystery Riddle",
+      "zh": "谁写的谜语",
+      "lines": [
+        {
+          "en": "A riddle arrived in a blue envelope for our class newspaper.",
+          "zh": "班报收到一个蓝色信封，里面装着一则谜语。"
+        },
+        {
+          "en": "The writer had forgotten to sign it!",
+          "zh": "作者竟然忘记署名了！",
+          "word": "writer",
+          "gloss": "作者",
+          "skill": "drop-e",
+          "hint": "谁忘了署名？这里指写谜语的那个人。",
+          "reason": "定冠词后要填表示人的名词。write 去掉词尾 e，再加 -er 变成 writer。"
+        },
+        {
+          "en": "I recognised my brother's handwriting by the tiny stars he used to dot his letters.",
+          "zh": "弟弟爱用小星星给字母加点，我一眼就认出了他的笔迹。",
+          "word": "handwriting",
+          "gloss": "笔迹",
+          "skill": "form",
+          "hint": "看字母上方的小星星，这是用手写出的字迹。",
+          "reason": "这里说的是能认出是谁写的笔迹，handwriting 指一个人手写的字。"
+        },
+        {
+          "en": "He had put the answer right in the title.",
+          "zh": "他竟然把谜底写在了标题里。"
+        },
+        {
+          "en": "I asked him to rewrite the title so our readers could have a guess.",
+          "zh": "我请他重写标题，好让读者猜一猜。",
+          "word": "rewrite",
+          "gloss": "重写",
+          "skill": "prefix",
+          "hint": "标题已经有了，现在要再写一遍。",
+          "reason": "请某人做某事用 ask someone to 加动词原形。前缀 re- 表示再来一次，rewrite 就是重写。"
+        },
+        {
+          "en": "This time he signed his name with a star.",
+          "zh": "这次他在签名旁画了一颗星星。"
+        }
+      ]
+    },
+    {
+      "base": "spell",
+      "topic": "校园与学习",
+      "title": "The Poster Detective",
+      "zh": "海报小侦探",
+      "lines": [
+        {
+          "en": "Our poster for the school picnic was almost ready.",
+          "zh": "学校野餐活动的海报就快做好了。"
+        },
+        {
+          "en": "Even our best speller wanted one last look at it.",
+          "zh": "连我们班最擅长拼写的同学也想再看最后一遍。",
+          "word": "speller",
+          "gloss": "拼写能手",
+          "skill": "suffix",
+          "hint": "这里说的是一位很会拼单词的同学。",
+          "reason": "best 后面跟的是人。spell 接 -er 得到 speller，表示拼写单词的人。"
+        },
+        {
+          "en": "She borrowed my magnifying glass.",
+          "zh": "她借走了我的放大镜。"
+        },
+        {
+          "en": "She checked the spelling of every word against a dictionary.",
+          "zh": "她对照词典核对了每个词的拼法。",
+          "word": "spelling",
+          "gloss": "拼法",
+          "skill": "suffix",
+          "hint": "要查的是每个单词的正确拼法，用表示拼法的名词。",
+          "reason": "the spelling of a word 表示一个单词的拼法。spell 直接加 -ing，保留两个 l。"
+        },
+        {
+          "en": "She circled a misspelled word in the date.",
+          "zh": "她在日期里圈出了一个拼错的单词。",
+          "word": "misspelled",
+          "gloss": "拼错的（用规则过去分词）",
+          "skill": "prefix",
+          "hint": "圈出的那个词有错，需要用过去分词作定语，词尾用 -ed。",
+          "reason": "word 前面需要说明这个词怎么了。mis- 表示有误，misspelled 在这里表示拼错的。"
+        },
+        {
+          "en": "One extra letter had turned June into a five-letter word!",
+          "zh": "原来六月的英文多写了一个字母，竟然成了五个字母！"
+        }
+      ]
+    },
+    {
+      "base": "speak",
+      "topic": "校园与学习",
+      "title": "A Voice in the Back Row",
+      "zh": "最后一排听见了",
+      "lines": [
+        {
+          "en": "I was the first speaker at our school concert.",
+          "zh": "我是学校音乐会上第一位发言的人。",
+          "word": "speaker",
+          "gloss": "发言人",
+          "skill": "suffix",
+          "hint": "站在台前发言的是谁？用表示人的名词。",
+          "reason": "the first 后面的 speaker 指发言人。speak 加 -er，表示做这个动作的人。"
+        },
+        {
+          "en": "I had practised speaking in front of a mirror all week.",
+          "zh": "我对着镜子练了整整一星期的口头表达。",
+          "word": "speaking",
+          "gloss": "开口说话",
+          "skill": "form",
+          "hint": "练习做某事，后面的动词用带 -ing 的形式。",
+          "reason": "practise 后接活动时用 -ing 形式。speaking 在这里表示开口说话。"
+        },
+        {
+          "en": "But my little sister in the back row cupped a hand behind her ear.",
+          "zh": "可是坐在最后一排的妹妹把手拢在了耳后。"
+        },
+        {
+          "en": "Our teacher switched on the loudspeaker above the stage and gave me a microphone.",
+          "zh": "老师打开舞台上方的扩音喇叭，递给我一支话筒。",
+          "word": "loudspeaker",
+          "gloss": "扩音喇叭",
+          "skill": "form",
+          "hint": "找能把声音放大的设备，用表示大声的词和发声设备组成一个词。",
+          "reason": "舞台上方被打开的是扩音设备。loudspeaker 合写成一个词，指扩音喇叭。"
+        },
+        {
+          "en": "When I said her name, she waved both hands.",
+          "zh": "我一说出她的名字，她就挥起了双手。"
+        }
+      ]
+    },
+    {
+      "base": "art",
+      "topic": "校园与学习",
+      "title": "A Fish Made of Scraps",
+      "zh": "碎纸拼出的小鱼",
+      "lines": [
+        {
+          "en": "A visiting artist tipped a bag of paper scraps onto our table.",
+          "zh": "一位来访的艺术家把一袋碎纸倒在了我们的桌子上。",
+          "word": "artist",
+          "gloss": "艺术家",
+          "skill": "suffix",
+          "hint": "来访的是一位从事美术创作的人。",
+          "reason": "a visiting 后面要有单数名词。art 加 -ist 变成 artist，表示艺术家。"
+        },
+        {
+          "en": "She challenged us to make something that could swim.",
+          "zh": "她给我们出了个挑战，做一个会游泳的东西。"
+        },
+        {
+          "en": "I had never thought of myself as artistic.",
+          "zh": "我以前从不觉得自己有艺术天赋。",
+          "word": "artistic",
+          "gloss": "有艺术天赋的",
+          "skill": "suffix",
+          "hint": "这里形容一个人有艺术天赋，词尾用 -ic。",
+          "reason": "think of myself as 后面可以用形容词说自己有什么特点。artistic 在这里表示有艺术天赋的。"
+        },
+        {
+          "en": "Then I spotted a silver triangle and two bright circles.",
+          "zh": "这时我发现了一块银色三角形和两个亮闪闪的圆形。"
+        },
+        {
+          "en": "My finished artwork was a fish with two enormous eyes.",
+          "zh": "我最后的作品是一条长着两只大眼睛的鱼。",
+          "word": "artwork",
+          "gloss": "美术作品",
+          "skill": "form",
+          "hint": "空格指已完成的美术作品，想想表示作品的那个词。",
+          "reason": "finished 修饰的是一件已经完成的东西。art 和 work 合写成 artwork，表示艺术作品。"
+        },
+        {
+          "en": "We hung it above the tap.",
+          "zh": "我们把它挂在了水龙头上方。"
+        }
+      ]
+    },
+    {
+      "base": "agree",
+      "topic": "校园与学习",
+      "title": "One Pitch for Two Teams",
+      "zh": "两个班共用一块球场",
+      "lines": [
+        {
+          "en": "Both classes wanted the football pitch at lunchtime.",
+          "zh": "两个班都想在午休时用足球场。"
+        },
+        {
+          "en": "A disagreement broke out over who should play first.",
+          "zh": "大家对谁该先踢产生了分歧。",
+          "word": "disagreement",
+          "gloss": "分歧",
+          "skill": "negative",
+          "hint": "事情刚开始，两个班的意见还不一致，要填一个表示分歧的名词。",
+          "reason": "broke out 表示突然发生。前缀 dis- 表示意见相反，词尾 -ment 把这个意思变为名词 disagreement。"
+        },
+        {
+          "en": "I marked two equal time slots on our lunch timetable.",
+          "zh": "我在时间表上把午休时间划成了两段，时长相同。"
+        },
+        {
+          "en": "Our captains reached an agreement in less than a minute.",
+          "zh": "两位队长还不到一分钟就达成了一致。",
+          "word": "agreement",
+          "gloss": "一致意见",
+          "skill": "suffix",
+          "hint": "一条线解决了问题，填表示双方达成一致的名词。",
+          "reason": "reach an agreement 是达成一致的常用说法。agree 直接接 -ment，保留两个 e。"
+        },
+        {
+          "en": "They agreed to swap time slots the next day.",
+          "zh": "他们还同意第二天交换时段。",
+          "word": "agreed",
+          "gloss": "同意了",
+          "skill": "tense",
+          "hint": "这是两位队长当时作出的决定，用表示同意的过去式。",
+          "reason": "主语是两位队长，后面用 to 引出商定的事。agree 以 e 结尾，只加 d 得到过去式 agreed。"
+        },
+        {
+          "en": "At the halfway whistle, one team handed the ball to the other.",
+          "zh": "午休过半的哨声一响，一队就把球交给了另一队。"
+        }
+      ]
+    },
+    {
+      "base": "bake",
+      "topic": "家庭与生活",
+      "title": "Buns with Long Ears",
+      "zh": "长耳朵面包",
+      "lines": [
+        {
+          "en": "On Saturday I went to the little bakery next door.",
+          "zh": "星期六我去了隔壁的小面包店。",
+          "word": "bakery",
+          "gloss": "面包店",
+          "skill": "suffix",
+          "hint": "隔壁有一家卖面包的店，要填店铺的名称。",
+          "reason": "next door 说的是地点。卖面包的店叫 bakery，末尾是 -ery。"
+        },
+        {
+          "en": "A baker let me shape a ball of dough.",
+          "zh": "一位面包师让我给一团面揉出造型。",
+          "word": "baker",
+          "gloss": "面包师",
+          "skill": "drop-e",
+          "hint": "谁在店里教我做面包？要用一个表示人的单数名词。",
+          "reason": "让孩子给面团做造型的是面包师。bake 去掉末尾 e，再加 -er 得到 baker。"
+        },
+        {
+          "en": "I pinched two long ears at one end.",
+          "zh": "我在一头捏出了两只长耳朵。"
+        },
+        {
+          "en": "When the freshly baked buns came out of the oven, mine had one ear up and one ear down.",
+          "zh": "刚烤好的面包出炉时，我做的那只耳朵一竖一垂。",
+          "word": "baked",
+          "gloss": "烤好的",
+          "skill": "form",
+          "hint": "面包刚刚烤好，空格用过去分词修饰面包。",
+          "reason": "freshly baked 表示刚烤好的，bake 加 d 构成过去分词 baked。"
+        },
+        {
+          "en": "My rabbit looked as if it was listening to the tray.",
+          "zh": "我的小兔子看起来好像正贴着烤盘听声音呢。"
+        }
+      ]
+    },
+    {
+      "base": "wash",
+      "topic": "家庭与生活",
+      "title": "A Red Spot on My Apron",
+      "zh": "围裙上的小红点",
+      "lines": [
+        {
+          "en": "I made strawberry jam with Dad and got a red spot on my apron.",
+          "zh": "我和爸爸一起做草莓酱，围裙上沾了一个红点。"
+        },
+        {
+          "en": "The label said the apron was machine washable.",
+          "zh": "标签上写着这条围裙可以机洗。",
+          "word": "washable",
+          "gloss": "可洗的",
+          "skill": "suffix",
+          "hint": "标签写的是能不能洗，用表示可以做某事的形容词。",
+          "reason": "machine washable 指可以机洗。wash 接 -able 表示可以洗的。"
+        },
+        {
+          "en": "I put it in the basket with the other unwashed clothes waiting for their turn.",
+          "zh": "我把它放进篮子，和其他还没洗、正等着洗的衣服放在一起。",
+          "word": "unwashed",
+          "gloss": "还没洗过的",
+          "skill": "negative",
+          "hint": "篮子里的衣服还没洗，用表示尚未洗过的形容词。",
+          "reason": "waiting for their turn 说明衣服还在等。un- 在这里表示尚未，unwashed 修饰这些脏衣服。"
+        },
+        {
+          "en": "Dad put the sticky spoons in the dishwasher.",
+          "zh": "爸爸把黏糊糊的勺子放进了洗碗机。",
+          "word": "dishwasher",
+          "gloss": "洗碗机",
+          "skill": "form",
+          "hint": "勺子要放进洗餐具的机器，试着用表示餐具的词开头。",
+          "reason": "装餐具的机器叫 dishwasher。先写 dish，再接表示洗涤设备的部分，整个词连写。"
+        },
+        {
+          "en": "By tea time the spot was gone, but the apron still smelt of strawberries.",
+          "zh": "到下午茶时间，红点已经不见了，围裙却还散发着草莓香。"
+        }
+      ]
+    },
+    {
+      "base": "pack",
+      "topic": "家庭与生活",
+      "title": "The Picnic Puzzle",
+      "zh": "野餐装包难题",
+      "lines": [
+        {
+          "en": "I put a heavy bottle on top of the strawberries in my backpack.",
+          "zh": "我把一只沉甸甸的瓶子放在了双肩背包里那盒草莓上。",
+          "word": "backpack",
+          "gloss": "双肩背包",
+          "skill": "form",
+          "hint": "这只包背在背上，用表示背部的词作开头。",
+          "reason": "my 后面缺一个装东西的名词。back 和 pack 合写成 backpack，指双肩背包。"
+        },
+        {
+          "en": "A drop of red juice trickled down the zip.",
+          "zh": "一滴红色的汁水顺着拉链淌了下来。"
+        },
+        {
+          "en": "I had to unpack everything to find the leak.",
+          "zh": "我只好把东西全都拿出来，看看是哪里漏了。",
+          "word": "unpack",
+          "gloss": "打开包取出",
+          "skill": "prefix",
+          "hint": "要检查包底，先做一个和装包相反的动作。",
+          "reason": "have to 后用动词原形。un- 在这里表示把原来的动作反过来，unpack 就是打开包取出东西。"
+        },
+        {
+          "en": "One berry was flat as a pancake!",
+          "zh": "有一颗草莓被压得像煎饼一样扁！"
+        },
+        {
+          "en": "I moved the fruit to a lunch box and repacked the bag with the bottle at the bottom.",
+          "zh": "我把水果装进饭盒，重新装好包，把瓶子放在了最下面。",
+          "word": "repacked",
+          "gloss": "重新装好了",
+          "skill": "tense",
+          "hint": "这是第二次装包，动作和前面的移动一样已经完成了。",
+          "reason": "re- 表示重新。前面的 moved 用过去式，这里也要用过去式 repacked。"
+        },
+        {
+          "en": "At the park we shared the flat one first.",
+          "zh": "到了公园，我们先分着吃掉了那颗扁草莓。"
+        }
+      ]
+    },
+    {
+      "base": "paint",
+      "topic": "家庭与生活",
+      "title": "The Secret Stripe",
+      "zh": "藏起来的条纹",
+      "lines": [
+        {
+          "en": "Last weekend my aunt and I painted our garden fence blue.",
+          "zh": "上周末我和姨妈给花园的围栏刷上了蓝漆。",
+          "word": "painted",
+          "gloss": "刷了漆",
+          "skill": "tense",
+          "hint": "上周末第一次给木围栏上色，用动词过去式。",
+          "reason": "Last weekend 把动作定位在过去。paint 后面加 -ed，得到 painted。"
+        },
+        {
+          "en": "The next morning I moved a flowerpot and found one unpainted board.",
+          "zh": "第二天早上我移开一个花盆，发现还有一块木板没刷漆。",
+          "word": "unpainted",
+          "gloss": "没刷漆的",
+          "skill": "negative",
+          "hint": "花盆挡住了一块木板，这块木板漏刷了。",
+          "reason": "花盆后面的木板还露着原来的木色。用 unpainted 修饰 board，表示没有刷过漆的。"
+        },
+        {
+          "en": "My aunt, a painter by trade, handed me her smallest brush.",
+          "zh": "姨妈是职业油漆工，她把最小的刷子递给了我。",
+          "word": "painter",
+          "gloss": "油漆工",
+          "skill": "suffix",
+          "hint": "这里是姨妈的职业，找表示做这种工作的人。",
+          "reason": "by trade 表示以此为职业。paint 加 -er 得到名词 painter，在这里指油漆工。"
+        },
+        {
+          "en": "I covered the bare wood, then added a tiny yellow star.",
+          "zh": "我给裸露的木头刷上漆，又添了一颗小黄星。"
+        },
+        {
+          "en": "Now I know exactly where the pot used to stand.",
+          "zh": "现在我一眼就能认出花盆原来放在哪里。"
+        }
+      ]
+    },
+    {
+      "base": "lock",
+      "topic": "家庭与生活",
+      "title": "One Missing Glove",
+      "zh": "少了一只手套",
+      "lines": [
+        {
+          "en": "I had one glove on and could not find the other.",
+          "zh": "我戴上了一只手套，却找不到另一只。"
+        },
+        {
+          "en": "My sister pointed to my metal locker in the hall.",
+          "zh": "姐姐指了指我放在门厅的金属储物柜。",
+          "word": "locker",
+          "gloss": "储物柜",
+          "skill": "suffix",
+          "hint": "门厅里能存放东西的小柜子叫什么？",
+          "reason": "metal 说明材质，后面是一个物品。lock 加 -er 得到 locker，指储物柜。"
+        },
+        {
+          "en": "I pulled the handle, but the door was locked.",
+          "zh": "我拉了拉把手，可柜门锁着。",
+          "word": "locked",
+          "gloss": "锁着的",
+          "skill": "form",
+          "hint": "门拉不开，空格描述门当时的状态。",
+          "reason": "but 后面解释拉不开的原因。locked 作形容词，表示门锁着。"
+        },
+        {
+          "en": "I used the key on my bag to unlock it.",
+          "zh": "我用包上的钥匙打开了锁。",
+          "word": "unlock",
+          "gloss": "开锁",
+          "skill": "prefix",
+          "hint": "用钥匙做和锁上相反的动作，注意前面的 to。",
+          "reason": "to 后面用动词原形。un- 表示解除原来的状态，unlock 表示开锁。"
+        },
+        {
+          "en": "There was my missing glove, tucked inside my hat!",
+          "zh": "丢的那只手套就在里面，藏在我的帽子里！"
+        }
+      ]
+    },
+    {
+      "base": "rain",
+      "topic": "自然与动物",
+      "title": "The Colours over the Pond",
+      "zh": "池塘上方的色彩",
+      "lines": [
+        {
+          "en": "It was still raining when a patch of blue appeared in the sky.",
+          "zh": "天空露出一小片蓝色时，雨还在下。",
+          "word": "raining",
+          "gloss": "正在下雨",
+          "skill": "tense",
+          "hint": "当时天空发生了变化，有一个动作还在持续。",
+          "reason": "was still 后接现在分词描述正在持续的动作。rain 加 -ing，得到 raining。"
+        },
+        {
+          "en": "I pulled on my yellow raincoat and followed Grandpa outside.",
+          "zh": "我穿上黄色雨衣，跟着爷爷走出了门。",
+          "word": "raincoat",
+          "gloss": "雨衣",
+          "skill": "form",
+          "hint": "找一件下雨时穿在身上的外套。",
+          "reason": "pulled on 表示穿上。把 rain 放在 coat 前，合起来就是雨衣 raincoat。"
+        },
+        {
+          "en": "He told me to stand with my back to the sun and look over the pond.",
+          "zh": "他让我背对着太阳，向池塘上方看。"
+        },
+        {
+          "en": "A rainbow stretched from the oak tree to the hill.",
+          "zh": "一道彩虹从橡树一直延伸到小山。",
+          "word": "rainbow",
+          "gloss": "彩虹",
+          "skill": "form",
+          "hint": "天空中出现了一道弧形的彩带，想想弓的形状。",
+          "reason": "这里要填跨过天空的事物。rain 和表示弓的 bow 组成 rainbow。"
+        },
+        {
+          "en": "For a moment there was another one in the water.",
+          "zh": "有那么一会儿，水里也出现了一道。"
+        }
+      ]
+    },
+    {
+      "base": "snow",
+      "topic": "自然与动物",
+      "title": "A Trail of Tiny Prints",
+      "zh": "一行小脚印",
+      "lines": [
+        {
+          "en": "Our garden was white when I woke up, and it was still snowing.",
+          "zh": "我醒来时，花园已经白了，雪还在下。",
+          "word": "snowing",
+          "gloss": "正在下雪",
+          "skill": "tense",
+          "hint": "醒来时雪还在下，用正在进行的动作描写天气。",
+          "reason": "was still 后面接现在分词。snow 直接加 -ing，得到 snowing。"
+        },
+        {
+          "en": "Three snowflakes landed on my dark sleeve.",
+          "zh": "三片雪花落在了我的深色衣袖上。",
+          "word": "snowflakes",
+          "gloss": "雪花",
+          "skill": "plural",
+          "hint": "数一数落到袖子上的小雪片，记得用复数。",
+          "reason": "三片轻飘飘的雪花落在袖子上。snow 和 flake 合写，前面有 three，末尾加 s，写成 snowflakes。"
+        },
+        {
+          "en": "I rolled two snowballs and put the smaller one on top to make a little snowman.",
+          "zh": "我滚了两个雪球，把小的放在上面，堆成了一个小雪人。",
+          "word": "snowballs",
+          "gloss": "雪球",
+          "skill": "plural",
+          "hint": "能滚出来、又能叠起来的是球形的东西，这里有两个。",
+          "reason": "roll 提示滚成了球。snow 和 ball 合写，two 后用复数 snowballs。"
+        },
+        {
+          "en": "A trail of tiny prints led from his feet to the pine tree.",
+          "zh": "一串小小的脚印从雪人脚边通向松树。"
+        },
+        {
+          "en": "I looked up just in time to see a squirrel flick its tail.",
+          "zh": "我抬起头，正好看见一只松鼠甩了甩尾巴。"
+        }
+      ]
+    },
+    {
+      "base": "plant",
+      "topic": "自然与动物",
+      "title": "Room for Roots",
+      "zh": "给根腾点地方",
+      "lines": [
+        {
+          "en": "The roots of our little bean seedling were poking through a hole in its cup.",
+          "zh": "我们的小豆苗已经有根从杯底的小孔里钻出来了。"
+        },
+        {
+          "en": "We filled a long wooden planter with soil.",
+          "zh": "我们给一个长长的木花箱装上了土。",
+          "word": "planter",
+          "gloss": "花箱",
+          "skill": "suffix",
+          "hint": "这里需要一个能装土的种植容器。",
+          "reason": "wooden 说明这个东西是木制的。plant 加 -er 变成 planter，这里指花箱。"
+        },
+        {
+          "en": "It was time to replant the bean in its new home.",
+          "zh": "该把豆苗重新栽到新家里了。",
+          "word": "replant",
+          "gloss": "移栽",
+          "skill": "prefix",
+          "hint": "豆苗以前已经栽过一次，现在要换地方再栽。",
+          "reason": "It was time to 后用动词原形。re- 表示再一次，replant 表示重新栽种。"
+        },
+        {
+          "en": "While we were replanting it, a long root curled around my finger.",
+          "zh": "我们正在移栽时，有条长长的根绕在了我的手指上。",
+          "word": "replanting",
+          "gloss": "正在移栽",
+          "skill": "tense",
+          "hint": "换地方栽种的动作正在进行，留意前面的 were。",
+          "reason": "while 引出当时正在做的事。重新栽种的动词接 -ing，和 were 组成 were replanting。"
+        },
+        {
+          "en": "I eased it free and tucked it into the soil.",
+          "zh": "我轻轻解开那条根，把它埋进了土里。"
+        }
+      ]
+    },
+    {
+      "base": "light",
+      "topic": "自然与动物",
+      "title": "Three Flashes at Sea",
+      "zh": "海上的三次闪光",
+      "lines": [
+        {
+          "en": "In the bright afternoon sunlight, the white tower looked like a stick of chalk.",
+          "zh": "在午后明亮的阳光下，那座白塔看起来像一支粉笔。",
+          "word": "sunlight",
+          "gloss": "阳光",
+          "skill": "form",
+          "hint": "午后照亮白塔的光来自哪里？",
+          "reason": "afternoon 是线索。sun 放在 light 前，组成表示阳光的 sunlight。"
+        },
+        {
+          "en": "We watched a little fishing boat leave the harbour.",
+          "zh": "我们望着一条小渔船驶出港口。"
+        },
+        {
+          "en": "That night a full moon rose and the waves shone in the moonlight.",
+          "zh": "那天夜里一轮圆月升起，波浪在月光下闪亮。",
+          "word": "moonlight",
+          "gloss": "月光",
+          "skill": "form",
+          "hint": "圆月升起了，海浪映出的是什么光？",
+          "reason": "full moon 说明了光的来源。moon 和 light 合写成 moonlight，表示月光。"
+        },
+        {
+          "en": "Then the lamp at the top of the lighthouse flashed three times.",
+          "zh": "接着，灯塔顶上的灯闪了三下。",
+          "word": "lighthouse",
+          "gloss": "灯塔",
+          "skill": "form",
+          "hint": "回想开头海边的白塔，用表示房屋的词收尾。",
+          "reason": "海边的塔上有指引船只的灯，这种塔叫 lighthouse，由 light 和 house 组成。"
+        },
+        {
+          "en": "Beyond the harbour wall, I could just make out the little boat coming home.",
+          "zh": "越过港口的防波堤，我依稀看见那条小船正往回开。"
+        }
+      ]
+    },
+    {
+      "base": "sun",
+      "topic": "自然与动物",
+      "title": "A Place by the Window",
+      "zh": "窗边的位置",
+      "lines": [
+        {
+          "en": "Our teacher gave me a sunflower with a flower head as big as a plate.",
+          "zh": "老师送给我一株向日葵，花盘有盘子那么大。",
+          "word": "sunflower",
+          "gloss": "向日葵",
+          "skill": "form",
+          "hint": "名字里有太阳、花盘圆圆的植物是什么？",
+          "reason": "这里要填植物名称。sun 和 flower 合写成 sunflower，指向日葵。"
+        },
+        {
+          "en": "I wanted to find the sunniest spot in our flat for it.",
+          "zh": "我想把它放在家里阳光最充足的地方。",
+          "word": "sunniest",
+          "gloss": "阳光最充足的",
+          "skill": "y-i",
+          "hint": "要在家里所有位置中选出最好的一个，用最高级。",
+          "reason": "the 和 in our flat 提示在整个家里比较。先双写 n 加 y，再把 y 换成 i 加 -est，得到 sunniest。"
+        },
+        {
+          "en": "On Saturday I marked the bright patches on a sketch of each room.",
+          "zh": "周六我给每个房间画了简图，标出了有光照的地方。"
+        },
+        {
+          "en": "The kitchen window was sunnier than the one in my room.",
+          "zh": "厨房的窗户比我房间的那扇窗户日照更充足。",
+          "word": "sunnier",
+          "gloss": "阳光更充足的",
+          "skill": "y-i",
+          "hint": "这里只比两扇窗户，后面有 than。",
+          "reason": "比较两处的日照，用比较级。先双写 n 加 y，再把 y 换成 i 加 -er，得到 sunnier。"
+        },
+        {
+          "en": "Now a big yellow face looks in on us at breakfast.",
+          "zh": "现在我们吃早餐时，总有一张金黄色的大脸望着我们。"
+        }
+      ]
+    },
+    {
+      "base": "strong",
+      "topic": "科学与实验",
+      "title": "A Strong Paper Bridge",
+      "zh": "一座结实的纸桥",
+      "lines": [
+        {
+          "en": "We built two paper bridges between the same two books.",
+          "zh": "我们在同样的两本书之间搭了两座纸桥。"
+        },
+        {
+          "en": "The flat bridge held four coins, but the folded one held ten.",
+          "zh": "平平的纸桥托住了四枚硬币，折过的纸桥却托住了十枚。"
+        },
+        {
+          "en": "The folded bridge was much stronger than the flat one.",
+          "zh": "折过的纸桥比平平的纸桥结实得多。",
+          "word": "stronger",
+          "gloss": "更坚固的",
+          "skill": "form",
+          "hint": "比较哪座桥更结实，留意 than。",
+          "reason": "两座桥相互比较，much 在这里表示程度。strong 加 -er 成为比较级 stronger。"
+        },
+        {
+          "en": "We wanted to test the strength of the flat bridge again.",
+          "zh": "我们想再测一测平纸桥的强度。",
+          "word": "strength",
+          "gloss": "强度",
+          "skill": "form",
+          "hint": "这里要填一个名词，表示被测量的那种性质。",
+          "reason": "the 后面要填名词，表示桥的强度。strong 中的 o 换成 e，末尾再加 th，成为 strength。"
+        },
+        {
+          "en": "We added a second sheet of paper to strengthen it.",
+          "zh": "我们又加了一张纸，让它更牢固。",
+          "word": "strengthen",
+          "gloss": "使更牢固",
+          "skill": "suffix",
+          "hint": "加纸的目的是让桥变结实，填一个以 -en 结尾的动词。",
+          "reason": "to 后用动词原形，说明加纸的目的。strong 先变成表示强度的名词，再加 -en，变成 strengthen。"
+        },
+        {
+          "en": "This time it held seven coins!",
+          "zh": "这回它托住了七枚硬币！"
+        }
+      ]
+    },
+    {
+      "base": "measure",
+      "topic": "科学与实验",
+      "title": "How Far Did It Roll?",
+      "zh": "小车滑了多远",
+      "lines": [
+        {
+          "en": "We let a toy car roll down a ramp and across the floor.",
+          "zh": "我们让一辆玩具车沿斜坡滑下，驶过地板。"
+        },
+        {
+          "en": "We measured the distance from the end of the ramp to the front of the car.",
+          "zh": "我们量了斜坡末端到小车前端的距离。",
+          "word": "measured",
+          "gloss": "测量了",
+          "skill": "tense",
+          "hint": "故事发生在过去，这一句记录当时做的动作。",
+          "reason": "已经量过了，所以用过去式。measure 以 e 结尾，只加 d 得到 measured。"
+        },
+        {
+          "en": "Our first measurement was eighty centimetres.",
+          "zh": "我们第一次量出的结果是八十厘米。",
+          "word": "measurement",
+          "gloss": "测量结果",
+          "skill": "suffix",
+          "hint": "八十厘米是一次测量的结果，要填名词。",
+          "reason": "first 后面缺少被描述的事物。measure 接 -ment 成为名词 measurement，表示测量结果。"
+        },
+        {
+          "en": "We covered the floor with a towel and tried again.",
+          "zh": "我们在地板上铺了一条毛巾，又试了一次。"
+        },
+        {
+          "en": "While I was measuring the new distance, my partner held the tape in place.",
+          "zh": "我正在量新的距离时，搭档帮我按住卷尺。",
+          "word": "measuring",
+          "gloss": "正在测量",
+          "skill": "drop-e",
+          "hint": "搭档按住卷尺时，我正在做什么？",
+          "reason": "while 引出正在进行的动作。measure 去掉末尾 e，加 -ing 得到 measuring，和 was 连用。"
+        },
+        {
+          "en": "This time the car travelled twenty centimetres less.",
+          "zh": "这回小车少滑了二十厘米。"
+        }
+      ]
+    },
+    {
+      "base": "count",
+      "topic": "科学与实验",
+      "title": "The Bean That Got Away",
+      "zh": "逃跑的豆子",
+      "lines": [
+        {
+          "en": "We needed thirty beans for a game.",
+          "zh": "我们玩游戏需要三十颗豆子。"
+        },
+        {
+          "en": "I counted them twice and got a different total each time.",
+          "zh": "我数了两遍，每次的总数都不一样。",
+          "word": "counted",
+          "gloss": "数了",
+          "skill": "tense",
+          "hint": "这里说的是我数了两遍这个动作，动词和 got 的时间一致。",
+          "reason": "twice 说明动作做了两次。和 got 一样用过去式，count 加 -ed 得到 counted。"
+        },
+        {
+          "en": "How did I manage to miscount such a small pile?",
+          "zh": "这么小一堆，我怎么会数错呢？",
+          "word": "miscount",
+          "gloss": "数错",
+          "skill": "prefix",
+          "hint": "两次结果不同，填一个表示把事情做错的动词。",
+          "reason": "manage to 后用动词原形。前缀 mis- 表示出错，miscount 指数错。"
+        },
+        {
+          "en": "While we were counting in groups of ten, a bean rolled out of my sleeve.",
+          "zh": "我们正在十颗一组地数时，一颗豆子从我的袖子里滚了出来。",
+          "word": "counting",
+          "gloss": "正在数",
+          "skill": "tense",
+          "hint": "豆子掉出来的那一刻，分组数豆子的动作正在进行。",
+          "reason": "were 后接现在分词，表示当时正在做的事。count 直接接 -ing，成为 counting。"
+        },
+        {
+          "en": "It filled the last empty space in our third row.",
+          "zh": "它正好填上了第三排最后一个空位。"
+        }
+      ]
+    },
+    {
+      "base": "observe",
+      "topic": "科学与实验",
+      "title": "The Snail's Shortcut",
+      "zh": "蜗牛的近路",
+      "lines": [
+        {
+          "en": "Our class watched a snail cross a broad leaf.",
+          "zh": "我们班一起看一只蜗牛爬过一片宽大的叶子。"
+        },
+        {
+          "en": "Each observer had a pencil and a sheet of paper.",
+          "zh": "每位观察者都有一支铅笔和一张纸。",
+          "word": "observer",
+          "gloss": "观察者",
+          "skill": "drop-e",
+          "hint": "每个拿着纸笔的人都在看蜗牛，each 后用单数名词。",
+          "reason": "这里指进行观察的人。observe 去掉末尾 e，再加 -er，得到 observer。"
+        },
+        {
+          "en": "We were observing the snail from above when it suddenly vanished.",
+          "zh": "我们正从上面观察蜗牛，它突然不见了。",
+          "word": "observing",
+          "gloss": "正在观察",
+          "skill": "drop-e",
+          "hint": "蜗牛消失时，我们的动作还在持续，找 were 搭配的形式。",
+          "reason": "were 和现在分词表示当时正在进行的动作。observe 去 e 再接 -ing，写成 observing。"
+        },
+        {
+          "en": "I bent down and found it on the underside of the leaf.",
+          "zh": "我弯下腰，发现它在叶子背面。"
+        },
+        {
+          "en": "I wrote down two observations about its route and drew a dotted line.",
+          "zh": "我写下了两条关于它爬行路线的观察记录，还画了一条虚线。",
+          "word": "observations",
+          "gloss": "观察记录",
+          "skill": "plural",
+          "hint": "这里是写下的两条观察记录，用名词复数。",
+          "reason": "two 后要用复数。observe 去 e 接 -ation 构成名词，再加 s 写成 observations。"
+        },
+        {
+          "en": "On my page the little line curled right over the edge.",
+          "zh": "在我的纸上，那条小小的虚线正好绕过了叶子边缘。"
+        }
+      ]
+    },
+    {
+      "base": "predict",
+      "topic": "科学与实验",
+      "title": "A Boat or a Ball?",
+      "zh": "小船还是圆球",
+      "lines": [
+        {
+          "en": "We rolled a lump of clay into a ball and set it beside a bowl of water.",
+          "zh": "我们把一团黏土搓成球，放在一碗水旁边。"
+        },
+        {
+          "en": "I made a prediction before we dropped it in.",
+          "zh": "把它放进水里之前，我先作了一个预测。",
+          "word": "prediction",
+          "gloss": "预测",
+          "skill": "suffix",
+          "hint": "a 后面需要一个名词，表示试验前作出的判断。",
+          "reason": "make a prediction 表示作出预测。predict 后加 -ion，得到 prediction。"
+        },
+        {
+          "en": "It sank straight to the bottom, just as I had predicted.",
+          "zh": "它径直沉到了碗底，正如我之前预测的那样。",
+          "word": "predicted",
+          "gloss": "事先预测了",
+          "skill": "tense",
+          "hint": "had 提示这个动作发生得更早，填过去分词。",
+          "reason": "作出判断在先，看到结果在后。had 后用过去分词，规则动词 predict 加 -ed 得到 predicted。"
+        },
+        {
+          "en": "After five identical results, the outcome seemed completely predictable.",
+          "zh": "五次结果都一样，接下来会怎样似乎完全可以预料了。",
+          "word": "predictable",
+          "gloss": "可以预料的",
+          "skill": "suffix",
+          "hint": "每次结果都一样，找一个表示能够提前判断的形容词。",
+          "reason": "seemed 后面用形容词描述结果。predict 加 -able 得到 predictable，表示可预料的。"
+        },
+        {
+          "en": "Then we shaped the same clay into a wide boat, and it floated!",
+          "zh": "随后我们把同一团黏土捏成宽宽的小船，它竟然浮起来了！"
+        }
+      ]
+    },
+    {
+      "base": "run",
+      "topic": "运动与健康",
+      "title": "The Last Baton Pass",
+      "zh": "最后一次交棒",
+      "lines": [
+        {
+          "en": "I joined the school running club in March.",
+          "zh": "三月，我加入了学校的跑步社团。",
+          "word": "running",
+          "gloss": "跑步",
+          "skill": "double",
+          "hint": "这个社团练什么运动？用 -ing 形式表示这项活动。",
+          "reason": "这里用活动名称说明俱乐部的类型。run 双写末尾 n 再接 -ing，写成 running。"
+        },
+        {
+          "en": "At our first relay, four runners from each team lined up on the track.",
+          "zh": "第一次参加接力赛时，每队四名跑步选手在跑道上站好了。",
+          "word": "runners",
+          "gloss": "跑步选手",
+          "skill": "plural",
+          "hint": "看看每队有几人，要用表示跑步选手的复数名词。",
+          "reason": "four 后用复数。run 双写 n，加上表示人的词尾，再添 s，得到 runners。"
+        },
+        {
+          "en": "I was the last runner on my team.",
+          "zh": "我是队里的最后一棒选手。",
+          "word": "runner",
+          "gloss": "跑步选手",
+          "skill": "double",
+          "hint": "最后一棒由我一个人跑，写出表示选手的单数名词。",
+          "reason": "I 指一个人。run 以单个元音字母加单个辅音字母结尾，双写 n 再加 -er，写成 runner。"
+        },
+        {
+          "en": "When I took the baton, our coach shouted my name.",
+          "zh": "我接过接力棒时，教练喊出了我的名字。"
+        },
+        {
+          "en": "I heard him all the way to the line.",
+          "zh": "一直到冲线，我都能听到他的声音。"
+        }
+      ]
+    },
+    {
+      "base": "swim",
+      "topic": "运动与健康",
+      "title": "The Red Cap",
+      "zh": "红色泳帽",
+      "lines": [
+        {
+          "en": "I put on my new blue swimsuit and a red cap.",
+          "zh": "我穿上新的蓝色泳衣，戴上红色泳帽。",
+          "word": "swimsuit",
+          "gloss": "泳衣",
+          "skill": "form",
+          "hint": "这里填身上穿的一件泳装，用表示套装的词收尾。",
+          "reason": "put on 后面是衣物。swim 和 suit 合写成 swimsuit，指泳衣。"
+        },
+        {
+          "en": "The swimming pool looked enormous from the shallow end.",
+          "zh": "从浅水区望去，游泳池显得好大。",
+          "word": "swimming",
+          "gloss": "游泳",
+          "skill": "double",
+          "hint": "想想泳池的英文名称，pool 前用哪种形式表示活动？",
+          "reason": "表示游泳池的常用搭配是 swimming pool。swim 双写 m，再加 -ing。"
+        },
+        {
+          "en": "Our coach asked the two fastest swimmers to go first.",
+          "zh": "教练让游得最快的两名队员先出发。",
+          "word": "swimmers",
+          "gloss": "游泳选手",
+          "skill": "plural",
+          "hint": "最快的有两个人，指人又要用复数。",
+          "reason": "two 说明有两人。swim 双写 m，加上表示人的词尾 -er 后再加 s，写成 swimmers。"
+        },
+        {
+          "en": "I went next, one slow stroke at a time.",
+          "zh": "接下来轮到我了，我慢慢地一下接一下划水。"
+        },
+        {
+          "en": "When I touched the far wall, Mum told me my red cap had looked like a little apple on the water.",
+          "zh": "我摸到对面池壁时，妈妈说我的红帽子看起来像水面上的一颗小苹果。"
+        }
+      ]
+    },
+    {
+      "base": "skate",
+      "topic": "运动与健康",
+      "title": "Two Ways to Roll",
+      "zh": "两种滑行方式",
+      "lines": [
+        {
+          "en": "At the park my brother showed me his new skateboard.",
+          "zh": "在公园里，哥哥给我看了他的新滑板。",
+          "word": "skateboard",
+          "gloss": "滑板",
+          "skill": "form",
+          "hint": "这块带轮子的板是哥哥的，合写时用表示板子的词收尾。",
+          "reason": "his new 后面是物品。skate 和 board 合写成 skateboard，表示脚踩的滑板。"
+        },
+        {
+          "en": "He wanted to be a skateboarder like the boy in the green helmet.",
+          "zh": "他想像那个戴绿头盔的男孩一样，成为一名滑板运动者。",
+          "word": "skateboarder",
+          "gloss": "滑板运动者",
+          "skill": "suffix",
+          "hint": "想成为站在滑板上运动的人，别忘了表示人的词尾。",
+          "reason": "a 后面用单数名词。要表示玩滑板的人，合成词末尾还要再加 -er，写成 skateboarder。"
+        },
+        {
+          "en": "I put on my roller skates and tightened the straps.",
+          "zh": "我穿上轮滑鞋，系紧搭带。"
+        },
+        {
+          "en": "We took turns on the flat path, and I skated all the way to the bench.",
+          "zh": "我们轮流在平坦的小道上滑行，我一直滑到了长椅旁。",
+          "word": "skated",
+          "gloss": "滑行了",
+          "skill": "tense",
+          "hint": "我穿着轮滑鞋做了什么？这个动作已经结束。",
+          "reason": "took 提示在讲过去发生的事。skate 以 e 结尾，加 d 得到过去式 skated。"
+        },
+        {
+          "en": "My brother rolled up beside me with both feet on one board.",
+          "zh": "哥哥也滑到了我身边，他的两只脚踩在同一块板上。"
+        }
+      ]
+    },
+    {
+      "base": "finish",
+      "topic": "运动与健康",
+      "title": "The Last Bell",
+      "zh": "最后一声铃响",
+      "lines": [
+        {
+          "en": "My job at the fun run was to ring a bell at the line.",
+          "zh": "趣味跑时，我负责在终点线旁摇铃。"
+        },
+        {
+          "en": "The first finisher crossed the line in eight minutes.",
+          "zh": "第一位完赛选手用八分钟跑过了终点线。",
+          "word": "finisher",
+          "gloss": "完赛选手",
+          "skill": "suffix",
+          "hint": "这里指第一个完成比赛的人。",
+          "reason": "the first 后面缺一个表示人的名词。finish 加 -er，成为 finisher。"
+        },
+        {
+          "en": "By noon we had recorded the times of fifty finishers.",
+          "zh": "到中午，我们已经记下了五十位完赛选手的成绩。",
+          "word": "finishers",
+          "gloss": "完赛选手",
+          "skill": "plural",
+          "hint": "这次说的是五十位已经跑完的人。",
+          "reason": "fifty 后面用复数。在表示完赛选手的名词末尾加 s，写成 finishers。"
+        },
+        {
+          "en": "One name on our list still had a blank space beside it.",
+          "zh": "名单上还有一个名字旁边空着。"
+        },
+        {
+          "en": "I was finishing my lunch when I heard footsteps on the track.",
+          "zh": "我快吃完午饭时，听见跑道上传来了脚步声。",
+          "word": "finishing",
+          "gloss": "正在完成",
+          "skill": "tense",
+          "hint": "脚步声响起来时，吃午饭正到最后阶段，动作还没有结束。",
+          "reason": "was 和现在分词说明当时正在做的事。finish 加 -ing，得到 finishing。"
+        },
+        {
+          "en": "I grabbed the bell and gave it the biggest shake of the day!",
+          "zh": "我抓起铃铛，使劲摇了起来，这一声是当天最响的！"
+        }
+      ]
+    },
+    {
+      "base": "safe",
+      "topic": "运动与健康",
+      "title": "A Loose Strap",
+      "zh": "松了的带子",
+      "lines": [
+        {
+          "en": "Before our bike ride we did a safety check.",
+          "zh": "骑车出发前，我们做了一次安全检查。",
+          "word": "safety",
+          "gloss": "安全",
+          "skill": "form",
+          "hint": "检查的目的是保障大家的安全，填一个名词。",
+          "reason": "safety check 表示安全检查。safe 接 -ty 变成名词 safety。"
+        },
+        {
+          "en": "The strap on my helmet was hanging loose.",
+          "zh": "我头盔上的带子松松地垂着。"
+        },
+        {
+          "en": "My sister said it was unsafe to ride like that.",
+          "zh": "姐姐说这样骑车不安全。",
+          "word": "unsafe",
+          "gloss": "不安全的",
+          "skill": "negative",
+          "hint": "头盔没扣好，骑车有危险，用形容词表示否定。",
+          "reason": "前文说带子松了。safe 前加 un- 构成反义词 unsafe，表示不安全的。"
+        },
+        {
+          "en": "I fastened the strap and checked the fit again.",
+          "zh": "我扣好带子，再次检查头盔是否合适。"
+        },
+        {
+          "en": "We rode safely home along the cycle path.",
+          "zh": "我们沿着自行车道平安地骑回了家。",
+          "word": "safely",
+          "gloss": "平安地",
+          "skill": "suffix",
+          "hint": "这里说明骑得怎么样，要用表示平安地的副词。",
+          "reason": "修饰动作 rode 需要副词。safe 保留末尾 e，加 -ly 得到 safely。"
+        }
+      ]
+    },
+    {
+      "base": "invent",
+      "topic": "发明与探索",
+      "title": "A Drink for the Mint",
+      "zh": "给薄荷喝口水",
+      "lines": [
+        {
+          "en": "Our mint plant needed water while we were away for the weekend.",
+          "zh": "周末我们不在家，薄荷却需要浇水。"
+        },
+        {
+          "en": "My sister, the family inventor, came up with a plan.",
+          "zh": "姐姐是家里的小发明家，她想出了一个办法。",
+          "word": "inventor",
+          "gloss": "发明家",
+          "skill": "suffix",
+          "hint": "这里说的是家里爱搞发明的人，表示人的词尾含有字母 o。",
+          "reason": "逗号中间的词说明姐姐的身份。invent 加表示人的 -or，得到 inventor。"
+        },
+        {
+          "en": "She found an inventive way to use an empty bottle and a piece of string.",
+          "zh": "她想到了一个很有创意的办法，只需要一个空瓶子和一段棉线。",
+          "word": "inventive",
+          "gloss": "有创意的",
+          "skill": "suffix",
+          "hint": "空格描述这个办法很有新意，要用形容词。",
+          "reason": "名词 way 前面要有一个形容词。invent 接 -ive 变成 inventive，表示有独创性的。"
+        },
+        {
+          "en": "She filled the bottle with water and ran the string from the water to the soil.",
+          "zh": "她往瓶里灌满水，把棉线一头浸在水里，另一头埋进土里。"
+        },
+        {
+          "en": "We tested her invention overnight and found a damp patch around the string.",
+          "zh": "我们把她的发明试用了一夜，发现棉线周围有一小片湿润的泥土。",
+          "word": "invention",
+          "gloss": "发明物",
+          "skill": "suffix",
+          "hint": "被试用的是做出来的东西，词尾用表示事物的 -ion。",
+          "reason": "her 后面是被测试的物品。invent 加 -ion 得到名词 invention，这里指发明物。"
+        },
+        {
+          "en": "When we got home, the mint was still green.",
+          "zh": "我们回到家时，薄荷依然绿油油的。"
+        }
+      ]
+    },
+    {
+      "base": "design",
+      "topic": "发明与探索",
+      "title": "A Car That Wobbled",
+      "zh": "摇摇晃晃的小车",
+      "lines": [
+        {
+          "en": "At the toy fair I met a designer who made wooden cars.",
+          "zh": "在玩具展上，我遇到了一位做木头小车的设计师。",
+          "word": "designer",
+          "gloss": "设计师",
+          "skill": "suffix",
+          "hint": "做木头小车的人是谁？用一个表示职业的单数名词。",
+          "reason": "a 后面用单数，who 又提示这是个人。design 加 -er 得到 designer。"
+        },
+        {
+          "en": "I showed her the little car I designed last month.",
+          "zh": "我给她看了自己上个月设计的小车。",
+          "word": "designed",
+          "gloss": "设计了",
+          "skill": "tense",
+          "hint": "这是上个月第一次设计自己的小车，动作已经完成。",
+          "reason": "Last month 表明设计发生在过去。design 直接加 -ed，写成 designed。"
+        },
+        {
+          "en": "It wobbled because the holes in the wheels were off centre.",
+          "zh": "轮子上的孔偏离了圆心，所以小车跑起来直晃。"
+        },
+        {
+          "en": "My new friend showed me how to redesign the wheels by marking the exact centre of each circle.",
+          "zh": "这位新朋友教我在每个圆的正中心做标记，重新设计车轮。",
+          "word": "redesign",
+          "gloss": "重新设计",
+          "skill": "prefix",
+          "hint": "这次要改进已有的车轮设计，想想表示重新的前缀。",
+          "reason": "how to 后面用动词原形。设计已经有了，再改一次就是 redesign，开头用 re-。"
+        },
+        {
+          "en": "With the new wheels, my car rolled straight across the table.",
+          "zh": "装上新轮子后，我的小车笔直地驶过了桌面。"
+        }
+      ]
+    },
+    {
+      "base": "explore",
+      "topic": "发明与探索",
+      "title": "A Blank Corner on the Map",
+      "zh": "地图上的空白角落",
+      "lines": [
+        {
+          "en": "On our island map, one corner was still unexplored.",
+          "zh": "在我们的小岛地图上，还有一个角落尚未探索。",
+          "word": "unexplored",
+          "gloss": "尚未探索的",
+          "skill": "negative",
+          "hint": "那里还是空白，要表示尚未有人探过的状态。",
+          "reason": "still 说明那个角落依然没有人探过。用 un- 表示否定，末尾用 -ed，写成 unexplored。"
+        },
+        {
+          "en": "I wanted to be the first explorer to draw that part of the coast.",
+          "zh": "我想成为第一个画出那段海岸线的探险者。",
+          "word": "explorer",
+          "gloss": "探险者",
+          "skill": "drop-e",
+          "hint": "谁要去画海岸线？用名词表示进行探险的人。",
+          "reason": "the first 后面指人。explore 去掉末尾 e，再加 -er 得到 explorer。"
+        },
+        {
+          "en": "On Sunday my dad and I explored the bay by canoe.",
+          "zh": "星期天，我和爸爸划着独木舟探查了那片海湾。",
+          "word": "explored",
+          "gloss": "探查了",
+          "skill": "tense",
+          "hint": "星期天的行程已经结束，这里用过去式写我们做了什么。",
+          "reason": "主语是我和爸爸，后面是被探查的海湾。explore 以 e 结尾，加 d 构成过去式 explored。"
+        },
+        {
+          "en": "Behind a tall rock we found a beach shaped like a smile.",
+          "zh": "在一块大岩石后面，我们发现了一片形状像微笑的海滩。"
+        },
+        {
+          "en": "My map has a smile in the corner now.",
+          "zh": "现在，我的地图一角多了一个微笑。"
+        }
+      ]
+    },
+    {
+      "base": "collect",
+      "topic": "发明与探索",
+      "title": "A Shell with a Hole",
+      "zh": "带孔的贝壳",
+      "lines": [
+        {
+          "en": "My uncle is a shell collector.",
+          "zh": "叔叔是一位贝壳收藏爱好者。",
+          "word": "collector",
+          "gloss": "收藏者",
+          "skill": "suffix",
+          "hint": "谁爱收藏贝壳？表示人的词尾用 -or。",
+          "reason": "主语是叔叔。collect 加 -or 得到名词 collector，指收藏者。"
+        },
+        {
+          "en": "His collection fills three shallow drawers.",
+          "zh": "他的藏品装满了三个浅抽屉。",
+          "word": "collection",
+          "gloss": "藏品",
+          "skill": "suffix",
+          "hint": "填满抽屉的是一批藏品，用表示整体的单数名词。",
+          "reason": "谓语 fills 提示主语是单数。collect 加 -ion 得到 collection，可以指一批收藏品。"
+        },
+        {
+          "en": "He collected the smallest shells on a beach near his old home.",
+          "zh": "最小的那些贝壳是他以前在老家附近的沙滩上收集的。",
+          "word": "collected",
+          "gloss": "收集了",
+          "skill": "tense",
+          "hint": "回忆叔叔以前做的事，填收集的过去式。",
+          "reason": "这句话说的是过去收集贝壳的经历。collect 后加 -ed，得到 collected。"
+        },
+        {
+          "en": "I sorted them into two rows, smooth and ridged.",
+          "zh": "我把它们分成了两排，一排光滑，一排有棱。"
+        },
+        {
+          "en": "One had a tiny round hole that let me peep through it.",
+          "zh": "其中一枚有个小圆孔，我能透过小孔往外看。"
+        },
+        {
+          "en": "We gave that one a box of its own.",
+          "zh": "我们给这枚贝壳单独配了个小盒子。"
+        }
+      ]
+    },
+    {
+      "base": "imagine",
+      "topic": "发明与探索",
+      "title": "A House with Wings",
+      "zh": "长翅膀的房子",
+      "lines": [
+        {
+          "en": "Our teacher asked us to draw a home that could travel.",
+          "zh": "老师请我们画一个能旅行的家。"
+        },
+        {
+          "en": "She told us to use our imagination.",
+          "zh": "她让我们发挥想象力。",
+          "word": "imagination",
+          "gloss": "想象力",
+          "skill": "suffix",
+          "hint": "our 后面需要一个表示想象能力的名词。",
+          "reason": "use our imagination 表示发挥我们的想象力。imagine 去掉末尾 e，接 -ation 构成名词 imagination。"
+        },
+        {
+          "en": "I imagined a house with a wing on each side.",
+          "zh": "我想象出一座房子，两侧各长着一只翅膀。",
+          "word": "imagined",
+          "gloss": "想象了",
+          "skill": "tense",
+          "hint": "回忆我当时想出了什么，填过去式。",
+          "reason": "前面的 asked 和 told 都表示过去的动作。imagine 后加 d，写成 imagined。"
+        },
+        {
+          "en": "My imaginary house had a chimney that blew out tiny clouds.",
+          "zh": "我想象中的房子还有一根能吹出小朵云彩的烟囱。",
+          "word": "imaginary",
+          "gloss": "想象中的",
+          "skill": "suffix",
+          "hint": "这座房子只存在于脑海里，选表示虚构的形容词。",
+          "reason": "这里强调房子并不真实存在。imagine 去掉末尾 e，加 -ary 得到 imaginary。"
+        },
+        {
+          "en": "When I opened the front door on my drawing, a little paper plane flew out.",
+          "zh": "我打开画上的折叠小门时，一架小纸飞机飞了出来。"
+        }
+      ]
+    }
+  ]
+}

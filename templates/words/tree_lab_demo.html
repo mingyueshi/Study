@@ -1,0 +1,36 @@
+<section class="lab-demo" id="lab-demo" data-lab-demo="{{ lab_demo.base }}" aria-labelledby="lab-demo-title">
+  <header class="lab-bar">
+    <h3 id="lab-demo-title">字母变化 · <span lang="en">{{ lab_demo.base }}</span></h3>
+    <a href="{{ lab_demo_next.url }}" class="tree-tool" data-demo-group>下一组（{{ lab_demo.number }} / {{ lab_demos|length }}）→</a>
+  </header>
+  <ol class="lab-demo-frames" aria-live="polite" aria-label="变化过程" style="--longest: {{ lab_demo.length }}">
+    {% for frame in lab_demo.frames %}
+    <li data-demo-frame="{{ frame.node.en }}" data-demo-kind="{{ frame.kind }}">
+      <div class="lab-demo-words">
+        {% if frame.before %}
+        <div class="lab-demo-before">
+          <span>对照 <b lang="en">{{ frame.node.parent }}</b></span>
+          <div class="lab-demo-letters" aria-hidden="true" data-demo-before>{% for tile in frame.before %}<span class="{{ tile.mode }}">{{ tile.letter }}</span>{% endfor %}</div>
+        </div>
+        {% endif %}
+        <div lang="en" class="lab-demo-letters" aria-hidden="true" data-demo-word>{% for tile in frame.after %}<span class="{{ tile.mode }}"{% if tile.origin != None %} data-from="{{ tile.origin }}"{% endif %}>{{ tile.letter }}</span>{% endfor %}</div>
+      </div>
+      <div class="lab-demo-copy">
+        <p class="lab-demo-kicker">第 {{ forloop.counter }} / {{ lab_demo.frames|length }} 步 · {{ frame.kind_name }}</p>
+        <p class="lab-demo-definition"><b lang="en">{{ frame.node.en }}</b> {{ frame.node.pos }} · {{ frame.node.zh }}</p>
+        <p>{{ frame.note }}</p>
+        <div class="lab-controls">
+          <button class="tree-tool" type="button" data-demo-say="{{ frame.node.speech|default:frame.node.en }}" aria-label="朗读 {{ frame.node.en }}" hidden>听单词</button>
+          <a href="{{ frame.url }}">去家谱看例句 →</a>
+        </div>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  <div class="lab-controls" data-demo-controls hidden>
+    <button class="tree-tool" type="button" data-demo-prev>← 上一步</button>
+    <button class="button" type="button" data-demo-next>下一步 →</button>
+    <button class="tree-tool" type="button" data-demo-reset>从头看</button>
+    <span data-demo-status role="status"></span>
+  </div>
+</section>

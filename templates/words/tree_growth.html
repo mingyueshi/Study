@@ -1,0 +1,183 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}我的词汇成长 · 词以类聚 · 乐学堂{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'words/tree_growth.css' %}?v=3762981f6e2e">
+<script src="{% static 'words/tree_growth.js' %}?v=1ea0e3af977f" defer></script>
+<div class="word-growth">
+  <nav class="growth-nav" aria-label="学习记录导航">
+    <a href="{% url 'my-learning' %}">← 我的学习</a>
+    <a href="{% url 'words-tree' %}">词以类聚</a>
+    <a href="#personal">个人复习清单</a>
+    <a href="#changes">单词变化</a>
+    <a href="#word-map">词汇掌握地图</a>
+  </nav>
+  <header class="growth-head">
+    <div>
+      <h1>我的词汇成长</h1>
+      <p>{% if tried %}已练过 <b>{{ tried }}</b> 道不同的题，涉及 <a href="#families">{{ families.practised }} 棵单词家谱</a>。{% else %}从一次练习开始，看看哪些词能独立答对。{% endif %}</p>
+    </div>
+    <a class="button" href="{% url 'words-tree' %}?root=practice#tree-workspace">去专项练习 →</a>
+  </header>
+
+  <div class="growth-columns">
+    <div class="growth-stack">
+      <section class="growth-panel growth-trend" aria-labelledby="trend-title">
+        <div class="growth-row">
+          <h2 id="trend-title">独立答对率</h2>
+          <span>每次提交都计入</span>
+        </div>
+        <div class="growth-number">
+          <strong>{% if current.total %}{{ current.rate|floatformat:"-1" }}%{% else %}暂无作答{% endif %}</strong>
+          {% if change != None %}
+            {% if change %}<span>比此前 7 天{% if change > 0 %}提高{% else %}下降{% endif %} {{ magnitude|floatformat:"-1" }} 个百分点</span>
+            {% else %}<span>与此前 7 天持平</span>{% endif %}
+          {% else %}<span>两周都有作答后可比较</span>{% endif %}
+        </div>
+        {% include "words/tree_growth_week.html" with period=current label="最近 7 天" %}
+        {% include "words/tree_growth_week.html" with period=previous label="此前 7 天" %}
+        <p class="growth-note">独立答对次数 ÷ 全部作答次数。看提示后答对单独记录。</p>
+      </section>
+
+      <section class="growth-panel" id="suggestions" aria-labelledby="suggestion-title">
+        <h2 id="suggestion-title">下一步练什么</h2>
+        {% for item in suggestions %}
+        <article class="growth-suggestion">
+          <div>
+            <h3>{{ item.title }}</h3>
+            <p>{% if item.title != '举一反三' %}<b lang="en">{{ item.link.word }}</b> · {% endif %}{{ item.reason }}</p>
+          </div>
+          <div class="growth-actions">
+            <a href="{{ item.link.lesson }}">看讲解</a>
+            <a href="{{ item.link.url }}">练一题 →</a>
+          </div>
+        </article>
+        {% empty %}
+        <p>打开<a href="{% url 'words-tree' %}?root=practice#tree-workspace">今日复习</a>，看看哪些词到了复习时间。</p>
+        {% endfor %}
+      </section>
+    </div>
+
+    <section class="growth-panel" id="calendar" aria-labelledby="calendar-title">
+      <div class="growth-row">
+        <h2 id="calendar-title">学习日历</h2>
+        <a href="?day={{ today|date:'Y-m-d' }}&amp;map={{ word_map.root }}&amp;unit={{ word_map.selected.id }}#calendar">回到今天</a>
+      </div>
+      <div class="growth-month">
+        {% if prev_month %}<a aria-label="上个月" href="?day={{ prev_month|date:'Y-m-d' }}&amp;map={{ word_map.root }}&amp;unit={{ word_map.selected.id }}#calendar">←</a>{% else %}<span></span>{% endif %}
+        <h3>{{ day|date:"Y 年 n 月" }}</h3>
+        {% if next_month %}<a aria-label="下个月" href="?day={{ next_month|date:'Y-m-d' }}&amp;map={{ word_map.root }}&amp;unit={{ word_map.selected.id }}#calendar">→</a>{% else %}<span></span>{% endif %}
+      </div>
+      <div class="growth-days">
+        {% for weekday in weekdays %}<span aria-hidden="true">{{ weekday }}</span>{% endfor %}
+        {% for d in days %}
+          {% if not d.active %}<span></span>
+          {% elif d.future %}<span class="growth-future">{{ d.date.day }}</span>
+          {% else %}
+          <a href="?day={{ d.date|date:'Y-m-d' }}&amp;map={{ word_map.root }}&amp;unit={{ word_map.selected.id }}#calendar" data-day="{{ d.date|date:'Y-m-d' }}"
+             aria-label="{{ d.date|date:'n 月 j 日' }}，浏览 {{ d.views }} 项，作答 {{ d.total }} 次"
+             {% if d.date == day %}aria-current="date"{% endif %}
+             class="{% if d.total %}has-practice{% elif d.views %}has-visits{% endif %}">
+            {{ d.date.day }}{% if d.total %}<small>{{ d.total }} 次</small>{% elif d.views %}<small>浏览</small>{% endif %}
+          </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <div class="growth-day-info">
+        <h3>{{ day|date:"n 月 j 日" }}{% if day == today %} · 今天{% endif %}</h3>
+        {% if exercises or lessons %}
+        <p>浏览 {{ lessons|length }} 项 · 作答 {{ day_count }} 次 · 独立答对 {{ day_solo }} 次</p>
+        {% if exercises %}
+        <details {% if exercises|length <= 4 %}open{% endif %}><summary>练过的题 · {{ exercises|length }} 道</summary>
+          <ul class="growth-day-list">
+          {% for item in exercises %}
+            <li><a href="{{ item.url }}">{{ item.kind }} · <b lang="en">{{ item.word }}</b></a>
+              <span>{% if item.solo %}独立答对 {{ item.solo }} {% endif %}{% if item.help %}提示答对 {{ item.help }} {% endif %}{% if item.miss %}答错 {{ item.miss }}{% endif %}</span></li>
+          {% endfor %}
+          </ul>
+        </details>
+        {% endif %}
+        {% if lessons %}
+        <details {% if lessons|length <= 4 %}open{% endif %}><summary>浏览的课程 · {{ lessons|length }} 项</summary>
+          <div class="growth-actions">{% for item in lessons %}<a href="{{ item.url }}">{{ item.label }}</a>{% endfor %}</div>
+        </details>
+        {% endif %}
+        {% else %}<p>这一天还没有学习记录。</p>{% endif %}
+        <p class="growth-note">按北京时间记录。登录后浏览同一课程单元，每天只记一次，浏览不计入答题成绩。</p>
+      </div>
+    </section>
+  </div>
+
+  {% include "words/tree_mastery.html" %}
+
+  <section class="growth-panel" id="skills" aria-labelledby="skills-title">
+    <div class="growth-row">
+      <h2 id="skills-title">知识点掌握情况</h2>
+      <span>最近 14 天 · {{ skills|length }} 项</span>
+    </div>
+    {% if skills %}
+    <p>色条显示每次作答的结果。建议根据每题最后一次的表现给出，先练还有错题的知识点。</p>
+    <div class="growth-legend"><span>独立答对</span><span>提示答对</span><span>答错</span></div>
+    <div class="growth-skills">
+      {% for skill in skills %}
+      <article>
+        <div class="growth-row">
+          <h3>{{ skill.name }}</h3>
+          <strong class="growth-state" data-state="{{ skill.state }}">{{ skill.label }}</strong>
+        </div>
+        <div class="growth-bar" aria-hidden="true">
+          <span style="flex:{{ skill.solo }}"></span><span style="flex:{{ skill.help }}"></span><span style="flex:{{ skill.miss }}"></span>
+        </div>
+        <div class="growth-row">
+          <span>独立 {{ skill.solo }} · 提示 {{ skill.help }} · 答错 {{ skill.miss }}</span>
+          <a href="{{ skill.example.url }}">练习 {{ skill.example.word }} →</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}<p>这两周还没有作答。完成练习后，这里会显示每个知识点的表现。</p>{% endif %}
+  </section>
+
+  <section class="growth-panel" id="families" aria-labelledby="families-title">
+    <div class="growth-row">
+      <h2 id="families-title">家谱学习进度</h2>
+      <strong>练过 {{ families.practised }} / {{ families.total }} 棵</strong>
+    </div>
+    <p>只浏览过 {{ families.seen }} 棵，还有 {{ families.new }} 棵待探索。家谱与实验室共用词基，答题按家谱原课归类。每题只看最近一次作答。</p>
+    <div class="growth-bar family-bar" aria-hidden="true">
+      <span style="flex:{{ families.practised }}"></span><span style="flex:{{ families.seen }}"></span><span style="flex:{{ families.new }}"></span>
+    </div>
+    {% for group in families.topics %}
+    <details class="growth-family-group">
+      <summary>{{ group.title }} <span>已练 {{ group.done }} / {{ group.items|length }}</span></summary>
+      <div class="growth-family-grid">
+        {% for item in group.items %}
+        <div class="growth-family" data-base="{{ item.name }}" data-state="{{ item.state }}">
+          <a lang="en" href="{{ item.lesson }}">{{ item.name }}</a>
+          <span>{% if item.done %}练过 {{ item.done }} / {{ item.total }} 题 · 独立答对 {{ item.solo }} 题{% elif item.state == 'seen' %}只浏览过{% else %}待探索{% endif %}</span>
+          <a href="{{ item.next.url }}">练习 →</a>
+        </div>
+        {% endfor %}
+      </div>
+    </details>
+    {% endfor %}
+  </section>
+
+  <section class="growth-panel" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="growth-row">
+      <h2 id="mistakes-title">错题变化</h2>
+      {% if error_count %}<strong>已能独立答对 {{ independent }} / {{ error_count }} 道</strong>{% endif %}
+    </div>
+    {% if error_count %}
+    <p>曾经答错的题，按最近一次结果分组。选择单词可以再练一次。</p>
+    {% for group in error_groups %}
+    {% if group.items %}
+    <details {% if group.items|length <= 8 %}open{% endif %}>
+      <summary><strong class="growth-state" data-state="{{ group.state }}">{{ group.label }}</strong> · {{ group.items|length }} 道</summary>
+      <div class="growth-actions">{% for item in group.items %}<a href="{{ item.url }}">{{ item.kind }} · {{ item.word }}</a>{% endfor %}</div>
+    </details>
+    {% endif %}
+    {% endfor %}
+    {% else %}<p>还没有错题记录。以后改对错题，可以在这里看到变化。</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

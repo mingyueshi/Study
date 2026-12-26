@@ -1,5 +1,6 @@
 import json
 
+from django.contrib.auth import get_user_model
 from django.core.exceptions import ImproperlyConfigured
 from django.test import SimpleTestCase, TestCase
 
@@ -9,9 +10,19 @@ from .families import SOURCE, load_spelling_root, validate as validate_families
 class SpellingFamiliesTests(SimpleTestCase):
     def test_families_data_and_totals(self):
         root = load_spelling_root()
-        self.assertEqual(len(root["children"]), 16)
-        self.assertEqual(root["total"], 80)
-        self.assertTrue({"-at", "-an", "-ake"}.issubset(child["zh"] for child in root["children"]))
+        families = {child["zh"]: child for child in root["children"]}
+        self.assertEqual(len(families), 80)
+        self.assertEqual(root["total"], 400)
+        self.assertTrue({"-at", "-an", "-ake", "-air", "-ook", "-ite",
+                         "-ail", "-oon", "-ear", "-own", "-are"}.issubset(families))
+        for family in families.values():
+            with self.subTest(ending=family["zh"]):
+                # 听音拼词的每轮有五个不同的词头，听音或看提示均可独立作答。
+                for field in ("stem", "ipa", "zh"):
+                    self.assertEqual(len({word[field] for word in family["words"]}), 5)
+        self.assertEqual(families["-ow"]["ipa"], "/əʊ/")
+        self.assertEqual({word["en"] for word in families["-ow"]["words"]},
+                         {"snow", "grow", "show", "blow", "slow"})
 
     def test_rejects_mismatched_spelling_sound_and_duplicate_words(self):
         for change in ({"en": "cap"}, {"ipa": "/kæp/"}, {"en": "hat"}):
@@ -23,7 +34,7 @@ class SpellingFamiliesTests(SimpleTestCase):
 
     def test_families_index_and_branch_links_are_read_only(self):
         response = self.client.get("/words/tree/?root=spelling")
-        self.assertContains(response, "16 组 · 80 词")
+        self.assertContains(response, "80 组 · 400 词")
         self.assertContains(response, 'id="spelling-an"')
         self.assertContains(response, 'data-root-key="spelling"')
         self.assertContains(response, 'aria-label="单词家族记忆卡"')
@@ -55,6 +66,15 @@ class SpellingFamiliesTests(SimpleTestCase):
         empty = self.client.get('/words/tree/', {'root': 'spelling', 'q': 'CAT', 'within': 'spelling-ake'})
         self.assertEqual(empty.context['match_count'], 0)
 
+    def test_new_family_keeps_spelling_and_sound_together(self):
+        page = self.client.get('/words/tree/?branch=spelling-ite&word=write')
+        self.assertContains(page, 'data-branch-ipa="/aɪt/"')
+        self.assertEqual(page.context['active_branch'], 'spelling-ite')
+        self.assertEqual(page.context['selected_word']['stem'], 'wr')
+        self.assertContains(page, 'class="tree-word-ipa">/raɪt/')
+        scoped = self.client.get('/words/tree/?q=睡觉&within=spelling-eep')
+        self.assertEqual([row['en'] for row in scoped.context['search_results']], ['sleep'])
+
 
 class TreePageTests(SimpleTestCase):
     """两种词族不需要访问场景词库，旧词义链接仍有去处。"""
@@ -63,20 +83,26 @@ class TreePageTests(SimpleTestCase):
         response = self.client.get('/words/tree/')
         self.assertContains(response, '词以类聚')
         self.assertContains(response, 'data-root-key="spelling"')
-        self.assertContains(response, '16 组 · 80 词')
+        self.assertContains(response, '80 组 · 400 词')
         self.assertContains(response, 'data-family-memory')
         self.assertNotIn('sessionid', response.cookies)
         self.assertEqual(self.client.post('/words/tree/').status_code, 405)
 
-    def test_both_views_offer_only_spelling_and_morphology(self):
-        for root in ('spelling', 'morphology'):
+    def test_all_views_offer_seven_modes_without_retired_categories(self):
+        modes = ('spelling', 'morphology', 'family', 'contrast', 'lab', 'compound', 'practice')
+        for root in modes:
             with self.subTest(root=root):
                 page = self.client.get('/words/tree/', {'root': root})
-                self.assertContains(page, f'data-root-key="{root}"')
-                self.assertContains(page, '?root=spelling')
-                self.assertContains(page, '?root=morphology')
+                self.assertEqual(page.context['selected_root']['key'], root)
+                if root not in ('lab', 'practice'):
+                    self.assertContains(page, f'data-root-key="{root}"')
+                for mode in modes:
+                    self.assertContains(page, f'href="/words/tree/?root={mode}"')
                 self.assertContains(page, 'aria-current="page"', count=1)
                 self.assertContains(page, 'href="/words/"')
+                self.assertNotIn('sessionid', page.cookies)
+                if root != 'practice':
+                    self.assertNotContains(page, 'tree-question-data')
                 for text in ('WordNet', '词义树', 'data-scene-url', 'data-scene=', '去场景页学会它'):
                     self.assertNotContains(page, text)
 
@@ -123,10 +149,62 @@ class TreePageTests(SimpleTestCase):
         self.assertEqual(self.client.get(link).context['selected_word']['en'], 'cat')
 
 
+class TreeActivitiesTests(SimpleTestCase):
+    def test_plain_reading_article_and_question_deep_links(self):
+        url = '/words/tree/?root=practice&kind=reading'
+        for query, base, first in [('', 'strong', 'reading-stronger'),
+                                   ('&passage=bogus', 'strong', 'reading-stronger'),
+                                   ('&passage=write', 'write', 'reading-writer'),
+                                   ('&passage=write&question=reading-strength', 'strong', 'reading-strength')]:
+            with self.subTest(query=query):
+                detail = self.client.get(url + query)
+                self.assertEqual(detail.context['sample_question']['id'], first)
+                self.assertEqual(detail.context['sample_passage']['title'], detail.context['passages'][base]['title'])
+                lines = detail.context['sample_passage']['lines']
+                self.assertEqual(sum('___' in line['masked'] for line in lines), 3)
+                self.assertContains(detail, '选短文')
+
+    def test_practice_filters_and_plain_page(self):
+        for kind in ('odd', 'listen', 'build', 'meaning', 'spell', 'form', 'homophone', 'apply',
+                     'picture', 'split', 'context', 'transfer', 'fill', 'correct', 'reading'):
+            with self.subTest(kind=kind):
+                page = self.client.get('/words/tree/', {'root': 'practice', 'kind': kind, 'size': '5'})
+                self.assertEqual(len(page.context['questions']), 935)
+                self.assertEqual(page.context['practice_size'], '5')
+                self.assertContains(page, 'data-owner="guest"')
+                self.assertContains(page, 'data-practice-static')
+                first, second = page.context['sample_question'], page.context['next_question']
+                self.assertEqual((first['kind'], second['kind']), (kind, kind))
+                self.assertNotEqual(first['id'], second['id'])
+                detail = self.client.get('/words/tree/', {'root': 'practice', 'kind': kind, 'question': second['id']})
+                self.assertEqual(detail.context['sample_question'], second)
+                self.assertContains(detail, '看答案和解析')
+                self.assertNotContains(detail, 'data-tree-clear-search')
+
+    def test_practice_invalid_links_and_unrelated_word_params(self):
+        page = self.client.get('/words/tree/?root=practice&kind=no&size=-5&question=bad&word=bad&q=invalid')
+        self.assertEqual((page.context['practice_kind'], page.context['practice_size']), ('all', '10'))
+        self.assertNotContains(page, 'tree-search-results')
+        for root in ('lab', 'compound', 'practice'):
+            self.assertEqual(self.client.post('/words/tree/?root=' + root).status_code, 405)
+
+
 class TreeEntryTests(TestCase):
-    def test_english_home_links_to_both_word_families(self):
+    def test_practice_storage_is_scoped_per_account(self):
+        for name in ('study_first', 'study_second'):
+            user = get_user_model().objects.create_user(name)
+            self.client.force_login(user)
+            page = self.client.get('/words/tree/?root=practice')
+            self.assertContains(page, f'data-owner="user-{user.pk}"')
+            self.assertNotContains(page, 'data-owner="guest"')
+            self.client.logout()
+
+    def test_english_home_links_to_word_tree(self):
         page = self.client.get('/', {'area': 'english'})
         self.assertContains(page, 'href="/words/tree/"')
         self.assertContains(page, '拼写家族')
         self.assertContains(page, '词根词缀')
+        self.assertContains(page, '构词实验室')
+        self.assertContains(page, '专项练习')
+        self.assertContains(page, '复合词工坊')
         self.assertNotContains(page, 'WordNet 词义树')

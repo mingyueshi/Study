@@ -1,0 +1,26 @@
+<section id="tree-results" class="tree-explore" tabindex="-1" aria-labelledby="tree-results-title">
+  <h2 id="tree-results-title">一词多学{% if global_query %} · {{ global_query }} <small>{{ matches.paginator.count }} 项</small>{% endif %}</h2>
+  <nav aria-label="试试这些词" class="tree-examples">
+    试试
+    <a href="?root=explore&amp;q=write#tree-results" lang="en">write</a>
+    <a href="?root=explore&amp;q=train#tree-results" lang="en">train</a>
+    <a href="?root=explore&amp;q=sun#tree-results" lang="en">sun</a>
+    <a href="?root=explore&amp;q=阳光#tree-results">阳光</a>
+  </nav>
+  {% for item in matches %}
+    <article data-explore-word="{{ item.en }}">
+      <h3><span lang="en">{{ item.en }}</span> <small>{{ item.zh }}</small></h3>
+      <div class="tree-routes">{% for link in item.links %}<a href="{{ link.url }}">{{ link.title }}</a>{% endfor %}</div>
+    </article>
+  {% empty %}
+    {% if global_query %}<p>还没找到「{{ global_query }}」。可以试试较短的英文或中文关键词。</p>
+    {% else %}<p>在侧栏输入英文或中文释义，也可以从上面的词开始。</p>{% endif %}
+  {% endfor %}
+  {% if matches.has_other_pages %}
+  <nav class="tree-examples" aria-label="翻页">
+    {% if matches.has_previous %}<a href="?root=explore&amp;q={{ global_query|urlencode }}&amp;page={{ matches.previous_page_number }}#tree-results">← 上一页</a>{% endif %}
+    第 {{ matches.number }} / {{ matches.paginator.num_pages }} 页
+    {% if matches.has_next %}<a href="?root=explore&amp;q={{ global_query|urlencode }}&amp;page={{ matches.next_page_number }}#tree-results">下一页 →</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>

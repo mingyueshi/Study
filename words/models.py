@@ -195,3 +195,39 @@ class TargetChineseAdoption(models.Model):
 
     def delete(self, *args, **kwargs):
         raise ValidationError('采用历史不可删除。')
+
+
+class TreeReviewAttempt(models.Model):
+    """词以类聚的账号复习记录。每次提交追加一行，不保留输入的答案原文。"""
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='tree_attempts')
+    event_id = models.UUIDField()
+    question_id = models.CharField(max_length=100)
+    outcome = models.CharField(max_length=8, choices=[('solo', '独立答对'), ('help', '提示答对'), ('miss', '答错')])
+    day = models.DateField()
+    step = models.PositiveSmallIntegerField()
+    due = models.DateField()
+    daily_size = models.PositiveSmallIntegerField(default=0)
+    fingerprint = models.CharField(max_length=64)
+
+    class Meta:
+        verbose_name = verbose_name_plural = '词以类聚复习记录'
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'event_id'], name='words_review_event_unique'),
+        ]
+        indexes = [models.Index(fields=['user', 'question_id', '-id'], name='words_review_by_question')]
+
+
+class TreeStudyVisit(models.Model):
+    """同一账号、同一天、同一课程单元只记录一次浏览，和答题结果分开。"""
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='tree_visits')
+    day = models.DateField()
+    root = models.CharField(max_length=16)
+    reference = models.CharField(max_length=80)
+
+    class Meta:
+        verbose_name = verbose_name_plural = '词以类聚课程浏览'
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'day', 'root', 'reference'], name='words_tree_daily_visit'),
+        ]

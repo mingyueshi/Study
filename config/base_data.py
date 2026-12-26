@@ -63,7 +63,8 @@ TABLES = (
     "words_targetchineseadoption",
 )
 PERSONAL = (
-    "learning_progress", "mathbook_bookprogress", "words_wordprogress", "chain_gameround",
+    "learning_progress", "mathbook_bookprogress", "words_wordprogress", "words_treereviewattempt",
+    "words_treestudyvisit", "chain_gameround",
     "writing_writingdraft", "writing_draftcreation", "questionbank_answerrecord", "hanzi_polyphoneanswer",
     "idioms_playrecord", "heritages_heritageanswer", "phrases_phraseanswer", "plurals_pluralanswer",
     "poetry_feihualinground", "incentives_pointevent", "incentives_redemption",

@@ -1,0 +1,15 @@
+<section class="word-lesson" id="tree-workspace" data-root-key="{{ selected_root.key }}" aria-labelledby="lesson-title">
+  <header class="lesson-head">
+    <div>
+      <p>{{ selected_root.zh }} · 第 {{ lesson_number }} / {{ selected_root.children|length }} {% if lesson.kind %}组{% else %}棵{% endif %}</p>
+      <h2 id="lesson-title">{% if lesson.kind %}{{ lesson.topic }}{% else %}<span lang="en">{{ lesson.zh }}</span> 的家谱{% endif %}</h2>
+    </div>
+    <nav aria-label="切换课程">
+      {% if previous_lesson %}<a class="tree-tool" href="?root={{ selected_root.key }}&amp;branch={{ previous_lesson.id }}#tree-workspace">← 上一{% if lesson.kind %}组{% else %}棵{% endif %}</a>{% endif %}
+      {% if next_lesson %}<a class="tree-tool" href="?root={{ selected_root.key }}&amp;branch={{ next_lesson.id }}#tree-workspace">下一{% if lesson.kind %}组{% else %}棵{% endif %} →</a>{% endif %}
+    </nav>
+  </header>
+  {% if lesson.kind %}{% include 'words/tree_contrast.html' %}
+  {% else %}{% include 'words/tree_pedigree.html' %}{% endif %}
+  <p class="lesson-audio-status" role="status" data-audio-status></p>
+</section>

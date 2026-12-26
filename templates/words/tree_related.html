@@ -1,0 +1,6 @@
+{% if related %}
+<nav class="tree-related" aria-label="还可以这样学">
+  <strong>还可以这样学</strong>
+  {% for link in related %}<a href="{{ link.url }}">{{ link.title }}</a>{% endfor %}
+</nav>
+{% endif %}
