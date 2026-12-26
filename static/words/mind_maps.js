@@ -16,7 +16,9 @@
   const message = $('#mm-message');
   const quiz = $('.mm-quiz');
   const photoToggle = $('.mm-photo-toggle');
+  const spellToggle = $('.mm-spell-toggle');
   const photosOnly = () => mode === 'recall' && photoToggle?.querySelector('input').checked;
+  const spelling = () => mode === 'quiz' && spellToggle?.querySelector('input').checked && !round.question?.showChoices;
   const choosing = () => mode === 'quiz' || mode === 'partner';
   const talk = $('.mm-talk');
   const rounds = {};
@@ -199,7 +201,7 @@
 
   function focusExercise() {
     const first = mode === 'recall' ? $('.mm-branch.is-blank .mm-card')
-      : choosing() ? quiz.querySelector('.mm-options button:enabled')
+      : choosing() ? quiz.querySelector('.mm-spell input, .mm-options button:enabled')
       : mode === 'fit' ? bank.querySelector('button') : talk.querySelector('button');
     first.focus({preventScroll: true});
     first.scrollIntoView({block: 'nearest', behavior: 'instant'});
@@ -227,13 +229,15 @@
     $('.mm-exercise').hidden = mode === 'look' || builder();
     $('.mm-progress').hidden = mode === 'look' || builder();
     $('.mm-credits').hidden = mode !== 'look';
-    prompt.textContent = instructions[mode];
     paint();
   }
 
   function paint() {
     const complete = round && round.done.size === round.pool.length;
     if (photoToggle) photoToggle.hidden = mode !== 'recall' || Boolean(complete);
+    if (spellToggle) spellToggle.hidden = mode !== 'quiz' || complete || round.revealed;
+    prompt.textContent = spelling() && !complete
+      ? '看照片和中文，拼出缺少的单词。' : instructions[mode];
     $('.mm-finish').hidden = !complete;
     bank.hidden = mode !== 'fit' || complete;
     quiz.hidden = !choosing() || Boolean(complete);
@@ -266,6 +270,11 @@
   }
 
   photoToggle?.addEventListener('change', paint);
+  spellToggle?.addEventListener('change', () => {
+    if (round.question) round.question.showChoices = false;
+    paint();
+    focusExercise();
+  });
 
   function paintCard(card, index) {
     const node = nodes[index];
@@ -392,21 +401,30 @@
     return button(next, () => finishItem(node, false), 'mm-primary');
   }
 
-  function optionsFor(node, choices, answer, hint, label) {
+  function currentQuestion(choices) {
     // 只在第一次出题时打乱，切换练习后保留选项顺序和试错记录。
-    const question = round.question ??= {options: shuffle(choices), tried: new Set()};
+    return round.question ??= {options: shuffle(choices), tried: new Set(), draft: ''};
+  }
+
+  function revealAnswer() {
+    stopAudio();
+    round.revealed = true;
+    paint();
+    quiz.querySelector('.mm-primary').focus();
+  }
+
+  function optionsFor(node, choices, answer, hint, label) {
+    const question = currentQuestion(choices);
     const options = element('div', '', 'mm-options');
     options.setAttribute('role', 'group');
     options.setAttribute('aria-label', label);
     const feedback = '再试试。' + hint;
+    if (question.showChoices) message.textContent = '看看哪个词合适，稍后再练一次拼写。';
     if (question.tried.size) message.textContent = feedback;
     for (const option of question.options) {
       const choice = button(option, () => {
         if (option === answer) {
-          stopAudio();
-          round.revealed = true;
-          paint();
-          quiz.querySelector('.mm-primary').focus();
+          revealAnswer();
         } else {
           question.tried.add(option);
           round.again.add(node);
@@ -420,6 +438,58 @@
       options.append(choice);
     }
     return options;
+  }
+
+  function spellingForm(node) {
+    const {answer, others} = node.quiz;
+    const question = currentQuestion([answer, ...others]);
+    const form = element('form', '', 'mm-spell');
+    const input = element('input');
+    input.lang = 'en';
+    input.autocomplete = 'off';
+    input.spellcheck = false;
+    input.maxLength = 48;
+    input.placeholder = '在这里拼写';
+    input.setAttribute('aria-label', '拼写缺少的单词');
+    input.setAttribute('aria-describedby', 'mm-spell-feedback');
+    input.value = question.draft;
+    const feedback = element('p', question.feedback, 'mm-feedback');
+    feedback.id = 'mm-spell-feedback';
+    feedback.setAttribute('role', 'status');
+    input.addEventListener('input', () => {
+      question.draft = input.value;
+      question.feedback = feedback.textContent = '';
+    });
+    const check = button('检查拼写', null, 'mm-primary');
+    check.type = 'submit';
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const word = input.value.trim().toLowerCase();
+      if (word === answer) return revealAnswer();
+      input.focus();
+      if (!word) {
+        feedback.textContent = '先写一个单词再检查。';
+        return;
+      }
+      round.again.add(node);
+      let index = 0;
+      while (index < answer.length && word[index] === answer[index]) index++;
+      const start = input.value.length - input.value.trimStart().length + index;
+      // 少写一个字母时把光标放在缺口，不选中后面拼对的字母。
+      const missed = word.length + 1 === answer.length && word.slice(index) === answer.slice(index + 1);
+      input.setSelectionRange(start, missed ? start : start + 1);
+      const clue = index === answer.length ? '看看末尾是不是多写了字母。'
+        : '再看看第 ' + (index + 1) + ' 个字母。';
+      question.feedback = feedback.textContent = '这个词有 ' + answer.length + ' 个字母。' + clue;
+    });
+    const help = button('看选项', () => {
+      round.again.add(node);
+      question.showChoices = true;
+      paint();
+      focusExercise();
+    });
+    form.append(input, check, help, feedback);
+    return form;
   }
 
   function partnerCard(node) {
@@ -471,6 +541,8 @@
       gap.className = 'is-filled';
       prompt.append(sayButton(node.sentence));
       part.append(element('p', '答对了！' + node.note), nextButton(node));
+    } else if (spelling()) {
+      part.append(spellingForm(node));
     } else {
       part.append(optionsFor(node, [answer, ...others], answer, node.hint, '选择填空内容'));
     }
@@ -584,13 +656,17 @@
   window.addEventListener('pagehide', stopAudio);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopAudio(); });
 
-  // 等共用侧栏分配好高度后再定位。只移动还停在顶部的目录，不打断手动滚动。
+  // 侧栏高度可能分几次确定。继续上次的自动定位，但不打断手动滚动。
+  let directoryOffset = 0;
   const directoryResize = new ResizeObserver(() => {
     const active = $('.mm-map-link[aria-current]');
     const list = active.closest('.sl-scroll');
-    if (!list?.clientHeight || list.scrollTop) return;
+    if (!list?.clientHeight || list.scrollTop !== directoryOffset) return;
     const offset = active.getBoundingClientRect().bottom - list.getBoundingClientRect().bottom;
-    if (offset > 0) list.scrollTop += offset + 12;
+    if (offset > 0) {
+      list.scrollTop += offset + 12;
+      directoryOffset = list.scrollTop;
+    }
   });
   directoryResize.observe($('.mm-side'));
 

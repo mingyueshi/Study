@@ -341,5 +341,203 @@
     "url": "https://commons.wikimedia.org/wiki/File:Chesterfield_Buckingham_sofa.jpg",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "cat": {
+    "file": "cat.jpg",
+    "alt": "一只棕灰色的虎斑猫卧在草地上，正朝镜头看，白胡须向两边伸开。",
+    "caption": "从鼻子两边找一找，最长的几根胡须伸到了哪里？",
+    "author": "Xander Crawley",
+    "url": "https://commons.wikimedia.org/wiki/File:Brown_Tabby_Cat_Laying_in_the_Grass_Outside.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "dog": {
+    "file": "dog.jpg",
+    "alt": "一只浅色的金毛犬坐在草地上，耳朵垂在两侧，胸前的长毛微微卷起。",
+    "caption": "从眼睛看到黑鼻头，这只狗和幼犬相比，谁的嘴巴更长？",
+    "author": "Johannnes89",
+    "url": "https://commons.wikimedia.org/wiki/File:Golden_Retriever_2020_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "hen": {
+    "file": "hen.jpg",
+    "alt": "一只浅棕色的母鸡侧身站在草地上，头顶有红色鸡冠，翅膀收在身侧。",
+    "caption": "找找红鸡冠下的尖嘴，再看看翅膀上一层层的羽毛。",
+    "author": "Mary and Andrew",
+    "url": "https://commons.wikimedia.org/wiki/File:Hen_in_grass.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "duck": {
+    "file": "duck.jpg",
+    "alt": "一只绿头鸭在水里向右游，头上的羽毛闪着绿光，黄色的扁嘴下方映着倒影。",
+    "caption": "找一找脖子上的白圈，再看看水里的倒影。",
+    "author": "PumpkinSky",
+    "url": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_(Mallard)_male_swimming_2_LR.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "kitten": {
+    "file": "kitten.jpg",
+    "alt": "一只灰白色的幼猫坐在木地板上，两只白色的前爪并在一起，尾巴向一侧伸开。",
+    "caption": "这只幼猫才六周大。比一比，它的耳朵和脸哪个更长？",
+    "author": "P4l4d1um",
+    "url": "https://commons.wikimedia.org/wiki/File:Charlie_the_kitten,_age_6_weeks.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "puppy": {
+    "file": "puppy.jpg",
+    "alt": "一只浅色的金毛幼犬趴在蓝色毛巾上，两只小耳朵垂着，前爪向前伸。",
+    "caption": "这只幼犬才五周大。看看它的圆脑袋和短短的嘴巴。",
+    "author": "Keagiles",
+    "url": "https://commons.wikimedia.org/wiki/File:5-week-old_Golden_Retriever_puppy.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "duckling": {
+    "file": "duckling.jpg",
+    "alt": "一只长着黄褐色绒毛的小鸭在水里向左游，眼边有一道深色条纹，嘴巴扁扁的。",
+    "caption": "沿着眼边的深色条纹找到扁嘴，再和小鸡的尖嘴比一比。",
+    "author": "Laurence B. D.",
+    "url": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_dukling_swiming.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "grapes": {
+    "file": "grapes.jpg",
+    "alt": "藤上垂着一串圆鼓鼓的葡萄，紫黑色的果粒间夹着几颗青绿色的。",
+    "caption": "挑一颗葡萄，沿着它圆圆的外皮画一圈。",
+    "author": "Katie Nichols / Alabama Extension",
+    "url": "https://commons.wikimedia.org/wiki/File:BUNCH_WINE_GRAPES_green_and_purple_close_up_(48986226768).jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "raisins": {
+    "file": "raisins.jpg",
+    "alt": "一堆深褐色的葡萄干摊在白色背景上，每一粒的表皮都有皱纹。",
+    "caption": "和新鲜葡萄比一比，果皮有什么变化？",
+    "author": "Evan-Amos",
+    "url": "https://commons.wikimedia.org/wiki/File:Sunmaid-Raisin-Pile.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "milk": {
+    "file": "milk.jpg",
+    "alt": "桌上的高玻璃瓶、带把的玻璃壶和矮玻璃杯里都装着白色牛奶。",
+    "caption": "从高瓶看到矮杯，牛奶的形状跟着什么变？",
+    "author": "Daria-Yakovleva",
+    "url": "https://commons.wikimedia.org/wiki/File:Milk_2.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "cheese": {
+    "file": "cheese.jpg",
+    "alt": "一块淡黄色的奶酪立在白色背景前，切面上有大小不同的圆孔。",
+    "caption": "看看这块奶酪的边和角。把它放在桌上，它会像牛奶一样流开吗？",
+    "author": "Renee Comet / National Cancer Institute",
+    "url": "https://commons.wikimedia.org/wiki/File:Cheese.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "wheat": {
+    "file": "wheat.jpg",
+    "alt": "金黄色的麦穗直立在画面中央，细长的麦芒向两侧伸展。",
+    "caption": "从麦穗下端往上看，找找两侧的细长麦芒。",
+    "author": "A S M Jobaer",
+    "url": "https://commons.wikimedia.org/wiki/File:Wheat_ear_close-up_in_a_field_Bangladesh_02.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "flour": {
+    "file": "flour.jpg",
+    "alt": "白布上堆着白色的面粉，四周摆着金黄的麦穗。",
+    "caption": "在白布上的面粉里，还能找到完整的麦粒吗？",
+    "author": "congerdesign",
+    "url": "https://commons.wikimedia.org/wiki/File:Wheat_flour_01.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "popcorn": {
+    "file": "popcorn.jpg",
+    "alt": "玻璃碗里装满了蓬松的白色爆米花，有些还露出一点金黄色的外皮。",
+    "caption": "看看玉米粒爆开后，金黄色的外皮还留在哪里？",
+    "author": "Alex Munsell",
+    "url": "https://commons.wikimedia.org/wiki/File:Bowl_of_Popcorn_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "corn": {
+    "file": "corn.jpg",
+    "alt": "浅篮里装满了金黄色的玉米粒，篮子旁边也铺着一层玉米粒。",
+    "caption": "仔细看一颗玉米粒。它爆开以后，颜色和形状会怎样变？",
+    "author": "ZahidCid",
+    "url": "https://commons.wikimedia.org/wiki/File:Zea_mays_everta.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "circle": {
+    "file": "circle.jpg",
+    "alt": "一只白底蓝花的盘子正对镜头，盘沿围成一圈。",
+    "caption": "用手指顺着盘子最外边描一圈，能找到一个角吗？",
+    "author": "The Metropolitan Museum of Art",
+    "url": "https://commons.wikimedia.org/wiki/File:Plate_MET_SF08_107_3_img1.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "triangle": {
+    "file": "triangle.jpg",
+    "alt": "草地旁立着一个红色警示架，三条红边围出一个空心的三角形。",
+    "caption": "从最上面的角出发，沿红框的外边走一圈，数数经过几个角。",
+    "author": "Santeri Viinamäki",
+    "url": "https://commons.wikimedia.org/wiki/File:Red_triangle_of_a_car.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "square": {
+    "file": "square.jpg",
+    "alt": "一块蓝白花纹的方瓷砖正对镜头，中间有一圈小花。",
+    "caption": "只看瓷砖最外面的四条边，比一比它们的长短。",
+    "author": "Cooper Hewitt, Smithsonian Design Museum",
+    "url": "https://commons.wikimedia.org/wiki/File:Tile_(USA),_ca._1900_(CH_18409725).jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "rectangle": {
+    "file": "rectangle.jpg",
+    "alt": "墙上挂着一块深绿色的黑板，上下两条边比左右两条边长。",
+    "caption": "从黑板左上角出发，向右走和向下走，哪条边更长？",
+    "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "url": "https://commons.wikimedia.org/wiki/File:BlankChalkboard.JPG",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "sandwich": {
+    "file": "sandwich.jpg",
+    "alt": "木砧板上放着一块斜切的三明治，两片面包中间夹着肉片和蔬菜。",
+    "caption": "找出最上面那片面包的三个角，用手指把它们依次连起来。",
+    "author": "Revital Salomon",
+    "url": "https://commons.wikimedia.org/wiki/File:Sandwich_on_a_cutting_board.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "chessboard": {
+    "file": "chessboard.jpg",
+    "alt": "从上方看，国际象棋盘上深浅两色的方格交错排列，棋子摆在左右两侧。",
+    "caption": "沿棋盘的方格横着数一行，再竖着数一列，两次数到的格子一样多吗？",
+    "author": "Oleg Yunakov",
+    "url": "https://commons.wikimedia.org/wiki/File:Chess_board_(top_view).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "door": {
+    "file": "door.jpg",
+    "alt": "一扇深蓝色的门嵌在石墙中，门的左侧有圆形拉环，树影落在门板上。",
+    "caption": "沿蓝色门板的边缘比画，竖边和横边哪一条更长？",
+    "author": "Franco Pecchio",
+    "url": "https://commons.wikimedia.org/wiki/File:20130824_grecia_263b_(9640353800).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
   }
 }

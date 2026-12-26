@@ -198,6 +198,90 @@ async function quiz(page, map) {
   assert.equal(await choices.count(), 3);
 }
 
+async function spelling(page, map) {
+  const toggle = page.getByRole('checkbox', {name: '自己拼写'});
+  if (!['baby', 'food', 'shape'].includes(map.id)) {
+    assert.equal(await page.locator('.mm-spell-toggle').count(), 0);
+    return;
+  }
+  await mode(page, 'quiz');
+  await toggle.check();
+  const part = page.locator('.mm-quiz');
+  const input = part.getByRole('textbox', {name: '拼写缺少的单词'});
+  const feedback = part.locator('.mm-feedback');
+  const seen = new Set();
+  const retry = new Set();
+  const enter = async text => {
+    await input.fill(text);
+    await input.press('Enter');
+  };
+  const current = async () => {
+    const translation = await part.locator('h3').innerText();
+    return map.nodes.find(item => item.translation === translation);
+  };
+  for (const index of map.nodes.keys()) {
+    const node = await current();
+    assert(!seen.has(node.id));
+    seen.add(node.id);
+    assert(await toggle.isChecked());
+    assert.equal(await input.inputValue(), '');
+    assert.equal(await part.locator('.mm-options, [data-say]').count(), 0);
+    if (index === 0) {
+      await enter('   ');
+      assert.match(await feedback.innerText(), /先写/);
+      assert.equal(await page.innerText('#mm-count'), '已完成 0 / 8');
+    }
+    if (index === 1) {
+      const draft = node.en.slice(0, -1);
+      await enter(draft);
+      assert((await feedback.innerText()).includes('第 ' + node.en.length + ' 个字母'));
+      await mode(page, 'partner');
+      assert(await toggle.isHidden());
+      await mode(page, 'quiz');
+      assert.equal(await input.inputValue(), draft);
+      assert((await feedback.innerText()).includes('第 ' + node.en.length + ' 个字母'));
+      await enter(node.en + 'x');
+      assert.match(await feedback.innerText(), /末尾/);
+      await enter(node.en.slice(1));
+      await page.keyboard.type(node.en[0]);
+      assert.equal(await input.inputValue(), node.en);
+      retry.add(node.id);
+    }
+    if (index === 2) {
+      await part.getByRole('button', {name: '看选项'}).press('Enter');
+      assert.equal(await part.locator('.mm-options button:focus').count(), 1);
+      await mode(page, 'look');
+      await mode(page, 'quiz');
+      assert.equal(await part.locator('.mm-options button').count(), 3);
+      await part.getByRole('button', {name: node.en, exact: true}).press('Enter');
+      retry.add(node.id);
+    } else {
+      await enter(' ' + node.en.toUpperCase() + ' ');
+    }
+    assert.equal(await part.locator('.mm-gap').textContent(), node.sentence);
+    assert.equal(await part.locator('.mm-primary:focus').count(), 1);
+    await part.locator('.mm-primary').press('Enter');
+  }
+  assert.equal(seen.size, 8);
+  await page.locator('[data-retry]').press('Enter');
+  assert.equal(await page.innerText('#mm-count'), '已完成 0 / 2');
+  while (retry.size) {
+    const node = await current();
+    assert(retry.delete(node.id));
+    assert.equal(await input.inputValue(), '');
+    assert.equal(await part.locator('input:focus').count(), 1);
+    await enter(node.en);
+    await part.locator('.mm-primary').press('Enter');
+  }
+  assert(await page.locator('[data-retry]').isHidden());
+  await page.locator('[data-again]').press('Enter');
+  await input.fill('unfinished');
+  await page.locator('[data-restart]').press('Enter');
+  assert.equal(await input.inputValue(), '');
+  await toggle.uncheck();
+  assert.equal(await part.locator('.mm-options button').count(), 3);
+}
+
 async function partner(page, map) {
   if (!map.nodes[0].partner) {
     assert.equal(await page.locator('.mm-modes [data-mode="partner"]').count(), 0);
@@ -327,6 +411,15 @@ async function main() {
       });
       assert.equal(await page.evaluate(() => scrollY), 0);
     }
+    // 已主动滚回第一项时，改变窗口高度不能把目录再次拉到底部。
+    const directory = page.locator('.mm-side .sl-scroll');
+    const before = await directory.evaluate(list => {
+      list.scrollTop = 0;
+      return list.clientHeight;
+    });
+    await page.setViewportSize({width: 1366, height: 858});
+    await page.waitForFunction(height => document.querySelector('.mm-side .sl-scroll').clientHeight > height, before);
+    assert.equal(await directory.evaluate(list => list.scrollTop), 0);
     for (const [width, height] of [[1920, 1080], [1080, 1920]]) {
       await page.setViewportSize({width, height});
       for (const map of maps) {
@@ -335,11 +428,13 @@ async function main() {
         await recall(page, map);
         await fit(page, map);
         await quiz(page, map);
+        await spelling(page, map);
         await partner(page, map);
         await speak(page, map);
         assert.deepEqual(errors, []);
         console.log(width, height, map.en, '点读、回忆、配对' + (map.nodes[0].quiz ? '、补句' : '')
-          + (map.nodes[0].partner ? '、找搭档' : '') + '和口述通过');
+          + (map.nodes[0].partner ? '、找搭档' : '') + (await page.locator('.mm-spell-toggle').count() ? '、拼写' : '')
+          + '和口述通过');
       }
     }
   } finally {

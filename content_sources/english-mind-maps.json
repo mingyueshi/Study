@@ -1642,5 +1642,593 @@
         }
       }
     ]
+  },
+  {
+    "id": "baby",
+    "en": "baby",
+    "zh": "婴儿，幼崽",
+    "ipa": "ˈbeɪbi",
+    "question": "小猫和小狗，英语里有专门叫它们的词吗？",
+    "label": "动物宝宝",
+    "guide": "先说左边的动物，再说右边的幼崽名。哪对词只差一个词尾？",
+    "photo_prompt": "左边认动物，右边说幼崽的专名。先看耳朵和嘴，再找绒毛和小爪子。",
+    "nodes": [
+      {
+        "id": "cat",
+        "en": "cat",
+        "zh": "猫",
+        "ipa": "kæt",
+        "group": "找胡须",
+        "hint": "留意尖耳朵和嘴边细长的胡须。它会喵喵叫。",
+        "note": "cat 是猫的通称，大猫小猫都能用。想特别说小猫，可以说 kitten。",
+        "sentence": "The cat has long whiskers.",
+        "translation": "这只猫有长长的胡须。",
+        "photo": "mindmaps/cat",
+        "quiz": {
+          "answer": "cat",
+          "others": [
+            "dog",
+            "hen"
+          ]
+        },
+        "partner": {
+          "id": "kitten",
+          "prompt": "猫小时候会喵喵叫，长着软软的小爪子。小猫的专名是什么？"
+        }
+      },
+      {
+        "id": "dog",
+        "en": "dog",
+        "zh": "狗",
+        "ipa": "dɔːɡ",
+        "group": "看耳朵",
+        "hint": "这只动物的耳朵垂在脸旁，鼻子黑黑的，会汪汪叫。",
+        "note": "dog 可以指任何年龄的狗。说 a big dog 是说它个头大，说 an adult dog 才是说它已经成年。",
+        "sentence": "The dog is sitting on the grass.",
+        "translation": "这只狗正坐在草地上。",
+        "photo": "mindmaps/dog",
+        "quiz": {
+          "answer": "dog",
+          "others": [
+            "duck",
+            "cat"
+          ]
+        },
+        "partner": {
+          "id": "puppy",
+          "prompt": "想象这只金毛犬才出生几周。英语里专门叫小狗的词是什么？"
+        }
+      },
+      {
+        "id": "hen",
+        "en": "hen",
+        "zh": "母鸡",
+        "ipa": "hen",
+        "group": "看鸡冠",
+        "hint": "它头上有红色的鸡冠，嘴尖尖的，会下鸡蛋。",
+        "note": "说到鸡妈妈，用 hen。chicken 可以指鸡，放在菜单上还常指鸡肉。",
+        "sentence": "The hen has a red comb.",
+        "translation": "母鸡头上有红色的鸡冠。",
+        "photo": "mindmaps/hen",
+        "quiz": {
+          "answer": "hen",
+          "others": [
+            "cat",
+            "duck"
+          ]
+        },
+        "partner": {
+          "id": "chick",
+          "prompt": "鸡蛋里钻出一只毛茸茸的小家伙。小鸡怎么说？"
+        }
+      },
+      {
+        "id": "duck",
+        "en": "duck",
+        "zh": "鸭子",
+        "ipa": "dʌk",
+        "group": "认扁嘴",
+        "hint": "嘴扁扁的，会在水面游，叫起来嘎嘎响。",
+        "note": "duck 可以泛指鸭子。照片里这只绿头鸭是雄鸭，专门说雄鸭也可以用 drake。",
+        "sentence": "The duck has a yellow bill.",
+        "translation": "这只鸭子有一张黄色的嘴。",
+        "photo": "mindmaps/duck",
+        "quiz": {
+          "answer": "duck",
+          "others": [
+            "hen",
+            "dog"
+          ]
+        },
+        "partner": {
+          "id": "duckling",
+          "prompt": "小鸭子也有扁扁的嘴。哪个表示幼鸭的词里藏着大鸭子的名字？"
+        }
+      },
+      {
+        "id": "kitten",
+        "en": "kitten",
+        "zh": "小猫",
+        "ipa": "ˈkɪtən",
+        "group": "小前爪",
+        "hint": "它像个小毛球，两只小前爪并在一起，会喵喵叫。",
+        "note": "a baby cat 可以换成 a kitten。拼写时，注意中间挨在一起的两个 t。",
+        "sentence": "The kitten has tiny paws.",
+        "translation": "这只小猫的爪子很小。",
+        "photo": "mindmaps/kitten",
+        "quiz": {
+          "answer": "kitten",
+          "others": [
+            "puppy",
+            "chick"
+          ]
+        },
+        "partner": {
+          "id": "cat",
+          "prompt": "小家伙长大了，还会喵喵叫。无论年龄大小，这种动物都可以叫什么？"
+        }
+      },
+      {
+        "id": "puppy",
+        "en": "puppy",
+        "zh": "小狗",
+        "ipa": "ˈpʌpi",
+        "group": "小黑鼻",
+        "hint": "找找趴在毛巾上的小家伙。它的鼻头黑黑的，长大会汪汪叫。",
+        "note": "一只小狗是 a puppy，两只小狗是 two puppies。把结尾的 y 换成 i，再加 es。",
+        "sentence": "The puppy is on a towel.",
+        "translation": "小狗在一条毛巾上。",
+        "photo": "mindmaps/puppy",
+        "quiz": {
+          "answer": "puppy",
+          "others": [
+            "duckling",
+            "kitten"
+          ]
+        },
+        "partner": {
+          "id": "dog",
+          "prompt": "小家伙长大后会汪汪叫。说狗的通称用哪个词？"
+        }
+      },
+      {
+        "id": "chick",
+        "en": "chick",
+        "zh": "雏鸡",
+        "ipa": "tʃɪk",
+        "group": "尖尖嘴",
+        "hint": "毛绒绒，嘴尖尖，刚从鸡蛋里孵出来时会叽叽叫。",
+        "note": "chick 可以指雏鸟，这里是刚孵出不久的小鸡。开头的 ch 和 chicken 里的 ch 读音一样。",
+        "sentence": "A little chick is standing by the grass.",
+        "translation": "一只小鸡站在草丛边。",
+        "photo": "negation/chick",
+        "quiz": {
+          "answer": "chick",
+          "others": [
+            "kitten",
+            "puppy"
+          ]
+        },
+        "partner": {
+          "id": "hen",
+          "prompt": "小鸡跟在妈妈身后。鸡妈妈用哪个词？"
+        }
+      },
+      {
+        "id": "duckling",
+        "en": "duckling",
+        "zh": "小鸭子",
+        "ipa": "ˈdʌklɪŋ",
+        "group": "扁扁嘴",
+        "hint": "看水面上那团绒毛，嘴巴扁扁的，游起来身后留下一道波纹。",
+        "note": "把 duck 和 -ling 连起来，就是 duckling。前面的 duck 告诉你它是哪种动物。",
+        "sentence": "The duckling is swimming.",
+        "translation": "小鸭子正在游泳。",
+        "photo": "mindmaps/duckling",
+        "quiz": {
+          "answer": "duckling",
+          "others": [
+            "chick",
+            "puppy"
+          ]
+        },
+        "partner": {
+          "id": "duck",
+          "prompt": "把表示“小”的词尾去掉，剩下的是哪种水鸟的名字？"
+        }
+      }
+    ]
+  },
+  {
+    "id": "food",
+    "en": "food",
+    "zh": "食物",
+    "ipa": "fuːd",
+    "question": "葡萄怎么变得皱巴巴？金黄的玉米粒又能变成什么？",
+    "label": "食物变化",
+    "guide": "从左到右猜变化，再从右到左找原料。先说两样食物的名字，再用英语说说它们的关系。",
+    "photo_prompt": "看左边的原料和右边的食品，比较颜色、形状和质地。葡萄和葡萄干都用复数来回答。",
+    "nodes": [
+      {
+        "id": "grapes",
+        "en": "grapes",
+        "zh": "葡萄（多颗）",
+        "ipa": "ɡreɪps",
+        "group": "一串一串",
+        "hint": "圆滚滚，水分多，许多颗挤在一起，挂在藤上。",
+        "note": "一颗葡萄是 a grape，好几颗是 grapes。一串连在一起，说 a bunch of grapes。",
+        "sentence": "I see a bunch of grapes.",
+        "translation": "我看到一串葡萄。",
+        "photo": "mindmaps/grapes",
+        "quiz": {
+          "answer": "grapes",
+          "others": [
+            "raisins",
+            "apples"
+          ]
+        },
+        "partner": {
+          "id": "raisins",
+          "prompt": "一串葡萄晾干后，果肉缩小，表皮起皱。那些小果干叫什么？"
+        }
+      },
+      {
+        "id": "milk",
+        "en": "milk",
+        "zh": "牛奶",
+        "ipa": "mɪlk",
+        "group": "能倒出来",
+        "hint": "这种白色饮品会流动，可以装进瓶子，也能倒进杯子。",
+        "note": "milk 通常不直接加 s。想说分量，可以加上容器，说 a glass of milk。",
+        "sentence": "I pour milk into a glass.",
+        "translation": "我把牛奶倒进玻璃杯里。",
+        "photo": "mindmaps/milk",
+        "quiz": {
+          "answer": "milk",
+          "others": [
+            "flour",
+            "cheese"
+          ]
+        },
+        "partner": {
+          "id": "cheese",
+          "prompt": "让牛奶凝成块，再分离出一部分液体，能做成哪种奶制品？"
+        }
+      },
+      {
+        "id": "wheat",
+        "en": "wheat",
+        "zh": "小麦",
+        "ipa": "wiːt",
+        "group": "长在穗上",
+        "hint": "找一找金黄的麦穗，外面伸出一根根细长的芒。",
+        "note": "wheat 是小麦。小麦的籽粒是 grains of wheat，磨成的面粉可以说 wheat flour。",
+        "sentence": "We grow wheat on our farm.",
+        "translation": "我们在农场里种小麦。",
+        "photo": "mindmaps/wheat",
+        "quiz": {
+          "answer": "wheat",
+          "others": [
+            "grapes",
+            "corn"
+          ]
+        },
+        "partner": {
+          "id": "flour",
+          "prompt": "收下麦粒，把它磨成能用来做面包的细粉。磨出了什么？"
+        }
+      },
+      {
+        "id": "corn",
+        "en": "corn",
+        "zh": "玉米",
+        "ipa": "kɔːrn",
+        "group": "一粒一粒",
+        "hint": "金黄色的硬籽粒，密密地长在玉米棒上。",
+        "note": "美式英语里常用 corn 表示玉米。一粒玉米可以说 a kernel of corn。要做爆米花，得选能爆开的品种。",
+        "sentence": "These are kernels of corn.",
+        "translation": "这些是玉米粒。",
+        "photo": "mindmaps/corn",
+        "quiz": {
+          "answer": "corn",
+          "others": [
+            "wheat",
+            "cheese"
+          ]
+        },
+        "partner": {
+          "id": "popcorn",
+          "prompt": "能爆开的玉米粒受热后，砰的一声翻出白花。变成了哪种零食？"
+        }
+      },
+      {
+        "id": "raisins",
+        "en": "raisins",
+        "zh": "葡萄干（多颗）",
+        "ipa": "ˈreɪzənz",
+        "group": "晾干了",
+        "hint": "原来是饱满多汁的小果子，失去许多水分后变小了，表面皱皱的。",
+        "note": "一颗葡萄干是 a raisin。一把葡萄干有很多颗，可以说 a handful of raisins。",
+        "sentence": "We dry grapes to make raisins.",
+        "translation": "我们把葡萄晾干，做成葡萄干。",
+        "photo": "mindmaps/raisins",
+        "quiz": {
+          "answer": "raisins",
+          "others": [
+            "grapes",
+            "eggs"
+          ]
+        },
+        "partner": {
+          "id": "grapes",
+          "prompt": "这些皱巴巴的小果干，原来是哪种成串的鲜果？"
+        }
+      },
+      {
+        "id": "cheese",
+        "en": "cheese",
+        "zh": "奶酪",
+        "ipa": "tʃiːz",
+        "group": "凝成块",
+        "hint": "它是奶制品，可以切成片。这一块上面还有大大小小的洞。",
+        "note": "cheese 里的两个 e 一起读长音。说一片奶酪，用 a slice of cheese。有的奶酪有洞，有的没有。",
+        "sentence": "We make cheese from milk.",
+        "translation": "我们用牛奶做奶酪。",
+        "photo": "mindmaps/cheese",
+        "quiz": {
+          "answer": "cheese",
+          "others": [
+            "popcorn",
+            "flour"
+          ]
+        },
+        "partner": {
+          "id": "milk",
+          "prompt": "做这块奶酪需要哪种白色的液体原料？"
+        }
+      },
+      {
+        "id": "flour",
+        "en": "flour",
+        "zh": "面粉",
+        "ipa": "ˈflaʊɚ",
+        "group": "磨成粉",
+        "hint": "它是细细的白粉，加水揉一揉，可以做成面团。",
+        "note": "flour 和 flower 听起来一样。看到揉面、烤面包的场景，就想想面粉 flour。",
+        "sentence": "We grind wheat into flour.",
+        "translation": "我们把小麦磨成面粉。",
+        "photo": "mindmaps/flour",
+        "quiz": {
+          "answer": "flour",
+          "others": [
+            "cheese",
+            "popcorn"
+          ]
+        },
+        "partner": {
+          "id": "wheat",
+          "prompt": "想做小麦面粉，应该收下哪种长着麦穗的庄稼？"
+        }
+      },
+      {
+        "id": "popcorn",
+        "en": "popcorn",
+        "zh": "爆米花",
+        "ipa": "ˈpɑːpkɔːrn",
+        "group": "爆开了",
+        "hint": "想象一粒粒硬籽受热后爆开，露出蓬松的白色部分。",
+        "note": "pop 像爆开时的声音，corn 是玉米。把这两个词连起来，一碗爆米花就是 a bowl of popcorn。",
+        "sentence": "These kernels pop into popcorn.",
+        "translation": "这些玉米粒爆成了爆米花。",
+        "photo": "mindmaps/popcorn",
+        "quiz": {
+          "answer": "popcorn",
+          "others": [
+            "milk",
+            "flour"
+          ]
+        },
+        "partner": {
+          "id": "corn",
+          "prompt": "蓬松的爆米花是由哪种作物的籽粒受热爆开的？"
+        }
+      }
+    ]
+  },
+  {
+    "id": "shape",
+    "en": "shape",
+    "zh": "形状",
+    "ipa": "ʃeɪp",
+    "question": "盘沿和钟面哪里像？黑板和门呢？",
+    "label": "形状配物",
+    "guide": "左边说形状，右边说物品。沿着外边比画一圈，数数有几条直边、几个角。",
+    "photo_prompt": "左边只说盘沿、警示架、瓷砖和黑板的形状。右边只说物品名。",
+    "nodes": [
+      {
+        "id": "circle",
+        "en": "circle",
+        "zh": "圆形",
+        "ipa": "ˈsɝːkəl",
+        "group": "沿着盘边",
+        "hint": "顺着盘沿画一圈，找不到角，也没有直边。",
+        "note": "circle 是名词，表示圆。形容一个盘子是圆的，可以说 a round plate。",
+        "sentence": "The rim of the plate forms a circle.",
+        "translation": "盘沿围成一个圆。",
+        "photo": "mindmaps/circle",
+        "quiz": {
+          "answer": "circle",
+          "others": [
+            "triangle",
+            "square"
+          ]
+        },
+        "partner": {
+          "id": "clock",
+          "prompt": "哪个物品的表盘和盘沿一样圆，上面还有指针？"
+        }
+      },
+      {
+        "id": "triangle",
+        "en": "triangle",
+        "zh": "三角形",
+        "ipa": "ˈtraɪæŋɡəl",
+        "group": "沿着红边",
+        "hint": "从警示架的顶点出发，沿三条直边走一圈，刚好回到起点。",
+        "note": "在 triangle 里找一找 tri-，它表示“三”。三条边围成三角形，也有三个角。",
+        "sentence": "The red frame forms a triangle.",
+        "translation": "红色的框围成一个三角形。",
+        "photo": "mindmaps/triangle",
+        "quiz": {
+          "answer": "triangle",
+          "others": [
+            "rectangle",
+            "circle"
+          ]
+        },
+        "partner": {
+          "id": "sandwich",
+          "prompt": "沿对角线把方形面包一切为二，里面还夹着馅。哪样食物最上面的面包片呈三角形？"
+        }
+      },
+      {
+        "id": "square",
+        "en": "square",
+        "zh": "正方形",
+        "ipa": "skwer",
+        "group": "看整块砖",
+        "hint": "四条边一样长，四个角都是直角。试着用一张纸的直角比一比。",
+        "note": "square 的开头是 sq，后面紧跟着 u。正方形也属于长方形，要强调四边一样长，就用更具体的 square。",
+        "sentence": "This tile is a square.",
+        "translation": "这块瓷砖是正方形。",
+        "photo": "mindmaps/square",
+        "quiz": {
+          "answer": "square",
+          "others": [
+            "circle",
+            "triangle"
+          ]
+        },
+        "partner": {
+          "id": "chessboard",
+          "prompt": "哪件物品有八行八列棋格，整个棋格区和这块瓷砖一样四边等长？"
+        }
+      },
+      {
+        "id": "rectangle",
+        "en": "rectangle",
+        "zh": "长方形",
+        "ipa": "ˈrektæŋɡəl",
+        "group": "看黑板边",
+        "hint": "沿黑板的外框走一圈。有四个直角，两条长边和两条短边分别相对。",
+        "note": "rectangle 有四个直角。横着放或竖着放，形状都不变。图中的黑板横边比竖边长。",
+        "sentence": "The board is a rectangle.",
+        "translation": "这块黑板是长方形。",
+        "photo": "mindmaps/rectangle",
+        "quiz": {
+          "answer": "rectangle",
+          "others": [
+            "triangle",
+            "square"
+          ]
+        },
+        "partner": {
+          "id": "door",
+          "prompt": "想象把横长的黑板竖起来，哪样物品也又高又窄，人打开它就能进屋？"
+        }
+      },
+      {
+        "id": "clock",
+        "en": "clock",
+        "zh": "钟",
+        "ipa": "klɑːk",
+        "group": "看时间",
+        "hint": "有时针和分针，看看它们指着哪个数字。",
+        "note": "钟是 clock。照片里的钟带两个铃，是一只 alarm clock，也就是闹钟。",
+        "sentence": "The clock has two bells.",
+        "translation": "这只钟有两个铃。",
+        "photo": "buy/clock",
+        "quiz": {
+          "answer": "clock",
+          "others": [
+            "sandwich",
+            "door"
+          ]
+        },
+        "partner": {
+          "id": "circle",
+          "prompt": "先不看钟顶的铃，沿着白色钟面的外圈画一圈，是什么形状？"
+        }
+      },
+      {
+        "id": "sandwich",
+        "en": "sandwich",
+        "zh": "三明治",
+        "ipa": "ˈsænwɪtʃ",
+        "group": "面包夹馅",
+        "hint": "两片面包中间夹着馅，对角切开后能看见里面的蔬菜。",
+        "note": "一份三明治是 a sandwich。结尾是 ch，说两份时加 es，变成 two sandwiches。",
+        "sentence": "There is a sandwich on the board.",
+        "translation": "砧板上有一块三明治。",
+        "photo": "mindmaps/sandwich",
+        "quiz": {
+          "answer": "sandwich",
+          "others": [
+            "clock",
+            "chessboard"
+          ]
+        },
+        "partner": {
+          "id": "triangle",
+          "prompt": "只看三明治最上面的整片面包。顺着它的三条边走一圈，是什么形状？"
+        }
+      },
+      {
+        "id": "chessboard",
+        "en": "chessboard",
+        "zh": "国际象棋棋盘",
+        "ipa": "ˈtʃesbɔːrd",
+        "group": "摆放棋子",
+        "hint": "深浅两色的格子交替排列，数一数，一行有八个格子。",
+        "note": "chess 是国际象棋，board 是板。合成一个词 chessboard，指摆放棋子的棋盘。",
+        "sentence": "The chessboard has sixty-four squares.",
+        "translation": "国际象棋棋盘有六十四个方格。",
+        "photo": "mindmaps/chessboard",
+        "quiz": {
+          "answer": "chessboard",
+          "others": [
+            "door",
+            "clock"
+          ]
+        },
+        "partner": {
+          "id": "square",
+          "prompt": "只看八行八列的棋格区。四边等长、四个直角，最具体的形状名称是什么？"
+        }
+      },
+      {
+        "id": "door",
+        "en": "door",
+        "zh": "门",
+        "ipa": "dɔːr",
+        "group": "进出房间",
+        "hint": "石墙上有一块蓝色的长板，拉开它就能进屋。",
+        "note": "开门用 open the door，关门用 close the door。门的颜色可以放在 door 前面，比如 a blue door。",
+        "sentence": "The door is blue.",
+        "translation": "这扇门是蓝色的。",
+        "photo": "mindmaps/door",
+        "quiz": {
+          "answer": "door",
+          "others": [
+            "chessboard",
+            "sandwich"
+          ]
+        },
+        "partner": {
+          "id": "rectangle",
+          "prompt": "正面看这扇门，四个角都是直角，竖边比横边长。门板是什么形状？"
+        }
+      }
+    ]
   }
 ]

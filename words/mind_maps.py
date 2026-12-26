@@ -15,10 +15,13 @@ MAP_SIZES = {
     'take': 6, 'school': 8, 'happy': 8, 'play': 6, 'sun': 6, 'water': 8,
     'light': 6, 'tree': 8, 'breakfast': 6,
     'hand': 6, 'move': 6, 'home': 8,
+    'baby': 8, 'food': 8, 'shape': 8,
 }
-PARTNER_MAPS = {'hand', 'move', 'home'}
+SPELLING_MAPS = {'baby', 'food', 'shape'}
+PARTNER_MAPS = {'hand', 'move', 'home'} | SPELLING_MAPS
 PHOTO_MAPS = {'light', 'tree', 'breakfast'} | PARTNER_MAPS
-QUIZ_MAPS = {'play', 'sun', 'water'} | PHOTO_MAPS
+ROW_PAIR_MAPS = {'sun', 'water'} | PHOTO_MAPS
+QUIZ_MAPS = {'play'} | ROW_PAIR_MAPS
 SCHOOL_WORDS = ('teacher', 'student', 'read', 'write', 'book', 'notebook', 'classroom', 'library')
 MAP_FIELDS = ('id', 'en', 'zh', 'ipa', 'question', 'label', 'guide')
 NODE_FIELDS = ('id', 'en', 'zh', 'ipa', 'group', 'hint', 'note', 'sentence', 'translation', 'photo')
@@ -127,6 +130,9 @@ def validate(data):
             node = {**row, 'photo': photo}
             if key in QUIZ_MAPS:
                 node['quiz'] = sentence_quiz(row, f'{key}/{node_id}')
+            if key in SPELLING_MAPS:
+                require(node['quiz']['answer'] == node['en'] and re.fullmatch('[a-z]+', node['en']),
+                        f'{key}/{node_id} 自己拼写需要挖掉一个完整的英文单词')
             ids.add(node_id)
             words.add(word)
             clues.add(row['zh'].strip())
@@ -156,5 +162,7 @@ def page(request):
     if node_id and key == current['id']:
         selected = next((row for row in current['nodes'] if row['id'] == node_id), None)
     return render(request, 'words/mind_maps.html', {
+        'can_spell': current['id'] in SPELLING_MAPS,
+        'row_pairs': current['id'] in ROW_PAIR_MAPS,
         'study_area': 'english', 'maps': maps, 'current': current, 'selected': selected,
     })

@@ -16,7 +16,8 @@ class MindMapContentTests(SimpleTestCase):
         maps = mind_maps.validate(data)
         self.assertEqual([(chart['en'], len(chart['nodes'])) for chart in maps],
                          [('take', 6), ('School', 8), ('happy', 8), ('play', 6), ('sun', 6), ('water', 8),
-                          ('light', 6), ('tree', 8), ('breakfast', 6), ('hand', 6), ('move', 6), ('home', 8)])
+                          ('light', 6), ('tree', 8), ('breakfast', 6), ('hand', 6), ('move', 6), ('home', 8),
+                          ('baby', 8), ('food', 8), ('shape', 8)])
         self.assertEqual([n['id'] for n in maps[1]['nodes']],
                          ['teacher', 'student', 'read', 'write', 'book', 'notebook', 'classroom', 'library'])
         self.assertEqual(json.loads(json.dumps(maps)), maps)
@@ -65,7 +66,7 @@ class MindMapContentTests(SimpleTestCase):
                     self.assertEqual(len({*q['others'], q['answer']}), 3)
                     if chart['id'] == 'sun':
                         self.assertTrue(q['before'].endswith('sun ' if node['id'] == 'sun-hat' else 'sun'))
-                    elif chart['id'] in {'water', 'tree'}:
+                    elif chart['id'] in {'water', 'tree', 'baby', 'food', 'shape'}:
                         self.assertEqual(q['answer'], node['en'])
                     elif chart['id'] == 'play':
                         self.assertTrue(node['en'].startswith(q['answer'] + ' '))
@@ -79,9 +80,9 @@ class MindMapContentTests(SimpleTestCase):
         data = mind_maps.read_json(mind_maps.SOURCE)
         charts = mind_maps.validate(data)
         urls = [node['photo']['url'] for chart in charts for node in chart['nodes']]
-        self.assertEqual(len(set(urls)), 82)
+        self.assertEqual(len(set(urls)), 106)
         self.assertEqual([chart['id'] for chart in charts if chart.get('photo_prompt')],
-                         ['light', 'tree', 'breakfast', 'hand', 'move', 'home'])
+                         ['light', 'tree', 'breakfast', 'hand', 'move', 'home', 'baby', 'food', 'shape'])
         breakfast = next(chart for chart in data if chart['id'] == 'breakfast')
         for prompt in ('', '先找 a glass of milk', '123', None):
             with self.subTest(prompt=prompt), self.assertRaisesRegex(ImproperlyConfigured, 'breakfast'):
@@ -94,6 +95,9 @@ class MindMapContentTests(SimpleTestCase):
             'hand': [('wash', 'dry'), ('shake', 'hold'), ('handbag', 'handprint')],
             'move': [('walk', 'run'), ('crawl', 'climb'), ('swim', 'fly')],
             'home': [('bedroom', 'bed'), ('kitchen', 'fridge'), ('bathroom', 'bathtub'), ('living-room', 'sofa')],
+            'baby': [('cat', 'kitten'), ('dog', 'puppy'), ('hen', 'chick'), ('duck', 'duckling')],
+            'food': [('grapes', 'raisins'), ('milk', 'cheese'), ('wheat', 'flour'), ('corn', 'popcorn')],
+            'shape': [('circle', 'clock'), ('triangle', 'sandwich'), ('square', 'chessboard'), ('rectangle', 'door')],
         }
         for chart in maps:
             nodes = {node['id']: node for node in chart['nodes']}
@@ -114,6 +118,16 @@ class MindMapContentTests(SimpleTestCase):
             if edit is not None:
                 first['partner'] = {**partner, **edit} if edit else {}
             with self.subTest(edit=edit), self.assertRaisesRegex(ImproperlyConfigured, 'home/bedroom 找搭档'):
+                mind_maps.validate(data)
+
+    def test_spelling_requires_a_whole_word_without_spaces(self):
+        for term, answer in [('cat', 'at'), ('tabby cat', 'tabby cat')]:
+            data = mind_maps.read_json(mind_maps.SOURCE)
+            node = next(chart for chart in data if chart['id'] == 'baby')['nodes'][0]
+            node['en'] = term
+            node['sentence'] = f'It is a {term}.'
+            node['quiz']['answer'] = answer
+            with self.subTest(term=term), self.assertRaisesRegex(ImproperlyConfigured, '自己拼写'):
                 mind_maps.validate(data)
 
     def test_quiz_rejects_missing_ambiguous_and_invalid_choices(self):
@@ -187,6 +201,7 @@ class MindMapPageTests(SimpleTestCase):
                 self.assertContains(page, 'data-mode="quiz"', count=int(key in mind_maps.QUIZ_MAPS))
                 self.assertContains(page, 'data-mode="partner"', count=int(key in mind_maps.PARTNER_MAPS))
                 self.assertContains(page, 'class="mm-photo-toggle"', count=int(key in mind_maps.PHOTO_MAPS))
+                self.assertContains(page, 'class="mm-spell-toggle"', count=int(key in {'baby', 'food', 'shape'}))
                 for chart in page.context['maps']:
                     self.assertContains(page, f'href="?map={chart["id"]}"')
                     self.assertContains(page, f'<small>{escape(chart["label"])}</small>')

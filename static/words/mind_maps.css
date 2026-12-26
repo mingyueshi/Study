@@ -36,9 +36,9 @@
 .mm-map-link:hover, .mm-map-link[aria-current] { background: var(--soft); }
 .mm-map-link[aria-current] { border-color: var(--green); }
 .mm-number { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; font-weight: 800; color: #225446; background: #c4e6d9; font-size: .94em; }
-.mm-map-link:is(:nth-of-type(2),:nth-of-type(6),:nth-of-type(10)) .mm-number { background: #d6e8fa; color: #28547e; }
-.mm-map-link:is(:nth-of-type(3),:nth-of-type(5),:nth-of-type(7),:nth-of-type(11)) .mm-number { background: #ffe7bb; color: #874815; }
-.mm-map-link:is(:nth-of-type(4),:nth-of-type(9)) .mm-number { background: #e9ddfc; color: #70419a; }
+.mm-map-link:is(:nth-of-type(2),:nth-of-type(6),:nth-of-type(10),:nth-of-type(14)) .mm-number { background: #d6e8fa; color: #28547e; }
+.mm-map-link:is(:nth-of-type(3),:nth-of-type(5),:nth-of-type(7),:nth-of-type(11),:nth-of-type(15)) .mm-number { background: #ffe7bb; color: #874815; }
+.mm-map-link:is(:nth-of-type(4),:nth-of-type(9),:nth-of-type(13)) .mm-number { background: #e9ddfc; color: #70419a; }
 .mm-map-link span:last-child { margin-left: auto; color: var(--muted); font-size: 1.35em; }
 .mm-map-link b { display: block; font-size: 1.14em; }
 .mm-map-link small { color: var(--muted); font-size: var(--small); }
@@ -68,8 +68,8 @@
 .mm-prompt { padding: 18px clamp(16px,2cqw,32px); justify-content: space-between; }
 .mm-prompt h2 { font-size: calc(var(--base) * 1.16); }
 .mm-progress { color: var(--muted); font-weight: 650; font-size: var(--small); }
-.mm-photo-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; color: var(--ink); }
-.mm-photo-toggle input { margin: 0; width: 1.25em; height: 1.25em; accent-color: var(--leaf); }
+:is(.mm-photo-toggle,.mm-spell-toggle) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; color: var(--ink); }
+:is(.mm-photo-toggle,.mm-spell-toggle) input { margin: 0; width: 1.25em; height: 1.25em; accent-color: var(--leaf); }
 .mm-field {
   background: radial-gradient(circle, color-mix(in srgb, var(--green) 14%, transparent) 1.05px, transparent 1.2px) 0 0 / 19px 19px,
     radial-gradient(ellipse, color-mix(in srgb,var(--soft) 67%, transparent), transparent 72%), var(--paper);
@@ -104,14 +104,14 @@
 .mm-size-6 .mm-branch:nth-of-type(6) { --twig: #91ae58; --label: #546f20; }
 /* 同类搭配同色，同一行需要对照的两张照片也用相同颜色。 */
 .mm[data-map="play"] .mm-branch:nth-of-type(2),
-.mm:is([data-map="sun"],[data-map="light"],[data-map="breakfast"],[data-map="hand"],[data-map="move"]) .mm-branch:nth-of-type(4),
-.mm:is([data-map="water"],[data-map="tree"],[data-map="home"]) .mm-branch:nth-of-type(5) { --twig: #449888; --label: #206557; }
-.mm:is([data-map="sun"],[data-map="light"],[data-map="breakfast"],[data-map="hand"],[data-map="move"]) .mm-branch:nth-of-type(5),
-.mm:is([data-map="water"],[data-map="tree"],[data-map="home"]) .mm-branch:is(:nth-of-type(2),:nth-of-type(6)) { --twig: #669bd1; --label: #265e93; }
-.mm:is([data-map="sun"],[data-map="light"],[data-map="breakfast"],[data-map="hand"],[data-map="move"]) .mm-branch:nth-of-type(6),
-.mm:is([data-map="water"],[data-map="tree"],[data-map="home"]) .mm-branch:is(:nth-of-type(3),:nth-of-type(7)) { --twig: #d99642; --label: #92500d; }
+.mm-row-pairs.mm-size-6 .mm-branch:nth-of-type(4),
+.mm-row-pairs.mm-size-8 .mm-branch:nth-of-type(5) { --twig: #449888; --label: #206557; }
+.mm-row-pairs.mm-size-6 .mm-branch:nth-of-type(5),
+.mm-row-pairs.mm-size-8 .mm-branch:is(:nth-of-type(2),:nth-of-type(6)) { --twig: #669bd1; --label: #265e93; }
+.mm-row-pairs.mm-size-6 .mm-branch:nth-of-type(6),
+.mm-row-pairs.mm-size-8 .mm-branch:is(:nth-of-type(3),:nth-of-type(7)) { --twig: #d99642; --label: #92500d; }
 .mm[data-map="play"] .mm-branch:nth-of-type(5),
-.mm:is([data-map="water"],[data-map="tree"],[data-map="home"]) .mm-branch:nth-of-type(4) { --twig: #ad87c9; --label: #78429a; }
+.mm-row-pairs.mm-size-8 .mm-branch:nth-of-type(4) { --twig: #ad87c9; --label: #78429a; }
 .mm .mm-card {
   display: flex; align-items: stretch; text-align: left; min-width: 0; width: 100%; gap: clamp(10px,1.25cqw,22px);
   background: var(--card); border: 2px solid color-mix(in srgb, var(--twig) 54%, var(--card)); border-radius: 18px;
@@ -123,8 +123,12 @@
 .mm[data-map="play"] [data-key="blocks"] img { object-position: center 87%; }
 .mm[data-map="water"] [data-key="stream"] img { object-position: center 70%; }
 .mm[data-map="breakfast"] [data-key="jam"] img { object-position: center 70%; }
+.mm[data-map="baby"] [data-key="hen"] img { object-position: 18% 35%; }
+.mm[data-map="baby"] [data-key="puppy"] img { object-position: 20% 25%; }
+.mm[data-map="baby"] [data-key="dog"] img { object-position: center 29%; }
 .mm[data-map="hand"] [data-key="handprint"] img { object-position: 18% center; }
 .mm[data-map="move"] [data-key="walk"] img { object-position: center bottom; }
+.mm[data-map="shape"] [data-key] img,
 .mm[data-map="move"] [data-key="climb"] img,
 .mm[data-map="hand"] [data-key="handbag"] img,
 .mm[data-map="light"] [data-key="feather"] img { object-fit: contain; background: var(--paper); }
@@ -190,6 +194,11 @@
 .mm-gap span { display: inline-block; min-width: 3em; text-align: center; color: var(--green-dark); border-bottom: 2px solid var(--green); }
 .mm-gap span:not(.is-filled) { color: transparent; }
 .mm-gap .is-filled { display: inline; }
+.mm-spell { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.mm-spell input { min-width: 0; flex: 1 1 12em; min-height: 48px; padding: 8px 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--card); font-size: 1.15em; letter-spacing: .04em; }
+.mm-spell input:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+.mm-spell button:not(.mm-primary) { padding: 8px; min-height: 44px; color: var(--green-dark); text-decoration: underline; text-underline-offset: 4px; }
+.mm-spell .mm-feedback { flex-basis: 100%; color: var(--green-dark); margin: 0; font-size: var(--small); }
 .mm-options { display: flex; flex-wrap: wrap; gap: 10px; }
 .mm-options button { border: 2px solid var(--line); border-radius: 12px; padding: 9px 16px; min-height: 46px; font-weight: 700; }
 .mm-options button:enabled:hover { background: var(--soft); border-color: var(--green); }
