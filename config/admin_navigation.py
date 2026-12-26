@@ -11,7 +11,7 @@ def badges(request, available_apps):
         counts['catalog.contentitem'] = ContentItem.objects.filter(status='draft').count()
     if user.has_perm('lexicon.view_entrymatch'):
         from lexicon.models import EntryMatch
-        counts['lexicon.entrymatch'] = EntryMatch.objects.filter(status='pending').count()
+        counts['lexicon.entrymatch'] = EntryMatch.objects.pending().count()
     if user.has_perm('lexicon.view_sourcerelease'):
         from lexicon.models import SourceRelease
         counts['lexicon.sourcerelease'] = SourceRelease.objects.filter(status='importing').count()

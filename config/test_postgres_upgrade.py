@@ -15,15 +15,18 @@ from django.test import TestCase
 from catalog.models import ContentItem, Module, Placement, Subject
 from config import base_data as base
 from config import baseline_upgrades as upgrades
+from config import wiktionary_upgrade as wiki
 from config.base_data import BaselineError, package_rows, read_manifest
 from config.baseline_diff import record_upgrade
 from config.postgres_upgrade import upgrade_postgres_package
-from lexicon.models import LexiconAudit, LexicalEntry, Sense
+from lexicon.models import (EntryForm, LexiconAudit, LexicalEntry, LexiconSource, Sense,
+                            SourceBinding, SourceRecord, SourceRelease)
 
 # Senses are copied before their entries on purpose: the merge relies on deferred foreign keys.
 # Registration always reads the two textbook tables, so the package carries them empty.
 TABLES = ('catalog_subject', 'catalog_module', 'lexicon_sense', 'lexicon_lexicalentry', 'lexicon_lexiconaudit',
           'catalog_contentitem', 'catalog_placement')
+SOURCE_MODELS = (LexiconSource, SourceRelease, SourceBinding, SourceRecord, EntryForm)
 
 
 def fixture_row(model, pk, **values):
@@ -105,7 +108,7 @@ class PostgresUpgradeTests(TestCase):
         connections['fixture'] = wrapper
         try:
             with wrapper.schema_editor() as editor:
-                for model in (Subject, Module, LexicalEntry, Sense, LexiconAudit, ContentItem, Placement):
+                for model in (Subject, Module, LexicalEntry, Sense, LexiconAudit, ContentItem, Placement, *SOURCE_MODELS):
                     editor.create_model(model)
         finally:
             wrapper.close()
@@ -198,6 +201,45 @@ class PostgresUpgradeTests(TestCase):
         with self.assertRaisesRegex(CommandError, '外键或唯一约束上冲突'):
             self.command('--apply')
         self.assertEqual(self.counts(), before)
+
+    def test_wiktionary_checks_local_content_before_switch_and_on_retry(self):
+        self.enterContext(patch.object(base, 'TABLES', tuple(m._meta.db_table for m in SOURCE_MODELS)))
+        original, corrected = self.root / 'v1', self.root / 'v2'
+        self.insert(LexiconSource, wiki.SOURCE_ID, enabled=1, code='english-wiktionary',
+                    active_release_id=wiki.PREVIOUS)
+        self.insert(SourceBinding, '1' * 32, source_id=wiki.SOURCE_ID, sense_id='b' * 32)
+        for release, record, form, path in ((wiki.PREVIOUS, '2' * 32, '3' * 32, original),
+                                             (wiki.CORRECTED, '4' * 32, '5' * 32, corrected)):
+            self.insert(SourceRelease, release, source_id=wiki.SOURCE_ID, status='ready')
+            self.insert(SourceRecord, record, binding_id='1' * 32, release_id=release)
+            self.insert(EntryForm, form, record_id=record)
+            self.sqlite.execute('UPDATE lexicon_lexiconsource SET active_release_id=?', (release,))
+            self.export(path)
+        previous = {name: set(keys) for name, keys in self.keys(original).items()}
+        expected = {name: set(keys) - previous[name] for name, keys in self.keys(corrected).items()}
+        upgrade_postgres_package(original, previous, apply=True, output=lambda _: None)
+
+        def upgrade(apply):
+            return upgrade_postgres_package(corrected, expected, previous=previous, apply=apply, output=lambda _: None)
+
+        def active():
+            return LexiconSource.objects.get(pk=wiki.SOURCE_ID).active_release_id.hex
+
+        self.assertEqual(upgrade(False)['inserted'], 3)
+        self.assertEqual(active(), wiki.PREVIOUS)
+        extra = EntryForm.objects.create(record_id='2' * 32, text='local', role='alias')
+        for apply in (False, True):
+            with self.assertRaisesRegex(BaselineError, '额外来源记录或词形'):
+                upgrade(apply)
+        self.assertEqual(active(), wiki.PREVIOUS)
+        self.assertFalse(SourceRelease.objects.filter(pk=wiki.CORRECTED).exists())
+        extra.delete()
+        self.assertEqual(upgrade(True)['inserted'], 3)
+        self.assertEqual(active(), wiki.CORRECTED)
+        self.assertEqual(upgrade(True)['inserted'], 0)
+        self.site("UPDATE lexicon_sourcerecord SET definition='local' WHERE id=%s", '2' * 32)
+        with self.assertRaisesRegex(BaselineError, 'Wiktionary'):
+            upgrade(True)
 
 
 def applied_migrations():

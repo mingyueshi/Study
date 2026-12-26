@@ -1,9 +1,9 @@
 import gzip
 import hashlib
-import importlib.util
 import io
 import json
 import tempfile
+from copy import deepcopy
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -17,6 +17,7 @@ from lexicon.models import EntryForm, LexicalEntry, LexiconAudit, Pronunciation,
 from lexicon.open_sources import (parse_oewn, parse_unihan, parse_wiktionary, registry, release_notices, verified_file,
                                   wiktionary_manifest, wiktionary_records)
 from lexicon.services import activate_release, review_objects, revise
+from scripts import build_wiktionary_snapshot as builder
 from .helpers import allow_public, manifest, row
 
 
@@ -117,7 +118,7 @@ class OpenAdapterTests(TestCase):
     def test_wiktionary_groups_same_pos_entries_and_keeps_every_evidence_pointer_exact(self):
         rows, _ = wiktionary_rows(wiktionary_entries())
         # Two noun entries of different etymology share one entry_key; entry and sense ordinals keep keys distinct.
-        self.assertEqual([row['key'] for row in rows], ['bank|noun|e0|0', 'bank|noun|e1|0', 'bank|verb|e0|0'])
+        self.assertEqual([row['key'] for row in rows], ['bank|noun|e0|0', 'bank|noun|e1|0|ipa:none', 'bank|verb|e0|0'])
         self.assertEqual([row['entry_key'] for row in rows], ['bank|noun', 'bank|noun', 'bank|verb'])
         for current in rows:
             for field, pointer in current['field_paths'].items():
@@ -127,9 +128,9 @@ class OpenAdapterTests(TestCase):
             for form in current['forms']:
                 self.assertEqual(raw_value(current['raw'], form['source_path']), form['text'])
         release, report = stage_manifest(manifest(rows))
-        self.assertEqual((report['records'], report['missing_definition'], report['missing_pronunciation']), (3, 0, 0))
+        self.assertEqual((report['records'], report['missing_definition'], report['missing_pronunciation']), (3, 0, 1))
         self.assertEqual((LexicalEntry.objects.count(), Sense.objects.count(), release.records.count()), (2, 3, 3))
-        self.assertEqual(set(Pronunciation.objects.values_list('region', flat=True)), {'en-GB', 'en-US'})
+        self.assertEqual(set(Pronunciation.objects.values_list('region', flat=True)), {'en-GB', 'en-US', ''})
         self.assertEqual(EntryForm.objects.filter(text='banks').count(), 1)
 
     def test_wiktionary_drops_tagged_senses_and_excluded_pos(self):
@@ -145,18 +146,84 @@ class OpenAdapterTests(TestCase):
 
     def test_wiktionary_uses_british_ipa_keeps_american_and_never_guesses_untagged(self):
         rows, _ = wiktionary_rows(wiktionary_entries())
-        noun, _, verb = rows
+        noun, other_noun, verb = rows
         # British IPA fills the pronunciation slot while American stays in raw; American is used only when British is absent.
         self.assertEqual((noun['pronunciation']['value'], noun['pronunciation']['region']), ('/bæŋk/', 'en-GB'))
         self.assertEqual(noun['raw']['ipa'], {'en-GB': '/bæŋk/', 'en-US': '/bæŋk/'})
         self.assertEqual((verb['pronunciation']['value'], verb['pronunciation']['region']), ('/bæŋk/', 'en-US'))
-        # Untagged IPA never gets a region: both noun entries' values sit in the first record's ipa_untagged.
-        self.assertEqual(noun['raw']['ipa_untagged'], ['/bæŋŋk/', '/bɑːŋk/'])
+        self.assertEqual(noun['raw']['ipa_untagged'], ['/bæŋŋk/'])
+        self.assertEqual(other_noun['raw']['ipa_untagged'], ['/bɑːŋk/'])
+        self.assertNotIn('ipa', other_noun['raw'])
+        self.assertEqual(other_noun['pronunciation']['value'], '')
         rows, _ = wiktionary_rows([(1, {'word': 'bank', 'pos': 'adj', 'sounds': [{'ipa': '/bæŋŋk/'}, {'ipa': '/x/', 'tags': ['Australia']}],
                                           'senses': [{'glosses': ['Rich.']}]})])
         self.assertEqual((rows[0]['pronunciation'], rows[0]['raw']['ipa_untagged'], 'ipa' in rows[0]['raw']),
                          ({'value': '', 'system': 'ipa', 'region': ''}, ['/bæŋŋk/', '/x/'], False))
         self.assertNotIn('pronunciation', rows[0]['field_paths'])
+
+    def test_wiktionary_v2_uses_the_same_sense_for_a_corrected_ipa_region(self):
+        rows, _ = wiktionary_rows(wiktionary_entries())
+        v2 = manifest(rows, source='english-wiktionary', version='test-v2')
+        v2.update(adapter='english-wiktionary-v2', source_files={'test': {'sha256': 'a' * 64}})
+        original = deepcopy(v2)
+        original.update(adapter='english-wiktionary-v1', version='test')
+        # v1 assigned the first noun's British reading to the unrelated second noun.
+        first, other, _ = original['records']
+        other['key'] = 'bank|noun|e1|0'
+        other['pronunciation'] = first['pronunciation']
+        other['raw']['ipa'] = first['raw']['ipa']
+        other['field_paths']['pronunciation'] = first['field_paths']['pronunciation']
+        before, _ = stage_manifest(original)
+        old = before.records.get(binding__external_key=other['key']).binding
+        self.assertEqual(stage_manifest(v2, dry_run=True)[1]['new_source_keys'], 1)
+        for bad in ('file', 'line', 'gloss'):
+            changed = deepcopy(v2)
+            raw = changed['records'][1]['raw']
+            if bad == 'file':
+                changed['source_files'] = {}
+            elif bad == 'line':
+                raw['source']['line'] = 1
+            else:
+                raw['sense']['glosses'].append('A different meaning.')
+            with self.assertRaisesRegex(ImportProblem, '无法沿用旧义项'):
+                stage_manifest(changed)
+        after, report = stage_manifest(v2, batch_size=1)
+        new = after.records.get(binding__external_key=rows[1]['key']).binding
+        self.assertEqual((report['bindings_created'], report['explicitly_aligned']), (1, 1))
+        self.assertEqual(old.sense_id, new.sense_id)
+        self.assertNotEqual(old.pronunciation_id, new.pronunciation_id)
+        self.assertEqual((old.pronunciation.region, new.pronunciation.region), ('en-GB', ''))
+        self.assertEqual((after.checksum, Sense.objects.count()), (digest(v2), 3))
+        self.assertTrue(stage_manifest(v2)[1]['already_staged'])
+
+    def test_wiktionary_v2_stages_and_repeats_without_v1(self):
+        rows, _ = wiktionary_rows(wiktionary_entries())
+        current = manifest(rows, source='english-wiktionary', version='test-v2')
+        current.update(adapter='english-wiktionary-v2')
+        staged, _ = stage_manifest(current, batch_size=1)
+        again, report = stage_manifest(current)
+        self.assertEqual((staged.pk, staged.checksum), (again.pk, digest(current)))
+        self.assertTrue(report['already_staged'])
+        self.assertEqual((Sense.objects.count(), Pronunciation.objects.count()), (3, 3))
+
+    def test_wiktionary_pinned_snapshot_preserves_subsenses_and_per_entry_ipa_and_skips_template_fields(self):
+        root = Path(__file__).resolve().parents[2]
+        spec = registry()['wiktionary']
+        result = wiktionary_manifest(root / 'data/lexicon' / spec['file'], root / 'lexicon/sources/wiktionary-scope-v1.json')
+        records = {item['key']: item for item in result['records']}
+        self.assertEqual(records['read|verb|e1|0']['pronunciation']['value'], '/ɹɛd/')
+        self.assertEqual(records['wind|verb|e1|1']['pronunciation']['value'], '/wɑjnd/')
+        for prefix, parent, count in [('absorb|verb|', 'To take in energy and convert it.', 3),
+                                      ('cut|noun|', 'The result of cutting.', 31)]:
+            children = [item for key, item in records.items() if key.startswith(prefix)
+                        and item['definition'].startswith(parent + '\n\n')]
+            self.assertEqual(len({item['definition'] for item in children}), count)
+            for item in children:
+                self.assertEqual(item['definition'].split('\n\n'), item['raw']['sense']['glosses'])
+                self.assertEqual(raw_value(item['raw'], item['field_paths']['definition']), item['definition'])
+        for word in ('ask', 'cook'):
+            self.assertIn(word + 'ed', {f['text'] for f in records[f'{word}|verb|e0|0']['forms']})
+        self.assertFalse({'glossary', '-'} & {f['text'] for item in records.values() for f in item['forms']})
 
     def test_wiktionary_attaches_forms_and_translations_to_first_record_and_never_examples(self):
         rows, _ = wiktionary_rows(wiktionary_entries())
@@ -178,6 +245,8 @@ class OpenAdapterTests(TestCase):
         with self.assertRaises(ImportProblem): wiktionary_rows(wiktionary_entries(), recorded='0' * 64)
         with self.assertRaises(ImportProblem):
             wiktionary_rows([(1, {'word': 'may', 'pos': 'verb', 'senses': [{'glosses': ['To be allowed.']}]})], file='m/ma/may.jsonl')
+        with self.assertRaisesRegex(ImportProblem, '词头与原文路径不一致'):
+            wiktionary_rows([(1, {'word': 'may', 'pos': 'verb', 'senses': [{'glosses': ['To be allowed.']}]})])
         with tempfile.TemporaryDirectory() as folder:
             snapshot, selection = wiktionary_fixture(folder, wiktionary_entries())
             with self.assertRaises(ImportProblem): parse_wiktionary(snapshot, selection={**selection, 'files': {}})
@@ -213,7 +282,8 @@ class OpenAdapterTests(TestCase):
                     call_command('import_lexicon', '--adapter', 'wiktionary', '--input', str(snapshot), '--dry-run', stdout=io.StringIO())
         report = {'requested': 2, 'matched': 1, 'missing': ['go to school']}
         self.assertEqual((result['selection_report'], result['source_files']['selection']['headwords']), (report, ['bank', 'go to school']))
-        self.assertEqual(result['version'], spec['version'] + '-scope-' + digest(selection)[:16])
+        self.assertEqual(result['version'], spec['version'] + '-scope-' + digest(selection)[:16] + '-v2')
+        self.assertEqual(result['adapter'], 'english-wiktionary-v2')
         self.assertEqual(result['source_files'][snapshot.name]['sha256'], selection['snapshot']['sha256'])
         imported = json.loads(output.getvalue())['imports'][0]
         self.assertEqual((imported['records'], imported['new_source_keys'], imported['selection']), (3, 3, report))
@@ -237,11 +307,23 @@ class OpenAdapterTests(TestCase):
         with patch.object(Path, 'read_bytes', return_value=b'changed license'):
             with self.assertRaises(ImportProblem): release_notices(release)
 
+    def test_wiktionary_builder_rejects_misfiled_words_and_network_in_read_only_modes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            cache = Path(folder)
+            selection = cache / 'selection.json'
+            selection.write_text(json.dumps({'headwords': ['May']}), encoding='utf-8')
+            (cache / builder.file_name('May')).write_text(json.dumps({'word': 'may', 'lang_code': 'en'}), encoding='utf-8')
+            with self.assertRaisesRegex(builder.BuildProblem, '英语词头与清单'):
+                builder.build(selection, cache, 'snapshot.jsonl.gz', offline=True, workers=1)
+            for mode in ('--check', '--offline'):
+                args = ['builder', '--selection', str(selection), '--cache-dir', str(cache), mode, '--verify-paths']
+                with patch('sys.argv', args), patch('sys.stderr', io.StringIO()), patch.object(builder, 'verify_paths') as check:
+                    with self.assertRaises(SystemExit) as raised:
+                        builder.main()
+                    self.assertEqual(raised.exception.code, 2)
+                    check.assert_not_called()
+
     def test_wiktionary_build_reduces_raw_entries_and_quotations_never_reach_records(self):
-        script = Path(__file__).resolve().parents[2] / 'scripts' / 'build_wiktionary_snapshot.py'
-        loader = importlib.util.spec_from_file_location('build_wiktionary_snapshot', script)
-        builder = importlib.util.module_from_spec(loader)
-        loader.loader.exec_module(builder)
         raw = [
             {'lang_code': 'fr', 'word': 'bank', 'pos': 'noun', 'senses': [{'glosses': ['banque']}]},
             {'lang_code': 'en', 'word': 'bank', 'pos': 'noun',

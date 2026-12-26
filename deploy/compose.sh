@@ -76,7 +76,7 @@ compose config --quiet
 
 # 宿主机锁覆盖停服、备份、迁移、启动整个流程。容器内另有数据操作锁。
 lock="${PRIMARY_ENV_FILE}.deploy-lock"
-case "$action" in deploy|update|upgrade|restore|start|stop|restart|down|build|backup|backup-import|db-update|update-app|apply|reload-config|db-migrate|rewards-preview|rewards-import|questions-import|permissions-sync|index-rebuild)
+case "$action" in deploy|update|upgrade|upgrade-preview|restore|start|stop|restart|down|build|backup|backup-import|db-update|update-app|apply|reload-config|db-migrate|rewards-preview|rewards-import|questions-import|permissions-sync|index-rebuild)
     if ! mkdir "$lock" 2>/dev/null; then echo "另一个运维命令正在执行；若上次异常退出，请核实后移除 ${lock}。" >&2; exit 1; fi
     trap 'rmdir "$lock"' EXIT
     trap 'exit 130' INT
@@ -91,6 +91,7 @@ case "$action" in deploy|update|upgrade|restore|start|stop|restart|down|build|ba
 esac
 
 case "$action" in
+    upgrade-preview) runtime upgrade-preview;;
     deploy|update|upgrade)
         # 构建和配置校验均在停服前完成；update 使用当前检出的代码，upgrade 先确认有待升级的基础包。
         build_app

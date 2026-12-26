@@ -16,8 +16,10 @@ class Command(BaseCommand):
         parser.add_argument(
             "--input", type=Path, default=settings.BASE_DIR / "data/baseline"
         )
-        parser.add_argument("--refresh-data", action="store_true")
-        parser.add_argument("--verify-only", action="store_true")
+        mode = parser.add_mutually_exclusive_group()
+        mode.add_argument("--refresh-data", action="store_true")
+        mode.add_argument("--verify-only", action="store_true")
+        mode.add_argument("--add-only", action="store_true", help="已有库补行及已登记的词典切换，不刷新资产")
         parser.add_argument(
             "--backup-dir", type=Path, default=settings.BASE_DIR / ".backups/base-data"
         )
@@ -34,6 +36,17 @@ class Command(BaseCommand):
                 "本机基础包恢复只支持SQLite，请用bootstrap --database指定SQLite路径。"
             )
         try:
+            if options["add_only"]:
+                if options["backup_already"]:
+                    raise CommandError("只补缺行必须在写入前创建本次恢复点。")
+                result = restore_package(
+                    settings.DATABASES["default"]["NAME"],
+                    options["input"],
+                    add_only=True,
+                    backup_dir=options["backup_dir"],
+                )
+                self.stdout.write(json.dumps(result, ensure_ascii=False, indent=2))
+                return
             verify_package(options["input"])
             # Verified project-local assets first; never ORM-import a domain or generate UUIDs.
             from reference_library.importing import prepare, check_registry
@@ -69,6 +82,8 @@ class Command(BaseCommand):
             BadZipFile,
             sqlite3.DatabaseError,
         ) as exc:
+            if options["add_only"]:
+                raise CommandError("只补缺行失败：" + str(exc)) from exc
             raise CommandError(
                 str(exc)
                 + "\n未完整准备时不会启动服务。修复入口：python3.12 bootstrap.py --refresh-data；独立运行：python3.12 bootstrap.py --database "

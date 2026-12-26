@@ -321,7 +321,20 @@ class ContentEntryLink(models.Model):
         raise ValidationError('教学选择保留历史，不可删除。')
 
 
+class EntryMatchQuerySet(models.QuerySet):
+    def visible(self):
+        # A package can add a pending pair after the site has already merged one side.
+        # Keep the original row and every past decision, but retire obsolete work.
+        merged = (Q(left__merged_into__isnull=False) | Q(right__merged_into__isnull=False)
+                  | Q(left__status='merged') | Q(right__status='merged'))
+        return self.exclude(merged, status='pending')
+
+    def pending(self):
+        return self.visible().filter(status='pending')
+
+
 class EntryMatch(models.Model):
+    objects = EntryMatchQuerySet.as_manager()
     left = models.ForeignKey(LexicalEntry, verbose_name='保留词条', on_delete=models.PROTECT, related_name='+')
     right = models.ForeignKey(LexicalEntry, verbose_name='候选词条', on_delete=models.PROTECT, related_name='+')
     status = models.CharField('判定', max_length=12, choices=[('pending', '待核对'), ('distinct', '保留为不同词条'), ('merged', '已归并（保留各义项）')], default='pending')

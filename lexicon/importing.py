@@ -133,6 +133,43 @@ def validate_manifest(manifest):
     return prepared
 
 
+def align_wiktionary_readings(manifest, rows):
+    """Carry a v1 sense across a corrected IPA region for the identical snapshot only."""
+    if manifest.get('adapter') != 'english-wiktionary-v2' or manifest['source']['code'] != 'english-wiktionary':
+        return
+    changes = [(row['key'].rsplit('|ipa:', 1)[0], row) for row in rows if '|ipa:' in row['key']]
+    if not changes:
+        return
+    previous = SourceRelease.objects.filter(
+        source__code='english-wiktionary', version=manifest['version'].removesuffix('-v2'),
+        adapter='english-wiktionary-v1',
+    ).first()
+    if previous is None:  # A fresh v2 import has no historical IDs to preserve.
+        return
+    if previous.status != 'ready' or previous.source_files != manifest.get('source_files'):
+        raise ImportProblem('Wiktionary 原版本未就绪或来源文件不同，无法沿用旧义项。')
+    keys = {key for key, _ in changes}
+    if len(keys) != len(changes) or any(row['key'] in keys for row in rows):
+        raise ImportProblem('同一个 Wiktionary 义项不能同时绑定多个新旧读音键。')
+    old = {record.binding.external_key: record for record in previous.records.filter(
+        binding__external_key__in=keys).select_related('binding__sense__entry', 'binding__pronunciation')}
+    for key, row in changes:
+        record = old.get(key)
+        if not record or record.raw.get('source') != row['raw'].get('source') or record.raw.get('sense') != row['raw'].get('sense'):
+            raise ImportProblem(f'{key} 的原文行或义项已变，无法沿用旧义项。')
+        binding = record.binding
+        pron = row['pronunciation']
+        sense = binding.sense
+        identity = (sense.entry.language, sense.entry.kind, sense.entry.headword, sense.gloss_language)
+        if (row['key'] != key + '|ipa:' + (pron['region'] or 'none') or row.get('target_sense')
+                or not binding.pronunciation or binding.pronunciation.system != pron['system']
+                or binding.pronunciation.region == pron['region'] or binding.entry_key != row['entry_key']
+                or identity != (row['language'], row['kind'], row['headword'], row['gloss_language'])
+                or binding.identity != {k: row[k] for k in ('language', 'headword', 'kind', 'gloss_language')}):
+            raise ImportProblem(f'{key} 的读音变更与原义项身份不一致。')
+        row['target_sense'] = str(binding.sense_id)
+
+
 def stage_manifest(manifest, *, dry_run=False, batch_size=500, exact_reuse=False, on_batch=None):
     if not 1 <= batch_size <= 2000:
         raise ImportProblem('批量大小应在 1–2000 之间。')
@@ -149,6 +186,8 @@ def stage_manifest(manifest, *, dry_run=False, batch_size=500, exact_reuse=False
         raise ImportProblem('同一来源版本已有不同内容；请使用新版本号。')
     if existing_release and existing_release.report.get('exact_reuse', False) != exact_reuse:
         raise ImportProblem('同一版本不能更改词条复用策略。')
+    # Resolve local UUIDs on the validated copies, keeping the manifest checksum portable.
+    align_wiktionary_readings(manifest, rows)
     # Validate every existing mapping before any chunk writes, including resumed imports.
     bindings = SourceBinding.objects.filter(source__code=source_info['code']).select_related('sense__entry', 'pronunciation')
     by_key = {b.external_key: b for b in bindings}

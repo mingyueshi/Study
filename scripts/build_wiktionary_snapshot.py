@@ -125,7 +125,7 @@ def load_selection(path):
     return description, sorted(set(words), key=lambda word: (word.lower(), word))
 
 
-def parse_entries(data, label):
+def parse_entries(data, label, *, word, lowercase_path=False):
     """逐行解析单词文件，返回 (行号, 对象)，只留英语词条；行号按文件里的物理行计。"""
     try:
         text = data.decode('utf-8')
@@ -142,6 +142,9 @@ def parse_entries(data, label):
         if not isinstance(obj, dict):
             raise BuildProblem(f'{label} 第 {number} 行不是 JSON 对象。')
         if obj.get('lang_code') == 'en':
+            # 仅在实际访问了小写路径时接受小写变体，避免 May 与 may 的缓存串档。
+            if obj.get('word') != word and not (lowercase_path and obj.get('word') == word.lower()):
+                raise BuildProblem(f'{label} 第 {number} 行的英语词头与清单中的 {word} 不一致。')
             entries.append((number, obj))
     return entries
 
@@ -185,7 +188,7 @@ def reduce_entry(obj, where):
         entry['sounds'] = sounds
     forms = []
     for form in item_list(obj, 'forms', where):
-        # 屈折表的技术标记不是词形。
+        # 保留首版快照格式与原始标签以复现固定摘要。模板名称、空位等由适配器在导入时过滤。
         if text_of(form.get('form')) and 'table-tags' not in tag_list(form) and form['form'] != 'no-table-tags':
             forms.append({'form': form['form'], **with_tags(form)})
     if forms:
@@ -258,7 +261,7 @@ def fetch(url, label):
             if len(data) > MAX_FILE_BYTES:
                 raise BuildProblem(f'{label} 的文件超过 {MAX_FILE_BYTES} 字节。')
             # 截断或不是 JSONL 的内容不入缓存。
-            parse_entries(data, f'{label} 的下载内容')
+            parse_entries(data, f'{label} 的下载内容', word=label, lowercase_path=url != url_for(label))
             time.sleep(PAUSE)
             return data
         except urllib.error.HTTPError as error:
@@ -310,7 +313,7 @@ def verify_paths(cache_dir, words, workers):
         for word, written, lower in pool.map(check, pending):
             if written:
                 continue
-            if lower:
+            if written is False and lower:
                 paths[word] = source_path(word.lower())
             elif written is None or lower is None:
                 unknown += 1
@@ -352,6 +355,7 @@ def build(selection_path, cache_dir, snapshot_name, *, offline, workers):
     downloads = Counter() if offline or not absent else fill_cache(cache_dir, absent, workers)
     paths = load_paths(cache_dir)
     lines, files, missing, stats = [], {}, [], Counter()
+    origins = set()
     for word in headwords:
         path = cache_dir / file_name(word)
         if not path.is_file():
@@ -363,8 +367,14 @@ def build(selection_path, cache_dir, snapshot_name, *, offline, workers):
             raise BuildProblem(f'{path} 超过 {MAX_FILE_BYTES} 字节。')
         checksum = hashlib.sha256(data).hexdigest()
         stats['cached_bytes'] += len(data)
-        for number, obj in parse_entries(data, file_name(word)):
-            line = {'source': {'file': source_file(word, paths), 'sha256': checksum}, 'line': number,
+        origin = source_file(word, paths)
+        if origin not in (source_path(word), source_path(word.lower())):
+            raise BuildProblem(f'{word} 的缓存路径与词头不一致。')
+        if origin in origins:
+            raise BuildProblem(f'{origin} 对应多个词头，请核对缓存和路径。')
+        origins.add(origin)
+        for number, obj in parse_entries(data, file_name(word), word=word, lowercase_path=origin != source_path(word)):
+            line = {'source': {'file': origin, 'sha256': checksum}, 'line': number,
                     'entry': reduce_entry(obj, f'{file_name(word)} 第 {number} 行')}
             lines.append((word.lower(), word, number, line))
             stats['entries'] += 1
@@ -419,6 +429,8 @@ def main():
     args = parser.parse_args()
     if not 1 <= args.workers <= 6:
         parser.error('--workers 应在 1–6 之间。')
+    if args.verify_paths and (args.check or args.offline):
+        parser.error('--verify-paths 需要联网并可能写入缓存，不能与 --check 或 --offline 同用。')
     checking = args.check
     try:
         verified = 0

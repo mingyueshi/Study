@@ -104,7 +104,8 @@ def review_objects(queryset, *, publish, actor=None, reason='后台审查操作'
 
 def build_matches():
     groups = defaultdict(list)
-    for entry in LexicalEntry.objects.exclude(status='merged').order_by('id').values('id', 'language', 'lookup_key', 'kind'):
+    entries = LexicalEntry.objects.filter(merged_into__isnull=True).exclude(status='merged')
+    for entry in entries.order_by('id').values('id', 'language', 'lookup_key', 'kind'):
         groups[(entry['language'], entry['lookup_key'], entry['kind'])].append(entry['id'])
     rows = []
     existing = set(EntryMatch.objects.values_list('left_id', 'right_id'))
@@ -128,7 +129,7 @@ def merge_match(match_id, *, reason, actor=None):
     match = EntryMatch.objects.select_for_update().get(pk=match_id)
     entries = {e.pk: e for e in LexicalEntry.objects.select_for_update().filter(pk__in=[match.left_id, match.right_id]).order_by('pk')}
     left, right = entries[match.left_id], entries[match.right_id]
-    if match.status != 'pending' or left.merged_into_id or right.merged_into_id:
+    if not EntryMatch.objects.pending().filter(pk=match.pk).exists():
         raise ValidationError('此候选已处理，或其中词条已归并。')
     if (left.language, left.kind) != (right.language, right.kind):
         raise ValidationError('不能跨语言或类型归并。')
@@ -143,6 +144,19 @@ def merge_match(match_id, *, reason, actor=None):
     LexiconAudit.objects.create(action='merge_entries', actor=actor, reason=reason,
                                before={'left': str(left.pk), 'right': str(right.pk)},
                                after={'entry': str(left.pk), 'preserved_senses': list(map(str, left.senses.values_list('pk', flat=True)))})
+
+
+@transaction.atomic
+def keep_distinct(queryset, *, actor):
+    authorize(actor, 'lexicon.change_entrymatch')
+    # Serialize with merge_match before rechecking the choices from a possibly stale page.
+    list(LexiconSource.objects.select_for_update().order_by('pk').values_list('pk', flat=True))
+    for obj in queryset.pending().select_for_update(of=('self',)).order_by('pk'):
+        obj.status = 'distinct'
+        obj.note = obj.note or '后台人工判定为不同词条。'
+        obj.save(update_fields=['status', 'note'])
+        LexiconAudit.objects.create(action='distinct_entries', actor=actor, reason=obj.note,
+                                   before={'candidate': obj.pk}, after={'status': 'distinct'})
 
 
 def link_primary_records(release):

@@ -3,16 +3,32 @@
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
 import sqlite3
 import subprocess
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 from uuid import uuid4
 
 import bootstrap
 from config import base_data as base
+
+
+@contextlib.contextmanager
+def isolated_bootstrap(root, database, *options):
+    python = root / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    python.parent.mkdir(parents=True, exist_ok=True)
+    python.touch()
+    with (
+        patch.object(bootstrap, "__file__", str(root / "bootstrap.py")),
+        patch.dict(os.environ, PRIMARY_SQLITE_PATH=str(database), PRIMARY_PRODUCTION="0"),
+        patch("sys.argv", ["bootstrap.py", "--skip-install", *options]),
+        contextlib.redirect_stdout(io.StringIO()),
+    ):
+        yield
 
 
 class PackageTests(unittest.TestCase):
@@ -128,6 +144,103 @@ class PackageTests(unittest.TestCase):
                 (1, 1, "administrator"),
             )
             self.assertFalse(db.execute("PRAGMA foreign_key_check").fetchall())
+
+    def test_add_only_uses_the_selected_database_and_backs_up_once(self):
+        from catalog.management.commands import restore_base_data
+
+        default = self.root / "db.sqlite3"
+        target = self.root / "independent copy.sqlite3"
+        self.make_database(default, [(1, "primary-4")])
+        self.make_database(target, [(1, "primary-4")])
+        original = base.sha_file(default)
+        with sqlite3.connect(target) as db:
+            db.execute("INSERT INTO learning_progress VALUES (1,1)")
+            db.execute("UPDATE sqlite_sequence SET seq=10 WHERE name='catalog_grade'")
+        results = []
+
+        def run(command, *, env, **kwargs):
+            args = command[1:]
+            self.assertEqual(Path(env["PRIMARY_SQLITE_PATH"]), target.resolve())
+            if args == ["manage.py", "restore_base_data", "--add-only"]:
+                # Execute the actual parser, command and SQLite transaction against the small package.
+                settings = SimpleNamespace(
+                    BASE_DIR=self.root,
+                    REFERENCE_ARCHIVE_ROOT=self.root / "unused",
+                    DATABASES={"default": {
+                        "ENGINE": "django.db.backends.sqlite3", "NAME": env["PRIMARY_SQLITE_PATH"],
+                    }},
+                )
+                output = io.StringIO()
+                with patch.object(restore_base_data, "settings", settings):
+                    cmd = restore_base_data.Command(stdout=output)
+                    parser = cmd.create_parser(*args[:2])
+                    cmd.handle(**vars(parser.parse_args([*args[2:], "--input", str(self.package)])))
+                results.append(json.loads(output.getvalue()))
+            else:
+                self.assertIn(args, [["scripts/check_nova_wheel.py"], ["manage.py", "migrate", "--check"]])
+            return subprocess.CompletedProcess(command, 0)
+
+        with isolated_bootstrap(self.root, target, "--add-only"), patch.object(
+            bootstrap.subprocess, "run", side_effect=run
+        ):
+            bootstrap.main()
+            after = base.sha_file(target)
+            bootstrap.main()
+        self.assertEqual([r["status"] for r in results], ["completed_missing", "unchanged"])
+        self.assertEqual(base.sha_file(default), original)
+        self.assertEqual(base.sha_file(target), after)
+        backups = list((self.root / ".backups/base-data").glob("*.sqlite3"))
+        self.assertEqual(backups, [Path(results[0]["backup"])])
+        with sqlite3.connect(backups[0]) as db:
+            self.assertEqual(db.execute("SELECT * FROM catalog_grade").fetchall(), [(1, "primary-4")])
+        with sqlite3.connect(target) as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM catalog_grade").fetchone(), (2,))
+            self.assertEqual(db.execute("SELECT * FROM learning_progress").fetchall(), [(1, 1)])
+            self.assertEqual(db.execute("SELECT seq FROM sqlite_sequence WHERE name='catalog_grade'").fetchone(), (10,))
+
+    def test_add_only_never_replaces_an_editorial_decision_or_audit(self):
+        target = self.root / "edited.sqlite3"
+        self.make_database(target, [(1, "primary-4")])
+        for path in (self.source, target):
+            with sqlite3.connect(path) as db:
+                db.executescript("""
+                    CREATE TABLE lexicon_entrymatch (id INTEGER PRIMARY KEY, status TEXT, note TEXT);
+                    INSERT INTO lexicon_entrymatch VALUES (1, 'pending', '');
+                    CREATE TABLE lexicon_lexiconaudit (id INTEGER PRIMARY KEY, actor_id INTEGER, action TEXT);
+                """)
+        with sqlite3.connect(target) as db:
+            db.execute("UPDATE lexicon_entrymatch SET status='distinct', note='人工判定'")
+            db.execute("INSERT INTO lexicon_lexiconaudit VALUES (1, 7, 'distinct_entries')")
+        before = base.sha_file(target)
+        with patch.object(base, "TABLES", ("catalog_grade", "lexicon_entrymatch", "lexicon_lexiconaudit")):
+            package = self.root / "matches"
+            base.export_package(self.source, package)
+            with self.assertRaisesRegex(base.BaselineError, "保留原库"):
+                base.restore_package(target, package, add_only=True)
+        self.assertEqual(before, base.sha_file(target))
+        self.assertFalse((self.root / ".backups").exists())
+
+    def test_add_only_cannot_create_or_migrate_a_database(self):
+        missing = self.root / "missing" / "db.sqlite3"
+        with isolated_bootstrap(self.root, missing, "--add-only"), contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit):
+                bootstrap.main()
+        self.assertFalse(missing.parent.exists())
+        target = self.root / "older.sqlite3"
+        self.make_database(target, [(1, "primary-4")])
+        with sqlite3.connect(target) as db:
+            db.execute("DELETE FROM django_migrations")
+        before = base.sha_file(target)
+        with isolated_bootstrap(self.root, target, "--add-only"), patch.object(
+            bootstrap.subprocess, "run", side_effect=[None, subprocess.CalledProcessError(1, "migrate --check")]
+        ) as run:
+            with self.assertRaisesRegex(SystemExit, "待应用迁移"):
+                bootstrap.main()
+            self.assertEqual(run.call_args.args[0][1:], ["manage.py", "migrate", "--check"])
+        with self.assertRaisesRegex(base.BaselineError, "迁移状态"):
+            base.restore_package(target, self.package, add_only=True)
+        self.assertEqual(before, base.sha_file(target))
+        self.assertFalse((self.root / ".backups").exists())
 
     def test_corruption_rejects_before_target_creation(self):
         part = next(self.package.glob("*.gz"))
@@ -320,42 +433,52 @@ class BootstrapProtectionTests(unittest.TestCase):
                 any("migrate" in call and "--noinput" in call for call in calls)
             )
 
-    def test_up_to_date_database_is_refreshed_without_a_restore_point(self):
+    def test_repair_backs_up_before_importing_a_missing_batch_and_skips_all_writes_on_retry(self):
         with tempfile.TemporaryDirectory() as directory:
-            database = Path(directory) / "current.sqlite3"
+            root = Path(directory)
+            database = root / "current.sqlite3"
+            batches = root / "questionbank/data/questions"
+            batches.mkdir(parents=True)
+            for batch in ("first.json", "last.json"):
+                (batches / batch).write_text("{}")
             with sqlite3.connect(database) as db:
-                db.executescript("CREATE TABLE catalog_grade (id INTEGER);")
-            before = base.sha_file(database)
+                db.executescript("""
+                    CREATE TABLE questionbank_importreceipt (batch TEXT PRIMARY KEY);
+                    INSERT INTO questionbank_importreceipt VALUES ('first.json');
+                """)
             commands = []
 
             def run(command, **kwargs):
                 commands.append(tuple(command[1:]))
+                if "import_questions" in command:
+                    batch = Path(command[command.index("--input") + 1]).name
+                    with sqlite3.connect(database) as db:
+                        exists = db.execute("SELECT 1 FROM questionbank_importreceipt WHERE batch=?", (batch,)).fetchone()
+                        if "--verify-only" in command:
+                            return subprocess.CompletedProcess(command, int(not exists))
+                        self.assertEqual(len(list((root / ".backups/base-data").glob("*.sqlite3"))), 1)
+                        if not exists:
+                            db.execute("INSERT INTO questionbank_importreceipt VALUES (?)", (batch,))
                 return subprocess.CompletedProcess(command, 0)
 
-            with patch(
-                "sys.argv",
-                [
-                    "bootstrap.py",
-                    "--skip-install",
-                    "--refresh-data",
-                    "--database",
-                    str(database),
-                ],
-            ), patch.object(bootstrap.subprocess, "run", side_effect=run), patch.object(
-                base, "backup_database"
-            ) as backup, contextlib.redirect_stdout(
-                io.StringIO()
+            with isolated_bootstrap(root, database, "--refresh-data"), patch.object(
+                bootstrap.subprocess, "run", side_effect=run
             ):
                 bootstrap.main()
-            backup.assert_not_called()
-            # The read-only checks come right before the migration step; the refresh then reports
-            # "unchanged" with nothing to protect.
-            migrate = commands.index(("manage.py", "migrate", "--noinput"))
-            self.assertEqual(commands[migrate - 2:migrate], [("manage.py", "migrate", "--check"),
-                                                            ("manage.py", "restore_base_data", "--verify-only")])
-            self.assertIn(("manage.py", "restore_base_data", "--refresh-data"), commands)
-            self.assertFalse(any("--backup-already" in command for command in commands))
+                self.assertTrue(any("--backup-already" in command for command in commands))
+                commands.clear()
+                before = base.sha_file(database)
+                bootstrap.main()
+            self.assertIn(("manage.py", "migrate", "--check"), commands)
+            self.assertIn(("manage.py", "restore_base_data", "--verify-only"), commands)
+            self.assertEqual(sum("import_questions" in c and "--verify-only" in c for c in commands), 2)
+            self.assertFalse(any("--noinput" in c or "--refresh-data" in c or
+                                 ("import_questions" in c and "--verify-only" not in c) for c in commands))
             self.assertEqual(before, base.sha_file(database))
+            backup, = (root / ".backups/base-data").glob("*.sqlite3")
+            for path, count in ((backup, 1), (database, 2)):
+                with sqlite3.connect(path) as db:
+                    self.assertEqual(db.execute("SELECT count(*) FROM questionbank_importreceipt").fetchone(), (count,))
 
 
 if __name__ == "__main__":

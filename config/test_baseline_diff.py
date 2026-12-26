@@ -50,14 +50,15 @@ class BaselineDiffTests(TestCase):
         self.card(1, 'straight', '旧提示')
         self.start = self.export(self.old)
 
-    def card(self, index, word, memo, **extra):
-        key = '4a-u6:' + word
+    def card(self, index, word, memo, *, unit_id=26, **extra):
+        unit, = self.conn.execute("SELECT code FROM catalog_unit WHERE id=?", (unit_id,)).fetchone()
+        key = unit + ':' + word
         uid = f'{index:032x}'
-        raw = dict(en=word, key=key, unitId='4a-u6', memo=memo, **extra)
+        raw = dict(en=word, key=key, unitId=unit, memo=memo, **extra)
         sections = [{'type': 'text', 'title': '记忆提示', 'text': memo}]
         self.conn.execute("INSERT OR REPLACE INTO catalog_contentitem VALUES (?,3,'word','published',0,?,?,?,?,NULL)",
-                          (uid, word, 'primary:english:4a-u6:' + key, json.dumps(raw), json.dumps(sections)))
-        self.conn.execute("INSERT OR REPLACE INTO catalog_placement VALUES (?,26,?,?)", (index, uid, index))
+                          (uid, word, f'primary:english:{unit}:{key}', json.dumps(raw), json.dumps(sections)))
+        self.conn.execute("INSERT OR REPLACE INTO catalog_placement VALUES (?,?,?,?)", (index, unit_id, uid, index))
 
     def export(self, output, **options):
         self.conn.commit()
@@ -151,6 +152,36 @@ class BaselineDiffTests(TestCase):
         step = compare_packages(self.old, self.new)
         self.assertEqual(set(step), {'from', 'to', 'add', 'memo'})
         self.assertEqual(step['add'], [f'{2:032x}'])
+
+    def test_review_card_cannot_depend_on_unit_added_in_same_release(self):
+        self.conn.execute("INSERT INTO catalog_unit VALUES (27, 3, '4a-u7')")
+        self.card(2, 'right', '向右', unit_id=27, tag='review')
+        self.export(self.new)
+        with self.assertRaisesRegex(UnsupportedUpgrade, '已有的单元：4a-u7'):
+            compare_packages(self.old, self.new)
+
+    def test_review_card_cannot_depend_on_unit_missing_on_a_skipped_release(self):
+        history = self.root / 'baseline_upgrades.json'
+        history.write_text('[]')
+        self.enterContext(patch('config.baseline_upgrades.LEGACY', (self.start,)))
+        self.conn.execute("INSERT INTO catalog_unit VALUES (27, 3, '4a-u7')")
+        first = self.root / 'first'
+        self.export(first)
+        diff.record_upgrade(self.old, first, history)
+        # 新单元不影响既有单元的正常补词。
+        self.card(2, 'right', '向右', tag='review')
+        second = self.root / 'second'
+        self.export(second)
+        diff.record_upgrade(first, second, history)
+        before = history.read_bytes()
+        self.assertEqual(json.loads(before)[1]['add'], [f'{2:032x}'])
+        self.card(3, 'left', '向左', unit_id=27, tag='review')
+        self.add_rows()
+        self.export(self.new)
+        with self.assertRaisesRegex(UnsupportedUpgrade, '已有的单元：4a-u7'):
+            diff.record_upgrade(second, self.new, history)
+        self.assertEqual(history.read_bytes(), before)
+        self.assertEqual(len(list(self.root.glob('baseline_data_*.json'))), 1)
 
     def test_changed_or_missing_old_rows_are_rejected_by_table(self):
         self.add_rows()

@@ -3,6 +3,7 @@ from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import IntegrityError, connection
 
+from config import wiktionary_upgrade as wiki
 from config.base_data import read_manifest
 from config.baseline_upgrades import data_changes, load_history
 from config.postgres_upgrade import upgrade_postgres_package
@@ -21,8 +22,15 @@ class Command(BaseCommand):
             raise CommandError('部署基础数据升级仅支持 PostgreSQL。')
         root = settings.BASE_DIR / 'data/baseline'
         try:
-            expected = data_changes(options['from_digest'], read_manifest(root)['digest'], load_history())
-            summary = upgrade_postgres_package(root, expected, apply=options['apply'], output=self.stdout.write)
+            source, target, steps = options['from_digest'], read_manifest(root)['digest'], load_history()
+            expected = data_changes(source, target, steps)
+            # Earlier sites receive the source with its corrected pointer on first insert.
+            previous = wiki.previous_keys(target, steps) if source == wiki.ORIGINAL_BASELINE else {}
+            summary = upgrade_postgres_package(root, expected, apply=options['apply'],
+                                               output=self.stdout.write, previous=previous)
+            if previous:
+                self.stdout.write('Wiktionary 内部版本' + ('已核对并切换到修订版。' if options['apply']
+                                                        else '核对通过，升级时启用修订版。'))
         except IntegrityError as exc:
             # A site row can collide with an added row on a unique key or break a foreign key.
             raise CommandError('新增数据与站点现有数据在外键或唯一约束上冲突，未写入任何行：'

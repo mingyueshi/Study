@@ -23,6 +23,7 @@ BACKUPS = Path('/backups')
 CURRENT = DATA / 'current'
 sys.path.insert(0, str(ROOT))
 from config.base_data import read_manifest
+from config import wiktionary_upgrade as wiki
 from config.baseline_upgrades import (
     INITIAL_BASELINE, REWARD_CATEGORY_BASELINE, ENGLISH_WORD_MARKS_BASELINE, HERITAGE_ANSWERS_BASELINE,
     STUDY_RECORDS_BASELINE, data_changes, load_history, textbook_changes, upgrade_sources,
@@ -112,17 +113,22 @@ def upgrade_data(state, *, apply=False, database=None):
                *(['--apply'] if apply else []), database=database)
 
 
-def upgrade_plan():
+def upgrade_plan(*, preview=False):
     """Read-only. Non-zero when nothing is pending, so the caller keeps the app running."""
     state = read_state(allow_baseline_upgrade=True)
     check_identity(state)
     source, target = state['baseline_digest'], digest()
     if source == target:
+        if preview:
+            print('已构建镜像与部署基础包一致，没有待执行的基础包升级。')
+            return
         raise RuntimeError('没有待执行的基础包升级；只更新代码请使用 make update-app。')
     added, hints = textbook_changes(source, target, UPGRADES)
     changes = data_changes(source, target, UPGRADES)
     print(f'部署摘要 {source[:12]} → 镜像摘要 {target[:12]}')
     print(f'教材：新增词卡 {len(added)} 张，修正记忆提示 {len(hints)} 张')
+    if source == wiki.ORIGINAL_BASELINE and wiki.previous_keys(target, UPGRADES):
+        print('Wiktionary：核对原版身份与内容后切换内部生效版本，保留原证据和公开准入设置。')
     for name, keys in changes.items():
         print(f'数据：{name} 新增 {len(keys)} 行')
     print(f'基础数据合计：新增 {sum(map(len, changes.values()))} 行', flush=True)
@@ -472,7 +478,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     maintenance_actions = ['rewards-preview', 'rewards-import', 'questions-import', 'permissions-sync', 'index-rebuild']
     parser.add_argument('action', choices=[
-        'preflight', 'prepare', 'upgrade-plan', 'backup', 'deploy-backup', 'finish-deploy-backup', 'backups',
+        'preflight', 'prepare', 'upgrade-plan', 'upgrade-preview', 'backup', 'deploy-backup', 'finish-deploy-backup', 'backups',
         'export', 'import', 'validate-backup', 'restore', 'serve', 'check-app', 'check-migrate',
         'migrate', 'mark-release', *maintenance_actions,
     ])
@@ -502,6 +508,7 @@ def main():
                 preflight(allow_baseline_upgrade=True)
             elif args.action == 'prepare': prepare()
             elif args.action == 'upgrade-plan': upgrade_plan()
+            elif args.action == 'upgrade-preview': upgrade_plan(preview=True)
             elif args.action == 'backup': backup()
             elif args.action == 'deploy-backup':
                 name = backup(deployment=True)

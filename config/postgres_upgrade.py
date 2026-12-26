@@ -1,10 +1,12 @@
 """Merge rows added by a baseline release into an existing PostgreSQL deployment."""
 from dataclasses import dataclass
 from pathlib import Path
+from uuid import UUID
 
 from django.core.management.color import no_style
 from django.db import connection, transaction
 from django.db.migrations.executor import MigrationExecutor
+from config import wiktionary_upgrade as wiki
 from config.base_data import BaselineError, encoded, package_rows, read_manifest, sha_file
 from config.postgres_baseline import normalized, pg_value, value_type
 
@@ -21,7 +23,7 @@ class Listed:
     rows: dict  # normalized primary key -> (COPY values, canonical bytes).
 
 
-def stored(listed, cursor, message):
+def stored(listed, cursor, message, *, allow_previous=False):
     """Primary keys found in the database; every stored row must equal the published row."""
     from psycopg import sql
     select = sql.SQL(',').join(
@@ -36,7 +38,10 @@ def stored(listed, cursor, message):
             [[pg_value(listed.fields[listed.key], key) for key in keys[start:start + CHUNK]]])
         for row in cursor.fetchall():
             key = normalized(listed.fields[listed.key], row[listed.key])
-            if encoded([normalized(field, value) for field, value in zip(listed.fields, row)]) != listed.rows[key][1]:
+            values = [normalized(field, value) for field, value in zip(listed.fields, row)]
+            if allow_previous and listed.name == wiki.SOURCE:
+                values = wiki.corrected_source([field.column for field in listed.fields], values) or values
+            if encoded(values) != listed.rows[key][1]:
                 raise BaselineError(message + listed.name + ' ' + str(key))
             found.add(key)
     return found
@@ -46,11 +51,25 @@ def missing(listed, found):
     return [key for key in listed.rows if key not in found]
 
 
-def upgrade_postgres_package(root, expected, *, apply, output):
-    """Plan first and read-only. Only listed keys are written; nothing else in the database changes."""
+def check_release_evidence(cursor, previous, expected):
+    """Local additions must neither disappear with v1 nor become active with v2."""
+    records = previous['lexicon_sourcerecord'] | expected['lexicon_sourcerecord']
+    forms = previous['lexicon_entryform'] | expected['lexicon_entryform']
+    cursor.execute(
+        'SELECT r.id, f.id FROM lexicon_sourcerecord r '
+        'LEFT JOIN lexicon_entryform f ON f.record_id = r.id WHERE r.release_id IN (%s, %s)',
+        [UUID(wiki.PREVIOUS), UUID(wiki.CORRECTED)])
+    for record, form in cursor:
+        if record.hex not in records or (form and form.hex not in forms):
+            raise BaselineError(wiki.CONFLICT + '额外来源记录或词形：' + str(form or record))
+
+
+def upgrade_postgres_package(root, expected, *, apply, output, previous=None):
+    """Merge listed additions, plus the registered internal release switch if required."""
     from psycopg import sql
     manifest = read_manifest(root)
-    unknown = sorted(set(expected) - {table['name'] for table in manifest['tables']})
+    previous = previous or {}
+    unknown = sorted((set(expected) | set(previous)) - {table['name'] for table in manifest['tables']})
     if unknown:
         raise BaselineError('新增数据清单的表不在基础包中：' + unknown[0])
     executor = MigrationExecutor(connection)
@@ -58,11 +77,11 @@ def upgrade_postgres_package(root, expected, *, apply, output):
     # The preflight runs before migrate(): map columns through the package's own models.
     historical = executor.loader.project_state(nodes=list(required)).apps
     models = {model._meta.db_table: model for model in historical.get_models()}
-    plan = []
+    plan, protected = [], []
     with connection.cursor() as cursor:
         for table in manifest['tables']:
             name = table['name']
-            if name not in expected:
+            if name not in expected and name not in previous:
                 continue
             for part in table['files']:
                 if sha_file(Path(root) / part['path']) != part['sha256']:
@@ -78,42 +97,54 @@ def upgrade_postgres_package(root, expected, *, apply, output):
                 raise BaselineError('基础包列与历史模型不匹配：' + name)
             selected = [fields[column] for column in names]
             index = next(i for i, column in enumerate(table['columns']) if column[3])
-            key = selected[index]
-            rows = {}
+            requested, existing = expected.get(name, ()), previous.get(name, ())
+            rows, original = {}, {}
             for row in package_rows(root, table):
-                if row[index] in expected[name]:
+                if row[index] in requested or row[index] in existing:
                     values = [normalized(field, value) for field, value in zip(selected, row)]
-                    rows[normalized(key, row[index])] = (
-                        [pg_value(field, value) for field, value in zip(selected, row)], encoded(values))
-            if not {normalized(key, pk) for pk in expected[name]} <= rows.keys():
+                    if row[index] in existing:
+                        original[values[index]] = (None, encoded(values))
+                    if row[index] in requested:
+                        rows[values[index]] = (
+                            [pg_value(field, value) for field, value in zip(selected, row)], encoded(values))
+            if len(rows) != len(requested) or len(original) != len(existing):
                 raise BaselineError('新增数据清单的主键不在基础包中：' + name)
-            plan.append(Listed(name, models[name], selected, index, rows))
+            if original:
+                protected.append(Listed(name, models[name], selected, index, original))
+            if rows:
+                plan.append(Listed(name, models[name], selected, index, rows))
     total = sum(len(listed.rows) for listed in plan)
 
     def summary(found):
         present = sum(map(len, found.values()))
         return {'tables': len(plan), 'inserted': total - present, 'present': present}
 
+    def inspect_site(cursor):
+        for listed in protected:
+            found = stored(listed, cursor, wiki.CONFLICT, allow_previous=True)
+            if len(found) != len(listed.rows):
+                raise BaselineError(wiki.CONFLICT + listed.name)
+        if protected:
+            check_release_evidence(cursor, previous, expected)
+        return {listed.name: stored(listed, cursor, '主键已被占用：') for listed in plan}
+
     if not apply:
         with connection.cursor() as cursor:
-            found = {listed.name: stored(listed, cursor, '主键已被占用：') for listed in plan}
+            found = inspect_site(cursor)
         for listed in plan:
             output(f'{listed.name}：待新增 {len(missing(listed, found[listed.name]))} 行，已存在 {len(found[listed.name])} 行。')
         return summary(found)
 
     with transaction.atomic():
         with connection.cursor() as cursor:
-            found = {listed.name: stored(listed, cursor, '主键已被占用：') for listed in plan}
-            # New rows have nothing to lock: take the lock before planning again inside it.
-            locked = [listed for listed in plan if missing(listed, found[listed.name])]
-            if locked:
+            # Lock before checking v1 and planning v2. Missing rows have no row lock.
+            tables = sorted({listed.name for listed in plan + protected})
+            if tables:
                 cursor.execute(sql.SQL('LOCK TABLE {} IN SHARE ROW EXCLUSIVE MODE').format(
-                    sql.SQL(', ').join(sql.Identifier(listed.name) for listed in locked)))
+                    sql.SQL(', ').join(map(sql.Identifier, tables))))
             cursor.execute('SET CONSTRAINTS ALL DEFERRED')
-            found = {listed.name: stored(listed, cursor, '主键已被占用：') for listed in plan}
-            pending = [listed.name for listed in plan if missing(listed, found[listed.name])]
-            if pending != [listed.name for listed in locked]:
-                raise BaselineError('待补齐的数据在加锁前发生变化，请重试。')
+            found = inspect_site(cursor)
+            locked = [listed for listed in plan if missing(listed, found[listed.name])]
             written = []
             for listed in plan:
                 waiting = missing(listed, found[listed.name])
@@ -131,6 +162,14 @@ def upgrade_postgres_package(root, expected, *, apply, output):
                 after = stored(listed, cursor, '写入后核对失败：')
                 if len(after) != len(listed.rows):
                     raise BaselineError('写入后核对失败：' + listed.name)
+            if protected:
+                # An interrupted deployment may already have committed this transaction.
+                cursor.execute('UPDATE lexicon_lexiconsource SET active_release_id=%s '
+                               'WHERE id=%s AND active_release_id=%s AND enabled AND NOT public_allowed',
+                               [UUID(wiki.CORRECTED), wiki.SOURCE_ID, UUID(wiki.PREVIOUS)])
+                source = next(table for table in protected if table.name == wiki.SOURCE)
+                if stored(source, cursor, wiki.CONFLICT) != {wiki.SOURCE_ID}:
+                    raise BaselineError(wiki.CONFLICT)
             cursor.execute('SET CONSTRAINTS ALL IMMEDIATE')
             for statement in connection.ops.sequence_reset_sql(no_style(), [listed.model for listed in locked]):
                 cursor.execute(statement)

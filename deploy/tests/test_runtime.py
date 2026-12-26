@@ -562,6 +562,15 @@ class RuntimeTests(unittest.TestCase):
                 runtime.upgrade_plan()
         self.manage.assert_not_called()
 
+    def test_upgrade_preview_on_current_package_reports_no_work_without_writes(self):
+        before = runtime.read_state()
+        output = io.StringIO()
+        with patch.object(runtime.sys, 'argv', ['runtime.py', 'upgrade-preview']), patch.object(runtime.sys, 'stdout', output):
+            runtime.main()
+        self.assertIn('没有待执行', output.getvalue())
+        self.assertEqual(runtime.read_state(), before)
+        self.manage.assert_not_called()
+
     def test_upgrade_plan_action_runs_under_the_operation_lock(self):
         self.use_data_upgrade()
         self.addCleanup(os.umask, os.umask(0o022))

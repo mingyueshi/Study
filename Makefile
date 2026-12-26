@@ -25,7 +25,10 @@ deploy: ## Docker 一键部署，健康检查通过后轮换部署备份（默�
 update: ## 快进拉取 Git 后部署；已同步代码或本地测试用 make update PULL=0
 	@ENV_FILE="$(ENV_FILE)" PULL="$(PULL)" sh deploy/update.sh
 
-prod-upgrade: ## 新版本基础包新增数据时用：拉取、构建、列出升级计划，备份后补齐；没有待升级则不停服退出（支持 PULL=0）
+prod-upgrade-plan: ## 用已构建镜像预览基础包升级计划，要求数据库已运行；不拉取、不停服、不执行升级
+	@$(DEPLOY) upgrade-preview
+
+prod-upgrade: ## 拉取、构建、列计划；有升级且预检通过会自动停服、备份并执行（支持 PULL=0）
 	@ENV_FILE="$(ENV_FILE)" PULL="$(PULL)" sh deploy/update.sh upgrade
 
 pull: ## 只快进拉取代码，不改变运行中的容器
@@ -129,9 +132,9 @@ index-rebuild: ## 仅原子重建飞花令缓存，不备份、不停应用
 install: ## 初始化环境：建 .venv、装依赖、校验/恢复基础数据（bootstrap.py）
 	$(BOOTSTRAP)
 
-local-upgrade: ## 本地库补齐基础包新增数据：确认 $(PORT) 空闲后备份并只补缺的行（保留个人记录；人工改过基础记录的库拒绝）
+local-upgrade: ## 本地已有库补行及已登记的词典切换，支持 PRIMARY_SQLITE_PATH，写前备份，不迁移、不导题
 	@port="$(PORT)"; if command -v lsof >/dev/null 2>&1 && lsof -nP -iTCP:"$$port" -sTCP:LISTEN >/dev/null 2>&1; then echo "端口 $$port 有本地服务在监听，请先停止后再运行 make local-upgrade。" >&2; exit 1; fi
-	$(BOOTSTRAP) --skip-install --refresh-data
+	$(BOOTSTRAP) --skip-install --add-only
 
 run: ## 启动开发服务器 http://127.0.0.1:$(PORT)（需先 install）
 	$(MANAGE) build_feihualing_index --if-needed
@@ -204,7 +207,7 @@ test-content-sources: ## 校验教材与专题的文件源
 
 test-deploy: ## 部署脚本与生产配置回归测试（不操作 Docker 或日常库）
 	$(PYTHON) -m unittest discover -s deploy/tests -v
-	$(MANAGE) test config.test_deployment config.test_baseline_diff config.test_postgres_upgrade catalog.test_textbook_upgrade
+	$(MANAGE) test config.test_deployment config.test_base_data config.test_wiktionary_upgrade config.test_baseline_diff config.test_postgres_upgrade catalog.test_textbook_upgrade
 
 test-docker: ## Docker 完整演练：初始化、更新保留记录、新增数据补齐、备份恢复、重建持久化（独立卷）
 	$(PYTHON) deploy/smoke.py
@@ -262,4 +265,4 @@ wiktionary-snapshot: ## 按现有词头范围重建 Wiktionary 精简快照和�
 
 .PHONY: db-shell db-logs db-update
 .PHONY: pull update-app apply reload-config db-migrate rewards-preview rewards-import questions-import permissions-sync index-rebuild
-.PHONY: prod-upgrade local-upgrade
+.PHONY: prod-upgrade prod-upgrade-plan local-upgrade

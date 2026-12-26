@@ -191,6 +191,14 @@ if args[-1:] == ['deploy-backup']:
         return subprocess.run(['make', 'local-upgrade', f'PORT={port}', 'BOOTSTRAP=echo bootstrap-ran'],
                               cwd=ROOT, env=self.env, capture_output=True, text=True)
 
+    def test_prod_upgrade_plan_only_runs_the_preview_in_the_built_image(self):
+        trace = self.run_make('prod-upgrade-plan', pull='1')
+        self.assertFalse(any(call[0] == 'git' for call in trace))
+        self.assertEqual(self.docker_commands(trace), [
+            ['config', '--quiet'], ['config', '--images'],
+            ['run', '--rm', '--no-deps', '-T', 'ops', 'python', 'deploy/runtime.py', 'upgrade-preview'],
+        ])
+
     def test_prod_upgrade_lists_the_plan_before_stopping_and_then_follows_the_full_update(self):
         trace = self.run_make('prod-upgrade', pull='1')
         calls = self.docker_commands(trace)
@@ -212,7 +220,7 @@ if args[-1:] == ['deploy-backup']:
         self.assertFalse(any(c[0] == 'stop' or c[-1] in ('preflight', 'deploy-backup', 'prepare') for c in calls))
         self.assertFalse(Path(str(self.config) + '.deploy-lock').exists())
 
-    def test_local_upgrade_waits_for_a_free_port_and_then_refreshes_the_data(self):
+    def test_local_upgrade_waits_for_a_free_port_and_only_adds_missing_rows(self):
         # The bootstrap command is replaced, so this check never reaches a database.
         listener = socket.socket()
         self.addCleanup(listener.close)
@@ -228,7 +236,8 @@ if args[-1:] == ['deploy-backup']:
         listener.close()
         result = self.run_local_upgrade(port)
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
-        self.assertIn('bootstrap-ran --skip-install --refresh-data', result.stdout)
+        self.assertIn('bootstrap-ran --skip-install --add-only', result.stdout)
+        self.assertNotIn('--refresh-data', result.stdout)
 
     def test_existing_host_lock_blocks_quick_update(self):
         Path(str(self.config) + '.deploy-lock').mkdir()

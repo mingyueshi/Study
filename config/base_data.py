@@ -399,23 +399,32 @@ def compare_database(database, manifest):
     return differences
 
 
-def is_subset(database, root, manifest):
+def is_subset(database, root, manifest, *, previous=None):
+    from . import wiktionary_upgrade as wiki
+
     for table in manifest["tables"]:
+        required = set(previous.get(table["name"], ())) if previous else set()
         index = next(i for i, c in enumerate(table["columns"]) if c[3])
         iterator = iter(rows(database, table["name"], table["columns"]))
         current = next(iterator, None)
         if current is None:
+            if required:
+                return False
             continue
         for expected in package_rows(root, table):
             if current is not None and current[index] < expected[index]:
                 return False
             if current is not None and current[index] == expected[index]:
+                required.discard(current[index])
                 if encoded(list(current)) != encoded(expected):
-                    return False
+                    if not previous or table["name"] != wiki.SOURCE:
+                        return False
+                    if wiki.corrected_source([c[0] for c in table["columns"]], current) != expected:
+                        return False
                 current = next(iterator, None)
                 if current is None:
                     break
-        if current is not None:
+        if current is not None or required:
             return False
     return True
 
@@ -593,13 +602,22 @@ def restore_package(
     *,
     refresh=False,
     verify_only=False,
+    add_only=False,
     backup_dir=None,
     backup_already=None,
 ):
+    if add_only and (refresh or verify_only or backup_already):
+        raise BaselineError("只补缺行不能同时要求替换、只读校验或跳过本次备份。")
     manifest = verify_package(root)  # No target writes before all package checks pass.
-    database = open_readonly(database_path) if verify_only else sqlite3.connect(
-        database_path, isolation_level=None,
-    )
+    if verify_only:
+        database = open_readonly(database_path)
+    elif add_only:
+        # Never create a database if the file was moved or the path is wrong.
+        database = sqlite3.connect(
+            Path(database_path).resolve().as_uri() + "?mode=rw", uri=True, isolation_level=None,
+        )
+    else:
+        database = sqlite3.connect(database_path, isolation_level=None)
     try:
         database.execute("PRAGMA foreign_keys=ON")
         database.execute("BEGIN IMMEDIATE" if not verify_only else "BEGIN")
@@ -617,15 +635,31 @@ def restore_package(
             ).fetchone()[0]
             for name in TABLES
         )
-        if verify_only or not refresh and has_rows:
+        if add_only and not has_rows:
+            raise BaselineError("本地库还没有基础数据，请使用完整初始化流程。")
+        if verify_only or not (refresh or add_only) and has_rows:
             raise BaselineError(
                 "现有库与基线不一致，未改动。请运行 python3.12 bootstrap.py --refresh-data；若需保留独立内容，请运行 python3.12 bootstrap.py --database "
                 + str(Path(database_path).with_name("db.baseline.sqlite3"))
                 + "。差异："
                 + json.dumps(differences, ensure_ascii=False)
             )
-        subset = is_subset(database, root, manifest)
+        from . import wiktionary_upgrade as wiki
+
+        previous = wiki.sqlite_previous_keys(database, manifest["digest"]) if wiki.SOURCE in TABLES else {}
+        # Exact table hashes have already been checked in this transaction.
+        # A replacement still needs every table, but an additive merge only touches differences.
+        changed_names = {item["table"] for item in differences}
+        changed = [table for table in manifest["tables"] if table["name"] in changed_names]
+        subset = is_subset(database, root, {"tables": changed}, previous=previous)
         if not subset:
+            if previous:
+                raise BaselineError(wiki.CONFLICT)
+            if add_only:
+                raise BaselineError(
+                    "保留原库，拒绝补行：已有基础记录与发布包不一致或有额外记录。"
+                    "请先核对人工修订，或用 --database 单独初始化新库。"
+                )
             blockers = replacement_blockers(database, root, manifest)
             if blockers:
                 raise BaselineError(
@@ -635,12 +669,6 @@ def restore_package(
                     + str(Path(database_path).with_name("db.baseline.sqlite3"))
                 )
         backup = backup_already
-        has_rows = any(
-            database.execute(
-                sql("SELECT EXISTS(SELECT 1 FROM ", quote(name), ")")
-            ).fetchone()[0]
-            for name in TABLES
-        )
         if (has_rows or refresh) and not backup:
             backup = backup_database(
                 database_path,
@@ -664,7 +692,7 @@ def restore_package(
         if not subset:
             for name in reversed(TABLES):
                 database.execute(sql("DELETE FROM ", quote(name)))
-        for table in manifest["tables"]:
+        for table in (changed if subset else manifest["tables"]):
             names = [c[0] for c in table["columns"]]
             pk = next(c[0] for c in table["columns"] if c[3])
             columns_part = ",".join(map(quote, names))
@@ -683,13 +711,23 @@ def restore_package(
                     batch.clear()
             if batch:
                 database.executemany(insert_sql, batch)
+        if previous:
+            updated = database.execute(
+                "UPDATE lexicon_lexiconsource SET active_release_id=? "
+                "WHERE id=? AND active_release_id=? AND public_allowed=0 AND enabled=1",
+                (wiki.CORRECTED, wiki.SOURCE_ID, wiki.PREVIOUS),
+            )
+            if updated.rowcount != 1:
+                raise BaselineError(wiki.CONFLICT)
         if grade_mapping:
             database.executemany(
                 "UPDATE accounts_user SET grade_id=? WHERE id=?", grade_mapping
             )
         for table in manifest["tables"]:
             primary = next(c for c in table["columns"] if c[3])
-            if primary[1].upper() == "INTEGER":
+            # Explicit AUTOINCREMENT keys already advance SQLite's sequence. An
+            # additive upgrade must not rewind a sequence after a local deletion.
+            if not add_only and primary[1].upper() == "INTEGER":
                 maximum = (
                     database.execute(
                         sql(
@@ -711,6 +749,7 @@ def restore_package(
         database.commit()
         return {
             "status": "completed_missing" if subset else "refreshed",
+            **({"wiktionary": wiki.SWITCH} if previous else {}),
             "digest": manifest["digest"],
             "backup": backup,
             "tables": len(TABLES),

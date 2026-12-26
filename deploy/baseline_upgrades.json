@@ -34,5 +34,27 @@
         "lexicon_sourcerelease": 1
       }
     }
+  },
+  {
+    "from": "5524e2d9e44db3276a8d506be7bdcdba48e5f79a5b752cb5d2a11f6e6c1b0004",
+    "to": "f03a2a83a2acad0f94a8249a444c5bd4b9c860dde38d390b4d0d066f1eccf4a4",
+    "add": [],
+    "memo": {},
+    "wiktionary": {
+      "from": "3d35eeacd6f04b71b7560b904a4c42f3",
+      "to": "1aaa0d56201b4b0daf8769061c8a6849"
+    },
+    "data": {
+      "file": "baseline_data_f03a2a83a2ac.json",
+      "sha256": "af69da76870e663a8787efca6a3dbcbcb1ca6356e2d9a7926bd70e639d9388ed",
+      "tables": {
+        "lexicon_entryform": 26217,
+        "lexicon_lexiconaudit": 1,
+        "lexicon_pronunciation": 58,
+        "lexicon_sourcebinding": 58,
+        "lexicon_sourcerecord": 17572,
+        "lexicon_sourcerelease": 1
+      }
+    }
   }
 ]

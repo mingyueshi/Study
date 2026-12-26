@@ -214,13 +214,14 @@ WIKTIONARY_LIMIT = 200_000_000
 def wiktionary_manifest(filename, selection_file):
     spec = verified_file('wiktionary', filename)
     selection = json.loads(Path(selection_file).read_text(encoding='utf-8'))
-    words = selection.get('headwords')
+    words = selection.get('headwords') if isinstance(selection, dict) else None
     if not isinstance(words, list) or not words or not all(isinstance(w, str) and w.strip() for w in words):
         raise ImportProblem('词头范围清单需要非空 headwords 数组。')
     if not isinstance(selection.get('snapshot'), dict) or selection['snapshot'].get('sha256') != spec['sha256']:
         raise ImportProblem('词头范围清单记录的快照摘要与当前快照不符；请用同一份缓存重新生成。')
     rows = parse_wiktionary(filename, selection=selection)
-    result = make_manifest(spec, rows, 'scope-' + digest(selection)[:16])
+    result = make_manifest(spec, rows, 'scope-' + digest(selection)[:16] + '-v2')
+    result['adapter'] = 'english-wiktionary-v2'
     result['source_files']['selection'] = {'sha256': digest(selection), 'headwords': sorted(set(words)), 'description': selection.get('description', '')}
     matched = {r['headword'] for r in rows}
     result['selection_report'] = {'requested': len(set(words)), 'matched': len(set(words) & matched), 'missing': sorted(set(words) - matched)}
@@ -259,8 +260,8 @@ def wiktionary_dedupe(items):
 def wiktionary_records(word, entries):
     """One record per sense. The full source stays in the snapshot; a record keeps only used fields and its line.
 
-    Entries of one headword and part of speech (different etymologies) share IPA, forms and Chinese
-    translations; the entry ordinal keeps record keys distinct.
+    Entries of one headword and part of speech may have different pronunciations.
+    Only forms and Chinese translation candidates are shared by the group.
     """
     rows = []
     groups = {}
@@ -270,8 +271,9 @@ def wiktionary_records(word, entries):
             raise ImportProblem(f'{word} 的词性不是字符串。')
         groups.setdefault(pos, []).append((number, entry, path))
     for pos, members in groups.items():
-        ipa, forms, translations, untagged = {}, [], [], []
+        readings, forms, translations = [], [], []
         for _, entry, _ in members:
+            ipa, untagged = {}, set()
             for sound in wiktionary_list(entry.get('sounds'), dict, f'{word} sounds'):
                 value = sound.get('ipa')
                 if not value:
@@ -280,23 +282,32 @@ def wiktionary_records(word, entries):
                     raise ImportProblem(f'{word} 的音标不是字符串。')
                 regions = wiktionary_regions(wiktionary_list(sound.get('tags'), str, f'{word} 音标标签'))
                 if not regions:
-                    untagged.append(value)
+                    untagged.add(value)
                 for region in regions:
                     ipa.setdefault(region, value)
+            readings.append((ipa, sorted(untagged)))
             for form in wiktionary_list(entry.get('forms'), dict, f'{word} forms'):
                 tags = wiktionary_list(form.get('tags'), str, f'{word} 词形标签')
                 # Inflection-table plumbing is not a word form.
-                if isinstance(form.get('form'), str) and form['form'] and 'table-tags' not in tags and form['form'] != 'no-table-tags':
-                    forms.append({'form': form['form'], 'tags': tags})
+                text = form.get('form')
+                if (isinstance(text, str) and text.strip() not in {'', '-', '–', '—', 'no-table-tags'}
+                        and not {'table-tags', 'inflection-template'}.intersection(tags)):
+                    forms.append({'form': text, 'tags': tags})
             for item in wiktionary_list(entry.get('translations_zh'), dict, f'{word} translations_zh'):
                 if not isinstance(item.get('word'), str) or not item['word']:
                     raise ImportProblem(f'{word} 的中文翻译缺少词。')
                 if item.get('sense') is not None and not isinstance(item['sense'], str):
                     raise ImportProblem(f'{word} 的中文翻译义项提示不是字符串。')
                 translations.append({'word': item['word'], 'sense': item.get('sense') or ''})
-        forms, translations, untagged = wiktionary_dedupe(forms), wiktionary_dedupe(translations), sorted(set(untagged))
+        forms, translations = wiktionary_dedupe(forms), wiktionary_dedupe(translations)
+        # v1 chose a single region for the entire group. Its binding is immutable:
+        # only the senses whose region changes need a new pronunciation slot.
+        previous_region = next((r for r in ('en-GB', 'en-US') if any(r in ipa for ipa, _ in readings)), '')
         first = len(rows)
         for ordinal, (number, entry, path) in enumerate(members):
+            ipa, untagged = readings[ordinal]
+            region = next((r for r in ('en-GB', 'en-US') if r in ipa), '')
+            first_in_entry = len(rows)
             for index, sense in enumerate(wiktionary_list(entry.get('senses'), dict, f'{word} senses')):
                 tags = wiktionary_list(sense.get('tags'), str, f'{word} 义项标签')
                 if WIKTIONARY_NOISE & set(tags):
@@ -307,6 +318,11 @@ def wiktionary_records(word, entries):
                 raw = {'word': word, 'pos': pos, 'sense': {'glosses': glosses, 'tags': tags},
                        'source': {'file': path, 'line': number}}
                 paths = {'headword': '/word', 'definition': '/sense/glosses/0'}
+                definition = '\n\n'.join(glosses)
+                if len(glosses) > 1:
+                    raw['definition'] = definition
+                    raw['transform'] = '按原顺序分段保留 sense.glosses 中的各层释义。'
+                    paths['definition'] = '/definition'
                 properties = {}
                 if pos:
                     paths['pos'] = '/pos'
@@ -314,24 +330,25 @@ def wiktionary_records(word, entries):
                     paths['properties.tags'] = '/sense/tags'
                     properties['tags'] = tags
                 # British IPA fills the pronunciation slot, American only when British is absent; untagged IPA stays in raw.ipa_untagged.
-                pron = {'value': '', 'system': 'ipa', 'region': ''}
-                if ipa:
+                pron = {'value': ipa.get(region, ''), 'system': 'ipa', 'region': region}
+                if region:
                     raw['ipa'] = ipa
-                    region = 'en-GB' if 'en-GB' in ipa else 'en-US'
-                    pron = {'value': ipa[region], 'system': 'ipa', 'region': region}
                     paths['pronunciation'] = f'/ipa/{region}'
-                rows.append({'key': f'{word}|{pos}|e{ordinal}|{index}', 'entry_key': f'{word}|{pos}', 'language': 'en',
+                if untagged and len(rows) == first_in_entry:
+                    raw['ipa_untagged'] = untagged
+                key = f'{word}|{pos}|e{ordinal}|{index}'
+                if region != previous_region:
+                    key += f'|ipa:{region or "none"}'
+                rows.append({'key': key, 'entry_key': f'{word}|{pos}', 'language': 'en',
                              'kind': 'phrase' if ' ' in word else 'word', 'headword': word, 'gloss_language': 'en',
-                             'definition': glosses[0], 'pos': pos, 'pronunciation': pron, 'properties': properties,
+                             'definition': definition, 'pos': pos, 'pronunciation': pron, 'properties': properties,
                              'forms': [], 'raw': raw, 'field_paths': paths})
-        # Forms, untagged IPA and Chinese translations hang on the first record of the group only.
+        # Forms and Chinese translations hang on the first record of the group only.
         if len(rows) > first:
             if forms:
                 rows[first]['raw']['forms'] = forms
                 rows[first]['forms'] = [{'text': form['form'], 'role': 'inflection', 'source_path': f'/forms/{i}/form'}
                                         for i, form in enumerate(forms)]
-            if untagged:
-                rows[first]['raw']['ipa_untagged'] = untagged
             if translations:
                 rows[first]['raw']['translations_zh'] = translations
     return rows
@@ -342,7 +359,7 @@ def parse_wiktionary(snapshot_path, *, selection):
     if not isinstance(words, list) or not words or not all(isinstance(w, str) and w.strip() for w in words):
         raise ImportProblem('词头范围清单需要非空 headwords 数组。')
     files = selection.get('files')
-    if not isinstance(files, dict) or not all(isinstance(k, str) and isinstance(v, str) and re.fullmatch(r'[0-9a-f]{64}', v) for k, v in files.items()):
+    if not isinstance(files, dict) or not all(isinstance(k, str) and k.strip() and isinstance(v, str) and re.fullmatch(r'[0-9a-f]{64}', v) for k, v in files.items()):
         raise ImportProblem('词头范围清单缺少每个原始文件摘要的 files。')
     paths = selection.get('paths', {})
     if not isinstance(paths, dict) or not all(word in files and isinstance(path, str) for word, path in paths.items()):
@@ -350,6 +367,8 @@ def parse_wiktionary(snapshot_path, *, selection):
     # kaikki.org serves a few headwords only under an all-lowercase path. The selection records where each
     # headword was fetched from, so a snapshot line finds its headword by that actual path.
     owners = {paths.get(word) or f'{word[0]}/{word[:2]}/{word}.jsonl': word for word in files}
+    if len(owners) != len(files):
+        raise ImportProblem('Wiktionary 快照的原文路径不能对应多个词头。')
     wanted = set(words)
     try:
         with gzip.open(snapshot_path, 'rb') as stream:
@@ -379,6 +398,8 @@ def parse_wiktionary(snapshot_path, *, selection):
         word = owners.get(source['file'])
         if word is None or word not in wanted:
             raise ImportProblem(f'Wiktionary 快照含词头范围外的词条：{match[3]}。')
+        if match[3] not in (word, word.lower()) or entry.get('word') not in (word, match[3]):
+            raise ImportProblem(f'Wiktionary 快照第 {number} 行的词头与原文路径不一致。')
         if files.get(word) != source['sha256']:
             raise ImportProblem(f'{word} 的原始文件摘要与范围文件不符。')
         if word in headwords and current != word:

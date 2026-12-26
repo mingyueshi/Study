@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 
 from config.base_data import BaselineError, encoded, package_rows, read_manifest, sha_file
 from config.baseline_upgrades import TEXTBOOK_TABLES
+from config import wiktionary_upgrade as wiki
 
 
 class UnsupportedUpgrade(BaselineError):
@@ -82,7 +83,7 @@ def added_rows(old_root, new_root, before, after):
     return added
 
 
-def compared(old_root, new_root):
+def compared(old_root, new_root, *, previous_unit_ids=()):
     """Return the release step and the bytes of its key list file (None when no rows were added)."""
     old, new = read_manifest(old_root), read_manifest(new_root)
     if old['digest'] == new['digest']:
@@ -97,7 +98,19 @@ def compared(old_root, new_root):
             raise UnsupportedUpgrade('表结构变化：' + name)
         if (name not in TEXTBOOK_TABLES
                 and (before['data_sha256'], before['rows']) != (after['data_sha256'], after['rows'])):
+            if (name == wiki.SOURCE and old['digest'] == wiki.ORIGINAL_BASELINE
+                    and new['digest'] == wiki.CORRECTED_BASELINE):
+                # Only this reviewed pair of packages may change the internal release.
+                sources = catalog_rows(old_root, old, name)
+                row = sources[wiki.SOURCE_ID]
+                updated = wiki.corrected_source(list(row), row.values())
+                if updated and catalog_rows(new_root, new, name) == {
+                        **sources, wiki.SOURCE_ID: dict(zip(row, updated))}:
+                    step['wiktionary'] = dict(wiki.SWITCH)
+                    continue
             appended[name] = added_rows(old_root, new_root, before, after)
+    if 'wiktionary' in step and appended.get('lexicon_sourcerelease') != [wiki.CORRECTED]:
+        raise UnsupportedUpgrade('Wiktionary 修订版本必须作为完整新版本加入。')
     listing = None
     if appended:
         listing = encoded({'to': step['to'], 'tables': appended}) + b'\n'
@@ -127,6 +140,8 @@ def compared(old_root, new_root):
     units = current('catalog_unit')
     modules = current('catalog_module')
     books = current('catalog_textbookbook')
+    # 教材预检和合并都先于普通数据补齐。跳过中间版本的站点也必须已经有目标单元。
+    new_units = set(previous_unit_ids).union(appended.get('catalog_unit', ()))
     for pk in sorted(added | changed):
         item = items[pk]
         locations = [p for p in places.values() if p['item_id'] == pk]
@@ -137,6 +152,8 @@ def compared(old_root, new_root):
         book = books[unit['textbook_book_id']]
         memo, data = checked_word(item, unit, book, modules, pk in added)
         if pk in added:
+            if unit['id'] in new_units:
+                raise UnsupportedUpgrade('复习词卡只能添加到所有可升级版本均已有的单元：' + unit['code'])
             if any(p['unit_id'] == unit['id'] and p['order'] == location['order']
                    and p['id'] != location['id'] for p in places.values()):
                 raise UnsupportedUpgrade('编排位置已占用：' + pk)
@@ -158,13 +175,17 @@ def compare_packages(old_root, new_root):
 
 
 def record_upgrade(old_root, new_root, history_path):
-    from config.baseline_upgrades import validate_history
+    from config.baseline_upgrades import data_keys, validate_history
 
-    step, listing = compared(old_root, new_root)
-    if not step:
-        return
     steps = json.loads(history_path.read_text(encoding='utf-8'))
     validate_history(steps)
+    previous_unit_ids = (
+        pk for release in steps if 'catalog_unit' in release.get('data', {}).get('tables', {})
+        for pk in data_keys(release, directory=history_path.parent)['catalog_unit']
+    )
+    step, listing = compared(old_root, new_root, previous_unit_ids=previous_unit_ids)
+    if not step:
+        return
     if steps and steps[-1]['to'] != step['from']:
         raise UnsupportedUpgrade('前一份基础包与升级记录末尾不一致')
     created, written = None, False

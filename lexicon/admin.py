@@ -1,3 +1,5 @@
+from urllib.parse import urlencode
+
 from django.contrib import admin, messages
 from django.core.exceptions import ValidationError
 from django.db import transaction
@@ -10,7 +12,7 @@ from django.utils.html import format_html, format_html_join
 from .forms import SenseForm, PronunciationForm
 from .models import (ContentEntryLink, EntryForm, EntryMatch, LexicalEntry, LexiconAudit, LexiconSource,
                      Pronunciation, Sense, SourceBinding, SourceRecord, SourceRelease)
-from .services import activate_release, link_state, merge_match, release_diff, review_objects, revise
+from .services import activate_release, keep_distinct, link_state, merge_match, release_diff, review_objects, revise
 
 
 class NoDeleteAdmin(admin.ModelAdmin):
@@ -129,12 +131,13 @@ class EntryAdmin(ReviewAdmin):
 
     @admin.display(description='待判定同形词')
     def pending_matches_link(self, obj):
-        count = (EntryMatch.objects.filter(status='pending')
+        count = (EntryMatch.objects.pending()
                  .filter(Q(left_id=obj.pk) | Q(right_id=obj.pk)).count())
         if not count:
             return '—'
-        return format_html('<a href="{}?q={}">{} 对待判定 →</a>',
-                           reverse('admin:lexicon_entrymatch_changelist'), obj.headword, count)
+        params = urlencode({'q': obj.headword, 'status__exact': 'pending'})
+        return format_html('<a href="{}?{}">{} 对待判定 →</a>',
+                           reverse('admin:lexicon_entrymatch_changelist'), params, count)
 
 
 class EditorialAdmin(ReviewAdmin):
@@ -246,6 +249,9 @@ class MatchAdmin(NoDeleteAdmin):
     readonly_fields = ('left', 'right', 'status', 'comparison')
     actions = ['merge', 'keep_distinct']
 
+    def get_queryset(self, request):
+        return super().get_queryset(request).visible()
+
     def has_add_permission(self, request):
         return False
 
@@ -298,7 +304,10 @@ class MatchAdmin(NoDeleteAdmin):
         if queryset.count() != 1:
             self.message_user(request, '一次仅核对一对词条。', messages.ERROR)
             return
-        candidate = queryset.get()
+        candidate = queryset.pending().first()
+        if candidate is None:
+            self.message_user(request, '此候选已处理，或其中词条已归并。', messages.ERROR)
+            return
         if request.POST.get('confirm') == 'yes':
             try:
                 merge_match(candidate.pk, reason=request.POST.get('reason', ''), actor=request.user)
@@ -316,12 +325,7 @@ class MatchAdmin(NoDeleteAdmin):
 
     @admin.action(description='确认为不同词条', permissions=['change'])
     def keep_distinct(self, request, queryset):
-        for obj in queryset.filter(status='pending'):
-            obj.status = 'distinct'
-            obj.note = obj.note or '后台人工判定为不同词条。'
-            obj.save(update_fields=['status', 'note'])
-            LexiconAudit.objects.create(action='distinct_entries', actor=request.user, reason=obj.note,
-                                       before={'candidate': obj.pk}, after={'status': 'distinct'})
+        keep_distinct(queryset, actor=request.user)
 
 
 @admin.register(LexiconAudit)

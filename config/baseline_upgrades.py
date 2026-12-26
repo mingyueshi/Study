@@ -6,6 +6,7 @@ import re
 
 from . import base_data
 from .base_data import BaselineError
+from .wiktionary_upgrade import CORRECTED_BASELINE, validate_correction
 
 HISTORY = Path(__file__).resolve().parents[1] / 'deploy/baseline_upgrades.json'
 TEXTBOOK_TABLES = ('catalog_contentitem', 'catalog_placement')
@@ -27,7 +28,7 @@ def validate_history(steps):
     seen = set(LEGACY)
     added = set()
     for step in steps:
-        if (not isinstance(step, dict) or set(step) - {'data'} != {'from', 'to', 'add', 'memo'}
+        if (not isinstance(step, dict) or set(step) - {'data', 'wiktionary'} != {'from', 'to', 'add', 'memo'}
                 or step['from'] != previous or not isinstance(step['to'], str)
                 or not re.fullmatch('[0-9a-f]{64}', step['to']) or step['to'] in seen):
             raise BaselineError('基础包升级记录不连续、重复或摘要无效。')
@@ -39,6 +40,10 @@ def validate_history(steps):
             raise BaselineError('基础包升级记录中的词卡身份重复或提示无效。')
         if 'data' in step:
             validate_data(step)
+        if 'wiktionary' in step:
+            validate_correction(step)
+        elif step['to'] == CORRECTED_BASELINE:
+            raise BaselineError('缺少 Wiktionary 内部版本切换登记。')
         added.update(cards)
         previous = step['to']
         seen.add(previous)

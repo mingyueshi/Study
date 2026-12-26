@@ -28,8 +28,10 @@ from django.conf import settings
 from django.db import connection, transaction
 from config.base_data import read_manifest
 from config.baseline_upgrades import data_changes, load_history
+from config import wiktionary_upgrade as wiki
 manifest = read_manifest(settings.BASE_DIR / 'data/baseline')
 added = data_changes({source!r}, manifest['digest'], load_history())
+switch = {source!r} == wiki.ORIGINAL_BASELINE and wiki.CORRECTED in added.get('lexicon_sourcerelease', set())
 """
 
 
@@ -40,6 +42,10 @@ with transaction.atomic():
     with connection.cursor() as cursor:
         # 新增行之间的外键在发布包里延迟到事务末尾检查，移除时同样整体延迟。
         cursor.execute('SET CONSTRAINTS ALL DEFERRED')
+        if switch:
+            cursor.execute('UPDATE lexicon_lexiconsource SET active_release_id=%s WHERE id=%s AND active_release_id=%s',
+                           [uuid.UUID(wiki.PREVIOUS), wiki.SOURCE_ID, uuid.UUID(wiki.CORRECTED)])
+            assert cursor.rowcount == 1
         for table in reversed(manifest['tables']):
             keys = added.get(table['name'])
             if keys:
@@ -60,6 +66,9 @@ print(json.dumps(removed, sort_keys=True))
 def check_added(source):
     return added_rows_script(source) + """
 with connection.cursor() as cursor:
+    if switch:
+        cursor.execute('SELECT active_release_id, public_allowed FROM lexicon_lexiconsource WHERE id=%s', [wiki.SOURCE_ID])
+        assert cursor.fetchone() == (uuid.UUID(wiki.CORRECTED), False)
     for table in manifest['tables']:
         if table['name'] in added:
             cursor.execute(f'SELECT count(*) FROM {connection.ops.quote_name(table["name"])}')
@@ -325,6 +334,10 @@ path.write_text(json.dumps(state))
             backup = imported.name
             imported.unlink()
             app_id = container_id('app')
+            if added:
+                before = backups()
+                preview = make('prod-upgrade-plan', capture_output=True).stdout
+                assert '基础数据合计' in preview and container_id('app') == app_id and backups() == before
             # 有待补齐的基础数据时走专用入口：先列计划，再按完整更新的顺序备份和写入。
             make('prod-upgrade' if added else 'update', 'PULL=0')
             assert container_id('app') != app_id and container_id('db') == db_id

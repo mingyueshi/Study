@@ -31,7 +31,7 @@
 
   其余 38 张表摘要一致。整包 249.18MB → 258.42MB（+9.23MB），行数 2,523,917 → 2,629,716。
 - 逐行比对（SQLite `EXCEPT`）：上述 10 张表的原有行全部原样保留。
-- 整数主键的表里本次有新增的只有 `lexicon_lexiconsource`（+1）和 `lexicon_entrymatch`（+5,838）；审计表主键是 UUID。部署站点的后台不创建来源和同形候选，不会占用这些编号。其它整数主键表本次没有变化。
+- 整数主键的表里本次有新增的只有 `lexicon_lexiconsource`（+1）和 `lexicon_entrymatch`（+5,838）；审计表主键是 UUID。有相应权限的后台用户可以新增来源。站点可能已占用编号，尤其要检查来源 ID 7 和候选主键。预检若发现同一主键内容不同，会在停服前拒绝升级。其它整数主键表本次没有变化。
 - 现有完整更新的顺序（`deploy/compose.sh` 的 `deploy|update`）：构建镜像 → `runtime preflight`（应用仍在运行时做预检）→ 停应用 → `deploy-backup` → `runtime prepare`（迁移、权限、题库、资料、索引、`upgrade_textbook_baseline --apply`、写部署记录）→ 启动。`read_state` 只接受升级记录里有的起点摘要；`make update-app` 等快捷命令遇到基础包变化直接拒绝。恢复旧备份时 `validated_backup` 在临时库执行迁移和教材增量，成功才切换。
 - 本地路径：`bootstrap.py --refresh-data` 对已是真子集的库走 `is_subset` 分支——先备份，再 `ON CONFLICT DO NOTHING` 补齐、重置自增序列、查外键、重算摘要，任一步不符整次回滚。这条路径已经能处理纯新增，只缺一个带前置检查的 make 入口。
 
