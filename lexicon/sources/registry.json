@@ -45,5 +45,25 @@
       "princeton-wordnet.txt"
     ],
     "upstream_tag": "2025-edition"
+  },
+  "wiktionary": {
+    "source": {
+      "code": "english-wiktionary",
+      "name": "English Wiktionary 英英词典",
+      "url": "https://en.wiktionary.org/",
+      "attribution": "Wiktionary contributors (English Wiktionary); extracted with wiktextract (Tatu Ylonen) and served by kaikki.org.",
+      "data_license": "CC-BY-SA-4.0; GFDL 1.1 or later (dual license, no invariant sections)",
+      "license_url": "https://en.wiktionary.org/wiki/Wiktionary:Copyrights",
+      "rights_evidence": "2026-12-26 核对 Wiktionary:Copyrights：词条原文以 CC BY-SA 4.0 与 GFDL（1.1 或更新版本，无不变章节）双许可；该页自注为早期文本，公开前须再核对站点现行使用条款。CC BY-SA 4.0 法律文本取自 creativecommons.org 并归档；kaikki.org 词典页写明数据于 2026-10-30 用 wiktextract（19f9a30、wikitextprocessor 6f96ddf）自 2026-10-01 的 dump 提取。本来源只暂存并内部启用，未核准公开展示。",
+      "changes": "从 kaikki.org 的单词条目文件中只取现有场景词和教材词头（1,727 个，取到 1,713 个）的英语词条；构词成分和符号类词性不收；带古旧、粗俗、俚语、方言等标签的义项不收，带「过时」「非标准」这类相对地区的标签的义项保留原标签待审；每个义项一条记录，同词同词性的多条词条归为同一词条；raw 只放用到的字段和原文定位（文件路径、行号）；英音进读音槽，只有美音时用美音，无地区标签的音标不猜归属；词形变化和中文翻译候选只挂在第一条记录上；引用当代作品的例句不收，自编例句和关系词留在快照里；不翻译，不把义项自动对齐到教学释义。"
+    },
+    "version": "2026-10-01",
+    "file": "wiktionary-en-scope-v1-20261001.jsonl.gz",
+    "url": "https://kaikki.org/dictionary/English/",
+    "sha256": "327f073f0d620c2300f3731637529c71c2be80a4bce439937f891d68b3d4d786",
+    "notices": [
+      "cc-by-sa-4.0.txt",
+      "english-wiktionary.txt"
+    ]
   }
 }

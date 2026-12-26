@@ -68,9 +68,15 @@ def state_payload(owner):
             if record:
                 pron = record.binding.pronunciation
                 related_lookup[en] = {'zh': (targets[keys[0]].chinese_version.text if targets[keys[0]].chinese_version_id else _definition(record)), 'ipa': (pron.editorial_value or record.pronunciation_value) if pron and pron.is_reviewed else ''}
-    # 基础词库中存在的任何词形都不能从旧拓展表旁路补释义。
+    # 旧拓展表只给基础词库没有可展示内容的词形补释义：有生效的中文释义或已公开可查的记录才算有内容。
+    # 只暂存英文义项又未公开的来源不能让原有释义消失。
+    from django.db.models import Q
     from lexicon.models import LexicalEntry
-    known = set(LexicalEntry.objects.filter(language='en', lookup_key__in=related_en).values_list('lookup_key', flat=True))
+    entries = LexicalEntry.objects.filter(language='en', lookup_key__in=related_en)
+    served = active_records().filter(binding__sense__entry__in=entries).exclude(binding__sense__status='archived')
+    chinese = served.filter(binding__sense__gloss_language='zh').filter(Q(binding__sense__editorial_definition__regex=r'\S') | (Q(definition__regex=r'\S') & ~Q(definition__regex=r'^\s*无\s*$')))
+    public = active_records(public=True).filter(binding__sense__entry__in=entries)
+    known = set(entries.filter(Q(pk__in=chinese.values('binding__sense__entry_id')) | Q(pk__in=public.values('binding__sense__entry_id'))).values_list('lookup_key', flat=True))
     for gloss in RelatedGloss.objects.filter(en__in=related_en - known - set(by_en)):
         related_lookup[gloss.en.lower()] = {'zh': gloss.zh, 'ipa': ''}
     payloads = []

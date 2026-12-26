@@ -12,5 +12,27 @@
     "memo": {
       "530995b9e38649ddab46b684eeea9a58": "straight 中的 igh 读 /aɪ/，整词不要逐字母拼读。"
     }
+  },
+  {
+    "from": "c44b3ebd3effe3969126f107788d44d3c13754054fe0ccb81d3db7bc38664ca0",
+    "to": "5524e2d9e44db3276a8d506be7bdcdba48e5f79a5b752cb5d2a11f6e6c1b0004",
+    "add": [],
+    "memo": {},
+    "data": {
+      "file": "baseline_data_5524e2d9e44d.json",
+      "sha256": "d6c497ff0d4dcf9be9faca854bac6ea3a193841a37a2968291203c5e19d55d93",
+      "tables": {
+        "lexicon_entryform": 26417,
+        "lexicon_entrymatch": 5838,
+        "lexicon_lexicalentry": 3253,
+        "lexicon_lexiconaudit": 1,
+        "lexicon_lexiconsource": 1,
+        "lexicon_pronunciation": 17572,
+        "lexicon_sense": 17572,
+        "lexicon_sourcebinding": 17572,
+        "lexicon_sourcerecord": 17572,
+        "lexicon_sourcerelease": 1
+      }
+    }
   }
 ]

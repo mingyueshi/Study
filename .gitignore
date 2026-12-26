@@ -42,6 +42,9 @@ data/lexicon/*
 !data/lexicon/unihan-18.0.0.zip
 !data/lexicon/CJKRadicals-18.0.0.txt
 !data/lexicon/english-wordnet-2025.xml.gz
+# Wiktionary 精简快照随 Git 保存；原始单词条目只留本机缓存，不进仓库
+!data/lexicon/wiktionary-en-scope-v1-20261001.jsonl.gz
+data/lexicon/wiktionary-cache/
 
 # 旧布局在已有检出中留下的本机文件
 /primary-system/

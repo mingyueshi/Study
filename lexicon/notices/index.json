@@ -18,5 +18,17 @@
         "sha256": "df30ec18fbabcdaf031b79ea026d3e6b959010cffe6dd7be9ac137822175b904"
       }
     ]
+  },
+  "english-wiktionary": {
+    "327f073f0d620c2300f3731637529c71c2be80a4bce439937f891d68b3d4d786": [
+      {
+        "file": "cc-by-sa-4.0.txt",
+        "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+      },
+      {
+        "file": "english-wiktionary.txt",
+        "sha256": "1e9a68063bcf2daa1fdf2de652e2cd3ca8824f0a5225c1b9d40ead155f17ee48"
+      }
+    ]
   }
 }

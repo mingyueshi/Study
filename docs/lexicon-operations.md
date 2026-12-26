@@ -8,7 +8,7 @@
 
 当前新机只运行 `python3.12 bootstrap.py`：从随 Git 保存的 `data/baseline/` 完整恢复来源、版本、生效指针、公开准入、已审状态、稳定 UUID 和中文采用历史；不需要重新导入或逐个启用来源。已有库的校验／显式刷新和保护边界见 [本地开发](local-development.md)。不创建默认账号；首次使用后台仍须自行 `createsuperuser`。
 
-当前包包含六个词库来源：`primary-english`、`primary-words`、`primary-idioms`、`chinese-xinhua-idioms`、`unicode-unihan`、`open-english-wordnet`。具体版本与状态以基础包记录为准。`import_lexicon --adapter primary` 默认仅处理教材英语；旧 words／idioms／all 组合只保留为显式历史维护选项，不是当前恢复步骤。
+当前包包含七个词库来源：`primary-english`、`primary-words`、`primary-idioms`、`chinese-xinhua-idioms`、`unicode-unihan`、`open-english-wordnet`，以及 2026-12-26 加入的 `english-wiktionary`（只内部启用、未公开，见 [Wiktionary 第一批](public-dictionaries.md#wiktionary-第一批内部启用未公开)）。具体版本与状态以基础包记录为准。`import_lexicon --adapter primary` 默认仅处理教材英语；旧 words／idioms／all 组合只保留为显式历史维护选项，不是当前恢复步骤。
 
 下面的数据表与操作记录是 2026-10-30／31 的阶段历史，不能据此给当前环境补导来源或批准公开。
 
@@ -24,7 +24,7 @@
 
 24 处记录因语言、词头、类型、释义语言、释义、词性与读音全部一致而复用义项，原始证据各自保留。另有 299 对同形词候选，尚未人工判定。所有词条、义项和读音均未批量审核发布；“非空”检查不代表内容正确。
 
-上表为 2026-10-30 交付库的记录。本地库其后被重建（`db.sqlite3` 不进 Git），2026-10-31 曾在另一阶段重建库执行恢复与公开操作，形成当时的 7 个来源、6 个已启用版本及 xinhua 三数据集；此状态是历史记录，见第 4a 节，不能描述当前六来源基础包。
+上表为 2026-10-30 交付库的记录。本地库其后被重建（`db.sqlite3` 不进 Git），2026-10-31 曾在另一阶段重建库执行恢复与公开操作，形成当时的 7 个来源、6 个已启用版本及 xinhua 三数据集；此状态是历史记录，见第 4a 节，不能描述当前七来源基础包。
 
 交付前备份为仓库 `output/lexicon-validation/before-lexicon-20261030.sqlite3`，权限 0600。逐行核验结果见同目录 `preservation-check.json`；1,219 条内容、1,219 处编排、126 单元、12 学习册、用户和学习进度完全一致。不要用旧备份覆盖之后产生的新用户数据。
 

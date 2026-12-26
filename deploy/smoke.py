@@ -13,9 +13,59 @@ import urllib.parse
 from uuid import uuid4
 
 from runtime import (BASELINE_UPGRADE_SOURCES, ENGLISH_UNIT6_BASELINE, ENGLISH_WORD_MARKS_BASELINE,
-                     HERITAGE_ANSWERS_BASELINE, STUDY_RECORDS_BASELINE, digest)
+                     HERITAGE_ANSWERS_BASELINE, STUDY_RECORDS_BASELINE, UPGRADES, digest)
+from config.baseline_upgrades import data_changes
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def added_rows_script(source):
+    """在应用容器里按发布包和升级记录列出 source 之后新增的行。"""
+    return f"""
+import json
+import uuid
+from django.conf import settings
+from django.db import connection, transaction
+from config.base_data import read_manifest
+from config.baseline_upgrades import data_changes, load_history
+manifest = read_manifest(settings.BASE_DIR / 'data/baseline')
+added = data_changes({source!r}, manifest['digest'], load_history())
+"""
+
+
+def remove_added(source):
+    return added_rows_script(source) + """
+removed = {}
+with transaction.atomic():
+    with connection.cursor() as cursor:
+        # 新增行之间的外键在发布包里延迟到事务末尾检查，移除时同样整体延迟。
+        cursor.execute('SET CONSTRAINTS ALL DEFERRED')
+        for table in reversed(manifest['tables']):
+            keys = added.get(table['name'])
+            if keys:
+                column = next(c[0] for c in table['columns'] if c[3])
+                cursor.execute('SELECT data_type FROM information_schema.columns WHERE table_name = %s AND column_name = %s',
+                               [table['name'], column])
+                kind = cursor.fetchone()[0]
+                # 发布包沿用 SQLite 的写法：UUID 不带连字符，整数主键是数字。按数据库里的列类型传值。
+                values = [uuid.UUID(k) if kind == 'uuid' else int(k) if kind in ('integer', 'bigint') else str(k) for k in keys]
+                cursor.execute(f'DELETE FROM {connection.ops.quote_name(table["name"])} '
+                               f'WHERE {connection.ops.quote_name(column)} = ANY(%s)', [values])
+                removed[table['name']] = cursor.rowcount
+        cursor.execute('SET CONSTRAINTS ALL IMMEDIATE')
+print(json.dumps(removed, sort_keys=True))
+"""
+
+
+def check_added(source):
+    return added_rows_script(source) + """
+with connection.cursor() as cursor:
+    for table in manifest['tables']:
+        if table['name'] in added:
+            cursor.execute(f'SELECT count(*) FROM {connection.ops.quote_name(table["name"])}')
+            assert cursor.fetchone()[0] == table['rows'], table['name']
+print(len(added))
+"""
 
 UNIT6_CHECK = """
 from catalog.models import Unit
@@ -222,6 +272,7 @@ Progress.objects.create(user=user, item=straight, status='mastered', note='部�
             print('快捷场景通过：更新应用、启用镜像、配置生效、待迁移拦截及迁移、兑换/题库/权限/索引单项维护；数据库容器保持不变。', flush=True)
 
             backup_digest = image_digest
+            added = {}
             if previous_digests:
                 previous_schema = {
                     ENGLISH_WORD_MARKS_BASELINE: ('learning', '0002'),
@@ -231,6 +282,7 @@ Progress.objects.create(user=user, item=straight, status='mastered', note='部�
                     # 只在独立演练库退回旧结构，备份含待执行迁移和真实学习记录。
                     compose('exec', '-T', 'app', 'python', 'manage.py', 'migrate', *previous_schema, '--noinput')
                 backup_digest = STUDY_RECORDS_BASELINE if unit6_ids is not None else previous_digests[0]
+                added = data_changes(backup_digest, image_digest, UPGRADES)
                 if unit6_ids is not None:
                     # 只在本次独立演练库复现旧教材。保留 straight 的学习记录，更新与恢复都必须补齐教材。
                     shell(UNIT6_CHECK + """
@@ -245,6 +297,10 @@ with transaction.atomic():
     ContentItem.objects.filter(pk=straight.pk).update(sections=straight.sections, source_payload=straight.source_payload)
     assert unit.placements.filter(item__kind='word').count() == 21
 """)
+                if added:
+                    # 只在本次独立演练库移除新版本新增的行；更新与恢复都必须按升级记录原样补齐。
+                    removed = json.loads(shell(remove_added(backup_digest)).splitlines()[-1])
+                    assert removed == {name: len(keys) for name, keys in added.items()}, '移除的新增行数量与升级记录不符'
                 shell(f"""
 import json
 from pathlib import Path
@@ -269,7 +325,8 @@ path.write_text(json.dumps(state))
             backup = imported.name
             imported.unlink()
             app_id = container_id('app')
-            make('update', 'PULL=0')
+            # 有待补齐的基础数据时走专用入口：先列计划，再按完整更新的顺序备份和写入。
+            make('prod-upgrade' if added else 'update', 'PULL=0')
             assert container_id('app') != app_id and container_id('db') == db_id
             published = run('docker', 'image', 'inspect', '--format', '{{.Id}}', f'{project}:local',
                             capture_output=True).stdout.strip()
@@ -288,6 +345,8 @@ assert (p.status, p.note, p.revision) == ('mastered', '部署更新保留学习�
                 shell(check)
                 if unit6_ids is not None:
                     assert shell(UNIT6_CHECK).splitlines()[-1] == unit6_ids, '升级前后教材词卡身份或顺序变化'
+                if added:
+                    assert shell(check_added(backup_digest)).splitlines()[-1] == str(len(added)), '升级后新增数据表的行数与发布包不符'
 
             check_upgrade()
             shell(f"""
@@ -296,6 +355,16 @@ from pathlib import Path
 state = json.loads(Path('/data/current/deployment.json').read_text())
 assert state['ready'] and state['baseline_digest'] == {image_digest!r}
 """)
+            if added:
+                # 没有待升级时专用入口在停应用和备份之前退出，容器与备份列表保持不变。
+                app_id, before = container_id('app'), backups()
+                try:
+                    make('prod-upgrade', 'PULL=0', capture_output=True)
+                    raise AssertionError('没有待升级的基础包时 prod-upgrade 应当退出')
+                except subprocess.CalledProcessError as exc:
+                    assert '没有待执行的基础包升级' in exc.stdout + exc.stderr
+                assert container_id('app') == app_id, 'prod-upgrade 无事可做时不得替换应用'
+                assert backups() == before, 'prod-upgrade 无事可做时不得生成备份'
             shell("from learning.models import Progress; Progress.objects.filter(user__username='deploy_learner').update(note='恢复前的修改')")
             make('restore', f'BACKUP={backup}')
             check_upgrade()
@@ -308,7 +377,9 @@ assert state['ready'] and state['baseline_digest'] == {image_digest!r}
             make('check-deploy')
             with request('/static/platform.css') as response:
                 assert response.status == 200
-            print('PostgreSQL Docker 完整演练通过：全量内容导入、普通数据库账号、自增序列、登录、静态资源、更新保留记录、pg_dump 导出、pg_restore 恢复、容器重建。', flush=True)
+            print('PostgreSQL Docker 完整演练通过：全量内容导入、普通数据库账号、自增序列、登录、静态资源、更新保留记录、'
+                  + ('移除新增数据后经 prod-upgrade 补齐、旧备份恢复时补齐、' if added else '')
+                  + 'pg_dump 导出、pg_restore 恢复、容器重建。', flush=True)
         finally:
             # 只删除本次随机项目的卷和镜像；日常服务和其他 Docker 资源不受影响。
             compose('down', '--volumes', '--remove-orphans')

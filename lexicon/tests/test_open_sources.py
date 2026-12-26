@@ -1,4 +1,6 @@
 import gzip
+import hashlib
+import importlib.util
 import io
 import json
 import tempfile
@@ -10,11 +12,48 @@ from django.core.exceptions import ValidationError
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import TestCase
-from lexicon.importing import ImportProblem, stage_manifest
+from lexicon.importing import ImportProblem, digest, raw_value, stage_manifest
 from lexicon.models import EntryForm, LexicalEntry, LexiconAudit, Pronunciation, Sense
-from lexicon.open_sources import parse_oewn, parse_unihan, registry, release_notices, verified_file
+from lexicon.open_sources import (parse_oewn, parse_unihan, parse_wiktionary, registry, release_notices, verified_file,
+                                  wiktionary_manifest, wiktionary_records)
 from lexicon.services import activate_release, review_objects, revise
 from .helpers import allow_public, manifest, row
+
+
+def wiktionary_entries():
+    """A hand-made bank headword: two noun entries of different etymology, a verb entry and an affix."""
+    def sense(*glosses, **extra):
+        return {'glosses': list(glosses), **extra}
+    return [
+        (1, {'word': 'bank', 'pos': 'noun',
+             'sounds': [{'ipa': '/bæŋk/', 'tags': ['Received-Pronunciation']}, {'ipa': '/bæŋk/', 'tags': ['General-American']}, {'ipa': '/bæŋŋk/'}],
+             'forms': [{'form': 'banks', 'tags': ['plural']}],
+             'senses': [sense('A financial institution.', tags=['countable'], examples=['I keep money here.', 'Quoted copyrighted sentence.']),
+                        sense('An old sense.', tags=['obsolete']), sense('A rude sense.', tags=['vulgar'])],
+             'translations_zh': [{'word': '银行', 'sense': '金融机构'}]}),
+        (2, {'word': 'bank', 'pos': 'verb', 'sounds': [{'ipa': '/bæŋk/', 'tags': ['US']}], 'senses': [sense('To tilt sideways.')]}),
+        (3, {'word': 'bank', 'pos': 'noun', 'sounds': [{'ipa': '/bɑːŋk/'}], 'senses': [sense('The edge of a river.', tags=['countable'])],
+             'translations_zh': [{'word': '河岸'}]}),
+        (4, {'word': 'bank', 'pos': 'prefix', 'senses': [sense('Related to banks.')]}),
+    ]
+
+
+def wiktionary_fixture(folder, entries, checksum=None, recorded=None, file='b/ba/bank.jsonl'):
+    """Write entries as a small gzip (mtime=0) snapshot; return (snapshot path, matching selection). recorded is the original-file digest noted in the selection."""
+    checksum = checksum or hashlib.sha256(b'original per-word file').hexdigest()
+    lines = [{'source': {'file': file, 'sha256': checksum}, 'line': number, 'entry': entry} for number, entry in entries]
+    payload = ''.join(json.dumps(line, ensure_ascii=False, separators=(',', ':')) + '\n' for line in lines).encode('utf-8')
+    snapshot = Path(folder) / 'snapshot.jsonl.gz'
+    snapshot.write_bytes(gzip.compress(payload, compresslevel=9, mtime=0))
+    selection = {'description': '测试词头范围', 'headwords': ['bank'], 'files': {'bank': recorded or checksum},
+                 'snapshot': {'file': snapshot.name, 'sha256': hashlib.sha256(snapshot.read_bytes()).hexdigest()}}
+    return snapshot, selection
+
+
+def wiktionary_rows(entries, **options):
+    with tempfile.TemporaryDirectory() as folder:
+        snapshot, selection = wiktionary_fixture(folder, entries, **options)
+        return parse_wiktionary(snapshot, selection=selection), selection
 
 
 class OpenAdapterTests(TestCase):
@@ -74,6 +113,175 @@ class OpenAdapterTests(TestCase):
             self.assertEqual({name for name, _ in release_notices(release)}, set(spec['notices']))
         with patch.object(Path, 'read_bytes', return_value=b'changed license'):
             with self.assertRaises(ImportProblem): release_notices(release)
+
+    def test_wiktionary_groups_same_pos_entries_and_keeps_every_evidence_pointer_exact(self):
+        rows, _ = wiktionary_rows(wiktionary_entries())
+        # Two noun entries of different etymology share one entry_key; entry and sense ordinals keep keys distinct.
+        self.assertEqual([row['key'] for row in rows], ['bank|noun|e0|0', 'bank|noun|e1|0', 'bank|verb|e0|0'])
+        self.assertEqual([row['entry_key'] for row in rows], ['bank|noun', 'bank|noun', 'bank|verb'])
+        for current in rows:
+            for field, pointer in current['field_paths'].items():
+                supplied = (current['pronunciation']['value'] if field == 'pronunciation' else
+                            current['properties'][field.split('.')[1]] if field.startswith('properties.') else current[field])
+                self.assertEqual(raw_value(current['raw'], pointer), supplied, f'{current["key"]} {field}')
+            for form in current['forms']:
+                self.assertEqual(raw_value(current['raw'], form['source_path']), form['text'])
+        release, report = stage_manifest(manifest(rows))
+        self.assertEqual((report['records'], report['missing_definition'], report['missing_pronunciation']), (3, 0, 0))
+        self.assertEqual((LexicalEntry.objects.count(), Sense.objects.count(), release.records.count()), (2, 3, 3))
+        self.assertEqual(set(Pronunciation.objects.values_list('region', flat=True)), {'en-GB', 'en-US'})
+        self.assertEqual(EntryForm.objects.filter(text='banks').count(), 1)
+
+    def test_wiktionary_drops_tagged_senses_and_excluded_pos(self):
+        rows, _ = wiktionary_rows(wiktionary_entries())
+        # obsolete and vulgar senses are dropped and untagged ones kept; an affix POS is skipped as a whole.
+        self.assertEqual([current['definition'] for current in rows], ['A financial institution.', 'The edge of a river.', 'To tilt sideways.'])
+        self.assertEqual({current['pos'] for current in rows}, {'noun', 'verb'})
+        # Regional labels (dated in US English, non-Oxford spelling) keep the sense, with its tags, for review.
+        kept = wiktionary_records('fortnight', [(1, {'word': 'fortnight', 'pos': 'noun', 'senses': [{'glosses': ['Two weeks.'], 'tags': ['UK', 'dated']}]}, 'f/fo/fortnight.jsonl')])
+        self.assertEqual([(item['definition'], item['properties']['tags']) for item in kept], [('Two weeks.', ['UK', 'dated'])])
+        with self.assertRaises(ImportProblem):
+            wiktionary_rows([(1, {'word': 'bank', 'pos': 'adj', 'senses': [{'glosses': ['Old.'], 'tags': ['obsolete', 'vulgar']}]})])
+
+    def test_wiktionary_uses_british_ipa_keeps_american_and_never_guesses_untagged(self):
+        rows, _ = wiktionary_rows(wiktionary_entries())
+        noun, _, verb = rows
+        # British IPA fills the pronunciation slot while American stays in raw; American is used only when British is absent.
+        self.assertEqual((noun['pronunciation']['value'], noun['pronunciation']['region']), ('/bæŋk/', 'en-GB'))
+        self.assertEqual(noun['raw']['ipa'], {'en-GB': '/bæŋk/', 'en-US': '/bæŋk/'})
+        self.assertEqual((verb['pronunciation']['value'], verb['pronunciation']['region']), ('/bæŋk/', 'en-US'))
+        # Untagged IPA never gets a region: both noun entries' values sit in the first record's ipa_untagged.
+        self.assertEqual(noun['raw']['ipa_untagged'], ['/bæŋŋk/', '/bɑːŋk/'])
+        rows, _ = wiktionary_rows([(1, {'word': 'bank', 'pos': 'adj', 'sounds': [{'ipa': '/bæŋŋk/'}, {'ipa': '/x/', 'tags': ['Australia']}],
+                                          'senses': [{'glosses': ['Rich.']}]})])
+        self.assertEqual((rows[0]['pronunciation'], rows[0]['raw']['ipa_untagged'], 'ipa' in rows[0]['raw']),
+                         ({'value': '', 'system': 'ipa', 'region': ''}, ['/bæŋŋk/', '/x/'], False))
+        self.assertNotIn('pronunciation', rows[0]['field_paths'])
+
+    def test_wiktionary_attaches_forms_and_translations_to_first_record_and_never_examples(self):
+        rows, _ = wiktionary_rows(wiktionary_entries())
+        first, second, verb = rows
+        self.assertEqual([current['forms'] for current in rows],
+                         [[{'text': 'banks', 'role': 'inflection', 'source_path': '/forms/0/form'}], [], []])
+        self.assertEqual(first['raw']['translations_zh'], [{'word': '银行', 'sense': '金融机构'}, {'word': '河岸', 'sense': ''}])
+        self.assertEqual((first['raw']['source'], second['raw']['source'], verb['raw']['source']),
+                         ({'file': 'b/ba/bank.jsonl', 'line': 1}, {'file': 'b/ba/bank.jsonl', 'line': 3}, {'file': 'b/ba/bank.jsonl', 'line': 2}))
+        # Examples never reach records, not even the text of a quoted one.
+        for current in rows:
+            self.assertNotIn('examples', current['raw'])
+            self.assertNotIn('examples', current['properties'])
+        self.assertNotIn('Quoted copyrighted sentence.', json.dumps(rows, ensure_ascii=False))
+        self.assertNotIn('forms', second['raw'])
+        self.assertNotIn('translations_zh', second['raw'])
+
+    def test_wiktionary_rejects_snapshot_lines_whose_digest_disagrees_with_scope(self):
+        with self.assertRaises(ImportProblem): wiktionary_rows(wiktionary_entries(), recorded='0' * 64)
+        with self.assertRaises(ImportProblem):
+            wiktionary_rows([(1, {'word': 'may', 'pos': 'verb', 'senses': [{'glosses': ['To be allowed.']}]})], file='m/ma/may.jsonl')
+        with tempfile.TemporaryDirectory() as folder:
+            snapshot, selection = wiktionary_fixture(folder, wiktionary_entries())
+            with self.assertRaises(ImportProblem): parse_wiktionary(snapshot, selection={**selection, 'files': {}})
+
+    def test_wiktionary_headword_served_only_in_lowercase_resolves_through_the_scope_paths(self):
+        # kaikki.org serves "National Day" only under n/na/national day.jsonl; the selection records that path.
+        entry = (1, {'word': 'national day', 'pos': 'noun', 'senses': [{'glosses': ['A holiday in China.']}]})
+        with tempfile.TemporaryDirectory() as folder:
+            snapshot, selection = wiktionary_fixture(folder, [entry], file='n/na/national day.jsonl')
+            selection.update(headwords=['National Day'], files={'National Day': selection['files']['bank']})
+            with self.assertRaisesRegex(ImportProblem, '范围外'):
+                parse_wiktionary(snapshot, selection=selection)
+            selection['paths'] = {'National Day': 'n/na/national day.jsonl'}
+            rows = parse_wiktionary(snapshot, selection=selection)
+            self.assertEqual([(row['headword'], row['key'], row['raw']['source']['file']) for row in rows],
+                             [('National Day', 'National Day|noun|e0|0', 'n/na/national day.jsonl')])
+            # A recorded path must belong to a headword of the scope.
+            with self.assertRaises(ImportProblem):
+                parse_wiktionary(snapshot, selection={**selection, 'paths': {'bank': 'n/na/national day.jsonl'}})
+
+    def test_wiktionary_manifest_reports_scope_and_command_requires_selection(self):
+        spec = registry()['wiktionary']
+        with tempfile.TemporaryDirectory() as folder:
+            snapshot, selection = wiktionary_fixture(folder, wiktionary_entries())
+            selection['headwords'].append('go to school')
+            scope = Path(folder) / 'scope.json'; scope.write_text(json.dumps(selection, ensure_ascii=False), encoding='utf-8')
+            pinned = {'wiktionary': {**spec, 'file': snapshot.name, 'sha256': selection['snapshot']['sha256']}}
+            with patch('lexicon.open_sources.registry', return_value=pinned):
+                result = wiktionary_manifest(snapshot, scope)
+                output = io.StringIO()
+                call_command('import_lexicon', '--adapter', 'wiktionary', '--input', str(snapshot), '--selection', str(scope), '--dry-run', stdout=output)
+                with self.assertRaises(CommandError):
+                    call_command('import_lexicon', '--adapter', 'wiktionary', '--input', str(snapshot), '--dry-run', stdout=io.StringIO())
+        report = {'requested': 2, 'matched': 1, 'missing': ['go to school']}
+        self.assertEqual((result['selection_report'], result['source_files']['selection']['headwords']), (report, ['bank', 'go to school']))
+        self.assertEqual(result['version'], spec['version'] + '-scope-' + digest(selection)[:16])
+        self.assertEqual(result['source_files'][snapshot.name]['sha256'], selection['snapshot']['sha256'])
+        imported = json.loads(output.getvalue())['imports'][0]
+        self.assertEqual((imported['records'], imported['new_source_keys'], imported['selection']), (3, 3, report))
+
+    def test_wiktionary_changed_snapshot_is_rejected_without_overwrite(self):
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / registry()['wiktionary']['file']; file.write_bytes(b'changed')
+            with self.assertRaises(ImportProblem): verified_file('wiktionary', file)
+            with self.assertRaises(CommandError):
+                call_command('import_lexicon', '--adapter', 'wiktionary', '--input', str(file), '--selection', str(file), stdout=io.StringIO())
+            self.assertEqual(file.read_bytes(), b'changed')
+
+    def test_wiktionary_archived_notices_follow_the_registry_digest(self):
+        spec = registry()['wiktionary']
+        release = SimpleNamespace(source=SimpleNamespace(code=spec['source']['code']),
+                                  source_files={spec['file']: {'sha256': spec['sha256']}})
+        with patch('lexicon.open_sources.registry', return_value={}):
+            notices = dict(release_notices(release))
+        self.assertEqual(set(notices), set(spec['notices']))
+        self.assertIn('Attribution-ShareAlike 4.0 International', notices['cc-by-sa-4.0.txt'])
+        with patch.object(Path, 'read_bytes', return_value=b'changed license'):
+            with self.assertRaises(ImportProblem): release_notices(release)
+
+    def test_wiktionary_build_reduces_raw_entries_and_quotations_never_reach_records(self):
+        script = Path(__file__).resolve().parents[2] / 'scripts' / 'build_wiktionary_snapshot.py'
+        loader = importlib.util.spec_from_file_location('build_wiktionary_snapshot', script)
+        builder = importlib.util.module_from_spec(loader)
+        loader.loader.exec_module(builder)
+        raw = [
+            {'lang_code': 'fr', 'word': 'bank', 'pos': 'noun', 'senses': [{'glosses': ['banque']}]},
+            {'lang_code': 'en', 'word': 'bank', 'pos': 'noun',
+             'sounds': [{'ipa': '/bæŋk/', 'tags': ['Received-Pronunciation']}, {'ogg_url': 'x'}],
+             'forms': [{'form': 'banks', 'tags': ['plural']}, {'form': 'no-table-tags', 'tags': ['table-tags']}],
+             'senses': [{'glosses': ['A financial institution.'], 'tags': ['countable'],
+                         'examples': [{'type': 'quotation', 'text': 'Quoted copyrighted sentence.'}, {'text': 'Has a reference.', 'ref': {'name': 'Book'}},
+                                      {'text': 'I keep money here.'}, {'text': '非 ASCII 例句'}, {'text': 'Second example.'}, {'text': 'Third example.'}]},
+                        {'glosses': ['An old sense.'], 'tags': ['obsolete']}],
+             'translations': [{'code': 'cmn', 'word': '银行', 'sense': '金融机构'}, {'code': 'cmn', 'word': '银行'}, {'code': 'fr', 'word': 'banque'},
+                              {'code': 'cmn', 'word': '河岸'}],
+             'synonyms': [{'word': 'depository', 'sense': 'financial institution', 'tags': ['US']}], 'derived': [{'word': 'banker'}]},
+        ]
+        with tempfile.TemporaryDirectory() as folder:
+            cache = Path(folder) / 'cache'; cache.mkdir()
+            (cache / 'bank.jsonl').write_text(''.join(json.dumps(item) + '\n' for item in raw), encoding='utf-8')
+            selection = Path(folder) / 'selection.json'
+            selection.write_text(json.dumps({'description': '测试', 'headwords': ['bank', 'go to school']}), encoding='utf-8')
+            compressed, scope, _ = builder.build(selection, cache, 'snapshot.jsonl.gz', offline=True, workers=1)
+            self.assertEqual(builder.build(selection, cache, 'snapshot.jsonl.gz', offline=True, workers=1)[0], compressed)
+            self.assertEqual(list(cache.iterdir()), [cache / 'bank.jsonl'])
+            snapshot = Path(folder) / 'snapshot.jsonl.gz'; snapshot.write_bytes(compressed)
+            rows = parse_wiktionary(snapshot, selection=scope)
+        text = gzip.decompress(compressed).decode('utf-8')
+        # The gzip header carries no timestamp or file name and names no operating system (byte 255), so the
+        # same cache rebuilds byte-identically whichever Python build runs the script.
+        self.assertEqual((compressed[4:8], compressed[3] & 8, compressed[9]), (b'\0\0\0\0', 0, 255))
+        self.assertEqual((scope['missing'], scope['headwords'], len(text.strip().split('\n'))), (['go to school'], ['bank', 'go to school'], 1))
+        entry = json.loads(text)['entry']
+        self.assertEqual(list(entry), ['word', 'pos', 'sounds', 'forms', 'senses', 'translations_zh', 'relations'])
+        self.assertEqual(entry['sounds'], [{'ipa': '/bæŋk/', 'tags': ['Received-Pronunciation']}])
+        self.assertEqual(entry['forms'], [{'form': 'banks', 'tags': ['plural']}])
+        self.assertEqual(entry['senses'][0]['examples'], ['I keep money here.', 'Second example.'])
+        self.assertEqual(entry['translations_zh'], [{'word': '银行', 'sense': '金融机构'}, {'word': '河岸'}])
+        self.assertEqual(entry['relations']['synonyms'], [{'word': 'depository', 'sense': 'financial institution', 'tags': ['US']}])
+        self.assertEqual([current['key'] for current in rows], ['bank|noun|e0|0'])
+        self.assertEqual(rows[0]['raw']['translations_zh'], [{'word': '银行', 'sense': '金融机构'}, {'word': '河岸', 'sense': ''}])
+        self.assertNotIn('Quoted copyrighted sentence.', text)
+        self.assertNotIn('Has a reference.', text)
+        self.assertNotIn('examples', rows[0]['raw'])
 
     def test_group_identity_conflict_fails_before_any_version_is_created(self):
         first = row(entry_key='group-1')

@@ -164,7 +164,7 @@
 
 后续 `make update` 快进拉取 Git 并在备份后升级；已同步代码用 `make update PULL=0`。生产使用独立的 **PostgreSQL 16 Docker 容器**，仅在容器内网连接；数据库、私有资料和备份分别保存在持久卷。`make status`、`make logs`、`make db-shell`、`make db-logs`、`make restart`、`make backup`、`make restore BACKUP=文件名` 提供日常维护，数据库小版本升级使用 `make db-update`。更新不重置账号或学习记录，新站点初始化使用发布基础包；本机仍默认 SQLite，个人数据不会自动上云。
 
-已有 PostgreSQL 站点在[完整更新](docs/docker-deployment.md#一键更新)时会自动应用已登记的迁移和教材增量。英语复习补词及记忆提示修正可随版本升级，保留原有学习记录。
+已有 PostgreSQL 站点在[完整更新](docs/docker-deployment.md#一键更新)时会自动应用已登记的迁移、教材增量和基础包新增的数据行。英语复习补词、记忆提示修正和新增词库来源都可随版本升级，已有行和学习记录保持不变。想先看升级计划再决定，用 `make prod-upgrade`：没有待升级时不停服退出。
 
 完整部署（`make deploy` 或 `make update`）通过健康检查后，自动备份默认保留最近 2 份。在 `.env.production` 设置 `PRIMARY_DEPLOY_BACKUP_KEEP=1` 可只留 1 份。首次轮换会清除备份卷中旧版创建或导入的归档。详见[备份与恢复](docs/docker-deployment.md#备份与恢复)。
 
@@ -185,7 +185,7 @@ PRIMARY_DEBUG=1 .venv/bin/python manage.py runserver 127.0.0.1:8012
 
 也可以用 `make`：`make install` 初始化、`make run` 启动、`make test` 跑 Django 测试、`make test-frontend` 跑前端回归；直接运行 `make` 或 `make help` 查看按部署更新、服务排查、数据库与备份、线上内容维护、本地开发、测试检查、资料生成分组的全部命令。帮助使用青色分组标题、绿色命令和黄色示例参数；终端自动显示颜色，管道或文件输出自动使用纯文本。`make help COLOR=always` 强制彩色，`make help COLOR=never` 或 `NO_COLOR=1 make help` 关闭颜色；`NO_COLOR` 非空时优先关闭。
 
-已有数据库默认只校验，不重置内容、用户或学习记录。旧初始化只导入部分教材／暂存词库时，先停止目标服务，再运行 `python3.12 bootstrap.py --refresh-data`：脚本在迁移前建立 SQLite backup 恢复点；需替换且含个人记录或人工修订时拒绝，并给出独立 `--database` 路径。迁移待应用且有个人记录时，在迁移前直接拒绝。详见 [本地开发与数据准备](docs/local-development.md)。
+已有数据库默认只校验，不重置内容、用户或学习记录。新版本基础包只是新增数据行时，先停止本地服务，再运行 `make local-upgrade`：确认端口空闲后备份，并只补基础包里缺的行，个人记录保留；基础记录在本地被人工改过的库不满足只补缺失的条件，会拒绝并保留原库。旧初始化只导入部分教材／暂存词库时，同样先停止目标服务，再运行 `python3.12 bootstrap.py --refresh-data`：脚本在迁移前建立 SQLite backup 恢复点；需替换且含个人记录或人工修订时拒绝，并给出独立 `--database` 路径。迁移待应用且有个人记录时，在迁移前直接拒绝。详见 [本地开发与数据准备](docs/local-development.md)。
 
 - [学习广场](http://127.0.0.1:8012/)
 - [数学教材](http://127.0.0.1:8012/mathbook/)

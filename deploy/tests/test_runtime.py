@@ -1,4 +1,5 @@
 from contextlib import nullcontext
+import hashlib
 import io
 import json
 import os
@@ -14,6 +15,8 @@ from uuid import uuid4
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import runtime
+from config import baseline_upgrades as upgrades
+from config.base_data import BaselineError, encoded
 
 
 class PublishedBaselineTests(unittest.TestCase):
@@ -21,6 +24,16 @@ class PublishedBaselineTests(unittest.TestCase):
         self.assertIn(runtime.digest(), runtime.BASELINE_UPGRADE_SOURCES,
                       '基础包没有可验证的升级记录，请检查正式导出结果和 deploy/baseline_upgrades.json。')
         self.assertEqual(runtime.digest(), runtime.UPGRADES[-1]['to'])
+
+    def test_published_key_lists_match_the_history_and_leave_no_orphan(self):
+        registered = {step['data']['file'] for step in runtime.UPGRADES if 'data' in step}
+        stored = {path.name for path in Path(runtime.__file__).parent.glob('baseline_data_*.json')}
+        self.assertEqual(stored, registered, 'deploy/ 中有升级记录未引用的新增数据清单，请核对后移除。')
+        for step in runtime.UPGRADES:
+            if 'data' in step:
+                with self.subTest(release=step['to'][:12]):
+                    self.assertEqual({name: len(keys) for name, keys in upgrades.data_keys(step).items()},
+                                     step['data']['tables'])
 
     def test_only_forward_changes_since_the_deployed_release_are_combined(self):
         from config.base_data import BaselineError
@@ -40,6 +53,107 @@ class PublishedBaselineTests(unittest.TestCase):
                         [first, dict(second, add=[pk], memo={})]):
             with self.assertRaises(BaselineError):
                 validate_history(invalid)
+
+
+class BaselineDataHistoryTests(unittest.TestCase):
+    """validate_history() only checks the shape; key list files are read by data_changes()."""
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.directory = Path(temp.name)
+        self.previous = runtime.STUDY_RECORDS_BASELINE
+        self.first = self.release('a' * 64, {'lexicon_sense': ['a' * 32, 'b' * 32]})
+        self.second = self.release('b' * 64, {'lexicon_sense': ['c' * 32], 'lexicon_entrymatch': [7, 9]})
+        self.steps = [self.first, self.second]
+
+    def release(self, target, tables):
+        step = {'from': self.previous, 'to': target, 'add': [], 'memo': {}}
+        self.previous = target
+        if tables:
+            content = encoded({'to': target, 'tables': tables}) + b'\n'
+            name = 'baseline_data_' + target[:12] + '.json'
+            (self.directory / name).write_bytes(content)
+            step['data'] = {'file': name, 'sha256': hashlib.sha256(content).hexdigest(),
+                            'tables': {table: len(keys) for table, keys in tables.items()}}
+        return step
+
+    def rewrite(self, step, content):
+        """Replace a published key list file and keep the recorded digest consistent with it."""
+        path = self.directory / step['data']['file']
+        path.write_bytes(content)
+        step['data']['sha256'] = hashlib.sha256(content).hexdigest()
+
+    def test_valid_data_steps_are_combined_and_read_from_the_patched_history(self):
+        upgrades.validate_history(self.steps)
+        changes = {'lexicon_sense': {'a' * 32, 'b' * 32, 'c' * 32}, 'lexicon_entrymatch': {7, 9}}
+        self.assertEqual(upgrades.data_changes(runtime.STUDY_RECORDS_BASELINE, self.second['to'], self.steps,
+                                              directory=self.directory), changes)
+        self.assertEqual(upgrades.data_changes(self.first['to'], self.second['to'], self.steps, directory=self.directory),
+                         {'lexicon_sense': {'c' * 32}, 'lexicon_entrymatch': {7, 9}})
+        history = upgrades.HISTORY
+        with patch.object(upgrades, 'HISTORY', self.directory / 'baseline_upgrades.json'):
+            self.assertEqual(upgrades.data_changes(runtime.STUDY_RECORDS_BASELINE, self.second['to'], self.steps), changes)
+        self.assertEqual(upgrades.data_changes(runtime.INITIAL_BASELINE, runtime.HERITAGE_ANSWERS_BASELINE, self.steps), {})
+        self.assertEqual(upgrades.HISTORY, history)
+        for source, target in [('f' * 64, self.second['to']), (self.first['to'], self.first['to'])]:
+            with self.subTest(source=source), self.assertRaisesRegex(BaselineError, '正向升级记录'):
+                upgrades.data_changes(source, target, self.steps, directory=self.directory)
+        overlap = self.release('c' * 64, {'lexicon_sense': ['a' * 32]})
+        with self.assertRaisesRegex(BaselineError, '新增主键重复'):
+            upgrades.data_changes(runtime.STUDY_RECORDS_BASELINE, overlap['to'], [*self.steps, overlap],
+                                  directory=self.directory)
+
+    def test_malformed_data_registrations_are_rejected_without_reading_list_files(self):
+        data = self.second['data']
+        with patch.object(upgrades, 'data_keys') as keys:
+            for broken in [dict(data, file='baseline_data_000000000000.json'), dict(data, sha256='abc'),
+                           {k: v for k, v in data.items() if k != 'sha256'}, dict(data, extra=1),
+                           dict(data, tables={}), dict(data, tables={'unknown_table': 1}),
+                           dict(data, tables={'catalog_contentitem': 1}), dict(data, tables={'catalog_placement': 1}),
+                           dict(data, tables={'lexicon_sense': 0}), dict(data, tables={'lexicon_sense': -1}),
+                           dict(data, tables={'lexicon_sense': True}), dict(data, tables={'lexicon_sense': 1.0}),
+                           [], None]:
+                with self.subTest(data=broken), self.assertRaises(BaselineError):
+                    upgrades.validate_history([self.first, dict(self.second, data=broken)])
+            upgrades.validate_history([self.first, dict(self.second, data=dict(data, tables={'lexicon_sense': 3}))])
+            upgrades.validate_history([self.first, dict(self.second, data=dict(data, tables={'catalog_grade': 1}))])
+            keys.assert_not_called()
+        plain = {k: v for k, v in self.second.items() if k != 'data'}
+        upgrades.validate_history([self.first, plain])
+        for key in data:
+            with self.subTest(key=key), self.assertRaises(BaselineError):
+                upgrades.validate_history([self.first, dict(plain, **{key: data[key]})])
+
+    def test_corrupt_key_lists_are_rejected(self):
+        source, target = runtime.STUDY_RECORDS_BASELINE, self.second['to']
+        step = self.second
+        listing = json.loads((self.directory / step['data']['file']).read_bytes())
+        path = self.directory / step['data']['file']
+        path.write_bytes(path.read_bytes() + b' ')
+        with self.assertRaisesRegex(BaselineError, '摘要不符'):
+            upgrades.data_changes(source, target, self.steps, directory=self.directory)
+        self.rewrite(step, encoded({**listing, 'to': 'd' * 64}) + b'\n')
+        with self.assertRaisesRegex(BaselineError, '升级记录不符'):
+            upgrades.data_changes(source, target, self.steps, directory=self.directory)
+        path.unlink()
+        with self.assertRaises(OSError):
+            upgrades.data_changes(source, target, self.steps, directory=self.directory)
+        counted = {name: len(keys) for name, keys in listing['tables'].items()}
+        for tables, counts, reason in [
+                ({**listing['tables'], 'lexicon_entrymatch': [7]}, counted, '数量不符'),
+                ({**listing['tables'], 'lexicon_sense': ['c' * 32, 'c' * 32]}, counted, '主键重复'),
+                ({**listing['tables'], 'lexicon_sense': [['c' * 32], 'c' * 32]}, counted, '清单主键'),
+                ({k: v for k, v in listing['tables'].items() if k != 'lexicon_entrymatch'},
+                 counted, '升级记录不符'),
+                ({**listing['tables'], 'catalog_grade': [1]}, counted, '升级记录不符'),
+                # The history entry counts the keys; a different number is rejected even for a valid list.
+                ({**listing['tables'], 'lexicon_sense': ['c' * 32, 'd' * 32]},
+                 {**counted, 'lexicon_sense': 1}, '数量不符')]:
+            with self.subTest(tables=tables), self.assertRaisesRegex(BaselineError, reason):
+                self.rewrite(step, encoded({**listing, 'tables': tables}) + b'\n')
+                step['data']['tables'] = counts
+                upgrades.data_changes(source, target, self.steps, directory=self.directory)
 
 
 class RuntimeTests(unittest.TestCase):
@@ -341,6 +455,124 @@ class RuntimeTests(unittest.TestCase):
         self.manage.reset_mock()
         runtime.prepare()
         self.assertFalse(any(c.args[0] == command[0] for c in self.manage.call_args_list))
+
+    def use_data_upgrade(self):
+        """An image whose release step adds rows to two tables as well as textbook cards."""
+        source, target = runtime.STUDY_RECORDS_BASELINE, runtime.ENGLISH_UNIT6_BASELINE
+        previous, _ = self.use_legacy_baseline(source, target)
+        changes = {'lexicon_sense': {'a' * 32, 'b' * 32}, 'lexicon_entrymatch': {7}}
+        self.mock(runtime, 'data_changes', return_value=changes)
+        return previous, target, changes
+
+    def test_added_rows_are_checked_before_stopping_and_applied_before_advancing(self):
+        previous, target, _ = self.use_data_upgrade()
+        source = runtime.STUDY_RECORDS_BASELINE
+        command = ('upgrade_baseline_data', '--from-digest', source)
+        textbook = ('upgrade_textbook_baseline', '--from-digest', source, '--apply')
+
+        def applying(*args, **kwargs):
+            if args == (*command, '--apply'):
+                self.assertEqual(runtime.read_state(compatible=False)['baseline_digest'], previous['baseline_digest'])
+
+        self.manage.side_effect = applying
+        runtime.preflight(allow_baseline_upgrade=True)
+        calls = [call.args for call in self.manage.call_args_list]
+        self.assertLess(calls.index(('upgrade_textbook_baseline', '--from-digest', source)), calls.index(command))
+        self.assertNotIn((*command, '--apply'), calls)
+        self.assertEqual(runtime.read_state(compatible=False), previous)
+
+        runtime.prepare()
+        commands = [call.args for call in self.manage.call_args_list]
+        self.assertLess(commands.index(command), commands.index(('migrate', '--noinput')))
+        self.assertLess(commands.index(('migrate', '--noinput')), commands.index(textbook))
+        self.assertLess(commands.index(textbook), commands.index((*command, '--apply')))
+        self.assertTrue(runtime.read_state()['ready'])
+        self.assertEqual(runtime.read_state()['baseline_digest'], target)
+        self.manage.reset_mock()
+        runtime.prepare()
+        self.assertFalse(any(c.args[0] in (command[0], 'upgrade_textbook_baseline') for c in self.manage.call_args_list))
+
+    def test_failed_data_apply_keeps_the_old_digest_and_can_be_retried(self):
+        previous, target, _ = self.use_data_upgrade()
+        command = ('upgrade_baseline_data', '--from-digest', runtime.STUDY_RECORDS_BASELINE, '--apply')
+
+        def fail(*args, **kwargs):
+            if args == command:
+                raise RuntimeError('主键已被占用')
+
+        self.manage.side_effect = fail
+        with self.assertRaisesRegex(RuntimeError, '主键已被占用'):
+            runtime.prepare()
+        self.assertEqual(runtime.read_state(compatible=False), {**previous, 'ready': False})
+        self.manage.side_effect = None
+        runtime.prepare()
+        self.assertTrue(runtime.read_state()['ready'])
+        self.assertEqual(runtime.read_state()['baseline_digest'], target)
+
+    def test_conflicting_data_check_keeps_the_app_running_before_any_write(self):
+        self.use_data_upgrade()
+        command = ('upgrade_baseline_data', '--from-digest', runtime.STUDY_RECORDS_BASELINE)
+
+        def fail(*args, **kwargs):
+            if args == command:
+                raise RuntimeError('主键已被占用')
+
+        self.manage.side_effect = fail
+        with self.assertRaisesRegex(RuntimeError, '主键已被占用'):
+            runtime.preflight(allow_baseline_upgrade=True)
+        self.assertFalse(any(call.args[1:] == ('--from-digest', runtime.STUDY_RECORDS_BASELINE, '--apply')
+                             for call in self.manage.call_args_list))
+        self.assertTrue(runtime.read_state(compatible=False)['ready'])
+
+    def test_old_backup_receives_added_rows_only_in_the_temporary_database(self):
+        previous, target, _ = self.use_data_upgrade()
+        archive = self.backup()
+
+        def command(*args, database=None, **kwargs):
+            if args[0] == 'upgrade_baseline_data':
+                self.assertEqual(args[1:], ('--from-digest', runtime.STUDY_RECORDS_BASELINE, '--apply'))
+                self.assertTrue(database.startswith(runtime.pg.STAGE_PREFIX))
+                self.databases[database]['lexicon_rows'] = 105799
+
+        self.manage.side_effect = command
+        runtime.restore(archive.name, validate_only=True)
+        self.assertEqual(runtime.read_state(compatible=False), previous)
+        self.assertNotIn('lexicon_rows', self.databases['live'])
+        runtime.restore(archive.name)
+        self.assertEqual(self.databases['live']['lexicon_rows'], 105799)
+        self.assertEqual(runtime.read_state()['baseline_digest'], target)
+        self.assertEqual((self.current / 'reference-assets/source.txt').read_text(), '固定来源')
+
+    def test_upgrade_plan_prints_the_plan_and_fails_when_nothing_is_pending(self):
+        _, target, _ = self.use_data_upgrade()
+        output = io.StringIO()
+        with patch.object(runtime.sys, 'stdout', output):
+            runtime.upgrade_plan()
+        self.assertEqual(output.getvalue().splitlines(), [
+            f'部署摘要 {runtime.STUDY_RECORDS_BASELINE[:12]} → 镜像摘要 {target[:12]}',
+            '教材：新增词卡 5 张，修正记忆提示 1 张',
+            '数据：lexicon_sense 新增 2 行', '数据：lexicon_entrymatch 新增 1 行', '基础数据合计：新增 3 行'])
+        self.manage.assert_not_called()
+        self.assertTrue(runtime.read_state(compatible=False)['ready'])
+
+        runtime.prepare()
+        self.manage.reset_mock()
+        with patch.object(runtime.sys, 'stdout', io.StringIO()):
+            with self.assertRaisesRegex(RuntimeError, '没有待执行的基础包升级'):
+                runtime.upgrade_plan()
+        self.manage.assert_not_called()
+
+    def test_upgrade_plan_action_runs_under_the_operation_lock(self):
+        self.use_data_upgrade()
+        self.addCleanup(os.umask, os.umask(0o022))
+        output = io.StringIO()
+        with patch.object(runtime.sys, 'argv', ['runtime.py', 'upgrade-plan']), patch.object(runtime.sys, 'stdout', output):
+            runtime.main()
+            with runtime.operation_lock():
+                with self.assertRaisesRegex(RuntimeError, '正在运行'):
+                    runtime.main()
+        self.assertIn('数据：lexicon_entrymatch 新增 1 行', output.getvalue())
+        self.manage.assert_not_called()
 
     def test_old_textbook_backup_is_upgraded_only_in_the_temporary_database(self):
         source, target = runtime.STUDY_RECORDS_BASELINE, runtime.ENGLISH_UNIT6_BASELINE

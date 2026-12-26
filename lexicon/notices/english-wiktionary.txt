@@ -1,0 +1,11 @@
+English Wiktionary 来源与许可说明
+
+数据来源
+本来源的词条数据来自 English Wiktionary（https://en.wiktionary.org/）。原始数据由 wiktextract 从 2026-10-01 的 enwiktionary dump 提取（提取于 2026-10-30），经 kaikki.org（https://kaikki.org/dictionary/English/）整理后按词头取得。本副本只含部分词头和字段，加工范围见来源登记的加工说明。
+
+许可
+据 Wiktionary:Copyrights（https://en.wiktionary.org/wiki/Wiktionary:Copyrights），Wiktionary 词条原文以双许可向公众提供：Creative Commons Attribution-ShareAlike 4.0 International（CC BY-SA 4.0，许可全文见同目录 cc-by-sa-4.0.txt），以及 GNU Free Documentation License 第 1.1 版或任何更新版本；不含不变章节（Invariant Sections）、封皮文字（Front-Cover Texts）和封底文字（Back-Cover Texts）。
+
+署名义务：再分发本数据或其改编版本时，须以链接 https://en.wiktionary.org/ 的方式注明作者为 English Wiktionary 贡献者，说明数据经 wiktextract 提取、取自 kaikki.org，并声明原作品依 CC BY-SA 4.0 许可。
+
+相同方式共享义务：基于本数据的改编作品须以 CC BY-SA 4.0 或兼容许可继续向公众提供（选用 GFDL 时则须继续以 GFDL 提供并提供透明副本）。

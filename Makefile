@@ -25,6 +25,9 @@ deploy: ## Docker 一键部署，健康检查通过后轮换部署备份（默�
 update: ## 快进拉取 Git 后部署；已同步代码或本地测试用 make update PULL=0
 	@ENV_FILE="$(ENV_FILE)" PULL="$(PULL)" sh deploy/update.sh
 
+prod-upgrade: ## 新版本基础包新增数据时用：拉取、构建、列出升级计划，备份后补齐；没有待升级则不停服退出（支持 PULL=0）
+	@ENV_FILE="$(ENV_FILE)" PULL="$(PULL)" sh deploy/update.sh upgrade
+
 pull: ## 只快进拉取代码，不改变运行中的容器
 	@sh deploy/update.sh pull
 
@@ -126,6 +129,10 @@ index-rebuild: ## 仅原子重建飞花令缓存，不备份、不停应用
 install: ## 初始化环境：建 .venv、装依赖、校验/恢复基础数据（bootstrap.py）
 	$(BOOTSTRAP)
 
+local-upgrade: ## 本地库补齐基础包新增数据：确认 $(PORT) 空闲后备份并只补缺的行（保留个人记录；人工改过基础记录的库拒绝）
+	@port="$(PORT)"; if command -v lsof >/dev/null 2>&1 && lsof -nP -iTCP:"$$port" -sTCP:LISTEN >/dev/null 2>&1; then echo "端口 $$port 有本地服务在监听，请先停止后再运行 make local-upgrade。" >&2; exit 1; fi
+	$(BOOTSTRAP) --skip-install --refresh-data
+
 run: ## 启动开发服务器 http://127.0.0.1:$(PORT)（需先 install）
 	$(MANAGE) build_feihualing_index --if-needed
 	PRIMARY_DEBUG=1 $(MANAGE) runserver 127.0.0.1:$(PORT)
@@ -197,9 +204,9 @@ test-content-sources: ## 校验教材与专题的文件源
 
 test-deploy: ## 部署脚本与生产配置回归测试（不操作 Docker 或日常库）
 	$(PYTHON) -m unittest discover -s deploy/tests -v
-	$(MANAGE) test config.test_deployment config.test_baseline_diff catalog.test_textbook_upgrade
+	$(MANAGE) test config.test_deployment config.test_baseline_diff config.test_postgres_upgrade catalog.test_textbook_upgrade
 
-test-docker: ## Docker 完整演练：初始化、更新保留记录、备份恢复、重建持久化（独立卷）
+test-docker: ## Docker 完整演练：初始化、更新保留记录、新增数据补齐、备份恢复、重建持久化（独立卷）
 	$(PYTHON) deploy/smoke.py
 
 ##@ 教材与资料生成
@@ -246,8 +253,13 @@ ancient-text: ## 重新生成古文经典资料包 01e（--source 传本地克�
 unihan18-package: ## 重新生成 Unihan 18.0.0 全量属性资料包 01f（辅助文件缓存目录见 scripts/build_unihan18_package.py）
 	$(PYTHON) scripts/build_unihan18_package.py
 
-.PHONY: help install run test test-frontend test-content-sources check makemigrations migrate seed superuser shell repair-data content-data writing-data questionbank-data grammar-data phrases-data mathbook-data chinesebook-data study-topics-data phoneme-audio ancient-text unihan18-package
+wiktionary-snapshot: ## 按现有词头范围重建 Wiktionary 精简快照和范围文件（缓存缺词头才联网）
+	node scripts/export_wiktionary_scope.cjs data/lexicon/wiktionary-selection.json
+	$(PYTHON) -I scripts/build_wiktionary_snapshot.py --selection data/lexicon/wiktionary-selection.json
+
+.PHONY: help install run test test-frontend test-content-sources check makemigrations migrate seed superuser shell repair-data content-data writing-data questionbank-data grammar-data phrases-data mathbook-data chinesebook-data study-topics-data phoneme-audio ancient-text unihan18-package wiktionary-snapshot
 .PHONY: env deploy update build start stop restart down status logs check-deploy manage admin app-shell container-shell backup backups backup-export backup-import restore test-deploy test-docker polyphone-data
 
 .PHONY: db-shell db-logs db-update
 .PHONY: pull update-app apply reload-config db-migrate rewards-preview rewards-import questions-import permissions-sync index-rebuild
+.PHONY: prod-upgrade local-upgrade

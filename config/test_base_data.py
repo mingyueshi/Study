@@ -320,6 +320,43 @@ class BootstrapProtectionTests(unittest.TestCase):
                 any("migrate" in call and "--noinput" in call for call in calls)
             )
 
+    def test_up_to_date_database_is_refreshed_without_a_restore_point(self):
+        with tempfile.TemporaryDirectory() as directory:
+            database = Path(directory) / "current.sqlite3"
+            with sqlite3.connect(database) as db:
+                db.executescript("CREATE TABLE catalog_grade (id INTEGER);")
+            before = base.sha_file(database)
+            commands = []
+
+            def run(command, **kwargs):
+                commands.append(tuple(command[1:]))
+                return subprocess.CompletedProcess(command, 0)
+
+            with patch(
+                "sys.argv",
+                [
+                    "bootstrap.py",
+                    "--skip-install",
+                    "--refresh-data",
+                    "--database",
+                    str(database),
+                ],
+            ), patch.object(bootstrap.subprocess, "run", side_effect=run), patch.object(
+                base, "backup_database"
+            ) as backup, contextlib.redirect_stdout(
+                io.StringIO()
+            ):
+                bootstrap.main()
+            backup.assert_not_called()
+            # The read-only checks come right before the migration step; the refresh then reports
+            # "unchanged" with nothing to protect.
+            migrate = commands.index(("manage.py", "migrate", "--noinput"))
+            self.assertEqual(commands[migrate - 2:migrate], [("manage.py", "migrate", "--check"),
+                                                            ("manage.py", "restore_base_data", "--verify-only")])
+            self.assertIn(("manage.py", "restore_base_data", "--refresh-data"), commands)
+            self.assertFalse(any("--backup-already" in command for command in commands))
+            self.assertEqual(before, base.sha_file(database))
+
 
 if __name__ == "__main__":
     unittest.main()

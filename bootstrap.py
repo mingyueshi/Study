@@ -9,6 +9,14 @@ import sys
 import venv
 
 
+def up_to_date(python, root, env):
+    """Read-only: no migration is pending and the existing content already equals the package."""
+    for command in (("manage.py", "migrate", "--check"), ("manage.py", "restore_base_data", "--verify-only")):
+        if subprocess.run([str(python), *command], cwd=root, env=env, capture_output=True, text=True).returncode:
+            return False
+    return True
+
+
 def main():
     if sys.version_info < (3, 12):
         raise SystemExit("需要Python 3.12或更高版本。")
@@ -113,8 +121,11 @@ def main():
                         + "）。请在独立库完整运行：python3.12 bootstrap.py --database "
                         + str(database.with_name("db.baseline.sqlite3"))
                     )
-            backup = backup_database(database, root / ".backups/base-data")
-            print("迁移前恢复点：" + backup, flush=True)
+            # A restore point only protects changes. Skip it when no migration is pending and the
+            # content already equals the package; restore_base_data compares again before any write.
+            if not up_to_date(python, root, env):
+                backup = backup_database(database, root / ".backups/base-data")
+                print("迁移前恢复点：" + backup, flush=True)
         run("manage.py", "migrate", "--noinput")
         if args.skip_content:
             run("manage.py", "seed_platform")

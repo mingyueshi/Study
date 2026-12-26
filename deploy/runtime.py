@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT))
 from config.base_data import read_manifest
 from config.baseline_upgrades import (
     INITIAL_BASELINE, REWARD_CATEGORY_BASELINE, ENGLISH_WORD_MARKS_BASELINE, HERITAGE_ANSWERS_BASELINE,
-    STUDY_RECORDS_BASELINE, load_history, textbook_changes, upgrade_sources,
+    STUDY_RECORDS_BASELINE, data_changes, load_history, textbook_changes, upgrade_sources,
 )
 
 ENGLISH_UNIT6_BASELINE = 'c44b3ebd3effe3969126f107788d44d3c13754054fe0ccb81d3db7bc38664ca0'
@@ -105,6 +105,29 @@ def upgrade_textbook(state, *, apply=False, database=None):
                *(['--apply'] if apply else []), database=database)
 
 
+def upgrade_data(state, *, apply=False, database=None):
+    source, target = state['baseline_digest'], digest()
+    if source != target and data_changes(source, target, UPGRADES):
+        manage('upgrade_baseline_data', '--from-digest', source,
+               *(['--apply'] if apply else []), database=database)
+
+
+def upgrade_plan():
+    """Read-only. Non-zero when nothing is pending, so the caller keeps the app running."""
+    state = read_state(allow_baseline_upgrade=True)
+    check_identity(state)
+    source, target = state['baseline_digest'], digest()
+    if source == target:
+        raise RuntimeError('没有待执行的基础包升级；只更新代码请使用 make update-app。')
+    added, hints = textbook_changes(source, target, UPGRADES)
+    changes = data_changes(source, target, UPGRADES)
+    print(f'部署摘要 {source[:12]} → 镜像摘要 {target[:12]}')
+    print(f'教材：新增词卡 {len(added)} 张，修正记忆提示 {len(hints)} 张')
+    for name, keys in changes.items():
+        print(f'数据：{name} 新增 {len(keys)} 行')
+    print(f'基础数据合计：新增 {sum(map(len, changes.values()))} 行', flush=True)
+
+
 def preflight(*, allow_baseline_upgrade=False):
     pg.validate_config()
     state = None
@@ -115,6 +138,7 @@ def preflight(*, allow_baseline_upgrade=False):
             # A code-only release may also introduce migrations. Check before stopping the app.
             manage('check_deployment_database', '--allow-pending')
             upgrade_textbook(state)
+            upgrade_data(state)
     elif not pg.is_empty():
         raise RuntimeError('数据库非空但没有部署记录，拒绝接管或覆盖。')
     manage('check', '--deploy', '--fail-level', 'ERROR')
@@ -230,6 +254,7 @@ def prepare():
     if state is not None:
         # Commit the content transaction last. A crash before write_state is safe to retry.
         upgrade_textbook(state, apply=True)
+        upgrade_data(state, apply=True)
     write_state(CURRENT, ready=True, identity=identity)
     print('PostgreSQL 部署数据已就绪。', flush=True)
 
@@ -404,6 +429,7 @@ def validated_backup(path):
                 manage('check_deployment_database', '--allow-pending', database=database)
                 manage('migrate', '--noinput', directory=stage, database=database)
                 upgrade_textbook(state, apply=True, database=database)
+                upgrade_data(state, apply=True, database=database)
             manage('check_deployment_database', database=database)
             verify_assets(stage, database)
             yield stage, database, state
@@ -446,7 +472,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     maintenance_actions = ['rewards-preview', 'rewards-import', 'questions-import', 'permissions-sync', 'index-rebuild']
     parser.add_argument('action', choices=[
-        'preflight', 'prepare', 'backup', 'deploy-backup', 'finish-deploy-backup', 'backups',
+        'preflight', 'prepare', 'upgrade-plan', 'backup', 'deploy-backup', 'finish-deploy-backup', 'backups',
         'export', 'import', 'validate-backup', 'restore', 'serve', 'check-app', 'check-migrate',
         'migrate', 'mark-release', *maintenance_actions,
     ])
@@ -475,6 +501,7 @@ def main():
             if args.action == 'preflight':
                 preflight(allow_baseline_upgrade=True)
             elif args.action == 'prepare': prepare()
+            elif args.action == 'upgrade-plan': upgrade_plan()
             elif args.action == 'backup': backup()
             elif args.action == 'deploy-backup':
                 name = backup(deployment=True)

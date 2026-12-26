@@ -216,6 +216,38 @@ class ScenarioPlayTests(TestCase):
         self.assertTrue(words['dance']['learned'])
         self.assertEqual(WordProgress.objects.get(user=self.user, word=self.word_a).learned, True)
 
+    def test_related_word_keeps_legacy_gloss_until_the_dictionary_can_show_something(self):
+        from lexicon.importing import stage_manifest
+        from lexicon.models import LexicalEntry, Sense
+        from lexicon.services import activate_release
+        from lexicon.tests.helpers import allow_public, manifest
+        from .models import RelatedGloss
+        RelatedGloss.objects.create(en='tiger', zh='旧拓展词表的老虎释义')
+        RelatedGloss.objects.create(en='monkey', zh='旧拓展词表的猴子释义')
+        self.word_a.related = ['tiger', 'monkey']
+        self.word_a.save(update_fields=['related'])
+
+        def related():
+            words = {w['en']: w for w in self.client.get('/words/api/state/').json()['words']}
+            return [(w['en'], w['zh']) for w in words['dance']['related']]
+
+        # 只有英文义项、又未公开的来源没有可展示的内容，不能清空旧释义。
+        english, _ = stage_manifest(manifest([
+            row('tiger', word='tiger', meaning='A large wild cat.', reading='/ˈtaɪɡə(r)/', gloss_language='en'),
+        ], source='english-only', version='v1'))
+        activate_release(english.pk, expected_current='', reason='测试启用只有英文义项的来源')
+        self.assertFalse(english.source.public_allowed)
+        self.assertEqual(related(), [('tiger', '旧拓展词表的老虎释义'), ('monkey', '旧拓展词表的猴子释义')])
+        # 来源公开可查后旧释义才让位；有生效中文释义的词形同样不从旧拓展表补释义。
+        sense = english.records.first().binding.sense
+        allow_public(english.source)
+        Sense.objects.filter(pk=sense.pk).update(status='published')
+        LexicalEntry.objects.filter(pk=sense.entry_id).update(status='published')
+        self.assertEqual(related(), [('tiger', ''), ('monkey', '旧拓展词表的猴子释义')])
+        chinese, _ = stage_manifest(manifest([row('monkey', word='monkey', meaning='n. 猴子')], source='chinese-only', version='v1'))
+        activate_release(chinese.pk, expected_current='', reason='测试启用中文来源')
+        self.assertEqual(related(), [('tiger', ''), ('monkey', '')])
+
     def test_archived_entry_and_unready_release_do_not_supply_word_fields(self):
         from lexicon.models import LexicalEntry
         LexicalEntry.objects.filter(pk=self.word_a.entry_id).update(status='archived')

@@ -2,6 +2,8 @@
 import json
 import os
 from pathlib import Path
+import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -67,8 +69,9 @@ if args[-1:] == ['deploy-backup']:
             path.write_text(program)
             path.chmod(0o755)
 
-    def run_make(self, action, *, fail='', success=True):
-        result = subprocess.run(['make', action, f'ENV_FILE={self.config}', 'PULL=0'],
+    def run_make(self, action, *, fail='', success=True, pull='0', **variables):
+        assignments = [f'ENV_FILE={self.config}', f'PULL={pull}', *(f'{name}={value}' for name, value in variables.items())]
+        result = subprocess.run(['make', action, *assignments],
                                 cwd=ROOT, env={**self.env, 'FAIL_ACTION': fail}, capture_output=True, text=True)
         self.assertEqual(result.returncode == 0, success, result.stderr + result.stdout)
         return [json.loads(line) for line in self.trace.read_text().splitlines()]
@@ -183,6 +186,49 @@ if args[-1:] == ['deploy-backup']:
         calls = self.run_make('pull')
         self.assertIn(['git', 'pull', '--ff-only'], calls)
         self.assertFalse(any(call[0] == 'docker' for call in calls))
+
+    def run_local_upgrade(self, port):
+        return subprocess.run(['make', 'local-upgrade', f'PORT={port}', 'BOOTSTRAP=echo bootstrap-ran'],
+                              cwd=ROOT, env=self.env, capture_output=True, text=True)
+
+    def test_prod_upgrade_lists_the_plan_before_stopping_and_then_follows_the_full_update(self):
+        trace = self.run_make('prod-upgrade', pull='1')
+        calls = self.docker_commands(trace)
+        order = [call[-1] for call in calls]
+        stop = calls.index(['stop', 'app'])
+        build = next(i for i, call in enumerate(trace) if 'compose.yaml' in call and call[-2:] == ['build', 'app'])
+        self.assertLess(trace.index(['git', 'pull', '--ff-only']), build)
+        self.assertLess(order.index('upgrade-plan'), order.index('preflight'))
+        self.assertLess(order.index('preflight'), stop)
+        self.assertLess(stop, order.index('deploy-backup'))
+        self.assertLess(order.index('deploy-backup'), order.index('prepare'))
+        start = next(i for i, call in enumerate(calls) if call[0] == 'up' and call[-1] == 'app' and '--wait' in call)
+        self.assertLess(order.index('prepare'), start)
+        self.assertTrue(any(call[-2:] == ['finish-deploy-backup', 'primary-test.tar.gz'] for call in calls[start + 1:]))
+
+    def test_prod_upgrade_without_a_pending_package_change_never_stops_the_app(self):
+        calls = self.docker_commands(self.run_make('prod-upgrade', fail='upgrade-plan', success=False))
+        self.assertIn(['run', '--rm', '--no-deps', '-T', 'ops', 'python', 'deploy/runtime.py', 'upgrade-plan'], calls)
+        self.assertFalse(any(c[0] == 'stop' or c[-1] in ('preflight', 'deploy-backup', 'prepare') for c in calls))
+        self.assertFalse(Path(str(self.config) + '.deploy-lock').exists())
+
+    def test_local_upgrade_waits_for_a_free_port_and_then_refreshes_the_data(self):
+        # The bootstrap command is replaced, so this check never reaches a database.
+        listener = socket.socket()
+        self.addCleanup(listener.close)
+        listener.bind(('127.0.0.1', 0))
+        port = listener.getsockname()[1]
+        if not shutil.which('lsof'):
+            self.skipTest('lsof is needed to tell whether the port is in use.')
+        listener.listen(1)
+        result = self.run_local_upgrade(port)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('有本地服务在监听', result.stderr + result.stdout)
+        self.assertNotIn('bootstrap-ran', result.stdout + result.stderr)
+        listener.close()
+        result = self.run_local_upgrade(port)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        self.assertIn('bootstrap-ran --skip-install --refresh-data', result.stdout)
 
     def test_existing_host_lock_blocks_quick_update(self):
         Path(str(self.config) + '.deploy-lock').mkdir()
