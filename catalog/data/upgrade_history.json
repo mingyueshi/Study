@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "ab54a97b902327b97e92fd4c70472346017cad4c",
+      "date": "2026-12-26",
+      "title": "新增 hand、move、home 英语单词思维导图与找搭档练习"
+    },
+    {
       "revision": "fbea89f942f142297e04b53cb491542de63f0133",
       "date": "2026-12-26",
       "title": "新增 light、tree、breakfast 英语单词思维导图和看图回忆练习"
