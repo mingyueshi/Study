@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "8f0826ad08e7fac3597967e43eafc8f762c3942e",
+      "date": "2026-12-26",
+      "title": "接入 Wiktionary 词典来源并实现基础包只增升级路径"
+    },
+    {
       "revision": "a85fc472a8046ecefa7b2877544d7cbb42a23376",
       "date": "2026-12-22",
       "title": "新增英语「好」的五词辨析专题、实景拼句和情境对话"
