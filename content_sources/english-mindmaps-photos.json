@@ -1,0 +1,56 @@
+{
+  "notes": {
+    "file": "notes.jpg",
+    "alt": "一位听课的人把纸搭在腿上，正用蓝色的笔记录。",
+    "caption": "看看纸上分行记下来的要点。",
+    "author": "Ulrich Wechselberger",
+    "url": "https://commons.wikimedia.org/wiki/File:Student_taking_notes.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "write": {
+    "file": "write.jpg",
+    "alt": "一只手握着带圆点的笔，笔尖落在摊开的纸页上。",
+    "caption": "跟着笔尖的方向，试着在空中写出一个单词。",
+    "author": "Tookapic",
+    "url": "https://commons.wikimedia.org/wiki/File:Pen-writing-notes-studying.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "notebook": {
+    "file": "notebook.jpg",
+    "alt": "深色木桌上放着一本打开的横线笔记本，几支彩笔摆在中间。",
+    "caption": "看清纸上的横线和中间的线圈。",
+    "author": "Shixart1985",
+    "url": "https://commons.wikimedia.org/wiki/File:Colorful_crayons_on_an_open_notebook_on_a_wooden_table.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "sad": {
+    "file": "sad.jpg",
+    "alt": "一个穿条纹上衣的男孩用两只手贴着脸颊，嘴角朝下。",
+    "caption": "想了解他的心情，可以先问问他。",
+    "author": "Jon C (Jonvia)",
+    "url": "https://commons.wikimedia.org/wiki/File:Sad_Boy.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "happiness": {
+    "file": "happiness.jpg",
+    "alt": "一群孩子坐在一起，中间举着手的孩子张嘴大笑。",
+    "caption": "想想最近一次让你笑出声的事。",
+    "author": "Loadmaster (David R. Tribble)",
+    "url": "https://commons.wikimedia.org/wiki/File:Child-Happy-9479.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "family": {
+    "file": "family.jpg",
+    "alt": "一家人走在草地间的木栈道上，有人伸出手指向远方。",
+    "caption": "想象你和家人也在这里散步。",
+    "author": "Steve Hillebrand, U.S. Fish and Wildlife Service",
+    "url": "https://commons.wikimedia.org/wiki/File:A_family_having_fun.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+}

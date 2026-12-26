@@ -1,0 +1,148 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}{{ current.en }} · 英语单词思维导图 · 乐学堂{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'study_topics/reading.css' %}?v=37b1aaceb767">
+<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=92d5c6bc3a66">
+<script src="{% static 'speech.js' %}" defer></script>
+<script src="{% static 'tts.js' %}" defer></script>
+<script src="{% static 'words/mind_maps.js' %}?v=87293073f4ec" defer></script>
+{{ maps|json_script:'mind-maps-data' }}
+<div class="mm" data-map="{{ current.id }}" data-selected="{{ selected.id|default:'' }}" data-mode="look">
+  <svg class="mm-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mm-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+    <symbol id="mm-eye" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12 12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="mm-recall" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4m-2-4v-5l-2.5-3m2.5 3 2.5-3"/></symbol>
+    <symbol id="mm-fit" viewBox="0 0 24 24"><path d="M3 5h5a3 3 0 1 1 6 0h4v5a3 3 0 1 1 0 6v5h-6a3 3 0 1 0-5 0H3z"/></symbol>
+    <symbol id="mm-talk" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4zM7 9h10m-10 4h6"/></symbol>
+  </svg>
+  <header class="mm-top">
+    <h1><svg viewBox="0 0 48 48" aria-hidden="true"><path stroke="currentColor" stroke-width="3" d="m10 10 14 14 14-14M10 38l14-14 14 14"/><circle cx="24" cy="24" r="10" fill="currentColor"/><circle cx="10" cy="10" r="6" fill="#ed9d40"/><circle cx="38" cy="10" r="6" fill="#55aa98"/><circle cx="10" cy="38" r="6" fill="#72a3cd"/><circle cx="38" cy="38" r="6" fill="#df7d66"/></svg>英语单词思维导图</h1>
+    <div class="mm-modes" role="group" aria-label="学习方式">
+      <button type="button" data-mode="look" aria-pressed="true"><svg aria-hidden="true"><use href="#mm-eye"/></svg>看一看</button>
+      <button type="button" data-mode="recall" aria-pressed="false"><svg aria-hidden="true"><use href="#mm-recall"/></svg>想一想</button>
+      <button type="button" data-mode="fit" aria-pressed="false"><svg aria-hidden="true"><use href="#mm-fit"/></svg>拼一拼</button>
+      <button type="button" data-mode="talk" aria-pressed="false"><svg aria-hidden="true"><use href="#mm-talk"/></svg>说一说</button>
+    </div>
+  </header>
+  <div class="mm-layout study-reading-layout" data-sidebar-layout=".mm-side" data-sidebar-width="282px" data-sidebar-label="导图目录" data-sidebar-breakpoint="1000">
+    <aside class="mm-side study-reading-sidebar" aria-label="导图目录与工具">
+      <nav aria-label="选择导图">
+        <h2>选择导图</h2>
+        {% for map in maps %}
+        <a href="?map={{ map.id }}" class="mm-map-link" {% if current.id == map.id %}aria-current="page"{% endif %}>
+          <span class="mm-number">0{{ forloop.counter }}</span><span><b lang="en">{{ map.en }}</b><small>{% if map.id == 'take' %}一词多用{% elif map.id == 'school' %}校园联想{% else %}单词关系{% endif %}</small></span>
+          <span aria-hidden="true">›</span>
+        </a>
+        {% endfor %}
+      </nav>
+      <section class="mm-search">
+        <label for="mm-query">找分支</label>
+        <input type="search" id="mm-query" maxlength="60" placeholder="输入英文或中文" autocomplete="off">
+        <div id="mm-hits" aria-live="polite"></div>
+      </section>
+      <details class="mm-settings">
+        <summary>朗读设置</summary>
+        <label for="tts-voice">英语发音人</label><select id="tts-voice"><option value="">系统默认</option></select>
+        <label for="tts-rate">语速 <output id="tts-rate-value" for="tts-rate"></output></label>
+        <input type="range" min="0.5" max="1.5" step="0.05" value="0.8" id="tts-rate">
+        <label for="tts-volume">音量 <output id="tts-volume-value" for="tts-volume"></output></label>
+        <input type="range" min="0" max="1" step="0.1" value="1" id="tts-volume">
+      </details>
+      <div class="mm-print-tools">
+        <button type="button" data-print="full">打印导图</button>
+        <button type="button" data-print="blank">打印填空</button>
+      </div>
+      <nav class="mm-more" aria-label="关联专题"><h2>接着学</h2>
+        {% if current.id == 'take' %}
+        <a href="{% url 'english-bring' %}">bring 和 take 怎么分？</a>
+        <a href="{% url 'english-wear' %}">穿上和脱下怎么说？</a>
+        {% elif current.id == 'school' %}
+        <a href="{% url 'english-sentence-lab' %}">英语造句实验室</a>
+        <a href="{% url 'english-learn' %}">learn 和 study 怎么分？</a>
+        {% else %}
+        <a href="{% url 'english-senses' %}">feel 后面接什么？</a>
+        <a href="{% url 'words-tree' %}?root=morphology&amp;word=unhappy">拆一拆 unhappy</a>
+        {% endif %}
+        <a href="{% url 'scenario-words' %}">场景单词</a>
+      </nav>
+    </aside>
+    <div class="mm-main">
+      <section class="mm-sheet" aria-label="{{ current.en }} 思维导图">
+        <div class="mm-prompt">
+          <h2 id="mm-question">{{ current.question }}</h2>
+          <div class="mm-progress" hidden><span role="status" id="mm-count"></span><button type="button" data-restart>重新开始</button></div>
+        </div>
+        <p role="status" class="mm-speech" hidden></p>
+        <div class="mm-exercise" hidden>
+          <div class="mm-bank" role="group" aria-label="选择要放回的英文" hidden></div>
+          <p id="mm-message" role="status"></p>
+          <div class="mm-finish" hidden>
+            <button type="button" class="mm-primary" data-retry>再练不熟的</button>
+            <button type="button" data-again>全部再来</button>
+            <button type="button" data-look>回到导图</button>
+          </div>
+        </div>
+        <div class="mm-field">
+          <div class="mm-board mm-size-{{ current.nodes|length }}">
+            <svg class="mm-lines" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <button class="mm-hub" type="button" data-say="{{ current.en }}" aria-label="朗读中心词 {{ current.en }}">
+              <strong lang="en">{{ current.en }}</strong>
+              <span lang="en">/{{ current.ipa }}/</span>
+              <span>{{ current.zh }}</span>
+              <svg aria-hidden="true"><use href="#mm-sound"/></svg>
+            </button>
+            {% for node in current.nodes %}
+            <div class="mm-branch" data-key="{{ node.id }}">
+              <button type="button" class="mm-card" aria-haspopup="dialog">
+                <img src="{{ node.photo.src }}" alt="{{ node.photo.alt }}">
+                <span class="mm-copy"><span class="mm-group">{{ node.group }}</span>
+                  <strong lang="en">{{ node.en }}</strong><span class="mm-zh">{{ node.zh }}</span>
+                </span>
+              </button>
+              <button type="button" class="mm-audio" data-say="{{ node.en }}" aria-label="朗读 {{ node.en }}"><svg aria-hidden="true"><use href="#mm-sound"/></svg></button>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        <section class="mm-talk" aria-label="说一说" hidden></section>
+        <p class="mm-instruction">{% if current.id == "take" %}把 take 和后面的词一起记，换个搭配，动作也会变。{% elif current.id == "school" %}从人物、动作、物品和地点各挑一个词，到「说一说」里组句子。{% else %}先看 happy 的近义词和反义词，再看看它怎样变成名词和副词。{% endif %}点照片看例句，点喇叭听发音。</p>
+      </section>
+      <noscript>
+        <style>.mm-modes,.mm-exercise,.mm-print-tools,.mm-search,.mm-instruction,.mm-audio,.mm-settings{display:none}</style>
+        {% for node in current.nodes %}
+        <article><h3>{{ node.en }} · {{ node.zh }} /{{ node.ipa }}/</h3><p>{{ node.note }}</p><p>{{ node.sentence }} {{ node.translation }}</p></article>
+        {% endfor %}
+      </noscript>
+      <details class="mm-credits">
+        <summary>照片来源与许可</summary>
+        <ol>{% for node in current.nodes %}
+          <li>{{ node.zh }} · <a href="{{ node.photo.url }}" target="_blank" rel="noopener noreferrer">{{ node.photo.author }}</a> · <a href="{{ node.photo.license_url }}" target="_blank" rel="noopener noreferrer">{{ node.photo.license }}</a></li>
+        {% endfor %}</ol>
+      </details>
+      <section class="mm-print" aria-label="打印学习单">
+        <p>{{ current.question }}</p>
+        <div class="mm-paper mm-size-{{ current.nodes|length }}">
+          <svg class="mm-lines" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="mm-paper-hub"><b lang="en">{{ current.en }}</b>/{{ current.ipa }}/<br>{{ current.zh }}</div>
+          {% for node in current.nodes %}<article><img src="{{ node.photo.src }}" alt="{{ node.photo.alt }}">
+          <div><b>{{ node.group }} · {{ node.zh }}</b><strong lang="en">{{ node.en }}</strong><p>{{ node.sentence }}</p>
+          <small>{{ node.photo.author }} · {{ node.photo.license }}</small></div>
+        </article>{% endfor %}</div>
+      </section>
+    </div>
+  </div>
+  <dialog class="mm-dialog" aria-labelledby="mm-term">
+    <form method="dialog"><button aria-label="关闭词卡" class="mm-close">×</button></form>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <div class="mm-detail">
+      <div class="mm-pair"><h2 id="mm-term" lang="en"></h2><button type="button" class="mm-audio"><svg aria-hidden="true"><use href="#mm-sound"/></svg></button></div>
+      <p class="mm-meaning"></p>
+      <button type="button" class="mm-example"><span lang="en"></span><svg aria-hidden="true"><use href="#mm-sound"/></svg><small></small></button>
+      <p role="status" class="mm-speech" hidden></p>
+      <p class="mm-note"></p>
+      <div class="mm-browse"><button type="button" data-prev>‹ 上一张</button><span></span><button type="button" data-next>下一张 ›</button></div>
+      <div class="mm-rate"><button type="button" data-rate="later">还要再练</button><button type="button" data-rate="got" class="mm-primary">我想起来了</button></div>
+    </div>
+  </dialog>
+</div>
+{% endblock %}

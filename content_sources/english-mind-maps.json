@@ -1,0 +1,315 @@
+[
+  {
+    "id": "take",
+    "en": "take",
+    "zh": "拿、乘、拍等",
+    "ipa": "teɪk",
+    "question": "拍照、乘车、记笔记，怎么都用上了 take？",
+    "nodes": [
+      {
+        "id": "photo",
+        "en": "take a photo",
+        "zh": "拍一张照片",
+        "ipa": "teɪk ə ˈfoʊtoʊ",
+        "group": "镜头前",
+        "hint": "拿起相机，按一下快门。中间有一个表示“一”的小词。",
+        "note": "一张照片用 a photo，拍好几张就说 take photos。想说拍的是谁，在后面加 of 和人名。",
+        "sentence": "Can I take a photo of you?",
+        "translation": "我能给你拍张照吗？",
+        "photo": "borrow/camera"
+      },
+      {
+        "id": "bus",
+        "en": "take the bus",
+        "zh": "乘公交车",
+        "ipa": "teɪk ðə bʌs",
+        "group": "出行",
+        "hint": "看红色双层车。说说你平时怎么去上学。",
+        "note": "把交通工具换成地铁，就能说 take the subway。说出行方式也可以用 by bus，这时不用 the。",
+        "sentence": "I take the bus to school.",
+        "translation": "我乘公交车去上学。",
+        "photo": "catch/bus"
+      },
+      {
+        "id": "notes",
+        "en": "take notes",
+        "zh": "记笔记",
+        "ipa": "teɪk noʊts",
+        "group": "上课",
+        "hint": "老师在讲重点，赶快用笔把它们记下来。最后一个词用复数。",
+        "note": "一条简短的记录是 a note。上课时记下一个个要点，常用复数 notes。",
+        "sentence": "I take notes in class.",
+        "translation": "我上课时记笔记。",
+        "photo": "mindmaps/notes"
+      },
+      {
+        "id": "coat",
+        "en": "take off your coat",
+        "zh": "脱下你的外套",
+        "ipa": "teɪk ɔf jʊr koʊt",
+        "group": "进门后",
+        "hint": "从雪地里进了暖和的房间，外套该脱了。别漏掉表示“离开”的小词。",
+        "note": "把 your coat 换成 it 时，it 要站在 take 和 off 中间。试试说 Take it off.（把它脱下来。）",
+        "sentence": "Please take off your coat.",
+        "translation": "请脱下你的外套。",
+        "photo": "wear/coat"
+      },
+      {
+        "id": "walk",
+        "en": "take a walk",
+        "zh": "散步",
+        "ipa": "teɪk ə wɔk",
+        "group": "晚饭后",
+        "hint": "看看林间小路。吃过晚饭，出去走一走吧。",
+        "note": "这里 walk 是名词，前面有 a。换个说法也可以用动词 walk，比如 We walk after dinner.",
+        "sentence": "We take a walk after dinner.",
+        "translation": "我们晚饭后去散步。",
+        "photo": "go/walk"
+      },
+      {
+        "id": "break",
+        "en": "take a break",
+        "zh": "休息一下",
+        "ipa": "teɪk ə breɪk",
+        "group": "走累了",
+        "hint": "走累了，看到长椅，想停下来歇一会儿。",
+        "note": "这里的 break 指短暂的休息。把 a break 换成 a short break，就能强调只歇一小会儿。",
+        "sentence": "Let's take a break on this bench.",
+        "translation": "我们在这张长椅上歇一歇吧。",
+        "photo": "go/park"
+      }
+    ]
+  },
+  {
+    "id": "school",
+    "en": "School",
+    "zh": "学校",
+    "ipa": "skuːl",
+    "question": "在校园里，你能说出谁在哪里做什么吗？",
+    "patterns": {
+      "read-book": {
+        "phrase": "a book",
+        "activity": "读一本书",
+        "explanation": "read a book 是读一本书。"
+      },
+      "read-notebook": {
+        "phrase": "from a notebook",
+        "activity": "照着笔记本朗读",
+        "explanation": "from 指读的内容来自笔记本。"
+      },
+      "write-book": {
+        "phrase": "a book review",
+        "activity": "写一篇书评",
+        "explanation": "a book review 是一篇书评，写下了你对书的看法。"
+      },
+      "write-notebook": {
+        "phrase": "in a notebook",
+        "activity": "，把字写在笔记本上",
+        "explanation": "在笔记本里写字，介词用 in。"
+      }
+    },
+    "nodes": [
+      {
+        "id": "teacher",
+        "en": "teacher",
+        "zh": "老师",
+        "ipa": "ˈtiːtʃɚ",
+        "group": "人物",
+        "hint": "看看单词表前面的人。想想“教”这个动作是谁做的。",
+        "note": "teach 是“教”，加上 -er 变成教别人的人。说一位老师用 a teacher。",
+        "sentence": "Our teacher tells us a story.",
+        "translation": "我们的老师给我们讲故事。",
+        "photo": "learn/teacher"
+      },
+      {
+        "id": "student",
+        "en": "student",
+        "zh": "学生",
+        "ipa": "ˈstuːdənt",
+        "group": "人物",
+        "hint": "这位拿着铅笔的小朋友在学校里是什么身份？",
+        "note": "一名学生用 a student。说全班的学生时，记得给 student 加上 s。",
+        "sentence": "I am a student at this school.",
+        "translation": "我是这所学校的学生。",
+        "photo": "make/homework"
+      },
+      {
+        "id": "read",
+        "en": "read",
+        "zh": "读；阅读",
+        "ipa": "riːd",
+        "group": "动作",
+        "hint": "两个人一起看书。这个词里有两个挨在一起的元音字母。",
+        "note": "读一本书用 read a book。说昨天读过了，read 拼法不变，读音变成 /rɛd/，跟 red 一样。",
+        "sentence": "We read together every day.",
+        "translation": "我们每天一起读书。",
+        "photo": "learn/books"
+      },
+      {
+        "id": "write",
+        "en": "write",
+        "zh": "写",
+        "ipa": "raɪt",
+        "group": "动作",
+        "hint": "看笔尖留下的字。这个词开头的第一个字母不发音。",
+        "note": "把字写在本子里用 write in a notebook。write 和表示“右边”的 right 听起来一样，拼法不同。",
+        "sentence": "I write my name in my notebook.",
+        "translation": "我把名字写在笔记本里。",
+        "photo": "mindmaps/write"
+      },
+      {
+        "id": "book",
+        "en": "book",
+        "zh": "书",
+        "ipa": "bʊk",
+        "group": "物品",
+        "hint": "看台灯下的书页和书签。这个词中间有两个相同的字母。",
+        "note": "一本书是 a book。把 story 放在前面，就能组成 storybook（故事书）。",
+        "sentence": "This book is about animals.",
+        "translation": "这本书讲的是动物。",
+        "photo": "borrow/book"
+      },
+      {
+        "id": "notebook",
+        "en": "notebook",
+        "zh": "笔记本",
+        "ipa": "ˈnoʊtbʊk",
+        "group": "物品",
+        "hint": "彩笔下面是什么？把“笔记”和“书”拼成一个词。",
+        "note": "note（笔记）和 book（书）合在一起写成 notebook。别把中间的 e 弄丢了。",
+        "sentence": "My notebook is on the desk.",
+        "translation": "我的笔记本在课桌上。",
+        "photo": "mindmaps/notebook"
+      },
+      {
+        "id": "classroom",
+        "en": "classroom",
+        "zh": "教室",
+        "ipa": "ˈklæsruːm",
+        "group": "地点",
+        "hint": "有一排排课桌，前面还有黑板。把“班级”和“房间”拼在一起。",
+        "note": "class 和 room 连在一起就是 classroom。说“在教室里”时，别忘了前面的 in the。",
+        "sentence": "We read in the classroom.",
+        "translation": "我们在教室里读书。",
+        "photo": "go/classroom"
+      },
+      {
+        "id": "library",
+        "en": "library",
+        "zh": "图书馆",
+        "ipa": "ˈlaɪbreri",
+        "group": "地点",
+        "hint": "书架一排排，从这里可以把书借回家。",
+        "note": "在图书馆读书用 in the library。从图书馆借书时，换成 from the library。",
+        "sentence": "We borrow books from the library.",
+        "translation": "我们从图书馆借书。",
+        "photo": "bring/library"
+      }
+    ]
+  },
+  {
+    "id": "happy",
+    "en": "happy",
+    "zh": "开心的",
+    "ipa": "ˈhæpi",
+    "question": "见到朋友、画完一幅画，怎么说出不同的开心？",
+    "nodes": [
+      {
+        "id": "glad",
+        "en": "glad",
+        "zh": "高兴的；庆幸的",
+        "ipa": "ɡlæd",
+        "group": "近义词",
+        "hint": "好久不见的朋友来了，跟他打个招呼。想想表示“很高兴见到你”的短词。",
+        "note": "见到朋友可以说 I'm glad to see you! 这里 glad 放在 be 动词后面。说“一个开心的孩子”更常用 a happy child。",
+        "sentence": "I'm glad to see you!",
+        "translation": "见到你真高兴！",
+        "photo": "speaking/friends"
+      },
+      {
+        "id": "pleased",
+        "en": "pleased",
+        "zh": "满意的；高兴的",
+        "ipa": "pliːzd",
+        "group": "近义词",
+        "hint": "想象你刚画完一幅画，觉得画得很合心意。",
+        "note": "对一件事很满意，可以用 pleased with。初次见面也能说 Pleased to meet you.（很高兴认识你。）",
+        "sentence": "I'm pleased with my painting.",
+        "translation": "我对自己的画很满意。",
+        "photo": "make/art"
+      },
+      {
+        "id": "sad",
+        "en": "sad",
+        "zh": "难过的",
+        "ipa": "sæd",
+        "group": "反义词",
+        "hint": "想象好朋友要搬走了。用三个字母说出舍不得的心情。",
+        "note": "sad 常说因为失去或分别而伤心。可以用 feel sad 说自己的感受，也可以问别人 Are you sad?",
+        "sentence": "I feel sad when my friend moves away.",
+        "translation": "好朋友搬走时，我很难过。",
+        "photo": "mindmaps/sad"
+      },
+      {
+        "id": "unhappy",
+        "en": "unhappy",
+        "zh": "不开心的；不满意的",
+        "ipa": "ʌnˈhæpi",
+        "group": "反义词",
+        "hint": "雨下得好大，野餐泡汤了。在中心词前加两个字母试试。",
+        "note": "un- 在这里表示“不”。unhappy 可以指心里难过，也能表示对某件事不满意，和 sad 的用法有交叉。",
+        "sentence": "I'm unhappy because we can't have our picnic.",
+        "translation": "我们没法去野餐了，我不开心。",
+        "photo": "borrow/umbrella"
+      },
+      {
+        "id": "happily",
+        "en": "happily",
+        "zh": "开心地",
+        "ipa": "ˈhæpəli",
+        "group": "同根词",
+        "hint": "看看为球队欢呼的小观众。怎么欢呼的？“开心地”修饰这个动作。",
+        "note": "把 happy 末尾的 y 换成 i，再加 -ly。happily 说明动作是怎么做的，比如 smile happily（开心地笑）。",
+        "sentence": "The children cheer happily.",
+        "translation": "孩子们开心地欢呼。",
+        "photo": "speaking/cheer"
+      },
+      {
+        "id": "happiness",
+        "en": "happiness",
+        "zh": "幸福；快乐",
+        "ipa": "ˈhæpinəs",
+        "group": "同根词",
+        "hint": "听到小朋友的笑声，你想到了哪种感受？要用一个名词。",
+        "note": "把 happy 末尾的 y 换成 i，再加 -ness。“我很开心”用 I'm happy. 说起“快乐”这种感受时用 happiness。",
+        "sentence": "Your smile brings me happiness.",
+        "translation": "你的笑容给我带来快乐。",
+        "photo": "mindmaps/happiness"
+      },
+      {
+        "id": "feel-happy",
+        "en": "feel happy",
+        "zh": "感到开心",
+        "ipa": "fiːl ˈhæpi",
+        "group": "常用表达",
+        "hint": "小狗叼着球跑过来了。用“感到”加上中心词说说你的心情。",
+        "note": "feel 后面用 happy 说明你的感受。对比 I smile happily.（我开心地笑。）这里 happily 说明怎么笑。",
+        "sentence": "I feel happy when I play with my dog.",
+        "translation": "和小狗一起玩时，我感到很开心。",
+        "photo": "bring/dog"
+      },
+      {
+        "id": "happy-family",
+        "en": "a happy family",
+        "zh": "幸福的一家人",
+        "ipa": "ə ˈhæpi ˈfæməli",
+        "group": "常用表达",
+        "hint": "看看木栈道上一起出游的一家人。把中心词放在“家庭”前面。",
+        "note": "happy 放在名词前可以说这个人或这一家人怎么样。换成 a happy child，就是“一个开心的孩子”。",
+        "sentence": "We are a happy family.",
+        "translation": "我们是幸福的一家人。",
+        "photo": "mindmaps/family"
+      }
+    ]
+  }
+]

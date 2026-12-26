@@ -1,0 +1,471 @@
+/* 同一张图的回忆、配对、口述分别保留本页练习进度，不改词卡的掌握标记。 */
+(() => {
+  'use strict';
+  const root = document.querySelector('.mm');
+  if (!root) return;
+  const $ = selector => root.querySelector(selector);
+  const maps = JSON.parse(document.getElementById('mind-maps-data').textContent);
+  const map = maps.find(item => item.id === root.dataset.map);
+  const nodes = map.nodes;
+  const byId = new Map(nodes.map(item => [item.id, item]));
+  const cards = [...root.querySelectorAll('.mm-branch')];
+  const dialog = $('.mm-dialog');
+  const board = $('.mm-board');
+  const bank = $('.mm-bank');
+  const prompt = $('#mm-question');
+  const message = $('#mm-message');
+  const talk = $('.mm-talk');
+  const rounds = {};
+  const school = map.id === 'school';
+  const builder = () => mode === 'talk' && school;
+  let mode = 'look';
+  let detail;
+  let round;
+  let speech = 0;
+
+  function stopAudio() {
+    speech++;
+    window.TTS?.stopSequence();
+    root.querySelectorAll('.mm-speech').forEach(el => { el.hidden = true; });
+  }
+
+  // 用共用的发音人、音量和语速。失败时在当前练习或对话框内提示，仍可看文字作答。
+  root.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-say]');
+    if (!trigger) return;
+    event.stopPropagation(); // 由这里传入失败处理，避免页面级点读委托再读一遍。
+    stopAudio();
+    const id = speech;
+    const status = $(dialog.open ? '.mm-dialog .mm-speech' : '.mm-sheet .mm-speech');
+    const fail = () => {
+      if (id !== speech) return;
+      status.textContent = '暂时无法点读。可以先看英文跟读，或在朗读设置中选择其他发音人。';
+      status.hidden = false;
+    };
+    if (!window.TTS) return fail();
+    window.TTS.speak(trigger.dataset.say, {lang: 'en-US', onerror: fail});
+  });
+
+  function element(tag, text, className) {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    if (className) el.className = className;
+    return el;
+  }
+
+  function button(label, handler, className) {
+    const el = element('button', label, className);
+    el.type = 'button';
+    if (handler) el.addEventListener('click', handler);
+    return el;
+  }
+
+  function sayButton(text) {
+    const el = button('', null, 'mm-audio');
+    el.setAttribute('aria-label', '朗读 ' + text);
+    el.dataset.say = text;
+    el.append($('.mm-hub svg').cloneNode(true));
+    return el;
+  }
+
+  function credit(container, photo) {
+    container.replaceChildren();
+    for (const [name, url] of [[photo.author, photo.url], [photo.license, photo.license_url]]) {
+      const a = element('a', name);
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      container.append(container.childNodes.length ? ' · ' : '摄影 ', a);
+    }
+  }
+
+  // 曲线和节点使用同一块画布；按真实排版计算端点，缩放、切换侧栏和字号后仍然相连。
+  function drawLines() {
+    const print = $('.mm-paper').clientWidth > 0;
+    const target = print ? $('.mm-paper') : board;
+    if (!target.clientWidth) return;
+    const svg = target.querySelector('.mm-lines');
+    const rect = target.getBoundingClientRect();
+    const hub = $(print ? '.mm-paper-hub' : '.mm-hub').getBoundingClientRect();
+    const center = (hub.top + hub.height / 2 - rect.top) * 1000 / rect.height;
+    const fragment = document.createDocumentFragment();
+    const vertical = !print && getComputedStyle(board).getPropertyValue('--stack').trim() === '1';
+    const branches = print ? target.querySelectorAll('article') : cards;
+    branches.forEach((card, index) => {
+      const box = card.getBoundingClientRect();
+      const left = box.left < hub.left;
+      const x = ((vertical ? box.left : left ? box.right : box.left) - rect.left) * 1000 / rect.width;
+      const y = (box.top + box.height / 2 - rect.top) * 1000 / rect.height;
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      const mid = (500 + x) / 2;
+      const spine = x * 0.34;
+      path.setAttribute('d', vertical
+        ? `M500 ${center} H${spine} V${y} H${x}`
+        : `M500 ${center} C${mid} ${center} ${mid} ${y} ${x} ${y}`);
+      path.style.stroke = getComputedStyle(cards[index]).getPropertyValue('--twig');
+      fragment.append(path);
+    });
+    svg.replaceChildren(fragment);
+  }
+  const resize = new ResizeObserver(drawLines);
+  resize.observe(board);
+  resize.observe($('.mm-paper'));
+  window.matchMedia('print').addEventListener('change', drawLines);
+
+  function linkNode(id) {
+    const url = new URL(location.href);
+    url.searchParams.set('map', map.id);
+    if (id) url.searchParams.set('node', id);
+    else url.searchParams.delete('node');
+    history.replaceState(null, '', url);
+  }
+
+  function openDetail(node) {
+    stopAudio();
+    detail = node;
+    const learning = mode === 'look';
+    if (learning) linkNode(node.id);
+    const photo = $('.mm-dialog img');
+    photo.src = node.photo.src;
+    photo.alt = node.photo.alt;
+    credit($('.mm-dialog figcaption'), node.photo);
+    $('#mm-term').textContent = node.en;
+    $('.mm-pair button').dataset.say = node.en;
+    $('.mm-pair button').setAttribute('aria-label', '朗读 ' + node.en);
+    $('.mm-meaning').textContent = '/' + node.ipa + '/　' + node.zh;
+    $('.mm-example').dataset.say = node.sentence;
+    $('.mm-example span').textContent = node.sentence;
+    $('.mm-example small').textContent = node.translation;
+    $('.mm-note').textContent = node.note;
+    $('.mm-browse').hidden = !learning;
+    $('.mm-rate').hidden = learning;
+    $('.mm-browse span').textContent = (nodes.indexOf(node) + 1) + ' / ' + nodes.length;
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+
+  function step(delta) {
+    openDetail(nodes[(nodes.indexOf(detail) + delta + nodes.length) % nodes.length]);
+  }
+  $('[data-prev]').addEventListener('click', () => step(-1));
+  $('[data-next]').addEventListener('click', () => step(1));
+  dialog.addEventListener('keydown', event => {
+    if (mode !== 'look') return;
+    if (event.key === 'ArrowLeft') step(-1);
+    if (event.key === 'ArrowRight') step(1);
+  });
+  dialog.addEventListener('close', () => {
+    stopAudio();
+    if (mode === 'look') linkNode('');
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  });
+
+  function shuffle(items) {
+    const copy = [...items];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  const instructions = {
+    look: map.question,
+    recall: '看图说英语，再点照片核对。',
+    fit: '把英文放回对应的照片旁。',
+    talk: school ? '选一个人、一种动作、一样物品和一个地点。' : '看照片和中文，试着说出完整的一句话。',
+  };
+
+  function newRound(items) {
+    return {
+      pool: shuffle(items), done: new Set(), again: new Set(), chosen: null, revealed: false,
+    };
+  }
+
+  function focusExercise() {
+    const first = mode === 'recall' ? $('.mm-branch.is-blank .mm-card')
+      : mode === 'fit' ? bank.querySelector('button') : talk.querySelector('button');
+    first.focus({preventScroll: true});
+    first.scrollIntoView({block: 'nearest', behavior: 'instant'});
+  }
+
+  function restart(items = nodes) {
+    stopAudio();
+    round = rounds[mode] = newRound(items);
+    paint();
+    focusExercise();
+  }
+
+  function change(next) {
+    stopAudio();
+    mode = root.dataset.mode = next;
+    if (mode !== 'look' && !builder() && !rounds[mode]) rounds[mode] = newRound(nodes);
+    round = rounds[mode];
+    root.querySelectorAll('.mm-modes button').forEach(el => {
+      el.setAttribute('aria-pressed', String(el.dataset.mode === mode));
+    });
+    $('.mm-search').hidden = mode !== 'look';
+    $('.mm-more').hidden = mode !== 'look';
+    $('.mm-instruction').hidden = mode !== 'look';
+    $('.mm-field').hidden = mode === 'talk';
+    $('.mm-exercise').hidden = mode === 'look' || builder();
+    $('.mm-progress').hidden = mode === 'look' || builder();
+    $('.mm-credits').hidden = mode !== 'look';
+    prompt.textContent = instructions[mode];
+    paint();
+  }
+
+  function paint() {
+    const complete = round && round.done.size === round.pool.length;
+    $('.mm-finish').hidden = !complete;
+    bank.hidden = mode !== 'fit' || complete;
+    talk.hidden = mode !== 'talk' || Boolean(complete);
+    message.textContent = '';
+    if (round) {
+      $('#mm-count').textContent = '已完成 ' + round.done.size + ' / ' + round.pool.length;
+      if (complete) {
+        const n = round.again.size;
+        message.textContent = n ? '这一轮完成了！还有 ' + n + ' 个分支可以再练一遍。' : '这一轮完成了！';
+        $('[data-retry]').hidden = !n;
+        $('[data-retry]').textContent = '再练这 ' + n + ' 个';
+      } else if (mode === 'recall') {
+        message.textContent = '先自己想一想。需要线索时，点分支旁的问号。';
+      } else if (mode === 'fit') {
+        message.textContent = '先选英文，再点照片。也可以直接拖过去。';
+      }
+    }
+    if (mode !== 'talk') cards.forEach(paintCard);
+    if (!bank.hidden) drawBank();
+    if (!talk.hidden) {
+      if (builder()) buildSchool();
+      else speakSentence();
+    }
+  }
+
+  function paintCard(card, index) {
+    const node = nodes[index];
+    const outside = Boolean(round && !round.pool.includes(node));
+    const done = Boolean(round?.done.has(node.id));
+    const hidden = mode !== 'look' && !(done || outside);
+    card.classList.toggle('is-lit', done);
+    card.classList.toggle('is-resting', outside);
+    card.classList.toggle('is-blank', hidden);
+    card.querySelector('.mm-card').disabled = done || outside;
+    card.querySelector('.mm-card').setAttribute('aria-haspopup', mode === 'fit' ? 'false' : 'dialog');
+    card.querySelector('strong').textContent = hidden ? '···' : node.en;
+    const audio = card.querySelector('.mm-audio');
+    audio.hidden = hidden || outside;
+    const hint = card.querySelector('.mm-hint');
+    hint.hidden = !hidden || mode !== 'recall';
+    card.querySelector('.mm-group').textContent = done ? '✓ ' + node.group : node.group;
+  }
+
+  function finishItem(node, later) {
+    if (!round.pool.includes(node) || round.done.has(node.id)) return;
+    stopAudio();
+    if (later) round.again.add(node);
+    round.done.add(node.id);
+    round.revealed = false;
+    round.chosen = null;
+    paint();
+    if (round.done.size === round.pool.length) {
+      $('.mm-finish button:not([hidden])').focus();
+      window.StudyEffects?.celebrate({key: 'map-' + map.id + '-' + mode, target: message});
+    } else {
+      if (mode === 'fit') message.textContent = '配对成功！' + node.en + ' · ' + node.zh;
+      focusExercise();
+    }
+  }
+
+  $('.mm-rate').addEventListener('click', event => {
+    const choice = event.target.closest('button');
+    if (!choice) return;
+    dialog.close();
+    finishItem(detail, choice.dataset.rate === 'later');
+  });
+
+  function choose(node) {
+    round.chosen = node;
+    for (const chip of bank.children) chip.setAttribute('aria-pressed', String(chip.dataset.word === node.id));
+    message.textContent = '“' + node.en + '” 应该放在哪里？';
+  }
+
+  function drawBank() {
+    bank.replaceChildren();
+    for (const node of round.pool) {
+      if (round.done.has(node.id)) continue;
+      const chip = button(node.en, () => choose(node));
+      chip.lang = 'en';
+      chip.dataset.word = node.id;
+      chip.draggable = true;
+      chip.setAttribute('aria-pressed', String(round.chosen === node));
+      chip.addEventListener('dragstart', event => {
+        choose(node);
+        event.dataTransfer.setData('application/x-word-map', node.id);
+        event.dataTransfer.effectAllowed = 'move';
+      });
+      bank.append(chip);
+    }
+  }
+
+  function match(node) {
+    if (!round.chosen) {
+      message.textContent = '先从上面的词条中选一个英文。';
+      bank.querySelector('button')?.focus();
+    } else if (round.chosen === node) {
+      finishItem(node, false);
+    } else {
+      round.again.add(round.chosen);
+      message.textContent = '再试试。' + round.chosen.hint;
+    }
+  }
+
+  cards.forEach((card, index) => {
+    const node = nodes[index];
+    const hint = button('?', () => {
+      round.again.add(node);
+      message.textContent = node.zh + ' · ' + node.hint;
+      message.scrollIntoView({block: 'nearest'});
+    }, 'mm-hint');
+    hint.setAttribute('aria-label', '提示 · ' + node.zh);
+    card.append(hint);
+    const open = card.querySelector('.mm-card');
+    open.addEventListener('click', () => mode === 'fit' ? match(node) : openDetail(node));
+    card.addEventListener('dragover', event => {
+      if (mode !== 'fit' || open.disabled || !event.dataTransfer.types.includes('application/x-word-map')) return;
+      event.preventDefault();
+      card.classList.add('is-target');
+    });
+    card.addEventListener('dragleave', event => {
+      if (!card.contains(event.relatedTarget)) card.classList.remove('is-target');
+    });
+    card.addEventListener('drop', event => {
+      card.classList.remove('is-target');
+      if (mode !== 'fit' || open.disabled || event.dataTransfer.getData('application/x-word-map') !== round.chosen?.id) return;
+      event.preventDefault();
+      match(node);
+    });
+  });
+
+  function speakSentence() {
+    const node = round.pool[round.done.size];
+    const figure = element('figure');
+    const image = element('img');
+    image.src = node.photo.src;
+    image.alt = node.photo.alt;
+    const caption = element('figcaption');
+    credit(caption, node.photo);
+    figure.append(image, caption);
+    const part = element('div', '', 'mm-speaking');
+    part.append(element('h3', node.translation), element('p', '试着用“' + node.zh + '”的英文说一遍。'));
+    if (!round.revealed) {
+      part.append(button('听示范，核对句子', () => {
+        round.revealed = true;
+        speakSentence();
+        const read = talk.querySelector('[data-say]');
+        read.focus({preventScroll: true});
+        read.click();
+      }, 'mm-primary'));
+    } else {
+      const pair = element('div', '', 'mm-pair');
+      const model = element('strong', node.sentence);
+      model.lang = 'en';
+      pair.append(model, sayButton(node.sentence));
+      const actions = element('div', '', 'mm-rate');
+      actions.append(button('再练一次', () => finishItem(node, true)), button('我说出来了', () => finishItem(node, false), 'mm-primary'));
+      part.append(pair, element('p', node.note), actions);
+    }
+    talk.replaceChildren(figure, part);
+  }
+
+  // 每对选项对应一根分支。整句要随动词、宾语一起变，不能把词卡简单拼起来。
+  const schoolChoices = [0, 2, 4, 6];
+  function buildSchool() {
+    const choices = element('div', '', 'mm-choices');
+    schoolChoices.forEach((active, slot) => {
+      const group = element('fieldset');
+      group.append(element('legend', nodes[active].group));
+      for (let i = slot * 2; i < slot * 2 + 2; i++) {
+        const item = nodes[i];
+        const option = button('', () => {
+          schoolChoices[slot] = i;
+          group.querySelectorAll('button').forEach(el => el.setAttribute('aria-pressed', String(el === option)));
+          stopAudio();
+          schoolSentence();
+        });
+        const img = element('img');
+        img.src = item.photo.src;
+        img.alt = '';
+        option.setAttribute('aria-pressed', String(i === active));
+        const word = element('b', item.en);
+        word.lang = 'en';
+        option.append(img, word, element('small', item.zh));
+        group.append(option);
+      }
+      choices.append(group);
+    });
+    talk.replaceChildren(choices, element('div', '', 'mm-made'));
+    schoolSentence();
+  }
+
+  function schoolSentence() {
+    const [who, action, object, where] = schoolChoices.map(i => nodes[i]);
+    const verb = action.en + 's';
+    const {phrase, activity, explanation} = map.patterns[action.id + '-' + object.id];
+    const sentence = `The ${who.en} ${verb} ${phrase} in the ${where.en}.`;
+    const made = $('.mm-made');
+    const reveal = button('说完了，看例句', () => {
+      const model = element('div', '', 'mm-pair');
+      const words = element('strong', sentence);
+      words.lang = 'en';
+      const read = sayButton(sentence);
+      model.append(words, read);
+      reveal.replaceWith(model, element('p', explanation + '主语是 The ' + who.en + '，说平常做的事时用 ' + verb + '。换成 I 或 you 就用 ' + action.en + '。'));
+      read.focus({preventScroll: true});
+    }, 'mm-primary');
+    made.replaceChildren(element('h3', who.zh + '在' + where.zh + '里' + activity + '。'), reveal);
+  }
+
+  $('.mm-modes').addEventListener('click', event => {
+    const tab = event.target.closest('button');
+    if (tab) change(tab.dataset.mode);
+  });
+  $('[data-restart]').addEventListener('click', () => restart());
+  $('[data-again]').addEventListener('click', () => restart());
+  $('[data-look]').addEventListener('click', () => {
+    change('look');
+    $('.mm-modes [data-mode="look"]').focus();
+  });
+  $('[data-retry]').addEventListener('click', () => restart(round.again));
+  $('#mm-query').addEventListener('input', event => {
+    const query = event.target.value.trim().toLowerCase();
+    const hits = $('#mm-hits');
+    hits.replaceChildren();
+    if (!query) return;
+    for (const chart of maps) {
+      for (const item of chart.nodes) {
+        if (![item.en, item.zh, item.group].some(term => term.toLowerCase().includes(query))) continue;
+        const link = element('a', chart.en + ' · ' + item.en + '　' + item.zh);
+        link.href = '?map=' + chart.id + '&node=' + item.id;
+        hits.append(link);
+      }
+    }
+    if (!hits.childElementCount) hits.textContent = '没有找到，试试另一个词。';
+  });
+  root.querySelectorAll('[data-print]').forEach(el => el.addEventListener('click', () => {
+    stopAudio();
+    root.classList.toggle('mm-blank-print', el.dataset.print === 'blank');
+    window.print();
+  }));
+  window.addEventListener('afterprint', () => root.classList.remove('mm-blank-print'));
+  window.addEventListener('pagehide', stopAudio);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopAudio(); });
+
+  change('look');
+  if (root.dataset.selected) openDetail(byId.get(root.dataset.selected));
+})();
