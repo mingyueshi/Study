@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "886190817490e78d1814cc67b6cb2911771feba8",
+      "date": "2026-12-26",
+      "title": "新增 take、School、happy 英语单词思维导图与互动记忆练习"
+    },
+    {
       "revision": "6c398a85a73dfddf75cc6b5c702b62dfd52750d0",
       "date": "2026-12-26",
       "title": "修复基础包升级保护、同形词待办和 Wiktionary 词典数据"
