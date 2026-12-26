@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "6c398a85a73dfddf75cc6b5c702b62dfd52750d0",
+      "date": "2026-12-26",
+      "title": "修复基础包升级保护、同形词待办和 Wiktionary 词典数据"
+    },
+    {
       "revision": "8f0826ad08e7fac3597967e43eafc8f762c3942e",
       "date": "2026-12-26",
       "title": "接入 Wiktionary 词典来源并实现基础包只增升级路径"
