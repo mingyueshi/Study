@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "dd1101c8e6c0767c874f064b4921ce2ccf085c6c",
+      "date": "2026-12-27",
+      "title": "扩充词以类聚课程，新增专项练习、间隔复习和词汇成长报告"
+    },
+    {
       "revision": "c47b9561493a34d1777c651386041945c982cce0",
       "date": "2026-12-26",
       "title": "新增 weather、job、rhyme 英语单词思维导图与听音找图练习"
