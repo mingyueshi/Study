@@ -161,7 +161,7 @@ class TreeGrowthTests(TestCase):
 
     def test_every_question_can_be_displayed_without_per_question_queries(self):
         links, families, transfers = question_index()
-        self.assertEqual((len(links), len(families), len(transfers)), (935, 100, 258))
+        self.assertEqual((len(links), len(families), len(transfers)), (1382, 100, 258))
         self.assertIn('transfer-running', families['run'])
         TreeReviewAttempt.objects.bulk_create([
             TreeReviewAttempt(user=self.child, event_id=uuid4(), day=self.today, step=0, due=self.today,
@@ -172,6 +172,6 @@ class TreeGrowthTests(TestCase):
             page = self.client.get(self.url)
         self.assertEqual(page.context['families']['practised'], 100)
         self.assertEqual(len(page.context['skills']), 23)
-        self.assertEqual(page.context['error_count'], 935)
-        self.assertEqual(page.context['day_count'], 935)
+        self.assertEqual(page.context['error_count'], 1382)
+        self.assertEqual(page.context['day_count'], 1382)
         self.assertContains(page, 'data-state="practised"', count=100)

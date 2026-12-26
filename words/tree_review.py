@@ -16,7 +16,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
 
 from .models import TreeReviewAttempt
-from .tree_practice import get_questions
+from .tree_practice import answer_mode, get_questions
 
 INTERVALS = (1, 3, 7, 14, 30)
 
@@ -58,7 +58,7 @@ def mark_answer(question, answer):
             raise ValueError
         word = typed_word(answer['word'])
         return [mark, word, reason], mark in question['marks'] and word == question['answer'] and reason == 0
-    if question.get('transfer_mode', kind) in ('spell', 'fill', 'reading'):
+    if answer_mode(question) in ('spell', 'fill', 'reading'):
         answer = typed_word(answer)
     elif not isinstance(answer, str) or not answer.strip() or len(answer) > 100:
         raise ValueError

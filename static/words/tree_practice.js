@@ -10,6 +10,11 @@
   const links = [...document.querySelectorAll('[data-practice-kind]')];
   const names = new Map(links.map(link => [link.dataset.practiceKind, link.querySelector('span').textContent]));
   const sizes = [...root.querySelectorAll('[data-round-size]')];
+  const picker = get('recall-picker');
+  const modes = [...picker.querySelectorAll('[data-recall-mode]')];
+  const labels = new Map(modes.map(el => [el.dataset.recallMode, el.querySelector('span').textContent]));
+  let recallMode = picker.querySelector('[aria-current]').dataset.recallMode;
+  get('round').before(picker);
   const storageKey = 'words_tree_mistakes_v1:' + root.dataset.owner;
   const form = get('exercise');
   const spelling = get('spell');
@@ -29,6 +34,8 @@
   let resume = null, originId = null;
   const tracker = createTreeReview(root, questions, byId, () => mistakes, start);
   const listening = q => q.kind === 'listen' || q.transfer_mode === 'listen';
+  const pictured = q => q.kind === 'picture' || q.recall_mode === 'image';
+  const inMode = q => kind !== 'recall' || recallMode === 'all' || q.recall_mode === recallMode;
   let hintIndex, completed, storyKey;
   const writing = createTreeWriting({get, byId, button, shuffle, setAnswer, stopAudio, choose(key) {
     storyKey = key;
@@ -91,7 +98,7 @@
   // 混合轮每次从各题型取一题，轮内不重复。
   function draw(first) {
     const groups = [...names.keys()].filter(key => key !== 'all' && (kind === 'all' || kind === key))
-      .map(key => shuffle(questions.filter(q => q.kind === key)));
+      .map(key => shuffle(questions.filter(q => q.kind === key && inMode(q))));
     const list = [];
     while (groups.some(group => group.length)) {
       for (const group of shuffle(groups)) if (group.length) list.push(group.pop());
@@ -118,21 +125,26 @@
   function revealHint(failed = false) {
     hinted = true;
     get('hint-text').hidden = false;
-    if (question.kind === 'fill') {
-      const steps = [question.hint, question.hint2, question.formation];
+    if (question.hint2) {
+      const steps = [question.hint, question.hint2];
+      if (question.formation) steps.push(question.formation);
       hintIndex++;
       get('hint-text').textContent = steps.slice(0, hintIndex).join('　');
       get('hint').hidden = hintIndex === steps.length;
       get('hint').textContent = hintIndex === 1 ? '再看构词提示' : '看变化和答案';
       return;
     }
-    get('hint-text').textContent = (failed ? '暂时无法朗读，请根据提示选择。' : '提示 · ') + question.hint;
+    get('hint-text').textContent = (failed ? '暂时无法朗读，请根据文字提示作答。' : '提示 · ') + question.hint;
     get('hint').hidden = true;
     unlockOptions();
   }
 
   function unlockOptions() {
     for (const option of options.children) option.disabled = false;
+    if (question.recall_mode === 'audio') {
+      spelling.disabled = false;
+      spelling.placeholder = '在这里拼出单词';
+    }
   }
 
   function setAnswer(value) {
@@ -267,17 +279,19 @@
     setAnswer('');
     progress(index);
     form.dataset.question = q.id;
-    get('kind-name').textContent = names.get(q.kind);
-    get('kind-name').hidden = !review && kind !== 'all';
+    const dictation = q.recall_mode === 'audio';
+    const sentence = q.kind === 'homophone' || (dictation && q.skill === 'homophone');
+    get('kind-name').textContent = labels.get(q.recall_mode) || names.get(q.kind);
+    get('kind-name').hidden = !review && kind !== 'all' && !(kind === 'recall' && recallMode === 'all');
     get('prompt').textContent = q.prompt;
     get('target').hidden = !q.target || q.kind === 'reading';
     get('target').textContent = q.target;
-    showImage(get('picture'), q.kind === 'picture' && q);
+    showImage(get('picture'), pictured(q) && q);
     showImage(get('result-image'), null);
-    listen.hidden = !listening(q) && q.kind !== 'homophone';
-    listen.textContent = q.kind === 'homophone' ? '听句子' : '听单词';
+    listen.hidden = !listening(q) && !sentence && !dictation;
+    listen.textContent = sentence ? '听句子' : '听单词';
     hintIndex = 0;
-    get('hint').textContent = q.kind === 'fill' ? '看词性提示' : '看提示';
+    get('hint').textContent = q.formation && q.hint2 ? '看词性提示' : '看提示';
     writing.show(q, completed);
     preview.hidden = !['odd', 'form', 'meaning', 'apply', 'context'].includes(q.kind);
     preview.textContent = q.kind === 'meaning' ? '听单词' : '听所选单词';
@@ -301,11 +315,12 @@
     // 长题面先留出作答空间，复习工具仍在本页并跟随键盘阅读顺序。
     const live = get('practice-live');
     const hub = get('review-hub');
-    if (['reading', 'correct', 'fill'].includes(kind)) live.append(hub);
+    if (root.dataset.planTitle || ['reading', 'correct', 'fill', 'recall'].includes(kind)) live.append(hub);
     else live.prepend(hub);
     get('round-title').textContent = review ? title : names.get(kind);
     get('setup').hidden = review;
     get('reading-picker').hidden = review || kind !== 'reading';
+    picker.hidden = review || kind !== 'recall';
     get('sizes').hidden = kind === 'reading';
     get('leave-review').hidden = !review;
     get('leave-review').textContent = resume ? '返回原练习' : '返回专项练习';
@@ -355,7 +370,13 @@
       link.href = '?root=practice&kind=' + key + param + '#tree-workspace';
     }
     // 小题组只显示实际能抽到的题数。回到普通题组时保留此前的每轮题数。
-    const count = kind === 'all' ? questions.length : questions.filter(q => q.kind === kind).length;
+    for (const el of modes) {
+      const mode = el.dataset.recallMode;
+      el.href = '?root=practice&kind=recall&mode=' + mode + '&size=' + size + '#tree-workspace';
+      if (mode === recallMode) el.setAttribute('aria-current', 'true');
+      else el.removeAttribute('aria-current');
+    }
+    const count = kind === 'all' ? questions.length : questions.filter(q => q.kind === kind && inMode(q)).length;
     const active = Number(size) >= count ? 'all' : size;
     for (const el of sizes) {
       const value = el.dataset.roundSize;
@@ -366,6 +387,10 @@
     if (focus) {
       url.searchParams.set('kind', kind);
       url.searchParams.delete('plan');
+      url.searchParams.delete('step');
+      delete root.dataset.planTitle;
+      url.searchParams.delete('mode');
+      if (kind === 'recall' && recallMode !== 'all') url.searchParams.set('mode', recallMode);
       url.searchParams.delete('passage');
       url.searchParams.delete('size');
       if (kind === 'reading') url.searchParams.set('passage', storyKey);
@@ -374,9 +399,7 @@
       history.replaceState(history.state, '', url);
     } else if (document.getElementById('tree-personal')) {
       const list = JSON.parse(document.getElementById('tree-personal').textContent).map(id => byId.get(id));
-      const offset = list.indexOf(byId.get(first));
-      if (offset > 0) list.push(...list.splice(0, offset));
-      start(list, {title: '个人复习清单', focus: false});
+      start(list, {title: root.dataset.planTitle, focus: false});
       return;
     }
     start(kind === 'reading' ? writing.readingRound(first) : draw(first), {isReview: false, focus});
@@ -387,17 +410,19 @@
     size = el.dataset.roundSize;
     configure(true);
   };
-  for (const link of links) link.onclick = event => {
+  for (const link of [...links, ...modes]) link.onclick = event => {
     if (event.button !== 0 || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
     event.preventDefault();
-    kind = link.dataset.practiceKind;
+    kind = link.dataset.practiceKind || 'recall';
+    recallMode = link.dataset.recallMode || 'all';
     configure(true);
   };
 
   listen.onclick = () => {
     listen.textContent = '再听一遍';
     if (!checked) unlockOptions();
-    speak(question.speech, () => {
+    const wordOnly = question.recall_mode === 'audio' && question.skill !== 'homophone';
+    speak(wordOnly ? question.word : question.speech, () => {
       if (!checked) revealHint(true);
       else get('speech-error').textContent = '暂时无法朗读，可以先看音标和解析。';
     });
@@ -444,7 +469,8 @@
     }
     get('explanation').textContent = question.explanation;
     writing.feedback(question, answer, completed, !review && kind === 'reading');
-    showImage(get('result-image'), question.image && question.kind !== 'picture' && question);
+    if (question.kind === 'recall' && question.target) get('target').textContent = question.speech;
+    showImage(get('result-image'), question.image && !pictured(question) && question);
     const activity = tracker.followUp(question, round.slice(index + 1), originId);
     get('follow').hidden = !activity;
     if (activity) {

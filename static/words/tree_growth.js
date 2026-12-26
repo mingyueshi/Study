@@ -33,5 +33,8 @@
 
   filter.hidden = false;
   search.addEventListener('input', update);
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#word-map' && !search.value) locate();
+  });
   update();
 })();

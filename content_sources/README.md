@@ -64,7 +64,7 @@
 | 词以类聚 · 拼读辨析 | `word-contrasts.json`（成对例词、目标字母、读音、提示和双语例句） | Django 直接读取。见[辨析和听辨练习](../words/tree_data/README.md#拼读辨析) |
 | 词以类聚 · 构词实验室 | `word-lab.json`（词缀、词基、组合、特殊变化和误搭纠正）、`word-lab-demos.json`（分步字母对照） | 引用家谱和构词卡。见[构词实验室](../words/tree_data/README.md#构词实验室) |
 | 词以类聚 · 复合词工坊 | `word-compounds.json`（词块、搭配、词义类型、说明和双语例句） | 用英文词头匹配本地插图。见[复合词工坊](../words/tree_data/README.md#复合词工坊) |
-| 词以类聚 · 专项练习 | `word-practice.json`（基础题与家谱综合应用）、`word-practice-compounds.json`（复合词）、`word-transfer.json` 和 `word-transfer-extra.json`（举一反三）、`word-fill.json`（独立词形填空）、`word-correct.json`（单词纠错）、`word-reading.json`（短文里的单词家族） | 复用课程中的释义、词块、插图、音标和例句。保留稳定题号，见[专项练习](../words/tree_data/README.md#专项练习)和[复习分类](../words/tree_data/README.md#今日复习与薄弱点) |
+| 词以类聚 · 专项练习 | `word-practice.json`（基础题与家谱综合应用）、`word-practice-compounds.json`（复合词）、`word-transfer.json` 和 `word-transfer-extra.json`（举一反三）、`word-fill.json`（独立词形填空）、`word-correct.json`（单词纠错）、`word-reading.json`（短文里的单词家族）、`word-recall-audio.json`、`word-recall-clues.json`、`word-recall-family.json` 和 `word-recall-extra.json`（[独立写词](../words/tree_data/README.md#独立写词)） | 复用课程中的释义、词块、插图、音标和例句。保留稳定题号，见[专项练习](../words/tree_data/README.md#专项练习)和[复习分类](../words/tree_data/README.md#今日复习与薄弱点) |
 | 教材练习 | 与教材共用语数英数据 | `make questionbank-data` |
 | 历史、地理 | `history/`、`history-timeline/`、`geo/`、`geo-map/` | `make study-topics-data` |
 | 天文、文学、科学 | `astro-*`、`lit-*`、`sci-*` 及 `images/` | `make study-topics-data` |

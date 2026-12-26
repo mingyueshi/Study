@@ -244,12 +244,20 @@ def build_questions(data):
     return questions
 
 
+def answer_mode(q):
+    """判分和成长报告按实际作答方式归类。听写有语音示范，只证明拼写。"""
+    if q['kind'] == 'recall':
+        return 'fill' if q['recall_mode'] == 'family' else 'spell'
+    return q.get('transfer_mode', q['kind'])
+
+
 @lru_cache(maxsize=1)
 def get_questions():
     from .tree_compound_practice import get_compound_questions
     from .tree_correct import get_correct_questions
     from .tree_fill import get_fill_questions
     from .tree_reading import get_reading_questions
+    from .tree_recall import get_recall_questions
     from .tree_transfer import get_transfer_questions
     from .tree_transfer_extra import get_extra_questions
 
@@ -261,6 +269,7 @@ def get_questions():
     questions = [*base, *get_compound_questions(), *get_transfer_questions(base),
                  *get_fill_questions(), *get_correct_questions(), *get_reading_questions()]
     questions.extend(get_extra_questions(questions))
+    questions.extend(get_recall_questions(questions))
     require(len({q["id"] for q in questions}) == len(questions), "跨题库题号重复")
     for q in questions:
         require(q.get("skill") in SKILLS, f"缺少复习重点：{q['id']}")

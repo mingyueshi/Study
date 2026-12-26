@@ -126,12 +126,25 @@ async function allQuestions(page) {
       if (['apply', 'context'].includes(q.kind) || q.transfer_mode === 'sentence') {
         check(get('listen').hidden, '提交前隐藏整句朗读');
       }
-      check(get('picture').hidden === (q.kind !== 'picture') && get('result-image').hidden, '配图时机');
+      check(get('picture').hidden === (q.kind !== 'picture' && q.recall_mode !== 'image') && get('result-image').hidden, '配图时机');
       if (q.kind === 'correct') {
         get('typo').children[q.marks[0]].click();
         get('spell').value = miss ? q.typo : q.answer;
         get('spell').dispatchEvent(new Event('input'));
         [...get('reasons').children].find(b => b.textContent === q.reasons[0]).click();
+      } else if (q.kind === 'recall') {
+        check(!get('spell').hidden && get('options').hidden, '独立写词只允许键入');
+        check(get('listen').hidden === (q.recall_mode !== 'audio'), '听写朗读时机');
+        if (q.recall_mode === 'audio') {
+          check(get('spell').disabled, '听写先听示范或看提示');
+          click('listen');
+          check(window.spoken.at(-1).text === (q.skill === 'homophone' ? q.speech : q.word), '听写示范');
+        }
+        if (q.recall_mode === 'image') check(get('picture').getAttribute('src') === q.image, '看图写整词');
+        if (q.recall_mode === 'family') check(get('stem').textContent === q.base, '家谱词基');
+        check(!get('spell').disabled && get('target').textContent === q.target, '独立写词题面');
+        get('spell').value = miss ? 'incorrect' : q.answer.toUpperCase();
+        get('spell').dispatchEvent(new Event('input'));
       } else if (['spell', 'fill', 'reading'].includes(q.transfer_mode || q.kind)) {
         check(!get('spell').hidden && get('options').hidden && get('listen').hidden, '键入题不提前给出答案');
         if (q.base) check(get('stem').textContent === q.base, '显示词基');
@@ -155,6 +168,7 @@ async function allQuestions(page) {
       if (retry) click('hint');
       click('submit');
       check(!get('result').hidden && get('result').classList.contains('is-wrong') === miss, '判定');
+      if (q.kind === 'recall' && q.target) check(get('target').textContent === q.speech, '答后还原原句');
       check(get('explanation').textContent === q.explanation && get('source').getAttribute('href') === q.url, '解析和链接');
       if (['split', 'context'].includes(q.kind)) {
         check(!get('result-image').hidden && get('result-image').getAttribute('src') === q.image, '答后插图');
@@ -167,13 +181,13 @@ async function allQuestions(page) {
       click('next');
     }
     for (let i = 0; i < questions.length; i++) attempt(false);
-    check(get('total').textContent.includes('920 / 935') && wrong.size === 15, '混合轮统计');
+    check(get('total').textContent.includes('1366 / 1382') && wrong.size === 16, '混合轮统计');
     click('redo');
-    for (let i = 0; i < 15; i++) attempt(true);
-    check(get('summary').textContent.includes('看提示后答对 15 题') && get('redo').hidden, '错题反馈');
+    for (let i = 0; i < 16; i++) attempt(true);
+    check(get('summary').textContent.includes('看提示后答对 16 题') && get('redo').hidden, '错题反馈');
     return [coverage.size, kinds.size, wrong.size, get('mistakes').textContent];
   });
-  assert.deepEqual(totals, [935, 15, 0, '0']);
+  assert.deepEqual(totals, [1382, 16, 0, '0']);
 }
 
 async function dailyReview(page) {
@@ -388,6 +402,69 @@ async function writingExercises(page) {
   });
 }
 
+async function recallExercises(page) {
+  const get = key => page.locator('[data-' + key + ']');
+  const route = practice + '&kind=recall&size=all';
+  await page.goto(route + '&mode=audio&question=recall-won');
+  assert.equal(await get('turn').innerText(), '第 1 / 58 题');
+  assert.ok(await get('spell').isDisabled());
+  assert.match(await get('target').innerText(), /sister ___ a prize/);
+  await get('listen').press('Enter');
+  await get('listen').press('Enter');
+  assert.equal(await page.evaluate(() => window.spoken.at(-1).text), 'My sister won a prize for her painting.');
+  await page.evaluate(() => window.spoken.at(-1).onerror());
+  assert.match(await get('hint-text').innerText(), /无法朗读/);
+  await get('spell').fill('WON');
+  await get('spell').press('Enter');
+  assert.match(await get('verdict').innerText(), /看提示后答对/);
+  assert.match(await get('explanation').innerText(), /one/);
+  assert.match(await get('target').innerText(), /sister won/);
+  assert.match(await get('source').getAttribute('href'), /branch=contrast-one-won&word=won/);
+
+  for (const [mode, word] of [['image', 'airplane'], ['definition', 'bilingual']]) {
+    await page.goto(route + '&mode=' + mode + '&question=recall-' + word);
+    assert.equal(await get('exercise').getAttribute('data-question'), 'recall-' + word);
+    assert.ok(await get('builder').isHidden() && await get('options').isHidden());
+    assert.equal(await get('picture').isVisible(), mode === 'image');
+    await get('hint').press('Enter');
+    const first = await get('hint-text').innerText();
+    assert.ok(first && !first.includes(word));
+    await get('hint').press('Enter');
+    const both = await get('hint-text').innerText();
+    assert.ok(both.startsWith(first) && both.length > first.length && !both.includes(word));
+    assert.ok(await get('hint').isHidden());
+    await get('spell').fill(word);
+    await get('spell').press('Enter');
+    assert.match(await get('verdict').innerText(), /看提示后答对/);
+  }
+  await page.goto(route + '&mode=audio&question=recall-pool');
+  for (const [mode, count] of [['image', 91], ['definition', 103], ['family', 195], ['all', 447]]) {
+    const filter = page.locator('[data-recall-mode="' + mode + '"]');
+    await filter.press('Enter');
+    assert.equal(await filter.getAttribute('aria-current'), 'true');
+    assert.equal(new URL(page.url()).searchParams.get('mode'), mode === 'all' ? null : mode);
+    assert.equal(await get('turn').innerText(), '第 1 / ' + count + ' 题');
+    if (mode !== 'all') {
+      assert.equal(await get('picture').isVisible(), mode === 'image');
+      assert.ok(await get('listen').isHidden());
+      assert.ok(await get('spell').isEnabled());
+    }
+    assert.ok(await get('options').isHidden());
+  }
+  await page.goto(route + '&mode=family&question=recall-carefully');
+  await get('hint').press('Enter');
+  await get('hint').press('Enter');
+  assert.doesNotMatch(await get('hint-text').innerText(), /carefully/);
+  await get('hint').press('Enter');
+  assert.match(await get('hint-text').innerText(), /care → careful → carefully/);
+  await get('spell').fill('careful');
+  await get('spell').press('Enter');
+  assert.match(await get('writing-feedback').innerText(), /词形要换/);
+  await page.locator('[data-practice-kind="spell"]').click();
+  assert.ok(await get('recall-picker').isHidden());
+  assert.equal(new URL(page.url()).searchParams.get('mode'), null);
+}
+
 async function fallback(browser) {
   const plain = await browser.newPage({baseURL, javaScriptEnabled: false});
   await plain.goto(tree + 'lab');
@@ -418,6 +495,20 @@ async function fallback(browser) {
   assert.match(await sample.innerText(), /stronger/);
   await sample.getByText('选短文').click();
   assert.equal(await sample.locator('a[href*="passage="]').count(), 30);
+  await plain.goto(practice + '&kind=recall&mode=image&question=recall-toothbrush');
+  assert.ok(await sample.locator('img').isVisible());
+  assert.doesNotMatch(await sample.innerText(), /toothbrush/);
+  await sample.getByText('看答案和解析').click();
+  assert.match(await sample.innerText(), /toothbrush/);
+  await sample.getByText('下一题 →').click();
+  assert.equal(new URL(plain.url()).searchParams.get('mode'), 'image');
+  assert.ok(await sample.locator('img').isVisible());
+  await plain.goto(practice + '&kind=recall&mode=definition&question=recall-bilingual');
+  await sample.getByText('看提示', {exact: true}).click();
+  await sample.getByText('再看构词提示').click();
+  assert.doesNotMatch(await sample.innerText(), /bilingual/i);
+  await sample.getByText('看答案和解析').click();
+  assert.match(await sample.innerText(), /bilingual/);
   await plain.close();
 
   const offline = await browser.newPage({baseURL});
@@ -433,6 +524,12 @@ async function fallback(browser) {
   assert.match(await offline.locator('[data-storage]').innerText(), /无法保存/);
   await offline.locator('[data-review]').click();
   assert.equal(await offline.locator('[data-exercise]').getAttribute('data-question'), 'listen-cow');
+  await offline.goto(practice + '&kind=recall&mode=audio&question=recall-pool');
+  await offline.locator('[data-listen]').click();
+  assert.match(await offline.locator('[data-hint-text]').innerText(), /无法朗读/);
+  await offline.locator('[data-spell]').fill('pool');
+  await offline.locator('[data-submit]').click();
+  assert.match(await offline.locator('[data-verdict]').innerText(), /看提示后答对/);
   await offline.close();
 }
 
@@ -458,9 +555,10 @@ async function fallback(browser) {
       await dailyReview(page);
       await compoundAndTransfer(page);
       await writingExercises(page);
+      await recallExercises(page);
       assert.deepEqual(errors, []);
       await page.close();
-      console.log(engine, viewport.width, '构词实验、935 题、拖放、键盘、今日复习、薄弱点和举一反三通过');
+      console.log(engine, viewport.width, '构词实验、1382 题、独立写词、拖放、键盘、今日复习、薄弱点和举一反三通过');
     }
     await fallback(browser);
     console.log(engine, '无脚本、朗读与存储不可用通过');

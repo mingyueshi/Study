@@ -199,3 +199,19 @@
   .story-header img { width: 150px; }
   .reading-story [data-lines] > div { padding-inline: 6px; gap: 6px; }
 }
+
+/* 同一题型内可单练一种方式。链接本身也能在无脚本模式下定位。 */
+.recall-picker { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0 10px; }
+.recall-picker a {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; min-height: 44px;
+  background: var(--paper); font-weight: 650; text-decoration: none; border-radius: 10px;
+}
+.recall-picker small { font-variant-numeric: tabular-nums; font-weight: 500; }
+.recall-picker a[aria-current] { background: var(--green); color: white; }
+.recall-picker a:hover { box-shadow: inset 0 0 0 2px var(--green); }
+@container tree-main (max-width: 760px) {
+  .recall-picker { gap: 4px; }
+  .recall-picker a { padding-inline: 7px; gap: 4px; }
+}
+.tree-practice:has([data-listen]:not([hidden])) [data-spell]:not([hidden]) { display: block; }
+.practice-question [data-spell]:disabled { background: var(--paper); border-color: var(--line); }

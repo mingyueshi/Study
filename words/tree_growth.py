@@ -16,7 +16,9 @@ from django.views.decorators.http import require_GET
 from .models import TreeReviewAttempt, TreeStudyVisit
 from .pedigrees import load_data as load_pedigrees
 from .tree_connections import PRACTICE_KINDS, tree_url
-from .tree_mastery import mastery_map, word_key, word_report
+from .tree_mastery import WRITTEN, mastery_map, word_key, word_report
+from .tree_practice import answer_mode
+from .tree_recall import RECALL_MODES
 from .tree_review import by_id
 from .tree_skills import SKILLS
 from .tree_visits import visit_catalog
@@ -39,9 +41,11 @@ def question_index():
     links, families, transfers = {}, defaultdict(list), defaultdict(list)
     for qid, q in by_id().items():
         params = parse_qs(urlsplit(q['url']).query)
+        mode = answer_mode(q)
         links[qid] = {
             'id': qid, 'word': q['word'], 'kind': PRACTICE_KINDS[q['kind']], 'skill': q['skill'],
-            'key': word_key(q['word'], params['root'][0]), 'mode': q.get('transfer_mode', q['kind']),
+            'key': word_key(q['word'], params['root'][0]), 'mode': mode, 'is_writing': mode in WRITTEN,
+            'activity': RECALL_MODES.get(q.get('recall_mode'), PRACTICE_KINDS[q['kind']]),
             'url': tree_url('practice', 'tree-workspace', kind=q['kind'], question=qid),
             'lesson': q['url'],
         }
@@ -57,6 +61,9 @@ def attempt_totals(user, today, links):
     history = TreeReviewAttempt.objects.filter(user=user, day__lte=today)
     # 通过账号、题号、主键索引定位最后一次中断之后的首个独立答对。
     same = history.filter(question_id=OuterRef('question_id'))
+    # 同日可能先选、再写、再选。保留本题最近作答日的首个事件，按主键还原先后。
+    latest_day = same.order_by('-pk').values('day')[:1]
+    day_first = same.filter(day=Subquery(latest_day)).order_by('pk').values('pk')[:1]
     interruption = history.filter(question_id=OuterRef(OuterRef('question_id'))).exclude(
         outcome='solo').order_by('-pk').values('pk')[:1]
     streak = same.filter(pk__gt=Coalesce(Subquery(interruption), 0), outcome='solo').order_by('pk')
@@ -67,7 +74,8 @@ def attempt_totals(user, today, links):
         for key in OUTCOMES:
             fields[f'{period}_{key}'] = Count('pk', filter=dates & Q(outcome=key))
     rows = history.filter(question_id__in=links).values('question_id').annotate(
-        last=Max('pk'), last_day=Max('day'), solo_day=Max('day', filter=Q(outcome='solo')),
+        last=Max('pk'), last_day=Max('day'), day_first=Subquery(day_first),
+        solo_day=Max('day', filter=Q(outcome='solo')),
         first_solo=Min('day', filter=Q(outcome='solo')), streak_start=Subquery(streak.values('day')[:1]),
         **fields,
     ).order_by('-last')
@@ -208,11 +216,11 @@ def calendar_context(day, today, attempts, visits, links):
     }
 
 
-def personal_questions(user):
+def personal_questions(user, plan='personal'):
     today = timezone.localdate()
     links = question_index()[0]
     report = word_report(attempt_totals(user, today, links), today, links)
-    return [item['link']['id'] for item in report['plan']]
+    return [item['link']['id'] for item in report['retest' if plan == 'retest' else 'plan']]
 
 
 @never_cache

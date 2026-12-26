@@ -1,4 +1,5 @@
 """词汇成长的逐词证据、个人复习和课程地图。只缓存课程，不缓存学习者的记录。"""
+import re
 from collections import defaultdict
 from datetime import timedelta
 from functools import lru_cache
@@ -6,6 +7,8 @@ from functools import lru_cache
 from . import morphology, pedigrees
 from .families import load_spelling_root
 from .tree_connections import SEPARATE, tree_url
+from .tree_reading import get_passages
+from .tree_review import by_id
 from .tree_visits import visit_catalog
 
 MAPS = {'family': '单词家谱', 'morphology': '词根词缀', 'spelling': '拼写家族'}
@@ -26,6 +29,45 @@ def ability(mode):
     return '会拼写' if mode == 'spell' else '会辨认'
 
 
+@lru_cache(maxsize=1)
+def visible_words():
+    """个人清单允许从任意一题开始。题面、提示、答后讲解都可能给出另一题的拼写。"""
+    questions = by_id()
+    passages = get_passages()
+    index = {}
+    for qid, q in questions.items():
+        parts = [q.get(field, '') for field in (
+            'word', 'prompt', 'target', 'base', 'typo', 'hint', 'hint2', 'formation',
+            'answer', 'speech', 'explanation', 'contrast', 'alt',
+        )]
+        parts.extend(q['choices'])
+        parts.extend(q.get('reasons', ()))
+        parts.extend(questions[origin]['word'] for origin in q.get('origins', ()))
+        if q.get('passage'):
+            passage = passages[q['passage']]
+            parts.append(passage['title'])
+            for line in passage['lines']:
+                parts.append(questions[line['question']]['target'] if line['question'] else line['en'])
+        index[qid] = frozenset(re.findall('[a-z]+', ' '.join(parts).lower()))
+    return index
+
+
+def personal_plan(queue):
+    """先按复习需要选题，再从全部候选补足十题。冲突的词留到下一轮。"""
+    plan, targets, shown = [], set(), set()
+    for item in sorted(queue, key=lambda item: item['priority']):
+        link = item['link']
+        words = visible_words()[link['id']]
+        if link['word'] in shown or targets.intersection(words):
+            continue
+        targets.add(link['word'])
+        shown.update(words)
+        plan.append(item)
+        if len(plan) == 10:
+            break
+    return plan
+
+
 def word_report(rows, today, links):
     """各题按最近一次提交倒序。区分真正输入、选择和有词块或错拼作参照的任务。"""
     exercises, records = defaultdict(list), defaultdict(list)
@@ -37,7 +79,7 @@ def word_report(rows, today, links):
 
     monday = today - timedelta(days=today.weekday())
     new, forgotten, gaps, pending, queue = [], [], [], [], []
-    words = {}
+    words, tomorrow = {}, []
     for key, history in records.items():
         writing = [r for r in history if r['link']['mode'] in WRITTEN]
         selected = next((r for r in history if ability(r['link']['mode']) == '会辨认'), None)
@@ -60,8 +102,10 @@ def word_report(rows, today, links):
             r['retained'] = r['last_day'] - r['streak_start'] >= INTERVAL
         if any(r['retained'] for r in proof):
             badges.append('记得牢')
-        if history[0] not in proof:
-            proof.append(history[0])
+        # 保留最近选择与书写各自的题型、日期和结果，拼块或改错不覆盖它们。
+        for row in (selected, written, history[0]):
+            if row and row not in proof:
+                proof.append(row)
         words[key] = {'badges': badges, 'proof': proof, 'latest': history[0]}
 
         lost = next((r for r in history if r['outcome'] == 'miss' and r['solo_day']
@@ -72,12 +116,20 @@ def word_report(rows, today, links):
         trial = None
         if gap:
             gaps.append({**written, 'choice': selected})
-        elif can_choose and not written:
+        elif not written and (can_choose or (not selected and history[0]['outcome'] == 'solo')):
             trial = next((q for q in exercises[key] if q['mode'] in WRITTEN), None)
-            if trial:
+            if trial and can_choose:
                 pending.append({'link': trial, 'choice': selected})
 
-        # 每个义项优先练最需要的一题，避免同一轮的其他题展示该词答案。
+        # 同日先看过本义项的答案、再独写成功，隔天可不看词名重测。
+        # 比较服务端顺序，不能因先写后选就要求再写。复测本身不改变七天规则。
+        retest = can_write and not written['retained'] and any(
+            r['last_day'] == written['last_day'] and r['day_first'] < written['last'] for r in history
+        )
+        if retest and written['last_day'] == today:
+            tomorrow.append(written)
+
+        # 每个义项只推荐一道题。
         retry = next((r for r in history if r['outcome'] == 'miss'), None)
         help_used = next((r for r in history if r['outcome'] == 'help'), None)
         due = next((r for r in proof if r['last_day'] <= today - INTERVAL
@@ -90,18 +142,22 @@ def word_report(rows, today, links):
             priority, link, reason = 2, retry['link'], '重练错题'
         elif help_used:
             priority, link, reason = 3, help_used['link'], '这次不用提示'
+        elif retest and written['last_day'] < today:
+            priority, link, reason = 4, written['link'], '隔天再写一次'
         elif trial:
-            priority, link, reason = 4, trial, '验证书写'
+            priority, link, reason = 5, trial, '选对了，再写一遍' if can_choose else '试着自己拼出来'
         elif due:
-            priority, link, reason = 5, due['link'], '间隔七天再测'
+            priority, link, reason = 6, due['link'], '间隔七天再测'
         else:
             continue
-        queue.append({'priority': priority, 'link': link, 'reason': reason})
+        blind = link['mode'] in WRITTEN and history[0]['last_day'] < today
+        queue.append({'priority': priority, 'link': link, 'reason': reason, 'blind': blind})
 
     new.sort(key=lambda r: r['first_solo'], reverse=True)
-    queue.sort(key=lambda item: item['priority'])
+    plan = personal_plan(queue)
     return {'new': new, 'monday': monday, 'forgotten': forgotten, 'gaps': gaps, 'pending': pending,
-            'plan': queue[:10], 'words': words, 'exercises': exercises}
+            'plan': plan, 'retest': [item for item in plan if item['blind']], 'tomorrow': tomorrow,
+            'words': words, 'exercises': exercises}
 
 
 @lru_cache(maxsize=3)
@@ -132,17 +188,30 @@ def map_units(root):
     return units
 
 
+@lru_cache(maxsize=1)
+def map_keys():
+    # 同一义项可以出现在多棵树或多张图里。只有课程目录可跨账号复用。
+    return {root: frozenset(card['key'] for unit in map_units(root).values() for card in unit['cards'])
+            for root in MAPS}
+
+
 def mastery_map(params, report, browsed):
     root = params.get('map')
     if root not in MAPS:
         root = 'family'
     topics = defaultdict(list)
     units = {}
+    exercises = report['exercises']
+    available = {key for key, links in exercises.items() if any(ability(q['mode']) for q in links)}
+    verified = {key for key, status in report['words'].items() if status['badges']}
+
+    def counts(keys):
+        return {'total': len(keys), 'available': len(keys & available), 'verified': len(keys & verified)}
+
     for key, unit in map_units(root).items():
         seen = (root, key) in browsed or (root == 'family' and ('lab', key) in browsed)
         results = [report['words'][w['key']] for w in unit['cards'] if w['key'] in report['words']]
-        verified = sum(bool(r['badges']) for r in results)
-        item = {**unit, 'seen': seen, 'verified': verified, 'tried': len(results),
+        item = {**unit, **counts({w['key'] for w in unit['cards']}), 'seen': seen, 'tried': len(results),
                 'last': max((r['latest']['last'] for r in results), default=0)}
         units[key] = item
         topics[item['topic']].append(item)
@@ -151,8 +220,20 @@ def mastery_map(params, report, browsed):
     for card in selected['cards']:
         key = card['key']
         status = report['words'].get(key, {})
-        available = report['exercises'].get(key, [])
-        target = next((item['link'] for item in report['plan'] if item['link']['key'] == key), None)
-        details.append({**card, **status, 'exercise': target or (available[0] if available else None)})
+        options = [q for q in exercises.get(key, ()) if ability(q['mode'])]
+        target = next((item['link'] for item in report['plan'] if item['link'] in options), None)
+        if not target:
+            target = next((q for q in options if q['mode'] in WRITTEN), options[0] if options else None)
+        if key not in available:
+            state = 'unavailable'
+        elif key in verified:
+            state = 'verified'
+        elif status:
+            state = 'tried'
+        else:
+            state = 'ready'
+        details.append({**card, **status, 'state': state, 'exercise': target})
+    keys = map_keys()
     return {'root': root, 'tabs': MAPS, 'selected': selected, 'details': details, 'topics': dict(topics),
+            'totals': counts(keys[root]), 'overall': counts(set().union(*keys.values())),
             'verified': sum(u['verified'] > 0 for u in units.values()), 'count': len(units)}

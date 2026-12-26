@@ -243,8 +243,10 @@ function createTreeWriting({get, byId, button, shuffle, setAnswer, stopAudio, ch
     const fixing = q.kind === 'correct';
     const reading = q.kind === 'reading';
     const mode = q.transfer_mode || q.kind;
-    const filling = mode === 'fill';
-    input.hidden = input.disabled = !(fixing || reading || filling || mode === 'spell');
+    const filling = mode === 'fill' || q.recall_mode === 'family';
+    input.hidden = !(fixing || reading || filling || mode === 'spell' || q.kind === 'recall');
+    input.disabled = input.hidden || q.recall_mode === 'audio';
+    input.placeholder = input.disabled && !input.hidden ? '先听一听，或查看提示' : '在这里拼出单词';
     input.value = '';
     input.setCustomValidity('');
     get('base-row').hidden = !(reading || filling);

@@ -56,7 +56,7 @@ class WordMasteryTests(TestCase):
                 self.assertEqual(self.client.get(card['lesson']).status_code, 200)
         page = self.client.get(self.url, {'map': 'other', 'unit': 'missing'})
         self.assertEqual(page.context['word_map']['root'], 'family')
-        self.assertContains(page, '待验证')
+        self.assertContains(page, '可练，尚未作答')
         self.assertFalse(TreeStudyVisit.objects.exists() or TreeReviewAttempt.objects.exists())
 
     def test_views_and_senses_do_not_add_unearned_badges(self):
@@ -143,7 +143,8 @@ class WordMasteryTests(TestCase):
         self.assertEqual([r['link']['word'] for r in data['gaps']], ['strength', 'writer'])
         self.assertEqual([r['link']['word'] for r in data['pending']], ['write'])
         ids = [r['link']['id'] for r in data['plan']]
-        self.assertEqual(ids, ['spell-cat', 'reading-strength', 'reading-writer', 'form-running', 'spell-write'])
+        # reading-writer 的词基是 write，不能在这一轮同时考 spell-write。
+        self.assertEqual(ids, ['spell-cat', 'reading-strength', 'reading-writer', 'form-running'])
         page = self.client.get(self.practice + '&question=spell-train&kind=reading&user=' + str(self.other.pk))
         self.assertEqual(page.context['personal'], ids)
         self.assertEqual(page.context['sample_question']['id'], 'spell-cat')
@@ -156,8 +157,9 @@ class WordMasteryTests(TestCase):
         for qid in ids:
             self.attempt(qid, 'solo')
         # 原来选错的 running 改对后，下一轮可以验证书写。
-        self.assertEqual(self.client.get(self.practice).context['personal'], ['reading-running'])
+        self.assertEqual(self.client.get(self.practice).context['personal'], ['reading-running', 'spell-write'])
         self.attempt('reading-running', 'solo')
+        self.attempt('spell-write', 'solo')
         data = self.report()
         self.assertFalse(data['forgotten'] or data['gaps'] or data['pending'] or data['plan'])
         self.assertRedirects(self.client.get(self.practice), self.url + '#personal', fetch_redirect_response=False)
@@ -189,3 +191,105 @@ class WordMasteryTests(TestCase):
                 self.assertEqual(response.json()['outcome'], expected)
                 self.assertEqual(bool(self.report()['plan']), expected != 'solo')
         self.assertFalse(TreeReviewAttempt.objects.exclude(daily_size=0).exists())
+
+    def test_verifiable_senses_are_deduplicated_and_missing_exercises_do_not_count(self):
+        self.attempt('form-carefully', 'miss')
+        self.attempt('fill-careless', 'solo')
+        self.attempt('build-bilingual', 'solo')
+        roots = [('family', 'care', 614, 388), ('morphology', 'morph-prefix-bi', 503, 166),
+                 ('spelling', 'spelling-ain', 400, 124)]
+        for root, unit, total, available in roots:
+            page = self.client.get(self.url, {'map': root, 'unit': unit})
+            data = page.context['word_map']
+            self.assertEqual(data['overall'], {'total': 1422, 'available': 608, 'verified': 1})
+            self.assertEqual((data['totals']['total'], data['totals']['available']), (total, available))
+            for group in data['topics'].values():
+                for row in group:
+                    self.assertLessEqual(row['verified'], row['available'])
+                    self.assertLessEqual(row['available'], row['total'])
+            if root == 'family':
+                cards = {w['word']: w for w in data['details']}
+                self.assertEqual((data['selected']['available'], data['selected']['verified']), (3, 1))
+                self.assertEqual(cards['care']['state'], 'unavailable')
+                self.assertIsNone(cards['care']['exercise'])
+                self.assertEqual(cards['carefully']['state'], 'tried')
+                self.assertEqual(cards['careless']['state'], 'verified')
+                self.assertEqual(cards['carelessness']['state'], 'ready')
+                self.assertEqual(cards['carelessness']['exercise']['id'], 'recall-carelessness')
+            if root == 'morphology':
+                card = next(w for w in data['details'] if w['word'] == 'bilingual')
+                self.assertEqual((card['state'], card['badges']), ('tried', []))
+                self.assertEqual(card['exercise']['id'], 'recall-bilingual')
+                self.assertEqual(data['selected']['verified'], 0)
+        self.attempt('recall-bilingual', 'solo')
+        self.assertEqual(self.report()['words']['bilingual', '']['badges'], ['会拼写'])
+        self.assertEqual(self.client.get(self.url).context['word_map']['overall']['verified'], 2)
+
+    def test_assisted_formats_then_unprompted_writing_and_blind_retest(self):
+        for qid in ('build-bilingual', 'correct-unhappy', 'picture-armchair'):
+            self.attempt(qid, 'solo', 1)
+        report = self.report()
+        self.assertFalse(report['pending'] or report['new'])
+        self.assertEqual([r['link']['id'] for r in report['plan']],
+                         ['recall-armchair', 'recall-unhappy', 'recall-bilingual'])
+        self.assertEqual(report['plan'], report['retest'])
+        route = '/words/tree/?root=practice&plan=retest'
+        page = self.client.get(route + '&kind=fill&question=recall-bilingual')
+        self.assertEqual(page.context['sample_question']['id'], 'recall-armchair')
+        self.assertEqual(page.context['plan_title'], '隔天自测')
+        self.assertContains(page, 'plan=retest&amp;step=2#tree-workspace')
+        page = self.client.get(route + '&step=2')
+        self.assertEqual(page.context['personal'], ['recall-unhappy', 'recall-bilingual', 'recall-armchair'])
+        self.assertEqual(page.context['sample_question']['id'], 'recall-unhappy')
+        self.assertEqual(page.context['next_question']['id'], 'recall-bilingual')
+        self.assertEqual(self.client.get(route + '&step=-1').context['sample_question']['id'], 'recall-armchair')
+        self.assertEqual(TreeReviewAttempt.objects.count(), 3)
+        self.client.force_login(self.other)
+        self.assertRedirects(self.client.get(route), self.url + '#personal', fetch_redirect_response=False)
+        self.client.logout()
+        self.assertIn('next=', self.client.get(route).url)
+
+    def test_same_day_sequence_then_next_day_test_without_false_retention(self):
+        self.attempt('form-carefully', 'solo')
+        self.assertEqual(self.report()['plan'][0]['link']['id'], 'recall-carefully')
+        self.attempt('recall-carefully', 'solo')
+        self.attempt('form-carefully', 'solo')
+        result = self.report()
+        self.assertFalse(result['plan'] or result['retest'])
+        self.assertEqual([w['link']['word'] for w in result['tomorrow']], ['carefully'])
+        self.assertEqual(result['words']['carefully', '']['badges'], ['会辨认', '会拼写', '会运用'])
+        for delta in (1, 3):
+            with patch('words.tree_growth.timezone.localdate', return_value=self.today + timedelta(days=delta)):
+                self.assertEqual([item['link']['id'] for item in self.report()['retest']], ['recall-carefully'])
+        self.attempt('recall-carefully', 'solo', -1)
+        with patch('words.tree_growth.timezone.localdate', return_value=self.today + timedelta(days=1)):
+            result = self.report()
+            self.assertFalse(result['plan'] or result['tomorrow'])
+            proof = result['words']['carefully', '']['proof']
+            self.assertEqual([(r['link']['id'], r['last_day']) for r in proof],
+                             [('form-carefully', self.today), ('recall-carefully', self.today + timedelta(days=1))])
+            self.assertNotIn('记得牢', result['words']['carefully', '']['badges'])
+
+    def test_writing_before_choice_and_repeated_attempts_on_same_day(self):
+        self.attempt('recall-carefully', 'solo', 1)
+        self.attempt('form-carefully', 'solo', 1)
+        self.attempt('recall-bilingual', 'help', 1)
+        self.attempt('recall-bilingual', 'solo', 1)
+        self.assertEqual([item['link']['id'] for item in self.report()['retest']], ['recall-bilingual'])
+        self.attempt('recall-bilingual', 'miss')
+        report = self.report()
+        self.assertEqual(report['plan'][0]['reason'], '隔天又答错')
+        self.assertFalse(report['retest'])
+        self.assertFalse(report['words']['bilingual', '']['badges'])
+
+    def test_plan_avoids_answers_in_both_directions_and_backfills_from_all_candidates(self):
+        for qid in list(key for key in by_id() if key.startswith('spell-'))[:20]:
+            self.attempt(qid, 'miss')
+        for qid in ('recall-won', 'recall-one', 'recall-baseball', 'recall-cap', 'recall-blue', 'reading-writer'):
+            self.attempt(qid, 'miss')
+        ids = self.client.get(self.practice).context['personal']
+        self.assertEqual(len(ids), 10)
+        self.assertEqual(ids[:3], ['reading-writer', 'recall-cap', 'recall-one'])
+        for qid in ('recall-won', 'recall-baseball', 'recall-blue'):
+            self.assertNotIn(qid, ids)
+        self.assertEqual(self.client.get(self.practice + '&step=3').context['personal'], ids[2:] + ids[:2])

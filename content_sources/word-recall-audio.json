@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "notes": {
+    "contrast-meat-meet": "说可以切成条的肉，写 meat。说和别人见面，写 meet。",
+    "contrast-sun-son": "son 指家里的儿子，sun 指天上的太阳。两个词中间的 o 和 u 都读 /ʌ/。",
+    "contrast-night-knight": "能放下木桥的是人。表示骑士的 knight 开头有一个不发音的 k。"
+  },
+  "questions": [
+    {
+      "word": "won",
+      "branch": "contrast-one-won",
+      "sentence": "My sister won a prize for her painting.",
+      "prompt": "姐姐的画得了奖。",
+      "hint": "这里说的是赢得了奖，填表示过去动作的词，开头是 w。"
+    },
+    {
+      "word": "right",
+      "branch": "contrast-right-write",
+      "sentence": "The lift is on your right as you enter the hall.",
+      "prompt": "走进大厅，电梯就在你的右边。",
+      "hint": "这是一个方向词，开头用 r，词尾有不发音的 gh。"
+    },
+    {
+      "word": "fill",
+      "branch": "contrast-fill-feel",
+      "sentence": "Can you fill this box with scarves for the show?",
+      "prompt": "你能用演出用的围巾把这个箱子装满吗？",
+      "hint": "中间是短元音，最后一个辅音字母要写两次。"
+    },
+    {
+      "word": "pool",
+      "branch": "contrast-pull-pool",
+      "sentence": "The children left their towels beside the pool.",
+      "prompt": "孩子们把毛巾留在了游泳池旁。",
+      "hint": "元音要拉长，写两个相同的元音字母。"
+    },
+    {
+      "word": "cap",
+      "branch": "contrast-cap-cape",
+      "sentence": "I tucked my hair under my baseball cap.",
+      "prompt": "我把头发塞进了棒球帽里。",
+      "hint": "这是有帽舌的帽子，中间读短元音，末尾直接写 p。"
+    },
+    {
+      "word": "kite",
+      "branch": "contrast-kit-kite",
+      "sentence": "My kite got stuck in the branches.",
+      "prompt": "我的风筝挂在树枝上了。",
+      "hint": "听中间的双元音，词尾还有一个不发音的 e。"
+    },
+    {
+      "word": "thumb",
+      "branch": "contrast-lamb-thumb",
+      "sentence": "I used my thumb to press the green button.",
+      "prompt": "我用大拇指按下了绿色按钮。",
+      "hint": "开头用两个字母表示咬舌音，末尾别漏掉不发音的 b。"
+    },
+    {
+      "word": "bread",
+      "branch": "contrast-bread-meat",
+      "sentence": "I spread honey on a slice of bread.",
+      "prompt": "我在一片面包上抹了蜂蜜。",
+      "hint": "中间的元音很短，却要用两个不同的元音字母来拼。"
+    },
+    {
+      "word": "rain",
+      "branch": "spelling-ain",
+      "sentence": "The rain left tiny drops on the window.",
+      "prompt": "雨在窗玻璃上留下了一颗颗小水珠。",
+      "hint": "中间的双元音写作 ai，末尾是鼻音。"
+    },
+    {
+      "word": "led",
+      "branch": "spelling-ed",
+      "sentence": "The conductor led the orchestra in a lively march.",
+      "prompt": "指挥带领乐团演奏了一首轻快的进行曲。",
+      "hint": "这是“带领”的过去式，不规则变化，全词只有三个字母。"
+    },
+    {
+      "word": "dot",
+      "branch": "spelling-ot",
+      "sentence": "Put a red dot beside your favourite book.",
+      "prompt": "在你最喜欢的书名旁点一个红点。",
+      "hint": "只画一个小圆点。开头是 d，词尾用一个 t。"
+    },
+    {
+      "word": "sweet",
+      "branch": "spelling-eet",
+      "sentence": "These grapes are very sweet.",
+      "prompt": "这些葡萄很甜。",
+      "hint": "中间的长元音用两个相同的字母表示。"
+    },
+    {
+      "word": "bad",
+      "branch": "contrast-bed-bad",
+      "sentence": "The concert was cancelled because of the bad weather.",
+      "prompt": "音乐会因为天气糟糕而取消了。",
+      "hint": "听中间的短元音。这里表示糟糕，用三个字母的形容词。"
+    },
+    {
+      "word": "bear",
+      "branch": "contrast-bear-near",
+      "sentence": "A curious bear sniffed our empty tent.",
+      "prompt": "一头好奇的熊嗅了嗅我们的空帐篷。",
+      "hint": "这是一种动物。第二个字母是 e，最后一个是 r。"
+    },
+    {
+      "word": "blew",
+      "branch": "contrast-blue-blew",
+      "sentence": "Dad blew the dust off an old map.",
+      "prompt": "爸爸吹掉了旧地图上的灰。",
+      "hint": "说的是过去吹气的动作，结尾两个字母是 ew。"
+    },
+    {
+      "word": "blue",
+      "branch": "contrast-blue-blew",
+      "sentence": "Our violin cases have matching blue ribbons.",
+      "prompt": "我们的小提琴盒上系着一样的蓝色丝带。",
+      "hint": "要填表示颜色的词，结尾是 ue。"
+    },
+    {
+      "word": "bun",
+      "branch": "spelling-un",
+      "sentence": "A warm bun was waiting on my plate.",
+      "prompt": "我的盘子里放着一个热乎乎的小圆面包。",
+      "hint": "三个字母，中间的元音字母是 u，末尾是鼻音。"
+    },
+    {
+      "word": "cape",
+      "branch": "contrast-cap-cape",
+      "sentence": "The magician wore a purple cape over his suit.",
+      "prompt": "魔术师在西装外披了一件紫色披风。",
+      "hint": "中间的元音读字母本身的音，别忘了末尾不发音的 e。"
+    },
+    {
+      "word": "castle",
+      "branch": "contrast-listen-castle",
+      "sentence": "We crossed a narrow bridge to reach the castle.",
+      "prompt": "我们过了一座窄桥才抵达城堡。",
+      "hint": "中间有一个听不到的 t，结尾是 le。"
+    },
+    {
+      "word": "cloth",
+      "branch": "contrast-both-cloth",
+      "sentence": "The tailor unrolled a long piece of red cloth.",
+      "prompt": "裁缝展开了一长块红布。",
+      "hint": "这里说的是一块布。最后两个字母一起表示清辅音，舌尖要靠近上牙。"
+    },
+    {
+      "word": "cloud",
+      "branch": "contrast-cloud-young",
+      "sentence": "A single cloud drifted past the window of the plane.",
+      "prompt": "一朵云从飞机舷窗外慢慢飘过。",
+      "hint": "中间的双元音写作 ou，末尾是 d。"
+    },
+    {
+      "word": "cow",
+      "branch": "contrast-snow-cow",
+      "sentence": "The farmer led a cow into the barn.",
+      "prompt": "农场主把一头奶牛牵进了谷仓。",
+      "hint": "开头的辅音用 c，后面两个字母合起来读一个双元音。"
+    },
+    {
+      "word": "cube",
+      "branch": "contrast-cub-cube",
+      "sentence": "Fold the paper along the lines to make a cube.",
+      "prompt": "沿着线折纸，做一个正方体。",
+      "hint": "填表示正方体的词。中间读字母 u 的名称，末尾还有一个不发音的字母。"
+    },
+    {
+      "word": "cup",
+      "branch": "contrast-cap-cup",
+      "sentence": "A tiny crack ran down the side of my cup.",
+      "prompt": "我的杯子侧面有一道细小的裂纹。",
+      "hint": "听中间的短元音，表示杯子的这个词里用 u。"
+    },
+    {
+      "word": "cut",
+      "branch": "spelling-ut",
+      "sentence": "Please cut the sandwich into two triangles.",
+      "prompt": "请把三明治切成两个三角形。",
+      "hint": "这里要填一个动作，首尾的辅音分别用 c 和 t。"
+    },
+    {
+      "word": "food",
+      "branch": "contrast-food-good",
+      "sentence": "We packed enough food for the whole trip.",
+      "prompt": "我们带足了整个旅程要吃的食物。",
+      "hint": "把元音拉长来听，中间有两个相同的元音字母。"
+    },
+    {
+      "word": "fool",
+      "branch": "contrast-full-fool",
+      "sentence": "In the story, the clever mouse pretends to be a fool.",
+      "prompt": "故事里，聪明的小老鼠假装自己是个傻瓜。",
+      "hint": "空格前有 a，这里填表示傻瓜的名词。中间的长元音用两个 o。"
+    },
+    {
+      "word": "full",
+      "branch": "contrast-full-fool",
+      "sentence": "The last bus was already full.",
+      "prompt": "末班公共汽车已经满员了。",
+      "hint": "这是表示满的形容词，中间是一个短元音，末尾有两个相同的字母。"
+    },
+    {
+      "word": "give",
+      "branch": "contrast-five-give",
+      "sentence": "Can you give each player a number?",
+      "prompt": "你能给每个队员分配一个号码吗？",
+      "hint": "元音很短，写 i。最后的 e 不单独发音。"
+    },
+    {
+      "word": "hop",
+      "branch": "contrast-hop-hope",
+      "sentence": "On the playground, we hop from circle to circle.",
+      "prompt": "在操场上，我们单脚从一个圆圈跳到另一个圆圈。",
+      "hint": "只有三个字母，词尾直接写 p，不要多加字母。"
+    },
+    {
+      "word": "hut",
+      "branch": "contrast-hat-hut",
+      "sentence": "We took shelter in a wooden hut beside the lake.",
+      "prompt": "我们在湖边的一间木头小屋里躲雨。",
+      "hint": "这是简陋的小屋，中间元音字母用 u。"
+    },
+    {
+      "word": "kit",
+      "branch": "contrast-kit-kite",
+      "sentence": "Our repair kit includes a pump and some patches.",
+      "prompt": "我们的修理工具包里有打气筒和一些补片。",
+      "hint": "指一套用具。听到的短元音写作 i，词尾是 t。"
+    },
+    {
+      "word": "knee",
+      "branch": "contrast-knee-knife",
+      "sentence": "There is a grass stain on the knee of my jeans.",
+      "prompt": "我的牛仔裤膝盖处沾了一块草渍。",
+      "hint": "开头有一个不发音的 k，末尾用两个相同的字母拼长元音。"
+    },
+    {
+      "word": "knight",
+      "branch": "contrast-night-knight",
+      "sentence": "The brave knight lowered the wooden bridge.",
+      "prompt": "勇敢的骑士放下了木桥。",
+      "hint": "这个词表示人，最前面有一个不发音的 k。"
+    },
+    {
+      "word": "light",
+      "branch": "contrast-light-night",
+      "sentence": "The mirror reflected a flash of light onto the ceiling.",
+      "prompt": "镜子把一道亮光反射到了天花板上。",
+      "hint": "首字母是 l，元音和末尾的 t 之间还有两个不发音的字母。"
+    },
+    {
+      "word": "meat",
+      "branch": "contrast-meat-meet",
+      "sentence": "The chef sliced the cooked meat into strips.",
+      "prompt": "厨师把煮熟的肉切成了条。",
+      "hint": "这里说的是食物，中间的长元音写作 ea。"
+    },
+    {
+      "word": "meet",
+      "branch": "contrast-meat-meet",
+      "sentence": "We will meet outside the cinema at six.",
+      "prompt": "我们六点在电影院外面见面。",
+      "hint": "这里是两个人碰面的动作，中间有两个相同的元音字母。"
+    },
+    {
+      "word": "moon",
+      "branch": "contrast-book-moon",
+      "sentence": "I drew a silver moon above the sleeping town.",
+      "prompt": "我在沉睡的小镇上方画了一轮银色的月亮。",
+      "hint": "听首尾的两个鼻音，中间长元音要写两个 o。"
+    },
+    {
+      "word": "most",
+      "branch": "contrast-most-cost",
+      "sentence": "At our school, most pupils walk to class.",
+      "prompt": "在我们学校，大多数学生步行去上课。",
+      "hint": "表示超过一半的那部分人。中间的双元音只写一个 o。"
+    },
+    {
+      "word": "near",
+      "branch": "contrast-bear-near",
+      "sentence": "We found a quiet bench near the pond.",
+      "prompt": "我们在池塘附近找到了一条安静的长椅。",
+      "hint": "说的是距离很近。开头读鼻音，结尾的三个字母是 ear。"
+    },
+    {
+      "word": "one",
+      "branch": "contrast-one-won",
+      "sentence": "Only one candle was still burning.",
+      "prompt": "只剩一支蜡烛还亮着。",
+      "hint": "填表示数量的词，虽然开头听起来像 w，写的时候却从 o 开始。"
+    },
+    {
+      "word": "pair",
+      "branch": "contrast-pair-pear",
+      "sentence": "A pair of boots stood by the muddy door.",
+      "prompt": "沾着泥的门旁放着一双靴子。",
+      "hint": "两只靴子合在一起算一双。中间两个字母写 ai。"
+    },
+    {
+      "word": "pear",
+      "branch": "contrast-pair-pear",
+      "sentence": "The green pear was ripe enough to eat.",
+      "prompt": "这个青梨已经熟了，可以吃了。",
+      "hint": "这里是水果，开头写 p，接着是两个不同的元音字母 e 和 a。"
+    },
+    {
+      "word": "pet",
+      "branch": "spelling-et",
+      "sentence": "Our class has a pet rabbit called Pepper.",
+      "prompt": "我们班养了一只名叫佩珀的宠物兔。",
+      "hint": "这里指饲养的小动物，三个字母，中间用 e。"
+    },
+    {
+      "word": "pie",
+      "branch": "contrast-field-pie",
+      "sentence": "Grandma baked a cherry pie for the picnic.",
+      "prompt": "奶奶为野餐烤了一个樱桃馅饼。",
+      "hint": "这个词有三个字母，末尾的两个字母合起来读字母 i 的名称。"
+    },
+    {
+      "word": "pin",
+      "branch": "contrast-pin-pine",
+      "sentence": "A small pin held the badge in place.",
+      "prompt": "一枚小别针固定住了徽章。",
+      "hint": "听短元音，写三个字母，最后是 n。"
+    },
+    {
+      "word": "pine",
+      "branch": "contrast-pin-pine",
+      "sentence": "An owl was nesting at the top of a pine.",
+      "prompt": "一只猫头鹰在松树顶上筑巢。",
+      "hint": "元音读字母 i 的名称，尾部有不发音的 e。"
+    },
+    {
+      "word": "pull",
+      "branch": "contrast-pull-pool",
+      "sentence": "Please pull the rope to ring the bell.",
+      "prompt": "请拉动绳子把铃摇响。",
+      "hint": "短元音用一个 u 来写，末尾的辅音字母要写两次。"
+    },
+    {
+      "word": "sea",
+      "branch": "contrast-see-sea",
+      "sentence": "We watched the sun sink into the sea.",
+      "prompt": "我们看着太阳落入大海。",
+      "hint": "这里指大片海水，长元音用 ea 表示。"
+    },
+    {
+      "word": "see",
+      "branch": "contrast-see-sea",
+      "sentence": "Without my glasses, I cannot see the score.",
+      "prompt": "不戴眼镜，我看不清比分。",
+      "hint": "这里是用眼睛看的动作，长元音用两个相同的字母表示。"
+    },
+    {
+      "word": "son",
+      "branch": "contrast-sun-son",
+      "sentence": "Mr Chen taught his son to tie a knot.",
+      "prompt": "陈先生教儿子打绳结。",
+      "hint": "空格里是家庭成员，中间的元音字母写 o。"
+    },
+    {
+      "word": "tape",
+      "branch": "contrast-tap-tape",
+      "sentence": "We used clear tape to mend the torn page.",
+      "prompt": "我们用透明胶带修补了撕破的书页。",
+      "hint": "元音读字母 a 的名称，最后要加一个不发音的 e。"
+    },
+    {
+      "word": "thin",
+      "branch": "contrast-thin-this",
+      "sentence": "Place a thin slice of lemon in each glass.",
+      "prompt": "每个玻璃杯里放一片薄薄的柠檬。",
+      "hint": "开头是清辅音，写 th。中间的短元音用 i。"
+    },
+    {
+      "word": "tip",
+      "branch": "spelling-ip",
+      "sentence": "The tip of my pencil broke off.",
+      "prompt": "我的铅笔尖断了。",
+      "hint": "指最尖的那一端，三个字母，中间是短元音 i。"
+    },
+    {
+      "word": "treat",
+      "branch": "spelling-eat",
+      "sentence": "The neighbours gave us a special treat after the show.",
+      "prompt": "演出后，邻居们给了我们一份特别的款待。",
+      "hint": "开头的两个辅音连在一起，长元音用 ea 表示。"
+    },
+    {
+      "word": "walk",
+      "branch": "contrast-walk-talk",
+      "sentence": "We walk along the beach at low tide.",
+      "prompt": "退潮时，我们沿着海滩散步。",
+      "hint": "中间有一个听不见的 l，紧跟在元音字母后面。"
+    },
+    {
+      "word": "wrist",
+      "branch": "contrast-write-wrist",
+      "sentence": "The bracelet fits my wrist perfectly.",
+      "prompt": "这个手镯戴在我的手腕上正合适。",
+      "hint": "开头听到的是 r 的音，写时要在它前面补一个不发音的字母。"
+    },
+    {
+      "word": "young",
+      "branch": "contrast-cloud-young",
+      "sentence": "The young fox hid behind its mother.",
+      "prompt": "年幼的小狐狸躲在妈妈身后。",
+      "hint": "中间的短元音写作 ou，结尾的鼻音用两个字母表示。"
+    }
+  ]
+}

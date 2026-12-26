@@ -236,7 +236,8 @@ function createTreeReview(root, questions, byId, mistakes, start) {
     const tip = get('review-tip');
     // 短文的同族词会连续设空，通用例词可能包含下一空的答案。
     tip.textContent = correct && !hinted ? '独立答对 · ' + name :
-      q.passage || q.kind === 'transfer' ? name + ' · 明天再练。' : name + ' · ' + clue + ' 明天再练。';
+      root.dataset.planTitle || q.passage || q.kind === 'transfer' || q.kind === 'recall'
+        ? name + ' · 明天再练。' : name + ' · ' + clue + ' 明天再练。';
     refresh();
   }
 

@@ -1,7 +1,7 @@
 # 词以类聚数据维护说明
 
 `/words/tree/` 默认打开拼写家族。侧栏还可选择词根词缀树、单词家谱、拼读辨析、构词实验室、复合词工坊和专项练习。
-Django 直接读取并校验十四份课程文件，课程数据无需生成或入库。登录后提交专项练习会保存[复习记录](#今日复习与薄弱点)，场景词卡的掌握记录仍由 `/words/` 管理。
+Django 直接读取并校验十八份课程文件，课程数据无需生成或入库。登录后提交专项练习会保存[复习记录](#今日复习与薄弱点)，场景词卡的掌握记录仍由 `/words/` 管理。
 
 ## 搜索和定位
 
@@ -121,7 +121,7 @@ Django 直接读取并校验十四份课程文件，课程数据无需生成或�
 
 `/words/tree/?root=practice` 默认混合抽 10 题。`kind` 指定题型，`size` 可选 5、10、20 或 `all`。
 `question` 可指定首题，如 `?root=practice&kind=build&question=build-prediction`。
-[`word-practice.json`](../../content_sources/word-practice.json) 维护前八种题型。[出题器](../tree_practice.py)合并七份题源，用题型和目标词生成唯一题号。调整题序、提示或干扰项时保留题号。
+[`word-practice.json`](../../content_sources/word-practice.json) 维护前八种题型。[出题器](../tree_practice.py)合并十一份题源，用题型和目标词生成唯一题号。调整题序、提示或干扰项时保留题号。
 每棵家谱各有一道词形变换、一道综合应用和一道独立词形填空，三题的目标词互不相同。综合应用使用新场景，新增题的 `reason` 应解释正确用法及其余三个选项。
 
 | 题型 | 数量 | 来源和校验 |
@@ -141,8 +141,9 @@ Django 直接读取并校验十四份课程文件，课程数据无需生成或�
 | 独立词形填空 `fill` | 100 | 给出词基和新语境，自己写出单词，可分三步看提示 |
 | 单词纠错 `correct` | 60 | 找错、改词、选原因，三项合计一题 |
 | 短文里的单词家族 `reading` | 90 | 六个主题各五篇，每篇三个空，逐空提交 |
+| 独立写词 `recall` | 447 | 听音 58 题、看图 91 题、看释义 103 题、家谱填词 195 题，全部输入完整英文单词 |
 
-专项练习共 15 类 935 题。拼写覆盖 80 组，构词与猜义合计覆盖 105 个家族，词形变换覆盖 100 棵家谱，听音与同音词辨析合计覆盖 40 组辨析词。
+专项练习共 16 类 1,382 题。拼写覆盖 80 组，构词与猜义合计覆盖 105 个家族，词形变换覆盖 100 棵家谱，听音与同音词辨析合计覆盖 40 组辨析词。
 
 [复合词题源](../../content_sources/word-practice-compounds.json)按主题各选 4 道看图、3 道拆词、3 道语境题，工坊的 100 个复合词各出现一次。[复合词出题器](../tree_compound_practice.py)按词头取图、拆分和回课链接。拆词题的 `cuts` 只记录两个错误分界点的左段长度。
 
@@ -159,6 +160,17 @@ Django 直接读取并校验十四份课程文件，课程数据无需生成或�
 - [短文](../../content_sources/word-reading.json)按词基 `base` 定位，如 `?root=practice&kind=reading&passage=strong`。练习按篇出题，`passage=all` 连练全部 30 篇。指定 `question` 可从该空开始。原文每行写 `en` 和 `zh`，设空句另写 `word`、`gloss`、`hint`、`reason`、`skill`。[短文校验](../tree_reading.py)确保每篇三个不同目标词属于同一家谱，标题、其他句子和讲解不提前给出答案。
 - [作答交互](../../static/words/tree_writing.js)支持隐藏或显示译文、逐句点读和整篇朗读。当前轮未提交的空只读 blank。混练和复习按题记录，可另开整篇。无脚本时可以切换文章、阅读译文并展开单题解析。
 - 情境图以词基为文件名，保存在 `static/words/readings/`。修改[矢量图源](../../scripts/build_word_reading_art.py)后运行 `.venv/bin/python scripts/build_word_reading_art.py`，加 `--check` 核对 30 篇图文对应和静态文件同步。
+
+### 独立写词
+
+`/words/tree/?root=practice&kind=recall` 混合四种方式。用 `mode` 单练，默认 `all`。指定 `question=recall-won` 可直达一道题。题号按 `recall-目标词` 固定，修改题干或提示时保留。每个义项只补一道。所有 725 个专项练习义项都可独立输入，包括 446 个有选择题的义项。100 个复合词都可练书写，105 个词根词缀单元各有至少 1 个可独写词，100 棵家谱各有至少 3 个。
+
+- [听音写词](../../content_sources/word-recall-audio.json)用 `audio`。49 题取自拼读辨析，9 题取自拼写家族。`branch` 和 `word` 定位原课。13 道同音题播完整新句，其余 45 道播目标词。可重听，听不到可看文字提示。答后展示完整句子与音标。`notes` 按组补充适合新句的同音词辨析。见[听写校验及合并入口](../tree_recall.py)。
+- [看图和看释义写词](../../content_sources/word-recall-clues.json)用 `image` 或 `definition`。按 `word` 复用复合词工坊插图，按 `entry` 定位构词卡。情境后给出中文意思、首字母和总字母数。词块、完整拼写和朗读留到提交后。拼写变体在题面标明。见[题面和提示校验](../tree_recall_clues.py)。
+- [家谱填词](../../content_sources/word-recall-family.json)用 `family`，覆盖 90 棵家谱。沿用[独立填空的校验](../tree_fill.py)和三级提示。同一词基有多个合理答案时，在题干注明字母数、首字母或词形。[家谱写词](../tree_recall_family.py)可在同一棵树中选多个不同词，原有 `fill` 仍为每棵一题。
+- [补充写词](../../content_sources/word-recall-extra.json)给原来只有拼块或纠错的 79 个义项各补一题。[出题校验](../tree_recall_extra.py)复用上述三种形式。`image` 30 题和 `definition` 39 题有两级提示，第二级只给构词或拼写线索。`family` 10 题沿用三级提示。答前不显示原词块或错拼。
+
+[判分](../tree_review.py)和[成长报告](../tree_growth.py)共用[作答方式](../tree_practice.py)。四种方式独立答对都记“会拼写”，其中家谱填词再记“会运用”。听写可听到目标词，即使播的是完整句子也只计拼写。提示后答对单列，朗读失败后自动显示的提示同样计入。无脚本时可按当前方式逐题阅读、查看提示和展开解析。
 
 ### 今日复习与薄弱点
 
@@ -184,14 +196,16 @@ Django 直接读取并校验十四份课程文件，课程数据无需生成或�
 
 [按词汇总](../tree_mastery.py)沿用[一词多学的义项](../tree_connections.py)，例如“火车”和“训练”的 train 分开。用 `?map=family&unit=strong#word-map`、`?map=morphology&unit=morph-root-meter#word-map` 或 `?map=spelling&unit=spelling-at#word-map` 定位。地图的[查找和定位](../../static/words/tree_growth.js)只在当前页面筛选。
 
-- “已认识”只表示浏览过本组课程。逐词查看最近的选择和独立输入记录。选对标“会辨认”，输入正确标“会拼写”，语境填词正确还标“会运用”。均须未用提示。拼块、纠错只展示实际作答。无独立证据标“待验证”。地图每组按有独立证据的词数计算进度。
+- “已认识”只表示浏览过本组课程。逐词查看最近的选择和独立输入记录。选对标“会辨认”，输入正确标“会拼写”，语境填词正确还标“会运用”。均须未用提示。拼块、纠错只展示实际作答。选择与书写分别显示题型、日期和结果。
+- 三张地图合计 1,422 个不同义项，608 个可独立验证。其余 814 个显示“暂无独立验证题”，可看词卡。可验证的义项分“可练，尚未作答”“已练，仍需独立答对”和已有能力标记。进度以可验证义项为分母，同一词义在单图和总览分别去重。
 - “记得牢”要求同题相隔至少 7 天再次独立答对，答错或使用提示后重新计算。最近一次仍错，且与同题上次独立答对跨日，列为容易遗忘。独立选对后可验证书写，已有书写错答或使用提示的词与从未书写的词分开列出。
 - 本周新掌握按北京时间周一至今天首次独立写对的词统计，要求最近一次书写仍独立答对。同词同义只计一次。选择日历中的其他日期不会改变本周范围。
-- 登录后打开 `?root=practice&plan=personal#tree-workspace` 按当前账号的清单开始练习。依次选容易遗忘、会选待写、错题、提示题、待验证书写和间隔七天的复测题。每个义项选一道，最多 10 道。按通常规则保存作答和更新复习时间，`daily_size` 为 0，不占今日复习题数。再次打开清单时按最新记录重新选题。
+- 登录后打开 `?root=practice&plan=personal#tree-workspace` 按当前账号的清单开始练习。优先选隔天又错、书写待加强、错题和提示题，再选隔天回测、待验证书写和七天复测。完成拼块或纠错后也可接着写词。每个义项一题，最多 10 题。检查题面、词基、选项、提示、短文和解析，避开会互相展示答案的题，冲突的候选留到后面再练。用 `step` 指定从第几题开始，旧清单的 `question` 链接仍可用。按通常规则保存作答和更新复习时间，`daily_size` 为 0，不占今日复习题数。再次打开清单时按最新记录重新选题。
+- 同一天先见过同一词义的答案再独立写对，次日可自测。按服务端作答顺序判断，先写后选不会因此触发。隔天自测 `?root=practice&plan=retest#tree-workspace` 只取个人清单中今天还没做过该词义的书写题。成长页有自测任务时先收起词名和详细记录，可主动展开。自测沿用原题号和判分，跨题型答对不能合并计算“记得牢”。
 
 ## 修改后检查
 
-运行 `.venv/bin/python manage.py test words.test_morphology words.test_tree words.test_pedigrees words.test_tree_lessons words.test_tree_lab words.test_tree_lab_demos words.test_tree_growth words.test_tree_mastery words.test_tree_visits words.test_tree_practice words.test_tree_compound_practice words.test_tree_transfer words.test_tree_transfer_extra words.test_tree_fill words.test_tree_correct words.test_tree_reading words.test_tree_connections words.test_compounds words.test_tree_review`。
+运行 `.venv/bin/python manage.py test words.test_morphology words.test_tree words.test_pedigrees words.test_tree_lessons words.test_tree_lab words.test_tree_lab_demos words.test_tree_growth words.test_tree_mastery words.test_tree_visits words.test_tree_practice words.test_tree_compound_practice words.test_tree_transfer words.test_tree_transfer_extra words.test_tree_fill words.test_tree_correct words.test_tree_reading words.test_tree_recall words.test_tree_recall_clues words.test_tree_recall_family words.test_tree_recall_extra words.test_tree_connections words.test_compounds words.test_tree_review`。
 账号复习需要 `words.0007_tree_review_attempt`，浏览与成长报告另需 `words.0008_tree_study_visit`。在隔离环境按[本地开发说明](../../docs/local-development.md)应用迁移。
 更新课程文件后重启本地服务以刷新缓存，核对默认入口、家族、例词深链接和范围搜索。
 家谱和辨析共用 `words/tree_lessons.py`、`tree_lessons.js` 和 `tree_lessons.css`。

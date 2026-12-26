@@ -10,11 +10,11 @@
 <link rel="stylesheet" href="{% static 'words/tree_lab.css' %}?v=411357e5ef0f">
 <script src="{% static 'words/tree_lab.js' %}?v=bb57122a2658" defer></script>
 {% elif is_practice %}
-<link rel="stylesheet" href="{% static 'words/tree_practice.css' %}?v=64fba0f0f952">
+<link rel="stylesheet" href="{% static 'words/tree_practice.css' %}?v=74ee6247d043">
 <script src="{% static 'words/tree_review_plan.js' %}?v=e976b37e3e11" defer></script>
-<script src="{% static 'words/tree_review.js' %}?v=eeb269e46b93" defer></script>
-<script src="{% static 'words/tree_writing.js' %}?v=3d446744e881" defer></script>
-<script src="{% static 'words/tree_practice.js' %}?v=3f72b78ac991" defer></script>
+<script src="{% static 'words/tree_review.js' %}?v=454a3b20c90a" defer></script>
+<script src="{% static 'words/tree_writing.js' %}?v=5657b754206e" defer></script>
+<script src="{% static 'words/tree_practice.js' %}?v=291c65f0b774" defer></script>
 {% elif lesson %}
 <link rel="stylesheet" href="{% static 'words/tree_lessons.css' %}?v=3a83148d4e2d">
 <script src="{% static 'words/tree_lessons.js' %}?v=443f05a3bf79" defer></script>
@@ -27,7 +27,7 @@
     {% elif is_compound %}<p>sun 和 flower 放在一起，长出了什么花？选两个词拼一拼，再看图猜意思。也可以拆开一个长词，找出藏在里面的两个短词。</p>
     {% elif is_explore %}<p>一个词有几种学法？搜一搜英文或中文意思，选一条你感兴趣的线索继续学。</p>
     {% elif is_lab %}<p>给 happy 加上 un- 和 -ness，会得到什么词？在构词实验室里换一换词的开头和结尾，看看哪里变了。</p>
-    {% elif is_practice %}<p>自己填词、找出错字，或读一篇小故事。打开「今日复习」练一小组，也可以从侧栏选择题型。</p>
+    {% elif is_practice %}<p>听一听、看图写词，或读一篇小故事。打开「今日复习」练一小组，也可以从侧栏选择题型。</p>
     {% else %}<p>读一读 cat 和 hat，听听共同的词尾。再拆开 unhappy，看看 un- 怎样改变词义。</p>{% endif %}
   </header>
   {% if link_map %}{{ link_map|json_script:"tree-links-data" }}{% endif %}

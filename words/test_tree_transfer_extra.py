@@ -28,7 +28,7 @@ class ExtraTransferTests(SimpleTestCase):
                          {"spelling": 8, "compound": 6, "irregular": 5, "root": 5, "chain": 3, "fill": 3})
         self.assertEqual(Counter(q["transfer_mode"] for q in self.questions),
                          {"spell": 20, "fill": 6, "sentence": 18, "meaning": 10, "split": 6})
-        self.assertEqual(get_questions()[875:], self.questions)
+        self.assertEqual(get_questions()[875:935], self.questions)
         self.assertEqual(len({q["id"] for q in self.previous + self.questions}), 935)
         changed = deepcopy(self.data)
         changed["groups"].reverse()

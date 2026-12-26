@@ -1,10 +1,13 @@
 """词以类聚的课程、构词实验和专项练习。"""
+from collections import Counter
 from random import sample
 
 from django.contrib.auth.views import redirect_to_login
+from django.core.serializers.json import DjangoJSONEncoder
 from django.shortcuts import redirect, render
 from django.templatetags.static import static
 from django.urls import reverse
+from django.utils.html import json_script
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
 
@@ -18,8 +21,16 @@ from .tree_lab_demos import demo_context
 from .tree_lessons import LESSON_ROOTS, lesson_context, lesson_root
 from .tree_practice import get_questions
 from .tree_reading import get_passages
+from .tree_recall import RECALL_MODES
 from .tree_review import INTERVALS, review_history
 from .tree_skills import SKILLS
+
+
+class QuestionEncoder(DjangoJSONEncoder):
+    """练习页随题附带中文解析。保留 UTF-8，仍由 json_script 转义 HTML 分隔符。"""
+
+    def __init__(self, **kwargs):
+        super().__init__(**{**kwargs, 'ensure_ascii': False, 'separators': (',', ':')})
 
 
 def practice_context(request, personal=None):
@@ -30,11 +41,21 @@ def practice_context(request, personal=None):
     sizes = ('5', '10', '20', 'all')
     size = request.GET.get('size', '')
     pool = [q for q in questions if kind == 'all' or q['kind'] == kind]
+    # 自测入口用序号定位，网址不带出单词。旧个人清单仍支持题号链接。
+    selected = request.GET.get('question')
+    plan = request.GET.get('plan') if personal else None
     if personal:
         indexed = {q['id']: q for q in pool}
         pool = [indexed[qid] for qid in personal]
-    # 无脚本时仍可按题型逐道阅读并展开解析。
-    selected = request.GET.get('question')
+        if plan == 'retest' or 'step' in request.GET:
+            selected = next((qid for i, qid in enumerate(personal, 1)
+                             if str(i) == request.GET.get('step')), personal[0])
+    counts = Counter(q['recall_mode'] for q in questions if q['kind'] == 'recall')
+    mode = request.GET.get('mode') if kind == 'recall' else None
+    if mode not in counts:
+        mode = 'all'
+    if mode != 'all':
+        pool = [q for q in pool if q['recall_mode'] == mode]
     passages = {
         key: {**item, 'image': static(f'words/readings/{key}.svg')}
         for key, item in get_passages().items()
@@ -56,10 +77,18 @@ def practice_context(request, personal=None):
     choices = sample(first['choices'], len(first['choices']))
     if first['kind'] == 'build' and ''.join(choices) == first['answer']:
         choices.reverse()
+    index = pool.index(first)
     return {
         'review_history': review_history(request.user), 'review_skills': SKILLS, 'review_intervals': INTERVALS,
+        'question_data': json_script(questions, 'tree-question-data', encoder=QuestionEncoder),
         'questions': questions, 'practice_kind': kind, 'practice_size': size if size in sizes else '10',
-        'practice_sizes': sizes, 'personal': personal,
+        'practice_sizes': sizes, 'personal': personal[index:] + personal[:index] if personal else None,
+        'personal_plan': plan, 'plan_title': '隔天自测' if plan == 'retest' else '个人复习清单',
+        'next_step': (index + 1) % len(pool) + 1,
+        'recall_mode': mode,
+        'recall_modes': [('all', '全部', counts.total()),
+                         *((key, name, counts[key]) for key, name in RECALL_MODES.items() if counts[key])],
+        'sample_mode': RECALL_MODES.get(first.get('recall_mode')),
         'practice_kinds': [
             {'key': key, 'name': name, 'count': sum(key == 'all' or q['kind'] == key for q in questions)}
             for key, name in PRACTICE_KINDS.items()
@@ -67,7 +96,7 @@ def practice_context(request, personal=None):
         'sample_question': first, 'sample_kind': PRACTICE_KINDS[first['kind']], 'sample_choices': choices,
         'passages': passages, 'sample_passage': sample_passage,
         'sample_reasons': sample(first['reasons'], len(first['reasons'])) if first['kind'] == 'correct' else [],
-        'next_question': pool[(pool.index(first) + 1) % len(pool)],
+        'next_question': pool[(index + 1) % len(pool)],
     }
 
 
@@ -170,10 +199,10 @@ def tree_page(request):
         })
     if root_key == 'practice':
         personal = None
-        if request.GET.get('plan') == 'personal':
+        if request.GET.get('plan') in ('personal', 'retest'):
             if not request.user.is_authenticated:
                 return redirect_to_login(request.get_full_path())
-            personal = personal_questions(request.user)
+            personal = personal_questions(request.user, request.GET['plan'])
             if not personal:
                 return redirect(reverse('words-tree-growth', fragment='personal'))
         return render(request, 'words/tree.html', {

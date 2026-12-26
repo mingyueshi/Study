@@ -1,8 +1,8 @@
 {% extends 'base.html' %}{% load static %}
 {% block title %}我的词汇成长 · 词以类聚 · 乐学堂{% endblock %}
 {% block content %}
-<link rel="stylesheet" href="{% static 'words/tree_growth.css' %}?v=3762981f6e2e">
-<script src="{% static 'words/tree_growth.js' %}?v=1ea0e3af977f" defer></script>
+<link rel="stylesheet" href="{% static 'words/tree_growth.css' %}?v=a1a2eec7bd84">
+<script src="{% static 'words/tree_growth.js' %}?v=2ece289a16b6" defer></script>
 <div class="word-growth">
   <nav class="growth-nav" aria-label="学习记录导航">
     <a href="{% url 'my-learning' %}">← 我的学习</a>
@@ -16,7 +16,12 @@
       <h1>我的词汇成长</h1>
       <p>{% if tried %}已练过 <b>{{ tried }}</b> 道不同的题，涉及 <a href="#families">{{ families.practised }} 棵单词家谱</a>。{% else %}从一次练习开始，看看哪些词能独立答对。{% endif %}</p>
     </div>
-    <a class="button" href="{% url 'words-tree' %}?root=practice#tree-workspace">去专项练习 →</a>
+    <div class="growth-actions">
+      {% if mastery.retest %}
+      <a class="button" href="{% url 'words-tree' %}?root=practice&amp;plan=retest#tree-workspace">隔天自测 · {{ mastery.retest|length }} 题 →</a>
+      {% endif %}
+      <a {% if not mastery.retest %}class="button" {% endif %}href="{% url 'words-tree' %}?root=practice#tree-workspace">去专项练习 →</a>
+    </div>
   </header>
 
   <div class="growth-columns">
@@ -40,6 +45,7 @@
 
       <section class="growth-panel" id="suggestions" aria-labelledby="suggestion-title">
         <h2 id="suggestion-title">下一步练什么</h2>
+        {% if mastery.retest %}<details><summary>查看推荐词和讲解</summary>{% endif %}
         {% for item in suggestions %}
         <article class="growth-suggestion">
           <div>
@@ -54,6 +60,7 @@
         {% empty %}
         <p>打开<a href="{% url 'words-tree' %}?root=practice#tree-workspace">今日复习</a>，看看哪些词到了复习时间。</p>
         {% endfor %}
+        {% if mastery.retest %}</details>{% endif %}
       </section>
     </div>
 
@@ -87,7 +94,7 @@
         {% if exercises or lessons %}
         <p>浏览 {{ lessons|length }} 项 · 作答 {{ day_count }} 次 · 独立答对 {{ day_solo }} 次</p>
         {% if exercises %}
-        <details {% if exercises|length <= 4 %}open{% endif %}><summary>练过的题 · {{ exercises|length }} 道</summary>
+        <details {% if not mastery.retest and exercises|length <= 4 %}open{% endif %}><summary>练过的题 · {{ exercises|length }} 道</summary>
           <ul class="growth-day-list">
           {% for item in exercises %}
             <li><a href="{{ item.url }}">{{ item.kind }} · <b lang="en">{{ item.word }}</b></a>
@@ -97,7 +104,7 @@
         </details>
         {% endif %}
         {% if lessons %}
-        <details {% if lessons|length <= 4 %}open{% endif %}><summary>浏览的课程 · {{ lessons|length }} 项</summary>
+        <details {% if not mastery.retest and lessons|length <= 4 %}open{% endif %}><summary>浏览的课程 · {{ lessons|length }} 项</summary>
           <div class="growth-actions">{% for item in lessons %}<a href="{{ item.url }}">{{ item.label }}</a>{% endfor %}</div>
         </details>
         {% endif %}
