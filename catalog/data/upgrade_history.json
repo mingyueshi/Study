@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "984a834a3a89be6979dfe99416feaccb85e47dfa",
+      "date": "2026-12-27",
+      "title": "新增 body、opposite、tool 英语单词思维导图与盖图记忆练习"
+    },
+    {
       "revision": "1db5df2e14f0ab567a081f67811d92119b86acf6",
       "date": "2026-12-27",
       "title": "新增 sea、material、habitat 英语单词思维导图与照片连线练习"
