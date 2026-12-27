@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "fd19825e3b42e775fed39f7dfa18a7a6e5282a43",
+      "date": "2026-12-27",
+      "title": "新增 silent、group、visit 英语单词思维导图与配对练习"
+    },
+    {
       "revision": "7c9d8a89027a5e80060a20307b1dff884a442cd3",
       "date": "2026-12-27",
       "title": "新增 vowel、travel、change 英语单词思维导图与换元音练习"
