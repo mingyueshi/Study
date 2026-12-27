@@ -2,10 +2,10 @@
 {% block title %}{{ current.en }} · 英语单词思维导图 · 乐学堂{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'study_topics/reading.css' %}?v=37b1aaceb767">
-<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=4724cfe7a373">
+<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=1439b977df16">
 <script src="{% static 'speech.js' %}" defer></script>
 <script src="{% static 'tts.js' %}" defer></script>
-<script src="{% static 'words/mind_maps.js' %}?v=cb3e7ad1aeec" defer></script>
+<script src="{% static 'words/mind_maps.js' %}?v=e61bdb23c5e0" defer></script>
 {{ maps|json_script:'mind-maps-data' }}
 <div class="mm" data-map="{{ current.id }}" data-selected="{{ selected.id|default:'' }}" data-mode="look">
   <svg class="mm-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -147,6 +147,15 @@
         {% elif current.id == 'builder' %}
         <a href="?map=habitat">哪些动物生活在池塘里？</a>
         <a href="?map=tree&amp;node=branch">鸟巢可能搭在树的哪里？</a>
+        {% elif current.id == 'double' %}
+        <a href="?map=hidden">长词里藏了哪个短词？</a>
+        <a href="?map=wear&amp;node=foot">从一只脚到两只脚，foot 里的 oo 变成了什么？</a>
+        {% elif current.id == 'sport' %}
+        <a href="?map=play&amp;node=soccer">踢足球时，球名前面要加冠词吗？</a>
+        <a href="{% url 'english-win' %}">赢得比赛和打败对手怎么说？</a>
+        {% elif current.id == 'cook' %}
+        <a href="{% url 'english-cook' %}">煎、烤、煮用哪个词？</a>
+        <a href="?map=breakfast&amp;node=bread">一片面包怎么说？</a>
         {% endif %}
         <a href="{% url 'scenario-words' %}">场景单词</a>
       </nav>

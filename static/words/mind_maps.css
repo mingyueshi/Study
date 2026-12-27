@@ -98,7 +98,7 @@
 .mm:is([data-map="breakfast"],[data-map="material"],[data-map="opposite"]) .mm-hub strong { font-size: clamp(18px, 3.03cqw, 41px); }
 .mm:is([data-map="breakfast"],[data-map="opposite"]) .mm-hub svg { order: -1; margin: 0; }
 .mm[data-map="weather"] .mm-hub strong { font-size: clamp(19px, 3.6cqw, 48px); }
-.mm:is([data-map="habitat"],[data-map="hidden"],[data-map="builder"]) .mm-hub strong { font-size: clamp(18px, 3.24cqw, 46px); }
+.mm:is([data-map="habitat"],[data-map="hidden"],[data-map="builder"],[data-map="double"]) .mm-hub strong { font-size: clamp(18px, 3.24cqw, 46px); }
 .mm-hub span { font-size: var(--small); }
 .mm-hub span[lang] { color: #d4ebe3; font-size: clamp(14px, 1.6cqw, 22px); }
 .mm-hub svg { margin-top: 3px; color: #ffdf96; }
@@ -147,6 +147,9 @@
 .mm[data-map="hidden"] :is([data-key="ant"],[data-key="car"],[data-key="pea"],[data-key="carrot"],[data-key="bowl"],[data-key="peach"]) img,
 .mm[data-map="wear"] [data-key] img,
 .mm[data-map="builder"] :is([data-key="beaver"],[data-key="rabbit"]) img,
+.mm[data-map="double"] [data-key]:not([data-key="sheep"]) img,
+.mm[data-map="sport"] [data-key] img,
+.mm[data-map="cook"] [data-key] img,
 .mm[data-map="weather"] :is([data-key="cap"],[data-key="kite"],[data-key="umbrella"]) img,
 .mm[data-map="job"] [data-key="brush"] img,
 .mm[data-map="rhyme"] :is([data-key="key"],[data-key="bell"],[data-key="shell"]) img,

@@ -733,13 +733,12 @@
     return card;
   }
 
-  // 配对后再从长词中找短词。两种出题方向都用同一组字母。
-  function hiddenWord(node, target) {
-    const [short, long] = nodes.indexOf(node) < nodes.length / 2 ? [node.en, target.en] : [target.en, node.en];
+  // 配对后，在完整单词里点出一段连续字母的起点。
+  function letterTask(node, word, part, instruction) {
     const question = round.question;
-    const start = long.indexOf(short);
+    const start = word.indexOf(part);
     const task = element('div');
-    const title = element('h3', '点一下 ' + short + ' 在 ' + long + ' 里开始的位置。');
+    const title = element('h3', instruction);
     const row = element('div', '', 'mm-letters');
     row.setAttribute('role', 'group');
     row.setAttribute('aria-label', title.textContent);
@@ -748,20 +747,25 @@
     function show() {
       const from = question.letter;
       const found = from === start;
-      const chunk = long.slice(from, from + short.length);
+      const chunk = word.slice(from, from + part.length);
       [...row.children].forEach((key, index) => {
-        key.classList.toggle('is-picked', index >= from && index < from + short.length);
+        key.classList.toggle('is-picked', index >= from && index < from + part.length);
         if (found) {
           key.setAttribute('aria-disabled', 'true');
           key.tabIndex = -1;
         }
       });
       row.classList.toggle('is-found', found);
-      status.textContent = found
-        ? '找到了！第 ' + (from + 1) + ' 到第 ' + (from + short.length) + ' 个字母连起来就是 ' + short + '。'
-        : '这里是 ' + chunk + '。再找找连续的 ' + short + '。';
+      if (found) {
+        status.textContent = '找到了！第 ' + (from + 1) + ' 到第 ' + (from + part.length) + ' 个字母连起来就是 ' + part + '。';
+      } else if (map.id === 'double') {
+        status.textContent = from === start + 1 ? '你点到了第二个，往左移一格试试。'
+          : '这里是 ' + chunk + '。再找找两个挨在一起的相同字母。';
+      } else {
+        status.textContent = '这里是 ' + chunk + '。再找找连续的 ' + part + '。';
+      }
     }
-    [...long].forEach((letter, index) => {
+    [...word].forEach((letter, index) => {
       const key = button(letter, () => {
         if (question.letter === start) return;
         question.letter = index;
@@ -792,7 +796,11 @@
         pair.prepend($('.mm-hub svg').cloneNode(true));
         model.append(pair);
       } else if (map.id === 'hidden') {
-        model.append(hiddenWord(node, target));
+        const [short, long] = nodes.indexOf(node) < nodes.length / 2 ? [node.en, target.en] : [target.en, node.en];
+        model.append(letterTask(node, long, short, '点一下 ' + short + ' 在 ' + long + ' 里开始的位置。'));
+      } else if (map.id === 'double') {
+        model.append(letterTask(node, target.en, target.double_letters,
+          '在 ' + target.en + ' 里找两个挨在一起的相同字母，点前一个。'));
       } else {
         model.append(element('h3', '找对了！试着读一读。'));
       }

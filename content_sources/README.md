@@ -57,7 +57,7 @@
 | 场景单词分级与常用搭配 | `scene-english/u-*.json` 与 `scene-english/targets.json` | Django 页面直接读取。小学按原场景、词头、目标 UUID 和中文版本 UUID 关联，失效时暂停搭配。`junior`（初中）、`senior`（高中）、`college`（高中以上）是三档自编词，按词头、英式音标、场景释义、图示、两组中英搭配排列。高中每场景 6 词；初中和高中以上默认也是 6 词，只有居家生活的 home、bathroom、clothes、housework 和校园学习的 classroom、schoolbag、school、subjects 补了常见词，可到 18 词。新词词头不得与已有词重复，搭配里要出现原形且全书不重复。调整固定目标或版本须复核语义。改后运行 `node content_sources/test/test-scene-english.js` 和 `.venv/bin/python manage.py test words`。 |
 | 场景单词对应词 | `scene-english/counterparts.json` | Django 页面直接读取并校验，无需入库。每组含名称、图示、一句说明、两侧名称和成对的词（拼写、英式音标、词性及释义，可选图示、缩写和说明）。词卡上的对应行按拼写挂到小学原词，同名对应只标一次。改后运行 `node content_sources/test/test-counterparts.js` 和 `.venv/bin/python manage.py test words.test_counterparts`。 |
 | 场景单词时间分块 | `scene-english/time-blocks.json` | Django 页面直接读取并校验，无需入库。主题下分块，每块含名称、图示、一句说明、若干小节（词与表达）、相关场景与对应组。已有词只写拼写（场景词，或教材里的 year、tomorrow），页面按拼写回到词卡，同形不同义时不链接；新词自带英式音标、词性和释义。侧栏「时间」只列分块，分块 `scenes` 引用的场景不在侧栏重复出现，所以原「时间」场景必须至少被一个分块引用。改后运行 `node content_sources/test/test-time-blocks.js` 和 `.venv/bin/python manage.py test words.test_time_blocks`。 |
-| 英语单词思维导图 | [课程、照片和练习](#英语单词思维导图) | Django 直接读取三十张导图，共用节点、朗读、练习和打印内容。 |
+| 英语单词思维导图 | [课程、照片和练习](#英语单词思维导图) | Django 直接读取三十三张导图，共用节点、朗读、练习和打印内容。 |
 | 词以类聚 · 拼写家族 | `word-families.json`（词尾、例词、音标和释义） | Django 直接读取。改后运行 `.venv/bin/python manage.py test words.test_tree` |
 | 词以类聚 · 词根词缀树 | `word-morphology.json`（前缀、后缀、词根家族、拆分、拼写说明、双语例句与出处） | Django 直接读取并校验，无需生成或入库。保留家族及例词 ID，修改后运行 `.venv/bin/python manage.py test words.test_morphology words.test_tree` |
 | 词以类聚 · 单词家谱 | `word-pedigrees.json`（父词、拼写变化、词性、释义和双语例句） | Django 直接读取。见[亲子关系与变化标记](../words/tree_data/README.md#单词家谱) |
@@ -86,7 +86,7 @@
 
 ### 英语单词思维导图
 
-[课程文件](english-mind-maps.json)按 take、School、happy、play、sun、water、light、tree、breakfast、hand、move、home、baby、food、shape、weather、job、rhyme、sea、material、habitat、body、opposite、tool、letter、menu、music、hidden、wear、builder 排列，其中 take、play、sun、light、breakfast、hand、move 各 6 个分支，其余各 8 个。图和节点的 `id` 用于链接，例如 [直接看读书的例句](http://127.0.0.1:8012/words/maps/?map=school&node=read)。保持 ID 稳定，音标使用美式读音，数据不带外层斜杠。填空打印版也会显示题头 `question`，避免在题头写出分支英文。每张图的 `label` 用在目录，`guide` 提示怎样观察分支。各项练习沿用课程顺序逐批增加，实际启用范围见[导图配置](../words/mind_maps.py)。同图英文、中文线索和照片不能重复，回忆提示使用中文。School 按人物、动作、物品、地点分成四对，四种动宾搭配及用法说明保存在同图的 `patterns` 中。调整选词时须同步核对主谓一致、动词搭配和 16 种句意。
+[课程文件](english-mind-maps.json)按 take、School、happy、play、sun、water、light、tree、breakfast、hand、move、home、baby、food、shape、weather、job、rhyme、sea、material、habitat、body、opposite、tool、letter、menu、music、hidden、wear、builder、double、sport、cook 排列，其中 take、play、sun、light、breakfast、hand、move 各 6 个分支，其余各 8 个。图和节点的 `id` 用于链接，例如 [直接看读书的例句](http://127.0.0.1:8012/words/maps/?map=school&node=read)。保持 ID 稳定，音标使用美式读音，数据不带外层斜杠。填空打印版也会显示题头 `question`，避免在题头写出分支英文。每张图的 `label` 用在目录，`guide` 提示怎样观察分支。各项练习沿用课程顺序逐批增加，实际启用范围见[导图配置](../words/mind_maps.py)。同图英文、中文线索和照片不能重复，回忆提示使用中文。School 按人物、动作、物品、地点分成四对，四种动宾搭配及用法说明保存在同图的 `patterns` 中。调整选词时须同步核对主谓一致、动词搭配和 16 种句意。
 
 从 play 起，每个节点附带一道 `quiz`。分支英文须在例句中作为完整词或搭配出现一次，`answer` 是其中连续的一段原文，`others` 提供两个不同的干扰项。play 挖掉搭配开头，sun 挖掉后半段，water 和 tree 挖掉完整词。light 练习搭配词，breakfast 练习 of 前的计量词。hand 练动词或合成词后半段，从 move 起练完整的单词。服务端按原文生成缺口两侧的文字，保留 sun hat 的空格。换题时检查译文和图片是否足以选出唯一答案，避免把其他自然说法当作错误选项。
 
@@ -106,7 +106,9 @@
 
 hidden 用连续的三个字母联想两个词。左列短词在对应的右列长词中只出现一次，其他三个长词均不能包含它。只把拼写当作记忆线索，不据此推断词源或读音。在「找搭档」的「选英文」中配对后可以点出短词的起点，选错会加入重练，点「下一题」可跳过这一步。wear 通过身体部位练习穿戴和位置，注意腰带用 around。builder 的动物与作品配对须有实拍依据，比如筑坝时区分河狸坝和巢屋。三图均可反向练习。
 
-每条 `photo` 以 `专题名/照片键` 直接引用对应的 `english-专题名-photos.json` 原始登记。53 张图复用现有专题，另 173 张见[补充照片及许可](english-mindmaps-photos.json)和[本地素材](../static/english_mindmaps/photos/)。使用站内缩略图和原照，卡片按版面裁切展示，详情保留原比例。作者指定个人网站署名时，在照片清单的 `author_url` 中登记 HTTPS 网址。来源列表、词卡、练习和打印页会保留该链接。替换照片须先核对来源、作者、许可、中文说明和实际裁切。无需导入词库或生成基础包。
+double 的每个词只能有一对挨在一起的相同字母，同行共用一对，两列中每对都只出现一次。服务端从英文推导 `double_letters`，无需在源文件另填。在「找搭档」里选对英文后，点所选词里双写字母的第一个。点第二个会提示向左移一格。与 hidden 共用切换恢复和错题重练。sport 将运动员照片与器材特写配对。cook 将厨具和成品配对，题目要说清做法和器具特征，避免把其他可行搭配判错。
+
+每条 `photo` 以 `专题名/照片键` 直接引用对应的 `english-专题名-photos.json` 原始登记。54 张图复用现有专题，另 196 张见[补充照片及许可](english-mindmaps-photos.json)和[本地素材](../static/english_mindmaps/photos/)。使用站内缩略图和原照，卡片按版面裁切展示，详情保留原比例。作者指定个人网站署名时，在照片清单的 `author_url` 中登记 HTTPS 网址。来源列表、词卡、练习和打印页会保留该链接。替换照片须先核对来源、作者、许可、中文说明和实际裁切。无需导入词库或生成基础包。
 
 修改后执行 `.venv/bin/python manage.py test words.test_mind_maps`。本地服务运行时可执行 `node scripts/test_english_mind_maps_browser.cjs http://127.0.0.1:8012`，按环境设置 `PLAYWRIGHT_MODULE`，使用已安装的 Chrome 可加 `PLAYWRIGHT_CHANNEL=chrome`。脚本在竖屏、宽屏实测点读参数、无语音提示、只看照片与提示后重练、拖放和键盘配对、听音找图、听音配对、双向找搭档与押韵对读、照片连线、盖住右图与单对重练、补句与拼写纠错、错题重练、造句及口述自评，另检查署名链接和大字下的中心词。
 

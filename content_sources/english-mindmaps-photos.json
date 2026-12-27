@@ -1560,5 +1560,212 @@
     "url": "https://commons.wikimedia.org/wiki/File:Rabbit_burrow_entrance.jpg",
     "license": "Public domain",
     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "sheep": {
+    "file": "sheep.jpg",
+    "alt": "一只披着厚厚白毛的绵羊在河边的草地上低头吃草。",
+    "caption": "看看绵羊的背和腿，哪里的毛更厚？",
+    "author": "Aethonatic",
+    "url": "https://commons.wikimedia.org/wiki/File:Sheep_grazing_on_grass_-_10_June_2025.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "moon": {
+    "file": "moon.jpg",
+    "alt": "黑色的夜空中有一轮明亮的满月，月面上有深浅不一的斑块。",
+    "caption": "沿着月亮的边缘画一圈，再找一块颜色较深的地方。",
+    "author": "Ashutoshrc",
+    "url": "https://commons.wikimedia.org/wiki/File:Full_Moon_Closeup.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "apple": {
+    "file": "apple.jpg",
+    "alt": "灰色的台面上有一个青苹果，细长的果柄从顶部的凹窝里伸出来。",
+    "caption": "从果柄的尖端往下看，找找它连着苹果的地方。",
+    "author": "Vicki Nunn",
+    "url": "https://commons.wikimedia.org/wiki/File:AppleGreen.JPG",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "doll": {
+    "file": "doll.jpg",
+    "alt": "一个用毛线织的玩具娃娃戴着蓝帽子，穿着红上衣和黄裤子。",
+    "caption": "看一看娃娃的脸，嘴巴是用什么颜色的线缝的？",
+    "author": "Petey21",
+    "url": "https://commons.wikimedia.org/wiki/File:Knitted_rag_doll.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "wheel": {
+    "file": "wheel.jpg",
+    "alt": "汽车的一个车轮外面套着黑色轮胎，五根粗辐条从中心向外伸展。",
+    "caption": "从车轮中心往外看，数数有几根辐条。",
+    "author": "Iorisrandombses5001",
+    "url": "https://commons.wikimedia.org/wiki/File:Wheel_of_car.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "spoon": {
+    "file": "spoon.jpg",
+    "alt": "浅色木桌上斜放着一把银色的勺子，椭圆的勺头朝左上方，长柄朝右下方。",
+    "caption": "顺着勺柄找到凹进去、能舀汤的那一头。",
+    "author": "Donovan Govan",
+    "url": "https://commons.wikimedia.org/wiki/File:Soup_Spoon.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "pepper": {
+    "file": "pepper.jpg",
+    "alt": "一个红甜椒的表面沾着水珠，粗粗的绿色果柄向左上方弯曲。",
+    "caption": "从绿色的果柄往下看，找找甜椒表面鼓起来的地方。",
+    "author": "Renee Comet / National Cancer Institute",
+    "url": "https://commons.wikimedia.org/wiki/File:RedBellPepper.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "pillow": {
+    "file": "pillow.jpg",
+    "alt": "棕色背景上放着一个白色长方形枕头，中间鼓鼓的，四角较扁。",
+    "caption": "看看枕头的中间和四个角，哪里最厚？",
+    "author": "Itrytohelp32",
+    "url": "https://commons.wikimedia.org/wiki/File:Average_White_Pillow.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "tennis": {
+    "file": "tennis.jpg",
+    "alt": "一名网球选手戴着白色遮阳帽，挥拍迎向一颗黄色网球。",
+    "caption": "找到黄色网球，再指一指选手正挥向它的球拍。",
+    "author": "Tennispictures",
+    "url": "https://commons.wikimedia.org/wiki/File:Forehand.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "golf": {
+    "file": "golf.jpg",
+    "alt": "高尔夫球场上，一名穿白上衣和蓝短裤的选手俯身握杆，正在推球。",
+    "caption": "从选手的双手顺着球杆往下看，找找草地上的白色小球。",
+    "author": "Keith Allison",
+    "url": "https://commons.wikimedia.org/wiki/File:2008_LPGA_Championship_-_Lorena_Ochoa_putting_1.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "archery": {
+    "file": "archery.jpg",
+    "alt": "射箭场上，近处的白衣选手伸直一条手臂握住弓，另一只手把弓弦拉到脸旁。",
+    "caption": "顺着箭杆看，近处的选手正朝哪边瞄准？",
+    "author": "Tom Page",
+    "url": "https://commons.wikimedia.org/wiki/File:Archery_at_the_2012_Summer_Olympics_(8142480933).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "racket": {
+    "file": "racket.jpg",
+    "alt": "一把红黑相间的网球拍斜放在地上，白色拍柄朝左下方，拍面上有一颗黄绿色网球。",
+    "caption": "从白色拍柄往上找，拍框里的线交织成了什么样子？",
+    "author": "nao2g",
+    "url": "https://commons.wikimedia.org/wiki/File:Tennis_racket_and_ball.JPG",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "puck": {
+    "file": "puck.jpg",
+    "alt": "一枚黑色的扁圆形冰球停在冰面上，远处可以看见球门。",
+    "caption": "比一比这枚黑色冰球和网球，哪一个更像扁扁的圆盘？",
+    "author": "Santeri Viinamäki",
+    "url": "https://commons.wikimedia.org/wiki/File:Ice_hockey_puck_on_ice_20180112.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "club": {
+    "file": "club.jpg",
+    "alt": "高尔夫球杆的银色杆头紧挨着草地上的白球，杆面上有一道道细槽。",
+    "caption": "顺着细长的杆身往下看，找出球杆上用来击球的宽面。",
+    "author": "27707",
+    "url": "https://commons.wikimedia.org/wiki/File:Golfing_iron_and_ball.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "target": {
+    "file": "target.jpg",
+    "alt": "木板上固定着一张彩色圆环箭靶，几支箭插在靶上，其中一支正中黄色靶心。",
+    "caption": "从最外面的白色圆环往里看，一路指到黄色靶心。",
+    "author": "Jack Soley",
+    "url": "https://commons.wikimedia.org/wiki/File:Archery_Arrows_in_Paper_Target.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "toaster": {
+    "file": "toaster.jpg",
+    "alt": "一台银灰色的烤面包机，顶上有两条平行的长槽，前面有一根压杆。",
+    "caption": "数一数，面包机顶上有几条放面包片的槽？",
+    "author": "Vicki Nunn",
+    "url": "https://commons.wikimedia.org/wiki/File:ToasterElectric.JPG",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "blender": {
+    "file": "blender.jpg",
+    "alt": "搅拌机的透明杯子装在银色底座上，杯底有刀片，右侧有把手。",
+    "caption": "顺着杯壁往下看，找一找搅碎水果的刀片。",
+    "author": "VSchagow",
+    "url": "https://commons.wikimedia.org/wiki/File:2023030201_KOENIC-Mixer_Hochformat_2023.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "oven": {
+    "file": "oven.jpg",
+    "alt": "一台黑色小烤箱，玻璃门后有个空烤盘，门的右边有两个旋钮。",
+    "caption": "透过玻璃门，看看烤盘架在什么地方。",
+    "author": "Susan Slater",
+    "url": "https://commons.wikimedia.org/wiki/File:Oven_(small,_tabletop).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "pan": {
+    "file": "pan.jpg",
+    "alt": "一口黑色平底煎锅放在浅色台面上，锅底是圆的，长柄伸向左边。",
+    "caption": "沿着长柄看过去，用手指在图上圈出平平的锅底。",
+    "author": "Hans Herrington",
+    "url": "https://commons.wikimedia.org/wiki/File:Cooking_frying_pan.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "toast": {
+    "file": "toast.jpg",
+    "alt": "白盘里有一片烤过的面包，表面有深浅不同的金棕色烤痕。",
+    "caption": "看看面包片的表面，哪一块烤得颜色最深？",
+    "author": "Jonathunder",
+    "url": "https://commons.wikimedia.org/wiki/File:DryToast.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "smoothie": {
+    "file": "smoothie.jpg",
+    "alt": "透明高脚杯里装着浓稠的红色草莓果昔，靠近杯口的地方有一些小气泡。",
+    "caption": "找找杯口边的小气泡，再看看这杯果昔是什么颜色。",
+    "author": "woodleywonderworks",
+    "url": "https://commons.wikimedia.org/wiki/File:Glass_of_strawberry_smoothie_(6828826294).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "pizza": {
+    "file": "pizza.jpg",
+    "alt": "木板上有一张圆比萨饼，金棕色的饼边围着融化的奶酪和绿色的菜叶。",
+    "caption": "沿着鼓起来的饼边看一圈，找找奶酪烤得焦黄的地方。",
+    "author": "Akahito Yamabe",
+    "url": "https://commons.wikimedia.org/wiki/File:Margherita_pizza.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "egg": {
+    "file": "egg.jpg",
+    "alt": "金属盘里有一个煎蛋，圆圆的黄色蛋黄周围是摊开的白色蛋白。",
+    "caption": "目光从蛋黄移到蛋白边缘，找找煎成金黄色的地方。",
+    "author": "Sumit Surai",
+    "url": "https://commons.wikimedia.org/wiki/File:Fried_Egg_Sunny_Side_Up.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
   }
 }

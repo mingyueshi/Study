@@ -21,8 +21,9 @@ MAP_SIZES = {
     'body': 8, 'opposite': 8, 'tool': 8,
     'letter': 8, 'menu': 8, 'music': 8,
     'hidden': 8, 'wear': 8, 'builder': 8,
+    'double': 8, 'sport': 8, 'cook': 8,
 }
-AUDIO_PARTNER_MAPS = {'letter', 'menu', 'music', 'hidden', 'wear', 'builder'}
+AUDIO_PARTNER_MAPS = {'letter', 'menu', 'music', 'hidden', 'wear', 'builder', 'double', 'sport', 'cook'}
 COVER_MAPS = {'body', 'opposite', 'tool'} | AUDIO_PARTNER_MAPS
 CONNECT_MAPS = {'sea', 'material', 'habitat'} | COVER_MAPS
 LISTEN_MAPS = {'weather', 'job', 'rhyme'} | CONNECT_MAPS
@@ -172,6 +173,17 @@ def validate(data):
                 if key in AUDIO_PARTNER_MAPS and index < size // 2:
                     require(re.search(r"\b" + re.escape(opposite['en']) + r"\b", node['sentence']),
                             f'{location} 听音配对的左列例句需要同时包含两个词')
+        if key == 'double':
+            # 逐位检查，三个相同字母连写也会产生两个可能的起点。
+            for node in nodes:
+                term = node['en']
+                pairs = [a + b for a, b in zip(term, term[1:]) if a == b]
+                require(len(pairs) == 1, f'double/{term} 需要且只能有一对相邻的相同字母')
+                node['double_letters'] = pairs[0]
+            half = size // 2
+            letters = [node['double_letters'] for node in nodes]
+            require(letters[:half] == letters[half:] and len(set(letters)) == half,
+                    'double 的双写字母必须同行相同、不同行不同')
         if key == 'hidden':
             # 只有一组连续的三个字母能配上同行短词，反向从整列选也须唯一。
             half = size // 2

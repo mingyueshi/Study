@@ -5178,5 +5178,598 @@
     ],
     "audio_partner_prompt": "听到动物，找它的作品。听到作品，找在这里搭、织、筑或挖出它的动物。",
     "listen_prompt": "听到动物选动物的近照，听到作品选没有动物的那一张。"
+  },
+  {
+    "id": "double",
+    "en": "double",
+    "zh": "双的，成对的",
+    "ipa": "ˈdʌbəl",
+    "question": "绵羊和车轮，哪两个相同的字母让它们成了搭档？",
+    "label": "双写字母",
+    "guide": "把左右两个词放在一起看，找到挨在一起的两个相同字母。读一读，写两次就要读两遍吗？到「找搭档」里选对英文，再点出这一对的第一个字母。",
+    "photo_prompt": "在心里拼出照片里的词。哪两个相同的字母紧挨着？再想一张也用这对字母的照片。",
+    "nodes": [
+      {
+        "id": "sheep",
+        "en": "sheep",
+        "zh": "绵羊",
+        "ipa": "ʃiːp",
+        "group": "在农场",
+        "hint": "身上像披着厚厚的毛毯，想想哪种动物能给我们羊毛。",
+        "note": "在两个 e 下面各点一下，再把 ee 连起来读成 /iː/。说一只绵羊是 one sheep，说两只时还是 two sheep。",
+        "sentence": "A sheep stands beside a wheel.",
+        "translation": "一只绵羊站在一个车轮旁。",
+        "photo": "mindmaps/sheep",
+        "quiz": {
+          "answer": "sheep",
+          "others": [
+            "spoon",
+            "pillow"
+          ]
+        },
+        "partner": {
+          "id": "wheel",
+          "prompt": "哪样东西能在路上滚动，英文里还藏着和绵羊一样的一对字母？"
+        }
+      },
+      {
+        "id": "moon",
+        "en": "moon",
+        "zh": "月亮",
+        "ipa": "muːn",
+        "group": "月光下",
+        "hint": "它挂在夜空中，圆起来像盘子，弯起来像小船。",
+        "note": "把两个 o 想成两轮圆月。读 moon 时两个 o 合起来发一个 /uː/ 音。换成 spoon，听听词尾像不像。",
+        "sentence": "The moon shines on my spoon.",
+        "translation": "月光照在我的勺子上。",
+        "photo": "mindmaps/moon",
+        "quiz": {
+          "answer": "moon",
+          "others": [
+            "doll",
+            "apple"
+          ]
+        },
+        "partner": {
+          "id": "spoon",
+          "prompt": "哪件能舀汤的餐具，英文里有和月亮相同的一对字母？"
+        }
+      },
+      {
+        "id": "apple",
+        "en": "apple",
+        "zh": "苹果",
+        "ipa": "ˈæpəl",
+        "group": "菜篮里",
+        "hint": "青绿色的果皮上，细长的果柄从顶部的小凹窝里伸了出来。",
+        "note": "把 apple 中间两个 p 想成并排坐的两个苹果。拼写要写两个 p，读的时候只发一次 /p/。",
+        "sentence": "An apple sits next to a pepper.",
+        "translation": "一个苹果旁边放着一个甜椒。",
+        "photo": "mindmaps/apple",
+        "quiz": {
+          "answer": "apple",
+          "others": [
+            "wheel",
+            "spoon"
+          ]
+        },
+        "partner": {
+          "id": "pepper",
+          "prompt": "菜篮里哪种蔬菜切开后能看到一簇浅色的籽，英文里也有和苹果一样的双写字母？"
+        }
+      },
+      {
+        "id": "doll",
+        "en": "doll",
+        "zh": "玩具娃娃",
+        "ipa": "dɑːl",
+        "group": "睡觉前",
+        "hint": "蓝帽子、红上衣、黄裤子，这个小人儿是用毛线织出来的。",
+        "note": "用两根手指模仿娃娃的两条腿，想起 doll 末尾的 ll。合起来只读一个 /l/ 音。",
+        "sentence": "My doll sleeps on a pillow.",
+        "translation": "我的玩具娃娃睡在一个枕头上。",
+        "photo": "mindmaps/doll",
+        "quiz": {
+          "answer": "doll",
+          "others": [
+            "apple",
+            "wheel"
+          ]
+        },
+        "partner": {
+          "id": "pillow",
+          "prompt": "哪样东西能垫在娃娃头下，英文里也有两个一样的字母像小竖棍一样并排站着？"
+        }
+      },
+      {
+        "id": "wheel",
+        "en": "wheel",
+        "zh": "车轮",
+        "ipa": "wiːl",
+        "group": "在农场",
+        "hint": "从中间往外数数伸出的五根辐条，再沿着黑色的外圈画个圆。",
+        "note": "和 sheep 一起读，听听两个词中间相同的 /iː/。wheel 指整个车轮，外面一圈轮胎可以叫 tire。",
+        "sentence": "The wheel spins faster and faster.",
+        "translation": "车轮越转越快。",
+        "photo": "mindmaps/wheel",
+        "quiz": {
+          "answer": "wheel",
+          "others": [
+            "pepper",
+            "pillow"
+          ]
+        },
+        "partner": {
+          "id": "sheep",
+          "prompt": "哪个农场动物身上长着厚毛，英文里有和车轮相同的一对字母？"
+        }
+      },
+      {
+        "id": "spoon",
+        "en": "spoon",
+        "zh": "勺子",
+        "ipa": "spuːn",
+        "group": "月光下",
+        "hint": "木桌上的银色餐具一头是长柄，另一头凹下去，能舀起汤。",
+        "note": "用两只勺子并排比出 oo。先读 moon，再读 spoon，开头换了，后面听起来还押韵。",
+        "sentence": "I stir my soup with a spoon.",
+        "translation": "我用勺子搅汤。",
+        "photo": "mindmaps/spoon",
+        "quiz": {
+          "answer": "spoon",
+          "others": [
+            "pillow",
+            "wheel"
+          ]
+        },
+        "partner": {
+          "id": "moon",
+          "prompt": "勺子反着光，想想夜空中哪样东西和勺子的英文既押韵，又有相同的双写字母？"
+        }
+      },
+      {
+        "id": "pepper",
+        "en": "pepper",
+        "zh": "甜椒",
+        "ipa": "ˈpepɚ",
+        "group": "菜篮里",
+        "hint": "绿色的粗果柄下，红色的果肉鼓起好几个圆肚子。",
+        "note": "这里的 pepper 指甜椒，也可以说 bell pepper。数一数 pepper 里一共有三个 p，只有中间两个挨在一起。",
+        "sentence": "I cut the pepper into strips.",
+        "translation": "我把甜椒切成条。",
+        "photo": "mindmaps/pepper",
+        "quiz": {
+          "answer": "pepper",
+          "others": [
+            "moon",
+            "wheel"
+          ]
+        },
+        "partner": {
+          "id": "apple",
+          "prompt": "哪种水果的英文里也有两个紧挨着的相同字母，跟甜椒中间那一对一样？"
+        }
+      },
+      {
+        "id": "pillow",
+        "en": "pillow",
+        "zh": "枕头",
+        "ipa": "ˈpɪloʊ",
+        "group": "睡觉前",
+        "hint": "白色的长方形，中间鼓鼓的，睡觉时可以把头枕在上面。",
+        "note": "先写 pi，再写两根挨着的 l，最后补上 ow。doll 的 ll 在末尾，pillow 的 ll 在中间。",
+        "sentence": "I rest my head on the pillow.",
+        "translation": "我把头靠在枕头上。",
+        "photo": "mindmaps/pillow",
+        "quiz": {
+          "answer": "pillow",
+          "others": [
+            "pepper",
+            "spoon"
+          ]
+        },
+        "partner": {
+          "id": "doll",
+          "prompt": "哪件人形玩具的英文以两个相同字母结尾，恰好和枕头中间的那一对一样？"
+        }
+      }
+    ],
+    "audio_partner_prompt": "听到一个词，先想好拼写，再找双写字母相同的搭档照片。"
+  },
+  {
+    "id": "sport",
+    "en": "sport",
+    "zh": "运动",
+    "ipa": "spɔːrt",
+    "question": "只看一块小黑圆盘，能猜出是哪项运动吗？",
+    "label": "运动与器材",
+    "guide": "先看左边的人在做什么，再看右边的特写。哪两样拿在手里，哪一样贴着冰面滑，哪一样让人瞄准？反过来，只看器材也能想起运动吗？",
+    "photo_prompt": "看动作猜运动，再找出比赛用的东西。换个方向，只看器材，试着做出相应的动作。",
+    "nodes": [
+      {
+        "id": "tennis",
+        "en": "tennis",
+        "zh": "网球运动",
+        "ipa": "ˈtenɪs",
+        "group": "挥拍",
+        "hint": "找一找挥起的椭圆形球拍和飞来的黄色小球。",
+        "note": "说打网球用 play tennis。想强调一颗网球，就说 a tennis ball。写 tennis 时别漏掉第二个 n。",
+        "sentence": "I use a racket to play tennis.",
+        "translation": "我用球拍打网球。",
+        "photo": "mindmaps/tennis",
+        "quiz": {
+          "answer": "tennis",
+          "others": [
+            "hockey",
+            "golf"
+          ]
+        },
+        "partner": {
+          "id": "racket",
+          "prompt": "打网球时，手里握着哪样中间绷满细线的东西？"
+        }
+      },
+      {
+        "id": "hockey",
+        "en": "hockey",
+        "zh": "冰球运动",
+        "ipa": "ˈhɑːki",
+        "group": "冰上滑",
+        "hint": "球员握着球杆，守门员跪在冰面上。",
+        "note": "在这张图里，hockey 指冰球运动。要说清楚在冰上打，可以用 ice hockey。比赛里用的那块小圆盘另有名字。",
+        "sentence": "In hockey, players chase the puck across the ice.",
+        "translation": "冰球比赛中，球员们在冰面上追逐冰球。",
+        "photo": "win/hockey",
+        "quiz": {
+          "answer": "hockey",
+          "others": [
+            "tennis",
+            "archery"
+          ]
+        },
+        "partner": {
+          "id": "puck",
+          "prompt": "冰球比赛时，运动员用球杆传来传去的黑色小圆盘叫什么？"
+        }
+      },
+      {
+        "id": "golf",
+        "en": "golf",
+        "zh": "高尔夫球运动",
+        "ipa": "ɡɑːlf",
+        "group": "挥杆",
+        "hint": "蓝短裤的选手正俯身推球，想想小白球要进哪里。",
+        "note": "打高尔夫球说 play golf。注意 golf 末尾的 f，读到这里让气流从上齿和下唇之间轻轻出来。",
+        "sentence": "I swing a club when I play golf.",
+        "translation": "打高尔夫球时，我挥动球杆。",
+        "photo": "mindmaps/golf",
+        "quiz": {
+          "answer": "golf",
+          "others": [
+            "tennis",
+            "hockey"
+          ]
+        },
+        "partner": {
+          "id": "club",
+          "prompt": "在草地上打高尔夫球，哪样器材有细长的杆身和用来击球的杆头？"
+        }
+      },
+      {
+        "id": "archery",
+        "en": "archery",
+        "zh": "射箭运动",
+        "ipa": "ˈɑːrtʃɚi",
+        "group": "瞄准",
+        "hint": "一只手伸直握弓，另一只手把弓弦往后拉。",
+        "note": "运动叫 archery，练习这项运动可以说 practice archery。参加射箭的人叫 archer，找一找这两个词里相同的部分。",
+        "sentence": "In archery, I aim at a target.",
+        "translation": "练习射箭时，我瞄准箭靶。",
+        "photo": "mindmaps/archery",
+        "quiz": {
+          "answer": "archery",
+          "others": [
+            "hockey",
+            "tennis"
+          ]
+        },
+        "partner": {
+          "id": "target",
+          "prompt": "拉弓后要瞄准哪样画着一圈圈同心圆的东西？"
+        }
+      },
+      {
+        "id": "racket",
+        "en": "racket",
+        "zh": "网球拍",
+        "ipa": "ˈrækɪt",
+        "group": "挥拍",
+        "hint": "从白色手柄看向红黑色的拍框，里面有交错的线，像一张小网。",
+        "note": "racket 在这里是球拍。先读 tennis，再接上 racket，合起来 tennis racket 就能说清是哪种拍子。",
+        "sentence": "The strings on my racket are tight.",
+        "translation": "我的球拍上的线绷得很紧。",
+        "photo": "mindmaps/racket",
+        "quiz": {
+          "answer": "racket",
+          "others": [
+            "puck",
+            "target"
+          ]
+        },
+        "partner": {
+          "id": "tennis",
+          "prompt": "哪项运动要握着这样的球拍，把球打过中间的网？"
+        }
+      },
+      {
+        "id": "puck",
+        "en": "puck",
+        "zh": "冰球圆盘",
+        "ipa": "pʌk",
+        "group": "冰上滑",
+        "hint": "扁扁的黑色圆盘，上下两面平平的。",
+        "note": "看它扁扁的形状，和圆球比一比。中文都能说冰球，英文里运动是 hockey，冰面上滑的圆盘是 puck。",
+        "sentence": "The puck slides into the net.",
+        "translation": "冰球圆盘滑进了球门。",
+        "photo": "mindmaps/puck",
+        "quiz": {
+          "answer": "puck",
+          "others": [
+            "target",
+            "racket"
+          ]
+        },
+        "partner": {
+          "id": "hockey",
+          "prompt": "这块小圆盘会在冰面上滑。戴着头盔的球员在哪项运动中争抢它？"
+        }
+      },
+      {
+        "id": "club",
+        "en": "club",
+        "zh": "高尔夫球杆",
+        "ipa": "klʌb",
+        "group": "挥杆",
+        "hint": "草地上的白色小球旁，银色杆头上有一道道细槽。",
+        "note": "club 也有俱乐部的意思。说 a golf club 时，如果有人拿着它挥杆，就是指一支高尔夫球杆。",
+        "sentence": "The head of the club hits the ball.",
+        "translation": "球杆的杆头击中了球。",
+        "photo": "mindmaps/club",
+        "quiz": {
+          "answer": "club",
+          "others": [
+            "puck",
+            "target"
+          ]
+        },
+        "partner": {
+          "id": "golf",
+          "prompt": "哪项运动用这种杆头击打草地上的小球，争取用尽量少的杆数把球打进洞？"
+        }
+      },
+      {
+        "id": "target",
+        "en": "target",
+        "zh": "箭靶",
+        "ipa": "ˈtɑːrɡɪt",
+        "group": "瞄准",
+        "hint": "沿着彩色圆环往里找，看看有几支箭射中了黄色区域。",
+        "note": "target 也可以指想达到的目标。指向靶心说 aim at the target，真的射中了就可以说 hit the target。",
+        "sentence": "The arrow hits the center of the target.",
+        "translation": "箭射中了靶心。",
+        "photo": "mindmaps/target",
+        "quiz": {
+          "answer": "target",
+          "others": [
+            "club",
+            "puck"
+          ]
+        },
+        "partner": {
+          "id": "archery",
+          "prompt": "哪项运动用弓把箭射向这样的靶子？"
+        }
+      }
+    ],
+    "audio_partner_prompt": "听到运动名称，找对应的器材特写。听到器材名称，选运动员的照片。",
+    "listen_prompt": "听到运动名称选人物动作，听到器材名称选物品特写。"
+  },
+  {
+    "id": "cook",
+    "en": "cook",
+    "zh": "做饭",
+    "ipa": "kʊk",
+    "question": "面包片怎么跳了出来？从早餐猜猜用的是哪件厨具。",
+    "label": "厨房与美食",
+    "guide": "看看四件厨具的开口、容器和形状。哪件能把面包片弹起来？哪件能把水果打成饮品？从成品倒着想，再说一遍用到的厨具。",
+    "photo_prompt": "先认出厨具，想想能做什么。再看食物，根据形状和做法找出这次用的厨具。",
+    "nodes": [
+      {
+        "id": "toaster",
+        "en": "toaster",
+        "zh": "烤面包机",
+        "ipa": "ˈtoʊstɚ",
+        "group": "弹起来",
+        "hint": "顶部有平行的长槽，放进去的面包片烤好会弹出来。",
+        "note": "读 toast，再加上 er，变成 toaster。前一个可以指烤好的面包片，后一个是烤它的机器。",
+        "sentence": "The toast pops out of the toaster.",
+        "translation": "烤面包片从烤面包机里弹出来。",
+        "photo": "mindmaps/toaster",
+        "quiz": {
+          "answer": "toaster",
+          "others": [
+            "blender",
+            "pan"
+          ]
+        },
+        "partner": {
+          "id": "toast",
+          "prompt": "面包机的长槽里会弹出哪种金黄酥脆的早餐？"
+        }
+      },
+      {
+        "id": "blender",
+        "en": "blender",
+        "zh": "搅拌机",
+        "ipa": "ˈblendɚ",
+        "group": "打成饮品",
+        "hint": "底座上立着一个搅拌杯，想想杯底有什么能转。",
+        "note": "blend 是混合。加上 er 读 blender。想象水果在搅拌杯里转圈，变成一杯浓浓的饮品。",
+        "sentence": "We make a smoothie in the blender.",
+        "translation": "我们用搅拌机做了一杯果昔。",
+        "photo": "mindmaps/blender",
+        "quiz": {
+          "answer": "blender",
+          "others": [
+            "pan",
+            "toaster"
+          ]
+        },
+        "partner": {
+          "id": "smoothie",
+          "prompt": "把水果放进搅拌杯里打匀，能得到哪种浓稠的饮品？"
+        }
+      },
+      {
+        "id": "oven",
+        "en": "oven",
+        "zh": "烤箱",
+        "ipa": "ˈʌvən",
+        "group": "送进箱里",
+        "hint": "透过玻璃门能看到一张空烤盘，右边有两个旋钮。",
+        "note": "注意 oven 开头的字母 o 在这里读 /ʌ/。把东西放进烤箱说 into the oven，已经在里面用 in the oven。",
+        "sentence": "The pizza is baking in the oven.",
+        "translation": "比萨饼正在烤箱里烤。",
+        "photo": "mindmaps/oven",
+        "quiz": {
+          "answer": "oven",
+          "others": [
+            "blender",
+            "toaster"
+          ]
+        },
+        "partner": {
+          "id": "pizza",
+          "prompt": "把铺好配料的圆面饼连同烤盘送进烤箱，烤出来的是哪样食物？"
+        }
+      },
+      {
+        "id": "pan",
+        "en": "pan",
+        "zh": "平底锅",
+        "ipa": "pæn",
+        "group": "平底煎",
+        "hint": "长柄连着一口浅浅的锅，锅底平平的。",
+        "note": "这里的 pan 是平底锅，煎锅也可以说 frying pan。描述食物在锅里，用 in the pan。",
+        "sentence": "Dad fries an egg in the pan.",
+        "translation": "爸爸用平底锅煎了一个鸡蛋。",
+        "photo": "mindmaps/pan",
+        "quiz": {
+          "answer": "pan",
+          "others": [
+            "blender",
+            "toaster"
+          ]
+        },
+        "partner": {
+          "id": "egg",
+          "prompt": "把蛋壳敲开，倒进平底锅里煎，就能做出哪种外圈白、中间黄的早餐？"
+        }
+      },
+      {
+        "id": "toast",
+        "en": "toast",
+        "zh": "烤面包片",
+        "ipa": "toʊst",
+        "group": "弹起来",
+        "hint": "方方的一片，表面比普通白面包颜色深。",
+        "note": "说烤面包这种食物时，toast 通常不可数。一片用 a slice of toast，两片用 two slices of toast。",
+        "sentence": "I spread butter on my toast.",
+        "translation": "我把黄油涂在烤面包片上。",
+        "photo": "mindmaps/toast",
+        "quiz": {
+          "answer": "toast",
+          "others": [
+            "smoothie",
+            "egg"
+          ]
+        },
+        "partner": {
+          "id": "toaster",
+          "prompt": "想让面包片竖着插进长槽，烤好后自己弹出来，该用哪件厨具？"
+        }
+      },
+      {
+        "id": "smoothie",
+        "en": "smoothie",
+        "zh": "果昔",
+        "ipa": "ˈsmuːði",
+        "group": "打成饮品",
+        "hint": "高脚杯里的草莓饮品红红的，靠近杯口还有一圈小气泡。",
+        "note": "smooth 表示顺滑的。把它和 smoothie 放在一起读，听听 th 的声音。说一杯果昔可以用 a smoothie。",
+        "sentence": "My smoothie is made with strawberries.",
+        "translation": "我的果昔是用草莓做的。",
+        "photo": "mindmaps/smoothie",
+        "quiz": {
+          "answer": "smoothie",
+          "others": [
+            "pizza",
+            "toast"
+          ]
+        },
+        "partner": {
+          "id": "blender",
+          "prompt": "哪件厨具能让杯底的刀片转起来，把水果打成这样的饮品？"
+        }
+      },
+      {
+        "id": "pizza",
+        "en": "pizza",
+        "zh": "比萨饼",
+        "ipa": "ˈpiːtsə",
+        "group": "送进箱里",
+        "hint": "木板上的圆面饼有一圈金棕色的边，饼上铺着奶酪和绿叶。",
+        "note": "读 pizza，听听中间两个 z 一起发出的 /ts/ 音。整个比萨饼可以说 a pizza，切下来的一块是 a slice of pizza。",
+        "sentence": "We share a slice of pizza.",
+        "translation": "我们分着吃了一块比萨饼。",
+        "photo": "mindmaps/pizza",
+        "quiz": {
+          "answer": "pizza",
+          "others": [
+            "smoothie",
+            "egg"
+          ]
+        },
+        "partner": {
+          "id": "oven",
+          "prompt": "这次把整张比萨饼放在烤盘上，关上门烘烤。用的是哪件厨具？"
+        }
+      },
+      {
+        "id": "egg",
+        "en": "egg",
+        "zh": "鸡蛋",
+        "ipa": "eɡ",
+        "group": "平底煎",
+        "hint": "中间鼓起的黄色部分是蛋黄，外面白色的部分是蛋白。",
+        "note": "说一个鸡蛋用 an egg，因为 egg 以元音开头。说一个煎蛋用 a fried egg，因为紧跟在 a 后面的 fried 以辅音 /f/ 开头。",
+        "sentence": "The egg has a bright yellow yolk.",
+        "translation": "这枚鸡蛋的蛋黄是亮黄色的。",
+        "photo": "mindmaps/egg",
+        "quiz": {
+          "answer": "egg",
+          "others": [
+            "pizza",
+            "toast"
+          ]
+        },
+        "partner": {
+          "id": "pan",
+          "prompt": "这次在炉子上煎鸡蛋，要拿哪件有长柄、底部平平的厨具？"
+        }
+      }
+    ],
+    "audio_partner_prompt": "听到厨具，选这次做出的食物或饮品。听到成品，就找对应的厨具。",
+    "listen_prompt": "听到厨具名选器具，听到食物或饮品名选成品。"
   }
 ]
