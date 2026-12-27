@@ -17,6 +17,8 @@
   const quiz = $('.mm-quiz');
   const listen = $('.mm-listen');
   const listenToggle = $('.mm-listen-toggle');
+  const connect = $('.mm-connect');
+  const connectToggle = $('.mm-connect-toggle');
   const photoToggle = $('.mm-photo-toggle');
   const spellToggle = $('.mm-spell-toggle');
   const photosOnly = () => mode === 'recall' && photoToggle?.querySelector('input').checked;
@@ -198,26 +200,36 @@
     fit: '把英文放回对应的照片旁。',
     listen: '听一个单词，选出对应的照片。',
     partner: '看照片，按提示找出它的英文搭档。',
+    connect: '先选左图，再选右图连成一对。',
     quiz: '看照片，选出符合中文意思的部分，补全句子。',
     talk: school ? '选一个人、一种动作、一样物品和一个地点。' : '看照片和中文，试着说出完整的一句话。',
   };
 
   function newRound(items) {
-    return {
-      pool: shuffle(items), done: new Set(), again: new Set(), chosen: null, revealed: false,
-    };
+    const state = {done: new Set(), again: new Set(), chosen: null, revealed: false};
+    if (mode === 'connect') {
+      const half = nodes.length / 2;
+      state.pool = shuffle(items ?? nodes.slice(0, half));
+      // 即使只重练一对，右边也要从全部照片中挑选。
+      state.targets = shuffle(nodes.slice(half));
+      state.misses = new Map();
+    } else {
+      state.pool = shuffle(items ?? nodes);
+    }
+    return state;
   }
 
   function focusExercise() {
     const first = mode === 'recall' ? $('.mm-branch.is-blank .mm-card')
       : mode === 'listen' ? listen.querySelector('[data-replay]')
+      : mode === 'connect' ? connect.querySelector('div:first-child button[aria-pressed]')
       : choosing() ? quiz.querySelector('.mm-spell input, .mm-options button:enabled')
       : mode === 'fit' ? bank.querySelector('button') : talk.querySelector('button');
     first.focus({preventScroll: true});
     first.scrollIntoView({block: 'nearest', behavior: 'instant'});
   }
 
-  function restart(items = nodes) {
+  function restart(items) {
     stopAudio();
     round = rounds[mode] = newRound(items);
     paint();
@@ -226,8 +238,11 @@
 
   function change(next) {
     stopAudio();
-    mode = root.dataset.mode = next === 'fit' && listenToggle?.querySelector('input').checked ? 'listen' : next;
-    if (mode !== 'look' && !builder() && !rounds[mode]) rounds[mode] = newRound(nodes);
+    mode = next;
+    if (next === 'fit' && listenToggle?.querySelector('input').checked) mode = 'listen';
+    if (next === 'partner' && connectToggle?.querySelector('input').checked) mode = 'connect';
+    root.dataset.mode = mode;
+    if (mode !== 'look' && !builder() && !rounds[mode]) rounds[mode] = newRound();
     round = rounds[mode];
     root.querySelectorAll('.mm-modes button').forEach(el => {
       el.setAttribute('aria-pressed', String(el.dataset.mode === next));
@@ -235,10 +250,10 @@
     $('.mm-search').hidden = mode !== 'look';
     $('.mm-more').hidden = mode !== 'look';
     $('.mm-instruction').hidden = mode !== 'look';
-    $('.mm-field').hidden = mode === 'talk' || mode === 'listen' || choosing();
+    $('.mm-field').hidden = !['look', 'recall', 'fit'].includes(mode);
     $('.mm-exercise').hidden = mode === 'look' || builder();
     $('.mm-progress').hidden = mode === 'look' || builder();
-    $('.mm-credits').hidden = mode !== 'look';
+    $('.mm-credits').hidden = mode !== 'look' && mode !== 'connect';
     paint();
   }
 
@@ -246,6 +261,7 @@
     const complete = round && round.done.size === round.pool.length;
     if (photoToggle) photoToggle.hidden = mode !== 'recall' || Boolean(complete);
     if (listenToggle) listenToggle.hidden = mode !== 'fit' && mode !== 'listen';
+    if (connectToggle) connectToggle.hidden = mode !== 'partner' && mode !== 'connect';
     if (spellToggle) spellToggle.hidden = mode !== 'quiz' || complete || round.revealed;
     prompt.textContent = spelling() && !complete
       ? '看照片和中文，拼出缺少的单词。' : instructions[mode];
@@ -255,12 +271,13 @@
     talk.hidden = mode !== 'talk' || Boolean(complete);
     message.textContent = '';
     if (round) {
-      $('#mm-count').textContent = '已完成 ' + round.done.size + ' / ' + round.pool.length;
+      const pairs = mode === 'connect';
+      $('#mm-count').textContent = '已完成 ' + round.done.size + ' / ' + round.pool.length + (pairs ? ' 对' : '');
       if (complete) {
         const n = round.again.size;
-        message.textContent = n ? '这一轮完成了！还有 ' + n + ' 个分支可以再练一遍。' : '这一轮完成了！';
+        message.textContent = n ? '这一轮完成了！还有 ' + n + (pairs ? ' 对' : ' 个分支') + '可以再练一遍。' : '这一轮完成了！';
         $('[data-retry]').hidden = !n;
-        $('[data-retry]').textContent = '再练这 ' + n + ' 个';
+        $('[data-retry]').textContent = '再练这 ' + n + (pairs ? ' 对' : ' 个');
       } else if (mode === 'recall') {
         message.textContent = photosOnly() ? map.photo_prompt : '先自己想一想。需要线索时，点分支旁的问号。';
       } else if (mode === 'fit') {
@@ -269,6 +286,10 @@
     }
     if (!$('.mm-field').hidden) cards.forEach(paintCard);
     if (!bank.hidden) drawBank();
+    if (connect) {
+      connect.hidden = mode !== 'connect';
+      if (!connect.hidden) drawConnections(complete);
+    }
     if (listen) {
       listen.hidden = mode !== 'listen' || complete;
       if (!listen.hidden) listenForWord();
@@ -286,6 +307,7 @@
 
   photoToggle?.addEventListener('change', paint);
   listenToggle?.addEventListener('change', () => change('fit'));
+  connectToggle?.addEventListener('change', () => change('partner'));
   spellToggle?.addEventListener('change', () => {
     if (round.question) round.question.showChoices = false;
     paint();
@@ -410,6 +432,77 @@
     credit(caption, node.photo);
     figure.append(image, caption);
     return figure;
+  }
+
+  function pickPhoto(node, left) {
+    stopAudio();
+    if (left) {
+      round.chosen = round.chosen === node ? null : node;
+    } else {
+      const source = round.chosen;
+      if (source.partner.id === node.id) return finishItem(source, false);
+      round.again.add(source);
+      if (!round.misses.has(source)) round.misses.set(source, new Set());
+      round.misses.get(source).add(node);
+    }
+    drawConnections(false);
+    if (round.chosen) {
+      connect.lastElementChild.querySelector('button:enabled:not([data-say])').focus();
+    } else {
+      connect.querySelector('[data-choice="' + node.id + '"]').focus();
+    }
+  }
+
+  function drawConnections(complete) {
+    const {pool, targets, chosen, done, misses} = round;
+    const lines = connect.querySelector('.mm-lines');
+    const wrong = misses.get(chosen);
+    if (!complete) {
+      message.textContent = !chosen ? map.photo_prompt
+        : wrong ? '再看一看。' + chosen.partner.prompt : chosen.partner.prompt;
+    }
+    function tile(node, left) {
+      const source = left ? node : byId.get(node.partner.id);
+      const paired = done.has(source.id);
+      const index = pool.indexOf(source);
+      const item = button('', paired ? null : () => pickPhoto(node, left), 'mm-tile');
+      item.dataset.choice = node.id;
+      const image = element('img');
+      image.src = node.photo.src;
+      image.alt = node.photo.alt;
+      const badge = element('span', left || paired ? String(index + 1) : '?', 'mm-end');
+      item.append(image, badge);
+      if (paired) {
+        item.dataset.say = node.en;
+        item.setAttribute('aria-label', '第 ' + (index + 1) + ' 对，朗读 ' + node.en);
+        const word = element('strong', node.en);
+        word.lang = 'en';
+        word.append($('.mm-hub svg').cloneNode(true));
+        item.append(word);
+        item.style.setProperty('--wire', wires[index]);
+      } else if (left) {
+        item.setAttribute('aria-pressed', String(chosen === node));
+      } else {
+        item.disabled = !chosen || wrong?.has(node);
+        if (wrong?.has(node)) badge.textContent = '×';
+      }
+      return item;
+    }
+    // 等高网格的行中心按比例定位，侧栏切换、改字号及单题重练都无需重新测量。
+    const wires = pool.map((_, i) => getComputedStyle(cards[i]).getPropertyValue('--twig'));
+    connect.firstElementChild.replaceChildren(...pool.map(node => tile(node, true)));
+    connect.lastElementChild.replaceChildren(...targets.map(node => tile(node, false)));
+    lines.replaceChildren();
+    pool.forEach((node, i) => {
+      if (!done.has(node.id)) return;
+      const j = targets.indexOf(byId.get(node.partner.id));
+      const y1 = (i + .5) * 100 / pool.length;
+      const y2 = (j + .5) * 100 / targets.length;
+      const path = document.createElementNS(lines.namespaceURI, 'path');
+      path.setAttribute('d', `M0 ${y1} C40 ${y1} 60 ${y2} 100 ${y2}`);
+      path.style.stroke = wires[i];
+      lines.append(path);
+    });
   }
 
   function nextButton(node) {
@@ -747,6 +840,8 @@
     }
   });
   directoryResize.observe($('.mm-side'));
+  // 大字号可能让目录换行，而侧栏的可用高度保持不变。
+  directoryResize.observe($('.mm-map-link[aria-current]').closest('nav'));
 
   change('look');
   if (root.dataset.selected) openDetail(byId.get(root.dataset.selected));

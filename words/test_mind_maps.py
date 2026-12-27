@@ -17,7 +17,8 @@ class MindMapContentTests(SimpleTestCase):
         self.assertEqual([(chart['en'], len(chart['nodes'])) for chart in maps],
                          [('take', 6), ('School', 8), ('happy', 8), ('play', 6), ('sun', 6), ('water', 8),
                           ('light', 6), ('tree', 8), ('breakfast', 6), ('hand', 6), ('move', 6), ('home', 8),
-                          ('baby', 8), ('food', 8), ('shape', 8), ('weather', 8), ('job', 8), ('rhyme', 8)])
+                          ('baby', 8), ('food', 8), ('shape', 8), ('weather', 8), ('job', 8), ('rhyme', 8),
+                          ('sea', 8), ('material', 8), ('habitat', 8)])
         self.assertEqual([n['id'] for n in maps[1]['nodes']],
                          ['teacher', 'student', 'read', 'write', 'book', 'notebook', 'classroom', 'library'])
         self.assertEqual(json.loads(json.dumps(maps)), maps)
@@ -66,7 +67,7 @@ class MindMapContentTests(SimpleTestCase):
                     self.assertEqual(len({*q['others'], q['answer']}), 3)
                     if chart['id'] == 'sun':
                         self.assertTrue(q['before'].endswith('sun ' if node['id'] == 'sun-hat' else 'sun'))
-                    elif chart['id'] in {'water', 'tree', 'baby', 'food', 'shape', 'weather', 'job', 'rhyme'}:
+                    elif chart['id'] in {'water', 'tree'} | mind_maps.SPELLING_MAPS:
                         self.assertEqual(q['answer'], node['en'])
                     elif chart['id'] == 'play':
                         self.assertTrue(node['en'].startswith(q['answer'] + ' '))
@@ -80,10 +81,10 @@ class MindMapContentTests(SimpleTestCase):
         data = mind_maps.read_json(mind_maps.SOURCE)
         charts = mind_maps.validate(data)
         urls = [node['photo']['url'] for chart in charts for node in chart['nodes']]
-        self.assertEqual(len(set(urls)), 130)
+        self.assertEqual(len(set(urls)), 154)
         self.assertEqual([chart['id'] for chart in charts if chart.get('photo_prompt')],
                          ['light', 'tree', 'breakfast', 'hand', 'move', 'home', 'baby', 'food', 'shape',
-                          'weather', 'job', 'rhyme'])
+                          'weather', 'job', 'rhyme', 'sea', 'material', 'habitat'])
         breakfast = next(chart for chart in data if chart['id'] == 'breakfast')
         for prompt in ('', '先找 a glass of milk', '123', None):
             with self.subTest(prompt=prompt), self.assertRaisesRegex(ImproperlyConfigured, 'breakfast'):
@@ -102,6 +103,9 @@ class MindMapContentTests(SimpleTestCase):
             'weather': [('sunny', 'cap'), ('rainy', 'umbrella'), ('windy', 'kite'), ('snowy', 'gloves')],
             'job': [('baker', 'bread'), ('pilot', 'plane'), ('painter', 'brush'), ('farmer', 'tractor')],
             'rhyme': [('boat', 'goat'), ('mouse', 'house'), ('bee', 'key'), ('shell', 'bell')],
+            'sea': [('horse', 'seahorse'), ('star', 'starfish'), ('lion', 'lionfish'), ('clown', 'clownfish')],
+            'material': [('wood', 'chair'), ('clay', 'vase'), ('wool', 'scarf'), ('glass', 'jar')],
+            'habitat': [('desert', 'camel'), ('forest', 'monkey'), ('pond', 'frog'), ('ocean', 'whale')],
         }
         for chart in maps:
             nodes = {node['id']: node for node in chart['nodes']}
@@ -220,7 +224,10 @@ class MindMapPageTests(SimpleTestCase):
                 self.assertContains(page, 'data-mode="quiz"', count=int(key in mind_maps.QUIZ_MAPS))
                 self.assertContains(page, 'data-mode="partner"', count=int(key in mind_maps.PARTNER_MAPS))
                 self.assertContains(page, 'class="mm-photo-toggle"', count=int(key in mind_maps.PHOTO_MAPS))
-                listening = key in {'weather', 'job', 'rhyme'}
+                connecting = key in {'sea', 'material', 'habitat'}
+                self.assertContains(page, 'class="mm-connect-toggle"', count=int(connecting))
+                self.assertContains(page, 'class="mm-connect"', count=int(connecting))
+                listening = connecting or key in {'weather', 'job', 'rhyme'}
                 self.assertContains(page, 'class="mm-listen-toggle"', count=int(listening))
                 self.assertContains(page, 'class="mm-listen"', count=int(listening))
                 can_spell = listening or key in {'baby', 'food', 'shape'}

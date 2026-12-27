@@ -2818,5 +2818,593 @@
         }
       }
     ]
+  },
+  {
+    "id": "sea",
+    "en": "sea",
+    "zh": "海",
+    "ipa": "siː",
+    "question": "海马的名字里藏着一匹马，其他海洋动物呢？",
+    "label": "海里的名字",
+    "guide": "看头形、轮廓和花纹，在右边的长单词里找出左边的短单词。哪种动物的英文名里有 fish，却不属于鱼类？",
+    "photo_prompt": "从左边的形象找线索，看看右边哪种海洋动物的名字里藏着它。",
+    "nodes": [
+      {
+        "id": "horse",
+        "en": "horse",
+        "zh": "马",
+        "ipa": "hɔːrs",
+        "group": "看侧脸",
+        "hint": "两只耳朵竖起来，长长的脸上戴着黑色的笼头。",
+        "note": "一匹马说 a horse。把 sea 放到 horse 前面，两个词连着写，就能游到海里啦。",
+        "sentence": "The horse has a long face.",
+        "translation": "这匹马的脸很长。",
+        "photo": "mindmaps/horse",
+        "quiz": {
+          "answer": "horse",
+          "others": [
+            "star",
+            "clown"
+          ]
+        },
+        "partner": {
+          "id": "seahorse",
+          "prompt": "哪种海洋动物的头很像马头，尾巴还能卷成圈？"
+        }
+      },
+      {
+        "id": "star",
+        "en": "star",
+        "zh": "星形",
+        "ipa": "stɑːr",
+        "group": "数尖角",
+        "hint": "树枝上挂着金色的装饰物，沿着边缘数一数，有五个尖角。",
+        "note": "star 可以指天上的星星，也可以指星形。照片里这颗有五个角，可以叫 a five-pointed star。",
+        "sentence": "A gold star hangs on the tree.",
+        "translation": "树上挂着一颗金色的五角星。",
+        "photo": "mindmaps/star",
+        "quiz": {
+          "answer": "star",
+          "others": [
+            "lion",
+            "horse"
+          ]
+        },
+        "partner": {
+          "id": "starfish",
+          "prompt": "哪种海洋动物从中间伸出五条腕，看上去像照片里的星形？"
+        }
+      },
+      {
+        "id": "lion",
+        "en": "lion",
+        "zh": "狮子",
+        "ipa": "ˈlaɪən",
+        "group": "看鬃毛",
+        "hint": "这头大猫的脸周围有一圈长长的鬃毛。",
+        "note": "lion 指狮子。把 lion 和 fish 连起来，想象把脸旁的鬃毛换成水里展开的鳍。",
+        "sentence": "The lion has a thick mane.",
+        "translation": "这头狮子有浓密的鬃毛。",
+        "photo": "mindmaps/lion",
+        "quiz": {
+          "answer": "lion",
+          "others": [
+            "star",
+            "clown"
+          ]
+        },
+        "partner": {
+          "id": "lionfish",
+          "prompt": "哪条鱼展开带条纹的长鳍，让人想到雄狮蓬开的鬃毛？"
+        }
+      },
+      {
+        "id": "clown",
+        "en": "clown",
+        "zh": "小丑",
+        "ipa": "klaʊn",
+        "group": "看彩妆",
+        "hint": "脸上涂着白色，鼻子和嘴巴红红的，头发颜色也很鲜艳。",
+        "note": "clown 中的 ow 读 /aʊ/，和 down 中的 ow 读音一样。试试把它放进 clownfish 里读。",
+        "sentence": "The clown has a red nose.",
+        "translation": "这位小丑有个红鼻子。",
+        "photo": "mindmaps/clown",
+        "quiz": {
+          "answer": "clown",
+          "others": [
+            "horse",
+            "lion"
+          ]
+        },
+        "partner": {
+          "id": "clownfish",
+          "prompt": "哪条小鱼身上橙白相间，像小丑画了鲜艳的彩妆？"
+        }
+      },
+      {
+        "id": "seahorse",
+        "en": "seahorse",
+        "zh": "海马",
+        "ipa": "ˈsiːhɔːrs",
+        "group": "卷尾巴",
+        "hint": "身体直立，头向下弯，尾巴的末端卷成小圈。",
+        "note": "sea 加 horse，写成一个词 seahorse。虽然头部像马，海马却是一种鱼。",
+        "sentence": "The seahorse curls its tail.",
+        "translation": "这只海马卷起了尾巴。",
+        "photo": "mindmaps/seahorse",
+        "quiz": {
+          "answer": "seahorse",
+          "others": [
+            "starfish",
+            "clownfish"
+          ]
+        },
+        "partner": {
+          "id": "horse",
+          "prompt": "只看海马的侧脸和弯弯的脖子。它的英文名字里藏着哪种长脸动物？"
+        }
+      },
+      {
+        "id": "starfish",
+        "en": "starfish",
+        "zh": "海星",
+        "ipa": "ˈstɑːrfɪʃ",
+        "group": "伸出腕",
+        "hint": "红色的身体向外伸出五条腕，像一颗落在海底的星星。",
+        "note": "star 和 fish 拼成 starfish。海星属于棘皮动物，也叫 sea star。图中的海星有五条腕，有些海星的腕更多。",
+        "sentence": "This starfish has five arms.",
+        "translation": "这只海星有五条腕。",
+        "photo": "mindmaps/starfish",
+        "quiz": {
+          "answer": "starfish",
+          "others": [
+            "seahorse",
+            "lionfish"
+          ]
+        },
+        "partner": {
+          "id": "star",
+          "prompt": "沿着这只海星的五条腕描一圈，像树枝上挂着的哪种形状？"
+        }
+      },
+      {
+        "id": "lionfish",
+        "en": "lionfish",
+        "zh": "狮子鱼",
+        "ipa": "ˈlaɪənfɪʃ",
+        "group": "展开鳍",
+        "hint": "身上有条纹，背上竖着一排长棘，两侧的鳍像扇子一样张开。",
+        "note": "先读 lion，再读 fish，合起来读 lionfish。把展开的鳍想成一圈鬃毛，就能记住它。",
+        "sentence": "The lionfish spreads its fins.",
+        "translation": "这条狮子鱼展开了鱼鳍。",
+        "photo": "mindmaps/lionfish",
+        "quiz": {
+          "answer": "lionfish",
+          "others": [
+            "starfish",
+            "seahorse"
+          ]
+        },
+        "partner": {
+          "id": "lion",
+          "prompt": "狮子鱼的鳍像一圈鬃毛。左边哪种大猫的名字藏在这个词的开头？"
+        }
+      },
+      {
+        "id": "clownfish",
+        "en": "clownfish",
+        "zh": "小丑鱼",
+        "ipa": "ˈklaʊnfɪʃ",
+        "group": "找白条",
+        "hint": "橙色的鱼身上有几道白色宽条，边上还描着黑线。",
+        "note": "clown 加 fish，合起来写成 clownfish。读到中间的 n 时，接着发 fish 开头的 /f/ 音。",
+        "sentence": "The clownfish has white stripes.",
+        "translation": "这条小丑鱼身上有白色条纹。",
+        "photo": "mindmaps/clownfish",
+        "quiz": {
+          "answer": "clownfish",
+          "others": [
+            "seahorse",
+            "starfish"
+          ]
+        },
+        "partner": {
+          "id": "clown",
+          "prompt": "小丑鱼身上的颜色让你想到左边哪位画着彩妆的表演者？"
+        }
+      }
+    ]
+  },
+  {
+    "id": "material",
+    "en": "material",
+    "zh": "材料",
+    "ipa": "məˈtɪriəl",
+    "question": "看纹理，猜猜这些东西是用什么做的？",
+    "label": "材料变物品",
+    "guide": "从右往左说一句 The chair is made of wood. 换两个词，试着说说围巾是用什么做的。",
+    "photo_prompt": "观察左边的材料，再找右边保留了相似纹理、质感或光泽的物品。",
+    "nodes": [
+      {
+        "id": "wood",
+        "en": "wood",
+        "zh": "木材",
+        "ipa": "wʊd",
+        "group": "顺着木纹",
+        "hint": "一摞木板中有一块伸了出来，顺着它找一找深浅不同的纹路。",
+        "note": "wood 表示木材时通常不可数。一块木头可以说 a piece of wood。",
+        "sentence": "This chair is made of wood.",
+        "translation": "这把椅子是用木头做的。",
+        "photo": "mindmaps/wood",
+        "quiz": {
+          "answer": "wood",
+          "others": [
+            "wool",
+            "glass"
+          ]
+        },
+        "partner": {
+          "id": "chair",
+          "prompt": "哪件家具能让人坐下来，靠背上还看得见一根根木条？"
+        }
+      },
+      {
+        "id": "clay",
+        "en": "clay",
+        "zh": "黏土",
+        "ipa": "kleɪ",
+        "group": "捏出形状",
+        "hint": "转盘上的泥团还很湿，两只手正给它捏出形状。",
+        "note": "一团黏土可以说 a lump of clay。clay 和 play 的结尾 ay 都读 /eɪ/。",
+        "sentence": "I shape the clay with my hands.",
+        "translation": "我用双手给黏土塑形。",
+        "photo": "mindmaps/clay",
+        "quiz": {
+          "answer": "clay",
+          "others": [
+            "wood",
+            "glass"
+          ]
+        },
+        "partner": {
+          "id": "vase",
+          "prompt": "把泥料捏出瓶口和瓶身，再烧制成陶器。哪件成品能用来插花？"
+        }
+      },
+      {
+        "id": "wool",
+        "en": "wool",
+        "zh": "羊毛",
+        "ipa": "wʊl",
+        "group": "绕成线球",
+        "hint": "柔软的羊毛纺成了线，线又绕成一团。",
+        "note": "wool 指羊毛，也可以指毛线。和 wood 一起读，听听两个词中间的 oo，都读 /ʊ/。",
+        "sentence": "This ball of wool feels soft.",
+        "translation": "这团毛线摸起来很柔软。",
+        "photo": "mindmaps/wool",
+        "quiz": {
+          "answer": "wool",
+          "others": [
+            "clay",
+            "wood"
+          ]
+        },
+        "partner": {
+          "id": "scarf",
+          "prompt": "把毛线一针一针织起来。哪件成品能围在脖子上保暖？"
+        }
+      },
+      {
+        "id": "glass",
+        "en": "glass",
+        "zh": "玻璃",
+        "ipa": "ɡlæs",
+        "group": "看光线",
+        "hint": "一叠透明的硬板，表面有反光，边缘透出青绿色。",
+        "note": "glass 作材料名时表示玻璃。前面加上 a，a glass 通常指一只玻璃杯。",
+        "sentence": "I can see through the glass.",
+        "translation": "我能透过玻璃看到另一边。",
+        "photo": "mindmaps/glass",
+        "quiz": {
+          "answer": "glass",
+          "others": [
+            "clay",
+            "wool"
+          ]
+        },
+        "partner": {
+          "id": "jar",
+          "prompt": "哪种容器有盖子，隔着透明的罐身就能看见里面装了什么？"
+        }
+      },
+      {
+        "id": "chair",
+        "en": "chair",
+        "zh": "椅子",
+        "ipa": "tʃer",
+        "group": "坐下来",
+        "hint": "有座面、靠背和椅腿，人可以坐在上面休息。",
+        "note": "chair 是椅子。说一把木椅，可以把 wooden 放在前面，说 a wooden chair。",
+        "sentence": "I sit on a wooden chair.",
+        "translation": "我坐在一把木椅上。",
+        "photo": "mindmaps/chair",
+        "quiz": {
+          "answer": "chair",
+          "others": [
+            "jar",
+            "scarf"
+          ]
+        },
+        "partner": {
+          "id": "wood",
+          "prompt": "看看椅背和椅腿上的纹路。做这把椅子的材料来自树干，是什么？"
+        }
+      },
+      {
+        "id": "vase",
+        "en": "vase",
+        "zh": "花瓶",
+        "ipa": "veɪs",
+        "group": "插上花",
+        "hint": "瓶口两边各有一个小耳朵，瓶身上还有波浪形的花纹。",
+        "note": "美式英语里，vase 可以和 face 押韵。往花瓶里放花可以说 put flowers in a vase。",
+        "sentence": "I put flowers in the vase.",
+        "translation": "我把花插进花瓶里。",
+        "photo": "mindmaps/vase",
+        "quiz": {
+          "answer": "vase",
+          "others": [
+            "chair",
+            "scarf"
+          ]
+        },
+        "partner": {
+          "id": "clay",
+          "prompt": "这只陶制花瓶烧制以前，陶工可以用手给哪种湿润的泥料塑形？"
+        }
+      },
+      {
+        "id": "scarf",
+        "en": "scarf",
+        "zh": "围巾",
+        "ipa": "skɑːrf",
+        "group": "围在颈间",
+        "hint": "织物绕在脖子上，仔细看还有一排排针脚。",
+        "note": "scarf 指一条围巾。说它用什么织成，可以说 a wool scarf，也可以用 made of wool。",
+        "sentence": "I wear a scarf around my neck.",
+        "translation": "我脖子上围着一条围巾。",
+        "photo": "mindmaps/scarf",
+        "quiz": {
+          "answer": "scarf",
+          "others": [
+            "chair",
+            "vase"
+          ]
+        },
+        "partner": {
+          "id": "wool",
+          "prompt": "织这条围巾的线来自绵羊身上，左边是哪种材料？"
+        }
+      },
+      {
+        "id": "jar",
+        "en": "jar",
+        "zh": "罐子",
+        "ipa": "dʒɑːr",
+        "group": "拧上盖",
+        "hint": "罐口宽，罐身透明，上面有一个可以拧紧的盖子。",
+        "note": "jar 常指有盖的罐子。a glass jar 说的是罐子的材料，a jar of jam 说的是一罐果酱。",
+        "sentence": "I twist the lid off the jar.",
+        "translation": "我把罐子的盖子拧了下来。",
+        "photo": "mindmaps/jar",
+        "quiz": {
+          "answer": "jar",
+          "others": [
+            "scarf",
+            "chair"
+          ]
+        },
+        "partner": {
+          "id": "glass",
+          "prompt": "仔细看罐身，能透过它看到另一边。罐身和透明窗片用的是什么材料？"
+        }
+      }
+    ]
+  },
+  {
+    "id": "habitat",
+    "en": "habitat",
+    "zh": "栖息地",
+    "ipa": "ˈhæbɪtæt",
+    "question": "跟着动物去找家，它们在哪里活动？",
+    "label": "动物住哪里",
+    "guide": "找出同一行的环境和动物，想一想它能在那里做什么。一种动物可能有好几种栖息地，这里先记照片里的搭配。",
+    "photo_prompt": "左边找沙丘、树枝、池水或海浪，右边找能在那里行走、攀爬、跳跃或游泳的动物。",
+    "nodes": [
+      {
+        "id": "desert",
+        "en": "desert",
+        "zh": "沙漠",
+        "ipa": "ˈdezɚt",
+        "group": "看沙丘",
+        "hint": "眼前是连绵起伏的沙丘，近处的沙面有一道道细纹。",
+        "note": "沙漠 desert 的重音在前。甜点 dessert 中间多一个 s，重音在后。",
+        "sentence": "The sun sets over the desert.",
+        "translation": "沙漠上空，太阳渐渐落下。",
+        "photo": "mindmaps/desert",
+        "quiz": {
+          "answer": "desert",
+          "others": [
+            "forest",
+            "pond"
+          ]
+        },
+        "partner": {
+          "id": "camel",
+          "prompt": "哪种动物能迈着长腿走过沙地，背上还有隆起的驼峰？"
+        }
+      },
+      {
+        "id": "forest",
+        "en": "forest",
+        "zh": "森林",
+        "ipa": "ˈfɔːrɪst",
+        "group": "看树冠",
+        "hint": "很多大树挨在一起，抬头能看见枝叶连成一片。",
+        "note": "一棵树是 a tree。许多树木和林间的动植物一起，构成了一片森林。说在森林里用 in the forest。",
+        "sentence": "Tall trees grow in the forest.",
+        "translation": "森林里长着高大的树木。",
+        "photo": "mindmaps/forest",
+        "quiz": {
+          "answer": "forest",
+          "others": [
+            "desert",
+            "ocean"
+          ]
+        },
+        "partner": {
+          "id": "monkey",
+          "prompt": "在林间的树枝上，哪种有长尾巴的动物能用双手拿着食物？"
+        }
+      },
+      {
+        "id": "pond",
+        "en": "pond",
+        "zh": "池塘",
+        "ipa": "pɑːnd",
+        "group": "看岸边",
+        "hint": "沿着岸边的木栈道看过去，水面上浮着绿叶和粉色的睡莲。",
+        "note": "pond 常指池塘，lake 常指湖泊。想说在池塘边，可以说 by the pond。",
+        "sentence": "Plants grow around the pond.",
+        "translation": "池塘周围长着植物。",
+        "photo": "mindmaps/pond",
+        "quiz": {
+          "answer": "pond",
+          "others": [
+            "desert",
+            "ocean"
+          ]
+        },
+        "partner": {
+          "id": "frog",
+          "prompt": "池塘里有浮在水面的叶子。哪种后腿有力的小动物正蹲在叶片上？"
+        }
+      },
+      {
+        "id": "ocean",
+        "en": "ocean",
+        "zh": "海洋",
+        "ipa": "ˈoʊʃən",
+        "group": "看海浪",
+        "hint": "辽阔的水面上涌起一层层波浪，浪尖翻着白色的泡沫。",
+        "note": "ocean 和 sea 都可以说大海。太平洋用 the Pacific Ocean，专名里的两个词首字母都大写。",
+        "sentence": "Waves roll across the ocean.",
+        "translation": "波浪在海面上翻滚。",
+        "photo": "mindmaps/ocean",
+        "quiz": {
+          "answer": "ocean",
+          "others": [
+            "desert",
+            "forest"
+          ]
+        },
+        "partner": {
+          "id": "whale",
+          "prompt": "开阔的海面上溅起大片水花。哪种巨大的海洋哺乳动物正跃出水面？"
+        }
+      },
+      {
+        "id": "camel",
+        "en": "camel",
+        "zh": "骆驼",
+        "ipa": "ˈkæməl",
+        "group": "跨过沙地",
+        "hint": "长长的脖子，背上有隆起的驼峰，腿也很长。",
+        "note": "一头骆驼说 a camel，多头骆驼说 camels。把驼峰的轮廓和沙丘连在一起记。",
+        "sentence": "A camel walks across the sand.",
+        "translation": "一头骆驼走过沙地。",
+        "photo": "mindmaps/camel",
+        "quiz": {
+          "answer": "camel",
+          "others": [
+            "monkey",
+            "whale"
+          ]
+        },
+        "partner": {
+          "id": "desert",
+          "prompt": "找一找，骆驼脚下的沙地一直延伸到远处，还有高低起伏的沙丘。那是什么地方？"
+        }
+      },
+      {
+        "id": "monkey",
+        "en": "monkey",
+        "zh": "猴子",
+        "ipa": "ˈmʌŋki",
+        "group": "坐上树枝",
+        "hint": "坐在树枝上，双手握着食物，身后还能看到一截尾巴。",
+        "note": "猴子在树上用 in the tree。说有两只猴子时，直接在 monkey 后加 s，写成 monkeys。",
+        "sentence": "The monkey sits on a branch.",
+        "translation": "猴子坐在树枝上。",
+        "photo": "mindmaps/monkey",
+        "quiz": {
+          "answer": "monkey",
+          "others": [
+            "camel",
+            "whale"
+          ]
+        },
+        "partner": {
+          "id": "forest",
+          "prompt": "猴子从这根树枝爬到另一根树枝。左边哪里有成片的大树？"
+        }
+      },
+      {
+        "id": "frog",
+        "en": "frog",
+        "zh": "青蛙",
+        "ipa": "frɑːɡ",
+        "group": "蹲在叶上",
+        "hint": "绿色的小动物收起长长的后腿，蹲在浮叶上。",
+        "note": "青蛙蹲在叶片表面用 on a leaf，跳进水里用 into the water。",
+        "sentence": "A frog rests on a leaf.",
+        "translation": "一只青蛙在叶片上休息。",
+        "photo": "mindmaps/frog",
+        "quiz": {
+          "answer": "frog",
+          "others": [
+            "whale",
+            "camel"
+          ]
+        },
+        "partner": {
+          "id": "pond",
+          "prompt": "青蛙从叶片跳进水中，离长着植物的岸边很近。左边哪处小水面上也有浮叶？"
+        }
+      },
+      {
+        "id": "whale",
+        "en": "whale",
+        "zh": "鲸",
+        "ipa": "weɪl",
+        "group": "跃出水面",
+        "hint": "巨大的身体斜着冲出海面，下面溅起一大片白色的水花。",
+        "note": "whale 中的 wh 在这里读 /w/。它和海浪 wave 都以 /weɪ/ 开头，想象鲸从浪里跃出来。",
+        "sentence": "The whale leaps out of the water.",
+        "translation": "这头鲸跃出水面。",
+        "photo": "mindmaps/whale",
+        "quiz": {
+          "answer": "whale",
+          "others": [
+            "monkey",
+            "frog"
+          ]
+        },
+        "partner": {
+          "id": "ocean",
+          "prompt": "鲸在辽阔的咸水里游泳。左边哪里有一望无际的水面和翻滚的浪花？"
+        }
+      }
+    ]
   }
 ]

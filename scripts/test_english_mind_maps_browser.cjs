@@ -6,7 +6,9 @@ const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const url = new URL('/words/maps/', process.argv[2] || 'http://127.0.0.1:8012');
 const maps = require('../content_sources/english-mind-maps.json');
 const photos = require('../content_sources/english-mindmaps-photos.json');
-const listenMaps = ['weather', 'job', 'rhyme'];
+const connectMaps = ['sea', 'material', 'habitat'];
+const listenMaps = ['weather', 'job', 'rhyme', ...connectMaps];
+const termPattern = en => new RegExp('\\b' + en + '\\b');
 const engine = process.argv[3] || 'chromium';
 const mode = (page, name) => page.locator(`.mm-modes [data-mode="${name}"]`).click();
 const branch = (page, id) => page.locator(`.mm-branch[data-key="${id}"]`);
@@ -26,7 +28,7 @@ async function open(page, map) {
   assert.equal(await page.locator('.mm-board .mm-lines path').count(), map.nodes.length);
   assert.equal(await page.locator('.mm-card img').evaluateAll(images => images.every(img => img.naturalWidth && img.alt)), true);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-  if (map.id === 'breakfast') {
+  if (map.id === 'breakfast' || connectMaps.includes(map.id)) {
     // 大字下中心词的两个端点也要留在圆形底色内。
     const inside = await page.evaluate(async () => {
       const doc = document.documentElement;
@@ -40,7 +42,7 @@ async function open(page, map) {
       return [label.left, label.right].every(px => [label.top, label.bottom].every(py =>
         Math.hypot((px - x) / width - .5, (py - y) / height - .5) < .5));
     });
-    assert(inside, 'breakfast 超出中心圆');
+    assert(inside, map.id + ' 超出中心圆');
   }
 }
 
@@ -170,7 +172,8 @@ async function listen(page, map) {
     assert(node, '出题时应自动朗读导图中的单词');
     assert.deepEqual(spoken, [[node.en, 'en-US']]);
     const text = await page.innerText('.mm-sheet');
-    assert(!text.includes(node.en) && !text.includes(node.zh) && !text.includes(node.translation));
+    assert.doesNotMatch(text, termPattern(node.en));
+    assert(!text.includes(node.zh) && !text.includes(node.translation));
     const options = await images();
     assert.equal(await choices.count(), 4);
     assert.equal(new Set(options).size, 4);
@@ -204,10 +207,10 @@ async function listen(page, map) {
       await part.locator('[data-hint]').press('Enter');
       const hint = await page.innerText('.mm-sheet');
       assert(hint.includes(node.zh) || hint.includes(node.hint));
-      assert(!hint.includes(node.en));
+      assert.doesNotMatch(hint, termPattern(node.en));
     }
     await choices.nth(correct).press('Enter');
-    assert((await part.innerText()).includes(node.en));
+    assert.equal(await part.locator('.mm-listen-actions strong').innerText(), node.en);
     assert.equal(await part.locator('.mm-primary:focus').count(), 1);
     await page.evaluate(() => { window.spoken = []; });
     await part.locator('.mm-primary').press('Enter');
@@ -243,7 +246,7 @@ async function quiz(page, map) {
     const {answer, others} = current.quiz;
     const options = await choices.allTextContents();
     assert.deepEqual([...options].sort(), [answer, ...others].sort());
-    assert.equal(await part.locator('.mm-gap').textContent(), current.sentence.replace(current.en, current.en.replace(answer, '___')));
+    assert.equal(await part.locator('.mm-gap').textContent(), current.sentence.replace(termPattern(current.en), current.en.replace(answer, '___')));
     assert.equal(await part.locator('[data-say]').count(), 0);
     assert(await page.locator('.mm-field').isHidden());
     if (!index) {
@@ -443,6 +446,121 @@ async function partner(page, map) {
   assert.equal(await page.innerText('#mm-count'), '已完成 0 / ' + map.nodes.length);
 }
 
+async function checkWires(board, paired) {
+  // 把路径两端换算到屏幕坐标，再找实际相接的圆标，兼顾单对重练和侧栏变化。
+  const wires = await board.evaluate(el => {
+    const badges = [...el.querySelectorAll('.mm-end')];
+    return [...el.querySelectorAll('.mm-lines path')].map(path => {
+      function end(length) {
+        const point = path.getPointAtLength(length).matrixTransform(path.getScreenCTM());
+        const badge = badges.find(item => {
+          const box = item.getBoundingClientRect();
+          return Math.hypot(point.x - box.left - box.width / 2, point.y - box.top - box.height / 2) < 4;
+        });
+        return badge?.closest('button').dataset.choice;
+      }
+      return [end(0), end(path.getTotalLength())];
+    });
+  });
+  assert.deepEqual(wires.sort(), paired.map(node => [node.id, node.partner.id]).sort());
+}
+
+async function connect(page, map) {
+  if (!connectMaps.includes(map.id)) {
+    assert.equal(await page.locator('.mm-connect-toggle, .mm-connect').count(), 0);
+    return;
+  }
+  const toggle = page.getByRole('checkbox', {name: '照片连线'});
+  const board = page.getByRole('region', {name: '照片连线'});
+  const tile = id => board.locator(`[data-choice="${id}"]`);
+  const columns = () => board.locator('[role="group"]').evaluateAll(groups =>
+    groups.map(group => [...group.querySelectorAll('button')].map(btn => btn.dataset.choice)));
+  const normal = page.locator('.mm-quiz .mm-options button');
+  const options = await normal.allTextContents();
+  const left = map.nodes.slice(0, 4);
+  const [first, retry, third] = left;
+  // 仅在首次出题时固定随机数，避免随机碰巧排回原序或两列恰好同行。
+  await toggle.evaluate(input => {
+    const random = Math.random;
+    let n = 0;
+    try {
+      Math.random = () => (n++ % 2) * .4;
+      input.click();
+    } finally {
+      Math.random = random;
+    }
+  });
+  assert(await board.isVisible());
+  assert(await page.locator('.mm-quiz').isHidden());
+  assert.equal(await page.locator('.mm-modes [data-mode="partner"]').getAttribute('aria-pressed'), 'true');
+  const order = await columns();
+  for (const [i, nodes] of [left, map.nodes.slice(4)].entries()) {
+    const ids = nodes.map(node => node.id);
+    assert.notDeepEqual(order[i], ids);
+    assert.deepEqual([...order[i]].sort(), ids.sort());
+  }
+  assert.notDeepEqual(order[1], order[0].map(id => left.find(node => node.id === id).partner.id));
+  assert.equal(await board.locator('strong, [data-say]').count(), 0);
+  assert.equal(await board.locator('button:disabled').count(), 4);
+  for (const node of map.nodes) {
+    assert.equal(await tile(node.id).locator('img').getAttribute('src'), await branch(page, node.id).locator('img').getAttribute('src'));
+  }
+  await checkWires(board, []);
+  await tile(first.id).press('Space');
+  assert.equal(await board.locator('div:last-child button:focus:enabled').count(), 1);
+  await tile(first.partner.id).press('Enter');
+  await tile(retry.id).press('Enter');
+  const wrong = tile(third.partner.id);
+  await wrong.press('Space');
+  assert(await wrong.isDisabled());
+  assert.equal(await wrong.locator('.mm-end').innerText(), '×');
+  await toggle.uncheck();
+  assert(await board.isHidden());
+  assert.deepEqual(await normal.allTextContents(), options);
+  await toggle.press('Space');
+  await mode(page, 'quiz');
+  assert(await toggle.isHidden());
+  await mode(page, 'partner');
+  assert(await toggle.isChecked());
+  assert.deepEqual(await columns(), order);
+  assert.equal(await page.innerText('#mm-count'), '已完成 1 / 4 对');
+  assert.equal(await tile(retry.id).getAttribute('aria-pressed'), 'true');
+  assert(await wrong.isDisabled());
+  assert((await page.innerText('#mm-message')).includes(retry.partner.prompt));
+  await checkWires(board, [first]);
+  for (const node of left.slice(1)) {
+    if (node !== retry) await tile(node.id).press('Enter');
+    await tile(node.partner.id).press('Space');
+  }
+  assert.equal(await page.innerText('#mm-count'), '已完成 4 / 4 对');
+  await checkWires(board, left);
+  const sidebar = page.locator('.mm-layout .sl-collapse');
+  await sidebar.click();
+  await checkWires(board, left);
+  await sidebar.click();
+  await page.evaluate(() => { window.spoken = []; });
+  for (const node of map.nodes) {
+    assert.equal(await tile(node.id).locator('strong').innerText(), node.en);
+    await tile(node.id).press('Enter');
+  }
+  assert.deepEqual(await page.evaluate(() => window.spoken), map.nodes.map(node => [node.en, 'en-US']));
+  await page.getByRole('button', {name: '再练这 1 对'}).press('Enter');
+  const [sources, targets] = await columns();
+  assert.deepEqual(sources, [retry.id]);
+  assert.deepEqual(targets.sort(), [...order[1]].sort());
+  assert.equal(await board.locator('button:focus').getAttribute('data-choice'), retry.id);
+  await checkWires(board, []);
+  await page.keyboard.press('Enter');
+  assert(await wrong.isEnabled());
+  await tile(retry.partner.id).press('Space');
+  assert.equal(await page.innerText('#mm-count'), '已完成 1 / 1 对');
+  await checkWires(board, [retry]);
+  assert(await page.locator('[data-retry]').isHidden());
+  await page.locator('[data-again]').press('Enter');
+  assert.equal(await page.innerText('#mm-count'), '已完成 0 / 4 对');
+  await checkWires(board, []);
+}
+
 async function speak(page, map) {
   await mode(page, 'talk');
   if (map.id === 'school') {
@@ -493,16 +611,21 @@ async function main() {
     page.setDefaultTimeout(5000);
     // 连续加载有缓存的页面，短屏上的末几项也要在目录可视范围内，正文保持在页首。
     await page.setViewportSize({width: 1366, height: 768});
+    const currentInView = () => {
+      const link = document.querySelector('.mm-map-link[aria-current]');
+      const list = link.closest('.sl-scroll');
+      if (!list?.clientHeight) return false;
+      const rect = link.getBoundingClientRect();
+      const box = list.getBoundingClientRect();
+      return rect.top >= box.top && rect.bottom <= box.bottom && box.bottom <= innerHeight;
+    };
     for (const map of maps.filter(item => item.nodes[0].partner)) {
       await open(page, map);
-      await page.waitForFunction(() => {
-        const link = document.querySelector('.mm-map-link[aria-current]');
-        const list = link.closest('.sl-scroll');
-        if (!list?.clientHeight) return false;
-        const rect = link.getBoundingClientRect();
-        const box = list.getBoundingClientRect();
-        return rect.top >= box.top && rect.bottom <= box.bottom && box.bottom <= innerHeight;
-      });
+      await page.waitForFunction(currentInView);
+      if (connectMaps.includes(map.id)) {
+        await page.evaluate(() => { document.documentElement.dataset.readingSize = 'large'; });
+        await page.waitForFunction(currentInView);
+      }
       assert.equal(await page.evaluate(() => scrollY), 0);
     }
     // 已主动滚回第一项时，改变窗口高度不能把目录再次拉到底部。
@@ -525,11 +648,13 @@ async function main() {
         await quiz(page, map);
         await spelling(page, map);
         await partner(page, map);
+        await connect(page, map);
         await speak(page, map);
         assert.deepEqual(errors, []);
         console.log(width, height, map.en, '点读、回忆、配对' + (listenMaps.includes(map.id) ? '、听音找图' : '')
           + (map.nodes[0].quiz ? '、补句' : '')
-          + (map.nodes[0].partner ? '、找搭档' : '') + (await page.locator('.mm-spell-toggle').count() ? '、拼写' : '')
+          + (map.nodes[0].partner ? '、找搭档' : '') + (connectMaps.includes(map.id) ? '、照片连线' : '')
+          + (await page.locator('.mm-spell-toggle').count() ? '、拼写' : '')
           + '和口述通过');
       }
     }

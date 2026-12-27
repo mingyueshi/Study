@@ -711,5 +711,222 @@
     "url": "https://commons.wikimedia.org/wiki/File:Scallop_shell._(22635350606).jpg",
     "license": "CC0 1.0",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "horse": {
+    "file": "horse.jpg",
+    "alt": "一匹棕色的马戴着黑色马笼头，耳朵竖起，长长的脸朝向左下方。",
+    "caption": "从耳朵往下看，顺着额头描到鼻尖。",
+    "author": "Revital Salomon",
+    "url": "https://commons.wikimedia.org/wiki/File:Horse_Head_with_Bridle.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "star": {
+    "file": "star.jpg",
+    "alt": "一颗金色五角星挂在绿色树枝间，旁边亮着红灯。",
+    "caption": "沿着金色的边走一圈，数数有几个尖角。",
+    "author": "Vicky Brock",
+    "url": "https://commons.wikimedia.org/wiki/File:Star_and_light_on_christmas_tree.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "lion": {
+    "file": "lion.jpg",
+    "alt": "一头雄狮趴在草地上，浓密的鬃毛从头顶垂到脖子两侧。",
+    "caption": "找找脸旁边又长又蓬松的毛。",
+    "author": "Kevin Pluck",
+    "url": "https://commons.wikimedia.org/wiki/File:Lion_waiting_in_Namibia.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "clown": {
+    "file": "clown.jpg",
+    "alt": "小丑戴着一顶小黑帽，橙黄色的头发衬着涂白的脸和红嘴唇。",
+    "caption": "看看头发和脸上的油彩，找出橙黄色和白色。",
+    "author": "*Micky*（Quadzilla99 裁剪）",
+    "url": "https://commons.wikimedia.org/wiki/File:Colorful_Clown_2.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "seahorse": {
+    "file": "seahorse.jpg",
+    "alt": "深蓝色的水中，一只浅棕色的海马低着头，细尾巴卷成一个圈。",
+    "caption": "从长长的嘴往后看，弯弯的脖子像哪种动物？",
+    "author": "Alex Griffioen",
+    "url": "https://commons.wikimedia.org/wiki/File:SeahorseHippocampus.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "starfish": {
+    "file": "starfish.jpg",
+    "alt": "一只红色海星趴在蓝绿色的礁石上，五条腕上布满小黑点。",
+    "caption": "从中间往外数，这只海星伸出了几条腕？",
+    "author": "Al furkan",
+    "url": "https://commons.wikimedia.org/wiki/File:Sea_Star_Red.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "lionfish": {
+    "file": "lionfish.jpg",
+    "alt": "一条狮子鱼游在沙地上方，带斑纹的胸鳍像扇子一样展开，背上竖着一排长棘。",
+    "caption": "看看头旁边展开的鱼鳍，像不像雄狮的鬃毛？",
+    "author": "jayhem",
+    "url": "https://commons.wikimedia.org/wiki/File:Lionfish_with_Spread_Pectoral_Fins.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "clownfish": {
+    "file": "clownfish.jpg",
+    "alt": "一条橙色的小丑鱼朝左游，身上有三道镶着黑边的白色条纹。",
+    "caption": "从头数到尾，白色的条纹一共有几道？",
+    "author": "Holger Krisp",
+    "url": "https://commons.wikimedia.org/wiki/File:Falsche_Clownfisch_Amphiprion_ocellaris.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "wood": {
+    "file": "wood.jpg",
+    "alt": "浅色木板摞在一起，中间有一块向前伸出。",
+    "caption": "沿着伸出来的那块木板看，找一找板面上的木纹。",
+    "author": "John Douglas",
+    "url": "https://commons.wikimedia.org/wiki/File:Green_Eastern_White_Pine_(2271463401).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "clay": {
+    "file": "clay.jpg",
+    "alt": "一双手扶着制陶转盘中央的一团棕色黏土。",
+    "caption": "看看手指按住的地方，想一想泥团会怎样变形。",
+    "author": "Kritzolina",
+    "url": "https://commons.wikimedia.org/wiki/File:Pottery_at_the_Chokhi_Dhani_Resort_Panchkula_08.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "wool": {
+    "file": "wool.jpg",
+    "alt": "浅灰色的羊毛线绕成一团，线上能看到细细的绒毛。",
+    "caption": "挑一根线看一看，它是怎样由两股细线拧在一起的？",
+    "author": "Auckland Museum",
+    "url": "https://commons.wikimedia.org/wiki/File:Wool_(AM_607080-1).jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "glass": {
+    "file": "glass.jpg",
+    "alt": "一叠透明玻璃板斜靠在一起，边缘透出青绿色。",
+    "caption": "从玻璃板的边缘往中间看，哪里颜色更深？",
+    "author": "Like stars",
+    "url": "https://commons.wikimedia.org/wiki/File:Stilvetro_Acqui_Lastre_vetro.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "chair": {
+    "file": "chair.jpg",
+    "alt": "一把棕色木椅摆在蓝色帘子前，椅面有些磨损。",
+    "caption": "从椅面往上看，数一数靠背上有几根横木条。",
+    "author": "玄史生",
+    "url": "https://commons.wikimedia.org/wiki/File:Wooden_Chair_in_Three_Persons_Room,_Internal_Medicine_Ward,_NTUH_East_Campus_20101202.JPG",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "vase": {
+    "file": "vase.jpg",
+    "alt": "一只浅褐色的双耳陶花瓶，瓶身画着深色波浪纹。",
+    "caption": "沿着波浪纹看一圈，找出瓶身两侧的把手。",
+    "author": "Mountain",
+    "url": "https://commons.wikimedia.org/wiki/File:Minoan_clay_vase.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "scarf": {
+    "file": "scarf.jpg",
+    "alt": "一位女士围着彩色羊毛围巾，双手把围巾的一端展开。",
+    "caption": "看一看她两手之间，羊毛线织出了怎样的条纹？",
+    "author": "star athena",
+    "url": "https://commons.wikimedia.org/wiki/File:Pizzicato_Scarf.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "jar": {
+    "file": "jar.jpg",
+    "alt": "一只透明的空玻璃罐立在浅色台面上，罐口盖着银色的盖子。",
+    "caption": "透过罐身看看后面，再找一找玻璃上的菱形花纹。",
+    "author": "Alabama Extension (ACES | Devontae Lindsey)",
+    "url": "https://commons.wikimedia.org/wiki/File:Empty_Clear_Jar_(51330638811).jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "desert": {
+    "file": "desert.jpg",
+    "alt": "落日照着沙漠里连绵的沙丘，近处的沙面上有一道道波纹。",
+    "caption": "用手指沿着沙丘顶部的曲线画一画。",
+    "author": "Thomas Fuhrmann",
+    "url": "https://commons.wikimedia.org/wiki/File:Erg_Chebbi_sunset.jpg",
+    "author_url": "https://www.snowmanstudios.de/",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "forest": {
+    "file": "forest.jpg",
+    "alt": "森林里，一棵棵高大的树挨在一起，枝叶在上方连成一片。",
+    "caption": "顺着树干往上看，哪里还能透进阳光？",
+    "author": "Siarhei Besarab",
+    "url": "https://commons.wikimedia.org/wiki/File:Beech_forest_in_Jasmund_National_Park_R%C3%BCgen_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "pond": {
+    "file": "pond.jpg",
+    "alt": "木栈道旁的池塘里，圆圆的绿叶浮在水面上，叶间开着粉色的睡莲。",
+    "caption": "找找水里的白云倒影，再看看浮在水面上的叶子。",
+    "author": "Off-shell",
+    "url": "https://commons.wikimedia.org/wiki/File:Water_lily_pond_Luisenpark_Mannheim.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "ocean": {
+    "file": "ocean.jpg",
+    "alt": "开阔的海面上，蓝绿色的波浪一层接一层，浪头翻起白色的泡沫。",
+    "caption": "从近处的浪花往远处看，找找海和天相接的那条线。",
+    "author": "Sean O'Flaherty",
+    "url": "https://commons.wikimedia.org/wiki/File:Ocean_waves.jpg",
+    "license": "CC BY-SA 2.5",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.5/"
+  },
+  "camel": {
+    "file": "camel.jpg",
+    "alt": "一头单峰骆驼抬起前腿走过沙地，远处还有几头骆驼。",
+    "caption": "看看近处这头骆驼，背上有几个隆起的驼峰？",
+    "author": "albinfo",
+    "url": "https://commons.wikimedia.org/wiki/File:Camels_in_Wahiba_Sands_02.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "monkey": {
+    "file": "monkey.jpg",
+    "alt": "一只金棕色的松鼠猴坐在树枝上，双手抓着一个绿色的豆荚。",
+    "caption": "看看小猴子用手抓住了什么，又用脚抓住了什么。",
+    "author": "cello caruso-turiello",
+    "url": "https://commons.wikimedia.org/wiki/File:Saimiri_oerstedii_411655505.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "frog": {
+    "file": "frog.jpg",
+    "alt": "一只绿色的青蛙收起后腿，蹲在水面的一片大绿叶上。",
+    "caption": "青蛙和叶子的颜色很像，你能找到它弯着的两条后腿吗？",
+    "author": "Couleur",
+    "url": "https://commons.wikimedia.org/wiki/File:Frog-1495034_960_720.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "whale": {
+    "file": "whale.jpg",
+    "alt": "一头座头鲸斜着跃出海面，身边溅起一片白色水花。",
+    "caption": "从水花沿着鲸的身体往上看，找找它的头和胸鳍。",
+    "author": "Wanetta Ayers",
+    "url": "https://commons.wikimedia.org/wiki/File:HumpbackWhaleBreaching.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
   }
 }

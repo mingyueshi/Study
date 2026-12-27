@@ -2,10 +2,10 @@
 {% block title %}{{ current.en }} · 英语单词思维导图 · 乐学堂{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'study_topics/reading.css' %}?v=37b1aaceb767">
-<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=a049f1d317c9">
+<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=09774e0fb6d5">
 <script src="{% static 'speech.js' %}" defer></script>
 <script src="{% static 'tts.js' %}" defer></script>
-<script src="{% static 'words/mind_maps.js' %}?v=239c3fd74b24" defer></script>
+<script src="{% static 'words/mind_maps.js' %}?v=93485d03b800" defer></script>
 {{ maps|json_script:'mind-maps-data' }}
 <div class="mm" data-map="{{ current.id }}" data-selected="{{ selected.id|default:'' }}" data-mode="look">
   <svg class="mm-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -111,6 +111,15 @@
         {% elif current.id == 'rhyme' %}
         <a href="{% url 'phonetics' %}">听一听元音和辅音</a>
         <a href="?map=baby&amp;node=duckling">换个方法记动物和幼崽</a>
+        {% elif current.id == 'sea' %}
+        <a href="{% url 'geography-ocean' %}">潜入海里找动物</a>
+        <a href="?map=sun&amp;node=sunflower">在向日葵里找两个小词</a>
+        {% elif current.id == 'material' %}
+        <a href="{% url 'english-make' %}">做东西怎么用 make？</a>
+        <a href="{% url 'english-wear' %}">戴上围巾怎么说？</a>
+        {% elif current.id == 'habitat' %}
+        <a href="{% url 'geography-life-maps' %}">在地图上找动物的家</a>
+        <a href="?map=sea&amp;node=seahorse">海里还有哪些动物？</a>
         {% endif %}
         <a href="{% url 'scenario-words' %}">场景单词</a>
       </nav>
@@ -122,6 +131,7 @@
           <div class="mm-progress" hidden>
             {% if current.photo_prompt %}<label class="mm-photo-toggle" hidden><input type="checkbox" autocomplete="off">只看照片</label>{% endif %}
             {% if can_listen %}<label class="mm-listen-toggle" hidden><input type="checkbox" autocomplete="off">听音找图</label>{% endif %}
+            {% if can_connect %}<label class="mm-connect-toggle" hidden><input type="checkbox" autocomplete="off">照片连线</label>{% endif %}
             {% if can_spell %}<label class="mm-spell-toggle" hidden><input type="checkbox" autocomplete="off">自己拼写</label>{% endif %}
             <span role="status" id="mm-count"></span><button type="button" data-restart>重新开始</button>
           </div>
@@ -159,6 +169,13 @@
           </div>
         </div>
         {% if can_listen %}<section class="mm-listen" aria-label="听音找图" hidden></section>{% endif %}
+        {% if can_connect %}
+        <section class="mm-connect" aria-label="照片连线" hidden>
+          <div role="group" aria-label="先选一张照片"></div>
+          <svg class="mm-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div role="group" aria-label="再选对应的照片"></div>
+        </section>
+        {% endif %}
         <section class="mm-quiz" aria-label="看图补句" hidden></section>
         <section class="mm-talk" aria-label="说一说" hidden></section>
         <p class="mm-instruction">{{ current.guide }}点照片看例句，点喇叭听发音。</p>
