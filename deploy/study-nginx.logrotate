@@ -1,0 +1,46 @@
+# Host Nginx only. Do not include panel archives or other virtual hosts.
+/www/wwwlogs/study.shimingyue.com.log /www/wwwlogs/study.shimingyue.com.error.log {
+    daily
+    maxsize 128M
+    rotate 14
+    nodateext
+    missingok
+    notifempty
+    compress
+    delaycompress
+    su www www
+    create 0600 www www
+    sharedscripts
+    firstaction
+        master=$(cat /www/server/nginx/logs/nginx.pid) || exit 1
+        case "$master" in ''|*[!0-9]*|0|1) exit 1 ;; esac
+        test /proc/"$master"/exe -ef /www/server/nginx/sbin/nginx || exit 1
+        grep -aq '^nginx: master process ' /proc/"$master"/cmdline || exit 1
+        # A second master may use the same binary. Check both live inodes.
+        for path in /www/wwwlogs/study.shimingyue.com.log /www/wwwlogs/study.shimingyue.com.error.log; do
+            test ! -L "$path" || exit 1
+            test -s "$path" || continue
+            # 3.14 opens the previous file for writing during delayed compression.
+            case "$(stat -c '%U:%G:%a' "$path")" in www:www:[67]??) ;; *) exit 1 ;; esac
+            found=no
+            for fd in /proc/"$master"/fd/*; do
+                if test "$fd" -ef "$path"; then found=yes; break; fi
+            done
+            test "$found" = yes || exit 1
+        done
+    endscript
+    postrotate
+        master=$(cat /www/server/nginx/logs/nginx.pid) || exit 1
+        case "$master" in ''|*[!0-9]*|0|1) exit 1 ;; esac
+        test /proc/"$master"/exe -ef /www/server/nginx/sbin/nginx || exit 1
+        grep -aq '^nginx: master process ' /proc/"$master"/cmdline || exit 1
+        for fd in /proc/"$master"/fd/*; do
+            if test "$fd" -ef /www/wwwlogs/study.shimingyue.com.log.1 ||
+               test "$fd" -ef /www/wwwlogs/study.shimingyue.com.error.log.1; then
+                kill -USR1 "$master"
+                exit $?
+            fi
+        done
+        exit 1
+    endscript
+}
