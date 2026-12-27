@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "1db5df2e14f0ab567a081f67811d92119b86acf6",
+      "date": "2026-12-27",
+      "title": "新增 sea、material、habitat 英语单词思维导图与照片连线练习"
+    },
+    {
       "revision": "efb65d37f34524e08f274b5af1e06cc4af6e565e",
       "date": "2026-12-27",
       "title": "多音字换题改用表单，启用公开页压缩和全站爬虫拦截"
