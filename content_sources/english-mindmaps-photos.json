@@ -1145,5 +1145,222 @@
     "url": "https://commons.wikimedia.org/wiki/File:Hex_nut.JPG",
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "cake": {
+    "file": "cake.jpg",
+    "alt": "木桌上有一个圆形生日蛋糕，白色奶油上铺着红色草莓片，插着彩色蜡烛。",
+    "caption": "沿着蛋糕的边看一圈，草莓片的尖头朝哪儿？",
+    "author": "ברוך שם",
+    "url": "https://commons.wikimedia.org/wiki/File:A_strawberry_birthday_cake_IMG_3748.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "bat": {
+    "file": "bat.jpg",
+    "alt": "一只棕色蝙蝠在黑暗中飞翔，两只翅膀一高一低地展开。",
+    "caption": "找出两边的翅尖，看哪一边抬得更高。",
+    "author": "Barracuda1983",
+    "url": "https://commons.wikimedia.org/wiki/File:Pipistrellus_flight2.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "rock": {
+    "file": "rock.jpg",
+    "alt": "绿树丛中有一块上尖下宽的大岩石，表面长着黄绿色的苔藓。",
+    "caption": "从顶端沿着两边往下看，这块岩石的轮廓像什么形状？",
+    "author": "© 2009 Walter Siegmund",
+    "url": "https://commons.wikimedia.org/wiki/File:Boulder_1591.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "bear": {
+    "file": "bear.jpg",
+    "alt": "一头棕熊沿着水边的草地向左走，一只前掌抬了起来。",
+    "caption": "看看熊的前掌，哪只已经离开了地面？",
+    "author": "United States Forest Service",
+    "url": "https://commons.wikimedia.org/wiki/File:Brown_bear_-_Tongass_National_Forest_01.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "lake": {
+    "file": "lake.jpg",
+    "alt": "蓝色的湖面上映着雪山，右岸长着一片茂密的树林。",
+    "caption": "先找岸边的树林，再找水面上倒过来的山峰。",
+    "author": "Gorgo",
+    "url": "https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "hat": {
+    "file": "hat.jpg",
+    "alt": "一顶灰色礼帽，帽顶下方围着深色缎带，下沿向外伸出一圈帽檐。",
+    "caption": "找到缎带上的结，再沿着帽檐从左往右指一指。",
+    "author": "ElooKoN（摄影）、Arthur Fawcett（制帽）",
+    "url": "https://commons.wikimedia.org/wiki/File:Gray_Fedora_Hat.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "sock": {
+    "file": "sock.jpg",
+    "alt": "白色背景上有一只深蓝色袜子，袜跟向右凸起，袜尖朝左下方。",
+    "caption": "从袜口往下看，找到脚后跟要放的位置。",
+    "author": "Éclusette（裁图）、Scott Bauer（原作）",
+    "url": "https://commons.wikimedia.org/wiki/File:Blue_sock.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "pear": {
+    "file": "pear.jpg",
+    "alt": "一个黄色的梨立在浅灰色的台面上，上细下圆，顶端有一截棕色果柄。",
+    "caption": "从果柄往下看，这个梨的哪一段最宽？",
+    "author": "Rhododendrites",
+    "url": "https://commons.wikimedia.org/wiki/File:Bartlett_pear.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "panda": {
+    "file": "panda.jpg",
+    "alt": "一只大熊猫坐在石头前，黑色的前爪握着一根细竹子，正把一头送进嘴里。",
+    "caption": "找找白脸上的两个黑眼圈，再看它的前爪握着什么。",
+    "author": "Kevin Dooley",
+    "url": "https://commons.wikimedia.org/wiki/File:Giant_panda_eating_bamboo.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "squirrel": {
+    "file": "squirrel.jpg",
+    "alt": "一只灰褐色的松鼠蹲在木头上，两只前爪捧着一颗坚果，蓬松的大尾巴向上卷起。",
+    "caption": "从背后那条弯弯的大尾巴看到嘴边，两只前爪在做什么？",
+    "author": "Dkwikiedt",
+    "url": "https://commons.wikimedia.org/wiki/File:Eastern_Grey_Squirrel_with_Acorns.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "penguin": {
+    "file": "penguin.jpg",
+    "alt": "一只企鹅站在灰色岩石上，背部黑、肚子白，眼睛周围有一圈白色。",
+    "caption": "从黑色的背看到白色的肚子，贴在身体旁边的翅膀像不像船桨？",
+    "author": "lin padgham",
+    "url": "https://commons.wikimedia.org/wiki/File:Ad%C3%A9lie_Penguin_(1).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "koala": {
+    "file": "koala.jpg",
+    "alt": "一只灰色考拉趴在树杈间，嘴里咬着绿叶，旁边还有一簇细长的叶子。",
+    "caption": "从毛茸茸的耳朵往下看，嘴边露出了一点什么？",
+    "author": "Kyu3",
+    "url": "https://commons.wikimedia.org/wiki/File:Koala_eating_the_leaves_of_Eucalyptus.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "bamboo": {
+    "file": "bamboo.jpg",
+    "alt": "几根青绿色和浅褐色的竹竿挨在一起，竿上能看到一圈圈竹节。",
+    "caption": "顺着中间那根绿竹竿往上找，哪儿有一圈细细的横线？",
+    "author": "Chris Light",
+    "url": "https://commons.wikimedia.org/wiki/File:Bamboo_stalks_9349.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "acorn": {
+    "file": "acorn.jpg",
+    "alt": "一颗棕色橡子斜躺在灰色石头上，光滑的果实一头戴着浅褐色的小帽子。",
+    "caption": "看看小帽子和下面的果实，哪一部分更光滑？",
+    "author": "Florificapis",
+    "url": "https://commons.wikimedia.org/wiki/File:Oak_acorn_Meteora.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "fish": {
+    "file": "fish.jpg",
+    "alt": "一条银白色的鱼在珊瑚旁游动，身上有橙黄色条纹，靠近尾巴的地方有一个黑色圆斑。",
+    "caption": "先找尖尖的嘴，再找尾鳍。黑色的大圆斑离哪一边更近？",
+    "author": "jcpag2012",
+    "url": "https://commons.wikimedia.org/wiki/File:The_Fish_Swimming_(17121837929).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "eucalyptus": {
+    "file": "eucalyptus.jpg",
+    "alt": "一根桉树枝条横在褐色枯叶上，绿色的叶子细长弯曲，中间有一道浅色的叶脉。",
+    "caption": "沿着一片叶子中间的浅色叶脉往前看，叶尖朝哪边弯？",
+    "author": "Forest & Kim Starr",
+    "url": "https://commons.wikimedia.org/wiki/File:Starr_050125-3235_Eucalyptus_globulus.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "author_url": "https://www.starrenvironmental.com/"
+  },
+  "violin": {
+    "file": "violin.jpg",
+    "alt": "白色背景上斜放着一把红棕色小提琴，琴身中间向内弯，两边各有一个弯弯的音孔。",
+    "caption": "沿着黑色指板往下看，找找两边像小写字母 f 的音孔。",
+    "author": "Pianoplonkers",
+    "url": "https://commons.wikimedia.org/wiki/File:German,_maple_Violin.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "drum": {
+    "file": "drum.jpg",
+    "alt": "一面银色小军鼓放在桌上，浅色的鼓面上斜放着两根鼓棒。",
+    "caption": "看看鼓面上放着什么，想一想怎样敲出节奏。",
+    "author": "mark.drummer",
+    "url": "https://commons.wikimedia.org/wiki/File:Snare_Drum.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "piano": {
+    "file": "piano.jpg",
+    "alt": "黑色三角钢琴前放着一张琴凳，琴凳上方是一长排黑白琴键。",
+    "caption": "想象自己坐在琴凳上，手指会落在哪里？",
+    "author": "David Maiolo",
+    "url": "https://commons.wikimedia.org/wiki/File:Steinway_%26_Sons_Grand_Piano.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "trumpet": {
+    "file": "trumpet.jpg",
+    "alt": "金色小号的左端是银色吹嘴，右端是张开的喇叭口，弯管上方有三个圆按键。",
+    "caption": "从吹嘴往喇叭口看，找出手指能按下的三个小圆钮。",
+    "author": "Yamaha Corporation",
+    "url": "https://commons.wikimedia.org/wiki/File:Yamaha_Trumpet_YTR-8335LA_crop.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "strings": {
+    "file": "strings.jpg",
+    "alt": "四根细细的琴弦斜跨在一块浅色的木琴马上，下面是红棕色的琴身。",
+    "caption": "那块撑着琴弦的小木片叫琴马。沿着它的上沿数一数，有几根弦？",
+    "author": "Adam Shaylor",
+    "url": "https://commons.wikimedia.org/wiki/File:Violin_bridge.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "drumsticks": {
+    "file": "drumsticks.jpg",
+    "alt": "木桌上并排放着两根浅色鼓棒，左端各有一个小圆头。",
+    "caption": "找到两个小圆头，想想左右手各握一根时怎样轮流敲鼓。",
+    "author": "ZooFari",
+    "url": "https://commons.wikimedia.org/wiki/File:2B_Drum_sticks.JPG",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "keys": {
+    "file": "keys.jpg",
+    "alt": "钢琴的白键排成长长的一行，短一些的黑键分组排列在白键之间。",
+    "caption": "沿着白键看过去，再找找两枚一组和三枚一组的黑键。",
+    "author": "Puikstekend",
+    "url": "https://commons.wikimedia.org/wiki/File:Piano_keys_close_up.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "valves": {
+    "file": "valves.jpg",
+    "alt": "金色铜管乐器的三个活塞按键斜排成一行，每个按键的顶端都是圆的。",
+    "caption": "数一数圆按键，再到小号的照片上找找它们的位置。",
+    "author": "Loadmaster (David R. Tribble)",
+    "url": "https://commons.wikimedia.org/wiki/File:Brass-instrument-keys-2759.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
   }
 }

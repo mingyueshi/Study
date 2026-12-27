@@ -20,7 +20,8 @@ class MindMapContentTests(SimpleTestCase):
                           ('light', 6), ('tree', 8), ('breakfast', 6), ('hand', 6), ('move', 6), ('home', 8),
                           ('baby', 8), ('food', 8), ('shape', 8), ('weather', 8), ('job', 8), ('rhyme', 8),
                           ('sea', 8), ('material', 8), ('habitat', 8),
-                          ('body', 8), ('opposite', 8), ('tool', 8)])
+                          ('body', 8), ('opposite', 8), ('tool', 8),
+                          ('letter', 8), ('menu', 8), ('music', 8)])
         self.assertEqual([n['id'] for n in maps[1]['nodes']],
                          ['teacher', 'student', 'read', 'write', 'book', 'notebook', 'classroom', 'library'])
         self.assertEqual(json.loads(json.dumps(maps)), maps)
@@ -83,10 +84,11 @@ class MindMapContentTests(SimpleTestCase):
         data = mind_maps.read_json(mind_maps.SOURCE)
         charts = mind_maps.validate(data)
         urls = [node['photo']['url'] for chart in charts for node in chart['nodes']]
-        self.assertEqual(len(set(urls)), 178)
+        self.assertEqual(len(set(urls)), 202)
         self.assertEqual([chart['id'] for chart in charts if chart.get('photo_prompt')],
                          ['light', 'tree', 'breakfast', 'hand', 'move', 'home', 'baby', 'food', 'shape',
-                          'weather', 'job', 'rhyme', 'sea', 'material', 'habitat', 'body', 'opposite', 'tool'])
+                          'weather', 'job', 'rhyme', 'sea', 'material', 'habitat', 'body', 'opposite', 'tool',
+                          'letter', 'menu', 'music'])
         breakfast = next(chart for chart in data if chart['id'] == 'breakfast')
         for prompt in ('', '先找 a glass of milk', '123', None):
             with self.subTest(prompt=prompt), self.assertRaisesRegex(ImproperlyConfigured, 'breakfast'):
@@ -111,6 +113,9 @@ class MindMapContentTests(SimpleTestCase):
             'body': [('eye', 'needle'), ('neck', 'bottle'), ('teeth', 'comb'), ('face', 'watch')],
             'opposite': [('open', 'closed'), ('full', 'empty'), ('wet', 'dry'), ('day', 'night')],
             'tool': [('hammer', 'nail'), ('screwdriver', 'screw'), ('saw', 'log'), ('wrench', 'nut')],
+            'letter': [('cake', 'lake'), ('bat', 'hat'), ('rock', 'sock'), ('bear', 'pear')],
+            'menu': [('panda', 'bamboo'), ('squirrel', 'acorn'), ('penguin', 'fish'), ('koala', 'eucalyptus')],
+            'music': [('violin', 'strings'), ('drum', 'drumsticks'), ('piano', 'keys'), ('trumpet', 'valves')],
         }
         for chart in maps:
             nodes = {node['id']: node for node in chart['nodes']}
@@ -127,6 +132,41 @@ class MindMapContentTests(SimpleTestCase):
             for item in chart['nodes']:
                 with self.subTest(chart=chart['id'], word=item['en']):
                     self.assertNotRegex(chart['question'], rf"(?ai)\b{re.escape(item['en'])}\b")
+
+    def test_letter_pairs_change_only_the_initial_letter(self):
+        chart = next(chart for chart in mind_maps.read_json(mind_maps.SOURCE) if chart['id'] == 'letter')
+        for item in chart['nodes']:
+            other = item['partner']['id']
+            with self.subTest(word=item['en']):
+                self.assertNotEqual(item['en'][0], other[0])
+                self.assertEqual(item['en'][1:], other[1:])
+
+    def test_audio_partner_prompt_is_required_in_chinese_on_supported_maps_only(self):
+        data = mind_maps.read_json(mind_maps.SOURCE)
+        letter = next(chart for chart in data if chart['id'] == 'letter')
+        for bad in ('', '听到 cake 选湖', '123', None):
+            letter['audio_partner_prompt'] = bad
+            with self.subTest(prompt=bad), self.assertRaisesRegex(ImproperlyConfigured, 'letter'):
+                mind_maps.validate(data)
+        del letter['audio_partner_prompt']
+        with self.assertRaisesRegex(ImproperlyConfigured, 'letter'):
+            mind_maps.validate(data)
+        data[0]['audio_partner_prompt'] = '找一找'
+        with self.assertRaisesRegex(ImproperlyConfigured, 'take'):
+            mind_maps.validate(data)
+
+    def test_listening_instructions_and_paired_sentences(self):
+        data = mind_maps.read_json(mind_maps.SOURCE)
+        music = next(chart for chart in data if chart['id'] == 'music')
+        self.assertIn('特写', music['listen_prompt'])
+        prompt = music['listen_prompt']
+        music['listen_prompt'] = '听到 drum 选全图'
+        with self.assertRaisesRegex(ImproperlyConfigured, '听音找图'):
+            mind_maps.validate(data)
+        music['listen_prompt'] = prompt
+        music['nodes'][0]['sentence'] = 'I play the violin.'
+        with self.assertRaisesRegex(ImproperlyConfigured, '左列例句'):
+            mind_maps.validate(data)
 
     def test_body_part_names_reappear_in_the_object_examples(self):
         chart = next(chart for chart in mind_maps.read_json(mind_maps.SOURCE) if chart['id'] == 'body')
@@ -244,7 +284,10 @@ class MindMapPageTests(SimpleTestCase):
                 self.assertContains(page, 'data-mode="quiz"', count=int(key in mind_maps.QUIZ_MAPS))
                 self.assertContains(page, 'data-mode="partner"', count=int(key in mind_maps.PARTNER_MAPS))
                 self.assertContains(page, 'class="mm-photo-toggle"', count=int(key in mind_maps.PHOTO_MAPS))
-                covering = key in {'body', 'opposite', 'tool'}
+                audio_partner = key in {'letter', 'menu', 'music'}
+                self.assertContains(page, 'class="mm-partner-modes"', count=int(audio_partner))
+                self.assertContains(page, 'value="audioPartner"', count=int(audio_partner))
+                covering = audio_partner or key in {'body', 'opposite', 'tool'}
                 self.assertContains(page, 'class="mm-cover-toggle"', count=int(covering))
                 connecting = covering or key in {'sea', 'material', 'habitat'}
                 self.assertContains(page, 'class="mm-connect-toggle"', count=int(connecting))

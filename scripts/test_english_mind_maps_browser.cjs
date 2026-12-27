@@ -6,7 +6,8 @@ const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const url = new URL('/words/maps/', process.argv[2] || 'http://127.0.0.1:8012');
 const maps = require('../content_sources/english-mind-maps.json');
 const photos = require('../content_sources/english-mindmaps-photos.json');
-const coverMaps = ['body', 'opposite', 'tool'];
+const audioPartnerMaps = ['letter', 'menu', 'music'];
+const coverMaps = ['body', 'opposite', 'tool', ...audioPartnerMaps];
 const connectMaps = ['sea', 'material', 'habitat', ...coverMaps];
 const listenMaps = ['weather', 'job', 'rhyme', ...connectMaps];
 const termPattern = en => new RegExp('\\b' + en + '\\b');
@@ -145,9 +146,9 @@ async function fit(page, map) {
   assert(await page.locator('.mm-bank button:focus').count());
 }
 
-async function listen(page, map) {
-  const toggle = page.locator('.mm-listen-toggle input');
-  if (!listenMaps.includes(map.id)) {
+async function listen(page, map, pairing = false) {
+  const toggle = page.locator(pairing ? 'input[value="audioPartner"]' : '.mm-listen-toggle input');
+  if (!(pairing ? audioPartnerMaps : listenMaps).includes(map.id)) {
     assert.equal(await toggle.count(), 0);
     return;
   }
@@ -159,10 +160,16 @@ async function listen(page, map) {
   const images = () => choices.locator('img').evaluateAll(items => items.map(img => img.alt && img.naturalWidth && img.src));
   const retry = new Set();
   const seen = new Set();
+  const parent = pairing ? 'partner' : 'fit';
+  const original = page.locator('.mm-quiz .mm-options button');
+  const before = pairing ? await original.allTextContents() : [];
   await page.evaluate(() => { window.spoken = []; });
   await toggle.press('Space');
-  assert.equal(await page.locator('.mm').getAttribute('data-mode'), 'listen');
-  assert.equal(await page.locator('.mm-modes [data-mode="fit"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('.mm').getAttribute('data-mode'), pairing ? 'audioPartner' : 'listen');
+  assert.equal(await page.locator('.mm-modes [data-mode="' + parent + '"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await part.getAttribute('aria-label'), pairing ? '听音配对' : '听音找图');
+  if (pairing) assert.equal(await page.innerText('#mm-question'), map.audio_partner_prompt);
+  else if (map.listen_prompt) assert.equal(await page.innerText('#mm-question'), map.listen_prompt);
   assert(await part.isVisible());
   assert(await page.locator('.mm-field').isHidden());
   assert(await page.locator('.mm-bank').isHidden());
@@ -173,6 +180,7 @@ async function listen(page, map) {
     assert(node, '出题时应自动朗读导图中的单词');
     assert.deepEqual(spoken, [[node.en, 'en-US']]);
     const text = await page.innerText('.mm-sheet');
+    assert.equal(await part.locator('.mm-listen-example').count(), 0);
     assert.doesNotMatch(text, termPattern(node.en));
     assert(!text.includes(node.zh) && !text.includes(node.translation));
     const options = await images();
@@ -180,7 +188,14 @@ async function listen(page, map) {
     assert.equal(new Set(options).size, 4);
     assert(options.every(src => Object.values(sources).includes(src)));
     assert(options.includes(sources[node.partner.id]));
-    const correct = options.indexOf(sources[node.id]);
+    const answer = pairing ? map.nodes.find(item => item.id === node.partner.id) : node;
+    if (pairing) {
+      assert.doesNotMatch(text, termPattern(answer.en));
+      const half = map.nodes.length / 2;
+      const column = map.nodes.indexOf(node) < half ? map.nodes.slice(half) : map.nodes.slice(0, half);
+      assert.deepEqual([...options].sort(), column.map(n => sources[n.id]).sort());
+    }
+    const correct = options.indexOf(sources[answer.id]);
     assert(correct >= 0);
     if (index === undefined) assert(retry.delete(node.id));
     else seen.add(node.id);
@@ -198,10 +213,18 @@ async function listen(page, map) {
       await page.evaluate(() => { window.noAudio = false; window.oldError({error: 'not-supported'}); });
       assert(await status.isHidden());
       assert(await toggle.isHidden());
-      await mode(page, 'fit');
+      await mode(page, parent);
       assert(await toggle.isChecked());
       assert.deepEqual(await images(), options);
       assert(await wrong.isDisabled());
+      if (pairing) {
+        await page.getByRole('radio', {name: '选英文'}).check();
+        assert(await part.isHidden());
+        assert.deepEqual(await original.allTextContents(), before);
+        await toggle.check();
+        assert.deepEqual(await images(), options);
+        assert(await wrong.isDisabled());
+      }
     }
     if (index === 1) {
       retry.add(node.id);
@@ -209,10 +232,28 @@ async function listen(page, map) {
       const hint = await page.innerText('.mm-sheet');
       assert(hint.includes(node.zh) || hint.includes(node.hint));
       assert.doesNotMatch(hint, termPattern(node.en));
+      if (pairing) assert(hint.includes(node.partner.prompt));
     }
     await choices.nth(correct).press('Enter');
-    assert.equal(await part.locator('.mm-listen-actions strong').innerText(), node.en);
+    assert.deepEqual(await part.locator('.mm-listen-actions strong').allTextContents(),
+      pairing ? [node.en, answer.en] : [node.en]);
+    assert.equal(await choices.nth(correct).innerText(), '✓ ' + answer.en);
     assert.equal(await part.locator('.mm-primary:focus').count(), 1);
+    if (pairing) {
+      const model = map.nodes.indexOf(node) < map.nodes.length / 2 ? node : answer;
+      const example = part.locator('.mm-listen-example');
+      assert.deepEqual(await example.locator('span').allTextContents(), [model.sentence, model.translation]);
+      await example.locator('button').press('Enter');
+      assert.deepEqual(await page.evaluate(() => window.spoken.at(-1)), [model.sentence, 'en-US']);
+    }
+    if (pairing && index === 0) {
+      await mode(page, 'quiz');
+      await mode(page, parent);
+      for (const item of [node, answer]) {
+        await part.getByRole('button', {name: '朗读 ' + item.en, exact: true}).press('Enter');
+        assert.deepEqual(await page.evaluate(() => window.spoken.at(-1)), [item.en, 'en-US']);
+      }
+    }
     await page.evaluate(() => { window.spoken = []; });
     await part.locator('.mm-primary').press('Enter');
   }
@@ -223,9 +264,14 @@ async function listen(page, map) {
   while (retry.size) await answer();
   assert(await page.locator('[data-retry]').isHidden());
   await page.locator('[data-again]').press('Enter');
-  await toggle.uncheck();
+  if (pairing) {
+    await page.getByRole('radio', {name: '选英文'}).check();
+    assert.deepEqual(await original.allTextContents(), before);
+  } else {
+    await toggle.uncheck();
+    assert.equal(await page.locator('.mm-bank button:visible').count(), map.nodes.length);
+  }
   assert(await part.isHidden());
-  assert.equal(await page.locator('.mm-bank button:visible').count(), map.nodes.length);
 }
 
 async function quiz(page, map) {
@@ -475,7 +521,8 @@ async function connect(page, map) {
     assert.equal(await page.locator('.mm-connect-toggle, .mm-connect').count(), 0);
     return;
   }
-  const toggle = page.getByRole('checkbox', {name: '照片连线'});
+  const hasModes = audioPartnerMaps.includes(map.id);
+  const toggle = page.getByRole(hasModes ? 'radio' : 'checkbox', {name: '照片连线'});
   const board = page.getByRole('region', {name: '照片连线'});
   const tile = id => board.locator(`[data-choice="${id}"]`);
   const columns = () => board.locator('[role="group"]').evaluateAll(groups =>
@@ -539,7 +586,8 @@ async function connect(page, map) {
     await tile(first.partner.id).press('Enter');
     assert.deepEqual(await page.evaluate(() => window.spoken.at(-1)), [first.partner.id, 'en-US']);
   }
-  await toggle.uncheck();
+  if (hasModes) await page.getByRole('radio', {name: '选英文'}).check();
+  else await toggle.uncheck();
   assert(await cover.isHidden());
   assert(await board.isHidden());
   assert.deepEqual(await normal.allTextContents(), options);
@@ -690,6 +738,7 @@ async function main() {
         await quiz(page, map);
         await spelling(page, map);
         await partner(page, map);
+        await listen(page, map, true);
         await connect(page, map);
         await speak(page, map);
         assert.deepEqual(errors, []);
@@ -697,6 +746,7 @@ async function main() {
           + (map.nodes[0].quiz ? '、补句' : '')
           + (map.nodes[0].partner ? '、找搭档' : '') + (connectMaps.includes(map.id) ? '、照片连线' : '')
           + (coverMaps.includes(map.id) ? '、盖住右图' : '')
+          + (audioPartnerMaps.includes(map.id) ? '、听音配对' : '')
           + (await page.locator('.mm-spell-toggle').count() ? '、拼写' : '')
           + '和口述通过');
       }

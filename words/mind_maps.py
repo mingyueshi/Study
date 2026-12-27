@@ -19,8 +19,10 @@ MAP_SIZES = {
     'weather': 8, 'job': 8, 'rhyme': 8,
     'sea': 8, 'material': 8, 'habitat': 8,
     'body': 8, 'opposite': 8, 'tool': 8,
+    'letter': 8, 'menu': 8, 'music': 8,
 }
-COVER_MAPS = {'body', 'opposite', 'tool'}
+AUDIO_PARTNER_MAPS = {'letter', 'menu', 'music'}
+COVER_MAPS = {'body', 'opposite', 'tool'} | AUDIO_PARTNER_MAPS
 CONNECT_MAPS = {'sea', 'material', 'habitat'} | COVER_MAPS
 LISTEN_MAPS = {'weather', 'job', 'rhyme'} | CONNECT_MAPS
 SPELLING_MAPS = {'baby', 'food', 'shape'} | LISTEN_MAPS
@@ -47,6 +49,14 @@ def check_fields(item, fields, location):
         value = item.get(field)
         require(isinstance(value, str) and value.strip() and not re.search(r'[<>\r\n]', value),
                 f'{location} 的 {field}')
+
+
+def check_prompt(chart, field, label):
+    key = chart['id']
+    check_fields(chart, (field,), key)
+    cue = chart[field]
+    require(re.search('[一-龥]', cue) and not re.search('[A-Za-z]', cue),
+            f'{key} {label}指引需要中文，不能透露英文答案')
 
 
 def read_json(path):
@@ -107,9 +117,13 @@ def validate(data):
         check_fields(chart, MAP_FIELDS, key)
         require(chart['id'] == key and chart['en'].casefold() == key, f'中心词 {key}')
         if key in PHOTO_MAPS:
-            check_fields(chart, ('photo_prompt',), key)
-            require(re.search('[一-龥]', chart['photo_prompt']) and not re.search('[A-Za-z]', chart['photo_prompt']),
-                    f'{key} 看图回忆指引需要中文，不能透露英文答案')
+            check_prompt(chart, 'photo_prompt', '看图回忆')
+        if 'listen_prompt' in chart:
+            require(key in LISTEN_MAPS, f'{key} 不支持听音找图')
+            check_prompt(chart, 'listen_prompt', '听音找图')
+        require(('audio_partner_prompt' in chart) == (key in AUDIO_PARTNER_MAPS), f'{key} 听音配对配置不符')
+        if key in AUDIO_PARTNER_MAPS:
+            check_prompt(chart, 'audio_partner_prompt', '听音配对')
         rows = chart.get('nodes')
         require(isinstance(rows, list) and len(rows) == size, f'{key} 需要 {size} 个分支')
         if key == 'school':
@@ -154,6 +168,9 @@ def validate(data):
                 require(partner['id'] == opposite['id'], f'{location} 应与同行分支互指')
                 require(re.search('[一-龥]', partner['prompt']) and not re.search('[A-Za-z]', partner['prompt']),
                         f'{location} 需要中文问题，不能透露英文答案')
+                if key in AUDIO_PARTNER_MAPS and index < size // 2:
+                    require(re.search(r"\b" + re.escape(opposite['en']) + r"\b", node['sentence']),
+                            f'{location} 听音配对的左列例句需要同时包含两个词')
         maps.append({**chart, 'nodes': nodes})
     return maps
 

@@ -3994,5 +3994,597 @@
         }
       }
     ]
+  },
+  {
+    "id": "letter",
+    "en": "letter",
+    "zh": "字母",
+    "ipa": "ˈletɚ",
+    "question": "蛋糕怎么变成湖？只换第一个字母试试！",
+    "label": "换一个字母",
+    "guide": "先用手指盖住一对词带下划线的首字母，看看剩下的字母是否一样。再把手移开，听一听开头的声音变了没有。",
+    "photo_prompt": "从照片想起单词，保留第一个字母后面的部分，找出只换了开头的搭档。",
+    "nodes": [
+      {
+        "id": "cake",
+        "en": "cake",
+        "zh": "蛋糕",
+        "ipa": "keɪk",
+        "group": "尝蛋糕",
+        "hint": "圆圆的甜点上有红色草莓片，还插着彩色蜡烛。",
+        "note": "把 cake 的 c 换成 l，蛋糕就变成了湖。两个词末尾的 e 都不单独发音。",
+        "sentence": "We eat cake by the lake.",
+        "translation": "我们在湖边吃蛋糕。",
+        "photo": "mindmaps/cake",
+        "quiz": {
+          "answer": "cake",
+          "others": [
+            "rock",
+            "hat"
+          ]
+        },
+        "partner": {
+          "id": "lake",
+          "prompt": "只换掉蛋糕的首字母，哪一片水面就能映出雪山？"
+        }
+      },
+      {
+        "id": "bat",
+        "en": "bat",
+        "zh": "蝙蝠",
+        "ipa": "bæt",
+        "group": "看翅膀",
+        "hint": "黑色背景里，小动物向两边张开薄薄的翅膀。",
+        "note": "把 bat 的 b 换成 h，翅膀变帽檐。听听 bat 和 hat 结尾相同的 /æt/ 音。",
+        "sentence": "A bat hides in a hat.",
+        "translation": "一只蝙蝠藏在一顶帽子里。",
+        "photo": "mindmaps/bat",
+        "quiz": {
+          "answer": "bat",
+          "others": [
+            "pear",
+            "lake"
+          ]
+        },
+        "partner": {
+          "id": "hat",
+          "prompt": "蝙蝠的英文换个开头，就成了哪件有帽檐、能戴在头上的东西？"
+        }
+      },
+      {
+        "id": "rock",
+        "en": "rock",
+        "zh": "岩石",
+        "ipa": "rɑːk",
+        "group": "摸石头",
+        "hint": "绿植中间有一大块硬邦邦的石头，表面长着苔藓。",
+        "note": "rock 换掉开头的 r 就能变成 sock。别把结尾的 ck 拆成两个音，一起读 /k/。",
+        "sentence": "A sock rests on a rock.",
+        "translation": "一只袜子放在一块岩石上。",
+        "photo": "mindmaps/rock",
+        "quiz": {
+          "answer": "rock",
+          "others": [
+            "lake",
+            "bat"
+          ]
+        },
+        "partner": {
+          "id": "sock",
+          "prompt": "把岩石的英文换个开头，哪件柔软的东西能穿在一只脚上？"
+        }
+      },
+      {
+        "id": "bear",
+        "en": "bear",
+        "zh": "熊",
+        "ipa": "ber",
+        "group": "看熊掌",
+        "hint": "一头棕色的大动物在水边走，圆耳朵，四肢粗壮。",
+        "note": "先读 bear，再把 b 换成 p 读 pear。把手掌放在嘴前，感觉一下哪个开头送出的气更明显。",
+        "sentence": "The bear sniffs a pear.",
+        "translation": "这头熊闻了闻一个梨。",
+        "photo": "mindmaps/bear",
+        "quiz": {
+          "answer": "bear",
+          "others": [
+            "sock",
+            "rock"
+          ]
+        },
+        "partner": {
+          "id": "pear",
+          "prompt": "熊的英文换掉首字母，变成了哪种上细下圆的水果？"
+        }
+      },
+      {
+        "id": "lake",
+        "en": "lake",
+        "zh": "湖",
+        "ipa": "leɪk",
+        "group": "看倒影",
+        "hint": "岸上有树林，蓝色的水面上能看见远处雪山的倒影。",
+        "note": "lake 和 cake 只差开头。试着想象在湖边吃蛋糕，边指边说 cake by the lake。",
+        "sentence": "The lake reflects the mountains.",
+        "translation": "湖面映出了群山。",
+        "photo": "mindmaps/lake",
+        "quiz": {
+          "answer": "lake",
+          "others": [
+            "sock",
+            "bat"
+          ]
+        },
+        "partner": {
+          "id": "cake",
+          "prompt": "湖的英文换个开头，会变成哪种可以插上生日蜡烛的甜点？"
+        }
+      },
+      {
+        "id": "hat",
+        "en": "hat",
+        "zh": "帽子",
+        "ipa": "hæt",
+        "group": "找帽檐",
+        "hint": "灰色帽冠围着深色缎带，下面伸出一圈帽檐。",
+        "note": "轻轻送气读出 hat 开头的 /h/。再读 a bat in a hat，想象一只藏在帽子里的蝙蝠。",
+        "sentence": "The hat has a dark band.",
+        "translation": "帽子上有一圈深色的带子。",
+        "photo": "mindmaps/hat",
+        "quiz": {
+          "answer": "hat",
+          "others": [
+            "lake",
+            "rock"
+          ]
+        },
+        "partner": {
+          "id": "bat",
+          "prompt": "帽子的英文只换首字母，会变成哪种能张开翅膀飞的动物？"
+        }
+      },
+      {
+        "id": "sock",
+        "en": "sock",
+        "zh": "短袜",
+        "ipa": "sɑːk",
+        "group": "穿脚上",
+        "hint": "深蓝色的织物有脚跟和袜尖，图里只有一只。",
+        "note": "一只是 one sock，两只配成一双是 a pair of socks。把一只袜子放到石头上，试着说 a sock on a rock。",
+        "sentence": "I can only find one sock.",
+        "translation": "我只能找到一只袜子。",
+        "photo": "mindmaps/sock",
+        "quiz": {
+          "answer": "sock",
+          "others": [
+            "bear",
+            "lake"
+          ]
+        },
+        "partner": {
+          "id": "rock",
+          "prompt": "袜子的英文换一个开头，就成了哪种坚硬、表面还长着苔藓的东西？"
+        }
+      },
+      {
+        "id": "pear",
+        "en": "pear",
+        "zh": "梨",
+        "ipa": "per",
+        "group": "看果柄",
+        "hint": "黄色的水果下边圆鼓鼓的，往上变细，顶端有一截棕色果柄。",
+        "note": "想象熊抱着梨，读 a bear with a pear。两个词都以 ear 结尾，在这里读 /er/。",
+        "sentence": "The pear has a short brown stem.",
+        "translation": "这个梨有一截短短的棕色果柄。",
+        "photo": "mindmaps/pear",
+        "quiz": {
+          "answer": "pear",
+          "others": [
+            "bat",
+            "sock"
+          ]
+        },
+        "partner": {
+          "id": "bear",
+          "prompt": "梨的英文换掉首字母，哪种长着圆耳朵、身体壮实的动物就出现了？"
+        }
+      }
+    ],
+    "audio_partner_prompt": "听一个词，选出只换了首字母的搭档照片。"
+  },
+  {
+    "id": "menu",
+    "en": "menu",
+    "zh": "菜单",
+    "ipa": "ˈmenjuː",
+    "question": "动物餐厅开张了，谁点了长着小帽子的果实？",
+    "label": "动物的菜单",
+    "guide": "先看左边的四位客人，再替它们找一种常吃的食物。考拉吃的是树上的哪一部分？想想每位客人还可能吃什么。",
+    "photo_prompt": "看动物，想一种它常吃的食物。再看右边的照片，说出对应的动物。",
+    "nodes": [
+      {
+        "id": "panda",
+        "en": "panda",
+        "zh": "大熊猫",
+        "ipa": "ˈpændə",
+        "group": "看黑眼圈",
+        "hint": "圆圆的黑耳朵、白脸和黑眼圈，前爪正握着细竹子。",
+        "note": "大熊猫可以说 giant panda。先读 panda，再读 bamboo，想象它用爪子把竹子送到嘴边。",
+        "sentence": "The panda is eating bamboo.",
+        "translation": "这只大熊猫正在吃竹子。",
+        "photo": "mindmaps/panda",
+        "quiz": {
+          "answer": "panda",
+          "others": [
+            "penguin",
+            "squirrel"
+          ]
+        },
+        "partner": {
+          "id": "bamboo",
+          "prompt": "大熊猫抱着哪种一节一节的植物大口吃？"
+        }
+      },
+      {
+        "id": "squirrel",
+        "en": "squirrel",
+        "zh": "松鼠",
+        "ipa": "ˈskwɝːəl",
+        "group": "找大尾巴",
+        "hint": "灰褐色的小动物把大尾巴翘起来，前爪捧着一颗坚果。",
+        "note": "读 squirrel 时，开头的 s、q、u 连起来发 /skw/。想象松鼠抱着橡子，试着说 a squirrel with an acorn。",
+        "sentence": "A squirrel hides an acorn.",
+        "translation": "一只松鼠把一颗橡子藏了起来。",
+        "photo": "mindmaps/squirrel",
+        "quiz": {
+          "answer": "squirrel",
+          "others": [
+            "penguin",
+            "koala"
+          ]
+        },
+        "partner": {
+          "id": "acorn",
+          "prompt": "有些松鼠会把什么果实藏起来？它长在橡树上，顶端像戴了小帽子。"
+        }
+      },
+      {
+        "id": "penguin",
+        "en": "penguin",
+        "zh": "企鹅",
+        "ipa": "ˈpeŋɡwɪn",
+        "group": "认小翅膀",
+        "hint": "一只黑背白肚皮的鸟站在岩石上，翅膀像两片小桨。",
+        "note": "听一听 penguin 中间的 /ŋɡ/。想象这只鸟潜进水里追鱼，连起来说 a penguin and a fish。",
+        "sentence": "A penguin dives for fish.",
+        "translation": "一只企鹅潜入水中捕鱼。",
+        "photo": "mindmaps/penguin",
+        "quiz": {
+          "answer": "penguin",
+          "others": [
+            "squirrel",
+            "panda"
+          ]
+        },
+        "partner": {
+          "id": "fish",
+          "prompt": "有些企鹅能潜到海里，追着哪种有鳍、会摆尾巴的动物游？"
+        }
+      },
+      {
+        "id": "koala",
+        "en": "koala",
+        "zh": "考拉",
+        "ipa": "koʊˈɑːlə",
+        "group": "看毛耳朵",
+        "hint": "灰色毛茸茸的动物待在树杈间，耳朵像两个毛球。",
+        "note": "读 koala，重音放在中间。说一只考拉用 a koala，看到它就想起它爱吃的桉树叶。",
+        "sentence": "A koala eats eucalyptus leaves.",
+        "translation": "一只考拉在吃桉树叶。",
+        "photo": "mindmaps/koala",
+        "quiz": {
+          "answer": "koala",
+          "others": [
+            "penguin",
+            "fish"
+          ]
+        },
+        "partner": {
+          "id": "eucalyptus",
+          "prompt": "考拉喜欢吃哪种树的叶子？图里能看到细长、弯弯的绿叶。"
+        }
+      },
+      {
+        "id": "bamboo",
+        "en": "bamboo",
+        "zh": "竹子",
+        "ipa": "bæmˈbuː",
+        "group": "数竹节",
+        "hint": "一丛竹竿挨在一起，每隔一段就有一道横着的竹节。",
+        "note": "bamboo 的重音在后面，末尾的 oo 读长音 /uː/。跟着竹节从下往上，读一遍 bamboo。",
+        "sentence": "Giant pandas eat bamboo.",
+        "translation": "大熊猫吃竹子。",
+        "photo": "mindmaps/bamboo",
+        "quiz": {
+          "answer": "bamboo",
+          "others": [
+            "fish",
+            "eucalyptus"
+          ]
+        },
+        "partner": {
+          "id": "panda",
+          "prompt": "哪位黑耳朵、黑眼圈的客人，平时主要吃这种植物？"
+        }
+      },
+      {
+        "id": "acorn",
+        "en": "acorn",
+        "zh": "橡子",
+        "ipa": "ˈeɪkɔːrn",
+        "group": "找小帽子",
+        "hint": "棕色的小果实一头戴着粗糙的浅色小帽子，下面光滑发亮。",
+        "note": "橡树是 oak tree，它的果实是 acorn。第一个音是 /eɪ/，说一颗橡子时用 an acorn。",
+        "sentence": "An acorn grows on an oak tree.",
+        "translation": "橡子长在橡树上。",
+        "photo": "mindmaps/acorn",
+        "quiz": {
+          "answer": "acorn",
+          "others": [
+            "koala",
+            "fish"
+          ]
+        },
+        "partner": {
+          "id": "squirrel",
+          "prompt": "哪位有蓬松大尾巴的客人，会用两只前爪捧着这样的坚果？"
+        }
+      },
+      {
+        "id": "fish",
+        "en": "fish",
+        "zh": "鱼",
+        "ipa": "fɪʃ",
+        "group": "看鱼鳍",
+        "hint": "水里游着一位有鳍的朋友，身上有橙黄色条纹，尾巴附近还有一个黑圆斑。",
+        "note": "一条鱼是 a fish，好几条鱼也常用 fish。照片用来认鱼。不同种类的企鹅，捕食的鱼也会不同。",
+        "sentence": "Some penguins eat fish.",
+        "translation": "有些企鹅吃鱼。",
+        "photo": "mindmaps/fish",
+        "quiz": {
+          "answer": "fish",
+          "others": [
+            "bamboo",
+            "eucalyptus"
+          ]
+        },
+        "partner": {
+          "id": "penguin",
+          "prompt": "哪位客人是鸟，能用像小桨一样的翅膀在水下追鱼？"
+        }
+      },
+      {
+        "id": "eucalyptus",
+        "en": "eucalyptus",
+        "zh": "桉树",
+        "ipa": "ˌjuːkəˈlɪptəs",
+        "group": "看长叶子",
+        "hint": "枝条上的绿叶又细又长，叶尖弯弯的，中间有一条浅色叶脉。",
+        "note": "eucalyptus 是桉树。加上 leaves 就成了 eucalyptus leaves，桉树叶。注意开头听起来像 you。",
+        "sentence": "These eucalyptus leaves are long and thin.",
+        "translation": "这些桉树叶又细又长。",
+        "photo": "mindmaps/eucalyptus",
+        "quiz": {
+          "answer": "eucalyptus",
+          "others": [
+            "acorn",
+            "fish"
+          ]
+        },
+        "partner": {
+          "id": "koala",
+          "prompt": "哪位长着两只毛茸茸大耳朵的客人，常在树杈间嚼这种叶子？"
+        }
+      }
+    ],
+    "audio_partner_prompt": "听到动物，找它的食物。听到食物，找对应的动物。"
+  },
+  {
+    "id": "music",
+    "en": "music",
+    "zh": "音乐",
+    "ipa": "ˈmjuːzɪk",
+    "question": "只看四根绷紧的弦，能猜出是哪件乐器吗？",
+    "label": "乐器找搭档",
+    "guide": "先找露在外面的四根弦、两根鼓棒、黑白琴键和三个圆按键。再用手比一比，演奏时是拉弦、敲打、按琴键，还是边吹边按？",
+    "photo_prompt": "指出整件乐器，找出照片里能看见的部件或演奏时用的东西。数一数，搭档的英文为什么都用复数？",
+    "nodes": [
+      {
+        "id": "violin",
+        "en": "violin",
+        "zh": "小提琴",
+        "ipa": "ˌvaɪəˈlɪn",
+        "group": "看琴身",
+        "hint": "木头琴身两侧向里凹，面板上有两个弯弯的音孔。",
+        "note": "听 violin，最后一节读得重。说拉小提琴可以用 play the violin。试着在图中找出四根琴弦。",
+        "sentence": "The violin has four strings.",
+        "translation": "这把小提琴有四根弦。",
+        "photo": "mindmaps/violin",
+        "quiz": {
+          "answer": "violin",
+          "others": [
+            "trumpet",
+            "drum"
+          ]
+        },
+        "partner": {
+          "id": "strings",
+          "prompt": "小提琴上有四根什么？它们绷得直直的，架在浅色的木头琴马上。"
+        }
+      },
+      {
+        "id": "drum",
+        "en": "drum",
+        "zh": "鼓",
+        "ipa": "drʌm",
+        "group": "看鼓面",
+        "hint": "银色的圆筒上绷着一张浅色的鼓面。",
+        "note": "一面鼓是 a drum。把手掌想成鼓面，用手指轻点两下，边点边说 drum。",
+        "sentence": "Two drumsticks lie on the drum.",
+        "translation": "两根鼓棒放在鼓上。",
+        "photo": "mindmaps/drum",
+        "quiz": {
+          "answer": "drum",
+          "others": [
+            "trumpet",
+            "violin"
+          ]
+        },
+        "partner": {
+          "id": "drumsticks",
+          "prompt": "敲这面鼓用哪一对细长的木棒？它们顶端有小圆头。"
+        }
+      },
+      {
+        "id": "piano",
+        "en": "piano",
+        "zh": "钢琴",
+        "ipa": "piˈænoʊ",
+        "group": "找琴凳",
+        "hint": "黑色的大乐器前有一张凳子，坐下就能看见一排黑白琴键。",
+        "note": "说弹钢琴也用 play，试着把 play the violin 换成 play the piano。两种乐器的演奏动作一样吗？",
+        "sentence": "The piano has black and white keys.",
+        "translation": "这架钢琴有黑键和白键。",
+        "photo": "mindmaps/piano",
+        "quiz": {
+          "answer": "piano",
+          "others": [
+            "trumpet",
+            "drum"
+          ]
+        },
+        "partner": {
+          "id": "keys",
+          "prompt": "坐在钢琴前，手指落在哪一排有黑有白的部件上？"
+        }
+      },
+      {
+        "id": "trumpet",
+        "en": "trumpet",
+        "zh": "小号",
+        "ipa": "ˈtrʌmpɪt",
+        "group": "看喇叭口",
+        "hint": "弯曲的金色管子一端细，另一端像花一样向外张开。",
+        "note": "小号是 a trumpet。说吹小号也能用 play，试着说 play the trumpet。",
+        "sentence": "This trumpet has three valves.",
+        "translation": "这把小号有三个活塞阀。",
+        "photo": "mindmaps/trumpet",
+        "quiz": {
+          "answer": "trumpet",
+          "others": [
+            "drum",
+            "piano"
+          ]
+        },
+        "partner": {
+          "id": "valves",
+          "prompt": "吹图中这把小号时，三个圆按键下面哪些部件会随手指上下移动？"
+        }
+      },
+      {
+        "id": "strings",
+        "en": "strings",
+        "zh": "琴弦",
+        "ipa": "strɪŋz",
+        "group": "数四根",
+        "hint": "浅色的木头小桥托起四根拉紧的细弦。",
+        "note": "一根是 a string，四根是 four strings。钢琴里面也有弦，这里找的是露在琴身外、横跨琴马的四根。",
+        "sentence": "Four strings stretch across the bridge.",
+        "translation": "四根琴弦绷在琴马上。",
+        "photo": "mindmaps/strings",
+        "quiz": {
+          "answer": "strings",
+          "others": [
+            "keys",
+            "valves"
+          ]
+        },
+        "partner": {
+          "id": "violin",
+          "prompt": "哪件乐器把这四根弦架在外面，演奏时可以把琴身夹在肩膀和下巴之间？"
+        }
+      },
+      {
+        "id": "drumsticks",
+        "en": "drumsticks",
+        "zh": "鼓棒",
+        "ipa": "ˈdrʌmstɪks",
+        "group": "找两根",
+        "hint": "两根浅色木棒并排放着，细细的一端各有一个小圆头。",
+        "note": "先找 drum，再找 sticks。把两个部分连起来就是 drumsticks。说一副鼓棒用 a pair of drumsticks。",
+        "sentence": "I hold two drumsticks.",
+        "translation": "我拿着两根鼓棒。",
+        "photo": "mindmaps/drumsticks",
+        "quiz": {
+          "answer": "drumsticks",
+          "others": [
+            "keys",
+            "valves"
+          ]
+        },
+        "partner": {
+          "id": "drum",
+          "prompt": "这对木棒用来敲哪件乐器？它有一张绷紧的圆形鼓面。"
+        }
+      },
+      {
+        "id": "keys",
+        "en": "keys",
+        "zh": "琴键",
+        "ipa": "kiːz",
+        "group": "辨黑白",
+        "hint": "长长的白键排在一起，短一些的黑键向上凸起。",
+        "note": "key 既能说钥匙，也能说琴键。沿着照片点三下，数一数 one key, two keys, three keys。",
+        "sentence": "The black keys are shorter than the white ones.",
+        "translation": "黑键比白键短。",
+        "photo": "mindmaps/keys",
+        "quiz": {
+          "answer": "keys",
+          "others": [
+            "strings",
+            "drumsticks"
+          ]
+        },
+        "partner": {
+          "id": "piano",
+          "prompt": "哪件乐器前面通常放着琴凳，坐下就能用双手弹这一排黑白键？"
+        }
+      },
+      {
+        "id": "valves",
+        "en": "valves",
+        "zh": "活塞阀",
+        "ipa": "vælvz",
+        "group": "找三个",
+        "hint": "金色的管子上方，三个圆按键并排站在一起。",
+        "note": "一个阀是 a valve，几个是 valves。对照两张图找找圆按键。按下小号的圆键会带动里面的活塞，改变空气经过的路线。",
+        "sentence": "I press the valves on my trumpet.",
+        "translation": "我按下小号上的活塞阀。",
+        "photo": "mindmaps/valves",
+        "quiz": {
+          "answer": "valves",
+          "others": [
+            "strings",
+            "drumsticks"
+          ]
+        },
+        "partner": {
+          "id": "trumpet",
+          "prompt": "哪件吹奏乐器有向外张开的喇叭口，演奏时可以用手指按动这三个阀？"
+        }
+      }
+    ],
+    "audio_partner_prompt": "听乐器找搭档，听搭档找乐器。留意琴身外绷着的四根弦。",
+    "listen_prompt": "听到乐器选全图，听到部件或用品选特写。"
   }
 ]
