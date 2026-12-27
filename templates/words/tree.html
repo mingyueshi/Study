@@ -1,24 +1,24 @@
 {% extends 'base.html' %}{% load static %}{% block title %}词以类聚 · 乐学堂{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'study_topics/reading.css' %}?v=37b1aaceb767">
-<link rel="stylesheet" href="{% static 'words/tree.css' %}?v=7e3cd3e6e470">
+<link rel="stylesheet" href="{% static 'words/tree.css' %}?v=de0e37add601">
 <script src="{% static 'speech.js' %}" defer></script><script src="{% static 'tts.js' %}" defer></script>
 {% if is_compound %}
-<link rel="stylesheet" href="{% static 'words/tree_compound.css' %}?v=f79508834a4c">
-<script src="{% static 'words/tree_compound.js' %}?v=54f244f6e3e3" defer></script>
+<link rel="stylesheet" href="{% static 'words/tree_compound.css' %}?v=5e087d9094e0">
+<script src="{% static 'words/tree_compound.js' %}?v=6e0c0f64cd77" defer></script>
 {% elif is_lab %}
-<link rel="stylesheet" href="{% static 'words/tree_lab.css' %}?v=411357e5ef0f">
+<link rel="stylesheet" href="{% static 'words/tree_lab.css' %}?v=7e21464bbe8f">
 <script src="{% static 'words/tree_lab.js' %}?v=bb57122a2658" defer></script>
 {% elif is_practice %}
-<link rel="stylesheet" href="{% static 'words/tree_practice.css' %}?v=da1679595946">
-<script src="{% static 'words/tree_review_plan.js' %}?v=05f41175cf5a" defer></script>
+<link rel="stylesheet" href="{% static 'words/tree_practice.css' %}?v=d33e763d4d61">
+<script src="{% static 'words/tree_review_plan.js' %}?v=518150ccbdd3" defer></script>
 <script src="{% static 'words/tree_review.js' %}?v=9d13566a4765" defer></script>
-<script src="{% static 'words/tree_writing.js' %}?v=b05918803ff8" defer></script>
-<script src="{% static 'words/tree_practice.js' %}?v=d95e257b439a" defer></script>
+<script src="{% static 'words/tree_writing.js' %}?v=4c84e59b6854" defer></script>
+<script src="{% static 'words/tree_practice.js' %}?v=f61b87eec5e5" defer></script>
 {% elif lesson %}
-<link rel="stylesheet" href="{% static 'words/tree_lessons.css' %}?v=3a83148d4e2d">
+<link rel="stylesheet" href="{% static 'words/tree_lessons.css' %}?v=ac99f4db2951">
 <script src="{% static 'words/tree_lessons.js' %}?v=443f05a3bf79" defer></script>
-{% elif not is_explore %}<script src="{% static 'words/tree.js' %}?v=531148a0017c" defer></script>{% endif %}
+{% elif not is_explore %}<script src="{% static 'words/tree.js' %}?v=fa7f96b7c16e" defer></script>{% endif %}
 <div class="tree-page">
   <header class="study-reading-hero">
     <h1>词以类聚</h1>
@@ -108,7 +108,7 @@
           <article class="tree-word-card" id="tree-word-card">
             <p class="tree-word-emoji">{{ selected_word.emoji|default:"🔤" }}</p>
             <p class="tree-word-headline"><b lang="en">{% include 'words/tree_spelling.html' with word=selected_word %}</b> <button class="say-chip" type="button" data-say="{{ selected_word.en }}" aria-label="朗读 {{ selected_word.en }}">🔊</button></p>
-            {% if selected_word.ipa %}<p class="tree-word-ipa">{{ selected_word.ipa }}</p>{% endif %}
+            {% if selected_word.ipa %}<p lang="en-GB" class="tree-word-ipa">{{ selected_word.ipa }}</p>{% endif %}
             {% if selected_word.zh %}<p class="tree-word-zh">{{ selected_word.zh }}</p>{% endif %}
             {% if is_morphology %}{% include 'words/morphology_detail.html' with word=selected_word %}{% endif %}
             <div class="tree-word-actions">

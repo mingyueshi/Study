@@ -31,6 +31,12 @@
     return node;
   };
 
+  const ipaText = (tag, className, ipa) => {
+    const node = el(tag, className, ipa);
+    node.lang = 'en-GB';
+    return node;
+  };
+
   /* —— 展开状态记忆：按枝干 id 存（key v2，与旧版文本键不兼容）—— */
   const STORE_KEY = 'words_tree_expand_v2';
   let saved = {};
@@ -193,7 +199,7 @@
     const word = el('b');
     addSpelling(word, data);
     chip.append(word);
-    if (data.ending) chip.append(el('span', 'tree-wall-ipa', data.ipa));
+    if (data.ipa) chip.append(ipaText('span', 'tree-wall-ipa', data.ipa));
     if (data.zh) chip.append(el('i', '', data.zh));
     if (!data.ending) return chip;
 
@@ -307,7 +313,7 @@
     addSpelling(word, data);
     headline.append(word, sayButton(data.en));
     card.append(headline);
-    if (data.ipa) card.append(el('p', 'tree-word-ipa', data.ipa));
+    if (data.ipa) card.append(ipaText('p', 'tree-word-ipa', data.ipa));
     if (data.zh) card.append(el('p', 'tree-word-zh', data.zh));
     const morphWord = morphEntries.get(data.morphId);
     if (morphWord) card.append(renderMorphology(morphWord));

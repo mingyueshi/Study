@@ -1,13 +1,10 @@
-{{ question_data }}
-{{ usage_clues|json_script:"tree-usage-clues" }}
-{{ usage_pairs|json_script:"tree-usage-pairs" }}
-{{ passages|json_script:"tree-passage-data" }}
 {{ review_skills|json_script:"tree-skill-data" }}
 {{ review_intervals|json_script:"tree-review-intervals" }}
 {{ review_history|json_script:"tree-history-data" }}
 {% if personal %}{{ personal|json_script:"tree-personal" }}{% endif %}
 <section id="tree-workspace" class="tree-practice" aria-label="专项练习"
          {% if personal %}data-plan-title="{{ plan_title }}"{% endif %}
+         data-bank-url="{{ practice_bank_url }}" data-bank-count="{{ questions|length }}"
          data-owner="{% if user.is_authenticated %}user-{{ user.pk }}{% else %}guest{% endif %}"
          data-save-url="{% url 'words-tree-attempt' %}"
          data-kind="{{ practice_kind }}" data-size="{{ practice_size }}">
@@ -19,6 +16,11 @@
     {% endfor %}
   </nav>
   {% endfor %}
+  <p data-bank-loading role="status" hidden>正在加载互动练习…</p>
+  <div data-bank-error role="status" hidden>
+    互动练习暂时无法加载。你仍可以逐题阅读、核对解析。
+    <button type="button" class="tree-tool" data-bank-retry>重新加载</button>
+  </div>
   <div data-practice-static>
     <h2>{% if personal %}{{ plan_title }}{% else %}专项练习{% endif %} · {{ sample_kind }}</h2>
     {% if sample_mode %}<p>{{ sample_mode }} · {% if sample_question.cue %}读句子，补上一个词。{% else %}根据图文写出完整单词。{% endif %}</p>{% endif %}
@@ -52,18 +54,25 @@
     {% if sample_choices %}<p>{% for choice in sample_choices %}{{ choice }}{% if not forloop.last %} · {% endif %}{% endfor %}</p>{% endif %}
     <details><summary>看答案和解析</summary>
       <p><b>{{ sample_question.answer }}</b> · {{ sample_question.explanation }}</p>
+      {% if sample_question.ipa and sample_question.ipa not in sample_question.explanation and not sample_question.sound_pair %}
+      <p class="practice-answer-ipa" lang="en-GB">{{ sample_question.word }} {{ sample_question.ipa }}</p>
+      {% endif %}
       {% if sample_question.formation %}<p lang="en">{{ sample_question.formation }}</p>{% endif %}
       {% if sample_question.typo %}<p>{{ sample_question.reasons.0 }}</p><a href="{{ sample_question.lab_url }}">构词实验室</a>{% endif %}
       {% if sample_question.cue %}<p lang="en">{{ cue_before }}<mark>{{ sample_question.cue }}</mark>{{ cue_after }}</p>
       {% elif sample_passage or sample_mode and sample_question.target %}<p lang="en">{{ sample_question.speech }}</p>{% endif %}
       {% if sample_question.image and sample_question.kind != 'picture' and not sample_mode %}<img class="practice-image" loading="lazy" src="{{ sample_question.image }}" alt="{{ sample_question.alt }}">{% endif %}
       {% if sample_question.contrast %}<p>{{ sample_question.contrast }}</p>{% endif %}
+      {% for card in sample_question.sound_pair %}
+      <p><b lang="en">{{ card.en }} {{ card.ipa }}</b> · {{ card.zh }}<br>
+        <span lang="en">{{ card.example.en }}</span> {{ card.example.zh }}</p>
+      {% endfor %}
       <a href="{{ sample_question.url }}">回看原课</a>
       {% for link in sample_question.more_lessons %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
       <a href="?root=explore&amp;q={{ sample_question.word|urlencode }}#tree-results">一词多学</a>
     </details>
     <a class="tree-tool" href="?root=practice&amp;{% if personal %}plan={{ personal_plan }}&amp;step={{ next_step }}{% else %}kind={{ practice_kind }}{% if practice_kind in practice_pickers %}&amp;mode={{ practice_mode }}{% endif %}&amp;question={{ next_question.id }}{% endif %}#tree-workspace">下一题 →</a>
-    <p>开启 JavaScript 后可以听音、拖动、检查答案和重练错题。</p>
+    <noscript><p>开启 JavaScript 后可以听音、拖动、检查答案和重练错题。</p></noscript>
   </div>
   <div data-practice-live hidden>
     {% if user.is_authenticated %}{% csrf_token %}{% endif %}
@@ -125,6 +134,7 @@
         <img class="practice-image" data-result-image hidden alt="">
         <div role="status">
           <h3 data-verdict></h3>
+          <p class="practice-answer-ipa" lang="en-GB" data-answer-ipa hidden></p>
           <p data-writing-feedback hidden></p>
           <div data-comparison hidden></div>
           <p data-explanation></p>
@@ -132,6 +142,7 @@
           <p data-review-tip></p>
           <p data-transfer-status hidden></p>
         </div>
+        <div data-sound-pair hidden role="group" aria-label="听读音，比用法"></div>
         <div class="practice-tools">
           <button type="button" class="button" data-next>下一题 →</button>
           <button type="button" class="tree-tool" data-follow hidden></button>

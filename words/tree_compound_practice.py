@@ -30,11 +30,11 @@ def compound_question(kind, row, word, course):
                    f" → {en}（{word['zh']}）。{word['note']}")
     if kind == "picture":
         return question(kind, en, "看图，把两个词按顺序拼成一个单词。", [left, right],
-                        row.get("hint"), explanation, url)
+                        row.get("hint"), explanation, url, ipa=word["ipa"])
     if kind == "split":
         choices = split_choices(row, word)
         return question(kind, en, f"表示「{word['zh']}」的这个词，应该从哪里拆开？", choices,
-                        row.get("hint"), explanation, url, target=en, answer=choices[0])
+                        row.get("hint"), explanation, url, ipa=word["ipa"], target=en, answer=choices[0])
 
     distractors = options(row, "distractors", 2)
     others = [lookup(course, other, "复合词干扰项") for other in distractors]
@@ -42,7 +42,7 @@ def compound_question(kind, row, word, course):
     require(chinese(reason), f"缺少复合词选用理由：{en}")
     comparisons = "、".join(f"{w['en']}（{w['zh']}）" for w in others)
     explanation = f"{reason}{left} + {right} → {en}（{word['zh']}）。再比较一下 {comparisons}。"
-    return sentence_question(kind, row, [en, *distractors], explanation, url)
+    return sentence_question(kind, row, [en, *distractors], explanation, url, ipa=word["ipa"])
 
 
 def build_compound_questions(data):

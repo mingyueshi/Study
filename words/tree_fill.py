@@ -48,7 +48,7 @@ def build_family_fills(data, kind):
         node = nodes[word]
         explanation = f"{word}（{node['pos']}，{node['zh']}）。" + "".join(nodes[w]["note"] for w in path[1:])
         q = question(kind, word, prompt, [], row["hint"], explanation,
-                     lesson("family", branch="family-" + base, word=word),
+                     lesson("family", branch="family-" + base, word=word), ipa=node["ipa"],
                      target=re.sub(rf"\b{word}\b", "___", sentence), speech=sentence)
         q.update(base=base, relatives=list(nodes), hint2=row["hint2"], formation=" → ".join(path), skill=row["skill"])
         questions.append(q)

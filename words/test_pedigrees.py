@@ -18,6 +18,8 @@ class PedigreeDataTests(SimpleTestCase):
         self.assertEqual(len(words), 614)
         self.assertEqual(len({n["example"]["en"] for n in words.values()}), len(words))
         self.assertEqual(words["read"]["speech"], "reed")
+        for word, ipa in {"read": "/riːd/", "use": "/juːz/", "lead": "/liːd/", "led": "/led/"}.items():
+            self.assertEqual(words[word]["ipa"], ipa)
         for tree in trees:
             with self.subTest(root=tree["id"]):
                 self.assertTrue(any(n["parent"] not in ("", tree["id"]) for n in tree["nodes"]))
@@ -32,6 +34,19 @@ class PedigreeDataTests(SimpleTestCase):
         self.assertEqual(links["act"]["activity"], "active")
         self.assertEqual(links["happy"]["unhappiness"], "unhappy")
         self.assertEqual(links["use"]["reusable"], "reuse")
+
+    def test_requires_a_full_pronunciation_on_roots_and_derivatives(self):
+        for index in (0, 1):
+            for invalid in (None, "", "//", "/ˈ/", "keə", "/ k e ə /", "/qaq/", "/关心/"):
+                with self.subTest(index=index, ipa=invalid):
+                    data = deepcopy(load_data())
+                    node = data["trees"][0]["nodes"][index]
+                    if invalid is None:
+                        del node["ipa"]
+                    else:
+                        node["ipa"] = invalid
+                    with self.assertRaisesMessage(ImproperlyConfigured, node["en"] + " 的英式音标"):
+                        validate(data)
 
     def test_rejects_bad_links_and_overdeep_paths(self):
         for index, parent in ((0, "care"), (1, "carefully"), (1, "careful"), (2, "help"),

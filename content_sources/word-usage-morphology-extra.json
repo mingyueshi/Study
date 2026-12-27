@@ -1,0 +1,914 @@
+{
+  "schema_version": 1,
+  "questions": [
+    {
+      "word": "altimeter",
+      "ref": "root-meter-altimeter",
+      "sentence": "At the top of the trail, my altimeter read two thousand metres.",
+      "prompt": "走到山径顶端，我的高度计显示海拔两千米。用 a 开头的名词填写仪器名。",
+      "cue": "two thousand metres",
+      "hint": "看表上的单位。我们想知道自己比海平面高多少，词尾表示测量仪器。",
+      "reason": "two thousand metres 是以米计的高度。这里 read 表示仪表显示某个读数。"
+    },
+    {
+      "word": "anniversary",
+      "ref": "root-ann-anniversary",
+      "sentence": "We baked a cake for our grandparents' fiftieth wedding anniversary.",
+      "prompt": "爷爷奶奶结婚整整五十年了。写出 a 开头、表示周年纪念日的名词。",
+      "cue": "fiftieth wedding",
+      "hint": "从结婚那天起，每过一年就会迎来一次这个日子。词尾是 -ary。",
+      "reason": "fiftieth 表示第五十个。wedding anniversary 指结婚纪念日，蛋糕是为了庆祝金婚。"
+    },
+    {
+      "word": "anticlockwise",
+      "ref": "prefix-anti-anticlockwise",
+      "sentence": "On the dial, the needle moved anticlockwise from twelve to eleven in one short step.",
+      "prompt": "指针从十二点沿短弧移到十一点。用 a 开头的英式副词表示转动方向。",
+      "cue": "from twelve to eleven",
+      "hint": "钟表指针通常从十二点转向一点。这里朝相反方向转。",
+      "reason": "从十二点直接退到十一点，方向和时针平常转动的方向相反。副词说明指针怎样移动。"
+    },
+    {
+      "word": "astronaut",
+      "ref": "root-astro-astronaut",
+      "sentence": "An astronaut sent us a video from the space station.",
+      "prompt": "一名航天员从空间站给我们发来视频。填写 a 开头的职业名词。",
+      "cue": "from the space station",
+      "hint": "这位发信人已经飞到了太空。词尾有表示航行者的词根。",
+      "reason": "from the space station 点明人在空间站里。An 后面需要表示一名航天员的单数名词。"
+    },
+    {
+      "word": "attraction",
+      "ref": "root-tract-attraction",
+      "sentence": "The biggest attraction at the fair was a maze made of mirrors.",
+      "prompt": "集市上最吸引人的项目是镜子迷宫。用 a 开头的名词写出这个亮点。",
+      "cue": "a maze made of mirrors",
+      "hint": "空里说的是能把游客吸引过来的东西。把表示吸引的动词变成名词。",
+      "reason": "镜子迷宫是一个具体的游玩项目。这里的 attraction 指吸引人的事物，可以数。"
+    },
+    {
+      "word": "autofocus",
+      "ref": "prefix-auto-autofocus",
+      "sentence": "I switched off the autofocus to adjust the lens by hand.",
+      "prompt": "我关掉相机的自动对焦，准备手动调清画面。填 a 开头的功能名称，合写为一个词。",
+      "cue": "by hand",
+      "hint": "手动和自动相对。想想相机自己把模糊的轮廓调清楚靠什么功能。",
+      "reason": "by hand 表示手动调节。要自己决定镜头对准哪里，就关掉自动对焦。"
+    },
+    {
+      "word": "barometer",
+      "ref": "root-meter-barometer",
+      "sentence": "We made a barometer to track changes in air pressure.",
+      "prompt": "我们自制了一只仪表来记录大气压的变化。填 b 开头的仪器名。",
+      "cue": "air pressure",
+      "hint": "这种仪表测的量是气压，后半部分和许多测量仪器的词尾相同。",
+      "reason": "air pressure 指气压。to track 说明制作这只气压计是为了跟踪气压的变化。"
+    },
+    {
+      "word": "bilingual",
+      "ref": "prefix-bi-bilingual",
+      "sentence": "Our bilingual guide told each story in both French and English.",
+      "prompt": "导游用法语和英语各讲一遍故事。用 b 开头的形容词说明他会说两种语言。",
+      "cue": "both French and English",
+      "hint": "数一数有几种语言，再找一个表示“两”的前缀。",
+      "reason": "both 把法语和英语两种语言连在一起。空格修饰导游，说明他能用两种语言讲解。"
+    },
+    {
+      "word": "biography",
+      "ref": "root-graph-biography",
+      "sentence": "A reporter wrote a biography of the dancer using letters from her family.",
+      "prompt": "记者根据家书为这位舞者写了一部传记。填 b 开头的单数名词。",
+      "cue": "of the dancer",
+      "hint": "写作者和书中讲述的人是两个人。这个词由生命和书写两个意思组合而来。",
+      "reason": "of the dancer 指明传主是舞者，作者是记者。a biography of 后接书里讲述的人。"
+    },
+    {
+      "word": "biologist",
+      "ref": "root-bio-biologist",
+      "sentence": "A biologist studies how octopuses change colour.",
+      "prompt": "一名生物学家研究章鱼如何变色。用 b 开头的单数名词写出研究者的职业。",
+      "cue": "studies how octopuses change colour",
+      "hint": "这门学科研究生命现象。把学科名的结尾换成表示研究者的词尾。",
+      "reason": "研究章鱼如何变色，就是在研究生物。studies 说明主语是一个人，职业名词用单数。"
+    },
+    {
+      "word": "childhood",
+      "ref": "suffix-hood-childhood",
+      "sentence": "This old teddy bear reminds Mum of her childhood.",
+      "prompt": "旧玩具熊让妈妈想起了她的童年。补一个 c 开头的名词。",
+      "cue": "reminds Mum of",
+      "hint": "把表示小孩的词变成表示人生阶段的词，末尾加 -hood。",
+      "reason": "reminds Mum of 表示让妈妈想起某段往事。her 后面填她小时候的那段时光。"
+    },
+    {
+      "word": "chronometer",
+      "ref": "root-chron-chronometer",
+      "sentence": "The museum displays a ship's chronometer that kept precise time on long voyages.",
+      "prompt": "博物馆展出一台远航时用的航海精密计时器。填 c 开头、共十一个字母的仪器名。",
+      "cue": "kept precise time",
+      "hint": "找出表示时间的词根，再接上表示测量仪器的部分。",
+      "reason": "kept precise time 说明计时非常准确。ship's 表明这是船上用的精密计时器。"
+    },
+    {
+      "word": "coauthor",
+      "ref": "prefix-co-coauthor",
+      "sentence": "The poet thanked her coauthor for writing half the poems in their collection.",
+      "prompt": "诗人感谢合著者写了诗集里一半的诗。补 c 开头、第三个字母是 a 的单数名词，不加连字符。",
+      "cue": "writing half the poems",
+      "hint": "两个人共同完成一本书。在表示作者的词前加一个表示共同的前缀。",
+      "reason": "另一位作者写了一半的诗，也是这本书的创作者。her 后用表示合著者的名词。"
+    },
+    {
+      "word": "compression",
+      "ref": "root-press-compression",
+      "sentence": "Image compression lets us store more photos on the same card.",
+      "prompt": "图像压缩让同一张存储卡能装下更多照片。填 c 开头、表示压缩过程的名词。",
+      "cue": "more photos on the same card",
+      "hint": "卡的容量没变，每张照片占的空间变小了。想想表示过程的 -ion 词尾。",
+      "reason": "同一张卡能放下更多照片，说明每张照片占用的空间变小了。Image compression 指图像压缩。"
+    },
+    {
+      "word": "construction",
+      "ref": "root-struct-construction",
+      "sentence": "The footbridge is still under construction, so we take the ferry.",
+      "prompt": "人行桥仍在施工，我们只好乘渡船。补 c 开头、表示建造的名词。",
+      "cue": "under",
+      "hint": "桥还没有造好。表示建造的动词加上 -ion 可以变成名词。",
+      "reason": "under construction 是“正在建造中”的常用说法。桥还不能通行，所以要坐渡船。"
+    },
+    {
+      "word": "dentist",
+      "ref": "root-dent-dentist",
+      "sentence": "My dentist used a tiny mirror to check my back teeth.",
+      "prompt": "牙医用小镜子检查我的后牙。用 d 开头的单数名词填职业。",
+      "cue": "back teeth",
+      "hint": "找表示牙齿的词根，再加表示从业者的词尾。",
+      "reason": "back teeth 指口腔后部的牙齿。用小镜子查看这些牙齿的人就是牙医。"
+    },
+    {
+      "word": "dermatologist",
+      "ref": "root-derm-dermatologist",
+      "sentence": "A dermatologist showed us close-up pictures of human skin.",
+      "prompt": "一位皮肤科医生给我们看人体皮肤的特写照片。填 d 开头的职业名词。",
+      "cue": "human skin",
+      "hint": "开头的词根表示皮肤，结尾和许多专科医生的名称相似。",
+      "reason": "human skin 点出这位医生的专长。A 后面填一位皮肤科医生的职业名。"
+    },
+    {
+      "word": "electricity",
+      "ref": "root-electr-electricity",
+      "sentence": "Our little wind turbine generates enough electricity to light a bulb.",
+      "prompt": "小风力机产生的电足够点亮一个灯泡。填 e 开头的名词，表示电力，共十一个字母。",
+      "cue": "to light a bulb",
+      "hint": "在表示电的形容词后面加 -ity，保留原词末尾的 c。",
+      "reason": "灯泡能亮起来，说明风力机发出了电。enough 可以修饰表示电力的不可数名词。"
+    },
+    {
+      "word": "electrocardiogram",
+      "ref": "root-cardi-electrocardiogram",
+      "sentence": "The nurse printed an electrocardiogram showing the electrical activity of the heart.",
+      "prompt": "护士打印出一张记录心脏电活动的心电图。填 e 开头的完整单词，不写缩写。",
+      "cue": "electrical activity of the heart",
+      "hint": "依次想想表示电、心脏和记录图的三个词块。",
+      "reason": "electrical activity of the heart 指心脏的电活动。空里填打印出来的记录图名称，末尾的 -gram 表示记录。"
+    },
+    {
+      "word": "equation",
+      "ref": "root-equ-equation",
+      "sentence": "I wrote an equation to find the weight of each apple.",
+      "prompt": "我根据天平两边相等的关系，列了个方程求每个苹果的重量。填 e 开头的单数名词。",
+      "cue": "to find the weight of each apple",
+      "hint": "用一个字母代表未知数，再用等号把两边连起来。词尾是 -ion。",
+      "reason": "把每个苹果的重量设为未知数，再根据天平两边一样重列出方程。an 后面用单数名词表示这样一个方程。"
+    },
+    {
+      "word": "eruption",
+      "ref": "root-rupt-eruption",
+      "sentence": "The volcano's last eruption covered the village in ash.",
+      "prompt": "这座火山上一次喷发让村子盖满了灰。用 e 开头的名词写出这次事件。",
+      "cue": "covered the village in ash",
+      "hint": "把火山喷发的动词变成表示这一事件的名词。",
+      "reason": "村子被火山灰覆盖是火山喷发的结果。last 说明这里说的是上一次喷发。"
+    },
+    {
+      "word": "forearm",
+      "ref": "prefix-fore-forearm",
+      "sentence": "She drew a star on her forearm, halfway between her wrist and elbow.",
+      "prompt": "她在腕和肘之间的前臂上画了一颗星。补 f 开头的身体部位名词。",
+      "cue": "between her wrist and elbow",
+      "hint": "找出表示手臂的词，在它前面加表示前部的词块。",
+      "reason": "腕和肘之间的这段手臂就是前臂。on her forearm 说明星星画在哪里。"
+    },
+    {
+      "word": "freedom",
+      "ref": "suffix-dom-freedom",
+      "sentence": "The camp gave us the freedom to set our own schedule.",
+      "prompt": "夏令营给了我们自行安排作息的自由。填 f 开头的名词。",
+      "cue": "to set our own schedule",
+      "hint": "可以自己决定什么时候做什么。想想表示状态的名词后缀 -dom。",
+      "reason": "能自己定作息，说明有自主决定的自由。the freedom to 后面接可以自己决定做的事。"
+    },
+    {
+      "word": "geologist",
+      "ref": "root-geo-geologist",
+      "sentence": "A geologist mapped the layers of rock beneath our town.",
+      "prompt": "一位地质学家绘制了镇子地下的岩层图。填 g 开头、九个字母的职业名词。",
+      "cue": "layers of rock",
+      "hint": "这位科学家通过一层层岩石研究地球。开头是表示地球的词根。",
+      "reason": "layers of rock 指岩层。研究地层并绘制岩层图是地质学家的工作。"
+    },
+    {
+      "word": "geothermal",
+      "ref": "root-therm-geothermal",
+      "sentence": "The greenhouse uses geothermal heat from deep underground to grow tomatoes.",
+      "prompt": "这座温室靠地下深处的热量种番茄。用 g 开头的形容词表示与地热有关。",
+      "cue": "from deep underground",
+      "hint": "把表示地球和表示热的两个部分组合起来。",
+      "reason": "from deep underground 指明热量来自地下深处。空里的形容词说明温室利用的是地热。"
+    },
+    {
+      "word": "greenish",
+      "ref": "suffix-ish-greenish",
+      "sentence": "The water in the pool looked greenish, like pale jade.",
+      "prompt": "池水略微泛绿。填 g 开头、表示颜色有一点偏绿的八字母形容词。",
+      "cue": "like pale jade",
+      "hint": "在颜色词后加一个表示“有点儿”的后缀。",
+      "reason": "like pale jade 表示像浅色的玉石，结合池水略带绿色的线索，可以确定颜色。looked 后用形容词说出池水看起来的颜色。"
+    },
+    {
+      "word": "guidance",
+      "ref": "suffix-ance-guidance",
+      "sentence": "I asked the librarian for guidance on choosing a dictionary.",
+      "prompt": "我想请图书管理员指导我选词典。填 g 开头、表示指导的名词。",
+      "cue": "on choosing a dictionary",
+      "hint": "先想表示引导的动词，去掉末尾不发音的字母再加 -ance。",
+      "reason": "on choosing a dictionary 说明想请教哪件事。ask someone for guidance 是请某人指点的说法。"
+    },
+    {
+      "word": "hemisphere",
+      "ref": "root-sphere-hemisphere",
+      "sentence": "The equator divides Earth into a northern and a southern hemisphere.",
+      "prompt": "赤道把地球分成南北两个半球。填 h 开头的单数名词，表示半个球体。",
+      "cue": "The equator divides Earth",
+      "hint": "想想一个球的一半。表示“一半”的前缀以 h 开头。",
+      "reason": "赤道把地球分成两半。a southern 后面只说其中南边的那一半，因此用单数。"
+    },
+    {
+      "word": "herbivore",
+      "ref": "root-herb-herbivore",
+      "sentence": "A rabbit is a herbivore that feeds on grasses and other plants.",
+      "prompt": "按食性来分，兔子是植食动物。填 h 开头的单数名词。",
+      "cue": "grasses and other plants",
+      "hint": "想想草和叶子都属于哪类食物。这个词与吃肉的动物名称有相同的词尾。",
+      "reason": "从 grasses and other plants 可以看出兔子的食物都是植物，因此按食性把它归为植食动物。"
+    },
+    {
+      "word": "hexagon",
+      "ref": "root-gon-hexagon",
+      "sentence": "Our kite is shaped like a hexagon with six equal sides.",
+      "prompt": "风筝有六条等长的直边。用 h 开头的名词说出它的形状。",
+      "cue": "six equal sides",
+      "hint": "想想表示“六”的构词成分，后面接上表示角的词根。",
+      "reason": "six equal sides 提供了边数。平面图形有六条直边围成一圈，就能叫六边形。"
+    },
+    {
+      "word": "homeward",
+      "ref": "suffix-ward-homeward",
+      "sentence": "After the picnic, we walked homeward along the canal.",
+      "prompt": "野餐后，我们沿着运河向家走。填 h 开头的八字母方向副词。",
+      "cue": "walked",
+      "hint": "这里要在表示家的词后加表示方向的后缀，末尾不加 s。",
+      "reason": "walked 只说我们步行。空格里的副词补充走的方向，along the canal 则交代路线。"
+    },
+    {
+      "word": "hydropower",
+      "ref": "root-hydro-hydropower",
+      "sentence": "The dam supplies the nearby islands with hydropower from the river.",
+      "prompt": "大坝利用河水为附近岛屿提供水电。填 h 开头的十字母名词。",
+      "cue": "from the river",
+      "hint": "这种能源来自流动的水。开头的构词成分表示水。",
+      "reason": "from the river 点出能源来自河流。supply 某地 with 某物表示给这个地方提供某种资源。"
+    },
+    {
+      "word": "illuminate",
+      "ref": "root-lumin-illuminate",
+      "sentence": "The actors use torches to illuminate the dark stage.",
+      "prompt": "演员们用手电筒照亮黑暗的舞台。填 i 开头、表示照亮的动词。",
+      "cue": "the dark stage",
+      "hint": "找出表示光的词根，再想想动词常用的 -ate 词尾。",
+      "reason": "舞台一片漆黑，手电筒的用途就是让舞台亮起来。to 后面接动词原形，说明目的。"
+    },
+    {
+      "word": "inaudible",
+      "ref": "root-aud-inaudible",
+      "sentence": "At the back of the hall, the whisper was completely inaudible.",
+      "prompt": "在大厅后排，耳语声完全听不见。用 i 开头的形容词说出听觉效果。",
+      "cue": "completely",
+      "hint": "在表示听得见的形容词前，加一个表示否定的前缀。",
+      "reason": "completely 表示完全，说明后排连一点耳语声也听不到。was 后的形容词描述声音。"
+    },
+    {
+      "word": "innermost",
+      "ref": "suffix-most-innermost",
+      "sentence": "The archer hit the innermost circle at the centre of the target.",
+      "prompt": "弓箭手射中了靶心处最里面的那个圆。填 i 开头的九字母形容词。",
+      "cue": "at the centre",
+      "hint": "从外圈一层层往里数。表示内部的词后还需要一个表示“最”的部分。",
+      "reason": "at the centre 说明箭已经到了圆靶的中心。这里用形容词指多层圆圈中最靠里的一个。"
+    },
+    {
+      "word": "inspection",
+      "ref": "root-spect-inspection",
+      "sentence": "The bridge reopened after a careful inspection of its cables.",
+      "prompt": "桥上的缆索经过仔细检查，大桥重新开放了。填 i 开头、表示检查过程的名词。",
+      "cue": "of its cables",
+      "hint": "说的是检查这件事，词尾用 -ion。",
+      "reason": "of its cables 交代检查的对象。a careful 后面要用名词，合起来表示一次仔细的检查。"
+    },
+    {
+      "word": "inspector",
+      "ref": "root-spect-inspector",
+      "sentence": "The ticket inspector checked our passes on the bus.",
+      "prompt": "公共汽车上的检票员查验了我们的乘车证。用 i 开头的名词填写人员称呼。",
+      "cue": "checked our passes",
+      "hint": "先想表示检查的动词，再给它加一个表示做这项工作的人的词尾。",
+      "reason": "checked our passes 说明主语是负责查验车票的人。ticket inspector 是检票员。"
+    },
+    {
+      "word": "interaction",
+      "ref": "root-act-interaction",
+      "sentence": "The puppet show invited interaction between the puppets and the children.",
+      "prompt": "木偶剧鼓励木偶和孩子们一问一答地互动。填 i 开头、表示互动的名词。",
+      "cue": "between the puppets and the children",
+      "hint": "想想双方都在回应对方时，用哪个前缀表示“相互”。",
+      "reason": "between 点出参与的双方。一方提问、另一方回应，这样有来有往的交流就是互动。"
+    },
+    {
+      "word": "intercity",
+      "ref": "prefix-inter-intercity",
+      "sentence": "Our intercity bus runs between two cities on opposite sides of the lake.",
+      "prompt": "巴士往来于湖两岸的两座城市之间。填 i 开头、表示城际的形容词，合写成一个词。",
+      "cue": "between two cities",
+      "hint": "在表示城市的名词前加一个意思是“在……之间”的前缀。",
+      "reason": "between two cities 说明这条线路连接两个城市。空格放在 bus 前，说明巴士的服务范围。"
+    },
+    {
+      "word": "invisible",
+      "ref": "root-vis-invisible",
+      "sentence": "The message stayed invisible until we shone a special lamp on the paper.",
+      "prompt": "这行字原本看不见，用特殊的灯照纸才显现。补 i 开头的九字母形容词。",
+      "cue": "until we shone a special lamp",
+      "hint": "先想看得见的形容词，在它前面加否定前缀。",
+      "reason": "until 表示情况到这一刻才改变。灯照到纸上之前，字一直处于看不见的状态。"
+    },
+    {
+      "word": "lengthwise",
+      "ref": "suffix-wise-lengthwise",
+      "sentence": "I split the log lengthwise from one end to the other.",
+      "prompt": "我顺着木头的长度方向从一头劈到另一头。用 l 开头、以 -wise 结尾的副词说明如何劈。",
+      "cue": "from one end to the other",
+      "hint": "先想想表示长度的名词怎么写，再加上表示方向的词尾。",
+      "reason": "from one end to the other 说明裂口顺着木头的长边延伸。这里的副词修饰劈开的动作。"
+    },
+    {
+      "word": "lifelike",
+      "ref": "suffix-like-lifelike",
+      "sentence": "The painted grapes looked so lifelike that a bird pecked at them.",
+      "prompt": "画里的葡萄栩栩如生，连小鸟也来啄。填 l 开头的八字母形容词。",
+      "cue": "a bird pecked at them",
+      "hint": "把表示生命的名词和表示“像……一样”的后缀合在一起。",
+      "reason": "连鸟都把画中的葡萄当成真的，说明画得很逼真。so 后面用形容词来描述逼真的程度。"
+    },
+    {
+      "word": "location",
+      "ref": "root-loc-location",
+      "sentence": "The rescue team asked for the exact location of our tent.",
+      "prompt": "救援队询问我们帐篷的确切位置。填 l 开头的单数名词。",
+      "cue": "the exact",
+      "hint": "题目要回答帐篷在哪里。想想表示定位的动词怎样变成以 -ion 结尾的名词。",
+      "reason": "the exact 后接名词，与 of our tent 合起来表示帐篷确切的位置。"
+    },
+    {
+      "word": "locomotive",
+      "ref": "root-mot-locomotive",
+      "sentence": "At the railway museum, we sat in the cab of a steam locomotive.",
+      "prompt": "在铁路博物馆，我们坐进了一台蒸汽机车的驾驶室。填 l 开头的机车名称。",
+      "cue": "cab of a steam",
+      "hint": "这种车头为列车提供牵引力。词中有表示移动的词根。",
+      "reason": "cab 是驾驶室，steam 说的是动力来源。steam locomotive 指蒸汽机车。"
+    },
+    {
+      "word": "magnetic",
+      "ref": "suffix-ic-magnetic",
+      "sentence": "One end of the screwdriver is magnetic and picks up tiny iron screws.",
+      "prompt": "螺丝刀一端有磁性，能吸起小铁螺丝。用 m 开头的形容词描述这一端。",
+      "cue": "picks up tiny iron screws",
+      "hint": "想想能吸铁的物体叫什么，再用 -ic 把它变成形容词。",
+      "reason": "能吸起小铁螺丝是有磁性的表现。is 后用形容词描述螺丝刀这一端的性质。"
+    },
+    {
+      "word": "manually",
+      "ref": "root-man-manually",
+      "sentence": "When the printer jammed, I fed in each sheet manually.",
+      "prompt": "打印机卡纸时，我手动送入每一张纸。填 m 开头的副词。",
+      "cue": "each sheet",
+      "hint": "纸是用手逐张送进去的。把“手动的”变成副词时，注意有两个相邻的 l。",
+      "reason": "each sheet 表示每一张纸都要单独送入。句末的副词补充说明送纸的方式是手动的。"
+    },
+    {
+      "word": "marine",
+      "ref": "root-mar-marine",
+      "sentence": "The aquarium has a gallery of marine life from coral reefs.",
+      "prompt": "水族馆设有一个展厅，介绍珊瑚礁里的海洋生物。填 m 开头的六字母形容词。",
+      "cue": "from coral reefs",
+      "hint": "这些生物来自海里。找出一个表示海洋的词根。",
+      "reason": "珊瑚礁提示这些生物的生活环境。marine life 是海洋生物的常用说法。"
+    },
+    {
+      "word": "memorable",
+      "ref": "root-memor-memorable",
+      "sentence": "The surprise visit made my birthday especially memorable.",
+      "prompt": "这次意外的来访让我的生日格外难忘。补 m 开头的九字母形容词。",
+      "cue": "The surprise visit",
+      "hint": "前半部分与记忆有关，末尾用表示“值得……的”的后缀。",
+      "reason": "这次出人意料的来访给生日留下了特别的回忆。made my birthday 后用形容词说明生日变得怎样。"
+    },
+    {
+      "word": "microbiology",
+      "ref": "root-micro-microbiology",
+      "sentence": "Our lesson on bacteria in yoghurt sparked my interest in microbiology.",
+      "prompt": "关于酸奶中细菌的那堂课让我对微生物学产生了兴趣。填 m 开头的学科名。",
+      "cue": "bacteria in yoghurt",
+      "hint": "这门学科研究非常微小的生物。试着给生物学加一个表示微小的前缀。",
+      "reason": "细菌属于微生物。my interest in 后面可以接一门学科的名称，表示对这门学科感兴趣。"
+    },
+    {
+      "word": "microchip",
+      "ref": "root-micro-microchip",
+      "sentence": "A microchip inside the greeting card plays a tune when I open it.",
+      "prompt": "我打开贺卡时，里面的一枚微芯片就会播放一段曲子。填 m 开头的九字母名词。",
+      "cue": "inside the greeting card",
+      "hint": "贺卡很薄，藏在里面的电子元件也很小。想想表示“微小”的前缀。",
+      "reason": "inside the greeting card 交代微芯片藏在哪里。A 表明这里要写一个单数名词。"
+    },
+    {
+      "word": "microphone",
+      "ref": "root-phon-microphone",
+      "sentence": "We hung a microphone above the nest to record the chicks.",
+      "prompt": "我们在鸟巢上方挂了一个麦克风，录下雏鸟的叫声。填 m 开头的单数名词。",
+      "cue": "to record the chicks",
+      "hint": "要收集的是叫声。找找带有表示声音的词根的设备名。",
+      "reason": "to record the chicks 点明挂设备的目的。麦克风能拾取雏鸟发出的声音。"
+    },
+    {
+      "word": "microwave",
+      "ref": "root-micro-microwave",
+      "sentence": "The popcorn began to pop as soon as I started the microwave.",
+      "prompt": "我一启动微波炉，爆米花就开始噼啪作响。用 m 开头的一个单词写出这件厨电的名字。",
+      "cue": "popcorn began to pop",
+      "hint": "这种炉子利用一种波来加热食物。英文里可以省去末尾表示炉子的单词。",
+      "reason": "爆米花开始爆开，表明这台电器正在加热食物。这里的 microwave 指微波炉。"
+    },
+    {
+      "word": "midnight",
+      "ref": "prefix-mid-midnight",
+      "sentence": "The ball ended at midnight, just as the clock struck twelve.",
+      "prompt": "夜里时钟敲响十二下时，舞会结束了。写出 m 开头、表示午夜的名词。",
+      "cue": "the clock struck twelve",
+      "hint": "用表示中间的词块，加上表示夜晚的名词。",
+      "reason": "钟敲十二下，结合夜里的线索，可以确定时刻是午夜。at midnight 表示在午夜。"
+    },
+    {
+      "word": "minibus",
+      "ref": "prefix-mini-minibus",
+      "sentence": "A ten-seat minibus takes visitors from the station to the zoo.",
+      "prompt": "一辆十座小巴往返于车站和动物园之间。填 m 开头的七字母名词。",
+      "cue": "ten-seat",
+      "hint": "找出表示公共汽车的词，再加一个表示小型的前缀。",
+      "reason": "ten-seat 说明这辆车只有十个座位。A 后面用单数名词，说的是一辆小型客车。"
+    },
+    {
+      "word": "misplace",
+      "ref": "prefix-mis-misplace",
+      "sentence": "I keep my glasses in a bright case so I won't misplace them.",
+      "prompt": "我把眼镜放在鲜艳的盒子里，免得放错地方。填 m 开头的八字母动词。",
+      "cue": "so I won't",
+      "hint": "想想表示放置的动词，在前面加表示弄错的前缀。",
+      "reason": "so I won't 说的是希望避免的事。鲜艳的盒子容易找，能帮我避免随手放错眼镜。won't 后用动词原形。"
+    },
+    {
+      "word": "modernise",
+      "ref": "suffix-ise-modernise",
+      "sentence": "We plan to modernise the library by adding self-service machines.",
+      "prompt": "我们计划增设自助设备，让图书馆现代化。填 m 开头、以 -ise 结尾的动词。",
+      "cue": "by adding self-service machines",
+      "hint": "先想“现代的”这个形容词，给它加上表示“使变得”的后缀。",
+      "reason": "by adding 说明实现目标的办法。plan to 后用动词原形，写出想让图书馆发生的变化。"
+    },
+    {
+      "word": "monolingual",
+      "ref": "root-lingu-monolingual",
+      "sentence": "Every article in this monolingual magazine is in Spanish only.",
+      "prompt": "这本杂志的文章全都只用西班牙语。补 m 开头、表示单语的形容词。",
+      "cue": "Spanish only",
+      "hint": "找出表示单一的前缀，再接与语言有关的部分。",
+      "reason": "only 把杂志使用的语言限定为一种。空格在 magazine 前，填说明语言种类的形容词。"
+    },
+    {
+      "word": "mountainous",
+      "ref": "suffix-ous-mountainous",
+      "sentence": "The island is so mountainous that every village sits on a slope.",
+      "prompt": "岛上山很多，每个村庄都建在山坡上。用 m 开头的形容词概括地形。",
+      "cue": "every village sits on a slope",
+      "hint": "把表示山的名词变成以 -ous 结尾的形容词。",
+      "reason": "村村都在坡上，点出岛上多山的特点。so 后的形容词描述这座岛的地形。"
+    },
+    {
+      "word": "multilingual",
+      "ref": "prefix-multi-multilingual",
+      "sentence": "Our multilingual menu lists each dish in five languages.",
+      "prompt": "菜单上的每道菜都用五种语言标出。填 m 开头、表示多语的形容词。",
+      "cue": "in five languages",
+      "hint": "先选表示“多个”的前缀，再想想与语言有关的词根。",
+      "reason": "in five languages 表明同一份菜单使用多种语言。空格修饰 menu，说明它是一份多语菜单。"
+    },
+    {
+      "word": "nonverbal",
+      "ref": "prefix-non-nonverbal",
+      "sentence": "A nod is a nonverbal way of saying yes.",
+      "prompt": "点头是一种不用言语就能表示同意的方式。用 n 开头的合写形容词填空。",
+      "cue": "A nod",
+      "hint": "先想表示言语的形容词，再给它加上表示“非”的前缀。",
+      "reason": "点头靠动作表达意思，嘴里不用说出同意的话。这里的形容词修饰 way，说明表达方式。"
+    },
+    {
+      "word": "numerator",
+      "ref": "root-numer-numerator",
+      "sentence": "In the fraction two fifths, the numerator tells us to take two parts.",
+      "prompt": "在分数五分之二中，表示取两份的数叫作什么？填 n 开头的数学名词。",
+      "cue": "take two parts",
+      "hint": "把分数写成上下两层。这个数在分数线的上面。",
+      "reason": "把整体平分成五份，取其中两份。表示取了几份的数是分子，这里就是二。"
+    },
+    {
+      "word": "octagon",
+      "ref": "root-gon-octagon",
+      "sentence": "The eight straight edges of the mirror form an octagon.",
+      "prompt": "镜子的八条直边围成了一个平面图形。填 o 开头的七字母名词，写出图形名称。",
+      "cue": "eight straight edges",
+      "hint": "词的开头表示八，末尾表示角。",
+      "reason": "eight straight edges 给出直边数。八条直边首尾相接围成的图形是八边形。"
+    },
+    {
+      "word": "outnumber",
+      "ref": "prefix-out-outnumber",
+      "sentence": "With ten ducks and six geese, the ducks outnumber the geese.",
+      "prompt": "池边有十只鸭和六只鹅。填 o 开头的动词，表示鸭子在数量上超过鹅。",
+      "cue": "ten ducks and six geese",
+      "hint": "用表示超过的前缀，接表示数目的词。主语是复数。",
+      "reason": "十比六大，鸭子数量更多。the ducks 是复数主语，用一般现在时的动词原形。"
+    },
+    {
+      "word": "oversleep",
+      "ref": "prefix-over-oversleep",
+      "sentence": "I set two alarms so I would not oversleep and miss the ferry.",
+      "prompt": "我设了两个闹钟，免得睡过头错过渡船。填 o 开头的动词。",
+      "cue": "miss the ferry",
+      "hint": "要表示睡得超过原定的起床时间，可以给表示睡觉的动词加前缀。",
+      "reason": "睡过了起床时间就可能赶不上船。would not 后面接动词原形，表示想避免的事。"
+    },
+    {
+      "word": "pedometer",
+      "ref": "root-meter-pedometer",
+      "sentence": "The pedometer on my belt records every step I take.",
+      "prompt": "腰带上的计步器记下我走的每一步。填 p 开头的仪器名。",
+      "cue": "every step I take",
+      "hint": "开头的词根和脚有关，词尾表示测量仪器。",
+      "reason": "every step I take 点出仪器记录的是步数。空格后的短语说明计步器戴在腰带上。"
+    },
+    {
+      "word": "pentagon",
+      "ref": "root-gon-pentagon",
+      "sentence": "The five straight sides of the badge form a pentagon.",
+      "prompt": "这枚徽章的五条直边围成了什么图形？写出 p 开头的八字母图形名称。",
+      "cue": "five straight sides",
+      "hint": "开头用表示五的构词成分，最后三个字母表示角。",
+      "reason": "five straight sides 说明有五条直边。这里要写出它们围成的平面图形，即五边形。"
+    },
+    {
+      "word": "periscope",
+      "ref": "root-scope-periscope",
+      "sentence": "We made a periscope with two mirrors to see over the hedge.",
+      "prompt": "我们用两面镜子做了一个能越过树篱观察的潜望镜。填 p 开头的单数名词。",
+      "cue": "to see over the hedge",
+      "hint": "两面镜子把光转了两次方向。词尾是一个表示观察仪器的词块。",
+      "reason": "树篱挡住了视线。潜望镜让人站在树篱后面，也能借上方镜子看到另一边。"
+    },
+    {
+      "word": "photocopy",
+      "ref": "root-photo-photocopy",
+      "sentence": "I kept the original letter and sent a photocopy to the museum.",
+      "prompt": "我留下原信，把一份复印件寄给博物馆。补 p 开头的九字母名词。",
+      "cue": "the original letter",
+      "hint": "想想复印机做出来的副本。这个词的开头与光有关。",
+      "reason": "原信留在了我这里，寄出去的是副本。a 表明只寄了一份复印件。"
+    },
+    {
+      "word": "photographer",
+      "ref": "root-photo-photographer",
+      "sentence": "A wildlife photographer waited all day to photograph a shy fox.",
+      "prompt": "一位野生动物摄影师等了一整天，想拍到一只怕生的狐狸。用 p 开头的名词填职业。",
+      "cue": "to photograph a shy fox",
+      "hint": "句子后面有表示拍照的动词，在它的末尾加两个字母表示拍照的人。",
+      "reason": "to photograph 交代等待的目的。把表示拍照的动词变成职业名词，就能说出是谁在等狐狸。"
+    },
+    {
+      "word": "piglet",
+      "ref": "suffix-let-piglet",
+      "sentence": "A tiny piglet rolled in the mud beside the other pigs.",
+      "prompt": "一只小猪仔在其他猪旁边滚泥巴。填 p 开头的六字母名词。",
+      "cue": "beside the other pigs",
+      "hint": "从句末的复数名词还原出单数，再加一个表示幼小的后缀。",
+      "reason": "the other pigs 说明它也是猪。tiny 表明它很小，这里写表示猪仔的单数名词。"
+    },
+    {
+      "word": "portable",
+      "ref": "root-port-portable",
+      "sentence": "Our portable keyboard folds up and fits in a backpack.",
+      "prompt": "这款键盘折起来能装进背包。用 p 开头的形容词说明它方便携带。",
+      "cue": "fits in a backpack",
+      "hint": "找找表示携带的词根，再加表示“能够”的后缀。",
+      "reason": "装进背包就能带走，说明键盘很便携。这个形容词放在 keyboard 前面。"
+    },
+    {
+      "word": "possibility",
+      "ref": "suffix-ity-possibility",
+      "sentence": "The coach raised the possibility of a second match.",
+      "prompt": "教练提出了再赛一场的可能性。补 p 开头的单数名词，共十一个字母。",
+      "cue": "of a second match",
+      "hint": "先想“可能的”这个形容词，再把它变成以 -ity 结尾的名词。",
+      "reason": "第二场比赛还没确定。the possibility of 后接一件可能发生的事。"
+    },
+    {
+      "word": "postscript",
+      "ref": "root-scrib-postscript",
+      "sentence": "In a postscript below her signature, Ada invited us to visit.",
+      "prompt": "艾达在签名下方的附言中邀请我们去做客。填 p 开头的完整名词，不用缩写。",
+      "cue": "below her signature",
+      "hint": "信已经签好名，后来又补写了几句话。前缀表示“在……之后”。",
+      "reason": "below her signature 表明这段文字写在署名之后。信末补充的话叫附言。"
+    },
+    {
+      "word": "postwar",
+      "ref": "prefix-post-postwar",
+      "sentence": "The postwar exhibition showed how the city changed after the fighting ended.",
+      "prompt": "这场战后展览记录了停战后城市的变化。用 p 开头的合写形容词表示战后的。",
+      "cue": "after the fighting ended",
+      "hint": "把表示“在……之后”的前缀放在表示战争的名词前面。",
+      "reason": "after the fighting ended 意思是战斗结束后。空格用形容词说明展览的举办时期。"
+    },
+    {
+      "word": "preview",
+      "ref": "prefix-pre-preview",
+      "sentence": "Can we preview the animation before we share it with the class?",
+      "prompt": "分享给全班之前，我们能先预览动画吗？填 p 开头的七字母动词。",
+      "cue": "before we share it",
+      "hint": "先看一遍再决定要不要分享。开头用表示“提前”的前缀。",
+      "reason": "before we share it 表示在分享之前先看效果。Can we 后面接动词原形。"
+    },
+    {
+      "word": "projector",
+      "ref": "root-ject-projector",
+      "sentence": "We used a projector to show a film on a white sheet outdoors.",
+      "prompt": "我们用投影仪把电影放到室外的白布上。写出 p 开头的设备名。",
+      "cue": "on a white sheet",
+      "hint": "这种机器把画面投到远处。在表示投射的动词后加上 -or。",
+      "reason": "白布在这里充当银幕。把电影画面投到这块白布上用的是投影仪。"
+    },
+    {
+      "word": "quadruped",
+      "ref": "root-ped-quadruped",
+      "sentence": "The wolf in the drawing is a quadruped because it walks on four legs.",
+      "prompt": "按行走时用的腿数来分，画里的狼属于四足动物。填 q 开头的单数名词。",
+      "cue": "walks on four legs",
+      "hint": "词的前半部分表示四，后半部分表示脚。",
+      "reason": "because 后面给出分类依据。狼用四条腿走路，所以可以把它归为四足动物。"
+    },
+    {
+      "word": "reinspect",
+      "ref": "root-spect-reinspect",
+      "sentence": "The mechanic will reinspect the brakes after replacing the worn parts.",
+      "prompt": "机械师换掉磨损的零件后，还会再次检查刹车。填 rei 开头的九字母动词，不加连字符。",
+      "cue": "after replacing the worn parts",
+      "hint": "这是第二次检查。把表示再次的前缀加在检查这个动作前。",
+      "reason": "先发现零件磨损并更换，随后要再检查一次刹车。will 后面接动词原形。"
+    },
+    {
+      "word": "scientist",
+      "ref": "suffix-ist-scientist",
+      "sentence": "The scientist tested her idea by repeating the experiment with different seeds.",
+      "prompt": "这位科学家换用不同种子重复实验来检验自己的想法。填 s 开头的九字母职业名词。",
+      "cue": "tested her idea",
+      "hint": "从表示科学的学科名出发，改成表示研究人员的词。",
+      "reason": "tested her idea 表示检验自己的想法。换用不同种子重复实验，展示了这位科学家怎样收集证据。"
+    },
+    {
+      "word": "seasonal",
+      "ref": "suffix-al-seasonal",
+      "sentence": "The ice rink offers seasonal jobs that last only through the winter.",
+      "prompt": "溜冰场提供只在冬天才有的工作。用 s 开头的形容词表示季节性的。",
+      "cue": "only through the winter",
+      "hint": "想想春夏秋冬的统称，再接上表示性质的 -al。",
+      "reason": "only through the winter 把这些工作限定在冬季。形容词放在 jobs 前，说明工作随季节而变化。"
+    },
+    {
+      "word": "semicircle",
+      "ref": "prefix-semi-semicircle",
+      "sentence": "The top half of the round window forms a semicircle.",
+      "prompt": "圆窗的上半部分是什么形状？填 s 开头的十字母名词。",
+      "cue": "top half",
+      "hint": "给表示圆的词加上一个表示“一半”的前缀。",
+      "reason": "top half 指上面的一半。圆沿着水平直径分开，上半部分就是半圆。"
+    },
+    {
+      "word": "sharpen",
+      "ref": "suffix-en-sharpen",
+      "sentence": "Could you sharpen these blunt scissors before we cut the fabric?",
+      "prompt": "剪布前，能把这把钝剪刀磨快吗？填 s 开头的七字母动词。",
+      "cue": "blunt scissors",
+      "hint": "把形容刀刃锋利的词变成表示“使它锋利”的动词。",
+      "reason": "blunt 说明剪刀钝了，剪布前需要把它磨快。Could you 后接动词原形。"
+    },
+    {
+      "word": "soundproof",
+      "ref": "suffix-proof-soundproof",
+      "sentence": "The drummer practises in a soundproof room so the neighbours hear nothing.",
+      "prompt": "鼓手在隔音房里练习，邻居听不到鼓声。用 s 开头的合写形容词修饰房间。",
+      "cue": "the neighbours hear nothing",
+      "hint": "前半部分表示声音，后面的词块表示能挡住某种东西。",
+      "reason": "the neighbours hear nothing 说明鼓声传不出去。空格里的形容词指出房间能隔音。"
+    },
+    {
+      "word": "spectator",
+      "ref": "root-spect-spectator",
+      "sentence": "I went to the tennis final as a spectator, not as a player.",
+      "prompt": "我以观众的身份去看网球决赛，没有上场打球。填 s 开头的九字母名词。",
+      "cue": "not as a player",
+      "hint": "这个人到场是为了观看。找出与看有关的词根，再接表示人的词尾。",
+      "reason": "not as a player 排除了参赛选手的身份。as a spectator 意思是作为一名现场观众。"
+    },
+    {
+      "word": "speedometer",
+      "ref": "root-meter-speedometer",
+      "sentence": "As the bus slowed down, the needle on the speedometer fell to zero.",
+      "prompt": "巴士减速停下，速度表的指针降到了零。填 s 开头的仪表名。",
+      "cue": "the bus slowed down",
+      "hint": "先找表示快慢的名词，再接上连接字母和仪表词根。",
+      "reason": "slowed down 说明车速正在降低。车停下时，速度表指针指向零。"
+    },
+    {
+      "word": "storage",
+      "ref": "suffix-age-storage",
+      "sentence": "My camera has enough storage for a thousand photos.",
+      "prompt": "我的相机有足够的存储空间放下一千张照片。填 s 开头的七字母名词。",
+      "cue": "for a thousand photos",
+      "hint": "把表示存放的动词去掉末尾不发音的字母，再加 -age。",
+      "reason": "for a thousand photos 说明能容纳多少照片。enough 后面用表示存储空间的不可数名词。"
+    },
+    {
+      "word": "submarine",
+      "ref": "prefix-sub-submarine",
+      "sentence": "Through the window of the submarine, we watched fish swimming above us.",
+      "prompt": "我们透过潜艇的窗户，看见鱼群从头顶游过。填 s 开头的九字母名词。",
+      "cue": "fish swimming above us",
+      "hint": "想想这种船怎样潜到海面下。词的开头表示“在……下面”。",
+      "reason": "鱼群在头顶游过，说明我们身处水下。空格要填一种能在水下航行的船。"
+    },
+    {
+      "word": "superhero",
+      "ref": "prefix-super-superhero",
+      "sentence": "In my comic, a superhero can lift a bus with one finger.",
+      "prompt": "漫画里，一位超级英雄用一根手指就能举起一辆巴士。写出 s 开头的合写名词。",
+      "cue": "with one finger",
+      "hint": "在表示英雄的名词前面加上一个表示超常的前缀。",
+      "reason": "只用一根手指就能举起巴士，显示了超常的力量。a 后面的名词表示一位超级英雄。"
+    },
+    {
+      "word": "supersonic",
+      "ref": "root-son-supersonic",
+      "sentence": "A jet travelling faster than sound is flying at supersonic speed.",
+      "prompt": "喷气式飞机飞得比声音还快。用 s 开头的形容词说明这是超音速飞行。",
+      "cue": "faster than sound",
+      "hint": "前缀表示超过，后半部分是与声音有关的形容词。",
+      "reason": "faster than sound 说明速度超过了声速。空格修饰 speed，表示速度所处的范围。"
+    },
+    {
+      "word": "telephone",
+      "ref": "root-tele-telephone",
+      "sentence": "The old telephone on the desk rang, and I picked up the receiver.",
+      "prompt": "桌上的老式电话响了，我拿起听筒。填写 t 开头、共九个字母的设备名。",
+      "cue": "picked up the receiver",
+      "hint": "这个装置让远处的人听到彼此的声音。前面的词根表示远。",
+      "reason": "picked up the receiver 表示拿起听筒，结合铃声就能判断桌上那台设备是电话。"
+    },
+    {
+      "word": "telescope",
+      "ref": "root-tele-telescope",
+      "sentence": "Our telescope brought the rings of Saturn into view.",
+      "prompt": "我们的望远镜让土星环出现在视野中。填 t 开头的九字母仪器名。",
+      "cue": "the rings of Saturn",
+      "hint": "把表示远的词根和表示观察仪器的部分组合起来。",
+      "reason": "土星环是很遥远的观察目标。brought ... into view 表示这架仪器让我们看到了土星环。"
+    },
+    {
+      "word": "television",
+      "ref": "root-tele-television",
+      "sentence": "Our school choir appeared on television during the festival.",
+      "prompt": "节日期间，我们学校的合唱团上电视了。补 t 开头的十字母名词，不用缩写。",
+      "cue": "appeared on",
+      "hint": "节目的画面传到远处的观众眼前。后半部分与视觉有关。",
+      "reason": "appeared on television 表示在电视节目中亮相。这里指电视这种传播媒介，前面不用冠词。"
+    },
+    {
+      "word": "transform",
+      "ref": "root-form-transform",
+      "sentence": "With a few folds, you can transform a sheet of paper into a crane.",
+      "prompt": "折几下纸，就能把一张纸变成一只纸鹤。填 t 开头的九字母动词。",
+      "cue": "into a crane",
+      "hint": "前缀表示转变，后半部分表示形态。",
+      "reason": "into a crane 说出变化后的样子。transform 后接原来的事物，再用 into 引出变化的结果。"
+    },
+    {
+      "word": "transoceanic",
+      "ref": "prefix-trans-transoceanic",
+      "sentence": "A transoceanic cable crosses the Atlantic to connect two continents.",
+      "prompt": "一条跨洋电缆穿过大西洋，连接两块大陆。用 t 开头的十二字母形容词填空。",
+      "cue": "crosses the Atlantic",
+      "hint": "用表示跨越的前缀，后面接上与海洋有关的形容词。",
+      "reason": "crosses the Atlantic 表明电缆从大洋的一边延伸到另一边。这里用形容词修饰 cable。"
+    },
+    {
+      "word": "triangle",
+      "ref": "prefix-tri-triangle",
+      "sentence": "The sail is shaped like a triangle with three straight sides.",
+      "prompt": "帆的轮廓由三条直边围成。用 t 开头的八字母名词写出这种形状。",
+      "cue": "three straight sides",
+      "hint": "这个图形也有三个角。把表示三的前缀和角组合起来。",
+      "reason": "three straight sides 给出直边数。三条直边围成的平面图形就是三角形。"
+    },
+    {
+      "word": "underpay",
+      "ref": "prefix-under-underpay",
+      "sentence": "The missing hours on the timesheet could cause the shop to underpay its staff.",
+      "prompt": "工时表漏记了几小时，商店可能因此少付员工工资。填 u 开头的八字母动词。",
+      "cue": "missing hours",
+      "hint": "应该发的工资会因少算工时而变少。在表示支付的动词前加表示不足的前缀。",
+      "reason": "missing hours 说明有些工作时间没算进去，工资就可能少发。to 后面接动词原形。"
+    },
+    {
+      "word": "unicycle",
+      "ref": "root-cycle-unicycle",
+      "sentence": "The clown rode across the stage on a unicycle with just one wheel.",
+      "prompt": "小丑骑着只有一个轮子的独轮车穿过舞台。填 u 开头的单数名词。",
+      "cue": "just one wheel",
+      "hint": "找出表示一个的前缀，接上与轮子有关的词根。",
+      "reason": "just one wheel 指明只有一个轮子。这个词开头读辅音 /j/，所以前面用 a。"
+    },
+    {
+      "word": "untie",
+      "ref": "prefix-un-untie",
+      "sentence": "Please untie the ribbon so we can open the parcel.",
+      "prompt": "请把丝带的结解开，好让我们打开包裹。填 u 开头的五字母动词。",
+      "cue": "open the parcel",
+      "hint": "先想系紧的动词，再加一个表示撤销原动作的前缀。",
+      "reason": "为了打开包裹，要先解开系好的丝带。Please 后面用动词原形来提出请求。"
+    },
+    {
+      "word": "upstream",
+      "ref": "prefix-up-upstream",
+      "sentence": "We paddled upstream against the current towards the source of the river.",
+      "prompt": "我们逆流划船，朝河流的源头前进。填 u 开头的八字母方向副词。",
+      "cue": "against the current",
+      "hint": "想想河水从哪一边流来。把表示向上的词和小溪的英文合起来。",
+      "reason": "against the current 表示逆着水流。朝河流源头划就是向上游划，副词说明前进的方向。"
+    },
+    {
+      "word": "vocalist",
+      "ref": "root-voc-vocalist",
+      "sentence": "The lead vocalist sang the first verse alone before the band joined in.",
+      "prompt": "乐队主唱独自唱完第一段，其他成员才加入。填 v 开头的八字母名词，表示演唱者。",
+      "cue": "sang the first verse alone",
+      "hint": "把与嗓音有关的词加上表示从事某种活动的人的词尾。",
+      "reason": "sang the first verse alone 说明这位成员负责演唱。lead vocalist 指乐队主唱。"
+    },
+    {
+      "word": "zoologist",
+      "ref": "root-zoo-zoologist",
+      "sentence": "A zoologist set up cameras to study the nightly habits of badgers.",
+      "prompt": "一位动物学家架起摄像机研究獾的夜间习性。用 z 开头的单数名词填写职业。",
+      "cue": "nightly habits of badgers",
+      "hint": "开头的词根表示动物，词尾表示研究这一领域的人。",
+      "reason": "研究獾在夜间怎样活动属于动物学的研究范围。A 后面要用表示一位研究者的单数名词。"
+    }
+  ]
+}

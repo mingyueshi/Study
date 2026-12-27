@@ -9,6 +9,7 @@ from django.urls import reverse
 
 from . import contrasts, morphology, pedigrees
 from .families import load_spelling_root
+from .pronunciation import valid_word_ipa
 from .tree_skills import SKILLS, skill_for
 
 SOURCE = settings.BASE_DIR / "content_sources" / "word-practice.json"
@@ -44,13 +45,14 @@ def lesson(root, **params):
     return reverse("words-tree", query={"root": root, **params}, fragment="tree-panel")
 
 
-def question(kind, word, prompt, choices, hint, explanation, url, *, target="", answer=None, speech=None):
+def question(kind, word, prompt, choices, hint, explanation, url, *, ipa, target="", answer=None, speech=None):
     # 题型和目标词固定身份，换题序或打乱选项不会错配浏览器里的错题。
     key = f"{kind}-{word}"
+    require(valid_word_ipa(ipa), f"答后整词音标：{key}")
     require(chinese(hint) and chinese(explanation), f"缺少提示或解析：{key}")
     require(not re.search(rf"\b{word}\b", hint, re.I), f"提示直接给出答案：{key}")
     require(len(set(choices)) == len(choices), f"重复选项：{key}")
-    return {"kind": kind, "id": key, "word": word, "prompt": prompt, "target": target, "choices": choices,
+    return {"kind": kind, "id": key, "word": word, "ipa": ipa, "prompt": prompt, "target": target, "choices": choices,
             "answer": answer or word, "speech": speech or word, "hint": hint,
             "explanation": explanation, "url": url}
 
@@ -91,7 +93,7 @@ def odd_question(row, spelling, pronunciations):
         prompt = "哪一个词和另外三个不押韵？"
         hint = f"从元音开始往后听，三个词都以 {sound} 收尾。"
         explanation = f"{names} 的韵脚都是 {sound}。{answer} 读 {ipa}，韵脚是 {other}。"
-    return question("odd", answer, prompt, [*group, answer], hint, explanation, url)
+    return question("odd", answer, prompt, [*group, answer], hint, explanation, url, ipa=ipa)
 
 
 def listen_question(row, pairs):
@@ -103,10 +105,10 @@ def listen_question(row, pairs):
     require(a["ipa"] != b["ipa"], f"同音词不能单独听辨：{pair['id']}")
     explanation = f"{en} {word['ipa']} 表示「{word['zh']}」。{pair['hint']}"
     return question("listen", en, "听一听，选出你听到的单词。", list(choices), f"意思是「{word['zh']}」。",
-                    explanation, lesson("contrast", branch="contrast-" + pair["id"], word=en))
+                    explanation, lesson("contrast", branch="contrast-" + pair["id"], word=en), ipa=word["ipa"])
 
 
-def sentence_question(kind, row, choices, explanation, url):
+def sentence_question(kind, row, choices, explanation, url, *, ipa):
     """挖空与朗读共用完整原句。只有同音题适合在作答前听整句。"""
     en = row["word"]
     sentence = row.get("sentence")
@@ -118,7 +120,7 @@ def sentence_question(kind, row, choices, explanation, url):
     require(chinese(prompt) and not re.search("[a-zA-Z]", prompt), f"中文情境：{en}")
     target = re.sub(rf"\b{en}\b", "___", sentence)
     return question(kind, en, prompt, choices, row.get("hint"), explanation, url,
-                    target=target, speech=sentence)
+                    ipa=ipa, target=target, speech=sentence)
 
 
 def homophone_question(row, pairs):
@@ -130,7 +132,7 @@ def homophone_question(row, pairs):
     explanation = (f"{a['en']} 和 {b['en']} 都读 {a['ipa']}。"
                    f"{a['en']} 表示「{a['zh']}」，{b['en']} 表示「{b['zh']}」。{row.get('hint', '')}")
     url = lesson("contrast", branch="contrast-" + pair["id"], word=word["en"])
-    return sentence_question("homophone", row, list(words), explanation, url)
+    return sentence_question("homophone", row, list(words), explanation, url, ipa=word["ipa"])
 
 
 def morphology_question(kind, row, entries):
@@ -142,13 +144,13 @@ def morphology_question(kind, row, entries):
         require("".join(parts) == en, f"片段无法拼回原词：{en}")
         explanation = f"{w['build']}。{w['note']}"
         return question(kind, en, f"用全部片段拼出表示「{zh}」的单词。", parts, row.get("hint"),
-                        explanation, url)
+                        explanation, url, ipa=w["ipa"])
     distractors = options(row, "distractors", 2)
     require(all(map(chinese, distractors)), f"释义干扰项：{en}")
     parts = " + ".join(f"{p['text']}（{p['meaning']}）" for p in w["parts"])
     explanation = f"{parts}。{w['note']} {w['example']['en']} {w['example']['zh']}"
     return question(kind, en, "根据构词线索，猜猜这个词的意思。", [zh, *distractors], row.get("hint"),
-                    explanation, url, target=en, answer=zh)
+                    explanation, url, ipa=w["ipa"], target=en, answer=zh)
 
 
 def spell_question(row, spelling):
@@ -161,7 +163,7 @@ def spell_question(row, spelling):
     require(peer["ending"] == w["ending"] and peer != w, f"提示词不合适：{en}")
     hint = f"和 {peer['en']} 押韵，最后 {len(w['ending'])} 个字母也一样。"
     explanation = f"{w['stem']} + {w['ending']} → {en} {w['ipa']}。词尾 -{w['ending']} 读 {w['rhyme']}。"
-    return question("spell", en, prompt, [], hint, explanation, lesson("spelling", word=en))
+    return question("spell", en, prompt, [], hint, explanation, lesson("spelling", word=en), ipa=w["ipa"])
 
 
 def form_question(row, relatives):
@@ -177,7 +179,7 @@ def form_question(row, relatives):
     prompt = f"按句意选出合适的词形。{w['example']['zh']}"
     explanation = f"这里用{w['pos']} {en}，表示「{w['zh']}」。{w['note']}"
     return question("form", en, prompt, [en, *distractors], row.get("hint"), explanation,
-                    lesson("family", branch="family-" + family, word=en), target=target, speech=sentence)
+                    lesson("family", branch="family-" + family, word=en), ipa=w["ipa"], target=target, speech=sentence)
 
 
 def application_question(row, relatives):
@@ -191,7 +193,7 @@ def application_question(row, relatives):
     require(chinese(reason), f"综合题缺少语境解释：{en}")
     explanation = f"{reason}{word['note']}"
     url = lesson("family", branch="family-" + family, word=en)
-    return sentence_question("apply", row, [en, *distractors], explanation, url)
+    return sentence_question("apply", row, [en, *distractors], explanation, url, ipa=word["ipa"])
 
 
 def build_questions(data):

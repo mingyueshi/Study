@@ -17,7 +17,7 @@
       </div>
       <div class="lab-demo-copy">
         <p class="lab-demo-kicker">第 {{ forloop.counter }} / {{ lab_demo.frames|length }} 步 · {{ frame.kind_name }}</p>
-        <p class="lab-demo-definition"><b lang="en">{{ frame.node.en }}</b> {{ frame.node.pos }} · {{ frame.node.zh }}</p>
+        <p class="lab-demo-definition"><b lang="en">{{ frame.node.en }}</b> <span class="lab-ipa" lang="en-GB">{{ frame.node.ipa }}</span><br>{{ frame.node.pos }} · {{ frame.node.zh }}</p>
         <p>{{ frame.note }}</p>
         <div class="lab-controls">
           <button class="tree-tool" type="button" data-demo-say="{{ frame.node.speech|default:frame.node.en }}" aria-label="朗读 {{ frame.node.en }}" hidden>听单词</button>

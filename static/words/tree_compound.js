@@ -34,8 +34,6 @@
     const nearby = workspace.querySelector('.compound-nearby');
     const links = nearby.querySelector('.tree-tools');
     const initialLinks = [...links.children];
-    const parts = result.querySelector('.compound-parts');
-    if (parts) parts.hidden = true;
 
     // 换一边时只轮转能与另一边拼上的词，两个下拉框仍然可以自由选择。
     function updatePiece(select, matches) {

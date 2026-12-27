@@ -7,6 +7,8 @@ from functools import lru_cache
 from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
 
+from .pronunciation import valid_word_ipa
+
 SOURCE = settings.BASE_DIR / "content_sources" / "word-pedigrees.json"
 
 
@@ -72,6 +74,7 @@ def validate(data):
                 children[parent] += 1
                 require(children[parent] <= (4 if parent == key else 3), f"分支过多：{parent}")
             spelling_segments(node)
+            require(valid_word_ipa(node.get("ipa")), f"{word} 的英式音标")
             for field in ("zh", "pos", "note"):
                 require(chinese(node.get(field)), f"{word} 的 {field}")
             if "speech" in node:

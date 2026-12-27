@@ -8,6 +8,7 @@ from django.core.exceptions import ImproperlyConfigured
 from django.test import SimpleTestCase
 from django.urls import reverse
 
+from .compounds import get_compounds
 from .families import load_spelling_root
 from .morphology import load_morphology_root
 from .tree import iter_paths, select_word
@@ -26,13 +27,13 @@ class TreePracticeTests(SimpleTestCase):
 
     def test_coverage_and_reorder_preserve_question_identity(self):
         combined = get_questions()
-        self.assertEqual(len(combined), 1625)
-        self.assertEqual(len({q["id"] for q in combined}), 1625)
+        self.assertEqual(len(combined), 1965)
+        self.assertEqual(len({q["id"] for q in combined}), 1965)
         self.assertEqual({q["kind"] for q in combined} | {"all"}, PRACTICE_KINDS.keys())
         self.assertEqual(Counter(q["kind"] for q in combined),
                          {"odd": 32, "listen": 32, "build": 56, "meaning": 57, "spell": 80, "form": 100,
                           "homophone": 8, "apply": 100, "picture": 40, "split": 30, "context": 30, "transfer": 120,
-                          "fill": 100, "correct": 60, "reading": 90, "recall": 447, "usage": 243})
+                          "fill": 100, "correct": 60, "reading": 90, "recall": 447, "usage": 583})
         self.assertEqual({q["id"]: q for q in combined if q["kind"] in BASE_KINDS}, self.by_id)
         reordered = deepcopy(self.data)
         for key in BASE_KINDS:
@@ -90,15 +91,22 @@ class TreePracticeTests(SimpleTestCase):
     def test_all_links_reopen_the_exact_source_word_or_entry(self):
         roots = [load_spelling_root(), load_morphology_root(), lesson_root("contrast"), lesson_root("family")]
         paths = {r["key"]: {p[-1]["id"]: p for p in iter_paths([r])} for r in roots}
-        for q in self.questions:
+        compounds = {w["en"]: w for w in get_compounds()}
+        for q in get_questions():
             with self.subTest(question=q["id"]):
                 url = urlsplit(q["url"])
-                self.assertEqual((url.scheme, url.netloc, url.path, url.fragment),
-                                 ("", "", reverse("words-tree"), "tree-panel"))
+                self.assertEqual((url.scheme, url.netloc, url.path), ("", "", reverse("words-tree")))
                 params = dict(parse_qsl(url.query))
+                if params["root"] == "compound":
+                    self.assertEqual(url.fragment, "tree-workspace")
+                    self.assertEqual(params["word"], q["word"])
+                    self.assertEqual(q["ipa"], compounds[q["word"]]["ipa"])
+                    continue
+                self.assertEqual(url.fragment, "tree-panel")
                 path, card = select_word(paths[params["root"]], params.get("branch"), params.get("word"),
                                          params.get("entry"))
                 self.assertEqual(card["en"], q["word"])
+                self.assertEqual(q["ipa"], card["ipa"])
                 if "branch" in params:
                     self.assertEqual(path[-1]["id"], params["branch"])
                 if q["kind"] in {"listen", "homophone"}:

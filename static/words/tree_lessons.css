@@ -50,6 +50,7 @@
 }
 .relative-word b { font-size: clamp(18px, 2.4cqi, 24px); }
 .relative-word span { margin-top: 3px; font-size: .89em; }
+.relative-ipa { overflow-wrap: anywhere; }
 .pedigree > .relative-word { background: #d4eee1; max-width: 235px; }
 .pedigree > .relative-word b { font-size: 1.55em; }
 .relative-word:hover { border-color: var(--lesson-accent); box-shadow: 0 3px 0 #82b096; }

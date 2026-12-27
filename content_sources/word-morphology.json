@@ -389,6 +389,7 @@
             {
               "id": "prefix-un-unhappy",
               "en": "unhappy",
+              "ipa": "/ʌnˈhæpi/",
               "zh": "不开心的",
               "pos": "形容词",
               "parts": [
@@ -413,6 +414,7 @@
             {
               "id": "prefix-un-unfair",
               "en": "unfair",
+              "ipa": "/ʌnˈfeə/",
               "zh": "不公平的",
               "pos": "形容词",
               "parts": [
@@ -437,6 +439,7 @@
             {
               "id": "prefix-un-untie",
               "en": "untie",
+              "ipa": "/ʌnˈtaɪ/",
               "zh": "解开",
               "pos": "动词",
               "parts": [
@@ -461,6 +464,7 @@
             {
               "id": "prefix-un-unpack",
               "en": "unpack",
+              "ipa": "/ˌʌnˈpæk/",
               "zh": "打开行李；从包中取出",
               "pos": "动词",
               "parts": [
@@ -485,6 +489,7 @@
             {
               "id": "prefix-un-unlock",
               "en": "unlock",
+              "ipa": "/ˌʌnˈlɒk/",
               "zh": "开锁；解锁",
               "pos": "动词",
               "parts": [
@@ -525,6 +530,7 @@
             {
               "id": "prefix-re-rewrite",
               "en": "rewrite",
+              "ipa": "/ˌriːˈraɪt/",
               "zh": "重写",
               "pos": "动词",
               "parts": [
@@ -549,6 +555,7 @@
             {
               "id": "prefix-re-reread",
               "en": "reread",
+              "ipa": "/ˌriːˈriːd/",
               "zh": "重读",
               "pos": "动词",
               "parts": [
@@ -573,6 +580,7 @@
             {
               "id": "prefix-re-reuse",
               "en": "reuse",
+              "ipa": "/ˌriːˈjuːz/",
               "zh": "再次使用",
               "pos": "动词",
               "parts": [
@@ -597,6 +605,7 @@
             {
               "id": "prefix-re-rebuild",
               "en": "rebuild",
+              "ipa": "/ˌriːˈbɪld/",
               "zh": "重建",
               "pos": "动词",
               "parts": [
@@ -621,6 +630,7 @@
             {
               "id": "prefix-re-replay",
               "en": "replay",
+              "ipa": "/ˌriːˈpleɪ/",
               "zh": "重放；回放",
               "pos": "动词",
               "parts": [
@@ -661,6 +671,7 @@
             {
               "id": "prefix-dis-dislike",
               "en": "dislike",
+              "ipa": "/dɪsˈlaɪk/",
               "zh": "不喜欢",
               "pos": "动词",
               "parts": [
@@ -685,6 +696,7 @@
             {
               "id": "prefix-dis-disagree",
               "en": "disagree",
+              "ipa": "/ˌdɪsəˈɡriː/",
               "zh": "不同意",
               "pos": "动词",
               "parts": [
@@ -709,6 +721,7 @@
             {
               "id": "prefix-dis-disappear",
               "en": "disappear",
+              "ipa": "/ˌdɪsəˈpɪə/",
               "zh": "消失",
               "pos": "动词",
               "parts": [
@@ -733,6 +746,7 @@
             {
               "id": "prefix-dis-disconnect",
               "en": "disconnect",
+              "ipa": "/ˌdɪskəˈnekt/",
               "zh": "断开连接",
               "pos": "动词",
               "parts": [
@@ -757,6 +771,7 @@
             {
               "id": "prefix-dis-dishonest",
               "en": "dishonest",
+              "ipa": "/dɪsˈɒnɪst/",
               "zh": "不诚实的",
               "pos": "形容词",
               "parts": [
@@ -797,6 +812,7 @@
             {
               "id": "prefix-mis-misread",
               "en": "misread",
+              "ipa": "/ˌmɪsˈriːd/",
               "zh": "读错；理解错",
               "pos": "动词",
               "parts": [
@@ -821,6 +837,7 @@
             {
               "id": "prefix-mis-misspell",
               "en": "misspell",
+              "ipa": "/ˌmɪsˈspel/",
               "zh": "拼写错误",
               "pos": "动词",
               "parts": [
@@ -845,6 +862,7 @@
             {
               "id": "prefix-mis-misunderstand",
               "en": "misunderstand",
+              "ipa": "/ˌmɪsʌndəˈstænd/",
               "zh": "误解",
               "pos": "动词",
               "parts": [
@@ -869,6 +887,7 @@
             {
               "id": "prefix-mis-misplace",
               "en": "misplace",
+              "ipa": "/ˌmɪsˈpleɪs/",
               "zh": "放错地方",
               "pos": "动词",
               "parts": [
@@ -893,6 +912,7 @@
             {
               "id": "prefix-mis-miscount",
               "en": "miscount",
+              "ipa": "/ˌmɪsˈkaʊnt/",
               "zh": "数错",
               "pos": "动词",
               "parts": [
@@ -934,6 +954,7 @@
             {
               "id": "prefix-pre-preview",
               "en": "preview",
+              "ipa": "/ˈpriːvjuː/",
               "zh": "预先观看；预览",
               "pos": "名词／动词",
               "parts": [
@@ -958,6 +979,7 @@
             {
               "id": "prefix-pre-prepay",
               "en": "prepay",
+              "ipa": "/ˌpriːˈpeɪ/",
               "zh": "预先付款",
               "pos": "动词",
               "parts": [
@@ -982,6 +1004,7 @@
             {
               "id": "prefix-pre-preschool",
               "en": "preschool",
+              "ipa": "/ˈpriːskuːl/",
               "zh": "学前班；学前教育的",
               "pos": "名词／形容词",
               "parts": [
@@ -1006,6 +1029,7 @@
             {
               "id": "prefix-pre-preheat",
               "en": "preheat",
+              "ipa": "/ˌpriːˈhiːt/",
               "zh": "预热",
               "pos": "动词",
               "parts": [
@@ -1030,6 +1054,7 @@
             {
               "id": "prefix-pre-predict",
               "en": "predict",
+              "ipa": "/prɪˈdɪkt/",
               "zh": "预测",
               "pos": "动词",
               "parts": [
@@ -1054,6 +1079,7 @@
             {
               "id": "prefix-pre-prediction",
               "en": "prediction",
+              "ipa": "/prɪˈdɪkʃən/",
               "zh": "预测；预言",
               "pos": "名词",
               "parts": [
@@ -1099,6 +1125,7 @@
             {
               "id": "prefix-over-overcook",
               "en": "overcook",
+              "ipa": "/ˌəʊvəˈkʊk/",
               "zh": "烹调过度",
               "pos": "动词",
               "parts": [
@@ -1123,6 +1150,7 @@
             {
               "id": "prefix-over-overeat",
               "en": "overeat",
+              "ipa": "/ˌəʊvərˈiːt/",
               "zh": "吃得过多",
               "pos": "动词",
               "parts": [
@@ -1147,6 +1175,7 @@
             {
               "id": "prefix-over-oversleep",
               "en": "oversleep",
+              "ipa": "/ˌəʊvəˈsliːp/",
               "zh": "睡过头",
               "pos": "动词",
               "parts": [
@@ -1171,6 +1200,7 @@
             {
               "id": "prefix-over-overload",
               "en": "overload",
+              "ipa": "/ˌəʊvəˈləʊd/",
               "zh": "使超载",
               "pos": "动词",
               "parts": [
@@ -1195,6 +1225,7 @@
             {
               "id": "prefix-over-overfill",
               "en": "overfill",
+              "ipa": "/ˌəʊvəˈfɪl/",
               "zh": "装得过满",
               "pos": "动词",
               "parts": [
@@ -1235,6 +1266,7 @@
             {
               "id": "prefix-under-undercook",
               "en": "undercook",
+              "ipa": "/ˌʌndəˈkʊk/",
               "zh": "烹调不足",
               "pos": "动词",
               "parts": [
@@ -1259,6 +1291,7 @@
             {
               "id": "prefix-under-underestimate",
               "en": "underestimate",
+              "ipa": "/ˌʌndəˈrestɪmeɪt/",
               "zh": "低估",
               "pos": "动词",
               "parts": [
@@ -1283,6 +1316,7 @@
             {
               "id": "prefix-under-underpay",
               "en": "underpay",
+              "ipa": "/ˌʌndəˈpeɪ/",
               "zh": "给的报酬过低",
               "pos": "动词",
               "parts": [
@@ -1307,6 +1341,7 @@
             {
               "id": "prefix-under-underground",
               "en": "underground",
+              "ipa": "/ˌʌndəˈɡraʊnd/",
               "zh": "地下的；在地下",
               "pos": "形容词／副词",
               "parts": [
@@ -1331,6 +1366,7 @@
             {
               "id": "prefix-under-underwater",
               "en": "underwater",
+              "ipa": "/ˌʌndəˈwɔːtə/",
               "zh": "水下的",
               "pos": "形容词",
               "parts": [
@@ -1371,6 +1407,7 @@
             {
               "id": "prefix-non-nonfiction",
               "en": "nonfiction",
+              "ipa": "/ˌnɒnˈfɪkʃən/",
               "zh": "非虚构作品",
               "pos": "名词",
               "parts": [
@@ -1395,6 +1432,7 @@
             {
               "id": "prefix-non-nonstop",
               "en": "nonstop",
+              "ipa": "/ˌnɒnˈstɒp/",
               "zh": "不停的；不停地",
               "pos": "形容词／副词",
               "parts": [
@@ -1419,6 +1457,7 @@
             {
               "id": "prefix-non-nonverbal",
               "en": "nonverbal",
+              "ipa": "/ˌnɒnˈvɜːbəl/",
               "zh": "非言语的",
               "pos": "形容词",
               "parts": [
@@ -1443,6 +1482,7 @@
             {
               "id": "prefix-non-nonmetal",
               "en": "nonmetal",
+              "ipa": "/ˌnɒnˈmetəl/",
               "zh": "非金属",
               "pos": "名词",
               "parts": [
@@ -1483,6 +1523,7 @@
             {
               "id": "prefix-inter-intercity",
               "en": "intercity",
+              "ipa": "/ˌɪntəˈsɪti/",
               "zh": "城际的",
               "pos": "形容词",
               "parts": [
@@ -1507,6 +1548,7 @@
             {
               "id": "prefix-inter-international",
               "en": "international",
+              "ipa": "/ˌɪntəˈnæʃənəl/",
               "zh": "国际的",
               "pos": "形容词",
               "parts": [
@@ -1531,6 +1573,7 @@
             {
               "id": "prefix-inter-interact",
               "en": "interact",
+              "ipa": "/ˌɪntərˈækt/",
               "zh": "互动；相互影响",
               "pos": "动词",
               "parts": [
@@ -1555,6 +1598,7 @@
             {
               "id": "prefix-inter-interlock",
               "en": "interlock",
+              "ipa": "/ˌɪntəˈlɒk/",
               "zh": "互相扣住；咬合",
               "pos": "动词",
               "parts": [
@@ -1579,6 +1623,7 @@
             {
               "id": "prefix-inter-interplanetary",
               "en": "interplanetary",
+              "ipa": "/ˌɪntəˈplænɪtəri/",
               "zh": "行星之间的",
               "pos": "形容词",
               "parts": [
@@ -1620,6 +1665,7 @@
             {
               "id": "prefix-anti-anticlockwise",
               "en": "anticlockwise",
+              "ipa": "/ˌæntiˈklɒkwaɪz/",
               "zh": "逆时针地",
               "pos": "副词",
               "parts": [
@@ -1644,6 +1690,7 @@
             {
               "id": "prefix-anti-antifreeze",
               "en": "antifreeze",
+              "ipa": "/ˈæntifriːz/",
               "zh": "防冻液；防冻剂",
               "pos": "名词",
               "parts": [
@@ -1668,6 +1715,7 @@
             {
               "id": "prefix-anti-antivirus",
               "en": "antivirus",
+              "ipa": "/ˌæntiˈvaɪərəs/",
               "zh": "防计算机病毒的",
               "pos": "形容词",
               "parts": [
@@ -1692,6 +1740,7 @@
             {
               "id": "prefix-anti-antiwar",
               "en": "antiwar",
+              "ipa": "/ˌæntiˈwɔː/",
               "zh": "反战的",
               "pos": "形容词",
               "parts": [
@@ -1716,6 +1765,7 @@
             {
               "id": "prefix-anti-antisocial",
               "en": "antisocial",
+              "ipa": "/ˌæntiˈsəʊʃəl/",
               "zh": "有损公共利益的；不爱交际的",
               "pos": "形容词",
               "parts": [
@@ -1756,6 +1806,7 @@
             {
               "id": "prefix-auto-autobiography",
               "en": "autobiography",
+              "ipa": "/ˌɔːtəbaɪˈɒɡrəfi/",
               "zh": "自传",
               "pos": "名词",
               "parts": [
@@ -1780,6 +1831,7 @@
             {
               "id": "prefix-auto-autograph",
               "en": "autograph",
+              "ipa": "/ˈɔːtəɡrɑːf/",
               "zh": "亲笔签名",
               "pos": "名词",
               "parts": [
@@ -1804,6 +1856,7 @@
             {
               "id": "prefix-auto-autofocus",
               "en": "autofocus",
+              "ipa": "/ˈɔːtəʊfəʊkəs/",
               "zh": "自动对焦",
               "pos": "名词",
               "parts": [
@@ -1828,6 +1881,7 @@
             {
               "id": "prefix-auto-autopilot",
               "en": "autopilot",
+              "ipa": "/ˈɔːtəʊˌpaɪlət/",
               "zh": "自动驾驶仪",
               "pos": "名词",
               "parts": [
@@ -1852,6 +1906,7 @@
             {
               "id": "prefix-auto-autocorrect",
               "en": "autocorrect",
+              "ipa": "/ˈɔːtəʊkəˌrekt/",
               "zh": "自动纠错功能",
               "pos": "名词",
               "parts": [
@@ -1892,6 +1947,7 @@
             {
               "id": "prefix-super-supermarket",
               "en": "supermarket",
+              "ipa": "/ˈsuːpəˌmɑːkɪt/",
               "zh": "超级市场；超市",
               "pos": "名词",
               "parts": [
@@ -1916,6 +1972,7 @@
             {
               "id": "prefix-super-superstar",
               "en": "superstar",
+              "ipa": "/ˈsuːpəstɑː/",
               "zh": "超级明星",
               "pos": "名词",
               "parts": [
@@ -1940,6 +1997,7 @@
             {
               "id": "prefix-super-superhero",
               "en": "superhero",
+              "ipa": "/ˈsuːpəˌhɪərəʊ/",
               "zh": "超级英雄",
               "pos": "名词",
               "parts": [
@@ -1964,6 +2022,7 @@
             {
               "id": "prefix-super-superpower",
               "en": "superpower",
+              "ipa": "/ˈsuːpəˌpaʊə/",
               "zh": "超能力",
               "pos": "名词",
               "parts": [
@@ -1988,6 +2047,7 @@
             {
               "id": "prefix-super-supercomputer",
               "en": "supercomputer",
+              "ipa": "/ˈsuːpəkəmˌpjuːtə/",
               "zh": "超级计算机",
               "pos": "名词",
               "parts": [
@@ -2027,6 +2087,7 @@
             {
               "id": "prefix-sub-submarine",
               "en": "submarine",
+              "ipa": "/ˌsʌbməˈriːn/",
               "zh": "潜艇；潜水艇",
               "pos": "名词",
               "parts": [
@@ -2051,6 +2112,7 @@
             {
               "id": "prefix-sub-subway",
               "en": "subway",
+              "ipa": "/ˈsʌbweɪ/",
               "zh": "地铁；地下通道",
               "pos": "名词",
               "parts": [
@@ -2075,6 +2137,7 @@
             {
               "id": "prefix-sub-subsoil",
               "en": "subsoil",
+              "ipa": "/ˈsʌbsɔɪl/",
               "zh": "底土；表土下的土层",
               "pos": "名词",
               "parts": [
@@ -2099,6 +2162,7 @@
             {
               "id": "prefix-sub-subheading",
               "en": "subheading",
+              "ipa": "/ˈsʌbˌhedɪŋ/",
               "zh": "小标题；副标题",
               "pos": "名词",
               "parts": [
@@ -2123,6 +2187,7 @@
             {
               "id": "prefix-sub-subgroup",
               "en": "subgroup",
+              "ipa": "/ˈsʌbˌɡruːp/",
               "zh": "小组；子群",
               "pos": "名词",
               "parts": [
@@ -2162,6 +2227,7 @@
             {
               "id": "prefix-mid-midday",
               "en": "midday",
+              "ipa": "/ˌmɪdˈdeɪ/",
               "zh": "正午；中午",
               "pos": "名词",
               "parts": [
@@ -2186,6 +2252,7 @@
             {
               "id": "prefix-mid-midnight",
               "en": "midnight",
+              "ipa": "/ˈmɪdnaɪt/",
               "zh": "午夜",
               "pos": "名词",
               "parts": [
@@ -2210,6 +2277,7 @@
             {
               "id": "prefix-mid-midway",
               "en": "midway",
+              "ipa": "/ˌmɪdˈweɪ/",
               "zh": "在中途；在中间",
               "pos": "副词",
               "parts": [
@@ -2234,6 +2302,7 @@
             {
               "id": "prefix-mid-midterm",
               "en": "midterm",
+              "ipa": "/ˈmɪdtɜːm/",
               "zh": "期中考试",
               "pos": "名词",
               "parts": [
@@ -2258,6 +2327,7 @@
             {
               "id": "prefix-mid-midsummer",
               "en": "midsummer",
+              "ipa": "/ˌmɪdˈsʌmə/",
               "zh": "仲夏；夏至前后",
               "pos": "名词",
               "parts": [
@@ -2297,6 +2367,7 @@
             {
               "id": "prefix-out-outrun",
               "en": "outrun",
+              "ipa": "/ˌaʊtˈrʌn/",
               "zh": "跑得比……快；跑赢",
               "pos": "动词",
               "parts": [
@@ -2321,6 +2392,7 @@
             {
               "id": "prefix-out-outnumber",
               "en": "outnumber",
+              "ipa": "/ˌaʊtˈnʌmbə/",
               "zh": "在数量上超过",
               "pos": "动词",
               "parts": [
@@ -2345,6 +2417,7 @@
             {
               "id": "prefix-out-outgrow",
               "en": "outgrow",
+              "ipa": "/ˌaʊtˈɡrəʊ/",
               "zh": "长大到穿不下；长得超过",
               "pos": "动词",
               "parts": [
@@ -2369,6 +2442,7 @@
             {
               "id": "prefix-out-outlive",
               "en": "outlive",
+              "ipa": "/ˌaʊtˈlɪv/",
               "zh": "比……活得久",
               "pos": "动词",
               "parts": [
@@ -2393,6 +2467,7 @@
             {
               "id": "prefix-out-outshine",
               "en": "outshine",
+              "ipa": "/ˌaʊtˈʃaɪn/",
               "zh": "比……更亮；比……更出色",
               "pos": "动词",
               "parts": [
@@ -2433,6 +2508,7 @@
             {
               "id": "prefix-semi-semicircle",
               "en": "semicircle",
+              "ipa": "/ˈsemiˌsɜːkəl/",
               "zh": "半圆；半圆形",
               "pos": "名词",
               "parts": [
@@ -2457,6 +2533,7 @@
             {
               "id": "prefix-semi-semicircular",
               "en": "semicircular",
+              "ipa": "/ˌsemiˈsɜːkjələ/",
               "zh": "半圆形的",
               "pos": "形容词",
               "parts": [
@@ -2481,6 +2558,7 @@
             {
               "id": "prefix-semi-semiannual",
               "en": "semiannual",
+              "ipa": "/ˌsemiˈænjuəl/",
               "zh": "每半年一次的；一年两次的",
               "pos": "形容词",
               "parts": [
@@ -2505,6 +2583,7 @@
             {
               "id": "prefix-semi-semifinal",
               "en": "semifinal",
+              "ipa": "/ˌsemiˈfaɪnəl/",
               "zh": "半决赛",
               "pos": "名词",
               "parts": [
@@ -2529,6 +2608,7 @@
             {
               "id": "prefix-semi-semicolon",
               "en": "semicolon",
+              "ipa": "/ˌsemiˈkəʊlɒn/",
               "zh": "分号",
               "pos": "名词",
               "parts": [
@@ -2569,6 +2649,7 @@
             {
               "id": "prefix-bi-biped",
               "en": "biped",
+              "ipa": "/ˈbaɪped/",
               "zh": "两足动物",
               "pos": "名词",
               "parts": [
@@ -2593,6 +2674,7 @@
             {
               "id": "prefix-bi-bilingual",
               "en": "bilingual",
+              "ipa": "/ˌbaɪˈlɪŋɡwəl/",
               "zh": "双语的；会用两种语言的",
               "pos": "形容词",
               "parts": [
@@ -2622,6 +2704,7 @@
             {
               "id": "prefix-bi-bifocal",
               "en": "bifocal",
+              "ipa": "/ˌbaɪˈfəʊkəl/",
               "zh": "双焦点的",
               "pos": "形容词",
               "parts": [
@@ -2646,6 +2729,7 @@
             {
               "id": "prefix-bi-bisect",
               "en": "bisect",
+              "ipa": "/baɪˈsekt/",
               "zh": "把……平分成两部分",
               "pos": "动词",
               "parts": [
@@ -2670,6 +2754,7 @@
             {
               "id": "prefix-bi-bivalve",
               "en": "bivalve",
+              "ipa": "/ˈbaɪvælv/",
               "zh": "双壳类动物",
               "pos": "名词",
               "parts": [
@@ -2710,6 +2795,7 @@
             {
               "id": "prefix-tri-triangle",
               "en": "triangle",
+              "ipa": "/ˈtraɪæŋɡəl/",
               "zh": "三角形",
               "pos": "名词",
               "parts": [
@@ -2734,6 +2820,7 @@
             {
               "id": "prefix-tri-tripod",
               "en": "tripod",
+              "ipa": "/ˈtraɪpɒd/",
               "zh": "三脚架",
               "pos": "名词",
               "parts": [
@@ -2758,6 +2845,7 @@
             {
               "id": "prefix-tri-tricolour",
               "en": "tricolour",
+              "ipa": "/ˈtrɪkələ/",
               "zh": "三色旗",
               "pos": "名词",
               "parts": [
@@ -2782,6 +2870,7 @@
             {
               "id": "prefix-tri-trilingual",
               "en": "trilingual",
+              "ipa": "/ˌtraɪˈlɪŋɡwəl/",
               "zh": "三语的；会用三种语言的",
               "pos": "形容词",
               "parts": [
@@ -2811,6 +2900,7 @@
             {
               "id": "prefix-tri-triathlon",
               "en": "triathlon",
+              "ipa": "/traɪˈæθlɒn/",
               "zh": "铁人三项赛",
               "pos": "名词",
               "parts": [
@@ -2851,6 +2941,7 @@
             {
               "id": "prefix-multi-multilingual",
               "en": "multilingual",
+              "ipa": "/ˌmʌltiˈlɪŋɡwəl/",
               "zh": "多语的；会用多种语言的",
               "pos": "形容词",
               "parts": [
@@ -2880,6 +2971,7 @@
             {
               "id": "prefix-multi-multicoloured",
               "en": "multicoloured",
+              "ipa": "/ˌmʌltiˈkʌləd/",
               "zh": "五颜六色的",
               "pos": "形容词",
               "parts": [
@@ -2904,6 +2996,7 @@
             {
               "id": "prefix-multi-multicultural",
               "en": "multicultural",
+              "ipa": "/ˌmʌltiˈkʌltʃərəl/",
               "zh": "多元文化的",
               "pos": "形容词",
               "parts": [
@@ -2928,6 +3021,7 @@
             {
               "id": "prefix-multi-multimedia",
               "en": "multimedia",
+              "ipa": "/ˌmʌltiˈmiːdiə/",
               "zh": "多媒体的",
               "pos": "形容词",
               "parts": [
@@ -2952,6 +3046,7 @@
             {
               "id": "prefix-multi-multipurpose",
               "en": "multipurpose",
+              "ipa": "/ˌmʌltiˈpɜːpəs/",
               "zh": "多用途的",
               "pos": "形容词",
               "parts": [
@@ -2992,6 +3087,7 @@
             {
               "id": "prefix-post-postgraduate",
               "en": "postgraduate",
+              "ipa": "/ˌpəʊstˈɡrædʒuət/",
               "zh": "研究生",
               "pos": "名词",
               "parts": [
@@ -3016,6 +3112,7 @@
             {
               "id": "prefix-post-postdoctoral",
               "en": "postdoctoral",
+              "ipa": "/ˌpəʊstˈdɒktərəl/",
               "zh": "博士后的",
               "pos": "形容词",
               "parts": [
@@ -3040,6 +3137,7 @@
             {
               "id": "prefix-post-postnatal",
               "en": "postnatal",
+              "ipa": "/ˌpəʊstˈneɪtəl/",
               "zh": "出生后的；产后的",
               "pos": "形容词",
               "parts": [
@@ -3064,6 +3162,7 @@
             {
               "id": "prefix-post-postwar",
               "en": "postwar",
+              "ipa": "/ˈpəʊstwɔː/",
               "zh": "战后的",
               "pos": "形容词",
               "parts": [
@@ -3088,6 +3187,7 @@
             {
               "id": "prefix-post-postseason",
               "en": "postseason",
+              "ipa": "/ˌpəʊstˈsiːzən/",
               "zh": "季后赛阶段",
               "pos": "名词",
               "parts": [
@@ -3128,6 +3228,7 @@
             {
               "id": "prefix-trans-transoceanic",
               "en": "transoceanic",
+              "ipa": "/ˌtrænzəʊʃiˈænɪk/",
               "zh": "跨洋的",
               "pos": "形容词",
               "parts": [
@@ -3152,6 +3253,7 @@
             {
               "id": "prefix-trans-transatlantic",
               "en": "transatlantic",
+              "ipa": "/ˌtrænzətˈlæntɪk/",
               "zh": "横跨大西洋的",
               "pos": "形容词",
               "parts": [
@@ -3176,6 +3278,7 @@
             {
               "id": "prefix-trans-transcontinental",
               "en": "transcontinental",
+              "ipa": "/ˌtrænzkɒntɪˈnentəl/",
               "zh": "横贯大陆的",
               "pos": "形容词",
               "parts": [
@@ -3200,6 +3303,7 @@
             {
               "id": "prefix-trans-transnational",
               "en": "transnational",
+              "ipa": "/ˌtrænzˈnæʃənəl/",
               "zh": "跨国的",
               "pos": "形容词",
               "parts": [
@@ -3224,6 +3328,7 @@
             {
               "id": "prefix-trans-transplant",
               "en": "transplant",
+              "ipa": "/trænˈsplɑːnt/",
               "zh": "移栽；移植",
               "pos": "动词",
               "parts": [
@@ -3263,6 +3368,7 @@
             {
               "id": "prefix-co-coworker",
               "en": "coworker",
+              "ipa": "/ˈkəʊwɜːkə/",
               "zh": "同事",
               "pos": "名词",
               "parts": [
@@ -3287,6 +3393,7 @@
             {
               "id": "prefix-co-coauthor",
               "en": "coauthor",
+              "ipa": "/kəʊˈɔːθə/",
               "zh": "合著者",
               "pos": "名词",
               "parts": [
@@ -3311,6 +3418,7 @@
             {
               "id": "prefix-co-copilot",
               "en": "copilot",
+              "ipa": "/ˈkəʊˌpaɪlət/",
               "zh": "副驾驶员",
               "pos": "名词",
               "parts": [
@@ -3335,6 +3443,7 @@
             {
               "id": "prefix-co-cooperate",
               "en": "cooperate",
+              "ipa": "/kəʊˈɒpəreɪt/",
               "zh": "合作；协作",
               "pos": "动词",
               "parts": [
@@ -3359,6 +3468,7 @@
             {
               "id": "prefix-co-coexist",
               "en": "coexist",
+              "ipa": "/ˌkəʊɪɡˈzɪst/",
               "zh": "共存",
               "pos": "动词",
               "parts": [
@@ -3399,6 +3509,7 @@
             {
               "id": "prefix-fore-forehead",
               "en": "forehead",
+              "ipa": "/ˈfɒrɪd/",
               "zh": "额头；前额",
               "pos": "名词",
               "parts": [
@@ -3423,6 +3534,7 @@
             {
               "id": "prefix-fore-forearm",
               "en": "forearm",
+              "ipa": "/ˈfɔːrɑːm/",
               "zh": "前臂",
               "pos": "名词",
               "parts": [
@@ -3447,6 +3559,7 @@
             {
               "id": "prefix-fore-foreword",
               "en": "foreword",
+              "ipa": "/ˈfɔːwɜːd/",
               "zh": "前言；序言",
               "pos": "名词",
               "parts": [
@@ -3471,6 +3584,7 @@
             {
               "id": "prefix-fore-foresee",
               "en": "foresee",
+              "ipa": "/fɔːˈsiː/",
               "zh": "预见；预料",
               "pos": "动词",
               "parts": [
@@ -3495,6 +3609,7 @@
             {
               "id": "prefix-fore-foretell",
               "en": "foretell",
+              "ipa": "/fɔːˈtel/",
               "zh": "预言；预示",
               "pos": "动词",
               "parts": [
@@ -3534,6 +3649,7 @@
             {
               "id": "prefix-mini-minibus",
               "en": "minibus",
+              "ipa": "/ˈmɪnibʌs/",
               "zh": "小型客车；小巴",
               "pos": "名词",
               "parts": [
@@ -3558,6 +3674,7 @@
             {
               "id": "prefix-mini-minivan",
               "en": "minivan",
+              "ipa": "/ˈmɪnivæn/",
               "zh": "小型厢式客车",
               "pos": "名词",
               "parts": [
@@ -3582,6 +3699,7 @@
             {
               "id": "prefix-mini-miniskirt",
               "en": "miniskirt",
+              "ipa": "/ˈmɪniˌskɜːt/",
               "zh": "迷你裙；超短裙",
               "pos": "名词",
               "parts": [
@@ -3606,6 +3724,7 @@
             {
               "id": "prefix-mini-miniseries",
               "en": "miniseries",
+              "ipa": "/ˈmɪniˌsɪəriːz/",
               "zh": "迷你剧；短篇连续剧",
               "pos": "名词",
               "parts": [
@@ -3630,6 +3749,7 @@
             {
               "id": "prefix-mini-minibar",
               "en": "minibar",
+              "ipa": "/ˈmɪnibɑː/",
               "zh": "客房小冰箱；迷你吧",
               "pos": "名词",
               "parts": [
@@ -3670,6 +3790,7 @@
             {
               "id": "prefix-up-uphill",
               "en": "uphill",
+              "ipa": "/ˌʌpˈhɪl/",
               "zh": "向坡上；上坡",
               "pos": "副词",
               "parts": [
@@ -3694,6 +3815,7 @@
             {
               "id": "prefix-up-upstairs",
               "en": "upstairs",
+              "ipa": "/ˌʌpˈsteəz/",
               "zh": "在楼上；往楼上",
               "pos": "副词",
               "parts": [
@@ -3718,6 +3840,7 @@
             {
               "id": "prefix-up-upstream",
               "en": "upstream",
+              "ipa": "/ˌʌpˈstriːm/",
               "zh": "向上游；逆流而上",
               "pos": "副词",
               "parts": [
@@ -3742,6 +3865,7 @@
             {
               "id": "prefix-up-upgrade",
               "en": "upgrade",
+              "ipa": "/ʌpˈɡreɪd/",
               "zh": "升级；改进",
               "pos": "动词",
               "parts": [
@@ -3766,6 +3890,7 @@
             {
               "id": "prefix-up-uplift",
               "en": "uplift",
+              "ipa": "/ʌpˈlɪft/",
               "zh": "鼓舞；使振奋",
               "pos": "动词",
               "parts": [
@@ -3815,6 +3940,7 @@
             {
               "id": "suffix-ful-helpful",
               "en": "helpful",
+              "ipa": "/ˈhelpfəl/",
               "zh": "有帮助的",
               "pos": "形容词",
               "parts": [
@@ -3839,6 +3965,7 @@
             {
               "id": "suffix-ful-careful",
               "en": "careful",
+              "ipa": "/ˈkeəfəl/",
               "zh": "小心的；认真的",
               "pos": "形容词",
               "parts": [
@@ -3863,6 +3990,7 @@
             {
               "id": "suffix-ful-useful",
               "en": "useful",
+              "ipa": "/ˈjuːsfəl/",
               "zh": "有用的",
               "pos": "形容词",
               "parts": [
@@ -3887,6 +4015,7 @@
             {
               "id": "suffix-ful-hopeful",
               "en": "hopeful",
+              "ipa": "/ˈhəʊpfəl/",
               "zh": "抱有希望的",
               "pos": "形容词",
               "parts": [
@@ -3911,6 +4040,7 @@
             {
               "id": "suffix-ful-wonderful",
               "en": "wonderful",
+              "ipa": "/ˈwʌndəfəl/",
               "zh": "极好的；令人赞叹的",
               "pos": "形容词",
               "parts": [
@@ -3951,6 +4081,7 @@
             {
               "id": "suffix-less-careless",
               "en": "careless",
+              "ipa": "/ˈkeələs/",
               "zh": "粗心的",
               "pos": "形容词",
               "parts": [
@@ -3975,6 +4106,7 @@
             {
               "id": "suffix-less-hopeless",
               "en": "hopeless",
+              "ipa": "/ˈhəʊpləs/",
               "zh": "没有希望的",
               "pos": "形容词",
               "parts": [
@@ -3999,6 +4131,7 @@
             {
               "id": "suffix-less-homeless",
               "en": "homeless",
+              "ipa": "/ˈhəʊmləs/",
               "zh": "无家可归的",
               "pos": "形容词",
               "parts": [
@@ -4023,6 +4156,7 @@
             {
               "id": "suffix-less-useless",
               "en": "useless",
+              "ipa": "/ˈjuːsləs/",
               "zh": "无用的",
               "pos": "形容词",
               "parts": [
@@ -4047,6 +4181,7 @@
             {
               "id": "suffix-less-cloudless",
               "en": "cloudless",
+              "ipa": "/ˈklaʊdləs/",
               "zh": "无云的；晴朗的",
               "pos": "形容词",
               "parts": [
@@ -4087,6 +4222,7 @@
             {
               "id": "suffix-ness-kindness",
               "en": "kindness",
+              "ipa": "/ˈkaɪndnəs/",
               "zh": "善意；善良",
               "pos": "名词",
               "parts": [
@@ -4111,6 +4247,7 @@
             {
               "id": "suffix-ness-happiness",
               "en": "happiness",
+              "ipa": "/ˈhæpinəs/",
               "zh": "幸福；快乐",
               "pos": "名词",
               "parts": [
@@ -4135,6 +4272,7 @@
             {
               "id": "suffix-ness-darkness",
               "en": "darkness",
+              "ipa": "/ˈdɑːknəs/",
               "zh": "黑暗",
               "pos": "名词",
               "parts": [
@@ -4159,6 +4297,7 @@
             {
               "id": "suffix-ness-sadness",
               "en": "sadness",
+              "ipa": "/ˈsædnəs/",
               "zh": "悲伤",
               "pos": "名词",
               "parts": [
@@ -4183,6 +4322,7 @@
             {
               "id": "suffix-ness-illness",
               "en": "illness",
+              "ipa": "/ˈɪlnəs/",
               "zh": "疾病；生病",
               "pos": "名词",
               "parts": [
@@ -4223,6 +4363,7 @@
             {
               "id": "suffix-ment-enjoyment",
               "en": "enjoyment",
+              "ipa": "/ɪnˈdʒɔɪmənt/",
               "zh": "乐趣；享受",
               "pos": "名词",
               "parts": [
@@ -4247,6 +4388,7 @@
             {
               "id": "suffix-ment-movement",
               "en": "movement",
+              "ipa": "/ˈmuːvmənt/",
               "zh": "移动；运动",
               "pos": "名词",
               "parts": [
@@ -4271,6 +4413,7 @@
             {
               "id": "suffix-ment-agreement",
               "en": "agreement",
+              "ipa": "/əˈɡriːmənt/",
               "zh": "同意；协议",
               "pos": "名词",
               "parts": [
@@ -4295,6 +4438,7 @@
             {
               "id": "suffix-ment-improvement",
               "en": "improvement",
+              "ipa": "/ɪmˈpruːvmənt/",
               "zh": "改进；改善",
               "pos": "名词",
               "parts": [
@@ -4335,6 +4479,7 @@
             {
               "id": "suffix-er-teacher",
               "en": "teacher",
+              "ipa": "/ˈtiːtʃə/",
               "zh": "教师",
               "pos": "名词",
               "parts": [
@@ -4359,6 +4504,7 @@
             {
               "id": "suffix-er-reader",
               "en": "reader",
+              "ipa": "/ˈriːdə/",
               "zh": "读者",
               "pos": "名词",
               "parts": [
@@ -4383,6 +4529,7 @@
             {
               "id": "suffix-er-writer",
               "en": "writer",
+              "ipa": "/ˈraɪtə/",
               "zh": "作者；作家",
               "pos": "名词",
               "parts": [
@@ -4407,6 +4554,7 @@
             {
               "id": "suffix-er-runner",
               "en": "runner",
+              "ipa": "/ˈrʌnə/",
               "zh": "跑步者",
               "pos": "名词",
               "parts": [
@@ -4431,6 +4579,7 @@
             {
               "id": "suffix-er-farmer",
               "en": "farmer",
+              "ipa": "/ˈfɑːmə/",
               "zh": "农民；农场主",
               "pos": "名词",
               "parts": [
@@ -4455,6 +4604,7 @@
             {
               "id": "suffix-er-painter",
               "en": "painter",
+              "ipa": "/ˈpeɪntə/",
               "zh": "画家；油漆工",
               "pos": "名词",
               "parts": [
@@ -4479,6 +4629,7 @@
             {
               "id": "suffix-er-worker",
               "en": "worker",
+              "ipa": "/ˈwɜːkə/",
               "zh": "工人；工作者",
               "pos": "名词",
               "parts": [
@@ -4503,6 +4654,7 @@
             {
               "id": "suffix-er-driver",
               "en": "driver",
+              "ipa": "/ˈdraɪvə/",
               "zh": "司机；驾驶员",
               "pos": "名词",
               "parts": [
@@ -4543,6 +4695,7 @@
             {
               "id": "suffix-able-readable",
               "en": "readable",
+              "ipa": "/ˈriːdəbəl/",
               "zh": "易读的；可读的",
               "pos": "形容词",
               "parts": [
@@ -4567,6 +4720,7 @@
             {
               "id": "suffix-able-washable",
               "en": "washable",
+              "ipa": "/ˈwɒʃəbəl/",
               "zh": "可洗的",
               "pos": "形容词",
               "parts": [
@@ -4591,6 +4745,7 @@
             {
               "id": "suffix-able-drinkable",
               "en": "drinkable",
+              "ipa": "/ˈdrɪŋkəbəl/",
               "zh": "可以饮用的",
               "pos": "形容词",
               "parts": [
@@ -4615,6 +4770,7 @@
             {
               "id": "suffix-able-reusable",
               "en": "reusable",
+              "ipa": "/ˌriːˈjuːzəbəl/",
               "zh": "可重复使用的",
               "pos": "形容词",
               "parts": [
@@ -4660,6 +4816,7 @@
             {
               "id": "suffix-ly-slowly",
               "en": "slowly",
+              "ipa": "/ˈsləʊli/",
               "zh": "慢慢地",
               "pos": "副词",
               "parts": [
@@ -4684,6 +4841,7 @@
             {
               "id": "suffix-ly-quickly",
               "en": "quickly",
+              "ipa": "/ˈkwɪkli/",
               "zh": "迅速地",
               "pos": "副词",
               "parts": [
@@ -4708,6 +4866,7 @@
             {
               "id": "suffix-ly-happily",
               "en": "happily",
+              "ipa": "/ˈhæpɪli/",
               "zh": "快乐地",
               "pos": "副词",
               "parts": [
@@ -4732,6 +4891,7 @@
             {
               "id": "suffix-ly-carefully",
               "en": "carefully",
+              "ipa": "/ˈkeəfəli/",
               "zh": "小心地；认真地",
               "pos": "副词",
               "parts": [
@@ -4778,6 +4938,7 @@
             {
               "id": "suffix-ion-action",
               "en": "action",
+              "ipa": "/ˈækʃən/",
               "zh": "行动；动作",
               "pos": "名词",
               "parts": [
@@ -4802,6 +4963,7 @@
             {
               "id": "suffix-ion-invention",
               "en": "invention",
+              "ipa": "/ɪnˈvenʃən/",
               "zh": "发明；发明物",
               "pos": "名词",
               "parts": [
@@ -4826,6 +4988,7 @@
             {
               "id": "suffix-ion-collection",
               "en": "collection",
+              "ipa": "/kəˈlekʃən/",
               "zh": "收集；收藏品",
               "pos": "名词",
               "parts": [
@@ -4850,6 +5013,7 @@
             {
               "id": "suffix-ion-creation",
               "en": "creation",
+              "ipa": "/kriˈeɪʃən/",
               "zh": "创造；作品",
               "pos": "名词",
               "parts": [
@@ -4874,6 +5038,7 @@
             {
               "id": "suffix-ion-prediction",
               "en": "prediction",
+              "ipa": "/prɪˈdɪkʃən/",
               "zh": "预测；预言",
               "pos": "名词",
               "parts": [
@@ -4919,6 +5084,7 @@
             {
               "id": "suffix-y-rainy",
               "en": "rainy",
+              "ipa": "/ˈreɪni/",
               "zh": "下雨的；多雨的",
               "pos": "形容词",
               "parts": [
@@ -4943,6 +5109,7 @@
             {
               "id": "suffix-y-windy",
               "en": "windy",
+              "ipa": "/ˈwɪndi/",
               "zh": "有风的；风大的",
               "pos": "形容词",
               "parts": [
@@ -4967,6 +5134,7 @@
             {
               "id": "suffix-y-cloudy",
               "en": "cloudy",
+              "ipa": "/ˈklaʊdi/",
               "zh": "多云的；阴天的",
               "pos": "形容词",
               "parts": [
@@ -4991,6 +5159,7 @@
             {
               "id": "suffix-y-sunny",
               "en": "sunny",
+              "ipa": "/ˈsʌni/",
               "zh": "阳光明媚的；晴朗的",
               "pos": "形容词",
               "parts": [
@@ -5015,6 +5184,7 @@
             {
               "id": "suffix-y-snowy",
               "en": "snowy",
+              "ipa": "/ˈsnəʊi/",
               "zh": "多雪的；被雪覆盖的",
               "pos": "形容词",
               "parts": [
@@ -5055,6 +5225,7 @@
             {
               "id": "suffix-ist-artist",
               "en": "artist",
+              "ipa": "/ˈɑːtɪst/",
               "zh": "艺术家",
               "pos": "名词",
               "parts": [
@@ -5079,6 +5250,7 @@
             {
               "id": "suffix-ist-scientist",
               "en": "scientist",
+              "ipa": "/ˈsaɪəntɪst/",
               "zh": "科学家",
               "pos": "名词",
               "parts": [
@@ -5103,6 +5275,7 @@
             {
               "id": "suffix-ist-pianist",
               "en": "pianist",
+              "ipa": "/ˈpiːənɪst/",
               "zh": "钢琴演奏者；钢琴家",
               "pos": "名词",
               "parts": [
@@ -5127,6 +5300,7 @@
             {
               "id": "suffix-ist-violinist",
               "en": "violinist",
+              "ipa": "/ˌvaɪəˈlɪnɪst/",
               "zh": "小提琴演奏者；小提琴家",
               "pos": "名词",
               "parts": [
@@ -5151,6 +5325,7 @@
             {
               "id": "suffix-ist-cyclist",
               "en": "cyclist",
+              "ipa": "/ˈsaɪklɪst/",
               "zh": "骑自行车的人",
               "pos": "名词",
               "parts": [
@@ -5191,6 +5366,7 @@
             {
               "id": "suffix-or-actor",
               "en": "actor",
+              "ipa": "/ˈæktə/",
               "zh": "演员",
               "pos": "名词",
               "parts": [
@@ -5215,6 +5391,7 @@
             {
               "id": "suffix-or-inventor",
               "en": "inventor",
+              "ipa": "/ɪnˈventə/",
               "zh": "发明家；发明者",
               "pos": "名词",
               "parts": [
@@ -5239,6 +5416,7 @@
             {
               "id": "suffix-or-visitor",
               "en": "visitor",
+              "ipa": "/ˈvɪzɪtə/",
               "zh": "参观者；访客",
               "pos": "名词",
               "parts": [
@@ -5263,6 +5441,7 @@
             {
               "id": "suffix-or-director",
               "en": "director",
+              "ipa": "/dɪˈrektə/",
               "zh": "导演；负责人",
               "pos": "名词",
               "parts": [
@@ -5287,6 +5466,7 @@
             {
               "id": "suffix-or-inspector",
               "en": "inspector",
+              "ipa": "/ɪnˈspektə/",
               "zh": "检查员",
               "pos": "名词",
               "parts": [
@@ -5331,6 +5511,7 @@
             {
               "id": "suffix-ish-greenish",
               "en": "greenish",
+              "ipa": "/ˈɡriːnɪʃ/",
               "zh": "带绿色的；泛绿的",
               "pos": "形容词",
               "parts": [
@@ -5355,6 +5536,7 @@
             {
               "id": "suffix-ish-reddish",
               "en": "reddish",
+              "ipa": "/ˈredɪʃ/",
               "zh": "微红的；带红色的",
               "pos": "形容词",
               "parts": [
@@ -5379,6 +5561,7 @@
             {
               "id": "suffix-ish-longish",
               "en": "longish",
+              "ipa": "/ˈlɒŋɪʃ/",
               "zh": "稍长的；较长的",
               "pos": "形容词",
               "parts": [
@@ -5403,6 +5586,7 @@
             {
               "id": "suffix-ish-childish",
               "en": "childish",
+              "ipa": "/ˈtʃaɪldɪʃ/",
               "zh": "幼稚的；孩子气的",
               "pos": "形容词",
               "parts": [
@@ -5427,6 +5611,7 @@
             {
               "id": "suffix-ish-foolish",
               "en": "foolish",
+              "ipa": "/ˈfuːlɪʃ/",
               "zh": "愚蠢的；不明智的",
               "pos": "形容词",
               "parts": [
@@ -5467,6 +5652,7 @@
             {
               "id": "suffix-ous-dangerous",
               "en": "dangerous",
+              "ipa": "/ˈdeɪndʒərəs/",
               "zh": "危险的",
               "pos": "形容词",
               "parts": [
@@ -5491,6 +5677,7 @@
             {
               "id": "suffix-ous-poisonous",
               "en": "poisonous",
+              "ipa": "/ˈpɔɪzənəs/",
               "zh": "有毒的",
               "pos": "形容词",
               "parts": [
@@ -5515,6 +5702,7 @@
             {
               "id": "suffix-ous-mountainous",
               "en": "mountainous",
+              "ipa": "/ˈmaʊntɪnəs/",
               "zh": "多山的",
               "pos": "形容词",
               "parts": [
@@ -5539,6 +5727,7 @@
             {
               "id": "suffix-ous-famous",
               "en": "famous",
+              "ipa": "/ˈfeɪməs/",
               "zh": "出名的；著名的",
               "pos": "形容词",
               "parts": [
@@ -5563,6 +5752,7 @@
             {
               "id": "suffix-ous-nervous",
               "en": "nervous",
+              "ipa": "/ˈnɜːvəs/",
               "zh": "紧张的；神经系统的",
               "pos": "形容词",
               "parts": [
@@ -5603,6 +5793,7 @@
             {
               "id": "suffix-al-musical",
               "en": "musical",
+              "ipa": "/ˈmjuːzɪkəl/",
               "zh": "音乐的；有音乐天赋的",
               "pos": "形容词",
               "parts": [
@@ -5627,6 +5818,7 @@
             {
               "id": "suffix-al-seasonal",
               "en": "seasonal",
+              "ipa": "/ˈsiːzənəl/",
               "zh": "季节性的；当季的",
               "pos": "形容词",
               "parts": [
@@ -5651,6 +5843,7 @@
             {
               "id": "suffix-al-personal",
               "en": "personal",
+              "ipa": "/ˈpɜːsənəl/",
               "zh": "个人的；私人的",
               "pos": "形容词",
               "parts": [
@@ -5675,6 +5868,7 @@
             {
               "id": "suffix-al-national",
               "en": "national",
+              "ipa": "/ˈnæʃənəl/",
               "zh": "国家的；全国的",
               "pos": "形容词",
               "parts": [
@@ -5699,6 +5893,7 @@
             {
               "id": "suffix-al-natural",
               "en": "natural",
+              "ipa": "/ˈnætʃərəl/",
               "zh": "自然的；天然的",
               "pos": "形容词",
               "parts": [
@@ -5739,6 +5934,7 @@
             {
               "id": "suffix-ic-magnetic",
               "en": "magnetic",
+              "ipa": "/mæɡˈnetɪk/",
               "zh": "有磁性的；磁的",
               "pos": "形容词",
               "parts": [
@@ -5763,6 +5959,7 @@
             {
               "id": "suffix-ic-volcanic",
               "en": "volcanic",
+              "ipa": "/vɒlˈkænɪk/",
               "zh": "火山的；火山形成的",
               "pos": "形容词",
               "parts": [
@@ -5787,6 +5984,7 @@
             {
               "id": "suffix-ic-poetic",
               "en": "poetic",
+              "ipa": "/pəʊˈetɪk/",
               "zh": "诗歌的；富有诗意的",
               "pos": "形容词",
               "parts": [
@@ -5811,6 +6009,7 @@
             {
               "id": "suffix-ic-rhythmic",
               "en": "rhythmic",
+              "ipa": "/ˈrɪðmɪk/",
               "zh": "有节奏的；韵律的",
               "pos": "形容词",
               "parts": [
@@ -5835,6 +6034,7 @@
             {
               "id": "suffix-ic-heroic",
               "en": "heroic",
+              "ipa": "/hɪˈrəʊɪk/",
               "zh": "英勇的；英雄般的",
               "pos": "形容词",
               "parts": [
@@ -5875,6 +6075,7 @@
             {
               "id": "suffix-ship-friendship",
               "en": "friendship",
+              "ipa": "/ˈfrendʃɪp/",
               "zh": "友谊；友情",
               "pos": "名词",
               "parts": [
@@ -5899,6 +6100,7 @@
             {
               "id": "suffix-ship-membership",
               "en": "membership",
+              "ipa": "/ˈmembəʃɪp/",
               "zh": "会员资格；成员身份",
               "pos": "名词",
               "parts": [
@@ -5923,6 +6125,7 @@
             {
               "id": "suffix-ship-partnership",
               "en": "partnership",
+              "ipa": "/ˈpɑːtnəʃɪp/",
               "zh": "合作关系；伙伴关系",
               "pos": "名词",
               "parts": [
@@ -5947,6 +6150,7 @@
             {
               "id": "suffix-ship-leadership",
               "en": "leadership",
+              "ipa": "/ˈliːdəʃɪp/",
               "zh": "领导能力；领导",
               "pos": "名词",
               "parts": [
@@ -5971,6 +6175,7 @@
             {
               "id": "suffix-ship-ownership",
               "en": "ownership",
+              "ipa": "/ˈəʊnəʃɪp/",
               "zh": "所有权",
               "pos": "名词",
               "parts": [
@@ -6011,6 +6216,7 @@
             {
               "id": "suffix-hood-childhood",
               "en": "childhood",
+              "ipa": "/ˈtʃaɪldhʊd/",
               "zh": "童年",
               "pos": "名词",
               "parts": [
@@ -6035,6 +6241,7 @@
             {
               "id": "suffix-hood-adulthood",
               "en": "adulthood",
+              "ipa": "/ˈædʌlthʊd/",
               "zh": "成年期",
               "pos": "名词",
               "parts": [
@@ -6059,6 +6266,7 @@
             {
               "id": "suffix-hood-parenthood",
               "en": "parenthood",
+              "ipa": "/ˈpeərənthʊd/",
               "zh": "父母身份；为人父母的阶段",
               "pos": "名词",
               "parts": [
@@ -6083,6 +6291,7 @@
             {
               "id": "suffix-hood-neighbourhood",
               "en": "neighbourhood",
+              "ipa": "/ˈneɪbəhʊd/",
               "zh": "街区；社区",
               "pos": "名词",
               "parts": [
@@ -6107,6 +6316,7 @@
             {
               "id": "suffix-hood-brotherhood",
               "en": "brotherhood",
+              "ipa": "/ˈbrʌðəhʊd/",
               "zh": "兄弟情谊；同袍之情",
               "pos": "名词",
               "parts": [
@@ -6147,6 +6357,7 @@
             {
               "id": "suffix-en-darken",
               "en": "darken",
+              "ipa": "/ˈdɑːkən/",
               "zh": "变暗；使变暗",
               "pos": "动词",
               "parts": [
@@ -6171,6 +6382,7 @@
             {
               "id": "suffix-en-soften",
               "en": "soften",
+              "ipa": "/ˈsɒfən/",
               "zh": "变软；使变软",
               "pos": "动词",
               "parts": [
@@ -6195,6 +6407,7 @@
             {
               "id": "suffix-en-shorten",
               "en": "shorten",
+              "ipa": "/ˈʃɔːtən/",
               "zh": "缩短",
               "pos": "动词",
               "parts": [
@@ -6219,6 +6432,7 @@
             {
               "id": "suffix-en-sharpen",
               "en": "sharpen",
+              "ipa": "/ˈʃɑːpən/",
               "zh": "削尖；磨快",
               "pos": "动词",
               "parts": [
@@ -6243,6 +6457,7 @@
             {
               "id": "suffix-en-widen",
               "en": "widen",
+              "ipa": "/ˈwaɪdən/",
               "zh": "变宽；加宽",
               "pos": "动词",
               "parts": [
@@ -6283,6 +6498,7 @@
             {
               "id": "suffix-ive-creative",
               "en": "creative",
+              "ipa": "/kriˈeɪtɪv/",
               "zh": "有创造力的；有创意的",
               "pos": "形容词",
               "parts": [
@@ -6307,6 +6523,7 @@
             {
               "id": "suffix-ive-supportive",
               "en": "supportive",
+              "ipa": "/səˈpɔːtɪv/",
               "zh": "给予支持的；鼓励人的",
               "pos": "形容词",
               "parts": [
@@ -6331,6 +6548,7 @@
             {
               "id": "suffix-ive-protective",
               "en": "protective",
+              "ipa": "/prəˈtektɪv/",
               "zh": "有保护作用的；防护的",
               "pos": "形容词",
               "parts": [
@@ -6355,6 +6573,7 @@
             {
               "id": "suffix-ive-reflective",
               "en": "reflective",
+              "ipa": "/rɪˈflektɪv/",
               "zh": "反光的；善于思考的",
               "pos": "形容词",
               "parts": [
@@ -6379,6 +6598,7 @@
             {
               "id": "suffix-ive-decorative",
               "en": "decorative",
+              "ipa": "/ˈdekərətɪv/",
               "zh": "装饰性的",
               "pos": "形容词",
               "parts": [
@@ -6419,6 +6639,7 @@
             {
               "id": "suffix-ity-reality",
               "en": "reality",
+              "ipa": "/riˈæləti/",
               "zh": "现实；真实情况",
               "pos": "名词",
               "parts": [
@@ -6443,6 +6664,7 @@
             {
               "id": "suffix-ity-popularity",
               "en": "popularity",
+              "ipa": "/ˌpɒpjəˈlærəti/",
               "zh": "受欢迎程度；人气",
               "pos": "名词",
               "parts": [
@@ -6467,6 +6689,7 @@
             {
               "id": "suffix-ity-similarity",
               "en": "similarity",
+              "ipa": "/ˌsɪmɪˈlærəti/",
               "zh": "相似之处；相似性",
               "pos": "名词",
               "parts": [
@@ -6491,6 +6714,7 @@
             {
               "id": "suffix-ity-possibility",
               "en": "possibility",
+              "ipa": "/ˌpɒsəˈbɪləti/",
               "zh": "可能性；可能的选择",
               "pos": "名词",
               "parts": [
@@ -6515,6 +6739,7 @@
             {
               "id": "suffix-ity-creativity",
               "en": "creativity",
+              "ipa": "/ˌkriːeɪˈtɪvɪti/",
               "zh": "创造力；创意",
               "pos": "名词",
               "parts": [
@@ -6555,6 +6780,7 @@
             {
               "id": "suffix-ise-modernise",
               "en": "modernise",
+              "ipa": "/ˈmɒdənaɪz/",
               "zh": "使现代化；更新",
               "pos": "动词",
               "parts": [
@@ -6579,6 +6805,7 @@
             {
               "id": "suffix-ise-finalise",
               "en": "finalise",
+              "ipa": "/ˈfaɪnəlaɪz/",
               "zh": "最后确定；定稿",
               "pos": "动词",
               "parts": [
@@ -6603,6 +6830,7 @@
             {
               "id": "suffix-ise-visualise",
               "en": "visualise",
+              "ipa": "/ˈvɪʒuəlaɪz/",
               "zh": "在脑海中想象；使形象化",
               "pos": "动词",
               "parts": [
@@ -6627,6 +6855,7 @@
             {
               "id": "suffix-ise-familiarise",
               "en": "familiarise",
+              "ipa": "/fəˈmɪliəraɪz/",
               "zh": "使熟悉",
               "pos": "动词",
               "parts": [
@@ -6651,6 +6880,7 @@
             {
               "id": "suffix-ise-crystallise",
               "en": "crystallise",
+              "ipa": "/ˈkrɪstəlaɪz/",
               "zh": "结晶；使结晶",
               "pos": "动词",
               "parts": [
@@ -6690,6 +6920,7 @@
             {
               "id": "suffix-ward-upward",
               "en": "upward",
+              "ipa": "/ˈʌpwəd/",
               "zh": "向上",
               "pos": "副词",
               "parts": [
@@ -6714,6 +6945,7 @@
             {
               "id": "suffix-ward-downward",
               "en": "downward",
+              "ipa": "/ˈdaʊnwəd/",
               "zh": "向下",
               "pos": "副词",
               "parts": [
@@ -6738,6 +6970,7 @@
             {
               "id": "suffix-ward-backward",
               "en": "backward",
+              "ipa": "/ˈbækwəd/",
               "zh": "向后；倒退",
               "pos": "副词",
               "parts": [
@@ -6762,6 +6995,7 @@
             {
               "id": "suffix-ward-homeward",
               "en": "homeward",
+              "ipa": "/ˈhəʊmwəd/",
               "zh": "向家；往家走",
               "pos": "副词",
               "parts": [
@@ -6786,6 +7020,7 @@
             {
               "id": "suffix-ward-westward",
               "en": "westward",
+              "ipa": "/ˈwestwəd/",
               "zh": "向西",
               "pos": "副词",
               "parts": [
@@ -6825,6 +7060,7 @@
             {
               "id": "suffix-like-childlike",
               "en": "childlike",
+              "ipa": "/ˈtʃaɪldlaɪk/",
               "zh": "孩子般的；天真烂漫的",
               "pos": "形容词",
               "parts": [
@@ -6849,6 +7085,7 @@
             {
               "id": "suffix-like-lifelike",
               "en": "lifelike",
+              "ipa": "/ˈlaɪflaɪk/",
               "zh": "逼真的；栩栩如生的",
               "pos": "形容词",
               "parts": [
@@ -6873,6 +7110,7 @@
             {
               "id": "suffix-like-dreamlike",
               "en": "dreamlike",
+              "ipa": "/ˈdriːmlaɪk/",
               "zh": "梦幻般的；如梦似幻的",
               "pos": "形容词",
               "parts": [
@@ -6897,6 +7135,7 @@
             {
               "id": "suffix-like-birdlike",
               "en": "birdlike",
+              "ipa": "/ˈbɜːdlaɪk/",
               "zh": "像鸟一样的",
               "pos": "形容词",
               "parts": [
@@ -6921,6 +7160,7 @@
             {
               "id": "suffix-like-catlike",
               "en": "catlike",
+              "ipa": "/ˈkætlaɪk/",
               "zh": "像猫一样的",
               "pos": "形容词",
               "parts": [
@@ -6963,6 +7203,7 @@
             {
               "id": "suffix-age-postage",
               "en": "postage",
+              "ipa": "/ˈpəʊstɪdʒ/",
               "zh": "邮费",
               "pos": "名词",
               "parts": [
@@ -6987,6 +7228,7 @@
             {
               "id": "suffix-age-storage",
               "en": "storage",
+              "ipa": "/ˈstɔːrɪdʒ/",
               "zh": "储存；储藏空间",
               "pos": "名词",
               "parts": [
@@ -7011,6 +7253,7 @@
             {
               "id": "suffix-age-shortage",
               "en": "shortage",
+              "ipa": "/ˈʃɔːtɪdʒ/",
               "zh": "短缺；不足",
               "pos": "名词",
               "parts": [
@@ -7035,6 +7278,7 @@
             {
               "id": "suffix-age-breakage",
               "en": "breakage",
+              "ipa": "/ˈbreɪkɪdʒ/",
               "zh": "破损；破损物",
               "pos": "名词",
               "parts": [
@@ -7059,6 +7303,7 @@
             {
               "id": "suffix-age-coinage",
               "en": "coinage",
+              "ipa": "/ˈkɔɪnɪdʒ/",
               "zh": "硬币体系；硬币总称",
               "pos": "名词",
               "parts": [
@@ -7099,6 +7344,7 @@
             {
               "id": "suffix-ance-performance",
               "en": "performance",
+              "ipa": "/pəˈfɔːməns/",
               "zh": "演出；表现",
               "pos": "名词",
               "parts": [
@@ -7123,6 +7369,7 @@
             {
               "id": "suffix-ance-appearance",
               "en": "appearance",
+              "ipa": "/əˈpɪərəns/",
               "zh": "出现；外表",
               "pos": "名词",
               "parts": [
@@ -7147,6 +7394,7 @@
             {
               "id": "suffix-ance-attendance",
               "en": "attendance",
+              "ipa": "/əˈtendəns/",
               "zh": "出席；出席人数",
               "pos": "名词",
               "parts": [
@@ -7171,6 +7419,7 @@
             {
               "id": "suffix-ance-acceptance",
               "en": "acceptance",
+              "ipa": "/əkˈseptəns/",
               "zh": "接受；接纳",
               "pos": "名词",
               "parts": [
@@ -7195,6 +7444,7 @@
             {
               "id": "suffix-ance-guidance",
               "en": "guidance",
+              "ipa": "/ˈɡaɪdəns/",
               "zh": "指导；指引",
               "pos": "名词",
               "parts": [
@@ -7235,6 +7485,7 @@
             {
               "id": "suffix-dom-freedom",
               "en": "freedom",
+              "ipa": "/ˈfriːdəm/",
               "zh": "自由",
               "pos": "名词",
               "parts": [
@@ -7259,6 +7510,7 @@
             {
               "id": "suffix-dom-kingdom",
               "en": "kingdom",
+              "ipa": "/ˈkɪŋdəm/",
               "zh": "王国",
               "pos": "名词",
               "parts": [
@@ -7283,6 +7535,7 @@
             {
               "id": "suffix-dom-boredom",
               "en": "boredom",
+              "ipa": "/ˈbɔːdəm/",
               "zh": "无聊；厌倦",
               "pos": "名词",
               "parts": [
@@ -7307,6 +7560,7 @@
             {
               "id": "suffix-dom-stardom",
               "en": "stardom",
+              "ipa": "/ˈstɑːdəm/",
               "zh": "明星地位；成名",
               "pos": "名词",
               "parts": [
@@ -7331,6 +7585,7 @@
             {
               "id": "suffix-dom-fandom",
               "en": "fandom",
+              "ipa": "/ˈfændəm/",
               "zh": "爱好者群体；粉丝圈",
               "pos": "名词",
               "parts": [
@@ -7370,6 +7625,7 @@
             {
               "id": "suffix-let-booklet",
               "en": "booklet",
+              "ipa": "/ˈbʊklət/",
               "zh": "小册子",
               "pos": "名词",
               "parts": [
@@ -7394,6 +7650,7 @@
             {
               "id": "suffix-let-piglet",
               "en": "piglet",
+              "ipa": "/ˈpɪɡlət/",
               "zh": "小猪；猪仔",
               "pos": "名词",
               "parts": [
@@ -7418,6 +7675,7 @@
             {
               "id": "suffix-let-droplet",
               "en": "droplet",
+              "ipa": "/ˈdrɒplət/",
               "zh": "小液滴",
               "pos": "名词",
               "parts": [
@@ -7442,6 +7700,7 @@
             {
               "id": "suffix-let-leaflet",
               "en": "leaflet",
+              "ipa": "/ˈliːflət/",
               "zh": "传单；小叶",
               "pos": "名词",
               "parts": [
@@ -7466,6 +7725,7 @@
             {
               "id": "suffix-let-ringlet",
               "en": "ringlet",
+              "ipa": "/ˈrɪŋlət/",
               "zh": "一绺卷发",
               "pos": "名词",
               "parts": [
@@ -7505,6 +7765,7 @@
             {
               "id": "suffix-most-northernmost",
               "en": "northernmost",
+              "ipa": "/ˈnɔːðənməʊst/",
               "zh": "最北端的",
               "pos": "形容词",
               "parts": [
@@ -7529,6 +7790,7 @@
             {
               "id": "suffix-most-southernmost",
               "en": "southernmost",
+              "ipa": "/ˈsʌðənməʊst/",
               "zh": "最南端的",
               "pos": "形容词",
               "parts": [
@@ -7553,6 +7815,7 @@
             {
               "id": "suffix-most-innermost",
               "en": "innermost",
+              "ipa": "/ˈɪnəməʊst/",
               "zh": "最里面的；内心深处的",
               "pos": "形容词",
               "parts": [
@@ -7577,6 +7840,7 @@
             {
               "id": "suffix-most-outermost",
               "en": "outermost",
+              "ipa": "/ˈaʊtəməʊst/",
               "zh": "最外面的",
               "pos": "形容词",
               "parts": [
@@ -7601,6 +7865,7 @@
             {
               "id": "suffix-most-topmost",
               "en": "topmost",
+              "ipa": "/ˈtɒpməʊst/",
               "zh": "最上面的；最高的",
               "pos": "形容词",
               "parts": [
@@ -7640,6 +7905,7 @@
             {
               "id": "suffix-proof-waterproof",
               "en": "waterproof",
+              "ipa": "/ˈwɔːtəpruːf/",
               "zh": "防水的",
               "pos": "形容词",
               "parts": [
@@ -7664,6 +7930,7 @@
             {
               "id": "suffix-proof-windproof",
               "en": "windproof",
+              "ipa": "/ˈwɪndpruːf/",
               "zh": "防风的",
               "pos": "形容词",
               "parts": [
@@ -7688,6 +7955,7 @@
             {
               "id": "suffix-proof-soundproof",
               "en": "soundproof",
+              "ipa": "/ˈsaʊndpruːf/",
               "zh": "隔音的",
               "pos": "形容词",
               "parts": [
@@ -7712,6 +7980,7 @@
             {
               "id": "suffix-proof-dustproof",
               "en": "dustproof",
+              "ipa": "/ˈdʌstpruːf/",
               "zh": "防尘的",
               "pos": "形容词",
               "parts": [
@@ -7736,6 +8005,7 @@
             {
               "id": "suffix-proof-leakproof",
               "en": "leakproof",
+              "ipa": "/ˈliːkpruːf/",
               "zh": "防漏的",
               "pos": "形容词",
               "parts": [
@@ -7775,6 +8045,7 @@
             {
               "id": "suffix-wise-clockwise",
               "en": "clockwise",
+              "ipa": "/ˈklɒkwaɪz/",
               "zh": "顺时针地",
               "pos": "副词",
               "parts": [
@@ -7799,6 +8070,7 @@
             {
               "id": "suffix-wise-lengthwise",
               "en": "lengthwise",
+              "ipa": "/ˈleŋθwaɪz/",
               "zh": "沿长边；纵向地",
               "pos": "副词",
               "parts": [
@@ -7823,6 +8095,7 @@
             {
               "id": "suffix-wise-crosswise",
               "en": "crosswise",
+              "ipa": "/ˈkrɒswaɪz/",
               "zh": "横着；横向地",
               "pos": "副词",
               "parts": [
@@ -7847,6 +8120,7 @@
             {
               "id": "suffix-wise-stepwise",
               "en": "stepwise",
+              "ipa": "/ˈstepwaɪz/",
               "zh": "逐步的；分阶段的",
               "pos": "形容词",
               "parts": [
@@ -7871,6 +8145,7 @@
             {
               "id": "suffix-wise-likewise",
               "en": "likewise",
+              "ipa": "/ˈlaɪkwaɪz/",
               "zh": "同样地；也",
               "pos": "副词",
               "parts": [
@@ -7920,6 +8195,7 @@
             {
               "id": "root-port-transport",
               "en": "transport",
+              "ipa": "/trænˈspɔːt/",
               "zh": "运输；运送",
               "pos": "名词／动词",
               "parts": [
@@ -7935,7 +8211,7 @@
                 }
               ],
               "build": "trans- + port → transport",
-              "note": "跨越一段距离运送东西；这是记义线索，不是逐字翻译公式。",
+              "note": "跨越一段距离运送东西；这是记义线索，不是逐字翻译公式。例句里的 transport 是动词，重音在第二个音节。说 public transport（公共交通）时用名词读音 /ˈtrænspɔːt/。",
               "example": {
                 "en": "Trains transport goods.",
                 "zh": "火车运送货物。"
@@ -7944,6 +8220,7 @@
             {
               "id": "root-port-portable",
               "en": "portable",
+              "ipa": "/ˈpɔːtəbəl/",
               "zh": "便携的",
               "pos": "形容词",
               "parts": [
@@ -7968,6 +8245,7 @@
             {
               "id": "root-port-import",
               "en": "import",
+              "ipa": "/ɪmˈpɔːt/",
               "zh": "进口；输入",
               "pos": "名词／动词",
               "parts": [
@@ -7983,7 +8261,7 @@
                 }
               ],
               "build": "im- + port → import",
-              "note": "这里的 im- 表示向内，不是 impossible 中的否定前缀。",
+              "note": "这里的 im- 表示向内，不是 impossible 中的否定前缀。例句里的 import 是动词，重音在第二个音节。说 an import（一件进口商品）时用名词读音 /ˈɪmpɔːt/。",
               "example": {
                 "en": "These ships import fruit.",
                 "zh": "这些船进口水果。"
@@ -7992,6 +8270,7 @@
             {
               "id": "root-port-export",
               "en": "export",
+              "ipa": "/ɪkˈspɔːt/",
               "zh": "出口；输出",
               "pos": "名词／动词",
               "parts": [
@@ -8007,7 +8286,7 @@
                 }
               ],
               "build": "ex- + port → export",
-              "note": "与 import 对照，运输的方向变成向外。",
+              "note": "与 import 对照，运输的方向变成向外。例句里的 export 是动词，重音在第二个音节。说 an export（一件出口商品）时用名词读音 /ˈekspɔːt/。",
               "example": {
                 "en": "They export tea.",
                 "zh": "他们出口茶叶。"
@@ -8016,6 +8295,7 @@
             {
               "id": "root-port-porter",
               "en": "porter",
+              "ipa": "/ˈpɔːtə/",
               "zh": "搬运工；行李员",
               "pos": "名词",
               "parts": [
@@ -8056,6 +8336,7 @@
             {
               "id": "root-spect-inspect",
               "en": "inspect",
+              "ipa": "/ɪnˈspekt/",
               "zh": "检查；仔细查看",
               "pos": "动词",
               "parts": [
@@ -8080,6 +8361,7 @@
             {
               "id": "root-spect-inspector",
               "en": "inspector",
+              "ipa": "/ɪnˈspektə/",
               "zh": "检查员",
               "pos": "名词",
               "parts": [
@@ -8109,6 +8391,7 @@
             {
               "id": "root-spect-inspection",
               "en": "inspection",
+              "ipa": "/ɪnˈspekʃən/",
               "zh": "检查",
               "pos": "名词",
               "parts": [
@@ -8138,6 +8421,7 @@
             {
               "id": "root-spect-spectator",
               "en": "spectator",
+              "ipa": "/spekˈteɪtə/",
               "zh": "观众",
               "pos": "名词",
               "parts": [
@@ -8162,6 +8446,7 @@
             {
               "id": "root-spect-reinspect",
               "en": "reinspect",
+              "ipa": "/ˌriːɪnˈspekt/",
               "zh": "重新检查",
               "pos": "动词",
               "parts": [
@@ -8207,6 +8492,7 @@
             {
               "id": "root-struct-construct",
               "en": "construct",
+              "ipa": "/kənˈstrʌkt/",
               "zh": "建造；构建",
               "pos": "动词",
               "parts": [
@@ -8231,6 +8517,7 @@
             {
               "id": "root-struct-construction",
               "en": "construction",
+              "ipa": "/kənˈstrʌkʃən/",
               "zh": "建造；施工",
               "pos": "名词",
               "parts": [
@@ -8260,6 +8547,7 @@
             {
               "id": "root-struct-reconstruct",
               "en": "reconstruct",
+              "ipa": "/ˌriːkənˈstrʌkt/",
               "zh": "重建；重现",
               "pos": "动词",
               "parts": [
@@ -8289,6 +8577,7 @@
             {
               "id": "root-struct-structure",
               "en": "structure",
+              "ipa": "/ˈstrʌktʃə/",
               "zh": "结构；构造",
               "pos": "名词",
               "parts": [
@@ -8313,6 +8602,7 @@
             {
               "id": "root-struct-structural",
               "en": "structural",
+              "ipa": "/ˈstrʌktʃərəl/",
               "zh": "结构的；与结构有关的",
               "pos": "形容词",
               "parts": [
@@ -8358,6 +8648,7 @@
             {
               "id": "root-dict-predict",
               "en": "predict",
+              "ipa": "/prɪˈdɪkt/",
               "zh": "预测",
               "pos": "动词",
               "parts": [
@@ -8382,6 +8673,7 @@
             {
               "id": "root-dict-prediction",
               "en": "prediction",
+              "ipa": "/prɪˈdɪkʃən/",
               "zh": "预测；预言",
               "pos": "名词",
               "parts": [
@@ -8411,6 +8703,7 @@
             {
               "id": "root-dict-dictate",
               "en": "dictate",
+              "ipa": "/dɪkˈteɪt/",
               "zh": "口述；命令",
               "pos": "动词",
               "parts": [
@@ -8435,6 +8728,7 @@
             {
               "id": "root-dict-contradict",
               "en": "contradict",
+              "ipa": "/ˌkɒntrəˈdɪkt/",
               "zh": "反驳；与……矛盾",
               "pos": "动词",
               "parts": [
@@ -8459,6 +8753,7 @@
             {
               "id": "root-dict-dictation",
               "en": "dictation",
+              "ipa": "/dɪkˈteɪʃən/",
               "zh": "听写；口授",
               "pos": "名词",
               "parts": [
@@ -8506,6 +8801,7 @@
             {
               "id": "root-graph-autograph",
               "en": "autograph",
+              "ipa": "/ˈɔːtəɡrɑːf/",
               "zh": "亲笔签名",
               "pos": "名词",
               "parts": [
@@ -8530,6 +8826,7 @@
             {
               "id": "root-graph-photograph",
               "en": "photograph",
+              "ipa": "/ˈfəʊtəɡrɑːf/",
               "zh": "照片",
               "pos": "名词",
               "parts": [
@@ -8554,6 +8851,7 @@
             {
               "id": "root-graph-graphic",
               "en": "graphic",
+              "ipa": "/ˈɡræfɪk/",
               "zh": "图像的；图示的",
               "pos": "形容词",
               "parts": [
@@ -8578,6 +8876,7 @@
             {
               "id": "root-graph-biography",
               "en": "biography",
+              "ipa": "/baɪˈɒɡrəfi/",
               "zh": "传记",
               "pos": "名词",
               "parts": [
@@ -8602,6 +8901,7 @@
             {
               "id": "root-graph-telegraph",
               "en": "telegraph",
+              "ipa": "/ˈtelɪɡrɑːf/",
               "zh": "电报；电报机",
               "pos": "名词",
               "parts": [
@@ -8643,6 +8943,7 @@
             {
               "id": "root-phon-telephone",
               "en": "telephone",
+              "ipa": "/ˈtelɪfəʊn/",
               "zh": "电话",
               "pos": "名词",
               "parts": [
@@ -8667,6 +8968,7 @@
             {
               "id": "root-phon-microphone",
               "en": "microphone",
+              "ipa": "/ˈmaɪkrəfəʊn/",
               "zh": "麦克风；传声器",
               "pos": "名词",
               "parts": [
@@ -8691,6 +8993,7 @@
             {
               "id": "root-phon-phonics",
               "en": "phonics",
+              "ipa": "/ˈfɒnɪks/",
               "zh": "自然拼读；字母与读音关系的教学法",
               "pos": "名词",
               "parts": [
@@ -8715,6 +9018,7 @@
             {
               "id": "root-phon-phonograph",
               "en": "phonograph",
+              "ipa": "/ˈfəʊnəɡrɑːf/",
               "zh": "留声机",
               "pos": "名词",
               "parts": [
@@ -8744,6 +9048,7 @@
             {
               "id": "root-phon-megaphone",
               "en": "megaphone",
+              "ipa": "/ˈmeɡəfəʊn/",
               "zh": "扩音器；喊话筒",
               "pos": "名词",
               "parts": [
@@ -8784,6 +9089,7 @@
             {
               "id": "root-tele-telephone",
               "en": "telephone",
+              "ipa": "/ˈtelɪfəʊn/",
               "zh": "电话",
               "pos": "名词",
               "parts": [
@@ -8808,6 +9114,7 @@
             {
               "id": "root-tele-telescope",
               "en": "telescope",
+              "ipa": "/ˈtelɪskəʊp/",
               "zh": "望远镜",
               "pos": "名词",
               "parts": [
@@ -8832,6 +9139,7 @@
             {
               "id": "root-tele-television",
               "en": "television",
+              "ipa": "/ˈtelɪvɪʒən/",
               "zh": "电视",
               "pos": "名词",
               "parts": [
@@ -8861,6 +9169,7 @@
             {
               "id": "root-tele-telegraph",
               "en": "telegraph",
+              "ipa": "/ˈtelɪɡrɑːf/",
               "zh": "电报；电报机",
               "pos": "名词",
               "parts": [
@@ -8885,6 +9194,7 @@
             {
               "id": "root-tele-telework",
               "en": "telework",
+              "ipa": "/ˈtelɪˌwɜːk/",
               "zh": "远程办公",
               "pos": "动词",
               "parts": [
@@ -8926,6 +9236,7 @@
             {
               "id": "root-bio-biology",
               "en": "biology",
+              "ipa": "/baɪˈɒlədʒi/",
               "zh": "生物学",
               "pos": "名词",
               "parts": [
@@ -8950,6 +9261,7 @@
             {
               "id": "root-bio-biography",
               "en": "biography",
+              "ipa": "/baɪˈɒɡrəfi/",
               "zh": "传记",
               "pos": "名词",
               "parts": [
@@ -8974,6 +9286,7 @@
             {
               "id": "root-bio-biologist",
               "en": "biologist",
+              "ipa": "/baɪˈɒlədʒɪst/",
               "zh": "生物学家",
               "pos": "名词",
               "parts": [
@@ -9003,6 +9316,7 @@
             {
               "id": "root-bio-biosphere",
               "en": "biosphere",
+              "ipa": "/ˈbaɪəʊsfɪə/",
               "zh": "生物圈",
               "pos": "名词",
               "parts": [
@@ -9027,6 +9341,7 @@
             {
               "id": "root-bio-biodiversity",
               "en": "biodiversity",
+              "ipa": "/ˌbaɪəʊdaɪˈvɜːsəti/",
               "zh": "生物多样性",
               "pos": "名词",
               "parts": [
@@ -9068,6 +9383,7 @@
             {
               "id": "root-cycle-bicycle",
               "en": "bicycle",
+              "ipa": "/ˈbaɪsɪkəl/",
               "zh": "自行车",
               "pos": "名词",
               "parts": [
@@ -9092,6 +9408,7 @@
             {
               "id": "root-cycle-tricycle",
               "en": "tricycle",
+              "ipa": "/ˈtraɪsɪkəl/",
               "zh": "三轮车",
               "pos": "名词",
               "parts": [
@@ -9116,6 +9433,7 @@
             {
               "id": "root-cycle-unicycle",
               "en": "unicycle",
+              "ipa": "/ˈjuːnɪsaɪkəl/",
               "zh": "独轮车",
               "pos": "名词",
               "parts": [
@@ -9140,6 +9458,7 @@
             {
               "id": "root-cycle-motorcycle",
               "en": "motorcycle",
+              "ipa": "/ˈməʊtəsaɪkəl/",
               "zh": "摩托车",
               "pos": "名词",
               "parts": [
@@ -9164,6 +9483,7 @@
             {
               "id": "root-cycle-recycle",
               "en": "recycle",
+              "ipa": "/ˌriːˈsaɪkəl/",
               "zh": "回收利用",
               "pos": "动词",
               "parts": [
@@ -9204,6 +9524,7 @@
             {
               "id": "root-act-acting",
               "en": "acting",
+              "ipa": "/ˈæktɪŋ/",
               "zh": "表演；演技",
               "pos": "名词",
               "parts": [
@@ -9228,6 +9549,7 @@
             {
               "id": "root-act-active",
               "en": "active",
+              "ipa": "/ˈæktɪv/",
               "zh": "活跃的；好动的",
               "pos": "形容词",
               "parts": [
@@ -9252,6 +9574,7 @@
             {
               "id": "root-act-activity",
               "en": "activity",
+              "ipa": "/ækˈtɪvɪti/",
               "zh": "活动",
               "pos": "名词",
               "parts": [
@@ -9281,6 +9604,7 @@
             {
               "id": "root-act-interaction",
               "en": "interaction",
+              "ipa": "/ˌɪntərˈækʃən/",
               "zh": "互动；相互作用",
               "pos": "名词",
               "parts": [
@@ -9310,6 +9634,7 @@
             {
               "id": "root-act-activate",
               "en": "activate",
+              "ipa": "/ˈæktɪveɪt/",
               "zh": "启动；激活",
               "pos": "动词",
               "parts": [
@@ -9355,6 +9680,7 @@
             {
               "id": "root-form-uniform",
               "en": "uniform",
+              "ipa": "/ˈjuːnɪfɔːm/",
               "zh": "制服",
               "pos": "名词",
               "parts": [
@@ -9379,6 +9705,7 @@
             {
               "id": "root-form-transform",
               "en": "transform",
+              "ipa": "/trænsˈfɔːm/",
               "zh": "使变形；使改变",
               "pos": "动词",
               "parts": [
@@ -9403,6 +9730,7 @@
             {
               "id": "root-form-formation",
               "en": "formation",
+              "ipa": "/fɔːˈmeɪʃən/",
               "zh": "形成；队形",
               "pos": "名词",
               "parts": [
@@ -9427,6 +9755,7 @@
             {
               "id": "root-form-reform",
               "en": "reform",
+              "ipa": "/rɪˈfɔːm/",
               "zh": "改革；改进",
               "pos": "动词",
               "parts": [
@@ -9451,6 +9780,7 @@
             {
               "id": "root-form-deform",
               "en": "deform",
+              "ipa": "/dɪˈfɔːm/",
               "zh": "使变形",
               "pos": "动词",
               "parts": [
@@ -9492,6 +9822,7 @@
             {
               "id": "root-aud-audiobook",
               "en": "audiobook",
+              "ipa": "/ˈɔːdiəʊbʊk/",
               "zh": "有声书",
               "pos": "名词",
               "parts": [
@@ -9516,6 +9847,7 @@
             {
               "id": "root-aud-audience",
               "en": "audience",
+              "ipa": "/ˈɔːdiəns/",
               "zh": "观众；听众",
               "pos": "名词",
               "parts": [
@@ -9540,6 +9872,7 @@
             {
               "id": "root-aud-audition",
               "en": "audition",
+              "ipa": "/ɔːˈdɪʃən/",
               "zh": "试音；试演",
               "pos": "名词",
               "parts": [
@@ -9564,6 +9897,7 @@
             {
               "id": "root-aud-audible",
               "en": "audible",
+              "ipa": "/ˈɔːdəbəl/",
               "zh": "听得见的",
               "pos": "形容词",
               "parts": [
@@ -9588,6 +9922,7 @@
             {
               "id": "root-aud-inaudible",
               "en": "inaudible",
+              "ipa": "/ɪnˈɔːdəbəl/",
               "zh": "听不见的",
               "pos": "形容词",
               "parts": [
@@ -9632,6 +9967,7 @@
             {
               "id": "root-vis-vision",
               "en": "vision",
+              "ipa": "/ˈvɪʒən/",
               "zh": "视力；视觉",
               "pos": "名词",
               "parts": [
@@ -9656,6 +9992,7 @@
             {
               "id": "root-vis-visible",
               "en": "visible",
+              "ipa": "/ˈvɪzəbəl/",
               "zh": "看得见的",
               "pos": "形容词",
               "parts": [
@@ -9680,6 +10017,7 @@
             {
               "id": "root-vis-invisible",
               "en": "invisible",
+              "ipa": "/ɪnˈvɪzəbəl/",
               "zh": "看不见的",
               "pos": "形容词",
               "parts": [
@@ -9709,6 +10047,7 @@
             {
               "id": "root-vis-visual",
               "en": "visual",
+              "ipa": "/ˈvɪʒuəl/",
               "zh": "视觉的；图像的",
               "pos": "形容词",
               "parts": [
@@ -9733,6 +10072,7 @@
             {
               "id": "root-vis-television",
               "en": "television",
+              "ipa": "/ˈtelɪvɪʒən/",
               "zh": "电视",
               "pos": "名词",
               "parts": [
@@ -9779,6 +10119,7 @@
             {
               "id": "root-scrib-describe",
               "en": "describe",
+              "ipa": "/dɪˈskraɪb/",
               "zh": "描述",
               "pos": "动词",
               "parts": [
@@ -9803,6 +10144,7 @@
             {
               "id": "root-scrib-subscribe",
               "en": "subscribe",
+              "ipa": "/səbˈskraɪb/",
               "zh": "订阅",
               "pos": "动词",
               "parts": [
@@ -9827,6 +10169,7 @@
             {
               "id": "root-scrib-manuscript",
               "en": "manuscript",
+              "ipa": "/ˈmænjʊskrɪpt/",
               "zh": "手稿；原稿",
               "pos": "名词",
               "parts": [
@@ -9851,6 +10194,7 @@
             {
               "id": "root-scrib-postscript",
               "en": "postscript",
+              "ipa": "/ˈpəʊstskrɪpt/",
               "zh": "附言",
               "pos": "名词",
               "parts": [
@@ -9875,6 +10219,7 @@
             {
               "id": "root-scrib-transcript",
               "en": "transcript",
+              "ipa": "/ˈtrænskrɪpt/",
               "zh": "文字记录；抄本",
               "pos": "名词",
               "parts": [
@@ -9914,6 +10259,7 @@
             {
               "id": "root-tract-tractor",
               "en": "tractor",
+              "ipa": "/ˈtræktə/",
               "zh": "拖拉机",
               "pos": "名词",
               "parts": [
@@ -9938,6 +10284,7 @@
             {
               "id": "root-tract-attract",
               "en": "attract",
+              "ipa": "/əˈtrækt/",
               "zh": "吸引",
               "pos": "动词",
               "parts": [
@@ -9962,6 +10309,7 @@
             {
               "id": "root-tract-attraction",
               "en": "attraction",
+              "ipa": "/əˈtrækʃən/",
               "zh": "吸引力；吸引人的事物",
               "pos": "名词",
               "parts": [
@@ -9991,6 +10339,7 @@
             {
               "id": "root-tract-distract",
               "en": "distract",
+              "ipa": "/dɪˈstrækt/",
               "zh": "使分心",
               "pos": "动词",
               "parts": [
@@ -10015,6 +10364,7 @@
             {
               "id": "root-tract-extract",
               "en": "extract",
+              "ipa": "/ɪkˈstrækt/",
               "zh": "提取；取出",
               "pos": "动词",
               "parts": [
@@ -10054,6 +10404,7 @@
             {
               "id": "root-micro-microscope",
               "en": "microscope",
+              "ipa": "/ˈmaɪkrəskəʊp/",
               "zh": "显微镜",
               "pos": "名词",
               "parts": [
@@ -10078,6 +10429,7 @@
             {
               "id": "root-micro-microchip",
               "en": "microchip",
+              "ipa": "/ˈmaɪkrəʊtʃɪp/",
               "zh": "微芯片",
               "pos": "名词",
               "parts": [
@@ -10102,6 +10454,7 @@
             {
               "id": "root-micro-microwave",
               "en": "microwave",
+              "ipa": "/ˈmaɪkrəweɪv/",
               "zh": "微波炉",
               "pos": "名词",
               "parts": [
@@ -10126,6 +10479,7 @@
             {
               "id": "root-micro-microbiology",
               "en": "microbiology",
+              "ipa": "/ˌmaɪkrəʊbaɪˈɒlədʒi/",
               "zh": "微生物学",
               "pos": "名词",
               "parts": [
@@ -10155,6 +10509,7 @@
             {
               "id": "root-micro-microphone",
               "en": "microphone",
+              "ipa": "/ˈmaɪkrəfəʊn/",
               "zh": "麦克风；传声器",
               "pos": "名词",
               "parts": [
@@ -10195,6 +10550,7 @@
             {
               "id": "root-scope-telescope",
               "en": "telescope",
+              "ipa": "/ˈtelɪskəʊp/",
               "zh": "望远镜",
               "pos": "名词",
               "parts": [
@@ -10219,6 +10575,7 @@
             {
               "id": "root-scope-microscope",
               "en": "microscope",
+              "ipa": "/ˈmaɪkrəskəʊp/",
               "zh": "显微镜",
               "pos": "名词",
               "parts": [
@@ -10243,6 +10600,7 @@
             {
               "id": "root-scope-periscope",
               "en": "periscope",
+              "ipa": "/ˈperɪskəʊp/",
               "zh": "潜望镜",
               "pos": "名词",
               "parts": [
@@ -10267,6 +10625,7 @@
             {
               "id": "root-scope-endoscope",
               "en": "endoscope",
+              "ipa": "/ˈendəskəʊp/",
               "zh": "内窥镜",
               "pos": "名词",
               "parts": [
@@ -10291,6 +10650,7 @@
             {
               "id": "root-scope-stethoscope",
               "en": "stethoscope",
+              "ipa": "/ˈsteθəskəʊp/",
               "zh": "听诊器",
               "pos": "名词",
               "parts": [
@@ -10336,6 +10696,7 @@
             {
               "id": "root-photo-photograph",
               "en": "photograph",
+              "ipa": "/ˈfəʊtəɡrɑːf/",
               "zh": "照片",
               "pos": "名词",
               "parts": [
@@ -10360,6 +10721,7 @@
             {
               "id": "root-photo-photography",
               "en": "photography",
+              "ipa": "/fəˈtɒɡrəfi/",
               "zh": "摄影；摄影术",
               "pos": "名词",
               "parts": [
@@ -10384,6 +10746,7 @@
             {
               "id": "root-photo-photographer",
               "en": "photographer",
+              "ipa": "/fəˈtɒɡrəfə/",
               "zh": "摄影师",
               "pos": "名词",
               "parts": [
@@ -10413,6 +10776,7 @@
             {
               "id": "root-photo-photocopy",
               "en": "photocopy",
+              "ipa": "/ˈfəʊtəʊkɒpi/",
               "zh": "复印件",
               "pos": "名词",
               "parts": [
@@ -10437,6 +10801,7 @@
             {
               "id": "root-photo-photosynthesis",
               "en": "photosynthesis",
+              "ipa": "/ˌfəʊtəʊˈsɪnθəsɪs/",
               "zh": "光合作用",
               "pos": "名词",
               "parts": [
@@ -10479,6 +10844,7 @@
             {
               "id": "root-therm-thermal",
               "en": "thermal",
+              "ipa": "/ˈθɜːməl/",
               "zh": "热的；保温的",
               "pos": "形容词",
               "parts": [
@@ -10503,6 +10869,7 @@
             {
               "id": "root-therm-thermometer",
               "en": "thermometer",
+              "ipa": "/θəˈmɒmɪtə/",
               "zh": "温度计",
               "pos": "名词",
               "parts": [
@@ -10527,6 +10894,7 @@
             {
               "id": "root-therm-thermostat",
               "en": "thermostat",
+              "ipa": "/ˈθɜːməstæt/",
               "zh": "恒温器；温控器",
               "pos": "名词",
               "parts": [
@@ -10551,6 +10919,7 @@
             {
               "id": "root-therm-geothermal",
               "en": "geothermal",
+              "ipa": "/ˌdʒiːəʊˈθɜːməl/",
               "zh": "地热的",
               "pos": "形容词",
               "parts": [
@@ -10580,6 +10949,7 @@
             {
               "id": "root-therm-thermosphere",
               "en": "thermosphere",
+              "ipa": "/ˈθɜːməsfɪə/",
               "zh": "热层",
               "pos": "名词",
               "parts": [
@@ -10620,6 +10990,7 @@
             {
               "id": "root-meter-thermometer",
               "en": "thermometer",
+              "ipa": "/θəˈmɒmɪtə/",
               "zh": "温度计",
               "pos": "名词",
               "parts": [
@@ -10644,6 +11015,7 @@
             {
               "id": "root-meter-speedometer",
               "en": "speedometer",
+              "ipa": "/spiːˈdɒmɪtə/",
               "zh": "速度表",
               "pos": "名词",
               "parts": [
@@ -10673,6 +11045,7 @@
             {
               "id": "root-meter-barometer",
               "en": "barometer",
+              "ipa": "/bəˈrɒmɪtə/",
               "zh": "气压计",
               "pos": "名词",
               "parts": [
@@ -10697,6 +11070,7 @@
             {
               "id": "root-meter-pedometer",
               "en": "pedometer",
+              "ipa": "/peˈdɒmɪtə/",
               "zh": "计步器",
               "pos": "名词",
               "parts": [
@@ -10726,6 +11100,7 @@
             {
               "id": "root-meter-altimeter",
               "en": "altimeter",
+              "ipa": "/ˈæltɪmiːtə/",
               "zh": "高度计",
               "pos": "名词",
               "parts": [
@@ -10767,6 +11142,7 @@
             {
               "id": "root-geo-geography",
               "en": "geography",
+              "ipa": "/dʒiˈɒɡrəfi/",
               "zh": "地理；地理学",
               "pos": "名词",
               "parts": [
@@ -10791,6 +11167,7 @@
             {
               "id": "root-geo-geology",
               "en": "geology",
+              "ipa": "/dʒiˈɒlədʒi/",
               "zh": "地质学",
               "pos": "名词",
               "parts": [
@@ -10815,6 +11192,7 @@
             {
               "id": "root-geo-geologist",
               "en": "geologist",
+              "ipa": "/dʒiˈɒlədʒɪst/",
               "zh": "地质学家",
               "pos": "名词",
               "parts": [
@@ -10844,6 +11222,7 @@
             {
               "id": "root-geo-geopark",
               "en": "geopark",
+              "ipa": "/ˈdʒiːəʊpɑːk/",
               "zh": "地质公园",
               "pos": "名词",
               "parts": [
@@ -10868,6 +11247,7 @@
             {
               "id": "root-geo-geothermal",
               "en": "geothermal",
+              "ipa": "/ˌdʒiːəʊˈθɜːməl/",
               "zh": "地热的",
               "pos": "形容词",
               "parts": [
@@ -10913,6 +11293,7 @@
             {
               "id": "root-hydro-hydropower",
               "en": "hydropower",
+              "ipa": "/ˈhaɪdrəʊpaʊə/",
               "zh": "水力；水电",
               "pos": "名词",
               "parts": [
@@ -10937,6 +11318,7 @@
             {
               "id": "root-hydro-hydroelectric",
               "en": "hydroelectric",
+              "ipa": "/ˌhaɪdrəʊɪˈlektrɪk/",
               "zh": "水力发电的",
               "pos": "形容词",
               "parts": [
@@ -10961,6 +11343,7 @@
             {
               "id": "root-hydro-hydrology",
               "en": "hydrology",
+              "ipa": "/haɪˈdrɒlədʒi/",
               "zh": "水文学",
               "pos": "名词",
               "parts": [
@@ -10985,6 +11368,7 @@
             {
               "id": "root-hydro-hydrosphere",
               "en": "hydrosphere",
+              "ipa": "/ˈhaɪdrəʊsfɪə/",
               "zh": "水圈",
               "pos": "名词",
               "parts": [
@@ -11009,6 +11393,7 @@
             {
               "id": "root-hydro-hydrofoil",
               "en": "hydrofoil",
+              "ipa": "/ˈhaɪdrəfɔɪl/",
               "zh": "水翼船；水翼",
               "pos": "名词",
               "parts": [
@@ -11049,6 +11434,7 @@
             {
               "id": "root-sphere-hemisphere",
               "en": "hemisphere",
+              "ipa": "/ˈhemɪsfɪə/",
               "zh": "半球",
               "pos": "名词",
               "parts": [
@@ -11073,6 +11459,7 @@
             {
               "id": "root-sphere-atmosphere",
               "en": "atmosphere",
+              "ipa": "/ˈætməsfɪə/",
               "zh": "大气层；大气",
               "pos": "名词",
               "parts": [
@@ -11097,6 +11484,7 @@
             {
               "id": "root-sphere-stratosphere",
               "en": "stratosphere",
+              "ipa": "/ˈstrætəsfɪə/",
               "zh": "平流层",
               "pos": "名词",
               "parts": [
@@ -11121,6 +11509,7 @@
             {
               "id": "root-sphere-biosphere",
               "en": "biosphere",
+              "ipa": "/ˈbaɪəʊsfɪə/",
               "zh": "生物圈",
               "pos": "名词",
               "parts": [
@@ -11145,6 +11534,7 @@
             {
               "id": "root-sphere-hydrosphere",
               "en": "hydrosphere",
+              "ipa": "/ˈhaɪdrəʊsfɪə/",
               "zh": "水圈",
               "pos": "名词",
               "parts": [
@@ -11186,6 +11576,7 @@
             {
               "id": "root-astro-astronaut",
               "en": "astronaut",
+              "ipa": "/ˈæstrənɔːt/",
               "zh": "宇航员；航天员",
               "pos": "名词",
               "parts": [
@@ -11210,6 +11601,7 @@
             {
               "id": "root-astro-astronomy",
               "en": "astronomy",
+              "ipa": "/əˈstrɒnəmi/",
               "zh": "天文学",
               "pos": "名词",
               "parts": [
@@ -11234,6 +11626,7 @@
             {
               "id": "root-astro-astronomer",
               "en": "astronomer",
+              "ipa": "/əˈstrɒnəmə/",
               "zh": "天文学家",
               "pos": "名词",
               "parts": [
@@ -11263,6 +11656,7 @@
             {
               "id": "root-astro-astrophysics",
               "en": "astrophysics",
+              "ipa": "/ˌæstrəʊˈfɪzɪks/",
               "zh": "天体物理学",
               "pos": "名词",
               "parts": [
@@ -11287,6 +11681,7 @@
             {
               "id": "root-astro-asteroid",
               "en": "asteroid",
+              "ipa": "/ˈæstərɔɪd/",
               "zh": "小行星",
               "pos": "名词",
               "parts": [
@@ -11328,6 +11723,7 @@
             {
               "id": "root-cardi-cardiac",
               "en": "cardiac",
+              "ipa": "/ˈkɑːdiæk/",
               "zh": "心脏的",
               "pos": "形容词",
               "parts": [
@@ -11352,6 +11748,7 @@
             {
               "id": "root-cardi-cardiology",
               "en": "cardiology",
+              "ipa": "/ˌkɑːdiˈɒlədʒi/",
               "zh": "心脏病学；心脏科",
               "pos": "名词",
               "parts": [
@@ -11376,6 +11773,7 @@
             {
               "id": "root-cardi-cardiologist",
               "en": "cardiologist",
+              "ipa": "/ˌkɑːdiˈɒlədʒɪst/",
               "zh": "心脏科医生",
               "pos": "名词",
               "parts": [
@@ -11405,6 +11803,7 @@
             {
               "id": "root-cardi-cardiovascular",
               "en": "cardiovascular",
+              "ipa": "/ˌkɑːdiəʊˈvæskjələ/",
               "zh": "心血管的",
               "pos": "形容词",
               "parts": [
@@ -11429,6 +11828,7 @@
             {
               "id": "root-cardi-electrocardiogram",
               "en": "electrocardiogram",
+              "ipa": "/ɪˌlektrəʊˈkɑːdiəɡræm/",
               "zh": "心电图",
               "pos": "名词",
               "parts": [
@@ -11476,6 +11876,7 @@
             {
               "id": "root-derm-epidermis",
               "en": "epidermis",
+              "ipa": "/ˌepɪˈdɜːmɪs/",
               "zh": "表皮",
               "pos": "名词",
               "parts": [
@@ -11505,6 +11906,7 @@
             {
               "id": "root-derm-dermal",
               "en": "dermal",
+              "ipa": "/ˈdɜːməl/",
               "zh": "皮肤的；真皮的",
               "pos": "形容词",
               "parts": [
@@ -11529,6 +11931,7 @@
             {
               "id": "root-derm-dermatology",
               "en": "dermatology",
+              "ipa": "/ˌdɜːməˈtɒlədʒi/",
               "zh": "皮肤病学；皮肤科",
               "pos": "名词",
               "parts": [
@@ -11553,6 +11956,7 @@
             {
               "id": "root-derm-dermatologist",
               "en": "dermatologist",
+              "ipa": "/ˌdɜːməˈtɒlədʒɪst/",
               "zh": "皮肤科医生",
               "pos": "名词",
               "parts": [
@@ -11582,6 +11986,7 @@
             {
               "id": "root-derm-dermatitis",
               "en": "dermatitis",
+              "ipa": "/ˌdɜːməˈtaɪtɪs/",
               "zh": "皮炎",
               "pos": "名词",
               "parts": [
@@ -11622,6 +12027,7 @@
             {
               "id": "root-chron-chronology",
               "en": "chronology",
+              "ipa": "/krəˈnɒlədʒi/",
               "zh": "时间顺序；年表",
               "pos": "名词",
               "parts": [
@@ -11646,6 +12052,7 @@
             {
               "id": "root-chron-chronological",
               "en": "chronological",
+              "ipa": "/ˌkrɒnəˈlɒdʒɪkəl/",
               "zh": "按时间先后排列的",
               "pos": "形容词",
               "parts": [
@@ -11675,6 +12082,7 @@
             {
               "id": "root-chron-chronicle",
               "en": "chronicle",
+              "ipa": "/ˈkrɒnɪkəl/",
               "zh": "编年史；大事记",
               "pos": "名词",
               "parts": [
@@ -11699,6 +12107,7 @@
             {
               "id": "root-chron-chronometer",
               "en": "chronometer",
+              "ipa": "/krəˈnɒmɪtə/",
               "zh": "精密计时器",
               "pos": "名词",
               "parts": [
@@ -11723,6 +12132,7 @@
             {
               "id": "root-chron-synchronise",
               "en": "synchronise",
+              "ipa": "/ˈsɪŋkrənaɪz/",
               "zh": "使同步；校准到同一时间",
               "pos": "动词",
               "parts": [
@@ -11768,6 +12178,7 @@
             {
               "id": "root-ann-annual",
               "en": "annual",
+              "ipa": "/ˈænjuəl/",
               "zh": "每年的；一年一度的",
               "pos": "形容词",
               "parts": [
@@ -11792,6 +12203,7 @@
             {
               "id": "root-ann-annually",
               "en": "annually",
+              "ipa": "/ˈænjuəli/",
               "zh": "每年；一年一次",
               "pos": "副词",
               "parts": [
@@ -11821,6 +12233,7 @@
             {
               "id": "root-ann-anniversary",
               "en": "anniversary",
+              "ipa": "/ˌænɪˈvɜːsəri/",
               "zh": "周年纪念日",
               "pos": "名词",
               "parts": [
@@ -11855,6 +12268,7 @@
             {
               "id": "root-ann-biannual",
               "en": "biannual",
+              "ipa": "/baɪˈænjuəl/",
               "zh": "一年两次的",
               "pos": "形容词",
               "parts": [
@@ -11884,6 +12298,7 @@
             {
               "id": "root-ann-biennial",
               "en": "biennial",
+              "ipa": "/baɪˈeniəl/",
               "zh": "每两年一次的",
               "pos": "形容词",
               "parts": [
@@ -11929,6 +12344,7 @@
             {
               "id": "root-lumin-luminous",
               "en": "luminous",
+              "ipa": "/ˈluːmɪnəs/",
               "zh": "发光的；明亮的",
               "pos": "形容词",
               "parts": [
@@ -11953,6 +12369,7 @@
             {
               "id": "root-lumin-illuminate",
               "en": "illuminate",
+              "ipa": "/ɪˈluːmɪneɪt/",
               "zh": "照亮",
               "pos": "动词",
               "parts": [
@@ -11982,6 +12399,7 @@
             {
               "id": "root-lumin-illumination",
               "en": "illumination",
+              "ipa": "/ɪˌluːmɪˈneɪʃən/",
               "zh": "照明；光照",
               "pos": "名词",
               "parts": [
@@ -12016,6 +12434,7 @@
             {
               "id": "root-lumin-luminescence",
               "en": "luminescence",
+              "ipa": "/ˌluːmɪˈnesəns/",
               "zh": "发光；冷发光",
               "pos": "名词",
               "parts": [
@@ -12040,6 +12459,7 @@
             {
               "id": "root-lumin-bioluminescence",
               "en": "bioluminescence",
+              "ipa": "/ˌbaɪəʊluːmɪˈnesəns/",
               "zh": "生物发光",
               "pos": "名词",
               "parts": [
@@ -12086,6 +12506,7 @@
             {
               "id": "root-electr-electric",
               "en": "electric",
+              "ipa": "/ɪˈlektrɪk/",
               "zh": "电动的；用电的",
               "pos": "形容词",
               "parts": [
@@ -12110,6 +12531,7 @@
             {
               "id": "root-electr-electricity",
               "en": "electricity",
+              "ipa": "/ɪˌlekˈtrɪsəti/",
               "zh": "电；电力",
               "pos": "名词",
               "parts": [
@@ -12139,6 +12561,7 @@
             {
               "id": "root-electr-electrical",
               "en": "electrical",
+              "ipa": "/ɪˈlektrɪkəl/",
               "zh": "电的；与电有关的",
               "pos": "形容词",
               "parts": [
@@ -12168,6 +12591,7 @@
             {
               "id": "root-electr-electrician",
               "en": "electrician",
+              "ipa": "/ɪˌlekˈtrɪʃən/",
               "zh": "电工",
               "pos": "名词",
               "parts": [
@@ -12197,6 +12621,7 @@
             {
               "id": "root-electr-electromagnet",
               "en": "electromagnet",
+              "ipa": "/ɪˌlektrəʊˈmæɡnət/",
               "zh": "电磁铁",
               "pos": "名词",
               "parts": [
@@ -12237,6 +12662,7 @@
             {
               "id": "root-son-sonic",
               "en": "sonic",
+              "ipa": "/ˈsɒnɪk/",
               "zh": "声音的；声速的",
               "pos": "形容词",
               "parts": [
@@ -12261,6 +12687,7 @@
             {
               "id": "root-son-supersonic",
               "en": "supersonic",
+              "ipa": "/ˌsuːpəˈsɒnɪk/",
               "zh": "超音速的",
               "pos": "形容词",
               "parts": [
@@ -12290,6 +12717,7 @@
             {
               "id": "root-son-ultrasonic",
               "en": "ultrasonic",
+              "ipa": "/ˌʌltrəˈsɒnɪk/",
               "zh": "超声波的",
               "pos": "形容词",
               "parts": [
@@ -12319,6 +12747,7 @@
             {
               "id": "root-son-unison",
               "en": "unison",
+              "ipa": "/ˈjuːnɪsən/",
               "zh": "齐声；一致",
               "pos": "名词",
               "parts": [
@@ -12343,6 +12772,7 @@
             {
               "id": "root-son-resonance",
               "en": "resonance",
+              "ipa": "/ˈrezənəns/",
               "zh": "共鸣；共振",
               "pos": "名词",
               "parts": [
@@ -12387,6 +12817,7 @@
             {
               "id": "root-gon-polygon",
               "en": "polygon",
+              "ipa": "/ˈpɒlɪɡən/",
               "zh": "多边形",
               "pos": "名词",
               "parts": [
@@ -12411,6 +12842,7 @@
             {
               "id": "root-gon-pentagon",
               "en": "pentagon",
+              "ipa": "/ˈpentəɡən/",
               "zh": "五边形",
               "pos": "名词",
               "parts": [
@@ -12435,6 +12867,7 @@
             {
               "id": "root-gon-hexagon",
               "en": "hexagon",
+              "ipa": "/ˈheksəɡən/",
               "zh": "六边形",
               "pos": "名词",
               "parts": [
@@ -12459,6 +12892,7 @@
             {
               "id": "root-gon-octagon",
               "en": "octagon",
+              "ipa": "/ˈɒktəɡən/",
               "zh": "八边形",
               "pos": "名词",
               "parts": [
@@ -12483,6 +12917,7 @@
             {
               "id": "root-gon-decagon",
               "en": "decagon",
+              "ipa": "/ˈdekəɡən/",
               "zh": "十边形",
               "pos": "名词",
               "parts": [
@@ -12525,6 +12960,7 @@
             {
               "id": "root-equ-equal",
               "en": "equal",
+              "ipa": "/ˈiːkwəl/",
               "zh": "相等的；同样的",
               "pos": "形容词",
               "parts": [
@@ -12549,6 +12985,7 @@
             {
               "id": "root-equ-equality",
               "en": "equality",
+              "ipa": "/iˈkwɒləti/",
               "zh": "平等；相等",
               "pos": "名词",
               "parts": [
@@ -12578,6 +13015,7 @@
             {
               "id": "root-equ-equation",
               "en": "equation",
+              "ipa": "/ɪˈkweɪʒən/",
               "zh": "方程；等式",
               "pos": "名词",
               "parts": [
@@ -12607,6 +13045,7 @@
             {
               "id": "root-equ-equator",
               "en": "equator",
+              "ipa": "/ɪˈkweɪtə/",
               "zh": "赤道",
               "pos": "名词",
               "parts": [
@@ -12631,6 +13070,7 @@
             {
               "id": "root-equ-equinox",
               "en": "equinox",
+              "ipa": "/ˈekwɪnɒks/",
               "zh": "春分；秋分",
               "pos": "名词",
               "parts": [
@@ -12670,6 +13110,7 @@
             {
               "id": "root-numer-numeral",
               "en": "numeral",
+              "ipa": "/ˈnjuːmərəl/",
               "zh": "数字；表示数的符号",
               "pos": "名词",
               "parts": [
@@ -12694,6 +13135,7 @@
             {
               "id": "root-numer-numerical",
               "en": "numerical",
+              "ipa": "/njuːˈmerɪkəl/",
               "zh": "数字的；用数表示的",
               "pos": "形容词",
               "parts": [
@@ -12718,6 +13160,7 @@
             {
               "id": "root-numer-numerous",
               "en": "numerous",
+              "ipa": "/ˈnjuːmərəs/",
               "zh": "许多的；数量众多的",
               "pos": "形容词",
               "parts": [
@@ -12742,6 +13185,7 @@
             {
               "id": "root-numer-numerator",
               "en": "numerator",
+              "ipa": "/ˈnjuːməreɪtə/",
               "zh": "分子",
               "pos": "名词",
               "parts": [
@@ -12766,6 +13210,7 @@
             {
               "id": "root-numer-enumerate",
               "en": "enumerate",
+              "ipa": "/ɪˈnjuːməreɪt/",
               "zh": "逐一列举",
               "pos": "动词",
               "parts": [
@@ -12810,6 +13255,7 @@
             {
               "id": "root-mar-marine",
               "en": "marine",
+              "ipa": "/məˈriːn/",
               "zh": "海洋的；海生的",
               "pos": "形容词",
               "parts": [
@@ -12834,6 +13280,7 @@
             {
               "id": "root-mar-mariner",
               "en": "mariner",
+              "ipa": "/ˈmærɪnə/",
               "zh": "海员；水手",
               "pos": "名词",
               "parts": [
@@ -12863,6 +13310,7 @@
             {
               "id": "root-mar-marina",
               "en": "marina",
+              "ipa": "/məˈriːnə/",
               "zh": "游艇码头",
               "pos": "名词",
               "parts": [
@@ -12887,6 +13335,7 @@
             {
               "id": "root-mar-maritime",
               "en": "maritime",
+              "ipa": "/ˈmærɪtaɪm/",
               "zh": "海上的；与航海有关的",
               "pos": "形容词",
               "parts": [
@@ -12911,6 +13360,7 @@
             {
               "id": "root-mar-aquamarine",
               "en": "aquamarine",
+              "ipa": "/ˌækwəməˈriːn/",
               "zh": "海蓝宝石；浅蓝绿色",
               "pos": "名词",
               "parts": [
@@ -12955,6 +13405,7 @@
             {
               "id": "root-herb-herbal",
               "en": "herbal",
+              "ipa": "/ˈhɜːbəl/",
               "zh": "草本的；用草本植物制成的",
               "pos": "形容词",
               "parts": [
@@ -12979,6 +13430,7 @@
             {
               "id": "root-herb-herbalist",
               "en": "herbalist",
+              "ipa": "/ˈhɜːbəlɪst/",
               "zh": "草药师；草药研究者",
               "pos": "名词",
               "parts": [
@@ -13008,6 +13460,7 @@
             {
               "id": "root-herb-herbarium",
               "en": "herbarium",
+              "ipa": "/hɜːˈbeəriəm/",
               "zh": "植物标本馆；植物标本集",
               "pos": "名词",
               "parts": [
@@ -13032,6 +13485,7 @@
             {
               "id": "root-herb-herbivore",
               "en": "herbivore",
+              "ipa": "/ˈhɜːbɪvɔː/",
               "zh": "植食动物",
               "pos": "名词",
               "parts": [
@@ -13061,6 +13515,7 @@
             {
               "id": "root-herb-herbivorous",
               "en": "herbivorous",
+              "ipa": "/hɜːˈbɪvərəs/",
               "zh": "植食性的",
               "pos": "形容词",
               "parts": [
@@ -13111,6 +13566,7 @@
             {
               "id": "root-zoo-zoology",
               "en": "zoology",
+              "ipa": "/zuːˈɒlədʒi/",
               "zh": "动物学",
               "pos": "名词",
               "parts": [
@@ -13135,6 +13591,7 @@
             {
               "id": "root-zoo-zoologist",
               "en": "zoologist",
+              "ipa": "/zuːˈɒlədʒɪst/",
               "zh": "动物学家",
               "pos": "名词",
               "parts": [
@@ -13164,6 +13621,7 @@
             {
               "id": "root-zoo-zoological",
               "en": "zoological",
+              "ipa": "/ˌzuːəˈlɒdʒɪkəl/",
               "zh": "动物学的；与动物有关的",
               "pos": "形容词",
               "parts": [
@@ -13193,6 +13651,7 @@
             {
               "id": "root-zoo-zooplankton",
               "en": "zooplankton",
+              "ipa": "/ˌzəʊəˈplæŋktən/",
               "zh": "浮游动物",
               "pos": "名词",
               "parts": [
@@ -13217,6 +13676,7 @@
             {
               "id": "root-zoo-zoogeography",
               "en": "zoogeography",
+              "ipa": "/ˌzəʊədʒiˈɒɡrəfi/",
               "zh": "动物地理学",
               "pos": "名词",
               "parts": [
@@ -13263,6 +13723,7 @@
             {
               "id": "root-man-manual",
               "en": "manual",
+              "ipa": "/ˈmænjuəl/",
               "zh": "手动的；用手的",
               "pos": "形容词",
               "parts": [
@@ -13287,6 +13748,7 @@
             {
               "id": "root-man-manually",
               "en": "manually",
+              "ipa": "/ˈmænjuəli/",
               "zh": "手动地",
               "pos": "副词",
               "parts": [
@@ -13316,6 +13778,7 @@
             {
               "id": "root-man-manuscript",
               "en": "manuscript",
+              "ipa": "/ˈmænjʊskrɪpt/",
               "zh": "手稿；原稿",
               "pos": "名词",
               "parts": [
@@ -13340,6 +13803,7 @@
             {
               "id": "root-man-manufacture",
               "en": "manufacture",
+              "ipa": "/ˌmænjʊˈfæktʃə/",
               "zh": "制造；生产",
               "pos": "动词",
               "parts": [
@@ -13369,6 +13833,7 @@
             {
               "id": "root-man-manufacturer",
               "en": "manufacturer",
+              "ipa": "/ˌmænjʊˈfæktʃərə/",
               "zh": "制造商",
               "pos": "名词",
               "parts": [
@@ -13419,6 +13884,7 @@
             {
               "id": "root-ped-pedal",
               "en": "pedal",
+              "ipa": "/ˈpedəl/",
               "zh": "踏板；脚蹬",
               "pos": "名词",
               "parts": [
@@ -13443,6 +13909,7 @@
             {
               "id": "root-ped-pedestrian",
               "en": "pedestrian",
+              "ipa": "/pəˈdestriən/",
               "zh": "行人",
               "pos": "名词",
               "parts": [
@@ -13467,6 +13934,7 @@
             {
               "id": "root-ped-pedometer",
               "en": "pedometer",
+              "ipa": "/peˈdɒmɪtə/",
               "zh": "计步器",
               "pos": "名词",
               "parts": [
@@ -13496,6 +13964,7 @@
             {
               "id": "root-ped-biped",
               "en": "biped",
+              "ipa": "/ˈbaɪped/",
               "zh": "两足动物",
               "pos": "名词",
               "parts": [
@@ -13520,6 +13989,7 @@
             {
               "id": "root-ped-quadruped",
               "en": "quadruped",
+              "ipa": "/ˈkwɒdrəped/",
               "zh": "四足动物",
               "pos": "名词",
               "parts": [
@@ -13559,6 +14029,7 @@
             {
               "id": "root-dent-dentist",
               "en": "dentist",
+              "ipa": "/ˈdentɪst/",
               "zh": "牙医",
               "pos": "名词",
               "parts": [
@@ -13583,6 +14054,7 @@
             {
               "id": "root-dent-dental",
               "en": "dental",
+              "ipa": "/ˈdentəl/",
               "zh": "牙齿的；牙科的",
               "pos": "形容词",
               "parts": [
@@ -13607,6 +14079,7 @@
             {
               "id": "root-dent-dentistry",
               "en": "dentistry",
+              "ipa": "/ˈdentɪstri/",
               "zh": "牙科学；牙医行业",
               "pos": "名词",
               "parts": [
@@ -13636,6 +14109,7 @@
             {
               "id": "root-dent-dentition",
               "en": "dentition",
+              "ipa": "/denˈtɪʃən/",
               "zh": "牙列；牙齿的排列情况",
               "pos": "名词",
               "parts": [
@@ -13660,6 +14134,7 @@
             {
               "id": "root-dent-denture",
               "en": "denture",
+              "ipa": "/ˈdentʃə/",
               "zh": "假牙；义齿",
               "pos": "名词",
               "parts": [
@@ -13699,6 +14174,7 @@
             {
               "id": "root-memor-memory",
               "en": "memory",
+              "ipa": "/ˈmeməri/",
               "zh": "记忆；回忆",
               "pos": "名词",
               "parts": [
@@ -13723,6 +14199,7 @@
             {
               "id": "root-memor-memorise",
               "en": "memorise",
+              "ipa": "/ˈmeməraɪz/",
               "zh": "记住；熟记",
               "pos": "动词",
               "parts": [
@@ -13747,6 +14224,7 @@
             {
               "id": "root-memor-memorable",
               "en": "memorable",
+              "ipa": "/ˈmemərəbəl/",
               "zh": "难忘的；值得记住的",
               "pos": "形容词",
               "parts": [
@@ -13771,6 +14249,7 @@
             {
               "id": "root-memor-memorial",
               "en": "memorial",
+              "ipa": "/məˈmɔːriəl/",
               "zh": "纪念碑；纪念物",
               "pos": "名词",
               "parts": [
@@ -13795,6 +14274,7 @@
             {
               "id": "root-memor-commemorate",
               "en": "commemorate",
+              "ipa": "/kəˈmeməreɪt/",
               "zh": "纪念",
               "pos": "动词",
               "parts": [
@@ -13839,6 +14319,7 @@
             {
               "id": "root-lingu-monolingual",
               "en": "monolingual",
+              "ipa": "/ˌmɒnəʊˈlɪŋɡwəl/",
               "zh": "单语的；只用一种语言的",
               "pos": "形容词",
               "parts": [
@@ -13868,6 +14349,7 @@
             {
               "id": "root-lingu-bilingual",
               "en": "bilingual",
+              "ipa": "/ˌbaɪˈlɪŋɡwəl/",
               "zh": "双语的；会用两种语言的",
               "pos": "形容词",
               "parts": [
@@ -13897,6 +14379,7 @@
             {
               "id": "root-lingu-multilingual",
               "en": "multilingual",
+              "ipa": "/ˌmʌltiˈlɪŋɡwəl/",
               "zh": "多语的；会用多种语言的",
               "pos": "形容词",
               "parts": [
@@ -13926,6 +14409,7 @@
             {
               "id": "root-lingu-linguist",
               "en": "linguist",
+              "ipa": "/ˈlɪŋɡwɪst/",
               "zh": "语言学家；通晓多种语言的人",
               "pos": "名词",
               "parts": [
@@ -13950,6 +14434,7 @@
             {
               "id": "root-lingu-linguistic",
               "en": "linguistic",
+              "ipa": "/lɪŋˈɡwɪstɪk/",
               "zh": "语言的；语言学的",
               "pos": "形容词",
               "parts": [
@@ -13995,6 +14480,7 @@
             {
               "id": "root-voc-vocal",
               "en": "vocal",
+              "ipa": "/ˈvəʊkəl/",
               "zh": "嗓音的；发声的",
               "pos": "形容词",
               "parts": [
@@ -14019,6 +14505,7 @@
             {
               "id": "root-voc-vocalist",
               "en": "vocalist",
+              "ipa": "/ˈvəʊkəlɪst/",
               "zh": "歌手；演唱者",
               "pos": "名词",
               "parts": [
@@ -14048,6 +14535,7 @@
             {
               "id": "root-voc-vocabulary",
               "en": "vocabulary",
+              "ipa": "/vəˈkæbjələri/",
               "zh": "词汇；词汇量",
               "pos": "名词",
               "parts": [
@@ -14077,6 +14565,7 @@
             {
               "id": "root-voc-vocation",
               "en": "vocation",
+              "ipa": "/vəʊˈkeɪʃən/",
               "zh": "志业；使命感",
               "pos": "名词",
               "parts": [
@@ -14101,6 +14590,7 @@
             {
               "id": "root-voc-advocate",
               "en": "advocate",
+              "ipa": "/ˈædvəkət/",
               "zh": "倡导者；支持者",
               "pos": "名词",
               "parts": [
@@ -14145,6 +14635,7 @@
             {
               "id": "root-sign-signal",
               "en": "signal",
+              "ipa": "/ˈsɪɡnəl/",
               "zh": "信号",
               "pos": "名词",
               "parts": [
@@ -14169,6 +14660,7 @@
             {
               "id": "root-sign-signature",
               "en": "signature",
+              "ipa": "/ˈsɪɡnətʃə/",
               "zh": "签名",
               "pos": "名词",
               "parts": [
@@ -14193,6 +14685,7 @@
             {
               "id": "root-sign-design",
               "en": "design",
+              "ipa": "/dɪˈzaɪn/",
               "zh": "设计；设计方案",
               "pos": "名词",
               "parts": [
@@ -14217,6 +14710,7 @@
             {
               "id": "root-sign-designer",
               "en": "designer",
+              "ipa": "/dɪˈzaɪnə/",
               "zh": "设计师",
               "pos": "名词",
               "parts": [
@@ -14246,6 +14740,7 @@
             {
               "id": "root-sign-assignment",
               "en": "assignment",
+              "ipa": "/əˈsaɪnmənt/",
               "zh": "任务；作业",
               "pos": "名词",
               "parts": [
@@ -14291,6 +14786,7 @@
             {
               "id": "root-loc-local",
               "en": "local",
+              "ipa": "/ˈləʊkəl/",
               "zh": "当地的；本地的",
               "pos": "形容词",
               "parts": [
@@ -14315,6 +14811,7 @@
             {
               "id": "root-loc-locally",
               "en": "locally",
+              "ipa": "/ˈləʊkəli/",
               "zh": "在当地；在本地",
               "pos": "副词",
               "parts": [
@@ -14344,6 +14841,7 @@
             {
               "id": "root-loc-locate",
               "en": "locate",
+              "ipa": "/ləʊˈkeɪt/",
               "zh": "找到……的位置",
               "pos": "动词",
               "parts": [
@@ -14368,6 +14866,7 @@
             {
               "id": "root-loc-location",
               "en": "location",
+              "ipa": "/ləʊˈkeɪʃən/",
               "zh": "位置；地点",
               "pos": "名词",
               "parts": [
@@ -14397,6 +14896,7 @@
             {
               "id": "root-loc-relocate",
               "en": "relocate",
+              "ipa": "/ˌriːləʊˈkeɪt/",
               "zh": "搬迁；迁往新址",
               "pos": "动词",
               "parts": [
@@ -14441,6 +14941,7 @@
             {
               "id": "root-lect-select",
               "en": "select",
+              "ipa": "/sɪˈlekt/",
               "zh": "挑选；选择",
               "pos": "动词",
               "parts": [
@@ -14465,6 +14966,7 @@
             {
               "id": "root-lect-selection",
               "en": "selection",
+              "ipa": "/sɪˈlekʃən/",
               "zh": "选择；精选的一组事物",
               "pos": "名词",
               "parts": [
@@ -14494,6 +14996,7 @@
             {
               "id": "root-lect-elect",
               "en": "elect",
+              "ipa": "/ɪˈlekt/",
               "zh": "选举；推选",
               "pos": "动词",
               "parts": [
@@ -14518,6 +15021,7 @@
             {
               "id": "root-lect-election",
               "en": "election",
+              "ipa": "/ɪˈlekʃən/",
               "zh": "选举",
               "pos": "名词",
               "parts": [
@@ -14547,6 +15051,7 @@
             {
               "id": "root-lect-collector",
               "en": "collector",
+              "ipa": "/kəˈlektə/",
               "zh": "收藏者；收集者",
               "pos": "名词",
               "parts": [
@@ -14592,6 +15097,7 @@
             {
               "id": "root-mot-motion",
               "en": "motion",
+              "ipa": "/ˈməʊʃən/",
               "zh": "运动；移动",
               "pos": "名词",
               "parts": [
@@ -14616,6 +15122,7 @@
             {
               "id": "root-mot-motor",
               "en": "motor",
+              "ipa": "/ˈməʊtə/",
               "zh": "电动机；发动机",
               "pos": "名词",
               "parts": [
@@ -14640,6 +15147,7 @@
             {
               "id": "root-mot-motorist",
               "en": "motorist",
+              "ipa": "/ˈməʊtərɪst/",
               "zh": "汽车驾驶人",
               "pos": "名词",
               "parts": [
@@ -14669,6 +15177,7 @@
             {
               "id": "root-mot-locomotive",
               "en": "locomotive",
+              "ipa": "/ˌləʊkəˈməʊtɪv/",
               "zh": "火车机车",
               "pos": "名词",
               "parts": [
@@ -14703,6 +15212,7 @@
             {
               "id": "root-mot-motivate",
               "en": "motivate",
+              "ipa": "/ˈməʊtɪveɪt/",
               "zh": "激励；促使",
               "pos": "动词",
               "parts": [
@@ -14747,6 +15257,7 @@
             {
               "id": "root-press-pressure",
               "en": "pressure",
+              "ipa": "/ˈpreʃə/",
               "zh": "压力；压强",
               "pos": "名词",
               "parts": [
@@ -14771,6 +15282,7 @@
             {
               "id": "root-press-compress",
               "en": "compress",
+              "ipa": "/kəmˈpres/",
               "zh": "压缩",
               "pos": "动词",
               "parts": [
@@ -14795,6 +15307,7 @@
             {
               "id": "root-press-compression",
               "en": "compression",
+              "ipa": "/kəmˈpreʃən/",
               "zh": "压缩；压缩过程",
               "pos": "名词",
               "parts": [
@@ -14824,6 +15337,7 @@
             {
               "id": "root-press-impress",
               "en": "impress",
+              "ipa": "/ɪmˈpres/",
               "zh": "给……留下深刻印象",
               "pos": "动词",
               "parts": [
@@ -14848,6 +15362,7 @@
             {
               "id": "root-press-expression",
               "en": "expression",
+              "ipa": "/ɪkˈspreʃən/",
               "zh": "表情；表达",
               "pos": "名词",
               "parts": [
@@ -14893,6 +15408,7 @@
             {
               "id": "root-ject-eject",
               "en": "eject",
+              "ipa": "/ɪˈdʒekt/",
               "zh": "弹出；排出",
               "pos": "动词",
               "parts": [
@@ -14917,6 +15433,7 @@
             {
               "id": "root-ject-inject",
               "en": "inject",
+              "ipa": "/ɪnˈdʒekt/",
               "zh": "注入；增添",
               "pos": "动词",
               "parts": [
@@ -14941,6 +15458,7 @@
             {
               "id": "root-ject-injection",
               "en": "injection",
+              "ipa": "/ɪnˈdʒekʃən/",
               "zh": "注射；注入",
               "pos": "名词",
               "parts": [
@@ -14970,6 +15488,7 @@
             {
               "id": "root-ject-projector",
               "en": "projector",
+              "ipa": "/prəˈdʒektə/",
               "zh": "投影仪",
               "pos": "名词",
               "parts": [
@@ -14999,6 +15518,7 @@
             {
               "id": "root-ject-projection",
               "en": "projection",
+              "ipa": "/prəˈdʒekʃən/",
               "zh": "投影；投射",
               "pos": "名词",
               "parts": [
@@ -15044,6 +15564,7 @@
             {
               "id": "root-rupt-erupt",
               "en": "erupt",
+              "ipa": "/ɪˈrʌpt/",
               "zh": "喷发；爆发",
               "pos": "动词",
               "parts": [
@@ -15068,6 +15589,7 @@
             {
               "id": "root-rupt-eruption",
               "en": "eruption",
+              "ipa": "/ɪˈrʌpʃən/",
               "zh": "喷发；爆发",
               "pos": "名词",
               "parts": [
@@ -15097,6 +15619,7 @@
             {
               "id": "root-rupt-interrupt",
               "en": "interrupt",
+              "ipa": "/ˌɪntəˈrʌpt/",
               "zh": "打断；中断",
               "pos": "动词",
               "parts": [
@@ -15121,6 +15644,7 @@
             {
               "id": "root-rupt-disrupt",
               "en": "disrupt",
+              "ipa": "/dɪsˈrʌpt/",
               "zh": "扰乱；使中断",
               "pos": "动词",
               "parts": [
@@ -15145,6 +15669,7 @@
             {
               "id": "root-rupt-rupture",
               "en": "rupture",
+              "ipa": "/ˈrʌptʃə/",
               "zh": "破裂；裂口",
               "pos": "名词",
               "parts": [

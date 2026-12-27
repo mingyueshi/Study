@@ -7,6 +7,8 @@ from urllib.parse import urlsplit
 from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
 
+from .pronunciation import valid_word_ipa
+
 SOURCE = settings.BASE_DIR / "content_sources" / "word-morphology.json"
 ROOT_KEY = "morphology"
 KINDS = {"prefix", "suffix", "root", "base", "component"}
@@ -76,6 +78,7 @@ def validate(data):
                 require(wid == f"{fid}-{en}" and wid not in word_ids, f"例词稳定 ID：{en}")
                 word_ids.add(wid)
                 spellings.add(en)
+                require(valid_word_ipa(word.get("ipa")), f"例词 {wid} 的英式音标")
                 for field in ("zh", "pos", "build", "note"):
                     require(text(word.get(field)), f"例词 {wid} 的 {field}")
                 require(word["build"].endswith("→ " + en), f"构词式结果不符：{wid}")

@@ -116,6 +116,15 @@ class WordLabPageTests(SimpleTestCase):
         self.assertContains(page, 'entry=prefix-re-reread')
         self.assertContains(page, 'data-lab-say="reed"')
 
+    def test_steps_display_the_reading_from_the_morphology_card(self):
+        for base, prefix, expected in [
+            ('read', 're', '/ˌriːˈriːd/'), ('read', 'mis', '/ˌmɪsˈriːd/'), ('grow', 'out', '/ˌaʊtˈɡrəʊ/'),
+        ]:
+            with self.subTest(base=base, prefix=prefix):
+                page = self.client.get(lab_url(base, (prefix, '')))
+                self.assertEqual(page.context['lab_steps'][-1]['ipa'], expected)
+                self.assertContains(page, f'<p class="lab-ipa" lang="en-GB">{expected}</p>', html=True)
+
     def test_special_changes_do_not_invent_affixes_or_link_sibling_words(self):
         for base, target, words, labels in [
             ('know', 'knew', ['know', 'knew'], ['词基', '过去式']),

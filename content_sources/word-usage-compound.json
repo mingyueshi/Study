@@ -1,0 +1,824 @@
+{
+  "schema_version": 1,
+  "questions": [
+    {
+      "word": "airplane",
+      "ref": "airplane",
+      "sentence": "The airplane taxied to the runway before takeoff.",
+      "prompt": "起飞前，它沿地面滑行到跑道上。用美式拼写，填 a 开头的八字母名词。",
+      "cue": "the runway",
+      "hint": "看看图中的机翼。这个美式说法的前三个字母表示空气。",
+      "reason": "the runway 是机场的跑道。taxied 在这里表示飞机靠自身动力在地面上滑行。"
+    },
+    {
+      "word": "airport",
+      "ref": "airport",
+      "sentence": "The train goes straight to the airport so we can catch our flight.",
+      "prompt": "这趟火车直达机场，我们可以去赶航班。填 a 开头的七字母地点名词。",
+      "cue": "catch our flight",
+      "hint": "想一想，要在哪里办登机手续、等候起飞？",
+      "reason": "catch our flight 是赶上航班。火车把人送到搭乘飞机的地方，to 后要填目的地。"
+    },
+    {
+      "word": "armchair",
+      "ref": "armchair",
+      "sentence": "The kitten was asleep between the padded arms of my armchair.",
+      "prompt": "小猫睡在我那把扶手椅的两只软扶手之间。请填 a 开头的八字母家具名。",
+      "cue": "the padded arms",
+      "hint": "坐下时，双臂可以搭在椅子两侧的软垫上。想想这把椅子叫什么。",
+      "reason": "the padded arms 指两侧加了软垫的扶手。of 后面写出带这些扶手的家具。"
+    },
+    {
+      "word": "baseball",
+      "ref": "baseball",
+      "sentence": "The pitcher gripped the baseball along its red seams.",
+      "prompt": "投手沿着红色缝线握住棒球。填 b 开头的八字母球类名称。",
+      "cue": "The pitcher",
+      "hint": "这项运动中，一名队员投球，另一名队员挥棒击球。",
+      "reason": "The pitcher 在这里指投手。gripped 表示握紧，手里握着的是有红色缝线的那颗球。"
+    },
+    {
+      "word": "basketball",
+      "ref": "basketball",
+      "sentence": "I dribbled the basketball twice before taking my free throw.",
+      "prompt": "罚球前，我把篮球拍了两下。写出 b 开头的十字母名词。",
+      "cue": "dribbled",
+      "hint": "想想哪种球可以用手不断拍向地面，再投进高高的篮筐。",
+      "reason": "dribbled 表示运球。这里说的是罚球前拍了两下的篮球，twice 数的是动作次数。"
+    },
+    {
+      "word": "bathroom",
+      "ref": "bathroom",
+      "sentence": "The mirror in the bathroom fogged up during my shower.",
+      "prompt": "我淋浴时，浴室里的镜子蒙上了水汽。用 b 开头的八个字母写出房间名称。",
+      "cue": "during my shower",
+      "hint": "先找出镜子起雾时我正在做的事。这个房间的名字以表示房间的词结尾。",
+      "reason": "during my shower 表示在我淋浴时。in the 后面的房间是能洗澡的浴室。"
+    },
+    {
+      "word": "bedroom",
+      "ref": "bedroom",
+      "sentence": "Two sisters share this bedroom and sleep in bunk beds.",
+      "prompt": "两姐妹共用这间卧室，睡上下铺。填 b 开头的七字母房间名。",
+      "cue": "sleep in bunk beds",
+      "hint": "找出让你想到晚上休息的那件家具，用它来给房间命名。",
+      "reason": "sleep in bunk beds 是睡上下铺。this 指一间房，两个人住也用单数。"
+    },
+    {
+      "word": "birdhouse",
+      "ref": "birdhouse",
+      "sentence": "A sparrow carried twigs through the round hole in our birdhouse.",
+      "prompt": "麻雀叼着小树枝穿过了鸟屋的圆洞。填 b 开头的九字母合写名词。",
+      "cue": "A sparrow",
+      "hint": "谁要搬进去搭窝？先想住客是哪类动物，再想它的小房子。",
+      "reason": "A sparrow 指麻雀。它带着树枝钻进人们给鸟搭的小屋，圆洞就是入口。"
+    },
+    {
+      "word": "blackberry",
+      "ref": "blackberry",
+      "sentence": "One ripe blackberry turned the yoghurt purple as I mashed it.",
+      "prompt": "我压碎一颗熟透的黑莓，酸奶就变成了紫色。填 b 开头的十字母水果名。",
+      "cue": "One ripe",
+      "hint": "成熟时果实紫黑，表面像许多小珠子挤在一起。表示浆果的部分以 y 结尾。",
+      "reason": "One ripe 后面要写一颗熟透的黑莓，名词用单数。黑莓的深色果汁给酸奶染了色。"
+    },
+    {
+      "word": "blackbird",
+      "ref": "blackbird",
+      "sentence": "A male blackbird with a bright yellow beak sang from our roof.",
+      "prompt": "一只黄嘴黑羽的雄性乌鸫在屋顶唱歌。填 b 开头的九字母鸟名，合写成一个词。",
+      "cue": "with a bright yellow beak",
+      "hint": "要写出这种鸟的名字。想想雄鸟羽毛的颜色和它所属的动物类别。",
+      "reason": "with a bright yellow beak 描写它鲜黄的喙。这里说的是乌鸫这个鸟种，鸟名要合写。"
+    },
+    {
+      "word": "blackboard",
+      "ref": "blackboard",
+      "sentence": "I wiped the chalk dust off the blackboard after our spelling game.",
+      "prompt": "拼写游戏结束了，我把黑板上的粉笔灰擦掉。用 b 开头的十个字母写出这块板的名称。",
+      "cue": "chalk dust",
+      "hint": "老师常站在它前面写字。想想粉笔适合写在哪种深色的板上。",
+      "reason": "chalk dust 是粉笔灰。off 后面说从哪里把灰擦掉，填教室里的黑板。"
+    },
+    {
+      "word": "blueberry",
+      "ref": "blueberry",
+      "sentence": "A single blueberry made a purple spot inside the muffin.",
+      "prompt": "松饼里的一颗蓝莓留下了一个紫色的小点。填 b 开头的九字母水果名。",
+      "cue": "A single",
+      "hint": "这种浆果小而圆，外皮蓝紫色。拼写时先写出它名字里的颜色。",
+      "reason": "A single 强调只有一颗，后面用单数。这里填的是烘焙时给松饼染上小色点的蓝莓。"
+    },
+    {
+      "word": "bookmark",
+      "ref": "bookmark",
+      "sentence": "I tied a tassel to the bookmark I made for Grandma's novel.",
+      "prompt": "我给奶奶的小说做了枚书签，还在书签上系了流苏。填 b 开头的八字母名词。",
+      "cue": "for Grandma's novel",
+      "hint": "把它夹在读到的那一页，垂下的流苏就能帮人找到这一页。",
+      "reason": "for Grandma's novel 说明它是给奶奶读小说时用的。能夹在书里标出阅读位置的物件叫书签。"
+    },
+    {
+      "word": "bookshelf",
+      "ref": "bookshelf",
+      "sentence": "The tallest atlas would not fit on my bookshelf.",
+      "prompt": "这本地图册太高，在我的那层书架上放不下。用 b 开头的九个字母写出放书的架子。",
+      "cue": "fit on",
+      "hint": "想想横着托住书的那块搁板。这个词的单数形式以 f 结尾。",
+      "reason": "fit on 表示能放得下。这里说的是一层托住书的搁板，单数形式以 f 结尾。"
+    },
+    {
+      "word": "butterfly",
+      "ref": "butterfly",
+      "sentence": "We watched a butterfly emerge from its chrysalis and spread its wings.",
+      "prompt": "我们看着一只蝴蝶从蛹里出来，展开双翅。填 b 开头的九字母昆虫名。",
+      "cue": "spread its wings",
+      "hint": "它还是幼虫时叫毛毛虫。留意词尾表示飞的三个字母。",
+      "reason": "spread its wings 是展开双翅。刚从蛹里出来、在我们眼前展翅的昆虫是蝴蝶。"
+    },
+    {
+      "word": "classroom",
+      "ref": "classroom",
+      "sentence": "Our teacher turned the classroom into a pretend shop for a maths lesson.",
+      "prompt": "上数学课时，老师把教室布置成了模拟商店。请填 c 开头的九字母房间名。",
+      "cue": "a pretend shop",
+      "hint": "空格里写改造前的地方。全班同学平常在那间屋子里上课。",
+      "reason": "a pretend shop 指布置出来的模拟商店。空格要写原来的房间。老师把教室变成了小商店。"
+    },
+    {
+      "word": "crosswalk",
+      "ref": "crosswalk",
+      "sentence": "A crossing guard stood in the middle of the crosswalk with a stop sign.",
+      "prompt": "护学员手持停车标志，站在人行横道中间。用美式英语填 c 开头的九字母名词。",
+      "cue": "A crossing guard",
+      "hint": "护学员在这里帮助孩子从马路一侧走到另一侧。想想表示横穿的动词。",
+      "reason": "A crossing guard 是帮助行人过街的人。他站在横穿马路的人行横道上，这里用美式说法。"
+    },
+    {
+      "word": "cupcake",
+      "ref": "cupcake",
+      "sentence": "I peeled the paper case off my chocolate cupcake.",
+      "prompt": "我剥掉巧克力纸杯蛋糕外面的纸托。填 c 开头的七字母点心名。",
+      "cue": "the paper case",
+      "hint": "这份小蛋糕在杯形纸托里烤成，一人就能吃完。",
+      "reason": "the paper case 指烘焙用的小纸托。chocolate 说的是口味，空格里要填这种小蛋糕的名称。"
+    },
+    {
+      "word": "doorbell",
+      "ref": "doorbell",
+      "sentence": "Our puppy barks whenever the doorbell rings.",
+      "prompt": "每当门铃响起，我家的小狗就汪汪叫。用 d 开头的八个字母写出发出铃声的装置。",
+      "cue": "rings",
+      "hint": "客人站在屋外按一下按钮，屋里就能听见声音。",
+      "reason": "rings 表示响起，主语是发出铃声的装置。这里写门铃，单数形式与 rings 搭配。"
+    },
+    {
+      "word": "doormat",
+      "ref": "doormat",
+      "sentence": "The cat curled up on the doormat and blocked the entrance.",
+      "prompt": "猫蜷在门垫上，挡住了入口。填 d 开头的七字母名词。",
+      "cue": "blocked the entrance",
+      "hint": "它平铺在门边，进屋前可以在上面蹭掉鞋底的灰。",
+      "reason": "blocked the entrance 表示挡住了入口。小猫蜷在一块铺在门口的垫子上，这就是门垫。"
+    },
+    {
+      "word": "doorstep",
+      "ref": "doorstep",
+      "sentence": "I sat on the stone doorstep to tie my shoelaces before going inside.",
+      "prompt": "进屋前，我坐在门前的石阶上系鞋带。写出 d 开头的八字母名词。",
+      "cue": "before going inside",
+      "hint": "入门时常要抬脚迈上它。后半部分也能表示楼梯的一级。",
+      "reason": "before going inside 表示还没进屋。stone 说明材料，空格要写可以坐下来的那一级门阶。"
+    },
+    {
+      "word": "dragonfly",
+      "ref": "dragonfly",
+      "sentence": "A dragonfly darted over the reeds on four clear wings.",
+      "prompt": "一只蜻蜓扇着四片透明的翅膀，飞快地掠过芦苇。填 d 开头的九字母昆虫名。",
+      "cue": "four clear wings",
+      "hint": "它有细长的身体，常在水边飞。名字里还藏着一种传说中的龙。",
+      "reason": "four clear wings 指四片透明的翅膀。飞过水边芦苇的这只昆虫是蜻蜓。"
+    },
+    {
+      "word": "earring",
+      "ref": "earring",
+      "sentence": "Mum found one pearl earring but the other was still missing.",
+      "prompt": "妈妈找到了一只珍珠耳环，另一只还没找到。请填 e 开头的七字母首饰名。",
+      "cue": "one pearl",
+      "hint": "一对里只找回一只。前后两个词块交界处有两个连续的 r。",
+      "reason": "one pearl 后面要写找到的那一件珍珠首饰。the other 指丢失的另一只，所以空格用单数。"
+    },
+    {
+      "word": "earthworm",
+      "ref": "earthworm",
+      "sentence": "A robin pulled a long earthworm out of the wet lawn.",
+      "prompt": "知更鸟从湿草坪里拉出了一条长蚯蚓。填 e 开头的九字母动物名。",
+      "cue": "out of the wet lawn",
+      "hint": "它生活在泥土中，身体一节一节，没有脚。名字的前半部分表示泥土。",
+      "reason": "out of the wet lawn 说明小动物来自湿草地里。这里指一条蚯蚓，a long 后接单数。"
+    },
+    {
+      "word": "firefly",
+      "ref": "firefly",
+      "sentence": "A firefly blinked like a tiny lantern beside our tent.",
+      "prompt": "一只萤火虫在帐篷旁一闪一闪，像盏小灯笼。用 f 开头的七个字母填昆虫名。",
+      "cue": "like a tiny lantern",
+      "hint": "它会飞，身体能发出亮光。想想哪个词块让人联想到火光。",
+      "reason": "like a tiny lantern 是在打比方。像一盏小灯笼一样闪光的昆虫就是萤火虫。"
+    },
+    {
+      "word": "fireplace",
+      "ref": "fireplace",
+      "sentence": "We hung our stockings above the fireplace on Christmas Eve.",
+      "prompt": "平安夜，我们把长袜挂在壁炉上方。用 f 开头的九个字母写出壁炉。",
+      "cue": "hung our stockings",
+      "hint": "它是房间里用来生火取暖的地方，常嵌在墙里。",
+      "reason": "hung our stockings 表示把长袜挂了起来。above 后面要写长袜下方的东西，也就是墙里的壁炉。"
+    },
+    {
+      "word": "football",
+      "ref": "football",
+      "sentence": "The referee placed the football on the centre spot before kick-off.",
+      "prompt": "开球前，裁判把足球放在球场中点。用英式说法，填 f 开头的八字母名词。",
+      "cue": "the centre spot",
+      "hint": "裁判能把它拿在手里，队员会用脚踢它。想想这种球的名字。",
+      "reason": "the centre spot 是球场中点，开球时球要放在这里。裁判放下的是一只具体的足球，这里用英式英语的名称。"
+    },
+    {
+      "word": "footbridge",
+      "ref": "footbridge",
+      "sentence": "A narrow footbridge lets walkers cross above the busy road.",
+      "prompt": "一座窄窄的人行桥让行人从繁忙道路的上方通过。填 f 开头的十字母名词。",
+      "cue": "above the busy road",
+      "hint": "行人在高处走，汽车从下方驶过。这个词的前半部分表示脚。",
+      "reason": "above the busy road 说明这条通道架在道路上方。专为步行的人修的桥叫人行桥。"
+    },
+    {
+      "word": "goalkeeper",
+      "ref": "goalkeeper",
+      "sentence": "The goalkeeper caught the ball and threw it to a teammate.",
+      "prompt": "守门员接住球，随后把球扔给了队友。用 g 开头的十个字母写出这个位置的球员。",
+      "cue": "caught the ball",
+      "hint": "足球比赛中，这位球员常戴手套，负责守住球门。",
+      "reason": "caught the ball 是接住了球。这里要填执行接球和抛球两个动作的守门员。"
+    },
+    {
+      "word": "goldfish",
+      "ref": "goldfish",
+      "sentence": "My orange goldfish swam through a little arch in its tank.",
+      "prompt": "我的橙色金鱼从鱼缸里的一座小拱门下游过。填 g 开头的八字母鱼名。",
+      "cue": "in its tank",
+      "hint": "这种观赏鱼的名字里藏着一种贵金属。",
+      "reason": "in its tank 表示在它的鱼缸里。orange 描写颜色，后面还要写出在缸里游动的金鱼。"
+    },
+    {
+      "word": "grasshopper",
+      "ref": "grasshopper",
+      "sentence": "A green grasshopper sprang from the grass onto my picnic blanket.",
+      "prompt": "一只绿色的蚱蜢从草丛里蹦到我的野餐毯上。填 g 开头的十一字母虫名。",
+      "cue": "sprang",
+      "hint": "它有一对发达的后腿。名字的后半部分指善于蹦跳的家伙。",
+      "reason": "sprang 表示突然跳起。把草丛和蹦跳的动作联系起来，就能想起蚱蜢的英文名。"
+    },
+    {
+      "word": "hairbrush",
+      "ref": "hairbrush",
+      "sentence": "I pulled a few long hairs out of my hairbrush.",
+      "prompt": "我从发刷里拽出了几根长头发。填 h 开头的九字母名词。",
+      "cue": "long hairs",
+      "hint": "这种梳头工具有一排排刷毛，头发容易缠在里面。",
+      "reason": "long hairs 指一根根长头发。空里填梳头时会留住发丝的发刷，词首表示头发的部分用原形。"
+    },
+    {
+      "word": "haircut",
+      "ref": "haircut",
+      "sentence": "After his haircut, Ben could feel the breeze on the back of his neck.",
+      "prompt": "剪完头发，Ben 感到一阵微风吹过后颈。填 h 开头的七字母名词。",
+      "cue": "the back of his neck",
+      "hint": "想想哪件事会让后颈一下子凉快起来。把头发和剪这两个词连起来。",
+      "reason": "the back of his neck 指他的后颈。头发剪短后，后颈就能吹到风了。这里指刚才那次理发。"
+    },
+    {
+      "word": "handbag",
+      "ref": "handbag",
+      "sentence": "A tiny dog poked its head out of the woman's handbag.",
+      "prompt": "一只小狗从女士的手提包里探出头来。填 h 开头的七字母名词。",
+      "cue": "poked its head out of",
+      "hint": "想一想人们常用身体的哪个部位来提包，把它写在表示包的词前。",
+      "reason": "poked its head out of 表示从里面探出头。这里要写出女士手上提着、能装下小狗的那个包。"
+    },
+    {
+      "word": "handbook",
+      "ref": "handbook",
+      "sentence": "I checked the birdwatching handbook to find out how to use my binoculars.",
+      "prompt": "我查阅了观鸟手册，想弄清双筒望远镜的用法。填 h 开头的八字母名词。",
+      "cue": "how to use my binoculars",
+      "hint": "遇到实际问题时，可以拿起这种小书查找操作方法。词首指身体的一部分。",
+      "reason": "how to use my binoculars 是要查的具体方法。教人怎样操作设备的这本观鸟用书叫手册。"
+    },
+    {
+      "word": "houseboat",
+      "ref": "houseboat",
+      "sentence": "The kitchen floor rocked gently as a ferry passed our houseboat.",
+      "prompt": "渡轮经过我们的船屋时，厨房的地板轻轻摇晃。填 h 开头的九字母名词。",
+      "cue": "rocked gently",
+      "hint": "既有能做饭的房间，又能随水波摇晃。把房子写在船的前面。",
+      "reason": "rocked gently 表示轻轻摇晃。厨房能随着渡轮掀起的水波晃动，因为它在一条供人居住的船上。"
+    },
+    {
+      "word": "hummingbird",
+      "ref": "hummingbird",
+      "sentence": "We heard a soft hum as a hummingbird beat its wings outside the window.",
+      "prompt": "我们听见窗外有只蜂鸟扇动翅膀，发出轻轻的嗡嗡声。填 h 开头的十一字母鸟名。",
+      "cue": "soft hum",
+      "hint": "表示嗡嗡响的动词变成 -ing 形式时，要先双写末尾的辅音字母。",
+      "reason": "soft hum 是轻轻的嗡嗡声。蜂鸟振翅时会发出这种声音。hum 先双写 m 再加 -ing，接上 bird 就是它的名字。"
+    },
+    {
+      "word": "jellyfish",
+      "ref": "jellyfish",
+      "sentence": "Under the blue lights, the jellyfish looked like a floating umbrella.",
+      "prompt": "蓝色灯光下，水母看起来像一把漂浮的小伞。填 j 开头的九字母名词。",
+      "cue": "a floating umbrella",
+      "hint": "这种动物的身体软软的，名字开头让人想起果冻。",
+      "reason": "a floating umbrella 描绘了悬在水中的伞形轮廓。结合柔软的身体，就能认出水母。"
+    },
+    {
+      "word": "ladybird",
+      "ref": "ladybird",
+      "sentence": "I counted seven black spots on the red back of a ladybird.",
+      "prompt": "我在一只瓢虫红红的背上数出了七个黑点。用英式说法，填 l 开头的八字母虫名。",
+      "cue": "seven black spots",
+      "hint": "这个英式虫名很有趣，前半部分指女士，后半部分指鸟。",
+      "reason": "seven black spots 和红色的背是这只瓢虫的特征。英式名称的结尾借用了鸟的英文单词。"
+    },
+    {
+      "word": "lifeboat",
+      "ref": "lifeboat",
+      "sentence": "From the rocks, we waved to the orange lifeboat coming to rescue us.",
+      "prompt": "我们站在礁石上，向前来救援的橙色救生艇挥手。填 l 开头的八字母名词。",
+      "cue": "coming to rescue us",
+      "hint": "这艘小船专门用来救人。想想表示生命的词怎么拼。",
+      "reason": "coming to rescue us 表示正赶来救我们。船的用途决定了它的名称，救人性命的小船就是救生艇。"
+    },
+    {
+      "word": "mailbox",
+      "ref": "mailbox",
+      "sentence": "The mail carrier slipped a postcard into the mailbox by our gate.",
+      "prompt": "邮递员把一张明信片塞进我们大门旁的信箱。用美式说法，填 m 开头的七字母名词。",
+      "cue": "a postcard",
+      "hint": "寄来的信件就放在这里，名字的后半部分是一个三字母的词。",
+      "reason": "a postcard 是邮递员投递的邮件。这里需要写出大门旁接收邮件的箱子，美式英语里常用合成词表示。"
+    },
+    {
+      "word": "mooncake",
+      "ref": "mooncake",
+      "sentence": "The baker pressed a flower pattern onto each mooncake.",
+      "prompt": "糕点师给每块月饼都压上了花纹。用 m 开头的八个字母合写这个点心名。",
+      "cue": "each",
+      "hint": "想想中秋节晚上常看的天体，再接表示糕点的词。",
+      "reason": "each 表示每一块，后面用单数。中秋时吃的这种带花纹的糕点，名字里有月亮和饼。"
+    },
+    {
+      "word": "motorbike",
+      "ref": "motorbike",
+      "sentence": "Dad fastened his helmet and started the engine of his motorbike.",
+      "prompt": "爸爸系好头盔，发动了摩托车的引擎。用英式常用说法，填 m 开头的九字母名词。",
+      "cue": "started the engine",
+      "hint": "从表示自行车的四字母短词入手，前面补上表示马达的词。",
+      "reason": "started the engine 说明这辆两轮车有动力装置。末尾用四个字母表示车，就能写出摩托车的这个常用名称。"
+    },
+    {
+      "word": "notebook",
+      "ref": "notebook",
+      "sentence": "A pressed leaf fell out of my notebook as I turned the page.",
+      "prompt": "我翻页时，一片压平的树叶从笔记本里掉了出来。填 n 开头的八字母名词。",
+      "cue": "turned the page",
+      "hint": "这种本子常用来随手记下要点。把表示简短记录的词写在前面。",
+      "reason": "turned the page 说明手里的东西有纸页，能夹住树叶。用来记笔记的本子要把用途写在前面。"
+    },
+    {
+      "word": "paintbrush",
+      "ref": "paintbrush",
+      "sentence": "She dipped the tip of her paintbrush in blue paint and added a tiny wave.",
+      "prompt": "她把画笔尖蘸了蘸蓝色颜料，添上一朵小浪花。填 p 开头的十字母名词。",
+      "cue": "in blue paint",
+      "hint": "画画时，用它的尖端蘸颜料。它的后半个词也可以指刷子。",
+      "reason": "in blue paint 说明笔尖蘸的是蓝色颜料。把颜料和刷子连起来，就能写出画浪花用的工具名。"
+    },
+    {
+      "word": "pancake",
+      "ref": "pancake",
+      "sentence": "Dad flipped a pancake so high that it almost hit the ceiling.",
+      "prompt": "爸爸把一张薄煎饼颠得老高，差点碰到天花板。填 p 开头的七字母食物名。",
+      "cue": "flipped",
+      "hint": "一面煎好再翻过来煎另一面。这个词从所用的平底锅写起。",
+      "reason": "flipped 表示把它抛起来翻面。用平底锅煎的圆薄饼，名字里先写锅，再写饼。"
+    },
+    {
+      "word": "pineapple",
+      "ref": "pineapple",
+      "sentence": "A golden ring of pineapple sat on top of my burger.",
+      "prompt": "我的汉堡上放着一圈金黄的菠萝。填 p 开头的九字母水果名。",
+      "cue": "A golden ring of",
+      "hint": "这种水果的顶部有一丛硬叶子，外皮上有一格格突起。它的英文名以 e 结尾。",
+      "reason": "A golden ring of 形容果肉切片后呈金黄色圆环状。这里说的是菠萝果肉，pineapple 作不可数名词用。"
+    },
+    {
+      "word": "playground",
+      "ref": "playground",
+      "sentence": "The swings in the playground were still wet after the rain.",
+      "prompt": "雨后，操场上的秋千还湿着。填 p 开头的十字母场所名。",
+      "cue": "The swings",
+      "hint": "想想孩子们来这里做什么，再写表示地面的词。",
+      "reason": "The swings 是供孩子们玩耍的秋千。这里要填设有这些游乐设施的活动场地，先写玩耍，再写场地。"
+    },
+    {
+      "word": "popcorn",
+      "ref": "popcorn",
+      "sentence": "The bag of popcorn began to puff up in the microwave.",
+      "prompt": "微波炉里的那袋爆米花开始鼓起来了。填 p 开头的七字母食物名。",
+      "cue": "puff up",
+      "hint": "听听玉米粒受热时发出的噼啪声，把表示爆开的短词写在玉米前面。",
+      "reason": "puff up 指鼓起来。玉米粒受热爆开，袋子就渐渐鼓了起来，这袋零食正是爆米花。"
+    },
+    {
+      "word": "racehorse",
+      "ref": "racehorse",
+      "sentence": "The jockey leaned forward as the racehorse rounded the final bend.",
+      "prompt": "赛马转过最后一道弯时，骑师俯身向前。填 r 开头的九字母动物名。",
+      "cue": "The jockey",
+      "hint": "把它参加的竞赛写在前面，后面接这种有蹄动物的名称。",
+      "reason": "The jockey 是比赛中骑马的骑师。转过弯道的是骑师身下那匹专门参加比赛的马。"
+    },
+    {
+      "word": "railway",
+      "ref": "railway",
+      "sentence": "The new railway lets us travel from our town to the capital by train.",
+      "prompt": "新铁路让我们小镇和首都之间通了火车。用英式说法，填 r 开头的七字母名词。",
+      "cue": "by train",
+      "hint": "先想钢轨怎么写，末尾接一个表示路的三字母词。",
+      "reason": "by train 交代了通行方式。连接两地、让列车行驶的线路就是铁路，英式常用名称以表示路的三个字母结尾。"
+    },
+    {
+      "word": "raindrop",
+      "ref": "raindrop",
+      "sentence": "A single raindrop left a dark spot on the dusty path.",
+      "prompt": "一滴雨水在满是灰尘的小路上留下了一个深色斑点。填 r 开头的八字母名词。",
+      "cue": "A single",
+      "hint": "把从天上落下的雨写在前面，再写表示一滴液体的词。",
+      "reason": "A single 强调只有一个。这里指落在路面上、留下一个小斑点的那一滴雨水，要用可数的单数名词。"
+    },
+    {
+      "word": "rainforest",
+      "ref": "rainforest",
+      "sentence": "Monkeys swung from branch to branch high in the tropical rainforest.",
+      "prompt": "猴子们在热带雨林高处的树枝间荡来荡去。用 r 开头的十个字母合写这种森林的名称。",
+      "cue": "tropical",
+      "hint": "这种地方降水充沛，先写常见的天气现象，再写成片的树林。",
+      "reason": "tropical 表示热带的，后面还需要一个地点名词。雨水充足、树木茂密的森林叫雨林。"
+    },
+    {
+      "word": "roadside",
+      "ref": "roadside",
+      "sentence": "We pulled over to buy peaches from a stall at the roadside.",
+      "prompt": "我们靠边停车，在路边的小摊上买桃子。用 r 开头的八个字母合写摊位所在的位置。",
+      "cue": "pulled over",
+      "hint": "把车辆行驶的道路放在前面，后面写表示一侧的词。",
+      "reason": "pulled over 表示把车开到路边停下。摊位就在道路的一侧，所以这里用表示路边的合成名词。"
+    },
+    {
+      "word": "sailboat",
+      "ref": "sailboat",
+      "sentence": "A gust of wind filled the sails and sent our sailboat racing across the lake.",
+      "prompt": "一阵风鼓起了帆，我们的帆船飞快地驶过湖面。用 s 开头的八个字母合写船名。",
+      "cue": "filled the sails",
+      "hint": "风把帆吹鼓了。想想船名中表示帆的部分要用单数还是复数。",
+      "reason": "filled the sails 指风把帆吹得鼓起来。这艘船借帆受风前进，名称里表示帆的部分要去掉复数词尾。"
+    },
+    {
+      "word": "sandcastle",
+      "ref": "sandcastle",
+      "sentence": "The tide washed away the walls of our sandcastle.",
+      "prompt": "潮水冲走了我们堆的沙堡的围墙。用 s 开头的十个字母合写这种作品的名称。",
+      "cue": "the walls",
+      "hint": "先写海滩上随手可取的材料，再写有城墙和塔楼的建筑。",
+      "reason": "the walls 是沙堡的围墙。这里用材料加建筑名称的顺序，写出孩子们在海边堆起来的小城堡。"
+    },
+    {
+      "word": "schoolbag",
+      "ref": "schoolbag",
+      "sentence": "My lunch box barely fits in my schoolbag beside all those books.",
+      "prompt": "书包里装了那么多书，我的饭盒差点就塞不进去了。用 s 开头的九个字母合写包的名称。",
+      "cue": "beside all those books",
+      "hint": "这种包每天陪你去上课，开头写你要去的地方。",
+      "reason": "beside all those books 表明饭盒要和课本装在一起。上学时带的这种包，英文先写学校，再写包。"
+    },
+    {
+      "word": "schoolhouse",
+      "ref": "schoolhouse",
+      "sentence": "The village turned its old one-room schoolhouse into a library.",
+      "prompt": "村里把原来只有一间教室的老校舍改成了图书馆。用 s 开头的十一个字母合写原来那座建筑的名称。",
+      "cue": "one-room",
+      "hint": "村里的孩子们过去在这栋房子里上课。合写时，表示学校的词放在前面。",
+      "reason": "one-room 说的是这座建筑只有一个房间。它以前用来上课，所以要写出改建前的校舍。"
+    },
+    {
+      "word": "schoolyard",
+      "ref": "schoolyard",
+      "sentence": "At recess, we used chalk to draw a hopscotch grid in the schoolyard.",
+      "prompt": "课间，我们用粉笔在校园空地上画了跳房子的格子。用 s 开头的十个字母合写这个地点。",
+      "cue": "At recess",
+      "hint": "前半部分是上课的地方，后半部分指房子外面的一块院子。",
+      "reason": "At recess 把时间限定在课间。孩子们到教学楼外的院子里画格子，地点就是校园里的空地。"
+    },
+    {
+      "word": "seagull",
+      "ref": "seagull",
+      "sentence": "A noisy seagull perched on a fishing boat at the harbour.",
+      "prompt": "一只叫声响亮的海鸥停在港口的一艘渔船上。用 s 开头的七个字母合写鸟名。",
+      "cue": "at the harbour",
+      "hint": "先写海，再写鸥。这个鸟名的最后一个辅音字母要双写。",
+      "reason": "at the harbour 表明渔船停靠在港口。这里要写常在海边活动、叫声响亮的海鸥。"
+    },
+    {
+      "word": "seahorse",
+      "ref": "seahorse",
+      "sentence": "A tiny seahorse swam upright with its head bent forward.",
+      "prompt": "一只小海马低着头，身体直立着游动。用 s 开头的八个字母合写动物名。",
+      "cue": "swam upright",
+      "hint": "这种鱼的头很像一种能载人奔跑的动物，把那种动物的名字写在海的后面。",
+      "reason": "swam upright 描绘了直立游动的姿态。这种头向前弯、身体直立的小鱼就是海马。"
+    },
+    {
+      "word": "seashell",
+      "ref": "seashell",
+      "sentence": "I held a spiral seashell to my ear and heard a low roar.",
+      "prompt": "我把一枚螺旋形的海贝壳贴在耳边，听到了低沉的轰鸣声。用 s 开头的八个字母合写贝壳的名称。",
+      "cue": "spiral",
+      "hint": "先写这件小东西来自哪里，再写包在软体动物外面的硬壳。",
+      "reason": "spiral 描写螺旋形的外观。这里能贴近耳朵听到轰鸣声的物件，就是一枚海贝壳。"
+    },
+    {
+      "word": "seaweed",
+      "ref": "seaweed",
+      "sentence": "Long ribbons of brown seaweed swayed with the waves.",
+      "prompt": "一条条褐色海藻随波浪来回摆动。用 s 开头的七个字母合写海藻的名称。",
+      "cue": "Long ribbons of",
+      "hint": "后半个词单独用时可以指花园里长出的杂草。",
+      "reason": "Long ribbons of 让人想到长长的带子。像带子一样随波摆动的是海藻，这里把它看作一类东西，词尾不用加复数标记。"
+    },
+    {
+      "word": "sidewalk",
+      "ref": "sidewalk",
+      "sentence": "I stepped off the bus and onto the sidewalk beside the busy street.",
+      "prompt": "我下了公交车，踏上繁忙街道旁的人行道。用美式说法，填 s 开头的八字母名词。",
+      "cue": "beside the busy street",
+      "hint": "前半个词指一侧，后半个词是人在这里做的动作。",
+      "reason": "beside the busy street 说明这条路在车道旁边。供行人走的这条路叫人行道，美式名称的后半个词表示步行。"
+    },
+    {
+      "word": "snowball",
+      "ref": "snowball",
+      "sentence": "I packed a handful of fresh snow into a round snowball.",
+      "prompt": "我把一把新雪捏成了一个圆圆的雪球。填 s 开头的八字母名词。",
+      "cue": "into a round",
+      "hint": "先写手里的材料，再想一想球场上的圆形物体。",
+      "reason": "into a round 后面要填一个单数名词，说明雪被捏成了什么。团成球形的一捧雪就叫雪球。"
+    },
+    {
+      "word": "snowboard",
+      "ref": "snowboard",
+      "sentence": "Mia waxed the bottom of her snowboard before heading out to the slopes.",
+      "prompt": "米娅去雪道前给滑雪单板的底面打了蜡。填 s 开头的九字母名词。",
+      "cue": "the bottom of",
+      "hint": "两只脚站在同一块板上滑行。英文先写脚下的雪，再写板。",
+      "reason": "the bottom of 指单板的底面。两脚固定在同一块板上，这件装备就叫滑雪单板。"
+    },
+    {
+      "word": "snowflake",
+      "ref": "snowflake",
+      "sentence": "A six-pointed snowflake landed on my black mitten.",
+      "prompt": "一片有六个尖角的雪花落在我的黑色连指手套上。填 s 开头的九字母名词。",
+      "cue": "six-pointed",
+      "hint": "这个词的后半部分表示薄薄的一小片，词尾有一个不发音的字母。",
+      "reason": "six-pointed 描绘了六个尖角。这里说的是手套上能看清形状的一片雪花，要用表示单独一片的名词。"
+    },
+    {
+      "word": "snowman",
+      "ref": "snowman",
+      "sentence": "We gave our snowman a carrot nose and two button eyes.",
+      "prompt": "我们给堆好的雪人安上了胡萝卜鼻子和两只纽扣眼睛。填 s 开头的七字母名词。",
+      "cue": "a carrot nose",
+      "hint": "想想冬天堆人像用的材料，再接表示男人的三个字母。",
+      "reason": "a carrot nose 是用胡萝卜做的鼻子。能给它添上鼻子和眼睛，说明我们把雪堆成了人的模样。"
+    },
+    {
+      "word": "spaceship",
+      "ref": "spaceship",
+      "sentence": "The astronauts looked back at Earth through the window of their spaceship.",
+      "prompt": "宇航员透过宇宙飞船的舷窗回望地球。填 s 开头的九字母名词。",
+      "cue": "looked back at Earth",
+      "hint": "把航行所在的太空写在前面，结尾用一个表示大船的四字母词。",
+      "reason": "looked back at Earth 说明宇航员已经离开地球。载着他们在太空中航行的就是宇宙飞船。"
+    },
+    {
+      "word": "starfish",
+      "ref": "starfish",
+      "sentence": "Five arms reached out from the centre of a bright orange starfish.",
+      "prompt": "一只亮橙色的海星从身体中央向外伸出五条腕。填 s 开头的八字母动物名。",
+      "cue": "Five arms",
+      "hint": "想一想这种动物的轮廓像夜空中的什么。名字以表示鱼的词结尾。",
+      "reason": "Five arms 描绘出五条腕向外伸展的样子，很像一颗五角星。海星的英文名里有鱼这个词，它本身属于棘皮动物。"
+    },
+    {
+      "word": "starlight",
+      "ref": "starlight",
+      "sentence": "With no moon above us, the only light on the lake was starlight.",
+      "prompt": "头顶没有月亮，照在湖面上的只有星光。填 s 开头的九字母名词。",
+      "cue": "With no moon",
+      "hint": "先写发光的天体，再从句中找到表示光的词。",
+      "reason": "With no moon 排除了月光。这里要写星星发出的光，光源放在前面，末尾表示光。"
+    },
+    {
+      "word": "storybook",
+      "ref": "storybook",
+      "sentence": "Grandpa read the last page of the storybook and closed it with a smile.",
+      "prompt": "爷爷读完故事书的最后一页，笑着合上了书。用 s 开头的九个字母合写这类书的名称。",
+      "cue": "the last page",
+      "hint": "这本书里讲的是故事。表示故事的词在这里保留原来的词尾。",
+      "reason": "the last page 指书的最后一页。这里要点明爷爷读的是哪一类书，把故事的单数形式放在书的前面。"
+    },
+    {
+      "word": "strawberry",
+      "ref": "strawberry",
+      "sentence": "I dipped a strawberry in melted chocolate, holding it by its green top.",
+      "prompt": "我捏住草莓顶端的绿叶，把它浸进融化的巧克力里。填 s 开头的十字母水果名。",
+      "cue": "in melted chocolate",
+      "hint": "前半个词能指麦秆，后半个词表示浆果。",
+      "reason": "in melted chocolate 表示蘸在融化的巧克力里。a 说明只拿了一颗草莓，词尾保留 y。"
+    },
+    {
+      "word": "sunglasses",
+      "ref": "sunglasses",
+      "sentence": "I put on my sunglasses to cut the glare from the snow.",
+      "prompt": "我戴上太阳镜，减弱雪地反射的刺眼强光。用 s 开头的十个字母写出这种眼镜的常用复数形式。",
+      "cue": "cut the glare",
+      "hint": "两片镜片合成一副，末尾要保留表示复数的字母。",
+      "reason": "cut the glare 表示减弱刺眼的光。这里戴的是一副遮挡强光的眼镜，英文说一副时也用复数形式。"
+    },
+    {
+      "word": "sunhat",
+      "ref": "sunhat",
+      "sentence": "The wide brim of my sunhat kept my face in the shade.",
+      "prompt": "遮阳帽的宽帽檐让我的脸一直处在阴凉里。用 s 开头的六个字母合写帽子名称。",
+      "cue": "wide brim",
+      "hint": "把要遮挡的太阳写在前面，后面接一个表示帽子的三字母词。",
+      "reason": "wide brim 指宽宽的帽檐。它能给脸遮住阳光，这就点明了帽子的用途。"
+    },
+    {
+      "word": "sunrise",
+      "ref": "sunrise",
+      "sentence": "At sunrise, the first rays of the morning lit up the mountain peaks.",
+      "prompt": "日出时，清晨最初的几缕阳光照亮了山峰。填 s 开头的七字母名词。",
+      "cue": "the first rays of the morning",
+      "hint": "想想早晨太阳往哪个方向移动，后半个词表示升起。",
+      "reason": "the first rays of the morning 把时间定在清早。太阳刚刚升起的这一刻叫日出，介词后面用名词。"
+    },
+    {
+      "word": "sunset",
+      "ref": "sunset",
+      "sentence": "The last fishing boat returned to the harbour just after sunset that evening.",
+      "prompt": "那天傍晚，最后一艘渔船在日落后不久回到了港口。填 s 开头的六字母名词。",
+      "cue": "that evening",
+      "hint": "后半个词只有三个字母，和表示放置的那个动词拼写相同。",
+      "reason": "that evening 说明渔船在傍晚回港。just after 表示刚过某个时刻，后面填太阳落下的那一刻。"
+    },
+    {
+      "word": "teacup",
+      "ref": "teacup",
+      "sentence": "I lifted the little teacup off its saucer and took a sip.",
+      "prompt": "我从杯碟上端起小茶杯，抿了一口。用 t 开头的六个字母合写杯子的名称。",
+      "cue": "off its saucer",
+      "hint": "这种小杯通常带一个把手，开头写杯子用来盛的饮品。",
+      "reason": "off its saucer 表明它刚从配套的杯碟上被端起来。能直接端起来抿一口茶的器具是茶杯。"
+    },
+    {
+      "word": "teapot",
+      "ref": "teapot",
+      "sentence": "Steam rose from the spout of the teapot as Dad poured the tea.",
+      "prompt": "爸爸倒茶时，热气从茶壶嘴里冒了出来。填 t 开头的六字母名词。",
+      "cue": "the spout",
+      "hint": "看图找一找壶嘴。这个词的后半部分也可以表示锅。",
+      "reason": "the spout 是倒出液体的壶嘴。用来把茶倒进杯子里的带嘴容器就是茶壶。"
+    },
+    {
+      "word": "teaspoon",
+      "ref": "teaspoon",
+      "sentence": "A tiny silver teaspoon lay beside my cup of tea.",
+      "prompt": "我的茶杯旁放着一把小小的银茶匙。填 t 开头的八字母名词。",
+      "cue": "lay beside my cup",
+      "hint": "杯里的糖还没化，用哪件小餐具来搅一搅？",
+      "reason": "lay beside my cup 表示放在我的杯子旁。句首的 A 告诉我们只有一把小茶匙，名词用单数。"
+    },
+    {
+      "word": "textbook",
+      "ref": "textbook",
+      "sentence": "Our science textbook has a picture of a volcano on the cover.",
+      "prompt": "我们的科学教科书封面上有一幅火山图。填 t 开头的八字母名词。",
+      "cue": "on the cover",
+      "hint": "开头四个字母组成的词可以指课文，后面是书。",
+      "reason": "on the cover 指在书的封面上。science 说明学科，后面要写出上这门课时用的教科书。"
+    },
+    {
+      "word": "thunderstorm",
+      "ref": "thunderstorm",
+      "sentence": "During the thunderstorm, rain pounded on the roof and thunder rattled the windows.",
+      "prompt": "雷雨中，雨点敲打着屋顶，雷声震得窗户直响。填 t 开头的十二字母天气名词。",
+      "cue": "thunder rattled the windows",
+      "hint": "雨点敲打屋顶时，还有什么声音让窗户震动？这个天气名词以这种声音开头。",
+      "reason": "thunder rattled the windows 说的是雷声震动窗户，前面还有雨点敲打屋顶。两条线索合起来指一场雷雨。"
+    },
+    {
+      "word": "toothbrush",
+      "ref": "toothbrush",
+      "sentence": "The bristles on my old toothbrush bent outwards after months of brushing.",
+      "prompt": "用了几个月，它的刷毛都向外弯了。读到 brushing，你能想到图里的哪件洗漱用品？填 t 开头的十字母名词。",
+      "cue": "The bristles",
+      "hint": "虽然要刷许多颗牙，名字开头表示牙齿的那个词仍用单数。",
+      "reason": "The bristles 指刷毛。on my old 后面要填带刷毛的东西。结合图里的小刷头和细长的柄，就能认出牙刷。"
+    },
+    {
+      "word": "toothpaste",
+      "ref": "toothpaste",
+      "sentence": "I rolled up the tube to get the last bit of toothpaste out.",
+      "prompt": "我把软管卷起来，想把最后一点牙膏挤出来。填 t 开头的十字母名词。",
+      "cue": "the last bit of",
+      "hint": "想想刷牙时挤在刷毛上的膏状物，后半个词也可以指糨糊。",
+      "reason": "the last bit of 指剩下的最后一点。这里要写出软管里装的牙膏，表示这种膏体时用不可数名词。"
+    },
+    {
+      "word": "volleyball",
+      "ref": "volleyball",
+      "sentence": "Mia tossed the volleyball into the air before serving.",
+      "prompt": "发球前，米娅把球抛向空中。看图写出这种球的名称，填 v 开头的十字母名词。",
+      "cue": "before serving",
+      "hint": "比赛时，队员用手把球击过高高的球网。这个球名里有两处双写的辅音字母。",
+      "reason": "before serving 表示在发球前。tossed 是抛起，后面要写米娅抛起来的那只排球。"
+    },
+    {
+      "word": "waterfall",
+      "ref": "waterfall",
+      "sentence": "A rainbow appeared in the mist at the foot of the waterfall.",
+      "prompt": "瀑布底部的水雾中出现了一道彩虹。填 w 开头的九字母名词。",
+      "cue": "in the mist",
+      "hint": "先写飞溅的水，再写表示从高处落下的词。",
+      "reason": "in the mist 指在水雾中。水从高处落下，在下方溅起水雾，正好能解释为什么彩虹会出现在瀑布脚下。"
+    },
+    {
+      "word": "watermelon",
+      "ref": "watermelon",
+      "sentence": "We spat black seeds onto a plate as we ate the juicy watermelon.",
+      "prompt": "我们吃着汁水丰富的西瓜，把黑籽吐在盘子里。填 w 开头的十字母水果名。",
+      "cue": "black seeds",
+      "hint": "这种瓜水分很多，名字也把水写在瓜的前面。",
+      "reason": "black seeds 是吃瓜时吐出来的黑籽。再看 juicy 描述的多汁果肉，就能想到西瓜。"
+    },
+    {
+      "word": "wheelchair",
+      "ref": "wheelchair",
+      "sentence": "Leo rolled his wheelchair up the ramp to the stage.",
+      "prompt": "利奥坐在轮椅上，转动轮子沿坡道上了舞台。填 w 开头的十字母名词。",
+      "cue": "up the ramp",
+      "hint": "先想想让它滚动的是什么，再写供人坐的家具。",
+      "reason": "up the ramp 表示顺着坡道上去。利奥坐的椅子能靠轮子滚动，名称先写轮子，再写椅子。"
+    },
+    {
+      "word": "whiteboard",
+      "ref": "whiteboard",
+      "sentence": "I wiped the blue marker ink off the whiteboard with a dry cloth.",
+      "prompt": "我用干布擦掉了白板上用蓝色记号笔写的字。填 w 开头的十字母名词。",
+      "cue": "with a dry cloth",
+      "hint": "句中的蓝色指笔迹，想想板面本身是什么颜色。",
+      "reason": "with a dry cloth 说明用干布就可以把笔迹擦掉。这里是用可擦记号笔书写的白板，颜色词修饰板面。"
+    },
+    {
+      "word": "windmill",
+      "ref": "windmill",
+      "sentence": "As the breeze picked up, the sails of the windmill began to turn.",
+      "prompt": "风渐渐大了，风车的叶片开始转动。填 w 开头的八字母名词。",
+      "cue": "the breeze picked up",
+      "hint": "开头写推动叶片的力量，后半个词可以指磨坊。",
+      "reason": "the breeze picked up 表示风力增强。叶片跟着转了起来，说明这架风车靠风力运转。"
+    },
+    {
+      "word": "woodpecker",
+      "ref": "woodpecker",
+      "sentence": "We followed a rapid tapping sound and spotted a woodpecker on an oak tree.",
+      "prompt": "我们循着一阵急促的敲击声，在橡树上发现了一只啄木鸟。填 w 开头的十字母鸟名。",
+      "cue": "a rapid tapping sound",
+      "hint": "前半个词指木头。后半个词从表示啄的动词变来，末尾加上表示动作发出者的两个字母。",
+      "reason": "a rapid tapping sound 是连续而急促的敲击声。在树上用喙反复敲击木头的这只鸟就是啄木鸟。"
+    }
+  ]
+}

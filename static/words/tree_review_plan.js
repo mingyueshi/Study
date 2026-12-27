@@ -96,40 +96,41 @@ const TreeReviewPlan = (() => {
     return selected;
   }
 
-  // 「全部」不丢题。相同拼写的两道语境题分轮，指定首题会提示的词也留到下一轮。
+  // 「全部」保留指定首题，先排会被提示的语境题。两道解析互相给出答案时分轮。
   function fullRounds(pool, first) {
     const pinned = pool[0]?.id === first ? pool[0] : null;
-    const pending = new Map(), later = [], shared = new Set();
+    const pending = new Map(), later = new Set();
     for (const q of pool) {
       if (q.kind !== 'usage') continue;
-      if (pending.has(q.word)) {
-        shared.add(pending.get(q.word));
-        later.push(q);
-      } else {
-        pending.set(q.word, q);
-      }
+      if (pending.has(q.word)) later.add(q);
+      else pending.set(q.word, q);
     }
-    for (const word of pinned?.clues || []) {
-      const q = pending.get(word);
-      if (q && q !== pinned) {
-        // 指定的首题也可能给出 lock。两种用法都需延后，再分别安排。
-        shared.delete(q);
-        pending.delete(word);
-        later.push(q);
-      }
-    }
-    const ordered = [], seen = new Set(later);
+    const ordered = [], done = new Set(), visiting = new Set();
     function add(q) {
-      if (!q || seen.has(q)) return;
-      seen.add(q);
-      if (q !== pinned) for (const word of q.clues || []) add(pending.get(word));
-      ordered.push(q);
+      if (done.has(q) || later.has(q)) return;
+      visiting.add(q);
+      for (const word of q.clues || []) {
+        const target = pending.get(word);
+        if (!target || target === q || done.has(target)) continue;
+        // 首题不能后移。遇到 pair / pear 这样的环，先完成其中一道。
+        if (q === pinned || visiting.has(target)) later.add(target);
+        else add(target);
+      }
+      visiting.delete(q);
+      done.add(q);
+      if (!later.has(q)) ordered.push(q);
     }
     pool.forEach(add);
-    if (!later.length) return [ordered];
-    // 分界必须落在第一种用法之后。下一轮仍先做会被后面题目提示的语境题。
-    const cut = Math.max(Math.ceil(pool.length / 2), ...[...shared].map(q => ordered.indexOf(q) + 1));
-    return [ordered.slice(0, cut), ...fullRounds([...later, ...ordered.slice(cut)])];
+    if (!later.size) return [ordered];
+
+    // 尽量均分。与后轮互相提示的词留在本轮，避免重复拆分。
+    const keep = new Set([...later].flatMap(q => [q.word, ...(q.clues || [])]));
+    const cut = Math.ceil(pool.length / 2);
+    for (let i = ordered.length - 1; i >= 0 && pool.length - later.size > cut; i--) {
+      const q = ordered[i];
+      if (q !== pinned && !(q.kind === 'usage' && keep.has(q.word))) later.add(q);
+    }
+    return [ordered.filter(q => !later.has(q)), ...fullRounds([...later])];
   }
 
   function daily(history, questions, mistakes, day, progress = transfers(history, questions)) {

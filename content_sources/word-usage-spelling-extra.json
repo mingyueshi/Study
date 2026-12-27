@@ -1,0 +1,923 @@
+{
+  "schema_version": 1,
+  "questions": [
+    {
+      "word": "ball",
+      "ref": "spelling-all",
+      "sentence": "The puppy chased a rubber ball down the stairs.",
+      "prompt": "小狗追着一个橡胶球跑下了楼梯。填 b 开头的四字母名词。",
+      "cue": "a rubber",
+      "hint": "它滚得很快，落地还会弹起来。词尾有两个相同的字母。",
+      "reason": "a rubber 后面要说清是什么橡胶制品。rubber ball 就是能滚能弹的橡胶球。"
+    },
+    {
+      "word": "band",
+      "ref": "spelling-and",
+      "sentence": "My sister plays the drums in a rock band.",
+      "prompt": "姐姐在一支摇滚乐队里打鼓。写出 b 开头、表示这个音乐团体的词。",
+      "cue": "plays the drums",
+      "hint": "同伴里有弹吉他的，也有唱歌的。这个词有四个字母。",
+      "reason": "plays the drums 指打鼓，说明她是乐手。rock band 指摇滚乐队。"
+    },
+    {
+      "word": "bank",
+      "ref": "spelling-ank",
+      "sentence": "Mum took my coins to the bank to deposit them.",
+      "prompt": "妈妈把我攒的硬币拿到银行去存。写出 b 开头的四字母地点名词。",
+      "cue": "to deposit them",
+      "hint": "想想存钱的地方。这个词以 k 结尾。",
+      "reason": "to deposit them 指把这些硬币存起来。这里的 bank 是办理存款的银行。"
+    },
+    {
+      "word": "book",
+      "ref": "spelling-ook",
+      "sentence": "I borrowed a book about pirates from the library.",
+      "prompt": "我从图书馆借了一本讲海盗的书。填 b 开头的四字母名词。",
+      "cue": "from the library",
+      "hint": "想想海盗故事印在什么东西里。中间有两个相同的元音字母。",
+      "reason": "from the library 说明从图书馆借东西。a book about pirates 指一本讲海盗的书。"
+    },
+    {
+      "word": "bright",
+      "ref": "spelling-ight",
+      "sentence": "The lamp was so bright that I had to close my eyes.",
+      "prompt": "灯光亮得让我只好闭上眼睛。请用 b 开头的六字母形容词描写灯光。",
+      "cue": "close my eyes",
+      "hint": "想想突然打开一盏强光灯时的感觉。字母组合 gh 在这个词中不发音。",
+      "reason": "close my eyes 是灯光太强造成的结果。so bright that 表示亮到某种程度，以至于后面的事发生了。"
+    },
+    {
+      "word": "brush",
+      "ref": "spelling-ush",
+      "sentence": "The painter dipped a thin brush into the yellow paint.",
+      "prompt": "画家把一把细刷子蘸进黄色颜料里。写出 b 开头的五字母工具名。",
+      "cue": "dipped",
+      "hint": "前端有许多细毛，可以用来画线。想想结尾的两个字母怎样一起发音。",
+      "reason": "dipped 表示蘸了一下。画家用来蘸颜料、画细线的工具是 a thin brush。"
+    },
+    {
+      "word": "bun",
+      "ref": "spelling-un",
+      "sentence": "I tucked a sausage inside a soft bun.",
+      "prompt": "我把一根香肠夹进松软的小面包里。填 b 开头的三字母名词。",
+      "cue": "inside a soft",
+      "hint": "面包师会把这种面包单个烤好。它的中间是元音字母 u。",
+      "reason": "inside a soft 后面要填能夹住香肠的食物。a soft bun 指一个松软的小面包。"
+    },
+    {
+      "word": "cake",
+      "ref": "spelling-ake",
+      "sentence": "We baked a cake shaped like a dinosaur.",
+      "prompt": "我们烤了一个恐龙形状的蛋糕。写出 c 开头的四字母食物名。",
+      "cue": "We baked",
+      "hint": "可以在上面抹奶油，给恐龙画眼睛。最后一个字母不发音。",
+      "reason": "We baked 说明这是烤出来的点心。shaped like a dinosaur 说明这个 cake 的造型。"
+    },
+    {
+      "word": "cat",
+      "ref": "spelling-at",
+      "sentence": "Our cat purred as I stroked its fur.",
+      "prompt": "我顺着毛轻轻抚摸，家里的猫发出了呼噜声。填 c 开头的三字母动物名。",
+      "cue": "purred",
+      "hint": "它还有长胡须和软软的肉垫。想想喵喵叫的小动物。",
+      "reason": "purred 指舒服地发出呼噜声，这是猫受到爱抚时常有的反应。Our cat 指我们家的猫。"
+    },
+    {
+      "word": "chair",
+      "ref": "spelling-air",
+      "sentence": "I pulled a chair up to the piano before my lesson.",
+      "prompt": "上钢琴课前，我拉了一把椅子到琴边。写出 c 开头的五字母家具名。",
+      "cue": "up to the piano",
+      "hint": "我得坐在它上面才能弹琴。开头两个字母合起来读一个音。",
+      "reason": "up to the piano 表示一直拉到钢琴旁边。pull a chair up to 后面接要把椅子拉到的地方。"
+    },
+    {
+      "word": "chess",
+      "ref": "spelling-ess",
+      "sentence": "Can you teach me to play chess with these wooden pieces?",
+      "prompt": "你能用这些木棋子教我下国际象棋吗？写出 c 开头的五字母棋类名称。",
+      "cue": "with these wooden pieces",
+      "hint": "有的棋子像小马，有的像城堡。最后一个字母要写两次。",
+      "reason": "with these wooden pieces 指用这些木棋子。play chess 表示下国际象棋，棋类名称前不加冠词。"
+    },
+    {
+      "word": "clock",
+      "ref": "spelling-ock",
+      "sentence": "The old clock in the tower strikes twelve at noon.",
+      "prompt": "塔楼里的老钟在正午敲十二下。填 c 开头的五字母名词。",
+      "cue": "strikes twelve",
+      "hint": "它有时针和分针，远处的人抬头就能看时间。末尾两个字母合起来读一个音。",
+      "reason": "strikes twelve 在这里指敲响十二下。塔楼里能报时的是 clock。"
+    },
+    {
+      "word": "clown",
+      "ref": "spelling-own",
+      "sentence": "A circus clown juggled three oranges while balancing on a barrel.",
+      "prompt": "马戏团的一位小丑站在木桶上保持平衡，同时抛接三个橙子。填 c 开头的五字母名词，写表演者。",
+      "cue": "A circus",
+      "hint": "这位演员常把脸画得滑稽可笑，专门逗乐观众。想想中间哪两个字母合起来读作 /aʊ/。",
+      "reason": "A circus 后面要说清是哪一位马戏团演员。circus clown 指马戏团小丑。"
+    },
+    {
+      "word": "cold",
+      "ref": "spelling-old",
+      "sentence": "My fingers were too cold to button my coat.",
+      "prompt": "我的手指冻得扣不上外套的扣子了。填 c 开头的四字母形容词，说明温度。",
+      "cue": "to button my coat",
+      "hint": "手指这时需要一副暖手套。末尾是 d。",
+      "reason": "to button my coat 指扣上外套的扣子。too cold to 表示冻得连这个动作都做不了。"
+    },
+    {
+      "word": "cross",
+      "ref": "spelling-oss",
+      "sentence": "We used a rope bridge to cross the river.",
+      "prompt": "我们借助一座绳桥过河。写出 c 开头的五字母动词，表示从这岸到对岸。",
+      "cue": "a rope bridge",
+      "hint": "想一想桥连接着河的哪两边。空前的小词提示你用动词原形。",
+      "reason": "a rope bridge 是过河的工具。cross the river 表示横渡这条河，动词后面直接接河流。"
+    },
+    {
+      "word": "crown",
+      "ref": "spelling-own",
+      "sentence": "The king wore a golden crown decorated with rubies.",
+      "prompt": "国王戴着一顶镶满红宝石的金王冠。填 c 开头的五字母名词。",
+      "cue": "The king wore",
+      "hint": "这件珍贵的饰品戴在头上，是王权的象征。末尾是 n。",
+      "reason": "The king wore 提醒我们找国王佩戴的东西。a golden crown 就是一顶金王冠。"
+    },
+    {
+      "word": "cut",
+      "ref": "spelling-ut",
+      "sentence": "Can you cut this carrot into thin slices?",
+      "prompt": "你能把这根胡萝卜切成薄片吗？用 c 开头的三字母动词。",
+      "cue": "into thin slices",
+      "hint": "想想刀刃向下做的动作。问句开头用了情态动词，后面用原形。",
+      "reason": "into thin slices 表示切完之后变成薄片。cut 后面先接食材，再说要切成什么样。"
+    },
+    {
+      "word": "dad",
+      "ref": "spelling-ad",
+      "sentence": "My dad taught me to tie a fishing knot.",
+      "prompt": "我爸爸教我打了个钓鱼用的绳结。填 d 开头、三个字母的亲昵称呼。",
+      "cue": "My",
+      "hint": "和妈妈一起陪我钓鱼的这位男家长，称呼的首尾字母相同。",
+      "reason": "My 提示这里要补一个称呼。taught me 表示这位亲人教了我一项本领。my dad 指我爸爸。"
+    },
+    {
+      "word": "day",
+      "ref": "spelling-ay",
+      "sentence": "The museum is open every day except the first of May.",
+      "prompt": "除了五月一日，博物馆每天都开放。请写出 d 开头的三字母时间单位。",
+      "cue": "every",
+      "hint": "一周有七个这样的时间单位。注意前面的词后面接单数。",
+      "reason": "every 后面接单数名词，every day 表示每天。except the first of May 把五月一日排除在外。"
+    },
+    {
+      "word": "dish",
+      "ref": "spelling-ish",
+      "sentence": "A bar of soap rested in a little dish by the sink.",
+      "prompt": "洗手池旁的小碟子里放着一块肥皂。填 d 开头的四字母容器名。",
+      "cue": "A bar of soap",
+      "hint": "盛肥皂的浅碟通常只比肥皂大一点。结尾是两个合起来发音的字母。",
+      "reason": "A bar of soap 是一块肥皂。这里的 dish 指放肥皂的小浅碟，也可以叫 soap dish。"
+    },
+    {
+      "word": "dot",
+      "ref": "spelling-ot",
+      "sentence": "The ladybird had a tiny black dot on each wing.",
+      "prompt": "这只瓢虫的两边翅膀上各有一个黑色小圆点。填 d 开头的三字母名词。",
+      "cue": "on each wing",
+      "hint": "想想铅笔尖轻轻碰一下纸留下的形状。每边只有一个。",
+      "reason": "on each wing 表示每侧翅膀上都有。每侧说的是一个小点，所以用 a tiny black dot。"
+    },
+    {
+      "word": "draw",
+      "ref": "spelling-aw",
+      "sentence": "Could you draw a dragon on my birthday card?",
+      "prompt": "你能在我的生日卡片上画一条龙吗？请填 d 开头的四字母动词。",
+      "cue": "on my birthday card",
+      "hint": "用彩铅一笔一笔勾出龙的轮廓。问句中要用原形。",
+      "reason": "on my birthday card 说明画在哪里。draw a dragon 表示画一条龙，前面有 Could，动词用原形。"
+    },
+    {
+      "word": "dream",
+      "ref": "spelling-eam",
+      "sentence": "In my dream I flew above the clouds on a carpet.",
+      "prompt": "在梦里，我坐着飞毯飞到了云层上方。填 d 开头的五字母名词。",
+      "cue": "I flew above the clouds",
+      "hint": "醒来后才发现自己还在枕头上。想想睡着时脑海里出现的故事。",
+      "reason": "I flew above the clouds 是睡着后经历的奇遇。in my dream 表示在我的梦里。"
+    },
+    {
+      "word": "duck",
+      "ref": "spelling-uck",
+      "sentence": "A duck waddled towards the pond and began to quack.",
+      "prompt": "一只鸭子摇摇摆摆地朝池塘走去，嘎嘎叫了起来。写 d 开头的四字母动物名。",
+      "cue": "waddled",
+      "hint": "想想哪种扁嘴水鸟走路时身体会左右摇摆。末尾有两个合起来发音的字母。",
+      "reason": "waddled 描写一摇一摆的步子。句首有 A，说的是一只鸭子，用单数 duck。"
+    },
+    {
+      "word": "dust",
+      "ref": "spelling-ust",
+      "sentence": "A layer of dust covered the suitcase in the attic.",
+      "prompt": "阁楼里的旧箱子上积了一层灰尘。填 d 开头的四字母名词。",
+      "cue": "A layer of",
+      "hint": "用抹布擦过去，会留下一道干净的痕迹。这类细小的颗粒通常不逐个数。",
+      "reason": "A layer of 指一层。dust 表示灰尘时通常不可数，直接跟在 of 后面。"
+    },
+    {
+      "word": "face",
+      "ref": "spelling-ace",
+      "sentence": "Mia washed the chocolate off her face after dessert.",
+      "prompt": "吃过甜点，米娅洗掉了脸上的巧克力。写出 f 开头的四字母身体部位。",
+      "cue": "off her",
+      "hint": "照镜子看一看，嘴角和两边脸颊都沾上了巧克力。词尾的 e 不发音。",
+      "reason": "off her 后面接沾上巧克力的部位。wash the chocolate off her face 指把巧克力从脸上洗掉。"
+    },
+    {
+      "word": "fan",
+      "ref": "spelling-an",
+      "sentence": "She unfolded a paper fan to cool herself.",
+      "prompt": "她展开一把纸扇给自己扇风。填 f 开头的三字母物品名。",
+      "cue": "unfolded",
+      "hint": "它有许多折痕，轻轻摇几下就有风。中间是元音字母 a。",
+      "reason": "unfolded 指把折起来的东西展开。a paper fan 是一把纸扇，摇一摇就能扇风。"
+    },
+    {
+      "word": "fast",
+      "ref": "spelling-ast",
+      "sentence": "We took a fast ferry and arrived in half an hour.",
+      "prompt": "我们搭了一艘速度很快的渡船，半小时就到了。用 f 开头的四字母形容词。",
+      "cue": "in half an hour",
+      "hint": "以前坐普通船要两个小时。想想现在的船速度怎么样。",
+      "reason": "in half an hour 说明路上只花了半小时。fast 放在 ferry 前面，形容渡船速度快。"
+    },
+    {
+      "word": "feet",
+      "ref": "spelling-eet",
+      "sentence": "Both my feet sank into the soft mud.",
+      "prompt": "我的两只脚都陷进了软泥里。写出 f 开头的四字母复数名词。",
+      "cue": "Both",
+      "hint": "单数中间的两个 o 变成两个 e，末尾不用加 s。",
+      "reason": "Both 表示两者都，泥里陷着两只脚。foot 的复数是 feet。"
+    },
+    {
+      "word": "fin",
+      "ref": "spelling-in",
+      "sentence": "A shark's pointed fin appeared above the waves.",
+      "prompt": "海浪上方露出了鲨鱼尖尖的鳍。填 f 开头的三字母名词。",
+      "cue": "A shark's",
+      "hint": "它竖在鲨鱼的背部，轮廓像三角形。想想鲨鱼游动时露出的部分。",
+      "reason": "A shark's 表示鲨鱼的，pointed 表示尖尖的。这里的 fin 指鲨鱼露出水面的鳍。"
+    },
+    {
+      "word": "find",
+      "ref": "spelling-ind",
+      "sentence": "Can you find the hidden star in this puzzle?",
+      "prompt": "这幅谜题里藏着一颗星，你能找到它吗？填 f 开头的四字母动词。",
+      "cue": "the hidden star",
+      "hint": "星星藏在花纹里。你仔细寻找，终于发现了它。问句中用原形。",
+      "reason": "the hidden star 是藏起来的星星。find 强调找到了目标，前面有 Can，动词用原形。"
+    },
+    {
+      "word": "fish",
+      "ref": "spelling-ish",
+      "sentence": "A silver fish darted between the corals.",
+      "prompt": "一条银色的鱼从珊瑚间飞快地游过。写出 f 开头的四字母动物名。",
+      "cue": "between the corals",
+      "hint": "想想这种水中动物怎样用鳃呼吸，怎样摆动身体游走。",
+      "reason": "between the corals 指在珊瑚之间。A silver 说明这里说的是一条银色的鱼，用单数 fish。"
+    },
+    {
+      "word": "flag",
+      "ref": "spelling-ag",
+      "sentence": "The pirates raised a black flag above their sails.",
+      "prompt": "海盗们在船帆上方升起了一面黑旗。填 f 开头的四字母名词。",
+      "cue": "raised",
+      "hint": "它系在绳上，展开后会随风飘动。词尾是 g。",
+      "reason": "raised 是把东西升起来的动作。raise a flag 就是升旗，这里升起的是一面黑旗。"
+    },
+    {
+      "word": "flight",
+      "ref": "spelling-ight",
+      "sentence": "The pilot took us on a short flight over the island.",
+      "prompt": "飞行员带我们在岛屿上空短暂飞行了一趟。用 f 开头的六字母名词。",
+      "cue": "over the island",
+      "hint": "这次旅程从起飞到降落只用了十分钟。想想中间哪两个辅音字母不发音。",
+      "reason": "over the island 指从岛屿上空飞过。a short flight 指一次短暂的飞行，空格里要用名词。"
+    },
+    {
+      "word": "found",
+      "ref": "spelling-ound",
+      "sentence": "Yesterday I found a tiny fossil inside a stone.",
+      "prompt": "昨天我在石头里发现了一枚小化石。填 f 开头、五个字母的动词过去式。",
+      "cue": "Yesterday",
+      "hint": "平时表示“找到”的四字母动词，变成过去式时中间的 i 换成 ou。",
+      "reason": "Yesterday 表明发现化石的事发生在昨天。find 变为过去式 found，中间的元音也变了。"
+    },
+    {
+      "word": "frog",
+      "ref": "spelling-og",
+      "sentence": "A frog croaked from a lily pad in the pond.",
+      "prompt": "池塘里，一只青蛙蹲在睡莲叶上呱呱叫。填 f 开头的四字母动物名。",
+      "cue": "croaked",
+      "hint": "它能用有力的后腿蹦到岸上，小时候在水里甩着长尾巴。",
+      "reason": "croaked 在这里表示呱呱叫。水面叶片上这样叫的小动物是 a frog。"
+    },
+    {
+      "word": "game",
+      "ref": "spelling-ame",
+      "sentence": "We invented a game with dice and coloured buttons.",
+      "prompt": "我们用骰子和彩色纽扣发明了一种游戏。请写 g 开头的四字母名词。",
+      "cue": "with dice and coloured buttons",
+      "hint": "轮流掷骰子，按点数移动纽扣。大家一起玩时要遵守规则。",
+      "reason": "with dice and coloured buttons 说的是用到的道具。大家一起发明的是一种玩法，用 a game。"
+    },
+    {
+      "word": "goat",
+      "ref": "spelling-oat",
+      "sentence": "A bearded goat reached over the fence to nibble some leaves.",
+      "prompt": "一只长胡子的山羊隔着篱笆啃树叶。写出 g 开头的四字母动物名。",
+      "cue": "bearded",
+      "hint": "它有两只角，咩咩叫，还能轻巧地爬上山坡。想想中间的两个元音字母。",
+      "reason": "bearded 表示长着胡子的。这里说的是一只隔着篱笆啃叶子的山羊，用单数 goat。"
+    },
+    {
+      "word": "hand",
+      "ref": "spelling-and",
+      "sentence": "Please raise your hand if you have a question.",
+      "prompt": "有问题请举手。填 h 开头的四字母名词，写出要举起的部位。",
+      "cue": "Please raise",
+      "hint": "同学们通常举起一边，五个手指朝上。词尾是 d。",
+      "reason": "Please raise 是请大家把某样东西举起来。raise your hand 是课堂上表示举手的常用说法。"
+    },
+    {
+      "word": "hat",
+      "ref": "spelling-at",
+      "sentence": "A magician pulled a rabbit out of his tall hat.",
+      "prompt": "魔术师从高高的礼帽里变出一只兔子。请填 h 开头的三字母名词。",
+      "cue": "out of his tall",
+      "hint": "表演时，他先摘下头上的东西，再把手伸了进去。",
+      "reason": "out of his tall 说明兔子是从他那件高高的东西里出来的。这里的 hat 指魔术师戴的帽子。"
+    },
+    {
+      "word": "hear",
+      "ref": "spelling-ear",
+      "sentence": "I can hear a woodpecker tapping somewhere nearby.",
+      "prompt": "我能听见附近有啄木鸟在啄树。填 h 开头的四字母动词。",
+      "cue": "a woodpecker tapping",
+      "hint": "虽然看不到它，耳朵却捕捉到了动静。要写感知声音的动词原形。",
+      "reason": "a woodpecker tapping 是啄木鸟正在啄击。hear 后面接动物和它正在做的动作，说明听到了什么。"
+    },
+    {
+      "word": "hen",
+      "ref": "spelling-en",
+      "sentence": "A hen spread her wings over the little chicks.",
+      "prompt": "一只母鸡张开翅膀护住小鸡。填 h 开头的三字母动物名。",
+      "cue": "the little chicks",
+      "hint": "它会下蛋、孵蛋，带着孩子到处啄食。中间的元音字母是 e。",
+      "reason": "the little chicks 是小鸡，her 提示这只护着它们的鸡是雌性的。母鸡叫 hen。"
+    },
+    {
+      "word": "hill",
+      "ref": "spelling-ill",
+      "sentence": "We took a break after cycling up a steep hill.",
+      "prompt": "我们骑车爬上一座陡峭的小山，接着歇了一会儿。写出 h 开头的四字母地形名。",
+      "cue": "cycling up",
+      "hint": "想想自行车上坡时为什么很费力。这个小山包的英文末尾有两个相同字母。",
+      "reason": "cycling up 表示骑车往上走。a steep hill 指一座坡很陡的小山。"
+    },
+    {
+      "word": "hot",
+      "ref": "spelling-ot",
+      "sentence": "The soup is too hot to drink just yet.",
+      "prompt": "汤现在太烫，还不能喝。填 h 开头的三字母形容词，表示温度高。",
+      "cue": "just yet",
+      "hint": "如果再放凉一会儿，就可以喝了。想想冒着热气的汤是什么温度。",
+      "reason": "just yet 指眼下这个时候。too hot to drink 表示烫得没法喝。"
+    },
+    {
+      "word": "hug",
+      "ref": "spelling-ug",
+      "sentence": "My little brother gave his teddy a big hug.",
+      "prompt": "弟弟把泰迪熊紧紧抱了一下。填 h 开头的三字母名词。",
+      "cue": "gave his teddy",
+      "hint": "双臂围住小熊往怀里一搂。空前有形容词，想想这个动作的名词。",
+      "reason": "gave his teddy 后面接的是给小熊的东西。give someone a big hug 表示给对方一个大大的拥抱。"
+    },
+    {
+      "word": "jam",
+      "ref": "spelling-am",
+      "sentence": "We filled the centre of each biscuit with raspberry jam.",
+      "prompt": "我们把树莓果酱填进每块饼干的中心。写 j 开头的三字母食物名。",
+      "cue": "raspberry",
+      "hint": "树莓加糖熬得又稠又香，可以用来做夹心。末尾是 m。",
+      "reason": "raspberry 指树莓，说明果酱的原料。raspberry jam 作馅料时通常用不可数名词。"
+    },
+    {
+      "word": "jump",
+      "ref": "spelling-ump",
+      "sentence": "Can your rabbit jump over this little fence?",
+      "prompt": "你的小兔子能跳过这道矮篱笆吗？填 j 开头的四字母动作词。",
+      "cue": "over this little fence",
+      "hint": "它要用后腿蹬地，让身体腾空。前面有情态动词，用原形。",
+      "reason": "over this little fence 表示越过这道矮篱笆。jump over 连起来表示跳过。"
+    },
+    {
+      "word": "kick",
+      "ref": "spelling-ick",
+      "sentence": "The coach taught us to kick with the inside of the foot.",
+      "prompt": "教练教我们用脚内侧踢球。填 k 开头的四字母动词。",
+      "cue": "with the inside of the foot",
+      "hint": "想想脚向前摆动、碰到足球的动作。这个词的首尾字母相同。",
+      "reason": "with the inside of the foot 指用脚的内侧。to 后面用动词原形 kick，说明练的是踢的动作。"
+    },
+    {
+      "word": "lake",
+      "ref": "spelling-ake",
+      "sentence": "We canoed across a lake surrounded by snowy peaks.",
+      "prompt": "我们划独木舟横渡了一个四周都是雪峰的湖。填 l 开头的四字母名词。",
+      "cue": "surrounded by snowy peaks",
+      "hint": "这片水面四周都是陆地。想想末尾哪个元音字母不发音。",
+      "reason": "surrounded by snowy peaks 说明水面被雪峰环绕。across a lake 表示从湖的一边到另一边。"
+    },
+    {
+      "word": "led",
+      "ref": "spelling-ed",
+      "sentence": "Our guide led us through the caves yesterday.",
+      "prompt": "昨天，向导带领我们穿过了几个洞穴。写出 l 开头的三字母动词过去式。",
+      "cue": "yesterday",
+      "hint": "向导走在最前面，大家跟着他。表示带领的动词变过去式时去掉中间的 a。",
+      "reason": "yesterday 说明要讲过去的事。lead 的过去式是 led，led us 表示带领我们。"
+    },
+    {
+      "word": "lid",
+      "ref": "spelling-id",
+      "sentence": "I lifted the lid of the box and a puppet popped out.",
+      "prompt": "我掀起盒盖，一个木偶突然弹了出来。写 l 开头的三字母名词。",
+      "cue": "lifted",
+      "hint": "盒子的这一部分能打开，也能合上。中间是元音字母 i。",
+      "reason": "lifted 表示向上抬。the lid of the box 就是被掀起的盒盖。"
+    },
+    {
+      "word": "map",
+      "ref": "spelling-ap",
+      "sentence": "An old map showed us where the treasure was buried.",
+      "prompt": "一张旧地图标出了宝藏埋在哪里。填 m 开头的三字母名词。",
+      "cue": "where the treasure was buried",
+      "hint": "海湾和洞穴都画在纸上，还有一个叉标出位置。想想海盗寻宝会带什么。",
+      "reason": "where the treasure was buried 指宝藏埋藏的地方。能标明地点的这张图叫 map。"
+    },
+    {
+      "word": "mat",
+      "ref": "spelling-at",
+      "sentence": "Roll up your yoga mat after the class.",
+      "prompt": "下课后，把你的瑜伽垫卷起来。请写出 m 开头的三字母用品名。",
+      "cue": "Roll up",
+      "hint": "上课时它铺在地板上，做伸展动作会舒服些。末尾是 t。",
+      "reason": "Roll up 表示卷起来。yoga mat 是练瑜伽时铺在地上的垫子。"
+    },
+    {
+      "word": "mice",
+      "ref": "spelling-ice",
+      "sentence": "Two tiny mice peeped out of a hole in the wall.",
+      "prompt": "两只小老鼠从墙洞里探出头来。写出 m 开头、四个字母的复数名词。",
+      "cue": "Two tiny",
+      "hint": "这种小动物的英文单数有五个字母，复数中间的元音读音变了。",
+      "reason": "Two tiny 提醒我们有两只。mouse 的复数是 mice，不直接在末尾加 s。"
+    },
+    {
+      "word": "mop",
+      "ref": "spelling-op",
+      "sentence": "I fetched a mop to wipe up the puddle on the kitchen floor.",
+      "prompt": "我拿了把拖把去擦掉厨房地上的那摊水。填 m 开头的三字母清洁工具名。",
+      "cue": "wipe up the puddle",
+      "hint": "它有长长的杆子，底下的布条能吸水。中间是元音字母 o。",
+      "reason": "wipe up the puddle 表示把地上的积水擦掉。a mop 是一把用来擦地的拖把。"
+    },
+    {
+      "word": "nest",
+      "ref": "spelling-est",
+      "sentence": "A robin has built a nest inside our old watering can.",
+      "prompt": "一只知更鸟在旧浇水壶里筑了个巢。填 n 开头的四字母名词。",
+      "cue": "A robin has built",
+      "hint": "小鸟带来了细枝和柔软的草，为孵蛋做准备。想想它搭好的小窝。",
+      "reason": "A robin has built 表明知更鸟搭了个住处。build a nest 是筑巢的常用搭配。"
+    },
+    {
+      "word": "night",
+      "ref": "spelling-ight",
+      "sentence": "Bats hunt for insects at night.",
+      "prompt": "蝙蝠在夜间捕食昆虫。请用 n 开头的五字母名词补全时间短语。",
+      "cue": "at",
+      "hint": "天黑后，许多动物才出来活动。单词中间有两个不发音的辅音字母。",
+      "reason": "at 提示这里要补一个时间短语。at night 表示在夜间，中间不用加冠词。"
+    },
+    {
+      "word": "nine",
+      "ref": "spelling-ine",
+      "sentence": "We have three rows of three strawberries, so we have nine in all.",
+      "prompt": "草莓摆了三排，每排三颗。写出总数的英文单词，以 n 开头。",
+      "cue": "three rows of three",
+      "hint": "算一算三个三相加是多少。这个数词共有四个字母。",
+      "reason": "three rows of three 表示三排，每排三个。三乘三等于九，填数词 nine。"
+    },
+    {
+      "word": "nut",
+      "ref": "spelling-ut",
+      "sentence": "A squirrel buried a nut beneath the leaves.",
+      "prompt": "一只松鼠在落叶下埋了一颗坚果。请填 n 开头的三字母食物名。",
+      "cue": "A squirrel buried",
+      "hint": "松鼠把这种有硬壳的食物藏起来，等以后再来吃。中间是字母 u。",
+      "reason": "A squirrel buried 说的是松鼠储存食物的动作。a nut 表示一颗坚果。"
+    },
+    {
+      "word": "peach",
+      "ref": "spelling-each",
+      "sentence": "I bit into a juicy peach and juice ran down my chin.",
+      "prompt": "我咬了一口多汁的桃子，果汁顺着下巴流了下来。写 p 开头的五字母水果名。",
+      "cue": "a juicy",
+      "hint": "果肉里有一颗大硬核，果皮有一层细绒毛。末尾的两个字母一起发音。",
+      "reason": "a juicy 后面要填一种汁水充足的水果。a juicy peach 就是一个多汁的桃子。"
+    },
+    {
+      "word": "pet",
+      "ref": "spelling-et",
+      "sentence": "My first pet was a goldfish called Sunny.",
+      "prompt": "我的第一只宠物是一条名叫“阳光”的金鱼。填 p 开头的三字母名词。",
+      "cue": "a goldfish called Sunny",
+      "hint": "它有自己的名字，每天都由我来喂养。想想家里养来作伴的动物统称什么。",
+      "reason": "a goldfish called Sunny 说明主人养的是一条有名字的金鱼。my first pet 指我的第一只宠物。"
+    },
+    {
+      "word": "pig",
+      "ref": "spelling-ig",
+      "sentence": "A muddy pig poked its snout through the farm gate.",
+      "prompt": "一头沾满泥巴的猪从农场大门的缝隙里探出了鼻子。写 p 开头的三字母动物名。",
+      "cue": "its snout",
+      "hint": "它有短短的卷尾巴，爱在泥里打滚，还会哼哼叫。",
+      "reason": "its snout 指它突出的口鼻部。结合泥巴和农场大门，可以想象是一头小猪把鼻子伸了出来。"
+    },
+    {
+      "word": "pink",
+      "ref": "spelling-ink",
+      "sentence": "The flamingo stood on one leg and fluffed up its pink feathers.",
+      "prompt": "火烈鸟单腿站立，抖松了粉红色的羽毛。填 p 开头的四字母颜色词。",
+      "cue": "feathers",
+      "hint": "这种颜色比大红色浅得多，像刚开的桃花。最后一个字母是 k。",
+      "reason": "feathers 是羽毛，空格要说明羽毛的颜色。pink 放在名词前作形容词。"
+    },
+    {
+      "word": "plate",
+      "ref": "spelling-ate",
+      "sentence": "There was a slice of melon on my plate.",
+      "prompt": "我的盘子里有一片甜瓜。填 p 开头的五字母餐具名。",
+      "cue": "on my",
+      "hint": "这件餐具又宽又浅，吃饭时摆在自己面前。末尾的 e 不发音。",
+      "reason": "on my 说明瓜片放在我的餐具上。英语里说东西在平盘上，通常用 on a plate。"
+    },
+    {
+      "word": "queen",
+      "ref": "spelling-een",
+      "sentence": "After the king died, his daughter became queen.",
+      "prompt": "国王去世后，他的女儿成了女王。请填 q 开头的五字母称号。",
+      "cue": "his daughter became",
+      "hint": "她现在统治着整个国家。开头的字母常和 u 一起出现。",
+      "reason": "his daughter became 表明女儿接任君主。became queen 表示当上女王。"
+    },
+    {
+      "word": "red",
+      "ref": "spelling-ed",
+      "sentence": "The traffic lights turned red and the bus came to a halt.",
+      "prompt": "信号灯变红，公共汽车停了下来。写 r 开头的三字母颜色词。",
+      "cue": "turned",
+      "hint": "这盏灯亮起时，车要停下来。它的颜色和红宝石一样。",
+      "reason": "turned 在这里表示变成某种状态。turned red 指信号灯变红了，后面直接用形容词。"
+    },
+    {
+      "word": "rice",
+      "ref": "spelling-ice",
+      "sentence": "We ate our curry with a bowl of rice.",
+      "prompt": "我们吃咖喱时配了一碗米饭。写 r 开头的四字母主食名。",
+      "cue": "a bowl of",
+      "hint": "这种主食煮熟后是一粒一粒的。单词末尾的 e 不发音。",
+      "reason": "a bowl of 说明用碗来计量。rice 作米饭讲时通常不可数，一碗米饭是 a bowl of rice。"
+    },
+    {
+      "word": "rock",
+      "ref": "spelling-ock",
+      "sentence": "A lizard warmed itself on a flat rock.",
+      "prompt": "一只蜥蜴在一块平坦的岩石上晒太阳取暖。填 r 开头的四字母名词。",
+      "cue": "on a flat",
+      "hint": "这东西坚硬又沉，晒久了摸上去暖乎乎的。结尾两个字母合起来发音。",
+      "reason": "on a flat 后面要写蜥蜴趴着的地方。a flat rock 指一块表面平坦的岩石。"
+    },
+    {
+      "word": "rose",
+      "ref": "spelling-ose",
+      "sentence": "He picked a single rose and removed the thorns.",
+      "prompt": "他摘了一朵玫瑰，把刺去掉了。填 r 开头的四字母花名。",
+      "cue": "removed the thorns",
+      "hint": "这种花的花瓣一层裹着一层，花茎上常有尖刺。词尾的 e 不发音。",
+      "reason": "removed the thorns 表示去掉了刺。a single rose 指一朵玫瑰，花名用单数。"
+    },
+    {
+      "word": "round",
+      "ref": "spelling-ound",
+      "sentence": "Our cabin had a round window shaped like a coin.",
+      "prompt": "我们船舱的窗户像硬币一样圆。写 r 开头的五字母形容词说明形状。",
+      "cue": "shaped like a coin",
+      "hint": "沿着硬币边缘摸一圈，找不到棱角。这个词中间有两个相邻的元音字母。",
+      "reason": "shaped like a coin 提示我们看硬币正面的形状。round 放在 window 前面，表示窗户是圆的。"
+    },
+    {
+      "word": "sand",
+      "ref": "spelling-and",
+      "sentence": "I shook the sand out of my shoes after a trip to the beach.",
+      "prompt": "去过海滩后，我把鞋里的沙子抖了出来。填 s 开头的四字母名词。",
+      "cue": "a trip to the beach",
+      "hint": "它由很多细小的颗粒组成，踩上去会留下脚印。一般不用复数。",
+      "reason": "a trip to the beach 说明鞋里进了海滩上的沙子。sand 作沙子讲时通常不可数。"
+    },
+    {
+      "word": "sang",
+      "ref": "spelling-ang",
+      "sentence": "We sang together around the campfire last night.",
+      "prompt": "昨晚我们围着篝火一起唱歌。请用 s 开头、四个字母的过去式。",
+      "cue": "last night",
+      "hint": "把“唱歌”这个动词原形中间的 i 换成 a，词尾不用加 ed。",
+      "reason": "last night 指昨晚，动作已经发生。sing 的过去式是 sang，sang together 表示一起唱了歌。"
+    },
+    {
+      "word": "school",
+      "ref": "spelling-ool",
+      "sentence": "Our school has a vegetable garden beside the playground.",
+      "prompt": "我们学校的操场旁边有个菜园。填 s 开头的六字母地点名词。",
+      "cue": "beside the playground",
+      "hint": "上课铃一响，同学们就从操场回到教室。想想这两个地方都属于哪里。",
+      "reason": "beside the playground 指在操场旁。Our school 是句子的主语，说明这片菜园属于我们学校。"
+    },
+    {
+      "word": "seat",
+      "ref": "spelling-eat",
+      "sentence": "Is the seat by the window still free?",
+      "prompt": "靠窗的座位还空着吗？请填 s 开头的四字母名词。",
+      "cue": "still free",
+      "hint": "要是还没人坐，我就可以坐在这里看窗外的风景。末尾是 t。",
+      "reason": "still free 在这里问的是还空不空。the seat by the window 特指靠窗的那个座位。"
+    },
+    {
+      "word": "send",
+      "ref": "spelling-end",
+      "sentence": "Could you send me a postcard from Paris?",
+      "prompt": "你能从巴黎给我寄一张明信片吗？请用 s 开头的四字母动词。",
+      "cue": "me a postcard",
+      "hint": "明信片贴上邮票后就能寄出。空后先说给谁，再说寄什么。",
+      "reason": "me a postcard 依次说收件人和物品。send me a postcard 就是给我寄一张明信片。"
+    },
+    {
+      "word": "share",
+      "ref": "spelling-are",
+      "sentence": "Can we share this umbrella until the rain stops?",
+      "prompt": "雨停之前，我们能共用这把伞吗？填 s 开头的五字母动词。",
+      "cue": "this umbrella",
+      "hint": "两个人撑同一把伞，谁也不用淋雨。想想“分享”还可以表示一起使用。",
+      "reason": "this umbrella 指同一把伞。几个人一起用一件东西，可以用 share。"
+    },
+    {
+      "word": "sheep",
+      "ref": "spelling-eep",
+      "sentence": "The farmer sheared the wool off three sheep.",
+      "prompt": "农夫给三只绵羊剪了羊毛。写出 s 开头、五个字母的动物名复数。",
+      "cue": "sheared the wool",
+      "hint": "想想毛衣的原料来自哪种动物。它的单数和复数拼写完全一样。",
+      "reason": "sheared the wool 表示剪羊毛。three 后面用复数，sheep 的复数仍写成 sheep。"
+    },
+    {
+      "word": "shell",
+      "ref": "spelling-ell",
+      "sentence": "I pressed a striped shell to my ear at the beach.",
+      "prompt": "我在海滩上把一枚带条纹的贝壳贴在耳边。请填 s 开头的五字母名词。",
+      "cue": "at the beach",
+      "hint": "它曾经是海里某种小动物的硬外壳。末尾有两个相同的字母。",
+      "reason": "at the beach 把场景放在海滩上。a striped shell 指一枚有条纹的贝壳。"
+    },
+    {
+      "word": "ship",
+      "ref": "spelling-ip",
+      "sentence": "A huge cargo ship sailed into the harbour at dawn.",
+      "prompt": "清晨，一艘巨大的货轮驶进港口。请填 s 开头的四字母名词，和前面的词组成“货轮”。",
+      "cue": "cargo",
+      "hint": "它能在海上运送成百上千个集装箱。词尾是 p。",
+      "reason": "cargo 是货物，放在 ship 前面说明船的用途。a cargo ship 指一艘货轮。"
+    },
+    {
+      "word": "shout",
+      "ref": "spelling-out",
+      "sentence": "You need to shout if you want me to hear you above the drums.",
+      "prompt": "鼓声太响，得大喊我才能听见。写出 s 开头的五字母动词。",
+      "cue": "above the drums",
+      "hint": "把嗓门提高到能盖过鼓声。中间两个相邻的元音字母合起来发音。",
+      "reason": "above the drums 指声音要盖过鼓声。need to 后面用动词原形 shout，表示需要大声喊。"
+    },
+    {
+      "word": "sit",
+      "ref": "spelling-it",
+      "sentence": "May I sit beside you on the bench?",
+      "prompt": "我能和你并排坐在这张长椅上吗？写出 s 开头的三字母动作词。",
+      "cue": "beside you on the bench",
+      "hint": "如果对方点头，我就可以弯下膝盖，坐下来歇脚了。动词用原形。",
+      "reason": "beside you on the bench 说的是坐在哪里。May I 后接动词原形 sit，礼貌地询问能不能坐。"
+    },
+    {
+      "word": "slide",
+      "ref": "spelling-ide",
+      "sentence": "The children climbed the ladder to the top of the slide.",
+      "prompt": "孩子们沿梯子爬到了滑梯顶端。填 s 开头的五字母游乐设施名。",
+      "cue": "climbed the ladder",
+      "hint": "爬到顶端后，孩子们会坐着沿斜坡滑下来。最后一个字母不发音。",
+      "reason": "climbed the ladder 指沿梯子往上爬。the top of the slide 表示滑梯的顶端。"
+    },
+    {
+      "word": "snack",
+      "ref": "spelling-ack",
+      "sentence": "I packed an apple for a snack between lessons.",
+      "prompt": "我带了一个苹果当课间吃的零食。填 s 开头的五字母名词。",
+      "cue": "between lessons",
+      "hint": "正餐时间还没到，课间先吃一点垫垫肚子。末尾两个字母一起发音。",
+      "reason": "between lessons 表示两节课之间。a snack 是正餐之间吃的一点东西，苹果也可以当零食。"
+    },
+    {
+      "word": "sock",
+      "ref": "spelling-ock",
+      "sentence": "I turned an old sock into a puppet with button eyes.",
+      "prompt": "我用一只旧短袜做了个长着纽扣眼睛的手偶。填 s 开头的四字母衣物名。",
+      "cue": "an old",
+      "hint": "它本来是穿在脚上的，把手伸进去就能让手偶张嘴。想想它的单数怎么拼。",
+      "reason": "an old 提醒我们要填单数名词。这里用一只短袜做手偶，填单数 sock。"
+    },
+    {
+      "word": "song",
+      "ref": "spelling-ong",
+      "sentence": "Our choir performed a song about the ocean.",
+      "prompt": "合唱团表演了一首关于海洋的歌曲。填 s 开头的四字母名词。",
+      "cue": "Our choir performed",
+      "hint": "它有旋律，也有歌词，大家可以齐声演唱。末尾是 g。",
+      "reason": "Our choir performed 表示合唱团演出了一个节目。a song about the ocean 指一首唱大海的歌。"
+    },
+    {
+      "word": "splash",
+      "ref": "spelling-ash",
+      "sentence": "Please do not splash water on my glasses.",
+      "prompt": "请别把水溅到我的眼镜上。填 spl 开头的六字母动词。",
+      "cue": "on my glasses",
+      "hint": "手掌一拍水面，水珠就会飞出去。留意词尾的两个字母合起来发 /ʃ/ 音。",
+      "reason": "on my glasses 说明水珠落在了哪里。splash water on 表示把水溅到某处，do not 后用原形。"
+    },
+    {
+      "word": "spoon",
+      "ref": "spelling-oon",
+      "sentence": "I stirred my cocoa with a small spoon.",
+      "prompt": "我用一把小勺子搅拌可可饮料。请填 s 开头的五字母餐具名。",
+      "cue": "stirred my cocoa",
+      "hint": "它有细长的柄，前端有个小凹槽。中间有两个相同的元音字母。",
+      "reason": "stirred my cocoa 意思是搅拌可可饮料。with a small spoon 说明搅拌用的是一把小勺子。"
+    },
+    {
+      "word": "spring",
+      "ref": "spelling-ing",
+      "sentence": "Tulips bloom in our garden every spring.",
+      "prompt": "每年春天，我们院子里的郁金香都会开花。填 s 开头的六字母季节名。",
+      "cue": "every",
+      "hint": "冰雪融化，气温回升，树枝上长出嫩芽。这个季节的英文以三个辅音字母开头。",
+      "reason": "every 后接单数的季节名。every spring 表示每年春天，前面不用加介词。"
+    },
+    {
+      "word": "star",
+      "ref": "spelling-ar",
+      "sentence": "We spotted a twinkling star beside the moon.",
+      "prompt": "我们看见月亮旁边有一颗闪烁的星星。填 s 开头的四字母名词。",
+      "cue": "twinkling",
+      "hint": "夜空中有许多这样的光点。这个词的最后一个字母是 r。",
+      "reason": "twinkling 指一闪一闪的。a twinkling star 就是一颗闪烁的星星。"
+    },
+    {
+      "word": "steam",
+      "ref": "spelling-eam",
+      "sentence": "The old engine uses steam from a boiler to turn its wheels.",
+      "prompt": "这台老式发动机用锅炉产生的蒸汽带动车轮。填 s 开头的五字母名词。",
+      "cue": "from a boiler",
+      "hint": "锅炉把水加热，水沸腾时会变成气体。中间有两个相邻的元音字母。",
+      "reason": "from a boiler 说明动力来自锅炉。steam 是水受热产生的蒸汽，这里用作不可数名词。"
+    },
+    {
+      "word": "stream",
+      "ref": "spelling-eam",
+      "sentence": "We stepped across a shallow stream on a row of stones.",
+      "prompt": "我们踩着一排石头过了一条浅浅的小溪。写出 s 开头的六字母名词。",
+      "cue": "across a shallow",
+      "hint": "这条水流很窄，比河小得多。开头有三个辅音字母。",
+      "reason": "across a shallow 说明要横过一处水很浅的地方。a shallow stream 就是一条浅溪。"
+    },
+    {
+      "word": "sweet",
+      "ref": "spelling-eet",
+      "sentence": "A spoonful of honey made the yoghurt sweet.",
+      "prompt": "加了一勺蜂蜜，酸奶变甜了。填 s 开头的五字母形容词描述味道。",
+      "cue": "A spoonful of honey",
+      "hint": "想一想加糖后是什么味道。单词中间有两个相同的元音字母。",
+      "reason": "A spoonful of honey 是一勺蜂蜜。made 后面先接酸奶，再用形容词 sweet 说明味道的变化。"
+    },
+    {
+      "word": "tail",
+      "ref": "spelling-ail",
+      "sentence": "The squirrel wrapped its bushy tail around its body.",
+      "prompt": "松鼠把蓬松的尾巴围在身上。填 t 开头的四字母身体部位名。",
+      "cue": "its bushy",
+      "hint": "它长在松鼠身体后面，像一把毛茸茸的大刷子。词尾是 l。",
+      "reason": "its bushy 后面要写松鼠身上毛茸茸的部分。a bushy tail 指一条蓬松的大尾巴。"
+    },
+    {
+      "word": "tent",
+      "ref": "spelling-ent",
+      "sentence": "We pitched our tent beside a waterfall.",
+      "prompt": "我们在瀑布旁搭起了帐篷。填 t 开头的四字母露营用品名。",
+      "cue": "pitched",
+      "hint": "用支架撑起来，再用绳子和地钉固定好，就能在里面过夜。",
+      "reason": "pitched 在这里指搭起。pitch a tent 是搭帐篷的常用说法。"
+    },
+    {
+      "word": "tip",
+      "ref": "spelling-ip",
+      "sentence": "A butterfly landed on the tip of my finger.",
+      "prompt": "一只蝴蝶落在了我的指尖。请用 t 开头的三字母名词表示最前端。",
+      "cue": "of my finger",
+      "hint": "从指根一直向前摸，最远处就是要写的部位。中间是元音字母 i。",
+      "reason": "of my finger 说明是哪一样东西的尖端。the tip of my finger 表示我的指尖。"
+    },
+    {
+      "word": "town",
+      "ref": "spelling-own",
+      "sentence": "Our bus stopped in a small town with a busy market square.",
+      "prompt": "公共汽车停在一个有热闹集市广场的小镇上。填 t 开头的四字母地点名词。",
+      "cue": "a small",
+      "hint": "这个地方比村庄大一些，街道两侧开着不少商店。末尾是 n。",
+      "reason": "a small 提示这里说的是一个规模不大的地方。a small town 指一座小镇。"
+    },
+    {
+      "word": "toy",
+      "ref": "spelling-oy",
+      "sentence": "The puppy carried its favourite toy everywhere.",
+      "prompt": "小狗走到哪里都叼着它最喜欢的玩具。请写 t 开头的三字母物品名。",
+      "cue": "its favourite",
+      "hint": "它是专门给小狗玩的，捏一下还会吱吱叫。词尾是 y。",
+      "reason": "its favourite 后面要填小狗最喜欢的东西。这里的 toy 指它平时玩的一件玩具。"
+    },
+    {
+      "word": "train",
+      "ref": "spelling-ain",
+      "sentence": "Our train leaves from platform six at noon.",
+      "prompt": "我们的火车中午从六号站台出发。填 t 开头的五字母交通工具名。",
+      "cue": "platform six",
+      "hint": "它沿着铁轨行驶，一节节车厢连在一起。中间两个相邻的元音字母合起来发音。",
+      "reason": "platform six 是六号站台。Our train 指我们乘坐的那趟火车，这里用的是名词。"
+    },
+    {
+      "word": "treat",
+      "ref": "spelling-eat",
+      "sentence": "As a birthday treat, Grandma took me to the theatre.",
+      "prompt": "奶奶请我去看戏，当作生日的特别款待。写出 t 开头的五字母名词。",
+      "cue": "As a birthday",
+      "hint": "想想生日时家人特意安排的惊喜，让人开心又很难得。这个词的首尾字母相同。",
+      "reason": "As a birthday 说明看戏是为生日特意安排的。a birthday treat 指一次生日特别款待。"
+    },
+    {
+      "word": "tree",
+      "ref": "spelling-ee",
+      "sentence": "A swing hung from a branch of the old oak tree.",
+      "prompt": "秋千挂在老橡树的枝条上。写 t 开头的四字母名词，和前面的词组成“橡树”。",
+      "cue": "a branch of",
+      "hint": "它扎根在泥土里，主干上长出许多枝条。末尾两个字母相同。",
+      "reason": "a branch of 指其中的一根枝条。oak 说明树种，oak tree 就是橡树。"
+    },
+    {
+      "word": "wet",
+      "ref": "spelling-et",
+      "sentence": "My trainers got wet when I stepped in a puddle.",
+      "prompt": "我一脚踩进水坑，运动鞋湿了。请用 w 开头的三字母形容词。",
+      "cue": "stepped in a puddle",
+      "hint": "鞋子需要晾干才能再穿。想想刚沾上水是什么状态。",
+      "reason": "stepped in a puddle 表示踩进水坑。got wet 描写变化，意思是变湿了。"
+    },
+    {
+      "word": "wish",
+      "ref": "spelling-ish",
+      "sentence": "The fairy promised to grant me a single wish.",
+      "prompt": "仙女答应实现我的一个愿望。填 w 开头的四字母名词。",
+      "cue": "grant me",
+      "hint": "我只能说一件最希望成真的事。结尾两个字母合起来发音。",
+      "reason": "grant me 表示答应满足我的请求。grant me a wish 就是帮我实现一个愿望。"
+    }
+  ]
+}

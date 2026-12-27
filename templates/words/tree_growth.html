@@ -1,7 +1,7 @@
 {% extends 'base.html' %}{% load static %}
 {% block title %}我的词汇成长 · 词以类聚 · 乐学堂{% endblock %}
 {% block content %}
-<link rel="stylesheet" href="{% static 'words/tree_growth.css' %}?v=e5432ace30dc">
+<link rel="stylesheet" href="{% static 'words/tree_growth.css' %}?v=71b681dbe924">
 <script src="{% static 'words/tree_growth.js' %}?v=2ece289a16b6" defer></script>
 <div class="word-growth">
   <nav class="growth-nav" aria-label="学习记录导航">
@@ -9,6 +9,7 @@
     <a href="{% url 'words-tree' %}">词以类聚</a>
     <a href="#personal">个人复习清单</a>
     <a href="#changes">单词变化</a>
+    <a href="#usage-pending">从拼写到运用</a>
     <a href="#word-map">词汇掌握地图</a>
   </nav>
   <header class="growth-head">

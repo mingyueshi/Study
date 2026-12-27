@@ -53,7 +53,7 @@ def build_clue_questions(data, *, second_hint=False):
             # 题面已经给了首字母，连同两级提示也不能拼出整词。
             visible = prompt + hint + row.get("hint2", "")
             require(en not in re.sub("[^a-z]", "", visible.casefold()), f"独立写词提前给出答案：{en}")
-            q = question("recall", en, prompt, [], hint, f"{build}（{zh}）。{w['note']}", url)
+            q = question("recall", en, prompt, [], hint, f"{build}（{zh}）。{w['note']}", url, ipa=w["ipa"])
             q.update(recall_mode=mode, skill=skill)
             if second_hint:
                 q["hint2"] = row["hint2"]

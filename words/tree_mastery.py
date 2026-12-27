@@ -15,6 +15,12 @@ MAPS = {'family': '单词家谱', 'morphology': '词根词缀', 'spelling': '拼
 WRITTEN = ('spell', 'fill', 'reading')
 ASSISTED_FORMATS = ('build', 'picture', 'correct')
 INTERVAL = timedelta(days=7)
+USAGE_GROUPS = {
+    'miss': {'label': '运用需再练', 'priority': -3, 'reason': '上次填错了，再读句子试试'},
+    'help': {'label': '运用仍需提示', 'priority': -2, 'reason': '上次用过提示，试着自己写'},
+    'pending': {'label': '会拼写，待运用', 'priority': -1, 'reason': '已会拼写，换个句子试试'},
+    'solo': {'label': '能独立运用'},
+}
 
 
 def word_key(en, source):
@@ -42,6 +48,9 @@ def visible_words():
         )]
         parts.extend(q['choices'])
         parts.extend(q.get('reasons', ()))
+        for card in q.get('sound_pair', ()):
+            parts.extend((card['en'], card['example']['en']))
+        parts.extend(item['label'] for item in q.get('more_lessons', ()))
         parts.extend(questions[origin]['word'] for origin in q.get('origins', ()))
         if q.get('passage'):
             passage = passages[q['passage']]
@@ -84,7 +93,7 @@ def personal_plan(queue):
 
 
 def usage_pairs(links):
-    """拼写题与语境写词按义项配对。train 的火车和训练不能配成一组。"""
+    """按义项配对。两个拼写入口可以共用一题，train 的拼写只接到火车的语境。"""
     usage = {link['key']: link for qid, link in links.items() if qid.startswith('usage-')}
     return {qid: usage[link['key']] for qid, link in links.items()
             if link['mode'] == 'spell' and link['key'] in usage}
@@ -105,7 +114,8 @@ def word_report(rows, today, links):
 
     monday = today - timedelta(days=today.weekday())
     new, forgotten, gaps, pending, queue = [], [], [], [], []
-    words, tomorrow, practice_usage = {}, [], []
+    words, tomorrow = {}, []
+    groups = {state: {**group, 'items': []} for state, group in USAGE_GROUPS.items()}
     for key, history in records.items():
         writing = [r for r in history if r['link']['mode'] in WRITTEN]
         selected = next((r for r in history if ability(r['link']['mode']) == '会辨认'), None)
@@ -136,14 +146,16 @@ def word_report(rows, today, links):
             if row and row not in proof:
                 proof.append(row)
         # 刚学会拼写就可以试用。运用未独立答对时，再拼对也不能跳过这一步。
+        paired = pairs.get(spelled['question_id']) if spelled and spelled['outcome'] == 'solo' else None
         challenge = None
-        if spelled and spelled['outcome'] == 'solo' and not (applied and applied['outcome'] == 'solo'):
-            challenge = pairs.get(spelled['question_id'])
-        if challenge:
-            reason = '已会拼写，换个句子试试'
-            if applied:
-                reason = '上次用过提示，试着自己写' if applied['outcome'] == 'help' else '上次填错了，再读句子试试'
-            practice_usage.append({'link': challenge, 'reason': reason, 'spelled': spelled, 'applied': applied})
+        if paired:
+            state = applied['outcome'] if applied else 'pending'
+            group = groups[state]
+            group['items'].append({
+                'link': paired, 'spelled': spelled, 'applied': applied, 'reason': group.get('reason'),
+            })
+            if state != 'solo':
+                challenge = paired
         words[key] = {'badges': badges, 'proof': proof, 'latest': history[0], 'challenge': challenge}
 
         lost = next((r for r in history if r['outcome'] == 'miss' and r['solo_day']
@@ -179,7 +191,7 @@ def word_report(rows, today, links):
         due = next((r for r in proof if r['last_day'] <= today - INTERVAL
                     and r.get('retained') is False), None)
         if challenge:
-            priority, link = -1, challenge
+            priority, link, reason = group['priority'], challenge, group['reason']
         elif lost:
             priority, link, reason = 0, lost['link'], '隔天又答错'
         elif gap:
@@ -201,9 +213,10 @@ def word_report(rows, today, links):
 
     new.sort(key=lambda r: r['first_solo'], reverse=True)
     plan = personal_plan(queue)
+    practice_usage = [item for state, group in groups.items() if state != 'solo' for item in group['items']]
     return {'new': new, 'monday': monday, 'forgotten': forgotten, 'gaps': gaps, 'pending': pending,
             'plan': plan, 'retest': [item for item in plan if item['blind']], 'tomorrow': tomorrow,
-            'usage': practice_usage, 'words': words, 'exercises': exercises}
+            'usage': practice_usage, 'usage_groups': groups, 'words': words, 'exercises': exercises}
 
 
 @lru_cache(maxsize=3)

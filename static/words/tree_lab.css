@@ -83,6 +83,7 @@
 .lab-steps li:last-child::before { bottom: 50%; }
 .lab-term { gap: 6px 12px; }
 .lab-term b { font-size: 1.38em; line-height: 1.35; }
+.lab-ipa { color: #57517d; overflow-wrap: anywhere; }
 .lab-term mark { color: var(--part); background: var(--tint); border-radius: 4px; }
 .tree-lab .lab-term button { font-size: .86em; padding-inline: 10px; }
 .lab-meaning { font-size: .95em; font-weight: 650; color: var(--green-dark); }

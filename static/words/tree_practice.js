@@ -1,13 +1,35 @@
 /* 专题自练。题面、讲解和知识点来自课程文件。 */
 'use strict';
 
-(() => {
+(async () => {
   const root = document.querySelector('.tree-practice');
   if (!root) return;
   const get = key => root.querySelector('[data-' + key + ']');
-  const questions = JSON.parse(document.getElementById('tree-question-data').textContent);
-  const clues = JSON.parse(document.getElementById('tree-usage-clues').textContent);
-  const usagePairs = JSON.parse(document.getElementById('tree-usage-pairs').textContent);
+  get('bank-loading').hidden = false;
+  get('practice-static').hidden = true;
+  let timer;
+  try {
+    const controller = new AbortController();
+    timer = setTimeout(() => controller.abort(), 15000);
+    const response = await fetch(root.dataset.bankUrl, {credentials: 'omit', signal: controller.signal});
+    if (!response.ok) throw new Error('题库请求失败');
+    const bank = await response.json();
+    if (!Array.isArray(bank.questions) || bank.questions.length !== Number(root.dataset.bankCount)
+        || bank.questions.some(q => !q?.id || !q.kind || !q.word || !q.ipa)
+        || !bank.clues || !bank.usagePairs || !bank.passages) throw new Error('题库不完整');
+    startTreePractice(root, get, bank);
+    get('practice-live').hidden = false;
+  } catch {
+    get('bank-error').hidden = false;
+    get('bank-retry').onclick = () => location.reload();
+    get('practice-static').hidden = false;
+  } finally {
+    clearTimeout(timer);
+    get('bank-loading').hidden = true;
+  }
+})();
+
+function startTreePractice(root, get, {questions, clues, usagePairs, passages}) {
   for (const q of questions) q.clues = clues[q.id];
   const byId = new Map(questions.map(q => [q.id, q]));
   const links = [...document.querySelectorAll('[data-practice-kind]')];
@@ -20,7 +42,6 @@
     el.querySelector('span').textContent]));
   const current = modes.find(el => !el.parentElement.hidden && el.hasAttribute('aria-current'));
   let selectedMode = current ? modeOf(current) : 'all';
-  get('round').before(...pickers);
   const storageKey = 'words_tree_mistakes_v1:' + root.dataset.owner;
   const form = get('exercise');
   const spelling = get('spell');
@@ -43,7 +64,7 @@
   const pictured = q => q.kind === 'picture' || q.recall_mode === 'image' || (q.kind === 'usage' && q.image);
   const inMode = q => selectedMode === 'all' || q[kind + '_mode'] === selectedMode;
   let hintIndex, completed, storyKey;
-  const writing = createTreeWriting({get, byId, button, shuffle, setAnswer, stopAudio, choose(key) {
+  const writing = createTreeWriting({get, byId, stories: passages, button, shuffle, setAnswer, stopAudio, choose(key) {
     storyKey = key;
     configure(true);
   }});
@@ -277,6 +298,25 @@
     else image.removeAttribute('src');
   }
 
+  function compareSounds(cards) {
+    const panel = get('sound-pair');
+    panel.replaceChildren();
+    panel.hidden = !cards;
+    for (const card of cards || []) {
+      const box = document.createElement('div');
+      const word = button('听 ' + card.en + ' ' + card.ipa);
+      word.className = 'tree-tool';
+      word.onclick = () => speakAnswer(card.en);
+      const example = document.createElement('p');
+      example.lang = 'en';
+      example.textContent = card.example.en;
+      const translation = document.createElement('p');
+      translation.textContent = card.example.zh;
+      box.append(word, ' ' + card.zh, example, translation);
+      panel.append(box);
+    }
+  }
+
   function showQuestion(focus) {
     stopAudio();
     checked = hinted = false;
@@ -295,6 +335,9 @@
     get('target').textContent = q.target;
     showImage(get('picture'), pictured(q) && q);
     showImage(get('result-image'), null);
+    compareSounds(null);
+    get('answer-ipa').hidden = true;
+    get('answer-ipa').textContent = '';
     listen.hidden = !listening(q) && !sentence && !dictation;
     listen.textContent = sentence ? '听句子' : '听单词';
     hintIndex = 0;
@@ -425,14 +468,6 @@
     size = el.dataset.roundSize;
     configure(true);
   };
-  for (const link of [...links, ...modes]) link.onclick = event => {
-    if (event.button !== 0 || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
-    event.preventDefault();
-    kind = link.dataset.practiceKind || link.parentElement.dataset.picker;
-    selectedMode = link.dataset.practiceKind ? 'all' : modeOf(link);
-    configure(true);
-  };
-
   listen.onclick = () => {
     listen.textContent = '再听一遍';
     if (!checked) unlockOptions();
@@ -483,6 +518,12 @@
       get('verdict').textContent = '单词已经改对了，再核对位置和原因。';
     }
     get('explanation').textContent = question.explanation;
+    const reading = get('answer-ipa');
+    if (!question.explanation.includes(question.ipa) && !question.sound_pair) {
+      reading.textContent = question.word + ' ' + question.ipa;
+      reading.hidden = false;
+    }
+    if (question.sound_pair) compareSounds(question.sound_pair);
     writing.feedback(question, answer, completed, !review && kind === 'reading');
     if (question.kind === 'recall' && question.target) get('target').textContent = question.speech;
     if (question.cue) {
@@ -520,9 +561,13 @@
     next.focus({preventScroll: true});
     get('result').scrollIntoView({block: 'nearest'});
   };
-  get('hear-answer').onclick = () => speak(question.speech, () => {
-    get('speech-error').textContent = '暂时无法朗读，可以先看解析。';
-  });
+  function speakAnswer(text) {
+    get('speech-error').textContent = '';
+    speak(text, () => {
+      get('speech-error').textContent = '暂时无法朗读，可以先看解析。';
+    });
+  }
+  get('hear-answer').onclick = () => speakAnswer(question.speech);
 
   function advanceRound() {
     index++;
@@ -574,6 +619,14 @@
   tracker.restoreMistakes(mistakes);
   updateReview();
   configure(false);
-  get('practice-live').hidden = false;
-  get('practice-static').hidden = true;
-})();
+
+  // 首题就绪后才接管导航，加载或初始化失败时仍能按原链接逐题阅读。
+  get('round').before(...pickers);
+  for (const link of [...links, ...modes]) link.onclick = event => {
+    if (event.button !== 0 || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+    event.preventDefault();
+    kind = link.dataset.practiceKind || link.parentElement.dataset.picker;
+    selectedMode = link.dataset.practiceKind ? 'all' : modeOf(link);
+    configure(true);
+  };
+}

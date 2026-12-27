@@ -52,7 +52,7 @@ def build_audio_questions(data):
         require(chinese(row['hint']) and en not in re.sub('[^a-z]', '', row['hint'].lower())
                 and not any(re.search(rf'(?<![a-z]){key}(?![a-z])', row['hint'], re.I) for key in items),
                 f'听写提示提前给出本组单词：{en}')
-        q = sentence_question('recall', row, [en], explanation, lesson(root, branch=branch, word=en))
+        q = sentence_question('recall', row, [en], explanation, lesson(root, branch=branch, word=en), ipa=w['ipa'])
         sentence = q['speech'].casefold()
         require(sentence not in sentences, f'重复听写语境：{en}')
         sentences.add(sentence)

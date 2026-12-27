@@ -66,7 +66,8 @@
 .compound-copy { display: grid; gap: 10px; }
 .compound-copy > p, .compound-example { max-width: 43em; }
 .tree-compound h3 { font-size: clamp(28px, 4.6cqi, 46px); line-height: 1.25; }
-.compound-term span { display: inline-block; }
+.compound-term h3 span { display: inline-block; }
+.compound-ipa { color: #57517d; overflow-wrap: anywhere; }
 .compound-sense strong { font-size: 1.35em; }
 .compound-sense > span { padding: 2px 9px; background: #f1edff; color: #57427f; border-radius: 8px; font-size: .9em; }
 .compound-example { padding-inline-start: 14px; border-inline-start: 4px solid #71a389; }
@@ -102,7 +103,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .compound-term .compound-left { --from: -12px; }
   .compound-term .compound-right { --from: 12px; }
-  html:not([data-study-motion="off"], [data-study-motion="gentle"]) .compound-term span { animation: compound-join .36s ease-out; }
+  html:not([data-study-motion="off"], [data-study-motion="gentle"]) .compound-term h3 span { animation: compound-join .36s ease-out; }
 }
 @container tree-main (max-width: 680px) {
   .compound-pair { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }

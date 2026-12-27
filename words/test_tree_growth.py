@@ -8,6 +8,7 @@ from django.urls import reverse
 
 from .models import TreeReviewAttempt, TreeStudyVisit
 from .tree_growth import question_index
+from .tree_mastery import usage_pairs
 from .tree_review import by_id
 
 
@@ -159,9 +160,60 @@ class TreeGrowthTests(TestCase):
         self.attempt('apply-invention', 'solo', 7)
         self.assertContains(self.client.get(self.url), '下降 100 个百分点')
 
+    def test_first_usage_waits_for_the_same_sense_after_independent_spelling(self):
+        self.attempt('spell-train', 'help')
+        self.attempt('usage-spelling-train', 'solo')
+        self.attempt('spell-train', 'solo')
+        self.attempt('usage-family-train', 'solo')
+        self.attempt('usage-spelling-train', 'solo', user=self.other)
+        self.attempt('usage-spelling-train', 'solo', days=-1)
+        page = self.client.get(self.url)
+        self.assertEqual(page.context['first_usage'], {'solo': 0, 'total': 0, 'rate': None})
+        self.assertContains(page, '完成首次换句后显示独立答对率')
+        self.assertNotContains(page, '首次换句独立答对率 0%')
+        self.attempt('usage-spelling-train', 'miss')
+        self.attempt('usage-spelling-train', 'solo')
+        page = self.client.get(self.url)
+        self.assertEqual(page.context['first_usage'], {'solo': 0, 'total': 1, 'rate': 0})
+        self.assertContains(page, '首次换句独立答对率 0% · 0 / 1 个词义')
+        self.client.force_login(self.other)
+        self.assertIsNone(self.client.get(self.url).context['first_usage']['rate'])
+
+    def test_first_usage_merges_spelling_entries_and_ignores_retries_and_calendar(self):
+        words = [('feet', 'transfer', 'spell', 'help'), ('sang', 'spell', 'transfer', 'solo')]
+        for word, first, second, outcome in words:
+            use = f'usage-spelling-{word}'
+            self.attempt(use, 'miss', 40)
+            self.attempt(f'{first}-{word}', 'solo', 40)
+            self.attempt(use, outcome, 40)
+            self.attempt(f'{second}-{word}', 'solo', 1)
+            self.attempt(use, 'miss' if outcome == 'solo' else 'solo')
+        self.attempt('spell-cat', 'solo', 32)
+        self.attempt('usage-spelling-cat', 'miss', 31)
+        self.attempt('usage-spelling-cat', 'solo')
+        self.attempt('spell-cat', 'help')
+        for day in [self.today, self.today - timedelta(days=90)]:
+            page = self.client.get(self.url, {'day': day.isoformat()})
+            self.assertEqual(page.context['first_usage'], {'solo': 1, 'total': 3, 'rate': 33.3})
+            self.assertContains(page, '首次换句独立答对率 33.3% · 1 / 3 个词义')
+            self.assertEqual(page.context['suggestions'][0]['link']['id'], 'usage-spelling-sang')
+
+    def test_first_usage_uses_one_batch_for_every_previously_seen_sentence(self):
+        pairs = usage_pairs(question_index()[0])
+        targets = sorted({link['id'] for link in pairs.values()})
+        self.assertEqual((len(pairs), len(targets)), (352, 350))
+        TreeReviewAttempt.objects.bulk_create([
+            TreeReviewAttempt(user=self.child, event_id=uuid4(), day=self.today, step=0, due=self.today,
+                              question_id=qid, outcome=outcome, fingerprint='test')
+            for ids, outcome in [(targets, 'miss'), (pairs, 'solo'), (targets, 'solo')] for qid in ids
+        ])
+        with self.assertNumQueries(8):
+            page = self.client.get(self.url)
+        self.assertEqual(page.context['first_usage'], {'solo': 350, 'total': 350, 'rate': 100})
+
     def test_every_question_can_be_displayed_without_per_question_queries(self):
         links, families, transfers = question_index()
-        self.assertEqual((len(links), len(families), len(transfers)), (1625, 100, 258))
+        self.assertEqual((len(links), len(families), len(transfers)), (1965, 100, 258))
         self.assertIn('transfer-running', families['run'])
         TreeReviewAttempt.objects.bulk_create([
             TreeReviewAttempt(user=self.child, event_id=uuid4(), day=self.today, step=0, due=self.today,
@@ -172,6 +224,6 @@ class TreeGrowthTests(TestCase):
             page = self.client.get(self.url)
         self.assertEqual(page.context['families']['practised'], 100)
         self.assertEqual(len(page.context['skills']), 24)
-        self.assertEqual(page.context['error_count'], 1625)
-        self.assertEqual(page.context['day_count'], 1625)
+        self.assertEqual(page.context['error_count'], 1965)
+        self.assertEqual(page.context['day_count'], 1965)
         self.assertContains(page, 'data-state="practised"', count=100)

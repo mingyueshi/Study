@@ -20,6 +20,7 @@
   <article class="relative-card" data-relative-card="{{ node.en }}"{% if not node.selected %} hidden{% endif %}>
     <div>
       <h3 lang="en">{% if node.parent %}<span>{{ node.parent }} →</span> {% endif %}{% include 'words/tree_segments.html' %}</h3>
+      <p>英式音标 <span class="relative-ipa" lang="en-GB">{{ node.ipa }}</span></p>
       <p class="relative-meaning">{{ node.pos }} · {{ node.zh }}</p>
       <p>{{ node.note }}</p>
       <div class="lesson-tools">

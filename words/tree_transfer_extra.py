@@ -52,7 +52,8 @@ def family_transfer(row, topic, originals, relatives):
     if topic == "fill":
         require(set(row) == SENTENCE and any(o["kind"] == "fill" for o in originals), f"独立填空字段或原题：{en}")
         # 与选择题共用挖空和朗读校验，作答时只给词基，家谱列表供判分辨认同族词。
-        q = sentence_question("transfer", row, [en], row["reason"], lesson("family", branch="family-" + tree, word=en))
+        q = sentence_question("transfer", row, [en], row["reason"],
+                              lesson("family", branch="family-" + tree, word=en), ipa=node["ipa"])
         q.update(choices=[], base=tree, relatives=[word for word, (base, _) in relatives.items() if base == tree])
         return q
     if topic == "chain":

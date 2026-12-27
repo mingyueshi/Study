@@ -74,7 +74,7 @@ class TreeConnectionTests(SimpleTestCase):
         noun, verb = [r for r in entries if r['en'] == 'train']
         self.assertIn('火车', noun['zh'])
         self.assertIn('训练', verb['zh'])
-        self.assertEqual([link['mode'] for link in noun['links']], ['spelling', 'practice'])
+        self.assertEqual([link['mode'] for link in noun['links']], ['spelling', 'practice', 'practice'])
         self.assertEqual([link['mode'] for link in verb['links']], ['family', 'lab', 'practice'])
         self.assertNotIn('lab', {link['mode'] for link in related_links('lock', 'spelling')})
         self.assertEqual(len(course_index()['ring']), 2)
@@ -91,7 +91,7 @@ class TreeConnectionTests(SimpleTestCase):
         for text in ('拼写家族 · -ite', 'right / write', 'write / wrist', 'write → rewrite',
                      'question=homophone-write', 'question=spell-write'):
             self.assertContains(page, text)
-        self.assertNotContains(page, 'tree-question-data')
+        self.assertNotContains(page, 'data-bank-url')
         self.assertEqual(self.client.post('/words/tree/?root=explore').status_code, 405)
 
     def test_chinese_search_multiple_entries_pagination_and_missing_terms(self):

@@ -24,7 +24,8 @@ async function verify(page, group, reduced) {
       for (const el of [document.documentElement, demo, frame, word, parent].filter(Boolean)) {
         if (el.scrollWidth > el.clientWidth + 2) throw Error('横向溢出 ' + el.className);
       }
-      rows.push([word.textContent, parent?.textContent || '', frame.dataset.demoKind, window.spoken.at(-1).text, animated]);
+      rows.push([word.textContent, frame.querySelector('.lab-ipa').textContent, parent?.textContent || '',
+        frame.dataset.demoKind, window.spoken.at(-1).text, animated]);
     }
     if (!get('next').disabled) throw Error('末帧');
     get('prev').click();
@@ -36,7 +37,7 @@ async function verify(page, group, reduced) {
   const tree = trees.find(item => item.id === base);
   const expected = [{word: base, kind: 'base'}, ...group.steps].map(({word, kind}) => {
     const node = tree.nodes.find(item => item.en === word);
-    return [word, node.parent, kind, node.speech || node.en, !reduced && word !== base];
+    return [word, node.ipa, node.parent, kind, node.speech || node.en, !reduced && word !== base];
   });
   assert.deepEqual(rows, expected, base);
 }

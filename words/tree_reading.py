@@ -38,7 +38,7 @@ def passage_questions(base, rows, family, title, title_zh):
         target = re.sub(rf'\b{word}\b', '___', en)
         url = lesson('family', branch='family-' + base, word=word)
         q = question('reading', word, f'用所给词的适当形式表示「{gloss}」。', [], hint, reason, url,
-                     target=target, speech=en)
+                     ipa=family[word]['ipa'], target=target, speech=en)
         q.update(base=base, passage=base, skill=skill, relatives=list(family))
         item['question'] = q['id']
         questions.append(q)
@@ -56,7 +56,7 @@ def passage_questions(base, rows, family, title, title_zh):
 def build_reading(data):
     require(isinstance(data, dict) and set(data) == {'schema_version', 'passages'}
             and data['schema_version'] == 1 and isinstance(data['passages'], list), '短文版本或结构')
-    families = {tree['id']: [w['en'] for w in tree['nodes']] for tree in pedigrees.load_data()['trees']}
+    families = {tree['id']: {w['en']: w for w in tree['nodes']} for tree in pedigrees.load_data()['trees']}
     passages, questions, titles = {}, [], set()
     for row in data['passages']:
         require(isinstance(row, dict) and set(row) == {'base', 'topic', 'title', 'zh', 'lines'}, '短文字段')

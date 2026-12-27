@@ -27,6 +27,8 @@ class MorphologyDataTests(SimpleTestCase):
             lambda data: data["sources"][0].update(url="javascript:alert(1)"),
             lambda data: data["categories"][0]["families"][0].update(sources=["missing"]),
             lambda data: data["categories"][0]["families"][0]["words"][0].update(id="unstable"),
+            lambda data: data["categories"][0]["families"][0]["words"][0].pop("ipa"),
+            lambda data: data["categories"][0]["families"][0]["words"][0].update(ipa="/中文/"),
             lambda data: data["categories"][0]["families"][0]["words"][0]["parts"][0].update(text="xx"),
             lambda data: data["categories"][0]["families"][0]["words"][0]["parts"][0].update(kind="suffix"),
             lambda data: data["categories"][0]["families"][0]["words"][0]["parts"][0].update(kind=[]),
@@ -98,6 +100,7 @@ class MorphologyPageTests(SimpleTestCase):
                 response = self.client.get("/words/tree/", {"entry": entry})
                 self.assertEqual(response.context["selected_word"]["morph_id"], entry)
                 self.assertEqual(response.context["selected_word"]["family_form"], form)
+                self.assertContains(response, '<p lang="en-GB" class="tree-word-ipa">/ˈtelɪfəʊn/</p>', html=True)
                 self.assertContains(response, 'aria-label="构词解析"')
                 self.assertContains(response, '?q=telephone')
 

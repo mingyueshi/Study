@@ -1,9 +1,8 @@
 /* 独立填空、纠错和短文共用输入框。原文按本轮实际答过的题逐空还原。 */
 'use strict';
 
-function createTreeWriting({get, byId, button, shuffle, setAnswer, stopAudio, choose}) {
+function createTreeWriting({get, byId, stories, button, shuffle, setAnswer, stopAudio, choose}) {
   const input = get('spell');
-  const stories = JSON.parse(document.getElementById('tree-passage-data').textContent);
   const picker = get('reading-choice');
   const keys = Object.keys(stories);
   let topic, selected = 'strong';

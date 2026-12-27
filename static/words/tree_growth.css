@@ -114,6 +114,25 @@
 .growth-queue a, .growth-proof a, .map-word > a { display: inline-flex; align-items: center; gap: .35em; }
 .growth-proof a { font-weight: 650; }
 .growth-proof span, .growth-queue span, .map-word small, .map-badges span { font-size: .91em; color: var(--muted); }
+#usage-pending { container-type: inline-size; }
+.growth-usage {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start; gap: 12px; margin-top: 12px;
+}
+@container (max-width: 68em) {
+  .growth-usage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 33em) {
+  .growth-usage { grid-template-columns: 1fr; }
+}
+.growth-usage > [data-usage] { border-radius: 12px; background: var(--paper); padding-inline: 14px; }
+.growth-usage > span { color: var(--muted); padding-block: 10px; }
+.growth-usage details + details { border-top: 0; }
+.growth-usage [data-usage="miss"] summary { color: #93442d; }
+.growth-usage [data-usage="solo"] summary { color: var(--green-dark); }
+.growth-usage .growth-proof { overflow: auto; max-height: 20em; }
+.growth-usage .growth-proof li { display: grid; padding-bottom: 8px; }
+.growth-usage .growth-proof li + li { border-top: 1px solid var(--line); }
 .map-tabs { margin-top: 16px; gap: 6px; }
 .map-tabs a:not(.button) { background: var(--paper); padding: 4px 18px; border-radius: 10px; text-decoration: none; }
 .map-tabs a[aria-current]:not(.button) { color: white; background: var(--green); }
@@ -168,7 +187,7 @@
 /* 自测前不在清单下方露出词卡。直接访问地图、日历和学习记录仍可按锚点定位。 */
 .growth-reveal { display: none; }
 .word-growth:not(:has(:target)) .growth-reveal:not([data-map-requested]),
-.word-growth:has(#personal:target) .growth-reveal { display: flex; }
+.word-growth:has(:is(#personal, #changes, #usage-pending):target) .growth-reveal { display: flex; }
 .word-growth:not(:has(:target)) .growth-reveal:not([data-map-requested]) ~ section,
-.word-growth:has(#personal:target) .growth-reveal ~ section { display: none; }
+.word-growth:has(:is(#personal, #changes, #usage-pending):target) .growth-reveal ~ section { display: none; }
 .growth-reveal a { display: inline-flex; align-items: center; font-weight: 650; }

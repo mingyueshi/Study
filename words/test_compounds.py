@@ -15,6 +15,9 @@ class CompoundDataTests(SimpleTestCase):
         self.assertEqual(len(rows), 100)
         self.assertEqual(len({row['topic'] for row in rows}), 10)
         self.assertEqual(len({row['en'] for row in rows}), 100)
+        parts = {row[side]: row[side + '_ipa'] for row in rows for side in ('left', 'right')}
+        self.assertEqual(len(parts), 128)
+        self.assertEqual([parts[w] for w in ('bow', 'wind', 'house')], ['/bəʊ/', '/wɪnd/', '/haʊs/'])
         factory = RequestFactory()
         for row in rows:
             with self.subTest(word=row['en']):
@@ -43,8 +46,13 @@ class CompoundDataTests(SimpleTestCase):
             lambda d, rows: d.update(schema_version=0),
             lambda d, rows: d['parts'].pop('flower'),
             lambda d, rows: d['parts'].update(unused='多余词块'),
+            lambda d, rows: d['part_ipa'].pop('flower'),
+            lambda d, rows: d['part_ipa'].update(unused='/ɪ/'),
+            lambda d, rows: d['part_ipa'].update(flower='ˈflaʊə'),
             lambda d, rows: rows.append(rows[0]),
             lambda d, rows: rows[0].update(en='sun'),
+            lambda d, rows: rows[0].pop('ipa'),
+            lambda d, rows: rows[0].update(ipa='/辅音/'),
             lambda d, rows: rows[0].update(kind='unknown'),
             lambda d, rows: rows[0].update(note=''),
             lambda d, rows: rows[0].update(zh=rows[1]['zh']),
@@ -73,6 +81,9 @@ class CompoundPageTests(SimpleTestCase):
                 word = page.context['compound']
                 self.assertEqual(word['en'], en)
                 self.assertContains(page, word['example']['zh'])
+                for field in ('ipa', 'left_ipa', 'right_ipa'):
+                    self.assertContains(page, f'<span class="compound-ipa" lang="en-GB">{word[field]}</span>',
+                                        count=1, html=True)
                 self.assertContains(page, word['kind_name'])
                 self.assertContains(page, f'data-compound-say="{word["example"]["en"]}"')
 
@@ -84,6 +95,7 @@ class CompoundPageTests(SimpleTestCase):
         self.assertContains(page, 'data-compound-result="unknown"')
         self.assertContains(page, '暂未收录')
         self.assertNotContains(page, 'data-compound-say=')
+        self.assertNotContains(page, 'class="compound-ipa"')
         self.assertNotContains(page, 'data-split-game')
         nearby = {row['en'] for row in page.context['compound_nearby']}
         self.assertTrue({'sunflower', 'toothbrush'} <= nearby)
@@ -100,6 +112,7 @@ class CompoundPageTests(SimpleTestCase):
         self.assertContains(page, '<details data-split-answer>')
         self.assertContains(page, 'data-meaning="蝴蝶"', count=1)
         self.assertContains(page, '整词指蝴蝶')
+        self.assertContains(page, '<span class="compound-ipa" lang="en-GB">/ˈbʌtəflaɪ/</span>', count=1, html=True)
         self.assertEqual(len(set(page.context['compound_options'])), 3)
         self.assertNotContains(page, 'data-compound-form')
         following = self.client.get(page.context['compound_next'])

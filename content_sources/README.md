@@ -59,12 +59,12 @@
 | 场景单词时间分块 | `scene-english/time-blocks.json` | Django 页面直接读取并校验，无需入库。主题下分块，每块含名称、图示、一句说明、若干小节（词与表达）、相关场景与对应组。已有词只写拼写（场景词，或教材里的 year、tomorrow），页面按拼写回到词卡，同形不同义时不链接；新词自带英式音标、词性和释义。侧栏「时间」只列分块，分块 `scenes` 引用的场景不在侧栏重复出现，所以原「时间」场景必须至少被一个分块引用。改后运行 `node content_sources/test/test-time-blocks.js` 和 `.venv/bin/python manage.py test words.test_time_blocks`。 |
 | 英语单词思维导图 | [课程、照片和练习](#英语单词思维导图) | Django 直接读取四十二张导图，共用节点、朗读、练习和打印内容。 |
 | 词以类聚 · 拼写家族 | `word-families.json`（词尾、例词、音标和释义） | Django 直接读取。改后运行 `.venv/bin/python manage.py test words.test_tree` |
-| 词以类聚 · 词根词缀树 | `word-morphology.json`（前缀、后缀、词根家族、拆分、拼写说明、双语例句与出处） | Django 直接读取并校验，无需生成或入库。保留家族及例词 ID，修改后运行 `.venv/bin/python manage.py test words.test_morphology words.test_tree` |
-| 词以类聚 · 单词家谱 | `word-pedigrees.json`（父词、拼写变化、词性、释义和双语例句） | Django 直接读取。见[亲子关系与变化标记](../words/tree_data/README.md#单词家谱) |
+| 词以类聚 · 词根词缀树 | `word-morphology.json`（前缀、后缀、词根家族、整词英式音标、拆分、拼写说明、双语例句与出处） | Django 直接读取并校验，无需生成或入库。保留家族及例词 ID，修改后运行 `.venv/bin/python manage.py test words.test_morphology words.test_tree` |
+| 词以类聚 · 单词家谱 | `word-pedigrees.json`（父词、拼写变化、英式音标、词性、释义和双语例句） | Django 直接读取。见[单词家谱](../words/tree_data/README.md#单词家谱) |
 | 词以类聚 · 拼读辨析 | `word-contrasts.json`（成对例词、目标字母、读音、提示和双语例句） | Django 直接读取。见[辨析和听辨练习](../words/tree_data/README.md#拼读辨析) |
 | 词以类聚 · 构词实验室 | `word-lab.json`（词缀、词基、组合、特殊变化和误搭纠正）、`word-lab-demos.json`（分步字母对照） | 引用家谱和构词卡。见[构词实验室](../words/tree_data/README.md#构词实验室) |
-| 词以类聚 · 复合词工坊 | `word-compounds.json`（词块、搭配、词义类型、说明和双语例句） | 用英文词头匹配本地插图。见[复合词工坊](../words/tree_data/README.md#复合词工坊) |
-| 词以类聚 · 专项练习 | `word-practice.json`（基础题与家谱综合应用）、`word-practice-compounds.json`（复合词）、`word-transfer.json` 和 `word-transfer-extra.json`（举一反三）、`word-fill.json`（独立词形填空）、`word-correct.json`（单词纠错）、`word-reading.json`（短文里的单词家族）、`word-recall-audio.json`、`word-recall-clues.json`、`word-recall-family.json` 和 `word-recall-extra.json`（[独立写词](../words/tree_data/README.md#独立写词)）、`word-usage-{family,spelling,morphology,base}.json`（[语境写词](../words/tree_data/README.md#语境写词)） | 复用课程中的释义、词块、插图、音标和例句。保留稳定题号，见[专项练习](../words/tree_data/README.md#专项练习)和[复习分类](../words/tree_data/README.md#今日复习与薄弱点) |
+| 词以类聚 · 复合词工坊 | `word-compounds.json`（词块、搭配、整词和词块的英式音标、词义类型、说明和双语例句） | 用英文词头匹配本地插图。见[复合词工坊](../words/tree_data/README.md#复合词工坊) |
+| 词以类聚 · 专项练习 | `word-practice.json`（基础题与家谱综合应用）、`word-practice-compounds.json`（复合词）、`word-transfer.json` 和 `word-transfer-extra.json`（举一反三）、`word-fill.json`（独立词形填空）、`word-correct.json`（单词纠错）、`word-reading.json`（短文里的单词家族）、`word-recall-audio.json`、`word-recall-clues.json`、`word-recall-family.json` 和 `word-recall-extra.json`（[独立写词](../words/tree_data/README.md#独立写词)）、`word-usage-{family,spelling,morphology,base,spelling-extra,morphology-extra,contrast,compound}.json`（[语境写词](../words/tree_data/README.md#语境写词)） | 复用课程中的释义、词块、插图、音标和例句。保留稳定题号，见[专项练习](../words/tree_data/README.md#专项练习)和[复习分类](../words/tree_data/README.md#今日复习与薄弱点) |
 | 教材练习 | 与教材共用语数英数据 | `make questionbank-data` |
 | 历史、地理 | `history/`、`history-timeline/`、`geo/`、`geo-map/` | `make study-topics-data` |
 | 天文、文学、科学 | `astro-*`、`lit-*`、`sci-*` 及 `images/` | `make study-topics-data` |

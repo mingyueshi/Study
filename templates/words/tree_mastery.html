@@ -35,19 +35,6 @@
         {% empty %}<li>试试独立拼写或语境填空。</li>{% endfor %}
       </ul>
     </details>
-    {% if mastery.usage %}
-    <details id="usage-pending"{% if not mastery.retest and mastery.usage|length <= 4 %} open{% endif %}>
-      <summary>会拼写，再练运用 · {{ mastery.usage|length }} 个</summary>
-      <ul class="growth-proof">
-        {% for item in mastery.usage %}
-        <li>
-          <a href="{{ item.link.url }}"><b lang="en">{{ item.link.word }}</b> · 换个句子试试 →</a>
-          <span>{{ item.spelled.last_day|date:'n/j' }} 独立拼对 · {% if item.applied %}{{ item.applied.last_day|date:'n/j' }} {% if item.applied.outcome == 'help' %}提示后填对{% else %}填错了{% endif %}{% else %}还没在句子里写过{% endif %}</span>
-        </li>
-        {% endfor %}
-      </ul>
-    </details>
-    {% endif %}
     <details id="forgotten">
       <summary>容易遗忘的单词 · {{ mastery.forgotten|length }} 个</summary>
       <ul class="growth-proof">
@@ -73,6 +60,42 @@
     {% endif %}
   </section>
 </div>
+
+<section class="growth-panel" id="usage-pending" aria-labelledby="usage-title">
+  <div class="growth-row">
+    <h2 id="usage-title">从拼写到运用</h2>
+    {% if first_usage.total %}
+    <strong>首次换句独立答对率 {{ first_usage.rate|floatformat:"-1" }}% · {{ first_usage.solo }} / {{ first_usage.total }} 个词义</strong>
+    {% else %}
+    <span>完成首次换句后显示独立答对率</span>
+    {% endif %}
+  </div>
+  <p>每个词义第一次独立拼对后，只看接下来第一次用它填句子的结果。用过提示或填错也计入总数，重练不改变首次成绩。</p>
+  {% if mastery.usage or mastery.usage_groups.solo.items %}
+  <p class="growth-note">最近一次拼写独立答对的词，按最近一次填句子的表现分组。展开后可以选词练习。</p>
+  <div class="growth-usage">
+    {% for state, group in mastery.usage_groups.items %}
+    {% if group.items %}
+    <details data-usage="{{ state }}"{% if not mastery.retest and state != 'solo' and mastery.usage|length <= 4 %} open{% endif %}>
+      <summary>{{ group.label }} · {{ group.items|length }} 个</summary>
+      <ul class="growth-proof">
+        {% for item in group.items %}
+        <li>
+          <a href="{{ item.link.url }}"><b lang="en">{{ item.link.word }}</b>{% if item.link.key.1 %} {{ item.link.key.1 }}{% endif %} · {% if state == 'pending' %}换个句子试试{% else %}再练一次{% endif %} →</a>
+          <span>{{ item.spelled.last_day|date:'n/j' }} 独立拼对{% if item.applied %} · {{ item.applied.last_day|date:'n/j' }} {% if state == 'solo' %}独立填对{% elif state == 'help' %}提示后填对{% else %}填错了{% endif %}{% endif %}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% else %}
+    <span data-usage="{{ state }}">{{ group.label }} · 0 个</span>
+    {% endif %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="growth-note">先试试<a href="{% url 'words-tree' %}?root=practice&amp;kind=spell#tree-workspace">独立拼写</a>，拼对后再把词用进句子。</p>
+  {% endif %}
+</section>
 
 {% if mastery.retest %}
 <div class="growth-panel growth-reveal growth-row"{% if request.GET.map or request.GET.unit %} data-map-requested{% endif %}>

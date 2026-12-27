@@ -3,36 +3,25 @@ from collections import Counter
 from random import sample
 
 from django.contrib.auth.views import redirect_to_login
-from django.core.serializers.json import DjangoJSONEncoder
 from django.shortcuts import redirect, render
-from django.templatetags.static import static
 from django.urls import reverse
-from django.utils.html import json_script
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
 
 from .compounds import compound_context
 from .families import ROOT_KEY as SPELLING_ROOT_KEY, load_spelling_root
 from .morphology import ROOT_KEY as MORPHOLOGY_ROOT_KEY, load_data as load_morphology_data, load_morphology_root
+from .tree_bank import practice_bank, practice_passages
 from .tree_connections import PRACTICE_KINDS, compound_links, explore_context, related_links, tree_url
-from .tree_growth import personal_questions, question_index
+from .tree_growth import personal_questions
 from .tree_lab import lab_context
 from .tree_lab_demos import demo_context
 from .tree_lessons import LESSON_ROOTS, lesson_context, lesson_root
-from .tree_mastery import usage_clues, usage_pairs
 from .tree_practice import get_questions
-from .tree_reading import get_passages
 from .tree_recall import RECALL_MODES
 from .tree_review import INTERVALS, review_history
 from .tree_skills import SKILLS
 from .tree_usage import USAGE_MODES
-
-
-class QuestionEncoder(DjangoJSONEncoder):
-    """练习页随题附带中文解析。保留 UTF-8，仍由 json_script 转义 HTML 分隔符。"""
-
-    def __init__(self, **kwargs):
-        super().__init__(**{**kwargs, 'ensure_ascii': False, 'separators': (',', ':')})
 
 
 def practice_context(request, personal=None):
@@ -63,10 +52,7 @@ def practice_context(request, personal=None):
         mode = 'all'
     if mode != 'all':
         pool = [q for q in pool if q[kind + '_mode'] == mode]
-    passages = {
-        key: {**item, 'image': static(f'words/readings/{key}.svg')}
-        for key, item in get_passages().items()
-    }
+    passages = practice_passages()
     first = next((q for q in pool if q['id'] == selected), None)
     if first is None and kind == 'reading':
         passage = request.GET.get('passage')
@@ -89,9 +75,7 @@ def practice_context(request, personal=None):
     offset = first.get('cue_start', 0)
     return {
         'review_history': review_history(request.user), 'review_skills': SKILLS, 'review_intervals': INTERVALS,
-        'question_data': json_script(questions, 'tree-question-data', encoder=QuestionEncoder),
-        'usage_clues': usage_clues(),
-        'usage_pairs': {qid: link['id'] for qid, link in usage_pairs(question_index()[0]).items()},
+        'practice_bank_url': reverse('words-tree-bank', args=[practice_bank().version]),
         'questions': questions, 'practice_kind': kind, 'practice_size': size if size in sizes else '10',
         'practice_sizes': sizes, 'personal': personal[index:] + personal[:index] if personal else None,
         'personal_plan': plan, 'plan_title': '隔天自测' if plan == 'retest' else '个人复习清单',

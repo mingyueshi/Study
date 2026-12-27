@@ -46,6 +46,7 @@
           <p class="lab-term"><b lang="en" data-lab-word>{% include 'words/tree_segments.html' %}</b>
             <button class="tree-tool" type="button" data-lab-say="{{ node.speech|default:node.en }}" aria-label="朗读 {{ node.en }}" hidden>听单词</button>
           </p>
+          <p class="lab-ipa" lang="en-GB">{{ node.ipa }}</p>
           <p class="lab-meaning">{{ node.pos }} · {{ node.zh }}</p>
         </div>
         <p class="lab-note">{{ node.note }}</p>

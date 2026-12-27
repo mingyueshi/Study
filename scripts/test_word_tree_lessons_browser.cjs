@@ -26,14 +26,15 @@ async function checkTree(page, tree) {
       const marked = el => [...el.querySelectorAll('mark')].map(mark => mark.textContent);
       rows.push([node.querySelector('b').textContent.trim(), card.dataset.relativeCard,
         new URL(location.href).searchParams.get('word'), spoken, window.spoken.at(-1).text,
-        marked(node), marked(card.querySelector('h3'))]);
+        marked(node), marked(card.querySelector('h3')),
+        node.querySelector('.relative-ipa').innerText, card.querySelector('.relative-ipa').innerText]);
     }
     return rows;
   });
   assert.deepEqual(words, tree.nodes.map(w => {
     const marks = w.changes ? [...w.changes.matchAll(/\[([a-z]+)\]/g)].map(match => match[1])
       : w.parent ? w.en.split(w.parent).filter(Boolean) : [];
-    return [w.en, w.en, w.en, w.speech || w.en, w.example.en, marks, marks];
+    return [w.en, w.en, w.en, w.speech || w.en, w.example.en, marks, marks, w.ipa, w.ipa];
   }), tree.id);
   await checkWidth(page);
 }
@@ -129,6 +130,8 @@ async function navigate(page) {
     await plain.goto('/words/tree/?branch=family-care');
     await plain.locator('[data-relative="carefulness"]').click();
     assert.ok(await plain.locator('[data-relative-card="carefulness"]').isVisible());
+    const term = trees[0].nodes.find(node => node.en === 'carefulness');
+    assert.equal(await plain.locator('[data-relative-card="carefulness"] .relative-ipa').innerText(), term.ipa);
     await plain.goto('/words/tree/?branch=contrast-right-write');
     assert.equal(await plain.locator('.contrast-word').count(), 2);
     assert.ok(await plain.locator('.contrast-quiz').isHidden());

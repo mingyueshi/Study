@@ -66,6 +66,7 @@
 .tree-practice [data-hint-text] { margin-top: 14px; padding-inline-start: 14px; border-inline-start: 4px solid #c77a31; }
 .practice-feedback, .practice-finish { margin-top: 18px; padding: 20px; border-radius: 14px; background: #ecf6ed; color: #1b4c3c; }
 .practice-feedback.is-wrong { background: #fff3de; color: #763f1b; }
+.practice-answer-ipa { color: #57517d; font-weight: 600; overflow-wrap: anywhere; }
 .practice-feedback .practice-tools, .practice-finish .practice-tools { margin-top: 14px; }
 .tree-practice .practice-note { font-size: .88em; color: var(--muted); margin-top: 18px; }
 .tree-practice [data-storage].unavailable { color: #924712; }
@@ -117,6 +118,15 @@
 .practice-question [data-picture] { float: right; width: 32%; margin: 0 0 8px 24px; }
 .practice-feedback [data-result-image] { float: right; width: min(28%, 178px); margin: 0 0 12px 18px; }
 .practice-feedback .practice-tools { clear: both; }
+.practice-feedback [data-sound-pair] {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr));
+  gap: 12px; margin-top: 14px;
+}
+.practice-feedback [data-sound-pair] > div {
+  padding: 12px 14px; border-radius: 12px; background: var(--white); color: var(--ink);
+}
+.practice-feedback [data-sound-pair] p[lang] { margin-top: 8px; font-weight: 650; }
+.practice-feedback [data-sound-pair] p:last-child { color: var(--muted); font-size: .92em; }
 .tree-practice [data-contrast] {
   margin-top: 12px; padding: 10px 16px; border-left: 4px solid #639276; border-radius: 4px;
   color: #254b3b; background: #ffffffbd; white-space: pre-line; overflow-wrap: anywhere;

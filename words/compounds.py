@@ -9,6 +9,7 @@ from django.core.exceptions import ImproperlyConfigured
 from django.urls import reverse
 
 from .pedigrees import chinese, text
+from .pronunciation import valid_word_ipa
 
 SOURCE = settings.BASE_DIR / 'content_sources' / 'word-compounds.json'
 KINDS = {'plain': '透明词义', 'image': '引申词义', 'special': '特殊词义'}
@@ -24,6 +25,10 @@ def validate(data):
     parts = data.get('parts')
     require(isinstance(parts, dict) and parts and all(
         text(key) and re.fullmatch('[a-z]+', key) and chinese(value) for key, value in parts.items()), '词块')
+    part_ipa = data.get('part_ipa')
+    require(isinstance(part_ipa, dict) and part_ipa.keys() == parts.keys(), '词块音标与词块不对应')
+    for en, ipa in part_ipa.items():
+        require(valid_word_ipa(ipa), f'{en} 的词块音标')
     groups = data.get('groups')
     require(isinstance(groups, list) and groups, '主题')
     topics, used, words, senses, sentences, kinds = set(), set(), set(), set(), set(), set()
@@ -39,6 +44,7 @@ def validate(data):
             left, right, en = (item.get(field) for field in ('left', 'right', 'en'))
             require(text(left) and left in parts and text(right) and right in parts, f'{en} 词块未登记')
             require(en == left + right and en not in words, f'{en} 拼写不符或重复')
+            require(valid_word_ipa(item.get('ipa')), f'{en} 的整词音标')
             zh, kind = item.get('zh'), item.get('kind')
             require(chinese(zh) and zh not in senses and chinese(item.get('note')), f'{en} 释义重复或缺少说明')
             require(text(kind) and kind in KINDS, f'{en} 词义类型')
@@ -52,6 +58,7 @@ def validate(data):
             sentences.add(example['en'])
             kinds.add(kind)
             rows.append({**item, 'left_zh': parts[left], 'right_zh': parts[right],
+                         'left_ipa': part_ipa[left], 'right_ipa': part_ipa[right],
                          'topic': topic, 'kind_name': KINDS[kind]})
     require(used == parts.keys(), '有未使用的词块')
     require(kinds == KINDS.keys(), '未覆盖三种词义')

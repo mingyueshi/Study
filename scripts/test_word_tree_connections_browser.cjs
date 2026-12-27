@@ -23,7 +23,7 @@ async function connections(page) {
   await page.locator('[data-relative-card=rewrite] .tree-related [href*="root=lab"]').click();
   assert.equal((await page.locator('[data-lab-word]').last().textContent()).trim(), 'rewrite');
   await page.locator('.tree-related [href*="question=apply-rewrite"]').click();
-  assert.equal(await page.locator('[data-exercise]').getAttribute('data-question'), 'apply-rewrite');
+  await page.locator('[data-exercise][data-question=apply-rewrite]').waitFor();
   assert.ok(await page.locator('[data-listen]').isHidden());
   const selectedSize = page.locator('[data-round-size][aria-pressed=true]');
   assert.equal(await selectedSize.innerText(), '10 题');
@@ -82,8 +82,11 @@ async function connections(page) {
 
 async function workshop(page) {
   const current = page.locator('[data-compound-word]');
+  const wholeIpa = page.locator('.compound-term .compound-ipa');
+  const partIpa = page.locator('.compound-parts .compound-ipa:visible');
   const select = (key, value) => page.locator('#compound-' + key).selectOption(value);
   assert.equal(await current.innerText(), 'sunflower');
+  assert.deepEqual(await partIpa.allTextContents(), ['/sʌn/', '/ˈflaʊə/']);
   const image = page.locator('.tree-compound img');
   assert.equal(await image.evaluate(async img => { await img.decode(); return img.naturalWidth; }) > 0, true);
   await page.locator('[data-compound-say=sunflower]').click();
@@ -96,12 +99,16 @@ async function workshop(page) {
   await layout(page);
   await select('left', 'rain');
   assert.ok(await current.isHidden());
+  assert.ok(await wholeIpa.isHidden());
+  assert.equal(await partIpa.count(), 0);
   await page.locator('[data-compound-build]').click();
   await page.locator('[data-compound-result=unknown]').waitFor();
   await select('right', 'bow');
   await page.locator('[data-compound-build]').press('Enter');
   await page.locator('[data-compound-result=valid]').waitFor();
   assert.equal(await current.innerText(), 'rainbow');
+  assert.equal(await wholeIpa.innerText(), '/ˈreɪnbəʊ/');
+  assert.deepEqual(await partIpa.allTextContents(), ['/reɪn/', '/bəʊ/']);
   await page.locator('.tree-related [href*="root=family"]').click();
   await page.locator('[data-relative-card=rainbow]:visible').waitFor();
   await page.locator('[data-relative-card=rainbow] [href*="root=compound"]').click();
@@ -109,14 +116,18 @@ async function workshop(page) {
   await page.goto(tree + 'compound&word=butterfly');
   assert.match(await page.locator('.compound-sense').innerText(), /特殊词义/);
   await page.locator('[data-compound-split]').click();
+  const splitIpa = page.locator('.compound-meanings .compound-ipa:visible');
   await page.locator('[data-cut="2"]').press('Enter');
   assert.match(await page.locator('[data-split-feedback]').innerText(), /再试/);
   assert.ok(await current.isHidden());
+  assert.equal(await splitIpa.count(), 0);
   await page.locator('[data-cut="6"]').press('Enter');
+  assert.deepEqual(await splitIpa.allTextContents(), ['/ˈbʌtə/', '/flaɪ/']);
   await page.locator('[data-meaning]:not([data-meaning="蝴蝶"])').first().click();
   assert.ok(await current.isHidden());
   await page.locator('[data-meaning="蝴蝶"]').click();
   assert.ok(await current.isVisible());
+  assert.equal(await wholeIpa.innerText(), '/ˈbʌtəflaɪ/');
   await layout(page);
   await page.locator('[data-back-to-pair]').click();
   assert.equal(await page.locator('#compound-left').inputValue(), 'butter');
@@ -137,7 +148,9 @@ async function plainReading(browser) {
   await page.waitForURL(/left=snow&right=man#tree-workspace/);
   assert.equal(await page.locator('[data-compound-word]').innerText(), 'snowman');
   await page.locator('[data-compound-split]').click();
+  assert.equal(await page.locator('.compound-ipa:visible').count(), 0);
   await page.locator('[data-split-answer] summary').click();
+  assert.equal(await page.locator('.compound-ipa:visible').count(), 3);
   assert.match(await page.locator('.compound-sense').innerText(), /雪人/);
   await page.close();
 }

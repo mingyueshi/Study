@@ -27,7 +27,8 @@
         {% endfor %}
       </div>
       <div class="compound-meanings" hidden>
-        <p><b class="compound-left" lang="en">{{ compound.left }}</b> {{ compound.left_zh }} ＋ <b class="compound-right" lang="en">{{ compound.right }}</b> {{ compound.right_zh }}</p>
+        <p><b class="compound-left" lang="en">{{ compound.left }}</b> <span class="compound-ipa" lang="en-GB">{{ compound.left_ipa }}</span>（{{ compound.left_zh }}）＋
+          <b class="compound-right" lang="en">{{ compound.right }}</b> <span class="compound-ipa" lang="en-GB">{{ compound.right_ipa }}</span>（{{ compound.right_zh }}）</p>
         <p>它们合起来是什么意思？</p>
         <div class="tree-tools">
           {% for meaning in compound_options %}<button type="button" class="tree-tool" data-meaning="{{ meaning }}">{{ meaning }}</button>{% endfor %}
@@ -67,9 +68,11 @@
     <div class="compound-copy">
       <div class="compound-term">
         <h3 lang="en" data-compound-word><span class="compound-left">{{ compound.left }}</span><span class="compound-right">{{ compound.right }}</span></h3>
+        <span class="compound-ipa" lang="en-GB">{{ compound.ipa }}</span>
         {% if not compound_split %}<button type="button" class="tree-tool" data-compound-say="{{ compound.en }}" hidden>听单词</button>{% endif %}
       </div>
-      <p class="compound-parts"><span lang="en">{{ compound.left }}</span>（{{ compound.left_zh }}）＋ <span lang="en">{{ compound.right }}</span>（{{ compound.right_zh }}）</p>
+      <p class="compound-parts"><b class="compound-left" lang="en">{{ compound.left }}</b> <span class="compound-ipa" lang="en-GB">{{ compound.left_ipa }}</span>（{{ compound.left_zh }}）＋
+        <b class="compound-right" lang="en">{{ compound.right }}</b> <span class="compound-ipa" lang="en-GB">{{ compound.right_ipa }}</span>（{{ compound.right_zh }}）</p>
       <p class="compound-sense"><strong>{{ compound.zh }}</strong> <span>{{ compound.kind_name }}</span></p>
       <p>{{ compound.note }}</p>
       <div class="compound-example">

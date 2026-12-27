@@ -8,11 +8,9 @@ from django.contrib.auth import get_user_model
 from django.core.exceptions import ImproperlyConfigured
 from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
-from django.utils.html import json_script
 
 from .compounds import get_compounds
 from .models import TreeReviewAttempt
-from .tree import QuestionEncoder
 from .tree_growth import question_index
 from .tree_mastery import WRITTEN, ability, map_units, word_key
 from .tree_recall import SOURCE, build_audio_questions, get_audio_questions
@@ -80,13 +78,6 @@ class RecallTests(SimpleTestCase):
                      {'sentence': 'Try some meat and more meat.'}, {'sentence': 'The chef cooks.'}):
             with self.subTest(edit=edit), self.assertRaises(ImproperlyConfigured):
                 build_audio_questions({**data, 'questions': [{**row, **edit}], 'notes': {}})
-
-    def test_question_script_round_trips_without_closing_the_script(self):
-        data = ['汉字 & </script><script>']
-        html = str(json_script(data, 'tree-question-data', encoder=QuestionEncoder))
-        self.assertIn('汉字', html)
-        self.assertEqual(html.count('</script>'), 1)
-        self.assertEqual(json.loads(html.split('>', 1)[1].removesuffix('</script>')), data)
 
     def test_filter_deep_links_and_static_next_stay_in_the_selected_mode(self):
         url = reverse('words-tree')

@@ -101,6 +101,8 @@ body:has(.tree-page) { --page-width: 100%; }
 .tree-wall-entry .tree-word { min-width: 0; padding: 7px 10px; border: 0; background: transparent; overflow-wrap: anywhere; }
 .tree-wall-entry .tree-word:hover { background: #eef5e6; }
 .tree-wall-ipa { color: #57517d; font-size: 15px; font-weight: 600; }
+.tree-node-words .tree-wall-ipa { display: block; }
+.tree-word.on .tree-wall-ipa { color: inherit; }
 
 .tree-node-words { display: flex; flex-wrap: wrap; gap: 7px; margin: 6px 0 8px 14px; }
 .tree-word { display: inline-block; align-content: center; min-width: 0; min-height: 44px; max-width: 100%; padding: 5px 12px; border: 1px solid #d9e1cf; border-radius: 16px; background: #f9fbf5; color: var(--ink, #233e37); font-size: 16px; }

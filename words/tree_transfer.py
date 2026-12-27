@@ -26,18 +26,18 @@ def sound_question(row, skill, pairs):
         explanation = (f"{a['en']} {a['ipa']} 是「{a['zh']}」，{b['en']} {b['ipa']} 是「{b['zh']}」。"
                        f"刚听到的元音是 /{word['sound']}/。对照着读，留意元音的长短和音色。")
         return question("transfer", en, "听一听，选出你听到的单词。", list(words),
-                        f"意思是「{word['zh']}」。", explanation, url)
+                        f"意思是「{word['zh']}」。", explanation, url, ipa=word["ipa"])
     require(set(row) == {"word", "pair", "sentence", "prompt", "hint", "reason"}
             and a["ipa"] == b["ipa"] and chinese(row["reason"]),
             f"换词同音辨析：{pair['id']}")
     explanation = (f"{a['en']} 和 {b['en']} 都读 {a['ipa']}。"
                    f"{a['en']} 表示「{a['zh']}」，{b['en']} 表示「{b['zh']}」。{row['reason']}")
-    return sentence_question("transfer", row, list(words), explanation, url)
+    return sentence_question("transfer", row, list(words), explanation, url, ipa=word["ipa"])
 
 
 def family_question(row, relatives):
     en = row.get("word")
-    tree, _ = lookup(relatives, en, "换词家谱节点")
+    tree, node = lookup(relatives, en, "换词家谱节点")
     keys = {"word", "sentence", "prompt", "hint", "reason", "distractors"}
     require(set(row) in (keys, keys | {"misspelling"}) and chinese(row["reason"]), f"换词语境字段：{en}")
     # 刻意给出的错拼单列，避免把拼错的选项误当成家谱词或加入朗读。
@@ -51,7 +51,8 @@ def family_question(row, relatives):
         require(text(typo) and re.fullmatch("[a-z]+", typo) and typo not in relatives, f"错拼选项：{en}")
         choices.append(typo)
         explanation += f"这里的正确拼写是 {en}，别写成 {typo}。"
-    return sentence_question("transfer", row, choices, explanation, lesson("family", branch="family-" + tree, word=en))
+    return sentence_question("transfer", row, choices, explanation,
+                             lesson("family", branch="family-" + tree, word=en), ipa=node["ipa"])
 
 
 def build_transfer_questions(data, base_questions):

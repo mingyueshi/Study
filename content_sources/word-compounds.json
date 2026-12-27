@@ -130,12 +130,143 @@
     "worm": "蠕虫",
     "yard": "院子"
   },
+  "part_ipa": {
+    "air": "/eə/",
+    "apple": "/ˈæpəl/",
+    "arm": "/ɑːm/",
+    "back": "/bæk/",
+    "bag": "/bæɡ/",
+    "ball": "/bɔːl/",
+    "base": "/beɪs/",
+    "basket": "/ˈbɑːskɪt/",
+    "bath": "/bɑːθ/",
+    "bed": "/bed/",
+    "bell": "/bel/",
+    "berry": "/ˈberi/",
+    "bike": "/baɪk/",
+    "bird": "/bɜːd/",
+    "black": "/blæk/",
+    "blue": "/bluː/",
+    "board": "/bɔːd/",
+    "boat": "/bəʊt/",
+    "book": "/bʊk/",
+    "bow": "/bəʊ/",
+    "box": "/bɒks/",
+    "bridge": "/brɪdʒ/",
+    "brush": "/brʌʃ/",
+    "butter": "/ˈbʌtə/",
+    "cake": "/keɪk/",
+    "castle": "/ˈkɑːsəl/",
+    "chair": "/tʃeə/",
+    "class": "/klɑːs/",
+    "coat": "/kəʊt/",
+    "corn": "/kɔːn/",
+    "cross": "/krɒs/",
+    "cup": "/kʌp/",
+    "cut": "/kʌt/",
+    "door": "/dɔː/",
+    "dragon": "/ˈdræɡən/",
+    "drop": "/drɒp/",
+    "ear": "/ɪə/",
+    "earth": "/ɜːθ/",
+    "fall": "/fɔːl/",
+    "fire": "/faɪə/",
+    "fish": "/fɪʃ/",
+    "flake": "/fleɪk/",
+    "flower": "/ˈflaʊə/",
+    "fly": "/flaɪ/",
+    "foot": "/fʊt/",
+    "forest": "/ˈfɒrɪst/",
+    "glasses": "/ˈɡlɑːsɪz/",
+    "goal": "/ɡəʊl/",
+    "gold": "/ɡəʊld/",
+    "grass": "/ɡrɑːs/",
+    "ground": "/ɡraʊnd/",
+    "gull": "/ɡʌl/",
+    "hair": "/heə/",
+    "hand": "/hænd/",
+    "hat": "/hæt/",
+    "hopper": "/ˈhɒpə/",
+    "horse": "/hɔːs/",
+    "house": "/haʊs/",
+    "humming": "/ˈhʌmɪŋ/",
+    "jelly": "/ˈdʒeli/",
+    "keeper": "/ˈkiːpə/",
+    "lady": "/ˈleɪdi/",
+    "life": "/laɪf/",
+    "light": "/laɪt/",
+    "mail": "/meɪl/",
+    "man": "/mæn/",
+    "mark": "/mɑːk/",
+    "mat": "/mæt/",
+    "melon": "/ˈmelən/",
+    "mill": "/mɪl/",
+    "moon": "/muːn/",
+    "motor": "/ˈməʊtə/",
+    "note": "/nəʊt/",
+    "pack": "/pæk/",
+    "paint": "/peɪnt/",
+    "pan": "/pæn/",
+    "paste": "/peɪst/",
+    "pecker": "/ˈpekə/",
+    "pine": "/paɪn/",
+    "place": "/pleɪs/",
+    "plane": "/pleɪn/",
+    "play": "/pleɪ/",
+    "pop": "/pɒp/",
+    "port": "/pɔːt/",
+    "pot": "/pɒt/",
+    "race": "/reɪs/",
+    "rail": "/reɪl/",
+    "rain": "/reɪn/",
+    "ring": "/rɪŋ/",
+    "rise": "/raɪz/",
+    "road": "/rəʊd/",
+    "room": "/ruːm/",
+    "sail": "/seɪl/",
+    "sand": "/sænd/",
+    "school": "/skuːl/",
+    "sea": "/siː/",
+    "set": "/set/",
+    "shelf": "/ʃelf/",
+    "shell": "/ʃel/",
+    "ship": "/ʃɪp/",
+    "side": "/saɪd/",
+    "skate": "/skeɪt/",
+    "snow": "/snəʊ/",
+    "space": "/speɪs/",
+    "spoon": "/spuːn/",
+    "star": "/stɑː/",
+    "step": "/step/",
+    "storm": "/stɔːm/",
+    "story": "/ˈstɔːri/",
+    "straw": "/strɔː/",
+    "suit": "/suːt/",
+    "sun": "/sʌn/",
+    "swim": "/swɪm/",
+    "tea": "/tiː/",
+    "text": "/tekst/",
+    "thunder": "/ˈθʌndə/",
+    "tooth": "/tuːθ/",
+    "volley": "/ˈvɒli/",
+    "walk": "/wɔːk/",
+    "water": "/ˈwɔːtə/",
+    "way": "/weɪ/",
+    "weed": "/wiːd/",
+    "wheel": "/wiːl/",
+    "white": "/waɪt/",
+    "wind": "/wɪnd/",
+    "wood": "/wʊd/",
+    "worm": "/wɜːm/",
+    "yard": "/jɑːd/"
+  },
   "groups": [
     {
       "topic": "太阳与星月",
       "words": [
         {
           "en": "sunflower",
+          "ipa": "/ˈsʌnflaʊə/",
           "left": "sun",
           "right": "flower",
           "zh": "向日葵",
@@ -148,6 +279,7 @@
         },
         {
           "en": "sunlight",
+          "ipa": "/ˈsʌnlaɪt/",
           "left": "sun",
           "right": "light",
           "zh": "阳光",
@@ -160,6 +292,7 @@
         },
         {
           "en": "sunrise",
+          "ipa": "/ˈsʌnraɪz/",
           "left": "sun",
           "right": "rise",
           "zh": "日出",
@@ -172,6 +305,7 @@
         },
         {
           "en": "sunset",
+          "ipa": "/ˈsʌnset/",
           "left": "sun",
           "right": "set",
           "zh": "日落",
@@ -184,6 +318,7 @@
         },
         {
           "en": "sunhat",
+          "ipa": "/ˈsʌnhæt/",
           "left": "sun",
           "right": "hat",
           "zh": "遮阳帽",
@@ -196,6 +331,7 @@
         },
         {
           "en": "moonlight",
+          "ipa": "/ˈmuːnlaɪt/",
           "left": "moon",
           "right": "light",
           "zh": "月光",
@@ -208,6 +344,7 @@
         },
         {
           "en": "starlight",
+          "ipa": "/ˈstɑːlaɪt/",
           "left": "star",
           "right": "light",
           "zh": "星光",
@@ -220,6 +357,7 @@
         },
         {
           "en": "starfish",
+          "ipa": "/ˈstɑːfɪʃ/",
           "left": "star",
           "right": "fish",
           "zh": "海星",
@@ -232,6 +370,7 @@
         },
         {
           "en": "mooncake",
+          "ipa": "/ˈmuːnkeɪk/",
           "left": "moon",
           "right": "cake",
           "zh": "月饼",
@@ -244,6 +383,7 @@
         },
         {
           "en": "lighthouse",
+          "ipa": "/ˈlaɪthaʊs/",
           "left": "light",
           "right": "house",
           "zh": "灯塔",
@@ -261,6 +401,7 @@
       "words": [
         {
           "en": "rainbow",
+          "ipa": "/ˈreɪnbəʊ/",
           "left": "rain",
           "right": "bow",
           "zh": "彩虹",
@@ -273,6 +414,7 @@
         },
         {
           "en": "raincoat",
+          "ipa": "/ˈreɪnkəʊt/",
           "left": "rain",
           "right": "coat",
           "zh": "雨衣",
@@ -285,6 +427,7 @@
         },
         {
           "en": "raindrop",
+          "ipa": "/ˈreɪndrɒp/",
           "left": "rain",
           "right": "drop",
           "zh": "雨滴",
@@ -297,6 +440,7 @@
         },
         {
           "en": "rainforest",
+          "ipa": "/ˈreɪnfɒrɪst/",
           "left": "rain",
           "right": "forest",
           "zh": "雨林",
@@ -309,6 +453,7 @@
         },
         {
           "en": "snowman",
+          "ipa": "/ˈsnəʊmæn/",
           "left": "snow",
           "right": "man",
           "zh": "雪人",
@@ -321,6 +466,7 @@
         },
         {
           "en": "snowball",
+          "ipa": "/ˈsnəʊbɔːl/",
           "left": "snow",
           "right": "ball",
           "zh": "雪球",
@@ -333,6 +479,7 @@
         },
         {
           "en": "snowflake",
+          "ipa": "/ˈsnəʊfleɪk/",
           "left": "snow",
           "right": "flake",
           "zh": "雪花",
@@ -345,6 +492,7 @@
         },
         {
           "en": "snowboard",
+          "ipa": "/ˈsnəʊbɔːd/",
           "left": "snow",
           "right": "board",
           "zh": "滑雪单板",
@@ -357,6 +505,7 @@
         },
         {
           "en": "thunderstorm",
+          "ipa": "/ˈθʌndəstɔːm/",
           "left": "thunder",
           "right": "storm",
           "zh": "雷雨",
@@ -369,6 +518,7 @@
         },
         {
           "en": "windmill",
+          "ipa": "/ˈwɪndmɪl/",
           "left": "wind",
           "right": "mill",
           "zh": "风车",
@@ -386,6 +536,7 @@
       "words": [
         {
           "en": "butterfly",
+          "ipa": "/ˈbʌtəflaɪ/",
           "left": "butter",
           "right": "fly",
           "zh": "蝴蝶",
@@ -398,6 +549,7 @@
         },
         {
           "en": "dragonfly",
+          "ipa": "/ˈdræɡənflaɪ/",
           "left": "dragon",
           "right": "fly",
           "zh": "蜻蜓",
@@ -410,6 +562,7 @@
         },
         {
           "en": "firefly",
+          "ipa": "/ˈfaɪəflaɪ/",
           "left": "fire",
           "right": "fly",
           "zh": "萤火虫",
@@ -422,6 +575,7 @@
         },
         {
           "en": "ladybird",
+          "ipa": "/ˈleɪdibɜːd/",
           "left": "lady",
           "right": "bird",
           "zh": "瓢虫",
@@ -434,6 +588,7 @@
         },
         {
           "en": "blackbird",
+          "ipa": "/ˈblækbɜːd/",
           "left": "black",
           "right": "bird",
           "zh": "乌鸫",
@@ -446,6 +601,7 @@
         },
         {
           "en": "birdhouse",
+          "ipa": "/ˈbɜːdhaʊs/",
           "left": "bird",
           "right": "house",
           "zh": "鸟屋",
@@ -458,6 +614,7 @@
         },
         {
           "en": "woodpecker",
+          "ipa": "/ˈwʊdpekə/",
           "left": "wood",
           "right": "pecker",
           "zh": "啄木鸟",
@@ -470,6 +627,7 @@
         },
         {
           "en": "hummingbird",
+          "ipa": "/ˈhʌmɪŋbɜːd/",
           "left": "humming",
           "right": "bird",
           "zh": "蜂鸟",
@@ -482,6 +640,7 @@
         },
         {
           "en": "earthworm",
+          "ipa": "/ˈɜːθwɜːm/",
           "left": "earth",
           "right": "worm",
           "zh": "蚯蚓",
@@ -494,6 +653,7 @@
         },
         {
           "en": "grasshopper",
+          "ipa": "/ˈɡrɑːshɒpə/",
           "left": "grass",
           "right": "hopper",
           "zh": "蚱蜢",
@@ -511,6 +671,7 @@
       "words": [
         {
           "en": "seahorse",
+          "ipa": "/ˈsiːhɔːs/",
           "left": "sea",
           "right": "horse",
           "zh": "海马",
@@ -523,6 +684,7 @@
         },
         {
           "en": "seashell",
+          "ipa": "/ˈsiːʃel/",
           "left": "sea",
           "right": "shell",
           "zh": "海贝壳",
@@ -535,6 +697,7 @@
         },
         {
           "en": "seaweed",
+          "ipa": "/ˈsiːwiːd/",
           "left": "sea",
           "right": "weed",
           "zh": "海藻",
@@ -547,6 +710,7 @@
         },
         {
           "en": "seagull",
+          "ipa": "/ˈsiːɡʌl/",
           "left": "sea",
           "right": "gull",
           "zh": "海鸥",
@@ -559,6 +723,7 @@
         },
         {
           "en": "sailboat",
+          "ipa": "/ˈseɪlbəʊt/",
           "left": "sail",
           "right": "boat",
           "zh": "帆船",
@@ -571,6 +736,7 @@
         },
         {
           "en": "lifeboat",
+          "ipa": "/ˈlaɪfbəʊt/",
           "left": "life",
           "right": "boat",
           "zh": "救生艇",
@@ -583,6 +749,7 @@
         },
         {
           "en": "waterfall",
+          "ipa": "/ˈwɔːtəfɔːl/",
           "left": "water",
           "right": "fall",
           "zh": "瀑布",
@@ -595,6 +762,7 @@
         },
         {
           "en": "watermelon",
+          "ipa": "/ˈwɔːtəˌmelən/",
           "left": "water",
           "right": "melon",
           "zh": "西瓜",
@@ -607,6 +775,7 @@
         },
         {
           "en": "goldfish",
+          "ipa": "/ˈɡəʊldfɪʃ/",
           "left": "gold",
           "right": "fish",
           "zh": "金鱼",
@@ -619,6 +788,7 @@
         },
         {
           "en": "jellyfish",
+          "ipa": "/ˈdʒelifɪʃ/",
           "left": "jelly",
           "right": "fish",
           "zh": "水母",
@@ -636,6 +806,7 @@
       "words": [
         {
           "en": "classroom",
+          "ipa": "/ˈklɑːsruːm/",
           "left": "class",
           "right": "room",
           "zh": "教室",
@@ -648,6 +819,7 @@
         },
         {
           "en": "blackboard",
+          "ipa": "/ˈblækbɔːd/",
           "left": "black",
           "right": "board",
           "zh": "黑板",
@@ -660,6 +832,7 @@
         },
         {
           "en": "whiteboard",
+          "ipa": "/ˈwaɪtbɔːd/",
           "left": "white",
           "right": "board",
           "zh": "白板",
@@ -672,6 +845,7 @@
         },
         {
           "en": "schoolbag",
+          "ipa": "/ˈskuːlbæɡ/",
           "left": "school",
           "right": "bag",
           "zh": "书包",
@@ -684,6 +858,7 @@
         },
         {
           "en": "schoolyard",
+          "ipa": "/ˈskuːljɑːd/",
           "left": "school",
           "right": "yard",
           "zh": "校园空地",
@@ -696,6 +871,7 @@
         },
         {
           "en": "schoolhouse",
+          "ipa": "/ˈskuːlhaʊs/",
           "left": "school",
           "right": "house",
           "zh": "校舍",
@@ -708,6 +884,7 @@
         },
         {
           "en": "notebook",
+          "ipa": "/ˈnəʊtbʊk/",
           "left": "note",
           "right": "book",
           "zh": "笔记本",
@@ -720,6 +897,7 @@
         },
         {
           "en": "textbook",
+          "ipa": "/ˈtekstbʊk/",
           "left": "text",
           "right": "book",
           "zh": "教科书",
@@ -732,6 +910,7 @@
         },
         {
           "en": "storybook",
+          "ipa": "/ˈstɔːribʊk/",
           "left": "story",
           "right": "book",
           "zh": "故事书",
@@ -744,6 +923,7 @@
         },
         {
           "en": "bookmark",
+          "ipa": "/ˈbʊkmɑːk/",
           "left": "book",
           "right": "mark",
           "zh": "书签",
@@ -761,6 +941,7 @@
       "words": [
         {
           "en": "bookshelf",
+          "ipa": "/ˈbʊkʃelf/",
           "left": "book",
           "right": "shelf",
           "zh": "书架",
@@ -773,6 +954,7 @@
         },
         {
           "en": "bedroom",
+          "ipa": "/ˈbedruːm/",
           "left": "bed",
           "right": "room",
           "zh": "卧室",
@@ -785,6 +967,7 @@
         },
         {
           "en": "bathroom",
+          "ipa": "/ˈbɑːθruːm/",
           "left": "bath",
           "right": "room",
           "zh": "浴室",
@@ -797,6 +980,7 @@
         },
         {
           "en": "doorbell",
+          "ipa": "/ˈdɔːbel/",
           "left": "door",
           "right": "bell",
           "zh": "门铃",
@@ -809,6 +993,7 @@
         },
         {
           "en": "doorstep",
+          "ipa": "/ˈdɔːstep/",
           "left": "door",
           "right": "step",
           "zh": "门阶",
@@ -821,6 +1006,7 @@
         },
         {
           "en": "doormat",
+          "ipa": "/ˈdɔːmæt/",
           "left": "door",
           "right": "mat",
           "zh": "门垫",
@@ -833,6 +1019,7 @@
         },
         {
           "en": "mailbox",
+          "ipa": "/ˈmeɪlbɒks/",
           "left": "mail",
           "right": "box",
           "zh": "信箱",
@@ -845,6 +1032,7 @@
         },
         {
           "en": "armchair",
+          "ipa": "/ˈɑːmtʃeə/",
           "left": "arm",
           "right": "chair",
           "zh": "扶手椅",
@@ -857,6 +1045,7 @@
         },
         {
           "en": "fireplace",
+          "ipa": "/ˈfaɪəpleɪs/",
           "left": "fire",
           "right": "place",
           "zh": "壁炉",
@@ -869,6 +1058,7 @@
         },
         {
           "en": "houseboat",
+          "ipa": "/ˈhaʊsbəʊt/",
           "left": "house",
           "right": "boat",
           "zh": "船屋",
@@ -886,6 +1076,7 @@
       "words": [
         {
           "en": "toothbrush",
+          "ipa": "/ˈtuːθbrʌʃ/",
           "left": "tooth",
           "right": "brush",
           "zh": "牙刷",
@@ -898,6 +1089,7 @@
         },
         {
           "en": "toothpaste",
+          "ipa": "/ˈtuːθpeɪst/",
           "left": "tooth",
           "right": "paste",
           "zh": "牙膏",
@@ -910,6 +1102,7 @@
         },
         {
           "en": "hairbrush",
+          "ipa": "/ˈheəbrʌʃ/",
           "left": "hair",
           "right": "brush",
           "zh": "发刷",
@@ -922,6 +1115,7 @@
         },
         {
           "en": "haircut",
+          "ipa": "/ˈheəkʌt/",
           "left": "hair",
           "right": "cut",
           "zh": "理发",
@@ -934,6 +1128,7 @@
         },
         {
           "en": "handbag",
+          "ipa": "/ˈhændbæɡ/",
           "left": "hand",
           "right": "bag",
           "zh": "手提包",
@@ -946,6 +1141,7 @@
         },
         {
           "en": "handbook",
+          "ipa": "/ˈhændbʊk/",
           "left": "hand",
           "right": "book",
           "zh": "手册",
@@ -958,6 +1154,7 @@
         },
         {
           "en": "backpack",
+          "ipa": "/ˈbækpæk/",
           "left": "back",
           "right": "pack",
           "zh": "双肩背包",
@@ -970,6 +1167,7 @@
         },
         {
           "en": "sunglasses",
+          "ipa": "/ˈsʌŋˌɡlɑːsɪz/",
           "left": "sun",
           "right": "glasses",
           "zh": "太阳镜",
@@ -982,6 +1180,7 @@
         },
         {
           "en": "swimsuit",
+          "ipa": "/ˈswɪmsuːt/",
           "left": "swim",
           "right": "suit",
           "zh": "泳衣",
@@ -994,6 +1193,7 @@
         },
         {
           "en": "earring",
+          "ipa": "/ˈɪərɪŋ/",
           "left": "ear",
           "right": "ring",
           "zh": "耳环",
@@ -1011,6 +1211,7 @@
       "words": [
         {
           "en": "football",
+          "ipa": "/ˈfʊtbɔːl/",
           "left": "foot",
           "right": "ball",
           "zh": "足球",
@@ -1023,6 +1224,7 @@
         },
         {
           "en": "basketball",
+          "ipa": "/ˈbɑːskɪtbɔːl/",
           "left": "basket",
           "right": "ball",
           "zh": "篮球",
@@ -1035,6 +1237,7 @@
         },
         {
           "en": "baseball",
+          "ipa": "/ˈbeɪsbɔːl/",
           "left": "base",
           "right": "ball",
           "zh": "棒球",
@@ -1047,6 +1250,7 @@
         },
         {
           "en": "volleyball",
+          "ipa": "/ˈvɒlibɔːl/",
           "left": "volley",
           "right": "ball",
           "zh": "排球",
@@ -1059,6 +1263,7 @@
         },
         {
           "en": "skateboard",
+          "ipa": "/ˈskeɪtbɔːd/",
           "left": "skate",
           "right": "board",
           "zh": "滑板",
@@ -1071,6 +1276,7 @@
         },
         {
           "en": "playground",
+          "ipa": "/ˈpleɪɡraʊnd/",
           "left": "play",
           "right": "ground",
           "zh": "操场",
@@ -1083,6 +1289,7 @@
         },
         {
           "en": "sandcastle",
+          "ipa": "/ˈsændkɑːsəl/",
           "left": "sand",
           "right": "castle",
           "zh": "沙堡",
@@ -1095,6 +1302,7 @@
         },
         {
           "en": "paintbrush",
+          "ipa": "/ˈpeɪntbrʌʃ/",
           "left": "paint",
           "right": "brush",
           "zh": "画笔",
@@ -1107,6 +1315,7 @@
         },
         {
           "en": "racehorse",
+          "ipa": "/ˈreɪshɔːs/",
           "left": "race",
           "right": "horse",
           "zh": "赛马",
@@ -1119,6 +1328,7 @@
         },
         {
           "en": "goalkeeper",
+          "ipa": "/ˈɡəʊlkiːpə/",
           "left": "goal",
           "right": "keeper",
           "zh": "守门员",
@@ -1136,6 +1346,7 @@
       "words": [
         {
           "en": "teapot",
+          "ipa": "/ˈtiːpɒt/",
           "left": "tea",
           "right": "pot",
           "zh": "茶壶",
@@ -1148,6 +1359,7 @@
         },
         {
           "en": "teacup",
+          "ipa": "/ˈtiːkʌp/",
           "left": "tea",
           "right": "cup",
           "zh": "茶杯",
@@ -1160,6 +1372,7 @@
         },
         {
           "en": "teaspoon",
+          "ipa": "/ˈtiːspuːn/",
           "left": "tea",
           "right": "spoon",
           "zh": "茶匙",
@@ -1172,6 +1385,7 @@
         },
         {
           "en": "pancake",
+          "ipa": "/ˈpænkeɪk/",
           "left": "pan",
           "right": "cake",
           "zh": "薄煎饼",
@@ -1184,6 +1398,7 @@
         },
         {
           "en": "cupcake",
+          "ipa": "/ˈkʌpkeɪk/",
           "left": "cup",
           "right": "cake",
           "zh": "纸杯蛋糕",
@@ -1196,6 +1411,7 @@
         },
         {
           "en": "popcorn",
+          "ipa": "/ˈpɒpkɔːn/",
           "left": "pop",
           "right": "corn",
           "zh": "爆米花",
@@ -1208,6 +1424,7 @@
         },
         {
           "en": "pineapple",
+          "ipa": "/ˈpaɪnæpəl/",
           "left": "pine",
           "right": "apple",
           "zh": "菠萝",
@@ -1220,6 +1437,7 @@
         },
         {
           "en": "strawberry",
+          "ipa": "/ˈstrɔːbəri/",
           "left": "straw",
           "right": "berry",
           "zh": "草莓",
@@ -1232,6 +1450,7 @@
         },
         {
           "en": "blueberry",
+          "ipa": "/ˈbluːbəri/",
           "left": "blue",
           "right": "berry",
           "zh": "蓝莓",
@@ -1244,6 +1463,7 @@
         },
         {
           "en": "blackberry",
+          "ipa": "/ˈblækbəri/",
           "left": "black",
           "right": "berry",
           "zh": "黑莓",
@@ -1261,6 +1481,7 @@
       "words": [
         {
           "en": "airport",
+          "ipa": "/ˈeəpɔːt/",
           "left": "air",
           "right": "port",
           "zh": "机场",
@@ -1273,6 +1494,7 @@
         },
         {
           "en": "airplane",
+          "ipa": "/ˈeəpleɪn/",
           "left": "air",
           "right": "plane",
           "zh": "飞机",
@@ -1285,6 +1507,7 @@
         },
         {
           "en": "railway",
+          "ipa": "/ˈreɪlweɪ/",
           "left": "rail",
           "right": "way",
           "zh": "铁路",
@@ -1297,6 +1520,7 @@
         },
         {
           "en": "roadside",
+          "ipa": "/ˈrəʊdsaɪd/",
           "left": "road",
           "right": "side",
           "zh": "路边",
@@ -1309,6 +1533,7 @@
         },
         {
           "en": "motorbike",
+          "ipa": "/ˈməʊtəbaɪk/",
           "left": "motor",
           "right": "bike",
           "zh": "摩托车",
@@ -1321,6 +1546,7 @@
         },
         {
           "en": "wheelchair",
+          "ipa": "/ˈwiːltʃeə/",
           "left": "wheel",
           "right": "chair",
           "zh": "轮椅",
@@ -1333,6 +1559,7 @@
         },
         {
           "en": "crosswalk",
+          "ipa": "/ˈkrɒswɔːk/",
           "left": "cross",
           "right": "walk",
           "zh": "人行横道",
@@ -1345,6 +1572,7 @@
         },
         {
           "en": "sidewalk",
+          "ipa": "/ˈsaɪdwɔːk/",
           "left": "side",
           "right": "walk",
           "zh": "人行道",
@@ -1357,6 +1585,7 @@
         },
         {
           "en": "footbridge",
+          "ipa": "/ˈfʊtbrɪdʒ/",
           "left": "foot",
           "right": "bridge",
           "zh": "人行桥",
@@ -1369,6 +1598,7 @@
         },
         {
           "en": "spaceship",
+          "ipa": "/ˈspeɪsʃɪp/",
           "left": "space",
           "right": "ship",
           "zh": "宇宙飞船",

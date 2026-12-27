@@ -39,14 +39,14 @@ def build_correct_questions(data):
             and data['schema_version'] == 1 and isinstance(data['questions'], list)
             and data['questions'], '改错题版本或题目列表')
     trees = pedigrees.load_data()['trees']
-    families = {node['en']: tree['id'] for tree in trees for node in tree['nodes']}
+    families = {node['en']: (tree['id'], node) for tree in trees for node in tree['nodes']}
     sentences = {node['example']['en'].casefold() for tree in trees for node in tree['nodes']}
     labs = tree_lab.load_data()[0]
     seen, typos, questions = set(), set(), []
     for row in data['questions']:
         require(isinstance(row, dict) and set(row) in (FIELDS, FIELDS | {'spelling'}), '改错题字段')
         word, typo = row['word'], row['typo']
-        base = lookup(families, word, '改错题原课')
+        base, node = lookup(families, word, '改错题原课')
         require(tree_lab.letters(typo) and typo not in families and typo not in typos and word not in seen,
                 f'改错题重复或错拼与家谱词冲突：{word}')
         seen.add(word)
@@ -70,7 +70,7 @@ def build_correct_questions(data):
             require(chinese(explanation) and word in explanation, f'额外错拼缺少正确拼写说明：{word}')
         # 让公共语境校验核对唯一目标词；界面由学习者自行改写，不提供拼写选项。
         q = sentence_question('correct', row, [word], explanation,
-                              lesson('family', branch='family-' + base, word=word))
+                              lesson('family', branch='family-' + base, word=word), ipa=node['ipa'])
         require(not re.search(rf'\b{typo}\b', q['speech'], re.I), f'朗读句中含错拼：{word}')
         require(q['speech'].casefold() not in sentences, f'改错题语境重复：{word}')
         sentences.add(q['speech'].casefold())

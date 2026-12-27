@@ -16,7 +16,7 @@ from django.views.decorators.http import require_GET
 from .models import TreeReviewAttempt, TreeStudyVisit
 from .pedigrees import load_data as load_pedigrees
 from .tree_connections import PRACTICE_KINDS, tree_url
-from .tree_mastery import WRITTEN, mastery_map, word_key, word_report
+from .tree_mastery import WRITTEN, mastery_map, usage_pairs, word_key, word_report
 from .tree_practice import answer_mode
 from .tree_recall import RECALL_MODES
 from .tree_review import by_id
@@ -74,12 +74,41 @@ def attempt_totals(user, today, links):
         for key in OUTCOMES:
             fields[f'{period}_{key}'] = Count('pk', filter=dates & Q(outcome=key))
     rows = history.filter(question_id__in=links).values('question_id').annotate(
+        first=Min('pk'), first_solo_id=Min('pk', filter=Q(outcome='solo')),
         last=Max('pk'), last_day=Max('day'), day_first=Subquery(day_first),
         solo_day=Max('day', filter=Q(outcome='solo')),
         first_solo=Min('day', filter=Q(outcome='solo')), streak_start=Subquery(streak.values('day')[:1]),
         **fields,
     ).order_by('-last')
     return [{**row, 'outcome': next(k for k in OUTCOMES if row['last_' + k] == row['last'])} for row in rows]
+
+
+def first_usage_stats(rows, links, attempts):
+    """按义项只计第一次独立拼对之后的首次换句。日历选择和重练都不改变首答。"""
+    by_question = {row['question_id']: row for row in rows}
+    starts = {}
+    for qid, target in usage_pairs(links).items():
+        if qid in by_question and (start := by_question[qid]['first_solo_id']):
+            usage_id = target['id']
+            starts[usage_id] = min(start, starts.get(usage_id, start))
+
+    solo = total = 0
+    repeated = Q()
+    for qid, start in starts.items():
+        row = by_question.get(qid)
+        if not row or row['last'] < start:
+            continue
+        total += 1
+        if row['first'] > start:
+            solo += row['first'] == row['first_solo_id']
+        else:
+            # 拼对前也练过这道语境题，只对这类题批量重取分界线后的首答。
+            repeated |= Q(question_id=qid, pk__gt=start)
+    if repeated:
+        firsts = attempts.filter(repeated).values('question_id').annotate(
+            first=Min('pk'), first_solo_id=Min('pk', filter=Q(outcome='solo')))
+        solo += sum(row['first'] == row['first_solo_id'] for row in firsts)
+    return {'solo': solo, 'total': total, 'rate': round(solo * 100 / total, 1) if total else None}
 
 
 def week(start, values):
@@ -233,7 +262,7 @@ def growth_page(request):
     today = timezone.localdate()
     day = selected_day(request.GET.get('day', ''), today)
     links, families, transfers = question_index()
-    attempts = TreeReviewAttempt.objects.filter(user=request.user, day__lte=today, question_id__in=links)
+    attempts = TreeReviewAttempt.objects.filter(user=request.user, day__lte=today)
     visits = TreeStudyVisit.objects.filter(user=request.user, day__lte=today)
     rows = attempt_totals(request.user, today, links)
     browsed = set(visits.values_list('root', 'reference').distinct())
@@ -241,7 +270,9 @@ def growth_page(request):
     progress = family_progress(browsed, latest, links, families)
     report = word_report(rows, today, links)
     return render(request, 'words/tree_growth.html', {
-        **overview, **calendar_context(day, today, attempts, visits, links), 'families': progress,
+        **overview, **calendar_context(day, today, attempts.filter(question_id__in=links), visits, links),
+        'families': progress,
         'mastery': report, 'word_map': mastery_map(request.GET, report, browsed),
+        'first_usage': first_usage_stats(rows, links, attempts),
         'suggestions': recommendations(latest, links, transfers, progress, report['usage']), 'tried': len(latest),
     })

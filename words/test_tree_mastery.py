@@ -68,7 +68,7 @@ class WordMasteryTests(TestCase):
         self.assertEqual(family['selected']['verified'], 0)
         verb = next(c for c in family['details'] if c['word'] == 'train')
         self.assertEqual((verb['state'], verb['exercise']['id']), ('ready', 'usage-family-train'))
-        self.assertFalse(self.report()['usage'])
+        self.assertEqual([r['link']['id'] for r in self.report()['usage']], ['usage-spelling-train'])
         spelling = self.client.get(self.url, {'map': 'spelling', 'unit': 'spelling-ain'}).context['word_map']
         self.assertFalse(spelling['selected']['seen'])
         self.assertEqual(spelling['selected']['verified'], 1)
@@ -158,8 +158,10 @@ class WordMasteryTests(TestCase):
         self.assertIsNone(self.client.get('/words/tree/?root=practice').context['personal'])
         for qid in ids:
             self.attempt(qid, 'solo')
-        # 原来选错的 running 改对后，下一轮可以验证书写。
-        self.assertEqual(self.client.get(self.practice).context['personal'], ['reading-running', 'spell-write'])
+        # cat 改对后优先换句，running 和 write 再验证书写。
+        self.assertEqual(self.client.get(self.practice).context['personal'],
+                         ['usage-spelling-cat', 'reading-running', 'spell-write'])
+        self.attempt('usage-spelling-cat', 'solo')
         self.attempt('reading-running', 'solo')
         self.attempt('spell-write', 'solo')
         data = self.report()
@@ -176,7 +178,9 @@ class WordMasteryTests(TestCase):
     def test_review_cap_deduplication_and_retest(self):
         self.attempt('spell-write', 'solo', 7)
         self.attempt('spell-cat', 'solo', 6)
-        self.assertEqual([r['link']['id'] for r in self.report()['plan']], ['usage-family-write'])
+        self.assertEqual([r['link']['id'] for r in self.report()['plan']],
+                         ['usage-spelling-cat', 'usage-family-write'])
+        self.attempt('usage-spelling-cat', 'solo')
         for qid in [key for key in by_id() if key.startswith('form-')][:12]:
             self.attempt(qid, 'miss')
         self.attempt('form-running', 'miss')
@@ -219,6 +223,36 @@ class WordMasteryTests(TestCase):
             self.assertEqual(report['words']['sun', '']['badges'], ['会拼写', '会运用'])
         self.assertFalse(TreeReviewAttempt.objects.exclude(daily_size=0).exists())
 
+    def test_latest_sentence_groups_and_review_prioritise_an_older_miss(self):
+        self.attempt('recall-armchair', 'solo', 5)
+        self.attempt('usage-compound-armchair', 'miss', 4)
+        self.attempt('spell-cat', 'solo', 3)
+        self.attempt('usage-spelling-cat', 'help', 2)
+        self.attempt('spell-sun', 'solo', 1)
+        self.attempt('spell-train', 'solo', 1)
+        self.attempt('usage-spelling-train', 'solo')
+        page = self.client.get(self.url)
+        report = page.context['mastery']
+        groups = report['usage_groups']
+        self.assertEqual({k: [r['link']['word'] for r in v['items']] for k, v in groups.items()},
+                         {'miss': ['armchair'], 'help': ['cat'], 'pending': ['sun'], 'solo': ['train']})
+        self.assertEqual(page.context['first_usage'], {'solo': 1, 'total': 3, 'rate': 33.3})
+        self.assertEqual(page.context['suggestions'][0]['link']['id'], 'usage-compound-armchair')
+        self.assertEqual([r['link']['id'] for r in report['usage']],
+                         ['usage-compound-armchair', 'usage-spelling-cat', 'usage-family-sun'])
+        self.assertEqual(self.client.get(self.practice).context['personal'][0], 'usage-compound-armchair')
+        self.assertEqual(report['retest'][0]['link']['id'], 'usage-compound-armchair')
+        for key, group in groups.items():
+            self.assertContains(page, f'<details data-usage="{key}">')
+            self.assertContains(page, group['label'] + ' · 1 个')
+        self.assertContains(page, 'question=usage-compound-armchair#tree-workspace')
+        self.attempt('usage-compound-armchair', 'solo')
+        page = self.client.get(self.url)
+        self.assertEqual(page.context['first_usage'], {'solo': 1, 'total': 3, 'rate': 33.3})
+        self.assertEqual(page.context['suggestions'][0]['link']['id'], 'usage-spelling-cat')
+        self.assertContains(page, '能独立运用 · 2 个')
+        self.assertContains(page, '运用需再练 · 0 个')
+
     def test_same_spelling_hides_blind_retest_without_merging_senses(self):
         self.attempt('usage-spelling-lock', 'miss', 1)
         self.assertEqual(self.report()['retest'][0]['link']['id'], 'usage-spelling-lock')
@@ -230,14 +264,18 @@ class WordMasteryTests(TestCase):
         self.assertEqual(report['plan'][0]['link']['id'], 'usage-spelling-lock')
 
     def test_transfer_submission_and_plan_are_separate_from_today(self):
-        for qid in ('transfer-hat', 'transfer-kindness'):
+        for qid in ('transfer-hat', 'usage-spelling-hat', 'transfer-kindness'):
             for answer, hinted, expected in [('incorrect', False, 'miss'), (by_id()[qid]['answer'], True, 'help'),
                                              ('  ' + by_id()[qid]['answer'].upper(), False, 'solo')]:
                 data = {'owner': f'user-{self.child.pk}', 'event_id': uuid4().hex, 'question_id': qid,
                         'answer': answer, 'hinted': hinted, 'daily_size': 0}
                 response = self.client.post(reverse('words-tree-attempt'), data, content_type='application/json')
                 self.assertEqual(response.json()['outcome'], expected)
-                self.assertEqual(bool(self.report()['plan']), expected != 'solo')
+                planned = [item['link']['id'] for item in self.report()['plan']]
+                if qid == 'transfer-hat' and expected == 'solo':
+                    self.assertEqual(planned, ['usage-spelling-hat'])
+                else:
+                    self.assertEqual(planned, [] if expected == 'solo' else [qid])
         self.assertFalse(TreeReviewAttempt.objects.exclude(daily_size=0).exists())
 
     def test_verifiable_senses_are_deduplicated_and_missing_exercises_do_not_count(self):
@@ -324,7 +362,7 @@ class WordMasteryTests(TestCase):
         self.attempt('form-carefully', 'solo', 1)
         self.attempt('recall-bilingual', 'help', 1)
         self.attempt('recall-bilingual', 'solo', 1)
-        self.assertEqual([item['link']['id'] for item in self.report()['retest']], ['recall-bilingual'])
+        self.assertEqual([item['link']['id'] for item in self.report()['retest']], ['usage-morphology-bilingual'])
         self.attempt('recall-bilingual', 'miss')
         report = self.report()
         self.assertEqual(report['plan'][0]['reason'], '隔天又答错')

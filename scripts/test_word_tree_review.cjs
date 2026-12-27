@@ -153,3 +153,27 @@ test('全部练习保留首题和总数，同形的两种用法分轮，先做�
   }
   assert.deepEqual(schedule.fullRounds([careful, care]), [[care, careful]]);
 });
+
+test('答后双语卡互相给出答案时，短轮、全部和今日续练都避开后续提示', () => {
+  const contrast = (word, ...clues) => ({id: 'usage-contrast-' + word, kind: 'usage', word, clues: [word, ...clues]});
+  const pair = contrast('pair', 'pear');
+  const pear = contrast('pear', 'pair');
+  const cap = contrast('cap', 'cape', 'cup');
+  const cup = contrast('cup', 'cap');
+  const cape = contrast('cape', 'cap');
+  const bank = [pair, pear, cap, cup, cape];
+  for (const first of bank) {
+    const pool = [first, ...bank.filter(q => q !== first)];
+    const rounds = schedule.fullRounds(pool, first.id);
+    assert.equal(rounds[0][0], first);
+    assert.deepEqual(rounds.flat().map(q => q.id).sort(), bank.map(q => q.id).sort());
+    for (const row of [...rounds, schedule.draw(pool, 5)]) {
+      assert.ok(row.length);
+      for (const [i, q] of row.entries()) assert.ok(schedule.fits(q, row.slice(0, i)));
+    }
+  }
+  const history = [{...event(0, 'miss', day, 5), question_id: pear.id}];
+  const remaining = schedule.daily(history, [...bank, ...questions], new Set([pair.id]), day);
+  assert.equal(remaining.list.length, 4);
+  assert.ok(!remaining.list.includes(pair));
+});

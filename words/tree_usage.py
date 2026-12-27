@@ -2,18 +2,25 @@
 import json
 import re
 from collections import defaultdict
+from urllib.parse import parse_qs, urlsplit
 
 from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
 from django.templatetags.static import static
 
 from . import morphology, pedigrees
+from .compounds import get_compounds
 from .families import load_spelling_root
+from .tree_lessons import lesson_root
 from .tree_mastery import MAPS, map_units, word_key
-from .tree_practice import chinese, lesson, lookup, question, require, text
+from .tree_practice import answer_mode, chinese, lesson, lookup, question, require, text
 
-USAGE_MODES = {'family': '跨课共用词', 'spelling': '拼写家族', 'morphology': '词根词缀', 'base': '家谱词基'}
-SOURCES = {mode: settings.BASE_DIR / 'content_sources' / f'word-usage-{mode}.json' for mode in USAGE_MODES}
+USAGE_MODES = {'family': '跨课共用词', 'spelling': '拼写家族', 'morphology': '词根词缀', 'base': '家谱词基',
+               'contrast': '拼读辨析', 'compound': '复合词工坊'}
+# 新句接在原题之后。补充题和原题共用分组与题号规则。
+FOLLOW_UP = ('spelling-extra', 'morphology-extra', 'contrast', 'compound')
+SOURCES = {source: settings.BASE_DIR / 'content_sources' / f'word-usage-{source}.json'
+           for source in ('family', 'spelling', 'morphology', 'base', *FOLLOW_UP)}
 FIELDS = {'word', 'ref', 'sentence', 'prompt', 'cue', 'hint', 'reason'}
 
 
@@ -29,15 +36,32 @@ def build_usage_questions(sources, previous):
     spelling = {group['id']: {w['en']: w for w in group['words']} for group in load_spelling_root()['children']}
     entries = {w['id']: w for category in morphology.load_data()['categories']
                for group in category['families'] for w in group['words']}
+    pairs = {g['id']: g for g in lesson_root('contrast')['children']}
+    contrast_lessons = defaultdict(dict)
+    for group in pairs.values():
+        for w in group['words']:
+            url = lesson('contrast', branch=group['id'], word=w['en'])
+            contrast_lessons[word_key(w['en'], 'contrast')][url] = '拼读辨析 · ' + group['zh']
+            sentences.add(w['example']['en'].casefold())
+    spellings = defaultdict(set)
+    pictures = {}
+    for q in previous:
+        if answer_mode(q) == 'spell':
+            root = parse_qs(urlsplit(q['url']).query)['root'][0]
+            spellings[root, q['word']].add(q['url'])
+            if root == 'compound' and q.get('recall_mode') == 'image':
+                pictures[q['word']] = q
+    sentences.update(w['example']['en'].casefold() for w in get_compounds())
     sentences.update(w['example']['en'].casefold() for nodes in families.values() for w in nodes.values())
     sentences.update(w['example']['en'].casefold() for w in entries.values())
 
     questions, seen = [], set()
-    for mode, data in sources.items():
-        require(mode in USAGE_MODES and isinstance(data, dict) and set(data) == {'schema_version', 'questions'}
+    for source, data in sources.items():
+        require(source in SOURCES and isinstance(data, dict) and set(data) == {'schema_version', 'questions'}
                 and type(data['schema_version']) is int and data['schema_version'] == 1
                 and isinstance(data['questions'], list) and data['questions'], '语境写词来源、版本或题目列表')
         # 分组只控制选题。词基与跨课词都以家谱定位，词义和题号仍取原课来源。
+        mode = source.removesuffix('-extra')
         root = 'family' if mode == 'base' else mode
         for row in data['questions']:
             require(isinstance(row, dict) and set(row) in (FIELDS, FIELDS | {'scene', 'alt'})
@@ -45,7 +69,15 @@ def build_usage_questions(sources, previous):
             word, ref, sentence = row['word'], row['ref'], row['sentence']
             require(mode != 'base' or word == ref, f'语境写词需使用词基本身：{word}')
             key = word_key(word, root)
-            require(key in lessons and key not in seen, f'语境写词原课缺失或义项重复：{key}')
+            links = lessons.get(key, {})
+            if source in FOLLOW_UP:
+                require((root, word) in spellings, f'换句练习缺少对应的拼写题：{word}')
+                links = {**links, **contrast_lessons.get(key, {})}
+            if root == 'compound':
+                require(word == ref and set(row) == FIELDS, f'复合词应沿用看图写词的原图和词条：{word}')
+                picture = lookup(pictures, ref, '语境写词工坊插图')
+                links = {**links, picture['url']: '复合词工坊 · ' + word}
+            require(links and key not in seen, f'语境写词原课缺失或义项重复：{key}')
             seen.add(key)
             require(re.fullmatch(r"[A-Z][A-Za-z ,’'\-]+[.?!]", sentence)
                     and re.findall(rf'\b{word}\b', sentence, re.I) == [word]
@@ -82,6 +114,21 @@ def build_usage_questions(sources, previous):
                 node = lookup(lookup(spelling, ref, '语境写词拼写组'), word, '语境写词拼写词')
                 url = lesson(root, branch=ref, word=word)
                 note = f"{word} {node['ipa']}（{node['zh']}）。"
+            elif root == 'compound':
+                node = picture
+                url = picture['url']
+                extra.update(image=picture['image'], alt=picture['alt'])
+                note = picture['explanation']
+            elif root == 'contrast':
+                group = lookup(pairs, ref, '语境写词辨析组')
+                node = lookup({w['en']: w for w in group['words']}, word, '语境写词辨析词')
+                url = lesson(root, branch=ref, word=word)
+                require(url in spellings[root, word], f'换句练习应回到听写原组：{word}')
+                require(all(not re.search(rf"\b{w['en']}\b", target, re.I) for w in group['words']),
+                        f'语境写词题面包含辨析词：{word}')
+                extra['sound_pair'] = [{field: w[field] for field in ('en', 'ipa', 'zh', 'example')}
+                                       for w in group['words']]
+                note = group['hint']
             else:
                 node = lookup(entries, ref, '语境写词构词卡')
                 url = lesson(root, entry=ref)
@@ -89,13 +136,13 @@ def build_usage_questions(sources, previous):
                 # 构词式展示原词块，遇到双写、去尾或大小写变化时也解释中间这一步。
                 if re.sub('[^A-Za-z]', '', node['build'].partition('→')[0]) != word:
                     note += node['note']
-            require(url in lessons[key], f'语境写词原课义项不符：{word}')
+            require(url in links, f'语境写词原课义项不符：{word}')
             q = question('usage', word, row['prompt'], [], row['hint'], row['reason'] + note,
-                         url, target=target, speech=sentence)
+                         url, ipa=node['ipa'], target=target, speech=sentence)
             q.update(id=f'usage-{root}-{word}', usage_mode=mode, skill='usage', cue=cue,
                      cue_start=hits[0].start(), **extra)
-            if len(lessons[key]) > 1:
-                q['more_lessons'] = [{'label': label, 'url': link} for link, label in lessons[key].items()
+            if len(links) > 1:
+                q['more_lessons'] = [{'label': label, 'url': link} for link, label in links.items()
                                      if link != url]
             questions.append(q)
     return questions

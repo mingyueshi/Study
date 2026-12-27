@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "questions": [
+    {
+      "word": "bad",
+      "ref": "contrast-bed-bad",
+      "sentence": "A flat tyre gave our bike trip a bad start.",
+      "prompt": "刚出发车胎就瘪了，这次骑行开头很糟糕。用 b 开头的三个字母形容这个开头。",
+      "cue": "A flat tyre",
+      "hint": "轮胎没气了，想一想这对骑车的人来说是好事还是坏事。",
+      "reason": "A flat tyre 说的是瘪了的轮胎。形容开头糟糕，在 start 前用形容词 bad。"
+    },
+    {
+      "word": "bear",
+      "ref": "contrast-bear-near",
+      "sentence": "The brown bear scooped a salmon out of the river with its paw.",
+      "prompt": "这头棕熊用爪子从河里捞出一条鲑鱼。填 b 开头的四字母动物名。",
+      "cue": "with its paw",
+      "hint": "这种大动物能用厚厚的爪子捕鱼，冬天常躲进洞里。",
+      "reason": "with its paw 表明它用爪子捕鱼。brown 后面填动物名 bear，合起来是棕熊。"
+    },
+    {
+      "word": "blew",
+      "ref": "contrast-blue-blew",
+      "sentence": "A gust of wind blew my ticket under a bench.",
+      "prompt": "昨天一阵风把我的票吹到了长椅底下。写出 b 开头的四字母过去式。",
+      "cue": "A gust of wind",
+      "hint": "事情已经发生，表示吹的这个动词要换掉中间的元音字母。",
+      "reason": "A gust of wind 是一阵风。票已经被风吹走，这里用 blow 的过去式 blew。"
+    },
+    {
+      "word": "blue",
+      "ref": "contrast-blue-blew",
+      "sentence": "I mixed yellow paint with blue paint to make green.",
+      "prompt": "把黄色颜料和蓝色颜料混合，调出了绿色。用 b 开头的四字母颜色词。",
+      "cue": "to make green",
+      "hint": "想想晴朗天空的颜色。空格后的名词是颜料。",
+      "reason": "to make green 交代了调色的目的。第二种颜料是蓝色的，用 blue 修饰 paint。"
+    },
+    {
+      "word": "bread",
+      "ref": "contrast-bread-meat",
+      "sentence": "The baker slid two loaves of bread out of the oven.",
+      "prompt": "面包师从烤箱里取出了两条面包。填 b 开头的五字母食物名。",
+      "cue": "two loaves of",
+      "hint": "前面已经用量词数出了两条，空里不用再加复数词尾。",
+      "reason": "two loaves of 是两条的意思。复数变化在 loaves 上，后面的 bread 保持原形。"
+    },
+    {
+      "word": "cap",
+      "ref": "contrast-cap-cape",
+      "sentence": "The player turned his cap backwards so the peak was behind him.",
+      "prompt": "球员把有帽舌的帽子反戴了。请填 c 开头的三字母名词。",
+      "cue": "the peak",
+      "hint": "这里说的突出部分原本能挡住照向眼睛的阳光。",
+      "reason": "the peak 在这里指帽舌。能把帽舌转到脑后的这顶帽子叫 cap。"
+    },
+    {
+      "word": "cape",
+      "ref": "contrast-cap-cape",
+      "sentence": "A shiny cape hung from the hero's shoulders.",
+      "prompt": "英雄的肩上垂着一件闪亮的披风。用 c 开头的四字母名词。",
+      "cue": "hung from",
+      "hint": "它从肩膀垂到背后，跑起来会向后飘。词尾有一个不发音的字母。",
+      "reason": "hung from 表示从某处垂下来。搭在英雄肩上的是披风，填 cape。"
+    },
+    {
+      "word": "castle",
+      "ref": "contrast-listen-castle",
+      "sentence": "A moat surrounds the stone castle on the island.",
+      "prompt": "岛上那座石头城堡四周有护城河。填 c 开头的六字母建筑名。",
+      "cue": "A moat",
+      "hint": "这种建筑常有高墙和塔楼。留意中间有个听不到的辅音字母。",
+      "reason": "A moat 指护城河。河环绕着的石头建筑是城堡，stone 后用名词 castle。"
+    },
+    {
+      "word": "cloth",
+      "ref": "contrast-both-cloth",
+      "sentence": "We covered the dough with a damp cloth.",
+      "prompt": "我们用一块湿布盖住面团。用 c 开头的五字母名词。",
+      "cue": "a damp",
+      "hint": "它是柔软的织物，可以拧干，也可以平铺。",
+      "reason": "a damp 后面要填一件潮湿的东西。这里的一块布说 a damp cloth。"
+    },
+    {
+      "word": "cow",
+      "ref": "contrast-snow-cow",
+      "sentence": "The calf stayed close to the cow as they crossed the field.",
+      "prompt": "小牛穿过田野时紧跟着奶牛妈妈。填 c 开头的三字母动物名。",
+      "cue": "The calf",
+      "hint": "看句首的小动物，空格处要写它的妈妈。",
+      "reason": "The calf 指小牛，后面说的是它跟着的成年母牛，填 cow。"
+    },
+    {
+      "word": "cube",
+      "ref": "contrast-cub-cube",
+      "sentence": "Each edge of this wooden cube is four centimetres long.",
+      "prompt": "这个木制正方体的每条棱都长四厘米。填 c 开头的四字母立体图形名称。",
+      "cue": "Each edge",
+      "hint": "它有六个正方形的面，形状像一枚普通骰子。",
+      "reason": "Each edge 指每一条棱。六个面都是正方形的立体叫 cube，wooden 说明材料是木头。"
+    },
+    {
+      "word": "cup",
+      "ref": "contrast-cap-cup",
+      "sentence": "A little spoon rested beside my cup of tea.",
+      "prompt": "我那杯茶旁边放着一把小勺子。用 c 开头的三个字母写出茶的容器。",
+      "cue": "of tea",
+      "hint": "这种小容器通常带有把手，可以放在茶碟上。",
+      "reason": "of tea 说明里面装的是茶。说一杯茶用 a cup of tea，这里用 my 表示是我的那一杯。"
+    },
+    {
+      "word": "fill",
+      "ref": "contrast-fill-feel",
+      "sentence": "Could you fill the bird feeder with seeds?",
+      "prompt": "请把喂鸟器装满种子。写出 f 开头的四字母动词。",
+      "cue": "with seeds",
+      "hint": "前面是要装东西的容器，后面说装进去的东西。结尾的辅音字母写两遍。",
+      "reason": "with seeds 说明用种子来装。表示把容器装满用 fill，Could you 后接动词原形。"
+    },
+    {
+      "word": "food",
+      "ref": "contrast-food-good",
+      "sentence": "The ants carried tiny bits of food back to their nest.",
+      "prompt": "蚂蚁把一小块一小块的食物搬回窝里。填 f 开头的四字母名词，泛指吃的东西。",
+      "cue": "tiny bits of",
+      "hint": "面包屑、果肉都属于这一类。中间有两个相同的元音字母。",
+      "reason": "tiny bits of 表示一小块一小块的。这里泛指蚂蚁吃的东西，填 food。"
+    },
+    {
+      "word": "fool",
+      "ref": "contrast-full-fool",
+      "sentence": "The prince felt like a fool when he saw the crown was on his own head.",
+      "prompt": "王子找了半天，才发现王冠就在自己头上，觉得自己像个傻瓜。填 f 开头的四字母名词。",
+      "cue": "felt like a",
+      "hint": "他拿自己开玩笑。空格前有一个表示数量的冠词，要填表示人的词。",
+      "reason": "felt like a 表示觉得自己像个什么人。王子自嘲像个傻瓜，用名词 fool。"
+    },
+    {
+      "word": "full",
+      "ref": "contrast-full-fool",
+      "sentence": "The bin is so full that the lid will not close.",
+      "prompt": "箱子太满，盖子都合不上了。请用 f 开头的四字母形容词。",
+      "cue": "the lid will not close",
+      "hint": "再也塞不进东西了。最后一个字母要写两次。",
+      "reason": "the lid will not close 说明箱子里装得太多。so 后用 full 表示满的。"
+    },
+    {
+      "word": "give",
+      "ref": "contrast-five-give",
+      "sentence": "Please give the last slice of melon to our guest.",
+      "prompt": "请把最后一片甜瓜给客人。填 g 开头的四字母动词。",
+      "cue": "to our guest",
+      "hint": "前面说要交出去的东西，后面说谁来接收。",
+      "reason": "to our guest 指出接收的人。把某物给某人可以说 give 后接物品，再用 to 引出接收人。"
+    },
+    {
+      "word": "hop",
+      "ref": "contrast-hop-hope",
+      "sentence": "In this game you must hop across the line on one foot.",
+      "prompt": "这个游戏要求单脚跳过线。填 h 开头的三字母动词。",
+      "cue": "on one foot",
+      "hint": "双脚中只有一只脚落地。注意动词末尾没有不发音的元音字母。",
+      "reason": "on one foot 限定了跳的方式。表示单脚跳用 hop，must 后接动词原形。"
+    },
+    {
+      "word": "hut",
+      "ref": "contrast-hat-hut",
+      "sentence": "The hikers slept in a tiny hut with a straw roof.",
+      "prompt": "徒步的人睡在一间茅草顶的小屋里。请用 h 开头的三字母名词。",
+      "cue": "with a straw roof",
+      "hint": "能进去过夜，又有简易屋顶，是个小小的住处。",
+      "reason": "with a straw roof 说明它有茅草屋顶。能让人过夜的简易小屋叫 hut。"
+    },
+    {
+      "word": "kit",
+      "ref": "contrast-kit-kite",
+      "sentence": "My sewing kit contains needles and thread.",
+      "prompt": "我的一套针线用具里有针和线。填 k 开头的三字母名词，表示成套用具。",
+      "cue": "needles and thread",
+      "hint": "针和线放在一起完成同一种工作，空格要写它们组成的一整套工具。",
+      "reason": "needles and thread 是缝纫用的针和线。一整套缝纫工具可以说 sewing kit。"
+    },
+    {
+      "word": "kite",
+      "ref": "contrast-kit-kite",
+      "sentence": "The wind lifted my paper kite high above the beach.",
+      "prompt": "风把我的纸风筝送到了沙滩上空。填 k 开头的四字母玩具名。",
+      "cue": "The wind lifted",
+      "hint": "它系着长线，借着风飞起来。最后的元音字母不单独发音。",
+      "reason": "The wind lifted 说明风把东西托了起来。纸做的风筝是 paper kite。"
+    },
+    {
+      "word": "knee",
+      "ref": "contrast-knee-knife",
+      "sentence": "I scraped my knee when I fell off my scooter.",
+      "prompt": "我从滑板车上摔下来，擦破了膝盖。请填 k 开头的四字母身体部位。",
+      "cue": "scraped my",
+      "hint": "它是弯腿时活动的关节。词首有个不发音的字母。",
+      "reason": "scraped my 表示擦伤了自己的某个部位。这次伤的是一边的膝盖，填单数 knee。"
+    },
+    {
+      "word": "knight",
+      "ref": "contrast-night-knight",
+      "sentence": "The knight raised his shield to face the dragon.",
+      "prompt": "这位骑士举起盾牌面对巨龙。填 k 开头的六字母名词。",
+      "cue": "raised his shield",
+      "hint": "故事里的这个人常穿着盔甲。读音从第二个字母开始。",
+      "reason": "raised his shield 是举起盾牌。做出这个动作的人是骑士，填 knight。"
+    },
+    {
+      "word": "meat",
+      "ref": "contrast-meat-meet",
+      "sentence": "This pie contains vegetables but no meat.",
+      "prompt": "这个馅饼里有蔬菜，一点肉也没有。填 m 开头的四字母食物名。",
+      "cue": "vegetables but no",
+      "hint": "空格里泛指牛肉、猪肉等食材，末尾不用加复数词尾。",
+      "reason": "vegetables but no 把两类食材放在一起对照。这里泛指肉，用 meat。"
+    },
+    {
+      "word": "meet",
+      "ref": "contrast-meat-meet",
+      "sentence": "Shall we meet by the fountain after lunch?",
+      "prompt": "午饭后在喷泉边见面好吗？填 m 开头的四字母动词。",
+      "cue": "by the fountain",
+      "hint": "两个人约好去同一个地方。中间的元音字母重复一次。",
+      "reason": "by the fountain 是约定的见面地点。Shall we 后用动词原形 meet。"
+    },
+    {
+      "word": "moon",
+      "ref": "contrast-book-moon",
+      "sentence": "We watched the moon rise over the rooftops.",
+      "prompt": "我们看着月亮从屋顶上方升起。写出 m 开头的四字母天体名称。",
+      "cue": "rise over the rooftops",
+      "hint": "它绕着地球运行，有时看起来像弯弯的小船。",
+      "reason": "rise over the rooftops 表示在屋顶上方升起。这里被大家看着升起的天体是月亮，用 the moon。"
+    },
+    {
+      "word": "most",
+      "ref": "contrast-most-cost",
+      "sentence": "In our class, most pupils chose cycling and only two chose skating.",
+      "prompt": "我们班大多数同学选了骑车，只有两人选了滑冰。填 m 开头的四字母词，表示大多数。",
+      "cue": "only two",
+      "hint": "这个词放在复数名词前，表示这一群人里超过一半的人。",
+      "reason": "only two 说明选滑冰的人很少。说大多数同学，直接在 pupils 前加 most。"
+    },
+    {
+      "word": "near",
+      "ref": "contrast-bear-near",
+      "sentence": "I sat near the stage so I could watch the puppets up close.",
+      "prompt": "为了近距离看木偶，我坐在舞台附近。写出 n 开头的四字母介词。",
+      "cue": "up close",
+      "hint": "座位到舞台的距离很短。这个词后面直接跟地点。",
+      "reason": "up close 表示近距离地看。要说在舞台附近，可以说 near the stage。"
+    },
+    {
+      "word": "one",
+      "ref": "contrast-one-won",
+      "sentence": "I lent Max two pencils and he returned only one.",
+      "prompt": "我借给马克斯两支铅笔，他只还了一支。用三个字母写出数量。",
+      "cue": "returned only",
+      "hint": "借出两支，手里还差一支。用英文数词来答。",
+      "reason": "returned only 表示只还了这么多。这里用 one 指一支铅笔，省去重复的名词。"
+    },
+    {
+      "word": "pair",
+      "ref": "contrast-pair-pear",
+      "sentence": "Mum bought a pair of gloves for our ski trip.",
+      "prompt": "妈妈为滑雪旅行买了一副手套。用 p 开头的四字母词表示一副。",
+      "cue": "of gloves",
+      "hint": "两只手套左右配套，合起来用一个单数的量词。",
+      "reason": "of gloves 说的是手套。左右配套的一副手套说 a pair of gloves。"
+    },
+    {
+      "word": "pear",
+      "ref": "contrast-pair-pear",
+      "sentence": "I sliced a juicy pear into the fruit salad.",
+      "prompt": "我把一个多汁的梨切片放进水果沙拉里。填 p 开头的四字母水果名。",
+      "cue": "fruit salad",
+      "hint": "这种水果常常上面细、下面圆，里面会有小小的果核。",
+      "reason": "fruit salad 提示要找一种水果。a juicy 后接单数名词，梨写作 pear。"
+    },
+    {
+      "word": "pie",
+      "ref": "contrast-field-pie",
+      "sentence": "Steam escaped through a slit in the crust of the apple pie.",
+      "prompt": "热气从苹果馅饼表皮的一道小口冒了出来。填 p 开头的三字母食物名。",
+      "cue": "the crust",
+      "hint": "外面有一层烤过的饼皮，里面包着苹果馅。",
+      "reason": "the crust 指外面的饼皮。苹果馅饼叫 apple pie，这里只填最后一个词。"
+    },
+    {
+      "word": "pin",
+      "ref": "contrast-pin-pine",
+      "sentence": "Mia used a safety pin to fasten her race number to her shirt.",
+      "prompt": "米娅用安全别针把参赛号码固定在衣服上。请填 p 开头的三字母名词。",
+      "cue": "to fasten",
+      "hint": "这件小工具有尖头，还能扣起来，防止扎到手。",
+      "reason": "to fasten 说明要把东西别牢。安全别针是 safety pin，空格里填 pin。"
+    },
+    {
+      "word": "pine",
+      "ref": "contrast-pin-pine",
+      "sentence": "The evergreen pine has long needles instead of flat leaves.",
+      "prompt": "这棵常绿松树长着长长的针叶。写出 p 开头的四字母树名。",
+      "cue": "long needles",
+      "hint": "这种树会结松果。词尾有个不单独发音的字母。",
+      "reason": "long needles 说的是长长的针叶。这里指一棵松树，evergreen 后用名词 pine。"
+    },
+    {
+      "word": "pool",
+      "ref": "contrast-pull-pool",
+      "sentence": "Each swimmer had a separate lane in the pool.",
+      "prompt": "游泳池里每名选手都有自己的泳道。填 p 开头的四字母场所名。",
+      "cue": "a separate lane",
+      "hint": "想一想，哪种蓄着水的场地会分出好几条泳道？中间的字母要重复。",
+      "reason": "a separate lane 表示一条单独的泳道。游泳比赛的场地是泳池，用 in the pool。"
+    },
+    {
+      "word": "pull",
+      "ref": "contrast-pull-pool",
+      "sentence": "Please pull the drawer towards you to open it.",
+      "prompt": "请把抽屉朝自己这边拉开。填 p 开头的四字母动词。",
+      "cue": "towards you",
+      "hint": "注意动作的方向，抽屉离你越来越近。最后一个字母写两遍。",
+      "reason": "towards you 表示朝你这边。让抽屉靠近自己的动作是拉，用 pull。"
+    },
+    {
+      "word": "right",
+      "ref": "contrast-right-write",
+      "sentence": "The map shows the pond on the left and the mill on the right.",
+      "prompt": "地图上池塘在左边，磨坊在右边。用 r 开头的五字母词表示方位。",
+      "cue": "on the left",
+      "hint": "两个地点分在两侧，找出与左边相反的方向。",
+      "reason": "on the left 表示在左边。说另一侧的磨坊在右边，用 on the right。"
+    },
+    {
+      "word": "sea",
+      "ref": "contrast-see-sea",
+      "sentence": "The river flows past our village and into the sea.",
+      "prompt": "这条河流过村庄，最后汇入大海。写出 s 开头的三字母名词。",
+      "cue": "flows past our village",
+      "hint": "河水流到了广阔的咸水水域。空格前已经有定冠词。",
+      "reason": "flows past our village 说出了水流的路线。河流入海可以说 flow into the sea。"
+    },
+    {
+      "word": "see",
+      "ref": "contrast-see-sea",
+      "sentence": "From the tower we could see every boat in the harbour.",
+      "prompt": "从塔上我们能看见港口里的每条船。用 s 开头的三字母动词。",
+      "cue": "From the tower",
+      "hint": "站得高，远处的东西也能映入眼帘。后两个字母相同。",
+      "reason": "From the tower 交代观察的位置。could 后接动词原形 see，表示能看见。"
+    },
+    {
+      "word": "son",
+      "ref": "contrast-sun-son",
+      "sentence": "Mr Lin and his son built a model railway together.",
+      "prompt": "林先生和他的儿子一起搭了一套铁路模型。请写 s 开头的三字母称谓。",
+      "cue": "Mr Lin and his",
+      "hint": "从爸爸的角度想一想，男孩和他是什么亲属关系？",
+      "reason": "Mr Lin and his 后面接与林先生一起搭模型的人。表示他的儿子，用 his son。"
+    },
+    {
+      "word": "tape",
+      "ref": "contrast-tap-tape",
+      "sentence": "I stuck the poster to the wall with a strip of tape.",
+      "prompt": "我用一条胶带把海报粘在墙上。填 t 开头的四字母名词。",
+      "cue": "a strip of",
+      "hint": "这种东西通常卷成一卷，一面有黏性。",
+      "reason": "a strip of 表示细长的一条。能把海报粘住的胶带叫 tape。"
+    },
+    {
+      "word": "thin",
+      "ref": "contrast-thin-this",
+      "sentence": "The curtain was so thin that I could read the sign through it.",
+      "prompt": "窗帘薄得能透过它看清标牌上的字。请填 t 开头的四字母形容词，表示厚度小。",
+      "cue": "through it",
+      "hint": "想一想，厚度小到能看清另一边时，应该怎样形容这块布？",
+      "reason": "through it 表示透过窗帘。布料很薄，so 后用形容词 thin。"
+    },
+    {
+      "word": "thumb",
+      "ref": "contrast-lamb-thumb",
+      "sentence": "I held the coin between my thumb and index finger.",
+      "prompt": "我用拇指和食指夹住了硬币。写出 t 开头的五字母身体部位。",
+      "cue": "index finger",
+      "hint": "和食指相对的那根手指最粗。末尾有一个不发音的字母。",
+      "reason": "index finger 是食指。与它一起夹住硬币的是拇指，写作 thumb。"
+    },
+    {
+      "word": "won",
+      "ref": "contrast-one-won",
+      "sentence": "Our class won the relay race by half a second yesterday.",
+      "prompt": "昨天我们班以半秒的优势赢得了接力赛。填 w 开头的三字母过去式。",
+      "cue": "by half a second",
+      "hint": "事情发生在昨天。表示赢的动词要换掉中间的元音字母。",
+      "reason": "by half a second 说的是获胜的优势。yesterday 提示用 win 的过去式 won。"
+    },
+    {
+      "word": "wrist",
+      "ref": "contrast-write-wrist",
+      "sentence": "I tied a ribbon around my wrist to show which team I was on.",
+      "prompt": "我把丝带系在手腕上，用来表示自己属于哪一队。用 w 开头的五字母词。",
+      "cue": "around my",
+      "hint": "它连接手和前臂。开头的第一个字母不发音。",
+      "reason": "around my 表示绕在我身体的某个部位上。这里丝带绕着手腕，填 wrist。"
+    },
+    {
+      "word": "young",
+      "ref": "contrast-cloud-young",
+      "sentence": "The puppy is too young to leave its mother.",
+      "prompt": "小狗年纪太小，还不能离开妈妈。请填 y 开头的五字母形容词，描述年龄。",
+      "cue": "to leave its mother",
+      "hint": "这里考虑的是出生后过了多久。前面表示程度过高，后面说还做不到的事。",
+      "reason": "to leave its mother 说的是小狗还做不到的事。too young to 表示年纪太小，还不能做某事。"
+    }
+  ]
+}
