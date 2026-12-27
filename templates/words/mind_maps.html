@@ -2,10 +2,10 @@
 {% block title %}{{ current.en }} · 英语单词思维导图 · 乐学堂{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'study_topics/reading.css' %}?v=37b1aaceb767">
-<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=ab6c16a8c993">
+<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=de2ebce86cf6">
 <script src="{% static 'speech.js' %}" defer></script>
 <script src="{% static 'tts.js' %}" defer></script>
-<script src="{% static 'words/mind_maps.js' %}?v=bbd4fe2497d2" defer></script>
+<script src="{% static 'words/mind_maps.js' %}?v=451d63532022" defer></script>
 {{ maps|json_script:'mind-maps-data' }}
 <div class="mm" data-map="{{ current.id }}" data-selected="{{ selected.id|default:'' }}" data-mode="look">
   <svg class="mm-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -174,6 +174,15 @@
         {% elif current.id == 'visit' %}
         <a href="?map=job&amp;node=pilot">飞机从跑道上起飞，谁来驾驶？</a>
         <a href="?map=sea">水族馆里还能遇见哪些海洋动物？</a>
+        {% elif current.id == 'join' %}
+        <a href="?map=sea">海马的英文里也藏着两个词吗？</a>
+        <a href="?map=play&amp;node=basketball">把篮球这个词放进句子，打篮球怎么说？</a>
+        {% elif current.id == 'cover' %}
+        <a href="?map=habitat">动物还会住在哪些地方？</a>
+        <a href="?map=material&amp;node=wool">羊身上的毛能织成什么？</a>
+        {% elif current.id == 'season' %}
+        <a href="?map=weather">晴天和雪天出门要带什么？</a>
+        <a href="?map=water&amp;node=snow">云、雨和雪有什么联系？</a>
         {% endif %}
         <a href="{% url 'scenario-words' %}">场景单词</a>
       </nav>
@@ -251,7 +260,7 @@
       </noscript>
       <details class="mm-credits">
         <summary>照片来源与许可</summary>
-        <ol>{% for node in current.nodes %}
+        <ol>{% for node in credits %}
           <li>{{ node.zh }} · <a href="{{ node.photo.url }}" target="_blank" rel="noopener noreferrer">{{ node.photo.author }}</a>
             {% if node.photo.author_url %} · <a href="{{ node.photo.author_url }}" target="_blank" rel="noopener noreferrer">{{ node.photo.author_url }}</a>{% endif %}
             · <a href="{{ node.photo.license_url }}" target="_blank" rel="noopener noreferrer">{{ node.photo.license }}</a></li>
@@ -266,6 +275,14 @@
           <div><b>{{ node.group }} · {{ node.zh }}</b><strong lang="en">{{ node.en }}</strong><p>{{ node.sentence }}</p>
           <small><a href="{{ node.photo.url }}">{{ node.photo.author }}</a>{% if node.photo.author_url %} · <a href="{{ node.photo.author_url }}">{{ node.photo.author_url }}</a>{% endif %} · <a href="{{ node.photo.license_url }}">{{ node.photo.license }}</a></small></div>
         </article>{% endfor %}</div>
+        {% if current.id == 'join' %}
+        <div class="mm-join-sheet">
+          <b>合起来写</b>
+          {% for node in current.nodes %}{% if node.compound %}
+          <span>{{ node.compound.zh }} <b lang="en">{{ node.compound.en }}</b></span>
+          {% endif %}{% endfor %}
+        </div>
+        {% endif %}
       </section>
     </div>
   </div>

@@ -7,7 +7,8 @@ const url = new URL('/words/maps/', process.argv[2] || 'http://127.0.0.1:8012');
 const maps = require('../content_sources/english-mind-maps.json');
 const photos = require('../content_sources/english-mindmaps-photos.json');
 const audioPartnerMaps = ['letter', 'menu', 'music', 'hidden', 'wear', 'builder',
-  'double', 'sport', 'cook', 'vowel', 'travel', 'change', 'silent', 'group', 'visit'];
+  'double', 'sport', 'cook', 'vowel', 'travel', 'change', 'silent', 'group', 'visit',
+  'join', 'cover', 'season'];
 const coverMaps = ['body', 'opposite', 'tool', ...audioPartnerMaps];
 const connectMaps = ['sea', 'material', 'habitat', ...coverMaps];
 const listenMaps = ['weather', 'job', 'rhyme', ...connectMaps];
@@ -421,6 +422,36 @@ async function spelling(page, map) {
   assert.equal(await part.locator('.mm-options button').count(), 3);
 }
 
+async function joinWords(page, part, first, last, reverse) {
+  const buttons = part.locator('.mm-join-options button');
+  const order = await buttons.allTextContents();
+  assert.deepEqual([...order].sort(), [first.en, last.en].sort());
+  assert.equal(await part.locator('.mm-join-options button:focus').count(), 1);
+  assert.equal(await part.locator('.mm-primary, .mm-compound').count(), 0);
+  assert.equal(await part.locator('img').count(), 2);
+  assert(!(await part.innerText()).includes(first.compound.en));
+  if (reverse) {
+    await buttons.nth(order.indexOf(last.en)).press('Enter');
+    assert.match(await part.innerText('.mm-feedback'), /放在后面/);
+    await mode(page, 'look');
+    await mode(page, 'partner');
+    assert.deepEqual(await buttons.allTextContents(), order);
+    assert(await buttons.nth(order.indexOf(last.en)).isDisabled());
+  }
+  await buttons.nth(order.indexOf(first.en)).press('Space');
+  const result = part.locator('.mm-compound');
+  assert.equal(await result.locator('button:focus').count(), 1);
+  assert((await result.innerText()).includes(first.compound.zh));
+  const [topic, key] = first.compound.photo.split('/');
+  const photo = require('../content_sources/english-' + topic + '-photos.json')[key];
+  assert((await result.locator('img').getAttribute('src')).endsWith('/' + photo.file));
+  assert.equal(await result.locator('img').evaluate(async img => { await img.decode(); return img.alt; }), photo.alt);
+  for (const href of [photo.url, photo.license_url]) {
+    assert(await result.locator('figcaption a[href="' + href + '"]').isVisible());
+  }
+  await checkCredit(result, first.compound);
+}
+
 async function partner(page, map) {
   if (!map.nodes[0].partner) {
     assert.equal(await page.locator('.mm-modes [data-mode="partner"]').count(), 0);
@@ -432,6 +463,7 @@ async function partner(page, map) {
   const choices = part.locator('.mm-options button');
   const terms = part.locator('.mm-partner-card strong');
   const swap = map.id === 'vowel';
+  const join = map.id === 'join';
   const silent = map.id === 'silent';
   const letterTask = map.id === 'hidden' || map.id === 'double' || swap || silent;
   const pick = text => part.getByRole('button', {name: text, exact: true}).press('Enter');
@@ -451,7 +483,7 @@ async function partner(page, map) {
     assert.equal(await pairAudio.count(), 0);
     if (!index) retry = cue;
     // 有字母练习时首题只点错字母，单独验证这个错误也会触发重练。
-    if (!index && !letterTask) {
+    if (!index && !letterTask && !join) {
       await pick(options.find(text => text !== target.en));
       assert((await page.innerText('#mm-message')).includes(target.hint));
       assert.equal(await page.innerText('#mm-count'), '已完成 0 / ' + map.nodes.length);
@@ -462,7 +494,10 @@ async function partner(page, map) {
       assert((await page.innerText('#mm-message')).includes(target.hint));
     }
     await pick(target.en);
-    if (letterTask) {
+    if (join) {
+      const [first, last] = cue.compound ? [cue, target] : [target, cue];
+      await joinWords(page, part, first, last, !index);
+    } else if (letterTask) {
       const [short, long] = swap ? [word.match(/[aeiou]/)[0], word]
         : silent ? [cue.silent_letter, target.en]
         : map.id === 'double' ? [target.en.match(/([a-z])\1/)[0], target.en]
@@ -504,18 +539,25 @@ async function partner(page, map) {
       assert.equal(await part.locator('.mm-letters .is-picked').innerText(), cue.silent_letter);
       assert((await part.innerText('.mm-feedback')).includes(cue.silent_letter + ' 都不发音'));
     }
-    assert.equal(await part.locator('.mm-partner-model strong').innerText(), target.sentence);
-    assert.equal(await part.locator('.mm-partner-model p').innerText(), target.translation);
+    const sample = join ? (map.nodes.indexOf(cue) < half ? cue : target).compound : target;
+    assert.equal(await part.locator('.mm-partner-model strong').innerText(), sample.sentence);
+    assert.equal(await part.locator('.mm-partner-model p').innerText(), sample.translation);
     for (const [pos, node] of [cue, target].entries()) {
       const card = part.locator('.mm-partner-card').nth(pos);
       assert.equal(await card.locator('img').getAttribute('src'), await branch(page, node.id).locator('img').getAttribute('src'));
       await checkCredit(card, node);
     }
-    for (const text of [cue.en, target.en, target.sentence]) {
+    for (const text of [cue.en, target.en, sample.sentence]) {
       await part.getByRole('button', {name: '朗读 ' + text, exact: true}).click();
       assert.deepEqual(await page.evaluate(() => window.spoken.at(-1)), [text, 'en-US']);
     }
-    if (map.id === 'group') {
+    if (join) {
+      const [first, last] = cue.compound ? [cue, target] : [target, cue];
+      assert.equal(await pairAudio.innerText(), first.en + ' + ' + last.en + ' → ' + first.compound.en);
+      await pairAudio.press('Enter');
+      const phrase = [first.en, last.en, first.compound.en].join(', ') + '.';
+      assert.deepEqual(await page.evaluate(() => window.spoken.at(-1)), [phrase, 'en-US']);
+    } else if (map.id === 'group') {
       const [animal, collective] = map.nodes.indexOf(cue) < half ? [cue, target] : [target, cue];
       const one = 'one ' + animal.en;
       const many = 'a ' + collective.en + ' of ' + animal.plural;
@@ -537,7 +579,12 @@ async function partner(page, map) {
   assert.deepEqual(await terms.allTextContents(), [retry.en]);
   assert.equal(await choices.count(), map.nodes.length / 2);
   assert.equal(await part.locator('.mm-options button:focus').count(), 1);
-  await pick(map.nodes.find(node => node.id === retry.partner.id).en);
+  const mate = map.nodes.find(node => node.id === retry.partner.id);
+  await pick(mate.en);
+  if (join) {
+    const [first, last] = retry.compound ? [retry, mate] : [mate, retry];
+    await joinWords(page, part, first, last, false);
+  }
   await part.locator('.mm-primary').press('Enter');
   assert(await page.locator('[data-retry]').isHidden());
   await page.locator('[data-again]').click();

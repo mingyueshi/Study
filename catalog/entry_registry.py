@@ -297,7 +297,7 @@ SPECIAL_ENTRIES = (
      'blurb': 'I 和 me 怎么选？从人称、物主等八类代词入手，看音标和双语例句，跟着家长一起开口练。'},
     {'route': 'word-mind-maps', 'subject': '英语', 'area': 'english', 'icon': 'pairs', 'color': 'english',
      'name': '英语单词思维导图', 'tag': '看图想单词 →',
-     'blurb': 'knee 和 knife 开头哪个字母不发音？用三十九张实拍导图练拼写和听音配对，从一只鹅说到一群鹅，给天文台和望远镜连线。'},
+     'blurb': 'ear 和 ring 拼起来是什么？用四十二张实拍导图练拼写和听音配对，从羽毛猜动物，给四季找搭档。'},
     {'route': 'english-mnemonics', 'subject': '英语', 'area': 'english', 'icon': 'phrases', 'color': 'english',
      'name': '英语口诀', 'tag': '记一句，试一题 →',
      'blurb': 'a 还是 an？借入用 borrow 还是 lend？用中文短口诀记住区别，对照英文例句，再换一道题试试。'},

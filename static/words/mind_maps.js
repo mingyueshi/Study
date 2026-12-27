@@ -202,7 +202,7 @@
     recall: '看图说英语，再点照片核对。',
     fit: '把英文放回对应的照片旁。',
     listen: map.listen_prompt || '听一个单词，选出对应的照片。',
-    partner: '看照片，按提示找出它的英文搭档。',
+    partner: map.id === 'join' ? '先找英文搭档，再把两个短词拼成新词。' : '看照片，按提示找出它的英文搭档。',
     audioPartner: map.audio_partner_prompt,
     connect: '先选左图，再选右图连成一对。',
     quiz: '看照片，选出符合中文意思的部分，补全句子。',
@@ -551,10 +551,10 @@
     stopAudio();
     round.revealed = true;
     paint();
-    const letters = mode === 'partner' && quiz.querySelector('.mm-letters');
-    if (letters) {
-      letters.querySelector('button').focus({preventScroll: true});
-      letters.closest('.mm-partner-model').scrollIntoView({block: 'nearest', behavior: 'instant'});
+    const task = mode === 'partner' && quiz.querySelector('.mm-letters, .mm-join-options');
+    if (task) {
+      task.querySelector('button').focus({preventScroll: true});
+      task.closest('.mm-partner-model').scrollIntoView({block: 'nearest', behavior: 'instant'});
     } else {
       (listening() ? listen : quiz).querySelector('.mm-primary').focus();
     }
@@ -793,12 +793,59 @@
     return task;
   }
 
-  function pairAudioButton(label, first, second) {
+  function pairAudioButton(label, ...words) {
     const pair = button(label);
     pair.dataset.pairAudio = '';
-    pair.dataset.say = first + ', ' + second + '.';
+    pair.dataset.say = words.join(', ') + '.';
     pair.prepend($('.mm-hub svg').cloneNode(true));
     return pair;
+  }
+
+  function compoundTask(node, first, last) {
+    const question = round.question;
+    const word = first.compound;
+    if (question.joined) {
+      const result = element('div', '', 'mm-compound');
+      const caption = element('div');
+      const label = first.en + ' + ' + last.en + ' → ' + word.en;
+      caption.append(element('h3', '拼出来了！' + word.zh),
+        pairAudioButton(label, first.en, last.en, word.en));
+      result.append(practicePhoto(word), caption);
+      return result;
+    }
+    const task = element('div');
+    const title = '拼出“' + word.zh + '”，哪个词放在前面？';
+    const options = element('div', '', 'mm-options mm-join-options');
+    options.setAttribute('role', 'group');
+    options.setAttribute('aria-label', title);
+    const feedback = element('div', '', 'mm-feedback');
+    feedback.setAttribute('role', 'status');
+    question.order ??= shuffle([first.en, last.en]);
+    const hint = last.en + ' 要放在后面。换一个词开头试试。';
+    if (question.reversed) feedback.textContent = hint;
+    for (const part of question.order) {
+      const choice = button(part, () => {
+        if (part !== first.en) {
+          question.reversed = true;
+          round.again.add(node);
+          feedback.textContent = hint;
+          choice.disabled = true;
+          options.querySelector('button:enabled').focus();
+          return;
+        }
+        stopAudio();
+        question.joined = true;
+        paint();
+        const result = quiz.querySelector('.mm-compound');
+        result.querySelector('button').focus({preventScroll: true});
+        result.closest('.mm-partner-model').scrollIntoView({block: 'nearest', behavior: 'instant'});
+      });
+      choice.lang = 'en';
+      choice.disabled = question.reversed && part === last.en;
+      options.append(choice);
+    }
+    task.append(element('h3', title), options, feedback);
+    return task;
   }
 
   function findPartner() {
@@ -806,11 +853,10 @@
     const target = byId.get(node.partner.id);
     if (round.revealed) {
       const model = element('div', '', 'mm-partner-model');
-      const example = element('div', '', 'mm-pair');
-      const sentence = element('strong', target.sentence);
-      sentence.lang = 'en';
-      example.append(sentence, sayButton(target.sentence));
-      if (map.id === 'silent' || map.id === 'vowel') {
+      if (map.id === 'join') {
+        const [first, last] = node.compound ? [node, target] : [target, node];
+        model.append(compoundTask(node, first, last));
+      } else if (map.id === 'silent' || map.id === 'vowel') {
         const task = map.id === 'silent'
           ? letterTask(node, target.en, target.silent_letter,
             '在 ' + target.en + ' 里点出它和 ' + node.en + ' 都不读的那个辅音字母。')
@@ -832,7 +878,14 @@
       } else {
         model.append(element('h3', '找对了！试着读一读。'));
       }
-      model.append(example, element('p', target.translation), nextButton(node));
+      if (map.id !== 'join' || round.question.joined) {
+        const sample = node.compound || target.compound || target;
+        const example = element('div', '', 'mm-pair');
+        const sentence = element('strong', sample.sentence);
+        sentence.lang = 'en';
+        example.append(sentence, sayButton(sample.sentence));
+        model.append(example, element('p', sample.translation), nextButton(node));
+      }
       quiz.replaceChildren(partnerCard(node), partnerCard(target), model);
     } else {
       const column = partnerColumn(node);

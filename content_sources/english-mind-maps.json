@@ -6969,5 +6969,626 @@
     ],
     "audio_partner_prompt": "听到地点，就找这一站能见到的事物。听到事物，就找这次行程中与它搭配的地点。",
     "listen_prompt": "听到地点就选建筑或场馆全景，听到展品、动物或设备就选突出它的那张照片。"
+  },
+  {
+    "id": "join",
+    "en": "join",
+    "zh": "连接，拼合",
+    "ipa": "dʒɔɪn",
+    "question": "耳朵和戒指，怎样拼出一只耳环？",
+    "label": "短词合起来",
+    "guide": "沿着同一行，从左到右读两个短词。把它们连写，会出现什么新东西？去「找搭档」选对英文，再选哪个词放在前面，看看第三张照片。",
+    "photo_prompt": "先看图说出眼前的短词，再回忆它的搭档。两个词合写，能变出什么？",
+    "nodes": [
+      {
+        "id": "ear",
+        "en": "ear",
+        "zh": "耳朵",
+        "ipa": "ɪr",
+        "group": "戴耳环",
+        "hint": "黑发旁边，外面弯弯的一圈，最下方有一小块柔软的肉。",
+        "note": "摸摸耳垂，先说 ear。要说耳环，就把 ring 接在后面。两个词交界的地方，前一个词以 r 结尾，后一个词也从 r 开始。",
+        "sentence": "I hold a ring next to my ear.",
+        "translation": "我把一枚戒指举到耳朵旁边。",
+        "photo": "mindmaps/ear",
+        "quiz": {
+          "answer": "ear",
+          "others": [
+            "basket",
+            "box"
+          ]
+        },
+        "partner": {
+          "id": "ring",
+          "prompt": "把耳朵的英文放在前面，再接上哪件戴在手指上的首饰，就能拼出耳环？"
+        },
+        "compound": {
+          "en": "earring",
+          "zh": "耳环",
+          "sentence": "I wear a small earring in my left ear.",
+          "translation": "我左耳上戴着一只小耳环。",
+          "photo": "mindmaps/earring"
+        }
+      },
+      {
+        "id": "tea",
+        "en": "tea",
+        "zh": "茶",
+        "ipa": "tiː",
+        "group": "泡一壶",
+        "hint": "一小堆深绿色的干叶子，用热水一泡就能喝到清香的饮品。",
+        "note": "tea 可以指茶叶，也可以指泡好的茶。想象把茶叶放进壶里。把 tea 写在 pot 前面，就拼出了 teapot。",
+        "sentence": "We heat water in a pot for tea.",
+        "translation": "我们用锅烧水泡茶。",
+        "photo": "mindmaps/tea-leaves",
+        "quiz": {
+          "answer": "tea",
+          "others": [
+            "mail",
+            "ring"
+          ]
+        },
+        "partner": {
+          "id": "pot",
+          "prompt": "给泡茶的壶取个英文名字。先写茶，后面接哪件能放在炉子上烧水的炊具？"
+        },
+        "compound": {
+          "en": "teapot",
+          "zh": "茶壶",
+          "sentence": "I pour tea from the teapot.",
+          "translation": "我从茶壶里倒出茶来。",
+          "photo": "mindmaps/teapot"
+        }
+      },
+      {
+        "id": "basket",
+        "en": "basket",
+        "zh": "篮子",
+        "ipa": "ˈbæskət",
+        "group": "投个球",
+        "hint": "一根根细条交错编在一起，两边各有一个弯提手，可以装东西。",
+        "note": "先想象一个编织篮，再想象球场上的篮筐。两者都可以叫 basket。把球的英文接在后面，试着读出整个新词。",
+        "sentence": "I put the ball in the basket.",
+        "translation": "我把球放进篮子里。",
+        "photo": "mindmaps/basket",
+        "quiz": {
+          "answer": "basket",
+          "others": [
+            "ear",
+            "ring"
+          ]
+        },
+        "partner": {
+          "id": "ball",
+          "prompt": "把篮子的英文放在前面，后面接上哪样能踢也能拍的圆东西，就拼出了篮球？"
+        },
+        "compound": {
+          "en": "basketball",
+          "zh": "篮球",
+          "sentence": "I throw the basketball into the basket.",
+          "translation": "我把篮球投进篮筐。",
+          "photo": "mindmaps/basketball"
+        }
+      },
+      {
+        "id": "mail",
+        "en": "mail",
+        "zh": "邮件",
+        "ipa": "meɪl",
+        "group": "收来信",
+        "hint": "木桌上放着几只信封，旁边有一支黑笔。想想邮递员会把它们送到谁家。",
+        "note": "信件、包裹等可以统称为 mail。说一封信可以用 a letter。想想邮递员到了门口，会把信投进哪个箱子？",
+        "sentence": "I keep my mail in a box.",
+        "translation": "我把收到的邮件放在一个盒子里。",
+        "photo": "mindmaps/mail",
+        "quiz": {
+          "answer": "mail",
+          "others": [
+            "ear",
+            "pot"
+          ]
+        },
+        "partner": {
+          "id": "box",
+          "prompt": "要拼出门口收信的信箱，邮件的英文后面还要接上哪样能装东西的方形容器？"
+        },
+        "compound": {
+          "en": "mailbox",
+          "zh": "信箱",
+          "sentence": "I get the mail from the mailbox.",
+          "translation": "我从信箱里取出邮件。",
+          "photo": "mindmaps/mailbox"
+        }
+      },
+      {
+        "id": "ring",
+        "en": "ring",
+        "zh": "戒指",
+        "ipa": "rɪŋ",
+        "group": "戴耳环",
+        "hint": "金色的小圆环套在手指上，表面光滑发亮。",
+        "note": "把 ring 想成一个小圆环。把 ear 写在 ring 前面，连起来是 earring。拼写时两个 r 都要留着，读时连起来读。",
+        "sentence": "She wears a ring on her finger.",
+        "translation": "她手指上戴着一枚戒指。",
+        "photo": "mindmaps/ring",
+        "quiz": {
+          "answer": "ring",
+          "others": [
+            "box",
+            "ball"
+          ]
+        },
+        "partner": {
+          "id": "ear",
+          "prompt": "把戒指的英文放在后面，前面接上哪个用来听声音的身体部位，能拼成耳环？"
+        }
+      },
+      {
+        "id": "pot",
+        "en": "pot",
+        "zh": "锅",
+        "ipa": "pɑːt",
+        "group": "泡一壶",
+        "hint": "两边各有一个短把手，盖子上有个圆钮，可以放在炉子上煮汤。",
+        "note": "厨房里煮汤的锅可以叫 pot。想象给它加上壶嘴，再在 pot 前写上 tea，新词 teapot 的意思就是茶壶。",
+        "sentence": "Soup is cooking in the pot.",
+        "translation": "锅里正煮着汤。",
+        "photo": "mindmaps/pot",
+        "quiz": {
+          "answer": "pot",
+          "others": [
+            "box",
+            "basket"
+          ]
+        },
+        "partner": {
+          "id": "tea",
+          "prompt": "把锅的英文放在后面，前面接上哪种用叶子泡的饮品，就能拼出茶壶？"
+        }
+      },
+      {
+        "id": "ball",
+        "en": "ball",
+        "zh": "球",
+        "ipa": "bɑːl",
+        "group": "投个球",
+        "hint": "圆滚滚的白色表面上有蓝线和亮绿色的花纹，可以用脚踢。",
+        "note": "这张照片里的是足球。ball 可以泛指球。把 basket 加在前面，篮球就拼好了。去练习里看看新球和眼前的球有什么不同。",
+        "sentence": "I kick the ball across the grass.",
+        "translation": "我把球从草地的一边踢到另一边。",
+        "photo": "find/ball",
+        "quiz": {
+          "answer": "ball",
+          "others": [
+            "ring",
+            "box"
+          ]
+        },
+        "partner": {
+          "id": "basket",
+          "prompt": "要把球的英文变成篮球，得在它前面加上哪样有提手的编织用品？"
+        }
+      },
+      {
+        "id": "box",
+        "en": "box",
+        "zh": "盒子",
+        "ipa": "bɑːks",
+        "group": "收来信",
+        "hint": "棕色硬纸板折成方形，上面的四片盖子向外翻开。",
+        "note": "小盒子和大纸箱都可以叫 box。把 mail 放在 box 前面，得到 mailbox。这个新词在美式英语里常指收信的箱子。",
+        "sentence": "I pack my toys in a box.",
+        "translation": "我把玩具装进一个盒子里。",
+        "photo": "bring/parcel",
+        "quiz": {
+          "answer": "box",
+          "others": [
+            "ear",
+            "ring"
+          ]
+        },
+        "partner": {
+          "id": "mail",
+          "prompt": "把盒子的英文放在后面，前面接上邮递员送来的什么东西，就能拼出信箱？"
+        }
+      }
+    ],
+    "audio_partner_prompt": "听到一个短词，回忆它和哪个词能拼出图里的新词。选另一半的照片。"
+  },
+  {
+    "id": "cover",
+    "en": "cover",
+    "zh": "覆盖",
+    "ipa": "ˈkʌvɚ",
+    "question": "只看一小块，能认出是谁的“外衣”吗？",
+    "label": "动物的外衣",
+    "guide": "先看左边动物的全貌，再看右边放大的细节。它身上长着什么？试着用手指在空中画出尖尖的刺、展开的羽毛、一排排的鳞片和柔软的毛。",
+    "photo_prompt": "盯着局部的形状、颜色和排列方式看一会儿。猜猜它长在谁身上，再说出照片的英文。",
+    "nodes": [
+      {
+        "id": "hedgehog",
+        "en": "hedgehog",
+        "zh": "刺猬",
+        "ipa": "ˈhedʒhɑːɡ",
+        "group": "看背部",
+        "hint": "黑色的小鼻尖从草丛里探出来，背上像插了好多小针。",
+        "note": "看看脸上的短毛，再对比背上的尖刺。读 hedgehog 时，先慢慢说 hedge，再接上 hog。",
+        "sentence": "A hedgehog has sharp spines on its back.",
+        "translation": "刺猬的背上长着尖尖的刺。",
+        "photo": "mindmaps/hedgehog",
+        "quiz": {
+          "answer": "hedgehog",
+          "others": [
+            "parrot",
+            "crocodile"
+          ]
+        },
+        "partner": {
+          "id": "spines",
+          "prompt": "这只小动物把身体蜷成球时，背上什么东西朝外，像密密的小针？"
+        }
+      },
+      {
+        "id": "parrot",
+        "en": "parrot",
+        "zh": "鹦鹉",
+        "ipa": "ˈperət",
+        "group": "看翅膀",
+        "hint": "弯弯的喙像个钩子，翅膀上有鲜艳的颜色。",
+        "note": "这是金刚鹦鹉，也是一种 parrot。用手臂比出弯钩形的喙。写 parrot 时，别忘了中间有两个 r。",
+        "sentence": "The parrot spreads its colorful feathers.",
+        "translation": "鹦鹉展开了五彩的羽毛。",
+        "photo": "mindmaps/parrot",
+        "quiz": {
+          "answer": "parrot",
+          "others": [
+            "hedgehog",
+            "fox"
+          ]
+        },
+        "partner": {
+          "id": "feathers",
+          "prompt": "这只鸟张开翅膀，你看到一根根有细长中轴、两边像小扇子的东西，叫什么？"
+        }
+      },
+      {
+        "id": "crocodile",
+        "en": "crocodile",
+        "zh": "鳄鱼",
+        "ipa": "ˈkrɑːkədaɪl",
+        "group": "看皮肤",
+        "hint": "长嘴朝左，短腿贴着沙地，粗壮的尾巴弯向水里。",
+        "note": "跟着节奏分三下读 crocodile。想象手指沿着长长的背部走，一路越过一排排隆起的硬鳞。",
+        "sentence": "Hard scales cover the crocodile.",
+        "translation": "坚硬的鳞片覆盖着鳄鱼的身体。",
+        "photo": "mindmaps/crocodile",
+        "quiz": {
+          "answer": "crocodile",
+          "others": [
+            "parrot",
+            "fox"
+          ]
+        },
+        "partner": {
+          "id": "scales",
+          "prompt": "从背部看到尾巴，哪种硬硬的东西一块挨一块，像一身铠甲？"
+        }
+      },
+      {
+        "id": "fox",
+        "en": "fox",
+        "zh": "狐狸",
+        "ipa": "fɑːks",
+        "group": "看尾巴",
+        "hint": "尖尖的耳朵、细长的嘴，身后拖着一条蓬松的大尾巴。",
+        "note": "先读 fox，再听最后的 x。一个字母里能听到 k 和 s 两个音。说两只狐狸时，写作 two foxes。",
+        "sentence": "A fox has thick fur on its tail.",
+        "translation": "狐狸尾巴上长着浓密的毛。",
+        "photo": "mindmaps/fox",
+        "quiz": {
+          "answer": "fox",
+          "others": [
+            "parrot",
+            "crocodile"
+          ]
+        },
+        "partner": {
+          "id": "fur",
+          "prompt": "这条大尾巴蓬松得像把软刷子。是什么长在上面，让它看起来这么厚？"
+        }
+      },
+      {
+        "id": "spines",
+        "en": "spines",
+        "zh": "刺",
+        "ipa": "spaɪnz",
+        "group": "看背部",
+        "hint": "深浅相间的尖针密密交错，尖端朝着不同的方向。",
+        "note": "一根刺叫 a spine，很多根就是 spines。刺猬的刺其实是特化的毛。想象它竖起尖刺的样子。",
+        "sentence": "These spines have sharp tips.",
+        "translation": "这些刺的末端很尖。",
+        "photo": "mindmaps/spines",
+        "quiz": {
+          "answer": "spines",
+          "others": [
+            "feathers",
+            "scales"
+          ]
+        },
+        "partner": {
+          "id": "hedgehog",
+          "prompt": "身上带着这些尖刺，遇到危险能缩成一团，草丛里的这个小家伙是谁？"
+        }
+      },
+      {
+        "id": "feathers",
+        "en": "feathers",
+        "zh": "羽毛",
+        "ipa": "ˈfeðɚz",
+        "group": "看翅膀",
+        "hint": "红、黄、蓝几种颜色层层叠在一起，边缘还能看见细纹。",
+        "note": "一根羽毛是 a feather。想象好多根排在翅膀上，读出 feathers，听听末尾多出的声音。",
+        "sentence": "The feathers overlap like roof tiles.",
+        "translation": "羽毛像屋瓦一样一片叠着一片。",
+        "photo": "mindmaps/feathers",
+        "quiz": {
+          "answer": "feathers",
+          "others": [
+            "fur",
+            "spines"
+          ]
+        },
+        "partner": {
+          "id": "parrot",
+          "prompt": "这些鲜艳的羽毛长在哪种动物的翅膀上？看看谁的喙像一把弯钩。"
+        }
+      },
+      {
+        "id": "scales",
+        "en": "scales",
+        "zh": "鳞片",
+        "ipa": "skeɪlz",
+        "group": "看皮肤",
+        "hint": "一块接一块，表面有棱有角，排成几列，像小盾牌。",
+        "note": "指着一块说 a scale，沿着整排说 scales。这个词在这里说的是皮肤表面的一块块硬片。",
+        "sentence": "These scales form rows along the tail.",
+        "translation": "这些鳞片沿着尾巴排成一行行。",
+        "photo": "mindmaps/scales",
+        "quiz": {
+          "answer": "scales",
+          "others": [
+            "fur",
+            "feathers"
+          ]
+        },
+        "partner": {
+          "id": "crocodile",
+          "prompt": "全身披着这样一块块的硬甲，有长长的嘴和强壮的尾巴。它是谁？"
+        }
+      },
+      {
+        "id": "fur",
+        "en": "fur",
+        "zh": "软毛",
+        "ipa": "fɝː",
+        "group": "看尾巴",
+        "hint": "棕红色的长毛密密挨着，尾尖还有一小撮白色。",
+        "note": "想象一整片柔软的兽毛。说浓密的毛用 thick fur。这里把它当作一个整体，词尾不用加 s。",
+        "sentence": "The fur looks soft and fluffy.",
+        "translation": "这些毛看上去又软又蓬松。",
+        "photo": "mindmaps/fur",
+        "quiz": {
+          "answer": "fur",
+          "others": [
+            "scales",
+            "spines"
+          ]
+        },
+        "partner": {
+          "id": "fox",
+          "prompt": "哪只尖耳朵、长嘴巴的动物有一条长满这样蓬松软毛的大尾巴？"
+        }
+      }
+    ],
+    "audio_partner_prompt": "听到动物名，就找它身上的细节。听到身体表面长着什么，就选对应的动物全貌。",
+    "listen_prompt": "听到动物名就选全貌，听到身上的某种细节就选特写。"
+  },
+  {
+    "id": "season",
+    "en": "season",
+    "zh": "季节",
+    "ipa": "ˈsiːzən",
+    "question": "从盛开的花到戴帽子的雪人，一年里你记住了哪四幅画面？",
+    "label": "四季联想",
+    "guide": "顺着左边的四张风景照走过一年，右边给每一季配了一件好记的东西。不同地方的气候不同，也可以说说你家乡的四季。",
+    "photo_prompt": "先想象自己走进照片，天气怎么样？再回忆这一行的风景和物品，试着说出两个词。",
+    "nodes": [
+      {
+        "id": "spring",
+        "en": "spring",
+        "zh": "春天",
+        "ipa": "sprɪŋ",
+        "group": "花开了",
+        "hint": "小路两边开满浅粉色的花，嫩绿的草地又有了生机。",
+        "note": "把手指慢慢张开，像一朵花在春天绽放。说“在春天”用 in spring。想想这条路上开的花和右边那朵花哪里不一样。",
+        "sentence": "A red tulip blooms in spring.",
+        "translation": "一朵红色的郁金香在春天开放。",
+        "photo": "mindmaps/spring",
+        "quiz": {
+          "answer": "spring",
+          "others": [
+            "winter",
+            "autumn"
+          ]
+        },
+        "partner": {
+          "id": "tulip",
+          "prompt": "沿着开满樱花的小路去赏花。右边哪朵红花的形状像一只高脚杯？"
+        }
+      },
+      {
+        "id": "summer",
+        "en": "summer",
+        "zh": "夏天",
+        "ipa": "ˈsʌmɚ",
+        "group": "去海边",
+        "hint": "沙滩上撑起好几把遮阳伞，在阳光下投出一片片圆影子。",
+        "note": "想象你坐在海滩的伞下，说 in summer。写 summer 时，把中间两个 m 想成并排撑开的两把伞。",
+        "sentence": "We eat cold watermelon in summer.",
+        "translation": "夏天，我们吃冰凉的西瓜。",
+        "photo": "mindmaps/summer",
+        "quiz": {
+          "answer": "summer",
+          "others": [
+            "winter",
+            "spring"
+          ]
+        },
+        "partner": {
+          "id": "watermelon",
+          "prompt": "海滩上阳光正晒。哪种水果切开后露出红瓤，冰一冰正好解暑？"
+        }
+      },
+      {
+        "id": "autumn",
+        "en": "autumn",
+        "zh": "秋天",
+        "ipa": "ˈɑːtəm",
+        "group": "收获时",
+        "hint": "树叶变成了橙色和红色，一片连着一片，树丛里还能看见屋顶。",
+        "note": "读 autumn 时，嘴唇在 m 的音上合拢。写的时候别丢掉最后那个不发音的 n。美式英语里也常用 fall 表示秋天。",
+        "sentence": "We pick a pumpkin in autumn.",
+        "translation": "秋天，我们摘了一个南瓜。",
+        "photo": "mindmaps/autumn",
+        "quiz": {
+          "answer": "autumn",
+          "others": [
+            "spring",
+            "winter"
+          ]
+        },
+        "partner": {
+          "id": "pumpkin",
+          "prompt": "树叶变成了橙红色，地里哪种圆滚滚的橙色果实也可以收获了？"
+        }
+      },
+      {
+        "id": "winter",
+        "en": "winter",
+        "zh": "冬天",
+        "ipa": "ˈwɪntɚ",
+        "group": "下雪了",
+        "hint": "木屋的屋顶和松树的枝条都盖上了厚厚的白被子。",
+        "note": "搓搓手，想象自己刚从雪地里进屋。说“在冬天”用 in winter。你住的地方冬天会下雪吗？",
+        "sentence": "We build a snowman in winter.",
+        "translation": "冬天，我们堆一个雪人。",
+        "photo": "mindmaps/winter",
+        "quiz": {
+          "answer": "winter",
+          "others": [
+            "summer",
+            "spring"
+          ]
+        },
+        "partner": {
+          "id": "snowman",
+          "prompt": "下过大雪后，用几个大小不同的雪球摞起来，再安上胡萝卜鼻子，堆出了谁？"
+        }
+      },
+      {
+        "id": "tulip",
+        "en": "tulip",
+        "zh": "郁金香",
+        "ipa": "ˈtuːlɪp",
+        "group": "花开了",
+        "hint": "红色花瓣围成小杯子，下面有一根长长的绿茎。",
+        "note": "看着花的轮廓，先读 tulip 的第一节，再轻轻读出 lip。想象一朵红色郁金香在春日的花园里开放。",
+        "sentence": "This tulip has red petals.",
+        "translation": "这朵郁金香有红色的花瓣。",
+        "photo": "mindmaps/tulip",
+        "quiz": {
+          "answer": "tulip",
+          "others": [
+            "pumpkin",
+            "snowman"
+          ]
+        },
+        "partner": {
+          "id": "spring",
+          "prompt": "这朵红花和开满樱花的小路配成一对。图里用哪个季节记住它？"
+        }
+      },
+      {
+        "id": "watermelon",
+        "en": "watermelon",
+        "zh": "西瓜",
+        "ipa": "ˈwɑːtɚˌmelən",
+        "group": "去海边",
+        "hint": "带条纹的绿皮和红色果肉之间，还夹着一层白色的瓜皮。",
+        "note": "把 water 和 melon 连写，就是 watermelon。先读两个短词，再合起来读，想象咬一口就有汁水流出来。",
+        "sentence": "I cut the watermelon into slices.",
+        "translation": "我把西瓜切成片。",
+        "photo": "mindmaps/watermelon",
+        "quiz": {
+          "answer": "watermelon",
+          "others": [
+            "tulip",
+            "snowman"
+          ]
+        },
+        "partner": {
+          "id": "summer",
+          "prompt": "捧着一片冰凉的瓜，坐在海边的遮阳伞下。这张图把它配给了哪个季节？"
+        }
+      },
+      {
+        "id": "pumpkin",
+        "en": "pumpkin",
+        "zh": "南瓜",
+        "ipa": "ˈpʌmpkɪn",
+        "group": "收获时",
+        "hint": "圆滚滚的橙色果实，顶部有一个弯向一边的硬瓜蒂。",
+        "note": "沿着果皮上的一道道纹路往下看。读 pumpkin 时，先说 pump，再接上 kin，留心中间还有一个 p。",
+        "sentence": "The pumpkin has a curved stem.",
+        "translation": "这个南瓜有个弯弯的瓜蒂。",
+        "photo": "mindmaps/pumpkin",
+        "quiz": {
+          "answer": "pumpkin",
+          "others": [
+            "watermelon",
+            "snowman"
+          ]
+        },
+        "partner": {
+          "id": "autumn",
+          "prompt": "想起这个橙色的大瓜，再想想变成橙红色的树叶。这是哪一季的画面？"
+        }
+      },
+      {
+        "id": "snowman",
+        "en": "snowman",
+        "zh": "雪人",
+        "ipa": "ˈsnoʊmæn",
+        "group": "下雪了",
+        "hint": "戴着紫色条纹帽，有黑眼睛和橙色的胡萝卜鼻子。",
+        "note": "把 snow 和 man 写到一起，就像把两个雪球堆在一起。说一个用 one snowman，说两个时记得变成 two snowmen。",
+        "sentence": "The snowman has a carrot for a nose.",
+        "translation": "这个雪人用一根胡萝卜当鼻子。",
+        "photo": "mindmaps/snowman",
+        "quiz": {
+          "answer": "snowman",
+          "others": [
+            "tulip",
+            "pumpkin"
+          ]
+        },
+        "partner": {
+          "id": "winter",
+          "prompt": "给它戴好帽子，再看看压满白雪的松枝。图里把它和哪个季节连在一起？"
+        }
+      }
+    ],
+    "audio_partner_prompt": "听到季节，就选这一行的搭档。听到具体的东西，就选这张图里和它配对的风景。",
+    "listen_prompt": "听到季节名选风景，听到具体的东西选它的近照。"
   }
 ]

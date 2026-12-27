@@ -25,7 +25,8 @@ class MindMapContentTests(SimpleTestCase):
                           ('hidden', 8), ('wear', 8), ('builder', 8),
                           ('double', 8), ('sport', 8), ('cook', 8),
                           ('vowel', 8), ('travel', 8), ('change', 8),
-                          ('silent', 8), ('group', 8), ('visit', 8)])
+                          ('silent', 8), ('group', 8), ('visit', 8),
+                          ('join', 8), ('cover', 8), ('season', 8)])
         self.assertEqual([n['id'] for n in maps[1]['nodes']],
                          ['teacher', 'student', 'read', 'write', 'book', 'notebook', 'classroom', 'library'])
         self.assertEqual(json.loads(json.dumps(maps)), maps)
@@ -88,12 +89,15 @@ class MindMapContentTests(SimpleTestCase):
         data = mind_maps.read_json(mind_maps.SOURCE)
         charts = mind_maps.validate(data)
         urls = [node['photo']['url'] for chart in charts for node in chart['nodes']]
-        self.assertEqual(len(set(urls)), 298)
+        self.assertEqual(len(set(urls)), 322)
+        urls.extend(node['compound']['photo']['url'] for chart in charts
+                    for node in chart['nodes'] if 'compound' in node)
+        self.assertEqual(len(set(urls)), 326)
         self.assertEqual([chart['id'] for chart in charts if chart.get('photo_prompt')],
                          ['light', 'tree', 'breakfast', 'hand', 'move', 'home', 'baby', 'food', 'shape',
                           'weather', 'job', 'rhyme', 'sea', 'material', 'habitat', 'body', 'opposite', 'tool',
                           'letter', 'menu', 'music', 'hidden', 'wear', 'builder', 'double', 'sport', 'cook',
-                          'vowel', 'travel', 'change', 'silent', 'group', 'visit'])
+                          'vowel', 'travel', 'change', 'silent', 'group', 'visit', 'join', 'cover', 'season'])
         breakfast = next(chart for chart in data if chart['id'] == 'breakfast')
         for prompt in ('', '先找 a glass of milk', '123', None):
             with self.subTest(prompt=prompt), self.assertRaisesRegex(ImproperlyConfigured, 'breakfast'):
@@ -133,6 +137,9 @@ class MindMapContentTests(SimpleTestCase):
             'silent': [('knee', 'knife'), ('lamb', 'thumb'), ('castle', 'whistle'), ('island', 'aisle')],
             'group': [('elephant', 'herd'), ('goose', 'flock'), ('wolf', 'pack'), ('dolphin', 'pod')],
             'visit': [('museum', 'skeleton'), ('aquarium', 'shark'), ('airport', 'runway'), ('observatory', 'telescope')],
+            'join': [('ear', 'ring'), ('tea', 'pot'), ('basket', 'ball'), ('mail', 'box')],
+            'cover': [('hedgehog', 'spines'), ('parrot', 'feathers'), ('crocodile', 'scales'), ('fox', 'fur')],
+            'season': [('spring', 'tulip'), ('summer', 'watermelon'), ('autumn', 'pumpkin'), ('winter', 'snowman')],
         }
         for chart in maps:
             nodes = {node['id']: node for node in chart['nodes']}
@@ -215,6 +222,25 @@ class MindMapContentTests(SimpleTestCase):
         for bad in (None, 'goose', 'gooses', 'geese!'):
             with self.subTest(plural=bad), self.assertRaisesRegex(ImproperlyConfigured, 'group'):
                 goose['plural'] = bad
+                mind_maps.validate(data)
+
+    def test_compounds_have_a_fixed_order_and_an_independent_photo(self):
+        data = mind_maps.read_json(mind_maps.SOURCE)
+        nodes = next(chart for chart in data if chart['id'] == 'join')['nodes']
+        self.assertEqual([node['compound']['en'] for node in nodes[:4]],
+                         ['earring', 'teapot', 'basketball', 'mailbox'])
+        word = nodes[0].pop('compound')
+        with self.assertRaisesRegex(ImproperlyConfigured, '合成词'):
+            mind_maps.validate(data)
+        nodes[4]['compound'] = nodes[0]['compound'] = word
+        with self.assertRaisesRegex(ImproperlyConfigured, '合成词'):
+            mind_maps.validate(data)
+        del nodes[4]['compound']
+        for field, invalid in [('en', 'ringear'), ('en', 'earing'), ('zh', 'earring'),
+                               ('sentence', 'I wear earrings.'), ('translation', 'earring'),
+                               ('photo', nodes[4]['photo']), ('photo', nodes[1]['compound']['photo'])]:
+            nodes[0]['compound'] = {**word, field: invalid}
+            with self.subTest(field=field, invalid=invalid), self.assertRaisesRegex(ImproperlyConfigured, 'join'):
                 mind_maps.validate(data)
 
     def test_audio_partner_prompt_is_required_in_chinese_on_supported_maps_only(self):
@@ -362,7 +388,7 @@ class MindMapPageTests(SimpleTestCase):
                 self.assertContains(page, 'class="mm-photo-toggle"', count=int(key in mind_maps.PHOTO_MAPS))
                 audio_partner = key in {'letter', 'menu', 'music', 'hidden', 'wear', 'builder',
                                         'double', 'sport', 'cook', 'vowel', 'travel', 'change',
-                                        'silent', 'group', 'visit'}
+                                        'silent', 'group', 'visit', 'join', 'cover', 'season'}
                 self.assertContains(page, 'class="mm-partner-modes"', count=int(audio_partner))
                 self.assertContains(page, 'value="audioPartner"', count=int(audio_partner))
                 covering = audio_partner or key in {'body', 'opposite', 'tool'}
@@ -379,6 +405,11 @@ class MindMapPageTests(SimpleTestCase):
                     self.assertContains(page, f'href="?map={chart["id"]}"')
                     self.assertContains(page, f'<small>{escape(chart["label"])}</small>')
                 for node in current['nodes']:
+                    if 'compound' in node:
+                        extra = node['compound']['photo']
+                        self.assertTrue(extra['src'].startswith('/study-assets/english_'))
+                        self.assertContains(page, f'href="{escape(extra["url"])}"', count=1)
+                        self.assertNotContains(page, f'src="{extra["src"]}"')
                     photo = node['photo']
                     self.assertTrue(photo['src'].startswith('/study-assets/english_'))
                     self.assertContains(page, f'src="{photo["src"]}"')

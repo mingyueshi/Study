@@ -24,11 +24,12 @@ MAP_SIZES = {
     'double': 8, 'sport': 8, 'cook': 8,
     'vowel': 8, 'travel': 8, 'change': 8,
     'silent': 8, 'group': 8, 'visit': 8,
+    'join': 8, 'cover': 8, 'season': 8,
 }
 AUDIO_PARTNER_MAPS = {
     'letter', 'menu', 'music', 'hidden', 'wear', 'builder',
     'double', 'sport', 'cook', 'vowel', 'travel', 'change',
-    'silent', 'group', 'visit',
+    'silent', 'group', 'visit', 'join', 'cover', 'season',
 }
 COVER_MAPS = {'body', 'opposite', 'tool'} | AUDIO_PARTNER_MAPS
 CONNECT_MAPS = {'sea', 'material', 'habitat'} | COVER_MAPS
@@ -168,6 +169,8 @@ def validate(data):
             nodes.append(node)
         for index, node in enumerate(nodes):
             location = f"{key}/{node['id']} 找搭档"
+            require(('compound' in node) == (key == 'join' and index < size // 2),
+                    f'{location} 合成词只在 join 左列登记')
             require(('partner' in node) == (key in PARTNER_MAPS), f'{location} 配置不符')
             if key in PARTNER_MAPS:
                 partner = node['partner']
@@ -179,6 +182,25 @@ def validate(data):
                 if key in AUDIO_PARTNER_MAPS and index < size // 2:
                     require(re.search(r"\b" + re.escape(opposite['en']) + r"\b", node['sentence']),
                             f'{location} 听音配对的左列例句需要同时包含两个词')
+        if key == 'join':
+            half = size // 2
+            for left, right in zip(nodes[:half], nodes[half:]):
+                compound = left['compound']
+                check_fields(compound, ('en', 'zh', 'photo', 'sentence', 'translation'), 'join 合成词')
+                term = compound['en']
+                require(term == left['en'] + right['en'] and term not in words,
+                        f'join/{term} 要把同行两词从左到右合写成一个新词')
+                require(re.search('[一-龥]', compound['zh']) and compound['zh'] not in clues,
+                        f'join/{term} 需要独立的中文释义')
+                require(re.search(r"\b" + re.escape(term) + r"\b", compound['sentence'])
+                        and re.search('[一-龥]', compound['translation']),
+                        f'join/{term} 需要包含合成词的英文例句和中文译文')
+                photo = resolve_photo(compound['photo'], manifests)
+                require(photo['url'] not in photos, f'join/{term} 需要单独的合成词照片')
+                words.add(term)
+                clues.add(compound['zh'])
+                photos.add(photo['url'])
+                left['compound'] = {**compound, 'photo': photo}
         if key == 'silent':
             # 不按拼写猜读音。用课程标注的目标辅音，核对每对词的点击位置。
             letters = []
@@ -247,6 +269,7 @@ def page(request):
     if node_id and key == current['id']:
         selected = next((row for row in current['nodes'] if row['id'] == node_id), None)
     return render(request, 'words/mind_maps.html', {
+        'credits': current['nodes'] + [n['compound'] for n in current['nodes'] if 'compound' in n],
         'can_spell': current['id'] in SPELLING_MAPS,
         'can_listen': current['id'] in LISTEN_MAPS,
         'can_cover': current['id'] in COVER_MAPS,

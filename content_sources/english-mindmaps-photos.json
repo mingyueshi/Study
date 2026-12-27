@@ -2164,5 +2164,240 @@
     "url": "https://commons.wikimedia.org/wiki/File:Interior_view_of_dome_and_TAO_refractor_telescope,_used_for_hand-on_viewing_at_Stargazes_and_classes.jpg",
     "license": "CC0 1.0",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "ear": {
+    "file": "ear.jpg",
+    "alt": "黑发旁露出一只耳朵，耳廓弯弯的，下方是圆圆的耳垂。",
+    "caption": "沿耳朵最外面的一圈，从上往下找到耳垂。",
+    "author": "Alif Ahmed",
+    "url": "https://commons.wikimedia.org/wiki/File:Human_Ear.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "tea-leaves": {
+    "file": "tea-leaves.jpg",
+    "alt": "白色背景上有一小堆深绿色的干茶叶，四周散落着细碎的叶片。",
+    "caption": "从中间的小堆往外看，找一片散落的碎茶叶。",
+    "author": "Editor at Large",
+    "url": "https://commons.wikimedia.org/wiki/File:Leaves_of_green_tea.jpg",
+    "license": "CC BY-SA 2.5",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.5/"
+  },
+  "basket": {
+    "file": "basket.jpg",
+    "alt": "一只圆口的空柳条篮放在地上，篮口两侧各有一个弯弯的提手。",
+    "caption": "看看篮壁上交错的柳条，再找找两侧的提手。",
+    "author": "bonč",
+    "url": "https://commons.wikimedia.org/wiki/File:Ko%C5%A1_od_pru%C4%87a_50_cm.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "mail": {
+    "file": "mail.jpg",
+    "alt": "木桌上放着几只信封，白色的印着小草和绿叶，棕色的带有方格，旁边有一支黑笔。",
+    "caption": "找找信封背面的折角，想一想信写好后要装到哪里。",
+    "author": "Giulia Bertelli",
+    "url": "https://commons.wikimedia.org/wiki/File:Giulia_Bertelli_2016-05-20_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "ring": {
+    "file": "ring.jpg",
+    "alt": "手指上戴着一枚金色戒指，光滑的表面映出一道亮光。",
+    "caption": "找到手指上发亮的金色圆环，看看它怎样绕着手指。",
+    "author": "A Minty Penguin",
+    "url": "https://commons.wikimedia.org/wiki/File:Traditional_Wedding_Ring.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "pot": {
+    "file": "pot.jpg",
+    "alt": "一口银色煮锅盖着盖子，两边各有一个红棕色短把手，盖子中央也有一个红棕色圆钮。",
+    "caption": "先找锅盖中央的圆钮，再找锅身两边的把手。",
+    "author": "국립국어원",
+    "url": "https://commons.wikimedia.org/wiki/File:Nickel_silver_pot.jpg",
+    "license": "CC BY-SA 2.0 kr",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/"
+  },
+  "earring": {
+    "file": "earring.jpg",
+    "alt": "一只细细的圆环形耳环挂在耳垂上。",
+    "caption": "先找到耳垂，再沿着挂在耳垂上的细环画一圈。",
+    "author": "Yt-power",
+    "url": "https://commons.wikimedia.org/wiki/File:Earring_left_ear.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "teapot": {
+    "file": "teapot.jpg",
+    "alt": "蓝色桌布上放着一把白瓷茶壶，左边是向上翘的壶嘴，右边是弯把手，壶身画着红色小果子。",
+    "caption": "先找倒茶的壶嘴，再找握住茶壶的把手。",
+    "author": "User:FraKctured",
+    "url": "https://commons.wikimedia.org/wiki/File:Porcelain_Teapot.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "basketball": {
+    "file": "basketball.jpg",
+    "alt": "一个橙色篮球放在画面中央，球面上有几道弯曲的黑线。",
+    "caption": "选一条黑线，用手指顺着它在球面上划一划。",
+    "author": "Shixart1985",
+    "url": "https://commons.wikimedia.org/wiki/File:Close-up_of_a_basketball_with_a_blurry_background.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "mailbox": {
+    "file": "mailbox.jpg",
+    "alt": "草地上的木柱托着一个信箱，正面是黑色的拱形小门，侧面的木板上装着一面红色小旗。",
+    "caption": "找到红色小旗，再看看打开哪扇小门可以取出信件。",
+    "author": "User:Stilfehler",
+    "url": "https://commons.wikimedia.org/wiki/File:Residential_Mailbox_US.JPG",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "hedgehog": {
+    "file": "hedgehog.jpg",
+    "alt": "一只刺猬从绿草间探出黑鼻尖，圆圆的背上长满了刺。",
+    "caption": "从鼻尖往背上看，脸上的短毛和背上的刺有什么不同？",
+    "author": "Gaudete",
+    "url": "https://commons.wikimedia.org/wiki/File:European_hedgehog_(Erinaceus_europaeus).jpg",
+    "license": "CC BY-SA 2.5",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.5/"
+  },
+  "parrot": {
+    "file": "parrot.jpg",
+    "alt": "一只红色的金刚鹦鹉在绿叶前展翅飞翔，长长的尾羽拖在身后。",
+    "caption": "先找到弯弯的嘴，再沿着翅膀看看哪儿露出了蓝色。",
+    "author": "Charles J. Sharp",
+    "url": "https://commons.wikimedia.org/wiki/File:Scarlet_macaw_(Ara_macao_macao)_in_flight_Yasuni.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "crocodile": {
+    "file": "crocodile.jpg",
+    "alt": "一条鳄鱼趴在浅水边的沙地上，长嘴朝左，尾巴弯向右边的水里。",
+    "caption": "从背上看到尾巴，找找一排排凸起的小块。",
+    "author": "Bernard DUPONT",
+    "url": "https://commons.wikimedia.org/wiki/File:Nile_Crocodile_(Crocodylus_niloticus).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "fox": {
+    "file": "fox.jpg",
+    "alt": "一只赤狐站在雪地上，竖着两只尖耳朵，身后拖着一条蓬松的大尾巴。",
+    "caption": "看一看，胸前和背上的毛分别是什么颜色？",
+    "author": "V. Bern, U.S. Fish and Wildlife Service",
+    "url": "https://commons.wikimedia.org/wiki/File:Vulpes_vulpes_standing_in_snow.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "spines": {
+    "file": "spines.jpg",
+    "alt": "刺猬背上的刺密密地交错着，每根刺上都有深浅相间的颜色。",
+    "caption": "找出一根刺，沿着它看看末端有多尖。",
+    "author": "kallerna",
+    "url": "https://commons.wikimedia.org/wiki/File:Spines_of_Erinaceus_europaeus.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "feathers": {
+    "file": "feathers.jpg",
+    "alt": "金刚鹦鹉翅膀上的羽毛一层搭着一层，有红色、黄色和蓝色。",
+    "caption": "沿着一片羽毛看到边缘，能找到一道道细纹吗？",
+    "author": "Rupeshsarkar",
+    "url": "https://commons.wikimedia.org/wiki/File:Wing_of_Scarlet_Macaw.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "scales": {
+    "file": "scales.jpg",
+    "alt": "鳄鱼尾巴上的灰褐色鳞片一块挨着一块，边上还有一排翘起的尖角。",
+    "caption": "沿着深色的缝隙，用手指在空中描出一块鳞片的轮廓。",
+    "author": "sgsprzem",
+    "url": "https://commons.wikimedia.org/wiki/File:Crocodiles_skin_0568-Djerba-sgsprzem.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "fur": {
+    "file": "fur.jpg",
+    "alt": "赤狐尾巴上蓬松的棕红色长毛铺在木头上，尾尖有一小撮白毛。",
+    "caption": "从左往右看，哪里能看清一根根散开的毛？",
+    "author": "Charles Barilleaux（摄影），Bobek（裁切）",
+    "url": "https://commons.wikimedia.org/wiki/File:Renard_roux_au_zoo_d%27Audubon_-_end_of_tail.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "spring": {
+    "file": "spring.jpg",
+    "alt": "绿草地中间有一条小路，两旁的樱花树开满了粉白色的花。",
+    "caption": "沿着小路往前看，两边开花的树枝在哪里碰到了一起？",
+    "author": "Project Kei",
+    "url": "https://commons.wikimedia.org/wiki/File:Row_of_cherry_blossom_trees-lined_tunnel_20210401.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "summer": {
+    "file": "summer.jpg",
+    "alt": "蓝天下，海边的沙滩上撑着几把草编遮阳伞，伞下摆着两张躺椅。",
+    "caption": "找一找沙滩上圆圆的影子，再抬头看看是哪把伞挡住了阳光。",
+    "author": "wesam sobhy (Aswan)",
+    "url": "https://commons.wikimedia.org/wiki/File:The_beach_in_Hurgada,_Egypt.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "autumn": {
+    "file": "autumn.jpg",
+    "alt": "山谷里的枫树连成一片，叶子有红色的，也有橙色的，树丛中露出一截屋顶。",
+    "caption": "从红色的树梢往远处看，还有哪些树的叶子是绿的？",
+    "author": "Luka Peternel",
+    "url": "https://commons.wikimedia.org/wiki/File:Tofukuji-maple-autumn-2017-Luka-Peternel.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "winter": {
+    "file": "winter.jpg",
+    "alt": "山上的松树披着厚厚的白雪，林间小木屋的屋顶也盖满了雪。",
+    "caption": "先看近处松枝上的积雪，再找找林间小木屋的白屋顶。",
+    "author": "ElijahBizcor",
+    "url": "https://commons.wikimedia.org/wiki/File:Snowy_Mountain_Cabins.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author_url": "https://tahoesignatureproperties.com/"
+  },
+  "tulip": {
+    "file": "tulip.jpg",
+    "alt": "一朵红色郁金香开在细长的绿茎顶端，几片宽大的绿叶向两边展开。",
+    "caption": "从绿叶往上看，红色的花瓣围起来像不像一只小杯子？",
+    "author": "Ivan",
+    "url": "https://commons.wikimedia.org/wiki/File:Single_red_tulip.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "watermelon": {
+    "file": "watermelon.jpg",
+    "alt": "切成片的西瓜挨在一起，带条纹的绿皮和红色的瓜瓤之间夹着一层白色的瓜皮。",
+    "caption": "挑一片西瓜，从弯弯的绿皮往里看，先看到白色还是红色？",
+    "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "url": "https://commons.wikimedia.org/wiki/File:SlicesWatermelon.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "pumpkin": {
+    "file": "pumpkin.jpg",
+    "alt": "白色背景上有一个圆滚滚的橙色南瓜，顶部的瓜蒂弯向右边。",
+    "caption": "顺着南瓜表面浅浅的沟往上找，看看它们在哪里会合。",
+    "author": "Garitzko",
+    "url": "https://commons.wikimedia.org/wiki/File:Kuerbis_orange.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "snowman": {
+    "file": "snowman.jpg",
+    "alt": "一个雪人戴着紫色条纹帽，长着橙色的胡萝卜鼻子，张开的手臂旁立着一根木棍。",
+    "caption": "从帽檐往下看，找找两只黑眼睛和翘起来的嘴角。",
+    "author": "Haltiamieli",
+    "url": "https://commons.wikimedia.org/wiki/File:Snowman_2009-12-23.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
   }
 }
