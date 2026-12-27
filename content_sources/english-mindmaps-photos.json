@@ -1362,5 +1362,203 @@
     "url": "https://commons.wikimedia.org/wiki/File:Brass-instrument-keys-2759.jpg",
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "ant": {
+    "file": "ant.jpg",
+    "alt": "一只红褐色的蚂蚁头朝左，伸着两根细长的触角，腹部圆鼓鼓的。",
+    "caption": "从蚂蚁的头往前看，找出它的一对触角。",
+    "author": "Basile Morin",
+    "url": "https://commons.wikimedia.org/wiki/File:Close-up_photograph_of_Oecophylla_smaragdina_(Red_weaver_ant).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "owl": {
+    "file": "owl.jpg",
+    "alt": "一只毛茸茸的小猫头鹰蹲在树杈上，睁着两只橙黄色的圆眼睛。",
+    "caption": "看看两只圆眼睛中间，尖尖的嘴朝哪儿弯？",
+    "author": "Hobbyfotowiki",
+    "url": "https://commons.wikimedia.org/wiki/File:Eurasian_eagle-owl_(Bubo_bubo).jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "pea": {
+    "file": "pea.jpg",
+    "alt": "一个剥开的绿色豆荚里，九颗圆鼓鼓的豌豆排成一行。",
+    "caption": "找到豆荚正中间的那一颗豌豆，用手指点一点。",
+    "author": "Amada44",
+    "url": "https://commons.wikimedia.org/wiki/File:Green_pea_pod_8872.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "carrot": {
+    "file": "carrot.jpg",
+    "alt": "一只手握着一根橙色的胡萝卜，较细的一头朝向右上方。",
+    "caption": "顺着这根胡萝卜从粗的一头指到细的一头。",
+    "author": "Chandapiwa Malema",
+    "url": "https://commons.wikimedia.org/wiki/File:A_carrot.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "bowl": {
+    "file": "bowl.jpg",
+    "alt": "一只红色的空饭碗，碗口很宽，碗底有一圈窄窄的碗足。",
+    "caption": "沿着碗口画一圈，再看看碗底的那一圈有多大。",
+    "author": "yuuki ゆうき(金野裕希)",
+    "url": "https://commons.wikimedia.org/wiki/File:Wajima-nuri_red_rice_bowl.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "peach": {
+    "file": "peach.jpg",
+    "alt": "白色背景上有一个黄里透红的桃子，左上方连着一片小叶子，右下方略尖。",
+    "caption": "从小叶子出发，沿着桃子表面的凹沟找到桃尖。",
+    "author": "Renee Comet / National Cancer Institute",
+    "url": "https://commons.wikimedia.org/wiki/File:Peach_(1).jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "head": {
+    "file": "head.jpg",
+    "alt": "一名短发男子侧着头看向左上方，头顶、耳朵和下巴都清晰可见。",
+    "caption": "从额头沿着头顶向后看，找到后脑勺。",
+    "author": "SandyTee",
+    "url": "https://commons.wikimedia.org/wiki/File:Vincenzo-Cavallo.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "wrist": {
+    "file": "wrist.jpg",
+    "alt": "一只手的手指向掌心弯曲，手腕内侧能看到一道横纹。",
+    "caption": "沿着前臂往手掌方向看，找到能弯曲的地方。",
+    "author": "Stellessia",
+    "url": "https://commons.wikimedia.org/wiki/File:Palmaris_longus_tendon.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "waist": {
+    "file": "waist.jpg",
+    "alt": "一个人隔着浅绿色衣服，用粉色软尺给另一个人量腰围。",
+    "caption": "看看粉色软尺绕在身体的哪个部位。",
+    "author": "Niwehiv9",
+    "url": "https://commons.wikimedia.org/wiki/File:Safe_weight_loss.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "foot": {
+    "file": "foot.jpg",
+    "alt": "一只脚斜着抬起，五个脚趾朝向左下方，脚跟在右上方。",
+    "caption": "从大脚趾沿着脚底的弧线，找到圆圆的脚跟。",
+    "author": "Shinjo2001",
+    "url": "https://commons.wikimedia.org/wiki/File:Human_male_foot.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "helmet": {
+    "file": "helmet.jpg",
+    "alt": "一顶银灰色自行车头盔上有红色线条，弧形外壳上开着长长的通风孔。",
+    "caption": "顺着红线看，找一找头盔上的通风孔。",
+    "author": "Quant",
+    "url": "https://commons.wikimedia.org/wiki/File:Bicycle_Helmet.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "bracelet": {
+    "file": "bracelet.jpg",
+    "alt": "木桌上的手链由彩色珠子串成一圈，下方挂着一枚圆形吊坠。",
+    "caption": "从圆形吊坠出发，沿着彩珠绕一圈。",
+    "author": "~delta",
+    "url": "https://commons.wikimedia.org/wiki/File:Souvenir_bracelet_from_Navy_Pier,_Chicago,_Illinois.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "belt": {
+    "file": "belt.jpg",
+    "alt": "一条黑色皮腰带卷成几圈，银色的金属扣露在左边。",
+    "caption": "从左边的金属扣开始，顺着皮带看看它是怎样卷起来的。",
+    "author": "LeatherGuy9855",
+    "url": "https://commons.wikimedia.org/wiki/File:Black_bison_leather_belt.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "boot": {
+    "file": "boot.jpg",
+    "alt": "一只棕色牛仔靴的靴头朝右，深色的高靴筒上绣着彩色花纹。",
+    "caption": "找到彩色花纹，看看靴筒比靴头高出多少。",
+    "author": "Hustvedt",
+    "url": "https://commons.wikimedia.org/wiki/File:Roper_Boot.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "bird": {
+    "file": "bird.jpg",
+    "alt": "一只小鸟站在树枝上，胸前的羽毛是橙褐色的，嘴里衔着一团干草。",
+    "caption": "看小鸟嘴里的草，哪一根垂得最长？",
+    "author": "Elizabeth Saxton Henry",
+    "url": "https://commons.wikimedia.org/wiki/File:Robin_with_nest-making_materials.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "spider": {
+    "file": "spider.jpg",
+    "alt": "一只棕色蜘蛛趴在网上，背上有一串白斑，八条腿向外伸开。",
+    "caption": "先找到背上的白斑，再数数身体两侧各有几条腿。",
+    "author": "Amada44",
+    "url": "https://commons.wikimedia.org/wiki/File:Araneus_diadematus_-_3377.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "beaver": {
+    "file": "beaver.jpg",
+    "alt": "一只棕色河狸把前爪收在胸前，宽扁的尾巴从两只后脚之间伸到身前。",
+    "caption": "在两只后脚之间找找，伸出来的尾巴像什么？",
+    "author": "Steve from Washington, DC, USA",
+    "url": "https://commons.wikimedia.org/wiki/File:American_Beaver.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "rabbit": {
+    "file": "rabbit.jpg",
+    "alt": "一只灰褐色的小兔子侧身蹲在地上，脸朝左，长耳朵竖了起来。",
+    "caption": "从黑亮的眼睛往上看，长耳朵朝哪个方向斜？",
+    "author": "Thorsten Denhard",
+    "url": "https://commons.wikimedia.org/wiki/File:Oryctolagus_cuniculus_juvenile_(Germany,Eppelheim).jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "nest": {
+    "file": "nest.jpg",
+    "alt": "一根根干草围成碗状的鸟巢，巢里露出三枚浅蓝色的鸟蛋。",
+    "caption": "沿着巢口指一圈，看看草茎是怎样围住鸟蛋的。",
+    "author": "Laslovarga",
+    "url": "https://commons.wikimedia.org/wiki/File:American_Robin_Nest_with_Eggs.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "web": {
+    "file": "web.jpg",
+    "alt": "一张挂着露珠的蜘蛛网，细丝从网心向外伸，弯弯的丝把它们连在一起。",
+    "caption": "先从网心沿一根直丝往外指，再找一段绕着网心的弯丝。",
+    "author": "GabrielleMerk",
+    "url": "https://commons.wikimedia.org/wiki/File:Dew-on-Spiderweb.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "dam": {
+    "file": "dam.jpg",
+    "alt": "许多树枝交错堆成一道横跨河道的河狸坝，坝后平静的水面映着白云。",
+    "caption": "沿着树枝从一岸指到另一岸，看看坝的哪一边有云的倒影。",
+    "author": "GrandTetonNPS（NPS/Adams）",
+    "url": "https://commons.wikimedia.org/wiki/File:Beaver_Dam_(40351397350).jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "burrow": {
+    "file": "burrow.jpg",
+    "alt": "草坡下有一个黑乎乎的兔子洞口，细细的草根从洞口上方垂下来。",
+    "caption": "顺着垂下来的草根往下看，洞口里面和外面哪里更亮？",
+    "author": "Brammers",
+    "url": "https://commons.wikimedia.org/wiki/File:Rabbit_burrow_entrance.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
   }
 }

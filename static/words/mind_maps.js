@@ -551,7 +551,13 @@
     stopAudio();
     round.revealed = true;
     paint();
-    (listening() ? listen : quiz).querySelector('.mm-primary').focus();
+    const letters = mode === 'partner' && quiz.querySelector('.mm-letters');
+    if (letters) {
+      letters.querySelector('button').focus({preventScroll: true});
+      letters.closest('.mm-partner-model').scrollIntoView({block: 'nearest', behavior: 'instant'});
+    } else {
+      (listening() ? listen : quiz).querySelector('.mm-primary').focus();
+    }
   }
 
   // 选英文和听音配对都从另一整列出题，单题重练也不缩小范围。
@@ -727,6 +733,49 @@
     return card;
   }
 
+  // 配对后再从长词中找短词。两种出题方向都用同一组字母。
+  function hiddenWord(node, target) {
+    const [short, long] = nodes.indexOf(node) < nodes.length / 2 ? [node.en, target.en] : [target.en, node.en];
+    const question = round.question;
+    const start = long.indexOf(short);
+    const task = element('div');
+    const title = element('h3', '点一下 ' + short + ' 在 ' + long + ' 里开始的位置。');
+    const row = element('div', '', 'mm-letters');
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', title.textContent);
+    const status = element('div', '', 'mm-feedback');
+    status.setAttribute('role', 'status');
+    function show() {
+      const from = question.letter;
+      const found = from === start;
+      const chunk = long.slice(from, from + short.length);
+      [...row.children].forEach((key, index) => {
+        key.classList.toggle('is-picked', index >= from && index < from + short.length);
+        if (found) {
+          key.setAttribute('aria-disabled', 'true');
+          key.tabIndex = -1;
+        }
+      });
+      row.classList.toggle('is-found', found);
+      status.textContent = found
+        ? '找到了！第 ' + (from + 1) + ' 到第 ' + (from + short.length) + ' 个字母连起来就是 ' + short + '。'
+        : '这里是 ' + chunk + '。再找找连续的 ' + short + '。';
+    }
+    [...long].forEach((letter, index) => {
+      const key = button(letter, () => {
+        if (question.letter === start) return;
+        question.letter = index;
+        if (index !== start) round.again.add(node);
+        show();
+      });
+      key.setAttribute('aria-label', '第 ' + (index + 1) + ' 个字母 ' + letter);
+      row.append(key);
+    });
+    if (question.letter !== undefined) show();
+    task.append(title, row, status);
+    return task;
+  }
+
   function findPartner() {
     const node = round.pool[round.done.size];
     const target = byId.get(node.partner.id);
@@ -742,6 +791,8 @@
         pair.dataset.say = node.en + ', ' + target.en + '.';
         pair.prepend($('.mm-hub svg').cloneNode(true));
         model.append(pair);
+      } else if (map.id === 'hidden') {
+        model.append(hiddenWord(node, target));
       } else {
         model.append(element('h3', '找对了！试着读一读。'));
       }

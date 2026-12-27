@@ -4586,5 +4586,597 @@
     ],
     "audio_partner_prompt": "听乐器找搭档，听搭档找乐器。留意琴身外绷着的四根弦。",
     "listen_prompt": "听到乐器选全图，听到部件或用品选特写。"
+  },
+  {
+    "id": "hidden",
+    "en": "hidden",
+    "zh": "藏起来的",
+    "ipa": "ˈhɪdən",
+    "question": "猫头鹰藏进碗里了？在长词里找出连续的三个字母。",
+    "label": "藏在词里的词",
+    "guide": "用手指盖住长词开头或末尾多出的字母，看看剩下哪个短词。听一听，字母没变，读音也一样吗？到「找搭档」选对英文后，再点出短词从哪里开始。",
+    "photo_prompt": "看图在心里拼出单词。长词里藏着哪三个连续的字母？用它们想起另一张照片。",
+    "nodes": [
+      {
+        "id": "ant",
+        "en": "ant",
+        "zh": "蚂蚁",
+        "ipa": "ænt",
+        "group": "藏在末尾",
+        "hint": "沿着红褐色小虫的身体向左看，找找头上的两根触角。",
+        "note": "把 plant 开头的 p 和 l 遮住，露出的 ant 就是蚂蚁。想象一只小蚂蚁沿着茎往上爬。",
+        "sentence": "An ant climbs up a plant.",
+        "translation": "一只蚂蚁顺着一株植物往上爬。",
+        "photo": "mindmaps/ant",
+        "quiz": {
+          "answer": "ant",
+          "others": [
+            "owl",
+            "pea"
+          ]
+        },
+        "partner": {
+          "id": "plant",
+          "prompt": "蚂蚁的英文藏在哪个长词的末尾？看图找一株长着绿叶的小苗。"
+        }
+      },
+      {
+        "id": "car",
+        "en": "car",
+        "zh": "小汽车",
+        "ipa": "kɑːr",
+        "group": "藏在开头",
+        "hint": "看两扇车门和车身下的轮子，想想谁能载你去兜风。",
+        "note": "试着把一根大胡萝卜想成小汽车。carrot 开头三个字母正好拼成 car，两个词里的元音却读得不一样。",
+        "sentence": "A carrot rolls under the car.",
+        "translation": "一根胡萝卜滚到了小汽车底下。",
+        "photo": "prepositions/car",
+        "quiz": {
+          "answer": "car",
+          "others": [
+            "pea",
+            "owl"
+          ]
+        },
+        "partner": {
+          "id": "carrot",
+          "prompt": "小汽车的三个字母，藏在哪种长在土里的蔬菜的英文开头？"
+        }
+      },
+      {
+        "id": "owl",
+        "en": "owl",
+        "zh": "猫头鹰",
+        "ipa": "aʊl",
+        "group": "藏在末尾",
+        "hint": "两只眼睛都朝前，眼睛中间有一张弯弯的短嘴。",
+        "note": "拿掉 bowl 开头的 b，剩下 owl。点读这两个词，听听 /boʊl/ 和 /aʊl/ 中间的元音有什么不同。",
+        "sentence": "The owl sits beside a bowl.",
+        "translation": "猫头鹰坐在一只碗旁边。",
+        "photo": "mindmaps/owl",
+        "quiz": {
+          "answer": "owl",
+          "others": [
+            "ant",
+            "car"
+          ]
+        },
+        "partner": {
+          "id": "bowl",
+          "prompt": "猫头鹰的英文前面添一个字母，就变成了哪种能盛汤的餐具？"
+        }
+      },
+      {
+        "id": "pea",
+        "en": "pea",
+        "zh": "一颗豌豆",
+        "ipa": "piː",
+        "group": "藏在开头",
+        "hint": "在打开的豆荚里，指一指其中一颗圆圆的绿色小豆。",
+        "note": "指着豆荚正中间的一颗，说 a pea。听听 pea 和 peach，后一个词的末尾多出了 /tʃ/ 的声音。",
+        "sentence": "A pea is smaller than a peach.",
+        "translation": "一颗豌豆比一个桃子小。",
+        "photo": "mindmaps/pea",
+        "quiz": {
+          "answer": "pea",
+          "others": [
+            "bowl",
+            "car"
+          ]
+        },
+        "partner": {
+          "id": "peach",
+          "prompt": "一颗豌豆和一个大水果比大小。哪个水果的英文用豌豆的三个字母开头？"
+        }
+      },
+      {
+        "id": "plant",
+        "en": "plant",
+        "zh": "植物",
+        "ipa": "plænt",
+        "group": "藏在末尾",
+        "hint": "两片浅绿色的大叶子中间，又冒出了更小的叶子。",
+        "note": "指着小苗说 a plant。plant 也能表示种植，试着边做埋种子的动作边说 plant a seed。",
+        "sentence": "I water the plant every morning.",
+        "translation": "我每天早晨都给这株植物浇水。",
+        "photo": "looking/sprout",
+        "quiz": {
+          "answer": "plant",
+          "others": [
+            "car",
+            "owl"
+          ]
+        },
+        "partner": {
+          "id": "ant",
+          "prompt": "把植物的英文开头两个字母盖住，剩下的字母拼出哪种六条腿的小虫？"
+        }
+      },
+      {
+        "id": "carrot",
+        "en": "carrot",
+        "zh": "胡萝卜",
+        "ipa": "ˈkerət",
+        "group": "藏在开头",
+        "hint": "找一找橙色、长长的、一头细细的蔬菜。",
+        "note": "圈出 carrot 开头的 car，再数一数整个词有几个 r。写到第一个 r 时别停，后面还有一个。",
+        "sentence": "I cut the carrot into thin slices.",
+        "translation": "我把胡萝卜切成薄片。",
+        "photo": "mindmaps/carrot",
+        "quiz": {
+          "answer": "carrot",
+          "others": [
+            "owl",
+            "car"
+          ]
+        },
+        "partner": {
+          "id": "car",
+          "prompt": "只留下胡萝卜英文的前三个字母，会变成哪种有车轮的交通工具？"
+        }
+      },
+      {
+        "id": "bowl",
+        "en": "bowl",
+        "zh": "碗",
+        "ipa": "boʊl",
+        "group": "藏在末尾",
+        "hint": "开口宽，底部窄，弯弯的碗壁可以盛住汤。",
+        "note": "用两只手拢成一个碗，读 bowl。拿掉 b 就能看见 owl。这是字母碰巧排在一起，碗的意思和猫头鹰无关。",
+        "sentence": "I pour soup into the bowl.",
+        "translation": "我把汤倒进碗里。",
+        "photo": "mindmaps/bowl",
+        "quiz": {
+          "answer": "bowl",
+          "others": [
+            "car",
+            "peach"
+          ]
+        },
+        "partner": {
+          "id": "owl",
+          "prompt": "拿掉碗的英文开头那个字母，会出现哪种眼睛朝前的鸟？"
+        }
+      },
+      {
+        "id": "peach",
+        "en": "peach",
+        "zh": "桃子",
+        "ipa": "piːtʃ",
+        "group": "藏在开头",
+        "hint": "想想哪种水果摸起来有细绒毛，果肉中间有一颗硬核。",
+        "note": "先拼 pea，再添上 ch。把 ch 当成一组，最后只发一个 /tʃ/ 的音。说两个桃子时要加 es，写成 peaches。",
+        "sentence": "The peach has a big pit inside.",
+        "translation": "这个桃子里面有一颗大果核。",
+        "photo": "mindmaps/peach",
+        "quiz": {
+          "answer": "peach",
+          "others": [
+            "ant",
+            "bowl"
+          ]
+        },
+        "partner": {
+          "id": "pea",
+          "prompt": "盖住桃子英文的最后两个字母，哪种能在豆荚里找到的小豆子露出来了？"
+        }
+      }
+    ],
+    "audio_partner_prompt": "听到一个词，想想怎么拼，再选出和它共用三个连续字母的搭档照片。"
+  },
+  {
+    "id": "wear",
+    "en": "wear",
+    "zh": "穿着，戴着",
+    "ipa": "wer",
+    "question": "从头到脚指一指，这些东西穿戴在哪里？",
+    "label": "穿戴在哪里",
+    "guide": "从头到脚指一指，说出身体部位和穿戴物。想想头盔戴在头上用 on，腰带围着腰又该用哪个词？",
+    "photo_prompt": "看身体部位，做出穿戴的动作。再看物品，指一指它穿戴在什么地方。",
+    "nodes": [
+      {
+        "id": "head",
+        "en": "head",
+        "zh": "头",
+        "ipa": "hed",
+        "group": "护住头",
+        "hint": "看侧面的轮廓，沿着额头、鼻尖和下巴画一条线。",
+        "note": "指着自己的头说 my head。换成你的头就说 your head。戴好头盔，做个点头的动作。",
+        "sentence": "I wear a helmet on my head.",
+        "translation": "我头上戴着一顶头盔。",
+        "photo": "mindmaps/head",
+        "quiz": {
+          "answer": "head",
+          "others": [
+            "wrist",
+            "foot"
+          ]
+        },
+        "partner": {
+          "id": "helmet",
+          "prompt": "哪样东西有硬壳，戴在头上能起保护作用？"
+        }
+      },
+      {
+        "id": "wrist",
+        "en": "wrist",
+        "zh": "手腕",
+        "ipa": "rɪst",
+        "group": "绕手腕",
+        "hint": "转一转手掌，看看手掌和前臂相接的地方。",
+        "note": "像转手腕一样画个小圈，读 wrist。开头的 w 不发音，和写字 write 开头的 wr 一样。",
+        "sentence": "She wears a bracelet on her wrist.",
+        "translation": "她手腕上戴着一条手链。",
+        "photo": "mindmaps/wrist",
+        "quiz": {
+          "answer": "wrist",
+          "others": [
+            "head",
+            "foot"
+          ]
+        },
+        "partner": {
+          "id": "bracelet",
+          "prompt": "哪件首饰可以绕着手腕戴一圈？"
+        }
+      },
+      {
+        "id": "waist",
+        "en": "waist",
+        "zh": "腰",
+        "ipa": "weɪst",
+        "group": "系在腰间",
+        "hint": "找找粉色软尺，想一想它围着身体的哪个部位。",
+        "note": "用手比一比腰围。on my head 表示在头上，around my waist 表示围着我的腰。读完 waist 要收好末尾的 /st/。",
+        "sentence": "I wear a belt around my waist.",
+        "translation": "我腰间系着一条腰带。",
+        "photo": "mindmaps/waist",
+        "quiz": {
+          "answer": "waist",
+          "others": [
+            "head",
+            "wrist"
+          ]
+        },
+        "partner": {
+          "id": "belt",
+          "prompt": "裤子有点松，哪样长条形的东西能绕腰一圈，再用扣子扣好？"
+        }
+      },
+      {
+        "id": "foot",
+        "en": "foot",
+        "zh": "一只脚",
+        "ipa": "fʊt",
+        "group": "穿在脚上",
+        "hint": "找出脚跟和脚趾，它们之间连着脚掌。",
+        "note": "抬起一只脚说 one foot，再把两只脚放在一起说 two feet。注意中间的两个元音字母一起变了。",
+        "sentence": "I wear a boot on each foot.",
+        "translation": "我每只脚上都穿着一只靴子。",
+        "photo": "mindmaps/foot",
+        "quiz": {
+          "answer": "foot",
+          "others": [
+            "wrist",
+            "head"
+          ]
+        },
+        "partner": {
+          "id": "boot",
+          "prompt": "哪样东西有鞋底，还有高高的靴筒，能穿在脚上？"
+        }
+      },
+      {
+        "id": "helmet",
+        "en": "helmet",
+        "zh": "头盔",
+        "ipa": "ˈhelmət",
+        "group": "护住头",
+        "hint": "银灰色的硬壳上有红色线条，还开着长长的通风孔。",
+        "note": "做个把头盔戴上的动作，说 put on a helmet。已经戴着它骑车时，就可以用 wear a helmet。",
+        "sentence": "I wear a helmet when I ride my bike.",
+        "translation": "我骑自行车时戴着头盔。",
+        "photo": "mindmaps/helmet",
+        "quiz": {
+          "answer": "helmet",
+          "others": [
+            "boot",
+            "belt"
+          ]
+        },
+        "partner": {
+          "id": "head",
+          "prompt": "头盔里面的软垫贴着哪里？想一想点头时，头盔跟着什么一起动。"
+        }
+      },
+      {
+        "id": "bracelet",
+        "en": "bracelet",
+        "zh": "手链",
+        "ipa": "ˈbreɪslət",
+        "group": "绕手腕",
+        "hint": "彩色珠子串成了一圈，下面还挂着一个圆形吊坠。",
+        "note": "先说 a bracelet，再加上位置 on my wrist。试着换一只手，分别说 my left wrist 和 my right wrist。",
+        "sentence": "My bracelet slips down to my hand.",
+        "translation": "我的手链滑到了手上。",
+        "photo": "mindmaps/bracelet",
+        "quiz": {
+          "answer": "bracelet",
+          "others": [
+            "helmet",
+            "boot"
+          ]
+        },
+        "partner": {
+          "id": "wrist",
+          "prompt": "戴手链时，手链通常围着手和前臂相连的哪个部位？"
+        }
+      },
+      {
+        "id": "belt",
+        "en": "belt",
+        "zh": "腰带",
+        "ipa": "belt",
+        "group": "系在腰间",
+        "hint": "黑色长带子卷了几圈，找找左边银色的金属扣。",
+        "note": "穿着时用 wear a belt。想把腰带扣好，可以说 fasten the belt。读 belt 时别丢掉最后的 /t/。",
+        "sentence": "I tighten my belt to keep my pants up.",
+        "translation": "我把腰带系紧，免得裤子往下掉。",
+        "photo": "mindmaps/belt",
+        "quiz": {
+          "answer": "belt",
+          "others": [
+            "helmet",
+            "bracelet"
+          ]
+        },
+        "partner": {
+          "id": "waist",
+          "prompt": "把腰带穿过裤子上的小带圈，它围住了身体的哪个部位？"
+        }
+      },
+      {
+        "id": "boot",
+        "en": "boot",
+        "zh": "靴子",
+        "ipa": "buːt",
+        "group": "穿在脚上",
+        "hint": "从鞋底往上看，靴筒比普通鞋的鞋帮高。",
+        "note": "用手指指一只靴子说 a boot，一双是 a pair of boots。对比 foot 和 boot，同样写 oo，发音却不同。",
+        "sentence": "I shake a pebble out of my boot.",
+        "translation": "我从靴子里抖出一颗小石子。",
+        "photo": "mindmaps/boot",
+        "quiz": {
+          "answer": "boot",
+          "others": [
+            "belt",
+            "bracelet"
+          ]
+        },
+        "partner": {
+          "id": "foot",
+          "prompt": "把靴子穿好后，靴底托着身体的哪个部位？"
+        }
+      }
+    ],
+    "audio_partner_prompt": "听到身体部位，选穿戴物。听到穿戴物，找相应的位置。"
+  },
+  {
+    "id": "builder",
+    "en": "builder",
+    "zh": "建造者",
+    "ipa": "ˈbɪldɚ",
+    "question": "谁会织网，谁能在水里筑坝？",
+    "label": "动物建造师",
+    "guide": "先看右边的作品，想想要用什么材料、怎么做。再找出左边的建造者。用手演一演搭、织、筑、挖四个动作，说出一对英文词。",
+    "photo_prompt": "先看树枝、细丝、草茎或泥土，猜猜作品是怎么做成的。再说出动物和作品的英文。",
+    "nodes": [
+      {
+        "id": "bird",
+        "en": "bird",
+        "zh": "鸟",
+        "ipa": "bɝːd",
+        "group": "搭个巢",
+        "hint": "看看橙褐色的胸脯，嘴里还衔着一团干草。",
+        "note": "这只美洲知更鸟用嘴衔来材料。说一只鸟用 a bird，说它在搭巢可以用 builds a nest。并非所有鸟都搭这种碗形的巢。",
+        "sentence": "The bird builds a nest with grass.",
+        "translation": "这只鸟用草搭了一个巢。",
+        "photo": "mindmaps/bird",
+        "quiz": {
+          "answer": "bird",
+          "others": [
+            "beaver",
+            "rabbit"
+          ]
+        },
+        "partner": {
+          "id": "nest",
+          "prompt": "这只鸟衔来草茎，能把它们围成什么来放鸟蛋？"
+        }
+      },
+      {
+        "id": "spider",
+        "en": "spider",
+        "zh": "蜘蛛",
+        "ipa": "ˈspaɪdɚ",
+        "group": "织张网",
+        "hint": "找找背上的白斑，再数一数它有几条腿。",
+        "note": "蜘蛛有八条腿。用手指画出从中心向外伸的丝线，说 spin a web。也有蜘蛛不靠结网来捕食。",
+        "sentence": "The spider spins a web to catch flies.",
+        "translation": "这只蜘蛛织网来捉苍蝇。",
+        "photo": "mindmaps/spider",
+        "quiz": {
+          "answer": "spider",
+          "others": [
+            "bird",
+            "rabbit"
+          ]
+        },
+        "partner": {
+          "id": "web",
+          "prompt": "这只蜘蛛把吐出的丝连在一起，织出什么来捕捉飞虫？"
+        }
+      },
+      {
+        "id": "beaver",
+        "en": "beaver",
+        "zh": "河狸",
+        "ipa": "ˈbiːvɚ",
+        "group": "筑道坝",
+        "hint": "前爪靠近胸口，两脚之间伸出一条又宽又扁的尾巴。",
+        "note": "看到啃下来的树枝，就想想河狸。beaver 的第一个音节读得重。河狸能用树枝和泥筑坝，让水流慢下来。",
+        "sentence": "The beaver builds a dam with sticks.",
+        "translation": "这只河狸用树枝筑起一道坝。",
+        "photo": "mindmaps/beaver",
+        "quiz": {
+          "answer": "beaver",
+          "others": [
+            "spider",
+            "bird"
+          ]
+        },
+        "partner": {
+          "id": "dam",
+          "prompt": "河狸把树枝横着堆在水道里，筑起什么让水流慢下来？"
+        }
+      },
+      {
+        "id": "rabbit",
+        "en": "rabbit",
+        "zh": "兔子",
+        "ipa": "ˈræbɪt",
+        "group": "挖个洞",
+        "hint": "耳朵长长的，后腿适合蹬地跳跃。",
+        "note": "看到两只长耳朵，记得 rabbit 中间也有两个 b。欧洲兔会挖地洞，有些洞道还彼此相通。",
+        "sentence": "The rabbit digs a burrow in the ground.",
+        "translation": "这只兔子在地上挖了一个洞。",
+        "photo": "mindmaps/rabbit",
+        "quiz": {
+          "answer": "rabbit",
+          "others": [
+            "bird",
+            "spider"
+          ]
+        },
+        "partner": {
+          "id": "burrow",
+          "prompt": "这只兔子用爪子刨开泥土，挖出什么藏身？"
+        }
+      },
+      {
+        "id": "nest",
+        "en": "nest",
+        "zh": "鸟巢",
+        "ipa": "nest",
+        "group": "搭个巢",
+        "hint": "草茎围成一个小碗，中间躺着三枚蓝色的蛋。",
+        "note": "看看草茎围出的边沿。蛋在巢里用 in the nest，巢在树上则可以说 in the tree。",
+        "sentence": "Three blue eggs lie in the nest.",
+        "translation": "鸟巢里有三枚蓝色的蛋。",
+        "photo": "mindmaps/nest",
+        "quiz": {
+          "answer": "nest",
+          "others": [
+            "dam",
+            "web"
+          ]
+        },
+        "partner": {
+          "id": "bird",
+          "prompt": "哪位建造者能用嘴衔来草茎，在这个巢中产下蓝色的蛋？"
+        }
+      },
+      {
+        "id": "web",
+        "en": "web",
+        "zh": "蜘蛛网",
+        "ipa": "web",
+        "group": "织张网",
+        "hint": "细丝从中间伸向四周，还有一圈圈的线把它们连起来。",
+        "note": "用手指从网的中心沿着一根丝向外走。web 在这里是蜘蛛网，电脑上常说的 the Web 则指万维网。",
+        "sentence": "A fly gets stuck in the web.",
+        "translation": "一只苍蝇被粘在了蜘蛛网上。",
+        "photo": "mindmaps/web",
+        "quiz": {
+          "answer": "web",
+          "others": [
+            "burrow",
+            "nest"
+          ]
+        },
+        "partner": {
+          "id": "spider",
+          "prompt": "谁有八条腿，会吐出细丝织成这样的网？"
+        }
+      },
+      {
+        "id": "dam",
+        "en": "dam",
+        "zh": "坝",
+        "ipa": "dæm",
+        "group": "筑道坝",
+        "hint": "一排树枝横在水道中间，比一比两边水面的样子。",
+        "note": "坝能拦住一部分水，坝后可能积起池塘。河狸还会另搭巢屋，别把拦水的 dam 当成它睡觉的房子。",
+        "sentence": "Water flows over the dam.",
+        "translation": "水从坝顶流过。",
+        "photo": "mindmaps/dam",
+        "quiz": {
+          "answer": "dam",
+          "others": [
+            "nest",
+            "web"
+          ]
+        },
+        "partner": {
+          "id": "beaver",
+          "prompt": "哪位建造者有宽扁的尾巴，能啃下树枝来筑坝？"
+        }
+      },
+      {
+        "id": "burrow",
+        "en": "burrow",
+        "zh": "地洞",
+        "ipa": "ˈbɝːoʊ",
+        "group": "挖个洞",
+        "hint": "洞口上方垂着草根，洞道一直伸进土里。",
+        "note": "从洞口想象一下地下的通道。burrow 可以指动物挖的洞，也能表示打洞。说钻进洞里用 into the burrow。",
+        "sentence": "A rabbit hides in its burrow.",
+        "translation": "一只兔子躲在自己的地洞里。",
+        "photo": "mindmaps/burrow",
+        "quiz": {
+          "answer": "burrow",
+          "others": [
+            "web",
+            "dam"
+          ]
+        },
+        "partner": {
+          "id": "rabbit",
+          "prompt": "谁有一对长耳朵，会在泥土里挖出这样的洞道？"
+        }
+      }
+    ],
+    "audio_partner_prompt": "听到动物，找它的作品。听到作品，找在这里搭、织、筑或挖出它的动物。",
+    "listen_prompt": "听到动物选动物的近照，听到作品选没有动物的那一张。"
   }
 ]

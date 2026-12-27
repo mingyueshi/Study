@@ -20,8 +20,9 @@ MAP_SIZES = {
     'sea': 8, 'material': 8, 'habitat': 8,
     'body': 8, 'opposite': 8, 'tool': 8,
     'letter': 8, 'menu': 8, 'music': 8,
+    'hidden': 8, 'wear': 8, 'builder': 8,
 }
-AUDIO_PARTNER_MAPS = {'letter', 'menu', 'music'}
+AUDIO_PARTNER_MAPS = {'letter', 'menu', 'music', 'hidden', 'wear', 'builder'}
 COVER_MAPS = {'body', 'opposite', 'tool'} | AUDIO_PARTNER_MAPS
 CONNECT_MAPS = {'sea', 'material', 'habitat'} | COVER_MAPS
 LISTEN_MAPS = {'weather', 'job', 'rhyme'} | CONNECT_MAPS
@@ -171,6 +172,15 @@ def validate(data):
                 if key in AUDIO_PARTNER_MAPS and index < size // 2:
                     require(re.search(r"\b" + re.escape(opposite['en']) + r"\b", node['sentence']),
                             f'{location} 听音配对的左列例句需要同时包含两个词')
+        if key == 'hidden':
+            # 只有一组连续的三个字母能配上同行短词，反向从整列选也须唯一。
+            half = size // 2
+            for short, long in zip(nodes[:half], nodes[half:]):
+                term = short['en']
+                matches = [row['en'] for row in nodes[half:] if term in row['en']]
+                require(len(term) == 3 and len(long['en']) > 3 and matches == [long['en']]
+                        and long['en'].find(term) == long['en'].rfind(term),
+                        f"hidden/{term} 需要在唯一的同行长词中连续出现一次")
         maps.append({**chart, 'nodes': nodes})
     return maps
 

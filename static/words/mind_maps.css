@@ -98,7 +98,7 @@
 .mm:is([data-map="breakfast"],[data-map="material"],[data-map="opposite"]) .mm-hub strong { font-size: clamp(18px, 3.03cqw, 41px); }
 .mm:is([data-map="breakfast"],[data-map="opposite"]) .mm-hub svg { order: -1; margin: 0; }
 .mm[data-map="weather"] .mm-hub strong { font-size: clamp(19px, 3.6cqw, 48px); }
-.mm[data-map="habitat"] .mm-hub strong { font-size: clamp(18px, 3.24cqw, 46px); }
+.mm:is([data-map="habitat"],[data-map="hidden"],[data-map="builder"]) .mm-hub strong { font-size: clamp(18px, 3.24cqw, 46px); }
 .mm-hub span { font-size: var(--small); }
 .mm-hub span[lang] { color: #d4ebe3; font-size: clamp(14px, 1.6cqw, 22px); }
 .mm-hub svg { margin-top: 3px; color: #ffdf96; }
@@ -144,6 +144,9 @@
 .mm[data-map="letter"] :is([data-key="bat"],[data-key="hat"],[data-key="sock"],[data-key="pear"]) img,
 .mm[data-map="menu"] :is([data-key="acorn"],[data-key="fish"],[data-key="penguin"]) img,
 .mm[data-map="music"] [data-key] img,
+.mm[data-map="hidden"] :is([data-key="ant"],[data-key="car"],[data-key="pea"],[data-key="carrot"],[data-key="bowl"],[data-key="peach"]) img,
+.mm[data-map="wear"] [data-key] img,
+.mm[data-map="builder"] :is([data-key="beaver"],[data-key="rabbit"]) img,
 .mm[data-map="weather"] :is([data-key="cap"],[data-key="kite"],[data-key="umbrella"]) img,
 .mm[data-map="job"] [data-key="brush"] img,
 .mm[data-map="rhyme"] :is([data-key="key"],[data-key="bell"],[data-key="shell"]) img,
@@ -235,6 +238,16 @@
 .mm-partner-model { grid-column: 1 / -1; text-align: center; padding: 16px; background: var(--soft); border-radius: 16px; }
 .mm-partner-model .mm-pair { margin: 4px 0; justify-content: center; }
 .mm-partner-model .mm-primary { margin-top: 12px; }
+.mm-letters { display: flex; justify-content: center; gap: 4px; margin: 12px 0 8px; }
+.mm-letters + .mm-feedback { min-height: 1.45em; }
+.mm-letters button {
+  width: 2em; min-height: 44px; border: 2px solid var(--line); border-radius: 10px;
+  background: var(--card); font-size: 1.25em; font-weight: 750;
+}
+.mm-letters:not(.is-found) button:hover, .mm-letters .is-picked { border-color: var(--green); }
+.mm-letters .is-picked { text-decoration: underline; text-underline-offset: .16em; }
+.mm-letters.is-found button { cursor: default; }
+.mm-letters.is-found .is-picked { background: var(--leaf); border-color: var(--leaf); color: white; }
 .mm-connect {
   display: grid; grid-template-columns: 37% 26% 37%; padding: 10px max(3cqw, (100% - 1120px) / 2);
   border-radius: 0 0 22px 22px; border-bottom: 0;

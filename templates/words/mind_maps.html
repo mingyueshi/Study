@@ -2,10 +2,10 @@
 {% block title %}{{ current.en }} · 英语单词思维导图 · 乐学堂{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'study_topics/reading.css' %}?v=37b1aaceb767">
-<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=3e85981ee88d">
+<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=4724cfe7a373">
 <script src="{% static 'speech.js' %}" defer></script>
 <script src="{% static 'tts.js' %}" defer></script>
-<script src="{% static 'words/mind_maps.js' %}?v=744e5c25b282" defer></script>
+<script src="{% static 'words/mind_maps.js' %}?v=cb3e7ad1aeec" defer></script>
 {{ maps|json_script:'mind-maps-data' }}
 <div class="mm" data-map="{{ current.id }}" data-selected="{{ selected.id|default:'' }}" data-mode="look">
   <svg class="mm-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -138,6 +138,15 @@
         {% elif current.id == 'music' %}
         <a href="?map=play&amp;node=piano">弹钢琴用哪个动词？</a>
         <a href="{% url 'english-learn' %}">学会弹和每天练，英语怎么说？</a>
+        {% elif current.id == 'hidden' %}
+        <a href="?map=letter">只换第一个字母能变出什么？</a>
+        <a href="?map=sea">海洋动物的名字能拆成哪些词？</a>
+        {% elif current.id == 'wear' %}
+        <a href="{% url 'english-wear' %}">穿上和穿着怎么区分？</a>
+        <a href="?map=weather&amp;node=gloves">下雪天，手上戴什么？</a>
+        {% elif current.id == 'builder' %}
+        <a href="?map=habitat">哪些动物生活在池塘里？</a>
+        <a href="?map=tree&amp;node=branch">鸟巢可能搭在树的哪里？</a>
         {% endif %}
         <a href="{% url 'scenario-words' %}">场景单词</a>
       </nav>

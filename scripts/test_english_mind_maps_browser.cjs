@@ -6,7 +6,7 @@ const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const url = new URL('/words/maps/', process.argv[2] || 'http://127.0.0.1:8012');
 const maps = require('../content_sources/english-mind-maps.json');
 const photos = require('../content_sources/english-mindmaps-photos.json');
-const audioPartnerMaps = ['letter', 'menu', 'music'];
+const audioPartnerMaps = ['letter', 'menu', 'music', 'hidden', 'wear', 'builder'];
 const coverMaps = ['body', 'opposite', 'tool', ...audioPartnerMaps];
 const connectMaps = ['sea', 'material', 'habitat', ...coverMaps];
 const listenMaps = ['weather', 'job', 'rhyme', ...connectMaps];
@@ -445,8 +445,9 @@ async function partner(page, map) {
     assert.equal(await part.locator('img').count(), 1);
     assert.equal(await part.locator('[data-say]').getAttribute('data-say'), cue.en);
     assert.equal(await pairAudio.count(), 0);
-    if (!index) {
-      retry = cue;
+    if (!index) retry = cue;
+    // hidden 首题只点错字母，单独验证这个错误也会触发重练。
+    if (!index && map.id !== 'hidden') {
       await pick(options.find(text => text !== target.en));
       assert((await page.innerText('#mm-message')).includes(target.hint));
       assert.equal(await page.innerText('#mm-count'), '已完成 0 / ' + map.nodes.length);
@@ -457,7 +458,30 @@ async function partner(page, map) {
       assert((await page.innerText('#mm-message')).includes(target.hint));
     }
     await pick(target.en);
-    assert.equal(await part.locator('.mm-primary:focus').count(), 1);
+    if (map.id === 'hidden') {
+      const [short, long] = word.length === 3 ? [word, target.en] : [target.en, word];
+      const letters = part.locator('.mm-letters button');
+      const start = long.indexOf(short);
+      const marked = part.locator('.mm-letters .is-picked');
+      assert.deepEqual(await letters.allTextContents(), [...long]);
+      assert.equal(await part.locator('.mm-letters button:focus').count(), 1);
+      assert.equal(await marked.count(), 0);
+      if (!index) {
+        await letters.last().press('Enter');
+        assert.equal(await marked.count(), 1);
+        assert.match(await part.innerText('.mm-feedback'), /再找找/);
+        await mode(page, 'look');
+        await mode(page, 'partner');
+        assert.equal(await marked.count(), 1);
+      }
+      await letters.nth(start).press('Space');
+      assert.deepEqual(await marked.allTextContents(), [...short]);
+      assert.match(await part.innerText('.mm-feedback'), /找到了/);
+      assert.equal(await part.locator('.mm-letters [aria-disabled="true"]').count(), long.length);
+    } else {
+      assert.equal(await part.locator('.mm-primary:focus').count(), 1);
+      assert.equal(await part.locator('.mm-letters').count(), 0);
+    }
     if (!index) {
       await mode(page, 'look');
       await mode(page, 'partner');
