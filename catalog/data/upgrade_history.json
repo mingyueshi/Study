@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "efb65d37f34524e08f274b5af1e06cc4af6e565e",
+      "date": "2026-12-27",
+      "title": "多音字换题改用表单，启用公开页压缩和全站爬虫拦截"
+    },
+    {
       "revision": "ce6289d706f1f164251a70387dc70084ca64242c",
       "date": "2026-12-27",
       "title": "词以类聚新增 243 道语境写词题，完善换句练习和掌握记录"
