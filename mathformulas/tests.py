@@ -11,6 +11,7 @@ from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
 from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
+from config.test_helpers import assert_home_contains
 
 from . import content
 
@@ -203,7 +204,4 @@ class HomePageEntryTests(TestCase):
     """首页专题卡：数学卡可点达公式页（注册即渲染，模板零硬编码）。"""
 
     def test_special_entry_on_home(self):
-        response = self.client.get(reverse('home'))
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, '数学公式')
-        self.assertContains(response, reverse('math-formulas'))
+        assert_home_contains(self, '<h3>数学公式</h3>', f'href="{reverse("math-formulas")}"')

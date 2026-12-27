@@ -6,6 +6,7 @@ from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 from django.utils.html import escape
 
+from config.test_helpers import assert_home_contains
 from . import bring
 
 
@@ -112,10 +113,11 @@ class BringTopicTests(SimpleTestCase):
 
 class BringEntryTests(TestCase):
     def test_catalogue_grammar_and_mnemonic_entries(self):
-        for route, params in [('home', {'area': 'english'}), ('grammar', {}),
-                              ('grammar', {'chapter': 'basics'}), ('english-mnemonics', {})]:
+        links = ('href="/english-bring/"', 'href="/english-speaking/"')
+        assert_home_contains(self, *links, area='english')
+        for route, params in [('grammar', {}), ('grammar', {'chapter': 'basics'}), ('english-mnemonics', {})]:
             with self.subTest(route=route, params=params):
                 response = self.client.get(reverse(route), params)
-                self.assertContains(response, 'href="/english-bring/"')
-                self.assertContains(response, 'href="/english-speaking/"')
+                for link in links:
+                    self.assertContains(response, link)
         self.assertContains(self.client.get(reverse('english-mnemonics')), 'id="bring-take"', count=1)

@@ -6,6 +6,7 @@ from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 from django.utils.html import escape
 
+from config.test_helpers import assert_home_contains
 from . import go
 
 
@@ -125,7 +126,7 @@ class GoContentTests(SimpleTestCase):
 class GoEntryTests(TestCase):
     def test_topic_is_linked_from_english_home_and_grammar(self):
         link = f'href="{reverse("english-go")}"'
-        self.assertContains(self.client.get(reverse('home'), {'area': 'english'}), link)
+        assert_home_contains(self, link, area='english')
         self.assertContains(self.client.get(reverse('grammar')), link, count=1)
         # 冠词章页也交接到本专题。
         self.assertContains(self.client.get(reverse('grammar'), {'chapter': 'articles'}), link, count=1)

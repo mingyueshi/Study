@@ -6,6 +6,7 @@ from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 from django.utils.html import escape
 
+from config.test_helpers import assert_home_contains
 from . import looking
 
 
@@ -218,7 +219,7 @@ class LookingContentTests(SimpleTestCase):
 class LookingEntryTests(TestCase):
     def test_topic_is_linked_from_home_grammar_chapter_and_mnemonics(self):
         link = f'href="{reverse("english-looking")}"'
-        self.assertContains(self.client.get(reverse('home'), {'area': 'english'}), link)
+        assert_home_contains(self, link, area='english')
         self.assertContains(self.client.get(reverse('grammar')), link, count=1)
         # 八章里没有讲动词辨析的章，挂在语法初认识章页，排在 in、on、at 之后。
         self.assertContains(self.client.get(reverse('grammar'), {'chapter': 'basics'}), link, count=1)

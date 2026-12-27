@@ -3,6 +3,7 @@ import json
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ImproperlyConfigured
 from django.test import SimpleTestCase, TestCase
+from config.test_helpers import home_pages
 
 from .families import SOURCE, load_spelling_root, validate as validate_families
 
@@ -200,8 +201,10 @@ class TreeEntryTests(TestCase):
             self.client.logout()
 
     def test_english_home_links_to_word_tree(self):
-        page = self.client.get('/', {'area': 'english'})
-        self.assertContains(page, 'href="/words/tree/"')
+        pages = list(home_pages(self, area='english'))
+        matches = [page for page in pages if b'href="/words/tree/"' in page.content]
+        self.assertEqual(len(matches), 1)
+        page = matches[0]
         self.assertContains(page, '拼写家族')
         self.assertContains(page, '词根词缀')
         self.assertContains(page, '构词实验室')

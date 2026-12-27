@@ -7,6 +7,7 @@ from django.templatetags.static import static
 from django.test import SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
 from django.utils.html import escape
+from config.test_helpers import assert_home_contains
 
 from . import mind_maps
 
@@ -433,8 +434,7 @@ class MindMapPageTests(SimpleTestCase):
 
 class MindMapEntryTests(TestCase):
     def test_new_topic_sits_in_english_alongside_the_word_tree(self):
-        page = self.client.get('/', {'area': 'english'})
-        self.assertContains(page, '英语单词思维导图')
-        self.assertContains(page, 'href="/words/maps/"')
-        self.assertContains(page, 'href="/words/tree/"')
+        assert_home_contains(
+            self, '<h3>英语单词思维导图</h3>', 'href="/words/maps/"', 'href="/words/tree/"', area='english',
+        )
         self.assertNotContains(self.client.get('/', {'area': 'math'}), 'href="/words/maps/"')

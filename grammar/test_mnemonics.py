@@ -4,6 +4,7 @@ from django.core.exceptions import ImproperlyConfigured
 from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
+from config.test_helpers import assert_home_contains
 from . import mnemonics
 
 
@@ -40,5 +41,5 @@ class MnemonicsContentTests(SimpleTestCase):
 class MnemonicsEntryTests(TestCase):
     def test_topic_is_linked_from_english_and_grammar(self):
         link = f'href="{reverse("english-mnemonics")}"'
-        self.assertContains(self.client.get(reverse('home'), {'area': 'english'}), link)
+        assert_home_contains(self, link, area='english')
         self.assertContains(self.client.get(reverse('grammar')), link, count=1)

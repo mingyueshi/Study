@@ -3,6 +3,7 @@ import io
 import json
 import tempfile
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.core.exceptions import ValidationError
@@ -10,6 +11,7 @@ from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
 from django.utils.html import escape
+from config.test_helpers import home_pages, next_home_url
 from .entry_registry import SPECIAL_ENTRIES
 from .importing import import_snapshot
 from .models import ContentItem, Grade, Module, Placement, Stage, Subject, Textbook, TextbookBook, TextbookEdition, Unit, \
@@ -261,78 +263,102 @@ class CatalogTests(PlatformFixture):
         self.assertEqual(card['badge'], '2 本学习册')
 
     def test_home_renders_every_registered_special_card(self):
-        """首页专题卡全部由 entry_registry.SPECIAL_ENTRIES 驱动，模板无逐卡硬编码。"""
-        response = self.client.get('/')
-        for spec in SPECIAL_ENTRIES:
-            # 名称里的撇号在页面上会转义，按转义后的样子找。
-            self.assertContains(response, escape(spec['name']))
-            self.assertContains(response, reverse(spec['route']))
-        # 专题卡按注册顺序殿后（数学公式压轴，与奥数挑战同属数学区）。
-        self.assertEqual(response.context['entry_cards'][-1]['name'], '数学公式')
-        self.assertEqual(len(response.context['entry_cards']),
-                         Module.objects.filter(is_active=True).count() + len(SPECIAL_ENTRIES))
-
-    def test_home_batches_after_filtering_and_preserves_card_order(self):
-        for params in ({}, {'area': 'english'}):
-            with self.subTest(params=params):
-                response = self.client.get('/', params)
+        """按首页的翻页链接读完整目录，专题按注册顺序渲染。"""
+        registered = {reverse(spec['route']): spec['name'] for spec in SPECIAL_ENTRIES}
+        pages = list(home_pages(self))
+        expected_total = Module.objects.filter(is_active=True).count() + len(SPECIAL_ENTRIES)
+        card_urls = []
+        for index, response in enumerate(pages, 1):
+            with self.subTest(page=index):
                 cards = response.context['entry_cards']
-                batches = response.context['entry_batches']
-                self.assertEqual([card for batch in batches for card in batch], cards)
-                self.assertTrue(all(len(batch) == 12 for batch in batches[:-1]))
-                self.assertTrue(1 <= len(batches[-1]) <= 12)
-                first, rest = response.content.decode().split('<template>', 1)
-                self.assertEqual(first.count('class="module-card '), 12)
-                self.assertEqual(rest.count('class="module-card '), len(cards) - 12)
-                self.assertContains(response, f'已显示 12 / {len(cards)} 个专题')
-                self.assertContains(response, 'home-topics.js')
+                self.assertEqual(response.context['entry_page'].number, index)
+                self.assertEqual(len(cards), min(12, expected_total - len(card_urls)))
+                self.assertContains(response, 'class="module-card ', count=len(cards))
+                for card in cards:
+                    if card['url'] in registered:
+                        self.assertContains(response, escape(registered[card['url']]))
+                        self.assertContains(response, f'href="{card["url"]}"')
+                card_urls.extend(card['url'] for card in cards)
+        self.assertEqual(len(card_urls), expected_total)
+        self.assertEqual(len(set(card_urls)), expected_total)
+        self.assertEqual(card_urls[-len(registered):], list(registered))
+        self.assertNotContains(pages[0], '数学公式')
+        self.assertNotContains(pages[0], f'href="{reverse("math-formulas")}"')
+        self.assertNotContains(pages[-1], 'more-topics')
 
+    def test_home_only_returns_a_page_after_filtering(self):
+        response = self.client.get('/?area=english&grade=primary-4&topics=all')
+        cards = response.context['entry_cards']
+        self.assertEqual(len(cards), 12)
+        self.assertTrue(all(card['area'] == 'english' for card in cards))
+        self.assertContains(response, 'class="module-card ', count=12)
+        self.assertNotContains(response, 'href="/words/tree/"')
+        self.assertNotContains(response, 'topics=all')
+        self.assertContains(response, 'href="/modules/english/?grade=primary-4"')
+        self.assertContains(response, 'href="?area=math&amp;grade=primary-4"')
+        self.assertContains(response, 'home-topics.js')
         short = self.client.get('/?area=history')
-        self.assertNotContains(short, '<template>')
         self.assertNotContains(short, 'more-topics')
-        self.assertNotContains(short, 'home-topics.js')
 
-    def test_home_fallback_preserves_filter_but_does_not_follow_other_links(self):
-        response = self.client.get('/?area=english&grade=primary-4')
-        self.assertContains(response, 'href="?area=english&amp;grade=primary-4&amp;topics=all#modules-title"')
-        full = self.client.get('/?area=english&grade=primary-4&topics=all')
-        self.assertNotContains(full, '<template>')
-        self.assertNotContains(full, 'more-topics')
-        self.assertContains(full, 'class="module-card ', count=len(response.context['entry_cards']))
-        self.assertContains(full, 'href="/modules/english/?grade=primary-4"')
-        self.assertContains(full, 'href="?area=math&amp;grade=primary-4"')
-        self.assertNotContains(full, 'topics=all')
+    def test_home_next_link_returns_the_same_cards_with_or_without_javascript(self):
+        first = self.client.get('/?area=english&grade=primary-4')
+        next_url = next_home_url(first)
+        next_location = urlsplit(next_url)
+        self.assertEqual(parse_qs(next_location.query), {'area': ['english'], 'grade': ['primary-4'], 'page': ['2']})
+        self.assertEqual(next_location.fragment, 'modules-title')
+        second = self.client.get(next_url)
+        fragment = self.client.get(next_url, headers={'Accept': 'application/json'})
+        self.assertEqual(fragment.status_code, 200)
+        self.assertIn('accept', [value.strip().lower() for value in fragment.headers['Vary'].split(',')])
+        payload = fragment.json()
+        cards = second.context['entry_cards']
+        self.assertEqual(len(cards), 12)
+        self.assertTrue(all(card['area'] == 'english' for card in cards))
+        self.assertEqual(payload['total'], first.context['entry_page'].paginator.count)
+        self.assertEqual(urlsplit(next_home_url(second)).query, urlsplit(payload['next_url']).query)
+        self.assertEqual(payload['html'].count('class="module-card '), len(cards))
+        self.assertContains(second, payload['html'])
+        self.assertContains(second, 'rel="prev"')
+        self.assertContains(second, 'href="?area=math&amp;grade=primary-4"')
+        self.assertNotContains(first, f'<h3>{escape(cards[0]["name"])}</h3>')
+        self.assertNotContains(first, f'href="{cards[0]["url"]}"')
+
+        last_page = first.context['entry_page'].paginator.num_pages
+        last = self.client.get('/', {'area': 'english', 'page': last_page}, headers={'Accept': 'application/json'})
+        self.assertEqual(last.status_code, 200)
+        self.assertEqual(last.json()['next_url'], '')
+        self.assertIn(f'href="{reverse("words-tree")}"', last.json()['html'])
 
     def test_home_questionbank_special_entry_in_heading(self):
         """题库跨学科、内部再分领域：整体入口在专题区标题右侧特殊放置，网格不出现「挑战题库」卡；
         奥数挑战作为数学向专题单独上网格。"""
         response = self.client.get('/')
         self.assertContains(response, reverse('questionbank'))
-        names = [c['name'] for c in response.context['entry_cards']]
+        names = [card['name'] for page in home_pages(self) for card in page.context['entry_cards']]
         self.assertNotIn('挑战题库', names)
         self.assertIn('奥数挑战', names)
 
     def test_grammar_has_one_home_entry_and_follows_module_visibility(self):
         grammar = Module.objects.get(code='grammar')
         grammar_url = reverse('grammar')
-        for params in ({}, {'area': 'english'}):
-            with self.subTest(params=params):
-                response = self.client.get('/', params)
-                cards = response.context['entry_cards']
+        for area in (None, 'english'):
+            with self.subTest(area=area):
+                pages = list(home_pages(self, area=area))
+                cards = [card for page in pages for card in page.context['entry_cards']]
                 urls = [card['url'] for card in cards]
                 self.assertEqual(len(urls), len(set(urls)))
                 grammar_cards = [card for card in cards if card['url'] == grammar_url]
                 self.assertEqual(len(grammar_cards), 1)
                 self.assertEqual(grammar_cards[0]['name'], grammar.name)
-                english_chip = next(chip for chip in response.context['area_chips'] if chip['area'] == 'english')
+                english_chip = next(chip for chip in pages[0].context['area_chips'] if chip['area'] == 'english')
                 self.assertEqual(english_chip['count'], sum(card['area'] == 'english' for card in cards))
 
         grammar.is_active = False
         grammar.save(update_fields=['is_active'])
-        for params in ({}, {'area': 'english'}):
-            with self.subTest(inactive=True, params=params):
-                response = self.client.get('/', params)
-                self.assertNotIn(grammar_url, [card['url'] for card in response.context['entry_cards']])
+        for area in (None, 'english'):
+            with self.subTest(inactive=True, area=area):
+                urls = [card['url'] for page in home_pages(self, area=area) for card in page.context['entry_cards']]
+                self.assertNotIn(grammar_url, urls)
 
     def test_area_filter_single_select(self):
         """专题单选筛选：按 ?area= 过滤卡片，无效值回退全部。"""

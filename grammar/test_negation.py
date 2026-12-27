@@ -6,6 +6,7 @@ from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 from django.utils.html import escape
 
+from config.test_helpers import assert_home_contains
 from . import negation
 
 
@@ -225,7 +226,7 @@ class NegationContentTests(SimpleTestCase):
 class NegationEntryTests(TestCase):
     def test_topic_is_linked_from_home_grammar_chapters_and_mnemonics(self):
         link = 'href="/english-negation/"'
-        self.assertContains(self.client.get(reverse('home'), {'area': 'english'}), link)
+        assert_home_contains(self, link, area='english')
         self.assertContains(self.client.get(reverse('grammar')), link, count=1)
         # 句型变换章讲肯定句变否定句，be 动词章讲 be 的缩写与否定，两章都交接。
         self.assertContains(self.client.get(reverse('grammar'), {'chapter': 'sentences'}), link, count=1)

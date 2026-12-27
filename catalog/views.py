@@ -1,12 +1,13 @@
 import re
-from itertools import batched
 
 from django.core.paginator import Paginator
 from django.db.models import Q, Count
 from django.http import Http404, JsonResponse
 from django.shortcuts import render, get_object_or_404, reverse
+from django.template.loader import render_to_string
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
+from django.views.decorators.vary import vary_on_headers
 from .english_word_links import english_word_expressions, english_word_links
 from .forms import CatalogFilter
 from .entry_registry import entry_for, special_entries
@@ -53,12 +54,11 @@ def units_of_books(books):
     return published_units().filter(textbook_book__in=[b.pk for b in books])
 
 
-def _entry_cards(request, modules, counts):
+def _entry_cards(modules, counts, params):
     """首页入口卡装配：模块卡与专题卡（entry_registry.special_entries）同形，
     模板一个循环渲染；新增玩法只改注册表，不动模板。"""
-    params = request.GET.copy()
+    params = params.copy()
     params.pop('area', None)  # 专题筛选不跟着进模块页链接
-    params.pop('topics', None)
     query = ('?' + params.urlencode()) if params else ''
     cards = []
     for module in modules:
@@ -78,10 +78,9 @@ def _entry_cards(request, modules, counts):
     return cards
 
 
-def _area_url(request, area):
+def _area_url(params, area):
     """单选筛选的切换链接：替换 area 参数，保留书架的其他筛选。"""
-    params = request.GET.copy()
-    params.pop('topics', None)
+    params = params.copy()
     if area:
         params['area'] = area
     else:
@@ -89,16 +88,16 @@ def _area_url(request, area):
     return ('?' + params.urlencode()) if params else reverse('home')
 
 
-def _area_chips(request, cards, selected):
+def _area_chips(params, cards, selected):
     """单选筛选 chips：全部 + 按卡片出现顺序的分组计数。"""
     chips = [{'area': '', 'label': '全部', 'count': len(cards),
-              'url': _area_url(request, ''), 'on': not selected}]
+              'url': _area_url(params, ''), 'on': not selected}]
     seen = {}
     for card in cards:
         key = card['area']
         if key not in seen:
             seen[key] = {'area': key, 'label': card['subject_label'], 'count': 0,
-                         'url': _area_url(request, key), 'on': key == selected}
+                         'url': _area_url(params, key), 'on': key == selected}
             chips.append(seen[key])
         seen[key]['count'] += 1
     return chips
@@ -106,6 +105,7 @@ def _area_chips(request, cards, selected):
 
 @never_cache
 @require_GET
+@vary_on_headers('Accept')
 def home(request):
     # 书架已下线（教材同步册的专属书架在各模块页），首页只剩模块卡与专题卡；
     # 已发布册数仍用于模块卡角标与可读内容统计，筛选仅保留在 API 层。
@@ -114,14 +114,31 @@ def home(request):
     counts = {}
     for book in books:
         counts[book.module_id] = counts.get(book.module_id, 0) + 1
-    all_cards = _entry_cards(request, modules, counts)
-    area = request.GET.get('area', '')
+    params = request.GET.copy()
+    params.pop('page', None)
+    params.pop('topics', None)
+    all_cards = _entry_cards(modules, counts, params)
+    area = params.get('area', '')
     if area == 'exploration':
         area = 'science'
     selected = area if area in {card['area'] for card in all_cards} else ''
-    entry_cards = [card for card in all_cards if not selected or card['area'] == selected]
-    # 12 张在 2、3、4、6 列下都能排满整行。无脚本时可通过普通链接查看全部。
-    entry_batches = [entry_cards] if request.GET.get('topics') == 'all' else list(batched(entry_cards, 12))
+    filtered = [card for card in all_cards if not selected or card['area'] == selected]
+    # 12 张在 2、3、4、6 列下都能排满整行。
+    page = Paginator(filtered, 12).get_page(request.GET.get('page'))
+
+    def page_url(number):
+        query = params.copy()
+        query['page'] = number
+        return '?' + query.urlencode() + '#modules-title'
+
+    next_url = page_url(page.next_page_number()) if page.has_next() else ''
+    if request.headers.get('Accept') == 'application/json':
+        return JsonResponse({
+            'html': render_to_string('catalog/_entry_cards.html', {'entry_cards': page.object_list}),
+            'next_url': next_url,
+            'total': page.paginator.count,
+        }, json_dumps_params={'ensure_ascii': False})
+
     digest = None
     incentive = None
     if request.user.is_authenticated:
@@ -130,10 +147,12 @@ def home(request):
         digest = learning_digest(request.user)
         incentive = home_summary(request.user)
     return render(request, 'catalog/home.html', {
-        'entry_cards': entry_cards,
-        'entry_batches': entry_batches,
+        'entry_cards': page.object_list,
+        'entry_page': page,
         'entry_total': len(all_cards),
-        'area_chips': _area_chips(request, all_cards, selected),
+        'area_chips': _area_chips(params, all_cards, selected),
+        'previous_url': page_url(page.previous_page_number()) if page.has_previous() else '',
+        'next_url': next_url,
         'digest': digest,
         'incentive': incentive,
         'item_count': published_items().filter(placements__unit__in=units_of_books(books)).count(),

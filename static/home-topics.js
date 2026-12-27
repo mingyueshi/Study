@@ -3,43 +3,78 @@
   const grid = document.getElementById('home-topics');
   const more = document.getElementById('more-topics');
   const count = document.getElementById('topic-count');
-  const batches = [...grid.querySelectorAll('template')];
-  if (!batches[0]?.content) return;
+  if (!grid || !more || !window.fetch) return;
 
-  // 返回学习广场时先还原列表高度，让浏览器恢复原来的滚动位置。
-  let loaded = 1;
-  function appendBatch(focusFirst = false) {
-    const batch = batches.shift();
-    const first = batch.content.querySelector('.module-card');
-    batch.replaceWith(batch.content);
-    loaded++;
-    if (focusFirst) first.focus();
+  const batches = [];
+  function appendBatch(batch) {
+    const template = document.createElement('template');
+    template.innerHTML = batch.html;
+    const first = template.content.querySelector('.module-card');
+    if (!first) throw new Error('专题批次为空');
+    grid.append(template.content);
+    batches.push(batch);
+    const shown = grid.querySelectorAll('.module-card').length;
+    count.textContent = shown === batch.total
+      ? `已显示全部 ${shown} 个专题`
+      : `已显示 ${shown} / ${batch.total} 个专题`;
+    if (batch.next_url) more.href = batch.next_url;
+    return first;
   }
 
-  function updateCount() {
-    if (batches.length) {
-      count.textContent = `已显示 ${grid.querySelectorAll('.module-card').length} / ${count.dataset.total} 个专题`;
-    } else {
-      count.textContent = `已显示全部 ${count.dataset.total} 个专题`;
-      more.remove();
-    }
+  // 只恢复此历史条目已经请求过的批次，让前进和后退沿用原来的滚动位置。
+  for (const batch of history.state?.homeTopicPages || []) appendBatch(batch);
+  if (batches.at(-1)?.next_url === '') {
+    more.remove();
+    return;
   }
 
-  while (batches.length && loaded < history.state?.homeTopicBatches) appendBatch();
-  updateCount();
-  if (!batches.length) return;
-
+  let scrolled = false;
+  let loading = false;
+  let failed = false;
   const observer = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
     if (entries.some(entry => entry.isIntersecting)) loadMore();
   }, {rootMargin: '0px 0px 240px'}) : null;
 
-  function loadMore(manual = false) {
-    if (!batches.length) return;
+  async function loadMore(manual = false) {
+    if (loading || !more.isConnected) return;
+    loading = true;
     observer?.disconnect();
-    appendBatch(manual || document.activeElement === more);
-    updateCount();
-    if (batches.length) observer?.observe(more);
-    history.replaceState({...history.state, homeTopicBatches: loaded}, '');
+    more.setAttribute('aria-disabled', 'true');
+    count.textContent = '正在加载更多专题…';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
+    try {
+      const response = await fetch(more.href, {
+        headers: {Accept: 'application/json'},
+        signal: controller.signal,
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const batch = await response.json();
+      const first = appendBatch(batch);
+      if (manual || document.activeElement === more) first.focus();
+      if (!batch.next_url) more.remove();
+      failed = false;
+      try {
+        history.replaceState({...history.state, homeTopicPages: batches}, '');
+      } catch {
+        // 浏览器限制写入历史时，当前列表仍可继续浏览。
+      }
+    } catch {
+      failed = true;
+      count.textContent = '加载失败，请点击「加载更多专题」重试。';
+    } finally {
+      clearTimeout(timeout);
+      loading = false;
+      more.removeAttribute('aria-disabled');
+      if (scrolled && !failed && more.isConnected) observer?.observe(more);
+    }
+  }
+
+  function startObserving() {
+    if (window.scrollY <= 0) return;
+    window.removeEventListener('scroll', startObserving);
+    scrolled = true;
+    if (!loading && !failed && more.isConnected) observer.observe(more);
   }
 
   more.textContent = '加载更多专题';
@@ -48,5 +83,5 @@
     event.preventDefault();
     loadMore(true);
   });
-  observer?.observe(more);
+  if (observer) window.addEventListener('scroll', startObserving, {passive: true});
 })();

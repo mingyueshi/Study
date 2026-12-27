@@ -6,6 +6,7 @@ from django.contrib.staticfiles import finders
 from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 from django.utils.html import escape
+from config.test_helpers import assert_home_contains, home_pages
 
 
 HISTORY_PAGES = (
@@ -838,8 +839,7 @@ class StudyTopicEntryTests(TestCase):
                 self.assertEqual([card['url'] for card in response.context['entry_cards']], urls)
                 self.assertNotContains(response, 'href="?area=exploration"')
                 self.assertContains(response, 'href="?area=science" class="on"')
-        self.assertContains(self.client.get(reverse('home')), 'icons/matter-lab.svg')
-        self.assertContains(self.client.get(reverse('home')), 'icons/microbe.svg')
+        assert_home_contains(self, 'icons/matter-lab.svg', 'icons/microbe.svg')
         for name in ('science-body', 'human-origins', 'mysteries', 'science-rumors'):
             response = self.client.get(reverse(name))
             self.assertContains(response, f'href="{reverse("home")}?area=science#modules-title"')
@@ -847,9 +847,8 @@ class StudyTopicEntryTests(TestCase):
     def test_courses_show_under_their_learning_areas(self):
         for area, route, _, title, _ in COURSES:
             with self.subTest(area=area):
+                assert_home_contains(self, f'href="{reverse(route)}"', f'<h3>{title}</h3>', area=area)
                 response = self.client.get(reverse('home'), {'area': area})
-                self.assertContains(response, f'href="{reverse(route)}"')
-                self.assertContains(response, title)
                 self.assertNotContains(response, 'href="?area=astronomy"')
                 self.assertNotContains(response, 'href="?area=literature"')
 
@@ -859,7 +858,9 @@ class StudyTopicEntryTests(TestCase):
             ('geography', ('geography-atlas-china', 'geography-china-terrain', 'geography-globe', 'geography-map-skills', 'geography-life-maps', 'geography-province-culture', 'geography-china-landscapes', 'geography-voyages', 'geography-earth', 'geography-ocean', 'geography-climate', 'astronomy-explore', 'solar-terms'), ('history-timeline-timeline', 'literature-study')),
         ):
             with self.subTest(area=area):
-                response = self.client.get(reverse('home'), {'area': area})
-                self.assertEqual([card['url'] for card in response.context['entry_cards']], [reverse(name) for name in shown])
-                for name in (*hidden, 'history-study', 'geography-study'):
-                    self.assertNotContains(response, f'href="{reverse(name)}"')
+                pages = list(home_pages(self, area=area))
+                urls = [card['url'] for page in pages for card in page.context['entry_cards']]
+                self.assertEqual(urls, [reverse(name) for name in shown])
+                for page in pages:
+                    for name in (*hidden, 'history-study', 'geography-study'):
+                        self.assertNotContains(page, f'href="{reverse(name)}"')

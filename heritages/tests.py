@@ -8,6 +8,7 @@ from uuid import uuid4
 from django.contrib.auth import get_user_model
 from django.test import Client, TestCase
 from django.urls import reverse, NoReverseMatch
+from config.test_helpers import assert_home_contains
 
 from . import heritage
 
@@ -326,9 +327,7 @@ class UrlsRegressionTest(TestCase):
         self.client = Client()
 
     def test_home_still_ok(self):
-        response = self.client.get(reverse('home'))
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, '世界文化遗产')
+        assert_home_contains(self, '<h3>世界文化遗产</h3>', f'href="{reverse("heritages")}"')
 
     def test_civilizations_page_still_ok(self):
         response = self.client.get('/history/timeline/civilizations.html')

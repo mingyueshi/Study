@@ -6,6 +6,7 @@ from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 from django.utils.html import escape
 
+from config.test_helpers import assert_home_contains
 from . import cutting
 
 
@@ -108,9 +109,10 @@ class CuttingTests(SimpleTestCase):
 
 class CuttingEntryTests(TestCase):
     def test_home_hub_chapter_and_mnemonics(self):
-        for route, params in [('home', {'area': 'english'}), ('grammar', {}), ('grammar', {'chapter': 'basics'}),
-                              ('english-mnemonics', {})]:
+        links = ('href="/english-cut/"', 'href="/english-melt/"')
+        assert_home_contains(self, *links, area='english')
+        for route, params in [('grammar', {}), ('grammar', {'chapter': 'basics'}), ('english-mnemonics', {})]:
             with self.subTest(route=route, params=params):
                 page = self.client.get(reverse(route), params)
-                self.assertContains(page, 'href="/english-cut/"')
-                self.assertContains(page, 'href="/english-melt/"')
+                for link in links:
+                    self.assertContains(page, link)

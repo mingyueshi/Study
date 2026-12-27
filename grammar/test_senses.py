@@ -6,6 +6,7 @@ from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 from django.utils.html import escape
 
+from config.test_helpers import assert_home_contains
 from . import senses
 
 
@@ -96,7 +97,8 @@ class SensesTests(SimpleTestCase):
 
 class SensesEntryTests(TestCase):
     def test_home_hub_chapters_and_mnemonics(self):
-        for route, params in [('home', {'area': 'english'}), ('grammar', {}), ('grammar', {'chapter': 'basics'}),
+        assert_home_contains(self, 'href="/english-senses/"', 'href="/english-wear/"', area='english')
+        for route, params in [('grammar', {}), ('grammar', {'chapter': 'basics'}),
                               ('grammar', {'chapter': 'adjectives'}), ('english-mnemonics', {})]:
             with self.subTest(route=route, params=params):
                 page = self.client.get(reverse(route), params)

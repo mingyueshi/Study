@@ -5,6 +5,7 @@ from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
 from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
+from config.test_helpers import assert_home_contains
 
 from .clinics import SOURCE, load_clinics, sentence_rounds, word_rounds
 from .content import load_book
@@ -45,10 +46,11 @@ class ClinicDataTests(SimpleTestCase):
 
 class ClinicPageTests(TestCase):
     def test_chinese_catalog_and_book_link_to_both_clinics(self):
-        for url in (reverse('home') + '?area=chinese', reverse('chinesebook-book', args=['4a'])):
-            response = self.client.get(url)
-            for name in ('sentence-hospital', 'typo-clinic'):
-                self.assertContains(response, f'href="{reverse(name)}"')
+        links = [f'href="{reverse(name)}"' for name in ('sentence-hospital', 'typo-clinic')]
+        assert_home_contains(self, *links, area='chinese')
+        response = self.client.get(reverse('chinesebook-book', args=['4a']))
+        for link in links:
+            self.assertContains(response, link)
 
     def test_clinic_pages_render_for_guests_without_creating_sessions(self):
         for name, title, peer in (

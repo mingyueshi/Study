@@ -12,21 +12,17 @@
 <section class="modules-section" aria-labelledby="modules-title"><div class="section-heading"><div><p class="eyebrow">跟着兴趣出发</p><h2 id="modules-title">每一科，都有新发现</h2></div><div class="section-aside"><a class="special-entry" href="{% url 'questionbank' %}"><img src="{% static 'icons/quiz.svg' %}" alt="" width="30" height="30">挑战题库<span class="arrow" aria-hidden="true">→</span></a></div></div>
 <nav class="area-chips" aria-label="按学科筛选专题">{% for chip in area_chips %}<a href="{{ chip.url }}" {% if chip.on %}class="on" aria-current="page"{% endif %}>{{ chip.label }}<i>{{ chip.count }}</i></a>{% endfor %}</nav>
 <div class="module-grid" id="home-topics">
-  {% for batch in entry_batches %}
-    {% if not forloop.first %}<template>{% endif %}
-    {% for item in batch %}
-      {% if item.is_group %}<div class="grid-group-title" id="group-{{ item.key }}-title"><h3>{{ item.title }}</h3><p>{{ item.note }}</p></div>
-      {% else %}{% include 'catalog/_entry_card.html' with card=item %}{% endif %}
-    {% endfor %}
-    {% if not forloop.first %}</template>{% endif %}
-  {% endfor %}
+  {% include 'catalog/_entry_cards.html' %}
 </div>
-{% if entry_batches|length > 1 %}
-<div class="pagination">
-  <span class="muted" role="status" id="topic-count" data-total="{{ entry_cards|length }}">已显示 {{ entry_batches.0|length }} / {{ entry_cards|length }} 个专题</span>
-  <a id="more-topics" href="{% querystring topics='all' %}#modules-title" aria-controls="home-topics">查看全部专题</a>
-</div>
-<script src="{% static 'home-topics.js' %}?v=1" defer></script>
+{% if previous_url or next_url %}
+<nav class="pagination" aria-label="专题翻页">
+  {% if previous_url %}<a id="previous-topics" href="{{ previous_url }}" rel="prev">上一页</a>{% endif %}
+  <span class="muted" role="status" id="topic-count">已显示 {{ entry_cards|length }} / {{ entry_page.paginator.count }} 个专题</span>
+  {% if next_url %}<a id="more-topics" href="{{ next_url }}" rel="next" aria-controls="home-topics">下一页</a>{% endif %}
+</nav>
+{% endif %}
+{% if next_url %}
+<script src="{% static 'home-topics.js' %}?v=2" defer></script>
 {% endif %}
 </section>
 {% endblock %}

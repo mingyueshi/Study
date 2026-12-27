@@ -8,6 +8,7 @@ from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 from django.utils.html import escape
 
+from config.test_helpers import assert_home_contains
 from . import good
 
 
@@ -104,7 +105,8 @@ class GoodTests(SimpleTestCase):
 
 class GoodNavigationTests(TestCase):
     def test_entries_from_english_and_grammar(self):
-        for route, query in [('home', {'area': 'english'}), ('grammar', {}), ('grammar', {'chapter': 'basics'}),
+        assert_home_contains(self, 'href="/english-good/"', 'href="/english-cut/"', area='english')
+        for route, query in [('grammar', {}), ('grammar', {'chapter': 'basics'}),
                              ('grammar', {'chapter': 'adjectives'}), ('english-mnemonics', {})]:
             with self.subTest(route=route, query=query):
                 page = self.client.get(reverse(route), query)

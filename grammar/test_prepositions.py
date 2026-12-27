@@ -7,6 +7,7 @@ from django.core.exceptions import ImproperlyConfigured
 from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
+from config.test_helpers import assert_home_contains
 from . import prepositions
 
 
@@ -189,7 +190,7 @@ class PrepositionsContentTests(SimpleTestCase):
 class PrepositionsEntryTests(TestCase):
     def test_topic_is_linked_from_home_grammar_chapter_and_mnemonics(self):
         link = f'href="{reverse("english-prepositions")}"'
-        self.assertContains(self.client.get(reverse('home'), {'area': 'english'}), link)
+        assert_home_contains(self, link, area='english')
         self.assertContains(self.client.get(reverse('grammar')), link, count=1)
         # 八章里没有介词章，挂在语法初认识章页。
         self.assertContains(self.client.get(reverse('grammar'), {'chapter': 'basics'}), link, count=1)

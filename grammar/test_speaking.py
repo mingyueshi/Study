@@ -6,6 +6,7 @@ from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 from django.utils.html import escape
 
+from config.test_helpers import assert_home_contains
 from . import speaking
 
 
@@ -105,8 +106,8 @@ class SpeakingContentTests(SimpleTestCase):
 class SpeakingEntryTests(TestCase):
     def test_four_entry_points_and_mnemonic_anchor(self):
         link = 'href="/english-speaking/"'
-        for route, params in [('home', {'area': 'english'}), ('grammar', {}),
-                              ('grammar', {'chapter': 'basics'}), ('english-mnemonics', {})]:
+        assert_home_contains(self, link, area='english')
+        for route, params in [('grammar', {}), ('grammar', {'chapter': 'basics'}), ('english-mnemonics', {})]:
             with self.subTest(route=route, params=params):
                 self.assertContains(self.client.get(reverse(route), params), link)
         self.assertContains(self.client.get(reverse('english-mnemonics')), 'id="say-tell"', count=1)
