@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "5c59225ab2e52ffb8c9378c0a13d9a8060fb523a",
+      "date": "2026-12-27",
+      "title": "新增 letter、menu、music 英语单词思维导图与听音配对练习"
+    },
+    {
       "revision": "984a834a3a89be6979dfe99416feaccb85e47dfa",
       "date": "2026-12-27",
       "title": "新增 body、opposite、tool 英语单词思维导图与盖图记忆练习"
