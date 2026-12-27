@@ -10,7 +10,6 @@ import unicodedata
 from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
-from urllib.parse import urlencode
 
 from django.core.exceptions import ImproperlyConfigured
 from django.http import JsonResponse
@@ -262,8 +261,9 @@ def page(request):
         "round": current,
         **new_attempt(request),
         "more_practice": mode == "more",
-        "next_href": "?" + urlencode({"char": char, "mode": mode, "avoid": current["word"]}),
-        "mode_href": "?" + urlencode({"char": char, "mode": "" if mode else "more", "avoid": current["word"]}),
+        "practice_char": char,
+        "practice_mode": mode,
+        "alternate_mode": "" if mode else "more",
     })
     if part == "practice":
         return render(request, "hanzi/polyphone_practice.html", context)

@@ -110,11 +110,7 @@
       if (link.dataset.polyChar === char) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
-    for (const link of question.querySelectorAll('[data-poly-next]')) {
-      const url = new URL(link.href);
-      url.searchParams.set('char', char);
-      link.href = url;
-    }
+    question.querySelector('[data-poly-actions] input[name="char"]').value = char;
   }
 
   let detailRequest;
@@ -154,14 +150,16 @@
     }
   }
 
-  async function nextQuestion(link) {
+  async function nextQuestion(form, submitter) {
     if (question.hasAttribute('aria-busy')) return;
     question.setAttribute('aria-busy', 'true');
-    const actions = question.querySelectorAll('[data-poly-next]');
+    const actions = form.querySelectorAll('button[type="submit"]');
     actions.forEach((action) => action.setAttribute('aria-disabled', 'true'));
     practiceStatus.textContent = '';
-    const url = new URL(link.href);
     try {
+      const url = new URL(form.action);
+      url.search = new URLSearchParams(new FormData(form));
+      url.searchParams.set('mode', (submitter || actions[0]).value);
       const nodes = await loadPart(url, 'practice', ':scope > [data-poly-round]');
       const nextRound = Array.from(nodes).find((node) => node.matches?.('[data-poly-round]'));
       if (nextRound.dataset.topicOwner !== question.querySelector('[data-poly-round]').dataset.topicOwner) {
@@ -171,10 +169,11 @@
       question.replaceChildren(...nodes);
       updateCharLinks(activeChar);
       const currentUrl = new URL(location.href);
-      for (const key of ['mode', 'avoid', 'q_seed']) {
-        if (url.searchParams.get(key)) currentUrl.searchParams.set(key, url.searchParams.get(key));
-        else currentUrl.searchParams.delete(key);
-      }
+      // 上一题仅用于本次抽题，不把它变成可分享、可抓取的地址。
+      currentUrl.searchParams.delete('avoid');
+      currentUrl.searchParams.delete('q_seed');
+      if (url.searchParams.get('mode')) currentUrl.searchParams.set('mode', url.searchParams.get('mode'));
+      else currentUrl.searchParams.delete('mode');
       history.replaceState(null, '', currentUrl);
       question.querySelector('[data-poly-option]').focus({ preventScroll: true });
     } catch {
@@ -184,6 +183,12 @@
       actions.forEach((action) => action.removeAttribute('aria-disabled'));
     }
   }
+
+  question.addEventListener('submit', (event) => {
+    if (!event.target.matches('[data-poly-actions]')) return;
+    event.preventDefault();
+    nextQuestion(event.target, event.submitter);
+  });
 
   page.addEventListener('click', (event) => {
     const option = event.target.closest('[data-poly-option]');
@@ -196,9 +201,6 @@
     if (link.hasAttribute('data-poly-char')) {
       event.preventDefault();
       selectChar(link);
-    } else if (link.hasAttribute('data-poly-next')) {
-      event.preventDefault();
-      nextQuestion(link);
     }
   });
 

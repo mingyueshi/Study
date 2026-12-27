@@ -48,7 +48,11 @@ location / {
 
 `study.shimingyue.com` 使用宝塔时，可直接采用 [完整站点配置](../deploy/nginx-baota.conf.example)，替换「网站 → 设置 → 配置文件」中的整个站点配置，而不是粘到单条反向代理规则中。它保留宝塔证书及验证 include，使用 TLS 1.2／1.3、到应用的连接复用和较短的代理超时；普通 HTTP 请求以 308 跳转并保留路径、查询参数与请求方法，`/.well-known/` 留给证书文件验证。已有 `http2 on` 配置可继续使用；不同域名须同步更改文件中的域名及路径。
 
-完整示例不使用 `location ^~ /`，让隐藏文件、配置文件及备份的正则拦截生效。移除无用的 `proxy_cache_path`（单有这一行并不表示已经缓存页面），并显式关闭代理缓存；登录、积分、学习记录和私有资料仍由应用鉴权。只对 `/static/` 下的文本资源启用 gzip，保留 WhiteNoise 的缓存与条件请求头，不强制给没有内容哈希的资源设置一年缓存。HSTS 由入口统一输出，隐藏应用的重复同名头。当前应用没有 WebSocket，不依赖额外的 `$connection_upgrade` 映射。
+完整示例不使用 `location ^~ /`，让隐藏文件、配置文件及备份的正则拦截生效。移除无用的 `proxy_cache_path`（单有这一行并不表示已经缓存页面），并显式关闭代理缓存；登录、积分、学习记录和私有资料仍由应用鉴权。对 `/static/` 下的文本资源启用 gzip，保留 WhiteNoise 的缓存与条件请求头，不强制给没有内容哈希的资源设置一年缓存。HSTS 由入口统一输出，隐藏应用的重复同名头。当前应用没有 WebSocket，不依赖额外的 `$connection_upgrade` 映射。
+
+多音字页 `/hanzi/polyphones/`、诗词目录 `/poetry/` 和数字编号的诗词详情页仅对不带 Cookie、Authorization 和非空 `study_return` 的 GET、HEAD 启用 gzip。扩展到其他域名时，确保 http 层的 map 变量和 upstream 名称唯一。
+
+Study 全站禁止爬取。宝塔完整配置在 HTTP 和 HTTPS 上直接提供 `/robots.txt`，对 `User-agent: *` 声明 `Disallow: /`。除该文件和证书验证路径外，入口对匹配 `$study_crawler` 的搜索、AI、预览和自动化客户端以及空 User-Agent 返回 403，覆盖页面、静态文件和接口。Django 容器内的健康探测不经过公网入口。普通访客仍可访问，伪装成普通浏览器的抓取可能无法识别。发布后检查 robots.txt 正文，并对比正常浏览器与爬虫标识的实际状态码。
 
 应用前先备份原站点配置，再替换并检查：
 

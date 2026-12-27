@@ -6,6 +6,27 @@ upstream study_primary_app {
     keepalive 16;
 }
 
+# 不依赖爬虫自觉遵守 robots.txt，在进入应用和静态资源处理前统一拒绝。
+map $http_user_agent $study_crawler {
+    default 0;
+    "" 1;
+    ~*(?:bot|spider|crawl|scrap(?:e|y|ing)|slurp|archiver|webcopier|httrack|headlesschrome|phantomjs) 1;
+    ~*(?:googleother|google-inspectiontool|google-extended|google-read-aloud|google-site-verification|googleproducer|mediapartners-google|apis-google|feedfetcher|bingpreview|yandex|sogou|baidupreview) 1;
+    ~*(?:chatgpt-user|claude-user|claude-web|anthropic-ai|perplexity-user|mistralai-user|meta-externalagent|meta-externalfetcher|facebookexternalhit|facebookcatalog|amazon-kendra|cohere-ai|diffbot) 1;
+    ~*(?:linkpreview|urlpreview|embedly|quora.link.preview|skypeuripreview|semrush|ahrefs|screaming.frog|dataforseo|sitebulb|netcraft|zgrab|aiohttp/) 1;
+    ~*^(?:pinterest/|feedly/|whatsapp/|wget/|python-requests/|python-httpx/|python-urllib/|libwww-perl/|go-http-client/|node-fetch/) 1;
+}
+map $uri $study_block_crawler {
+    default $study_crawler;
+    ~^/robots\.txt$ 0;
+    ~^/\.well-known/(?:acme-challenge|pki-validation)/ 0;
+}
+map "$request_method:$http_cookie:$http_authorization:$arg_study_return" $study_public_get {
+    default 0;
+    "GET:::" 1;
+    "HEAD:::" 1;
+}
+
 server {
     listen 80;
     listen 443 ssl;
@@ -13,6 +34,10 @@ server {
     server_name study.shimingyue.com;
     root /www/wwwroot/study.shimingyue.com;
     server_tokens off;
+
+    if ($study_block_crawler) {
+        return 403 "Forbidden\n";
+    }
 
     include /www/server/panel/vhost/nginx/extension/study.shimingyue.com/*.conf;
 
@@ -35,7 +60,7 @@ server {
     error_page 497 =308 https://study.shimingyue.com$request_uri;
     #SSL-END
 
-    # 公共代理参数由下面两个 location 继承；不要在其中仅覆盖部分请求头。
+    # 各代理 location 继承公共参数，避免只覆盖部分请求头。
     proxy_http_version 1.1;
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
@@ -94,6 +119,39 @@ server {
         gzip_min_length 1024;
         gzip_comp_level 4;
         gzip_types text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml;
+    }
+
+    location = /robots.txt {
+        default_type text/plain;
+        return 200 "User-agent: *\nDisallow: /\n";
+    }
+
+    location = /hanzi/polyphones/ {
+        if ($scheme = http) {
+            return 308 https://study.shimingyue.com$request_uri;
+        }
+        # 仅压缩未携带 Cookie 和认证信息的公开响应，保持应用的禁止缓存策略。
+        gzip_vary on;
+        gzip_min_length 1024;
+        gzip_comp_level 4;
+        if ($study_public_get) {
+            gzip on;
+        }
+        proxy_pass http://study_primary_app;
+    }
+
+    # 只覆盖公开诗词目录与数字详情页，不匹配飞花令或其他接口。
+    location ~ ^/poetry/(?:[0-9]+/)?$ {
+        if ($scheme = http) {
+            return 308 https://study.shimingyue.com$request_uri;
+        }
+        gzip_vary on;
+        gzip_min_length 1024;
+        gzip_comp_level 4;
+        if ($study_public_get) {
+            gzip on;
+        }
+        proxy_pass http://study_primary_app;
     }
 
     # 登录、后台、学习记录与私有资料均由应用处理，不设置代理页面缓存。

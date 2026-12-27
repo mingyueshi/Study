@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 from uuid import uuid4
 
+from django.conf import settings
 from django.test import SimpleTestCase, TestCase
 
 from lexicon.reference_models import CedictRecord
@@ -103,6 +104,25 @@ class PolyphonePageTests(TestCase):
         self.assertContains(response, "多音字")
         self.assertContains(response, "poly-chip")
         self.assertContains(response, "data-poly-option")
+
+    def test_practice_states_use_forms_not_crawlable_links(self):
+        for part in ("", "practice"):
+            for mode, other in (("more", ""), ("", "more")):
+                with self.subTest(part=part, mode=mode):
+                    response = self.client.get("/hanzi/polyphones/", {
+                        "char": "乐", "mode": mode, "part": part, "avoid": "音乐", "q_seed": "test",
+                    })
+                    self.assertEqual(response.status_code, 200)
+                    current = response.context["round"]["word"]
+                    self.assertNotEqual(current, "音乐")
+                    self.assertContains(response, 'method="get" action="#practice"')
+                    self.assertContains(response, 'name="char" value="乐"')
+                    self.assertContains(response, f'name="avoid" value="{current}"')
+                    self.assertContains(response, f'name="mode" value="{mode}">换一题')
+                    self.assertContains(response, f'name="mode" value="{other}">')
+                    self.assertNotRegex(response.content.decode(), r'href="[^"]*(?:avoid|mode|q_seed|part)=')
+                    self.assertContains(response, 'href="?char=')
+                    self.assertNotIn(settings.SESSION_COOKIE_NAME, response.cookies)
 
     def test_char_deep_link(self):
         response = self.client.get("/hanzi/polyphones/?char=乐")

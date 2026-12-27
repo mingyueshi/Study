@@ -21,8 +21,10 @@
   <div class="poly-review" data-poly-review hidden>
     <a class="poly-link" href="?char={{ round.char|urlencode }}#char-detail" data-poly-char="{{ round.char }}">看看「{{ round.char }}」的读音 →</a>
   </div>
-  <div class="poly-actions">
-    <a class="button small ghost" href="{{ next_href }}#practice" data-poly-next>换一题</a>
-    <a class="poly-link" href="{{ mode_href }}#practice" data-poly-next>{% if more_practice %}回到常用词练习{% else %}试试词库拓展 →{% endif %}</a>
-  </div>
+  <form class="poly-actions" method="get" action="#practice" data-poly-actions>
+    <input type="hidden" name="char" value="{{ practice_char }}">
+    <input type="hidden" name="avoid" value="{{ round.word }}">
+    <button class="button small ghost" type="submit" name="mode" value="{{ practice_mode }}">换一题</button>
+    <button class="poly-link" type="submit" name="mode" value="{{ alternate_mode }}">{% if more_practice %}回到常用词练习{% else %}试试词库拓展 →{% endif %}</button>
+  </form>
 </div>
