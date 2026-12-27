@@ -6,7 +6,8 @@ const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const url = new URL('/words/maps/', process.argv[2] || 'http://127.0.0.1:8012');
 const maps = require('../content_sources/english-mind-maps.json');
 const photos = require('../content_sources/english-mindmaps-photos.json');
-const connectMaps = ['sea', 'material', 'habitat'];
+const coverMaps = ['body', 'opposite', 'tool'];
+const connectMaps = ['sea', 'material', 'habitat', ...coverMaps];
 const listenMaps = ['weather', 'job', 'rhyme', ...connectMaps];
 const termPattern = en => new RegExp('\\b' + en + '\\b');
 const engine = process.argv[3] || 'chromium';
@@ -466,6 +467,10 @@ async function checkWires(board, paired) {
 }
 
 async function connect(page, map) {
+  const cover = page.locator('.mm-cover-toggle input');
+  const canCover = coverMaps.includes(map.id);
+  assert.equal(await cover.count(), Number(canCover));
+  assert(await cover.isHidden());
   if (!connectMaps.includes(map.id)) {
     assert.equal(await page.locator('.mm-connect-toggle, .mm-connect').count(), 0);
     return;
@@ -506,6 +511,20 @@ async function connect(page, map) {
     assert.equal(await tile(node.id).locator('img').getAttribute('src'), await branch(page, node.id).locator('img').getAttribute('src'));
   }
   await checkWires(board, []);
+  if (canCover) {
+    const right = board.locator('div:last-child button');
+    const letters = ['A', 'B', 'C', 'D'];
+    assert.deepEqual(await right.locator('.mm-end').allTextContents(), letters);
+    await cover.press('Space');
+    assert.deepEqual(await right.locator('.mm-back').allTextContents(), letters);
+    assert.deepEqual(await right.evaluateAll(tiles => tiles.map(t => t.getAttribute('aria-label'))),
+      letters.map(letter => '翻开右图 ' + letter));
+    assert.equal(await right.locator('img, strong, [title]').count(), 0);
+    await cover.uncheck();
+    assert.deepEqual(await columns(), order);
+    assert.equal(await right.locator('img').count(), 4);
+    await cover.check();
+  }
   await tile(first.id).press('Space');
   assert.equal(await board.locator('div:last-child button:focus:enabled').count(), 1);
   await tile(first.partner.id).press('Enter');
@@ -514,7 +533,14 @@ async function connect(page, map) {
   await wrong.press('Space');
   assert(await wrong.isDisabled());
   assert.equal(await wrong.locator('.mm-end').innerText(), '×');
+  if (canCover) {
+    assert(await wrong.locator('img').isVisible());
+    assert.equal(await board.locator('.mm-back').count(), 2);
+    await tile(first.partner.id).press('Enter');
+    assert.deepEqual(await page.evaluate(() => window.spoken.at(-1)), [first.partner.id, 'en-US']);
+  }
   await toggle.uncheck();
+  assert(await cover.isHidden());
   assert(await board.isHidden());
   assert.deepEqual(await normal.allTextContents(), options);
   await toggle.press('Space');
@@ -525,6 +551,13 @@ async function connect(page, map) {
   assert.deepEqual(await columns(), order);
   assert.equal(await page.innerText('#mm-count'), '已完成 1 / 4 对');
   assert.equal(await tile(retry.id).getAttribute('aria-pressed'), 'true');
+  if (canCover) {
+    assert(await cover.isChecked());
+    assert.equal(await board.locator('.mm-back').count(), 2);
+    await tile(third.id).press('Enter');
+    assert(await wrong.locator('.mm-back').isVisible());
+    await tile(retry.id).press('Enter');
+  }
   assert(await wrong.isDisabled());
   assert((await page.innerText('#mm-message')).includes(retry.partner.prompt));
   await checkWires(board, [first]);
@@ -533,6 +566,7 @@ async function connect(page, map) {
     await tile(node.partner.id).press('Space');
   }
   assert.equal(await page.innerText('#mm-count'), '已完成 4 / 4 对');
+  assert(await cover.isHidden());
   await checkWires(board, left);
   const sidebar = page.locator('.mm-layout .sl-collapse');
   await sidebar.click();
@@ -550,14 +584,22 @@ async function connect(page, map) {
   assert.deepEqual(targets.sort(), [...order[1]].sort());
   assert.equal(await board.locator('button:focus').getAttribute('data-choice'), retry.id);
   await checkWires(board, []);
+  if (canCover) {
+    assert(!await cover.isChecked());
+    assert.equal(await board.locator('img').count(), 5);
+    await cover.press('Space');
+    await tile(retry.id).focus();
+  }
   await page.keyboard.press('Enter');
   assert(await wrong.isEnabled());
   await tile(retry.partner.id).press('Space');
   assert.equal(await page.innerText('#mm-count'), '已完成 1 / 1 对');
+  assert.equal(await board.locator('.mm-back').count(), 0);
   await checkWires(board, [retry]);
   assert(await page.locator('[data-retry]').isHidden());
   await page.locator('[data-again]').press('Enter');
   assert.equal(await page.innerText('#mm-count'), '已完成 0 / 4 对');
+  if (canCover) assert(!await cover.isChecked());
   await checkWires(board, []);
 }
 
@@ -654,6 +696,7 @@ async function main() {
         console.log(width, height, map.en, '点读、回忆、配对' + (listenMaps.includes(map.id) ? '、听音找图' : '')
           + (map.nodes[0].quiz ? '、补句' : '')
           + (map.nodes[0].partner ? '、找搭档' : '') + (connectMaps.includes(map.id) ? '、照片连线' : '')
+          + (coverMaps.includes(map.id) ? '、盖住右图' : '')
           + (await page.locator('.mm-spell-toggle').count() ? '、拼写' : '')
           + '和口述通过');
       }

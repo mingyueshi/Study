@@ -928,5 +928,222 @@
     "url": "https://commons.wikimedia.org/wiki/File:HumpbackWhaleBreaching.jpg",
     "license": "Public domain",
     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "eye": {
+    "file": "eye.jpg",
+    "alt": "一只眼睛的特写，金棕色的虹膜围着黑色的瞳孔。",
+    "caption": "找找睫毛下方那个又黑又圆的小点。",
+    "author": "Petar Milošević",
+    "url": "https://commons.wikimedia.org/wiki/File:A_woman%27s_eye.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "neck": {
+    "file": "neck.jpg",
+    "alt": "一名男子背对镜头，短发和白色衣领之间露出后颈。",
+    "caption": "从发梢往下看，哪一段连着头和肩膀？",
+    "author": "Alex Neman",
+    "url": "https://commons.wikimedia.org/wiki/File:Young_man_with_short_hair_from_behind_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "teeth": {
+    "file": "teeth.jpg",
+    "alt": "一名男子微笑时，嘴唇之间露出上下两排牙齿。",
+    "caption": "从中间的两颗门牙向两边看，牙齿是怎样排在一起的？",
+    "author": "Genusfotografen (genusfotografen.se) & Wikimedia Sverige (wikimedia.se)",
+    "author_url": "https://www.genusfotografen.se/",
+    "url": "https://commons.wikimedia.org/wiki/File:Adult_human_teeth.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "face": {
+    "file": "face.jpg",
+    "alt": "一位穿红衣服的女士正对镜头微笑，整张脸都能看清。",
+    "caption": "从额头看到下巴，找找眼睛、鼻子和嘴巴。",
+    "author": "Drkirstyross",
+    "url": "https://commons.wikimedia.org/wiki/File:Headshot_of_Dr_Kirsty_Ross.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "needle": {
+    "file": "needle.jpg",
+    "alt": "一根黑线从缝衣针一端细长的针眼里穿过。",
+    "caption": "用眼睛顺着黑线找，它从针的哪个地方穿过去了？",
+    "author": "Dmeranda",
+    "url": "https://commons.wikimedia.org/wiki/File:Sewing_needle_eye_with_thread.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "bottle": {
+    "file": "bottle.jpg",
+    "alt": "一只透明玻璃瓶立在木栏杆上，瓶口下面有一段细长的瓶颈。",
+    "caption": "沿着瓶身往上看，从哪里开始变细了？",
+    "author": "Santeri Viinamäki",
+    "url": "https://commons.wikimedia.org/wiki/File:Clear_empty_glass_bottle.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "comb": {
+    "file": "comb.jpg",
+    "alt": "一把黑梳子横放着，一排梳齿左边疏、右边密。",
+    "caption": "比较左右两边，哪一边的梳齿挨得更近？",
+    "author": "Stilfehler",
+    "url": "https://commons.wikimedia.org/wiki/File:Black_Comb.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "watch": {
+    "file": "watch.jpg",
+    "alt": "一块手表的黑色圆表盘上有金色的指针和刻度。",
+    "caption": "沿着指针从中心往外看，找找围成一圈的刻度。",
+    "author": "ゴスロリ",
+    "url": "https://commons.wikimedia.org/wiki/File:Generic_analog_watch.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "open": {
+    "file": "open.jpg",
+    "alt": "两扇木门向两侧敞开，门外有绿树和一片水面。",
+    "caption": "从两扇门中间望出去，能看见什么？",
+    "author": "Antranias",
+    "url": "https://commons.wikimedia.org/wiki/File:Open_doors_green.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "full": {
+    "file": "full.jpg",
+    "alt": "草地上的编织提篮里堆满了红苹果，最上面的苹果高出篮沿。",
+    "caption": "比一比，最上面的苹果和篮沿谁更高？",
+    "author": "George Chernilevsky",
+    "url": "https://commons.wikimedia.org/wiki/File:Apples_in_basket_2018_G1.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "wet": {
+    "file": "wet.jpg",
+    "alt": "一片红色的秋叶上挂着大大小小的水珠。",
+    "caption": "沿着叶脉看，找出一大一小两颗水珠。",
+    "author": "MyTyas",
+    "url": "https://commons.wikimedia.org/wiki/File:Water_droplets_on_an_autumn_leaf.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "day": {
+    "file": "day.jpg",
+    "alt": "蓝天下，阳光照在上海陆家嘴的高楼上，东方明珠塔立在江边。",
+    "caption": "找找被阳光照亮的高楼，再看江面上那片金光。",
+    "author": "YouTable",
+    "url": "https://commons.wikimedia.org/wiki/File:Lujiazui_from_the_Bund_riverside.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "closed": {
+    "file": "closed.jpg",
+    "alt": "石拱门下，两扇棕色木门在正中间合拢。",
+    "caption": "从上往下看，两扇门之间还留着能走过去的空隙吗？",
+    "author": "Lionel Allorge",
+    "url": "https://commons.wikimedia.org/wiki/File:15_rue_Saint-Pierre_%C3%A0_Dourdan_en_2013_3.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "empty": {
+    "file": "empty.jpg",
+    "alt": "草地上的编织提篮里没有东西，能看到篮子内壁的编织纹路。",
+    "caption": "从弯弯的提手下面往篮里看，里面装了东西吗？",
+    "author": "Chmee2",
+    "url": "https://commons.wikimedia.org/wiki/File:Knitted_basket1.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "dry-leaf": {
+    "file": "dry-leaf.jpg",
+    "alt": "一片浅褐色的枯叶落在地上，叶面皱起，边缘卷曲。",
+    "caption": "看看叶子卷起的边缘，再找找旁边的小碎片。",
+    "author": "Garvitjagga",
+    "url": "https://commons.wikimedia.org/wiki/File:Dry_Leaf_On_Floor.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "night": {
+    "file": "night.jpg",
+    "alt": "深色的夜空下，上海东方明珠塔亮起彩灯，江面映着楼群的灯光。",
+    "caption": "先找亮着灯的塔，再找江面上彩色的倒影。",
+    "author": "Daniel Lu (dllu)",
+    "url": "https://commons.wikimedia.org/wiki/File:Lujiazui_skyline_across_the_Huangpu_River_at_night_Shanghai_dllu.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "hammer": {
+    "file": "hammer.jpg",
+    "alt": "一把锤子斜放着，金属锤头的一端又圆又平，另一端弯曲分叉。",
+    "caption": "顺着长柄找到锤头，哪一端有平平的圆面？",
+    "author": "Shakespeare at en.wikipedia",
+    "url": "https://commons.wikimedia.org/wiki/File:Claw_hammer-1.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "screwdriver": {
+    "file": "screwdriver.jpg",
+    "alt": "一把橙黑色手柄的螺丝刀，细长的金属杆前端是黑色的十字刀头。",
+    "caption": "找找手柄末端的十字标记，再看看细杆另一头的形状。",
+    "author": "Jakub T. Jankiewicz",
+    "url": "https://commons.wikimedia.org/wiki/File:Phillips_Black-orage_Screwdriver.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "saw": {
+    "file": "saw.jpg",
+    "alt": "一把红柄手锯放在木纹桌面上，直直的锯片下沿有一排尖齿。",
+    "caption": "从红色手柄往左看，锯片的哪条边像一排小尖牙？",
+    "author": "Fructibus",
+    "url": "https://commons.wikimedia.org/wiki/File:Hand_saw.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "wrench": {
+    "file": "wrench.jpg",
+    "alt": "一把银色扳手斜放在深色背景上，两头各有一个开口。",
+    "caption": "看看扳手两头的开口，哪一头张得更宽？",
+    "author": "Dario Crespi",
+    "url": "https://commons.wikimedia.org/wiki/File:Open-ended_wrench.JPG",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "nail": {
+    "file": "nail.jpg",
+    "alt": "红色背景上有一枚银色钉子，钉身笔直光滑，一端是圆平头，另一端很尖。",
+    "caption": "从圆圆的钉帽看到尖端，钉身上有一圈圈凸起吗？",
+    "author": "ArnoldReinhold",
+    "url": "https://commons.wikimedia.org/wiki/File:Nail.agr.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "screw": {
+    "file": "screw.jpg",
+    "alt": "一颗螺丝斜放在木板上，圆头上有十字槽，螺纹沿着杆身一直绕到尖端。",
+    "caption": "找找圆头上的十字槽，再顺着杆身看看螺纹是怎样绕的。",
+    "author": "Tommy Halvarsson",
+    "url": "https://commons.wikimedia.org/wiki/File:Traskruv.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "log": {
+    "file": "log.jpg",
+    "alt": "几根带树皮的原木叠在草地上，朝向镜头的圆形切面上可见年轮。",
+    "caption": "选一根原木，看看圆形切面和外面的树皮有什么不同。",
+    "author": "Kelsey Todd",
+    "url": "https://commons.wikimedia.org/wiki/File:Stacked_Timber_Displaying_Growth_Rings.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "nut": {
+    "file": "nut.jpg",
+    "alt": "一枚银灰色六角螺母立在台面上，中间的圆孔里能看到螺纹。",
+    "caption": "沿着外圈数一数有几条边，再看看中间的孔是什么形状。",
+    "author": "Plbcr",
+    "url": "https://commons.wikimedia.org/wiki/File:Hex_nut.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
   }
 }

@@ -18,8 +18,10 @@ MAP_SIZES = {
     'baby': 8, 'food': 8, 'shape': 8,
     'weather': 8, 'job': 8, 'rhyme': 8,
     'sea': 8, 'material': 8, 'habitat': 8,
+    'body': 8, 'opposite': 8, 'tool': 8,
 }
-CONNECT_MAPS = {'sea', 'material', 'habitat'}
+COVER_MAPS = {'body', 'opposite', 'tool'}
+CONNECT_MAPS = {'sea', 'material', 'habitat'} | COVER_MAPS
 LISTEN_MAPS = {'weather', 'job', 'rhyme'} | CONNECT_MAPS
 SPELLING_MAPS = {'baby', 'food', 'shape'} | LISTEN_MAPS
 PARTNER_MAPS = {'hand', 'move', 'home'} | SPELLING_MAPS
@@ -168,6 +170,7 @@ def page(request):
     return render(request, 'words/mind_maps.html', {
         'can_spell': current['id'] in SPELLING_MAPS,
         'can_listen': current['id'] in LISTEN_MAPS,
+        'can_cover': current['id'] in COVER_MAPS,
         'can_connect': current['id'] in CONNECT_MAPS,
         'row_pairs': current['id'] in ROW_PAIR_MAPS,
         'study_area': 'english', 'maps': maps, 'current': current, 'selected': selected,

@@ -2,10 +2,10 @@
 {% block title %}{{ current.en }} · 英语单词思维导图 · 乐学堂{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'study_topics/reading.css' %}?v=37b1aaceb767">
-<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=09774e0fb6d5">
+<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=ff808a649111">
 <script src="{% static 'speech.js' %}" defer></script>
 <script src="{% static 'tts.js' %}" defer></script>
-<script src="{% static 'words/mind_maps.js' %}?v=93485d03b800" defer></script>
+<script src="{% static 'words/mind_maps.js' %}?v=1c50fffafe73" defer></script>
 {{ maps|json_script:'mind-maps-data' }}
 <div class="mm" data-map="{{ current.id }}" data-selected="{{ selected.id|default:'' }}" data-mode="look">
   <svg class="mm-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -120,6 +120,15 @@
         {% elif current.id == 'habitat' %}
         <a href="{% url 'geography-life-maps' %}">在地图上找动物的家</a>
         <a href="?map=sea&amp;node=seahorse">海里还有哪些动物？</a>
+        {% elif current.id == 'body' %}
+        <a href="{% url 'plurals' %}">从一颗牙到一排牙，英语怎么变？</a>
+        <a href="{% url 'english-senses' %}">用眼睛观察，用耳朵听</a>
+        {% elif current.id == 'opposite' %}
+        <a href="{% url 'english-open' %}">关上门就锁好了吗？</a>
+        <a href="{% url 'english-pour' %}">往空杯子里倒水试试</a>
+        {% elif current.id == 'tool' %}
+        <a href="?map=material&amp;node=wood">木头能做成什么？</a>
+        <a href="{% url 'english-make' %}">用英语说说你做了什么</a>
         {% endif %}
         <a href="{% url 'scenario-words' %}">场景单词</a>
       </nav>
@@ -132,6 +141,7 @@
             {% if current.photo_prompt %}<label class="mm-photo-toggle" hidden><input type="checkbox" autocomplete="off">只看照片</label>{% endif %}
             {% if can_listen %}<label class="mm-listen-toggle" hidden><input type="checkbox" autocomplete="off">听音找图</label>{% endif %}
             {% if can_connect %}<label class="mm-connect-toggle" hidden><input type="checkbox" autocomplete="off">照片连线</label>{% endif %}
+            {% if can_cover %}<label class="mm-cover-toggle" hidden><input type="checkbox" autocomplete="off">盖住右图</label>{% endif %}
             {% if can_spell %}<label class="mm-spell-toggle" hidden><input type="checkbox" autocomplete="off">自己拼写</label>{% endif %}
             <span role="status" id="mm-count"></span><button type="button" data-restart>重新开始</button>
           </div>

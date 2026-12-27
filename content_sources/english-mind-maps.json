@@ -3406,5 +3406,593 @@
         }
       }
     ]
+  },
+  {
+    "id": "body",
+    "en": "body",
+    "zh": "身体",
+    "ipa": "ˈbɑːdi",
+    "question": "针不会眨眼，为什么也有一只“眼睛”？",
+    "label": "物品的身体",
+    "guide": "从自己的眼睛、脖子、牙齿和脸出发。看看右边的物品，哪一小部分借用了左边的名字？听听例句找答案。",
+    "photo_prompt": "先说出身体部位，再找出也有这个部位的物品。试着指给同伴看。",
+    "nodes": [
+      {
+        "id": "eye",
+        "en": "eye",
+        "zh": "眼睛",
+        "ipa": "aɪ",
+        "group": "看眼睛",
+        "hint": "睫毛下面有一圈棕色，正中间是黑色的瞳孔。",
+        "note": "一只眼睛是 an eye，两只眼睛是 two eyes。英语里，穿线的小孔也叫 eye。",
+        "sentence": "I can see a brown eye.",
+        "translation": "我能看到一只棕色的眼睛。",
+        "photo": "mindmaps/eye",
+        "quiz": {
+          "answer": "eye",
+          "others": [
+            "neck",
+            "comb"
+          ]
+        },
+        "partner": {
+          "id": "needle",
+          "prompt": "什么东西只有一只小小的“眼睛”，线能从中穿过去？"
+        }
+      },
+      {
+        "id": "neck",
+        "en": "neck",
+        "zh": "脖子",
+        "ipa": "nek",
+        "group": "摸脖子",
+        "hint": "在发际线和衣领之间，找一找连接头和身体的部分。",
+        "note": "围巾绕在脖子上，可以说 around my neck。再看看右图，哪件东西上细下宽？",
+        "sentence": "My scarf keeps my neck warm.",
+        "translation": "围巾让我的脖子暖暖的。",
+        "photo": "mindmaps/neck",
+        "quiz": {
+          "answer": "neck",
+          "others": [
+            "teeth",
+            "bottle"
+          ]
+        },
+        "partner": {
+          "id": "bottle",
+          "prompt": "哪件盛东西的物品在开口下面收窄，像一段长脖子？"
+        }
+      },
+      {
+        "id": "teeth",
+        "en": "teeth",
+        "zh": "牙齿（复数）",
+        "ipa": "tiːθ",
+        "group": "数牙齿",
+        "hint": "嘴唇分开时，能看见上下两排牙。",
+        "note": "一颗牙是 a tooth，多颗牙变成 teeth。试着把中间的两个 o 换成两个 e。",
+        "sentence": "I brush my teeth twice a day.",
+        "translation": "我每天刷两次牙。",
+        "photo": "mindmaps/teeth",
+        "quiz": {
+          "answer": "teeth",
+          "others": [
+            "neck",
+            "needle"
+          ]
+        },
+        "partner": {
+          "id": "comb",
+          "prompt": "哪件整理头发的东西也有一排“牙”？"
+        }
+      },
+      {
+        "id": "face",
+        "en": "face",
+        "zh": "脸",
+        "ipa": "feɪs",
+        "group": "认笑脸",
+        "hint": "把眼睛、鼻子和嘴巴一起看，猜猜这是什么表情。",
+        "note": "看到笑脸可以说 a smiling face。读到下一个 face 时，看看它上面有没有指针。",
+        "sentence": "I see a smile on her face.",
+        "translation": "我看见她的脸上挂着笑容。",
+        "photo": "mindmaps/face",
+        "quiz": {
+          "answer": "face",
+          "others": [
+            "comb",
+            "neck"
+          ]
+        },
+        "partner": {
+          "id": "watch",
+          "prompt": "哪件戴在手腕上的东西有一张能告诉你时间的“脸”？"
+        }
+      },
+      {
+        "id": "needle",
+        "en": "needle",
+        "zh": "缝衣针",
+        "ipa": "ˈniːdəl",
+        "group": "找针眼",
+        "hint": "细细的金属针上有一个小孔，线从孔里穿过去。",
+        "note": "一根针是 a needle，针上的小孔才是 the eye of a needle。指一指小孔，再说出这件东西的名字。",
+        "sentence": "The needle has a tiny eye.",
+        "translation": "这根缝衣针有个小小的针眼。",
+        "photo": "mindmaps/needle",
+        "quiz": {
+          "answer": "needle",
+          "others": [
+            "comb",
+            "watch"
+          ]
+        },
+        "partner": {
+          "id": "eye",
+          "prompt": "针上穿线的小孔，借用了哪个能让我们看见东西的部位的名字？"
+        }
+      },
+      {
+        "id": "bottle",
+        "en": "bottle",
+        "zh": "瓶子",
+        "ipa": "ˈbɑːtəl",
+        "group": "找瓶颈",
+        "hint": "透明的容器下边宽，越靠近开口越细。",
+        "note": "从瓶口沿着细细的一段往下看。这一段叫 the neck of the bottle，说整只瓶子时用 a bottle。",
+        "sentence": "This bottle has a long neck.",
+        "translation": "这个瓶子的瓶颈很长。",
+        "photo": "mindmaps/bottle",
+        "quiz": {
+          "answer": "bottle",
+          "others": [
+            "needle",
+            "watch"
+          ]
+        },
+        "partner": {
+          "id": "neck",
+          "prompt": "瓶口下面那一段，像人身上连接头和肩膀的哪个部位？"
+        }
+      },
+      {
+        "id": "comb",
+        "en": "comb",
+        "zh": "梳子",
+        "ipa": "koʊm",
+        "group": "找梳齿",
+        "hint": "细细的齿并排站着，相邻两齿之间留着空隙。",
+        "note": "看着整把梳子念 comb，末尾的 b 不发音。再沿着一排梳齿念 the teeth of a comb。",
+        "sentence": "The comb has many teeth.",
+        "translation": "这把梳子有很多梳齿。",
+        "photo": "mindmaps/comb",
+        "quiz": {
+          "answer": "comb",
+          "others": [
+            "bottle",
+            "needle"
+          ]
+        },
+        "partner": {
+          "id": "teeth",
+          "prompt": "梳子上排得整整齐齐的细齿，让你想到嘴里用来咬东西的什么？"
+        }
+      },
+      {
+        "id": "watch",
+        "en": "watch",
+        "zh": "手表",
+        "ipa": "wɑːtʃ",
+        "group": "找表盘",
+        "hint": "圆盘上有金色的刻度和指针，可以看时间。",
+        "note": "戴在手腕上的是 a watch，看时间的那一面叫 the face of a watch。",
+        "sentence": "My watch has a round face.",
+        "translation": "我的手表有个圆圆的表盘。",
+        "photo": "mindmaps/watch",
+        "quiz": {
+          "answer": "watch",
+          "others": [
+            "needle",
+            "comb"
+          ]
+        },
+        "partner": {
+          "id": "face",
+          "prompt": "表盘借用了哪个部位的名字？我们的眼睛、鼻子和嘴巴都在上面。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "opposite",
+    "en": "opposite",
+    "zh": "反义词",
+    "ipa": "ˈɑːpəzɪt",
+    "question": "把满满一篮苹果都拿走，篮子会变成什么样？",
+    "label": "反着想一想",
+    "guide": "先找同一类东西，再说哪里相反。看门缝、篮子里、叶面和江面。前三组词说状态，最后一组词说时间。",
+    "photo_prompt": "一边看照片，一边想象相反的画面。找出两扇门、两个篮子、两片叶子和两个时段。",
+    "nodes": [
+      {
+        "id": "open",
+        "en": "open",
+        "zh": "开着的",
+        "ipa": "ˈoʊpən",
+        "group": "门打开",
+        "hint": "两扇门分在两边，中间能望见树和水面。",
+        "note": "说门现在开着，用 The door is open. 想请人开门，可以说 Please open the door. 同一个词也能表示动作。",
+        "sentence": "The door is wide open.",
+        "translation": "门敞开着。",
+        "photo": "mindmaps/open",
+        "quiz": {
+          "answer": "open",
+          "others": [
+            "empty",
+            "closed"
+          ]
+        },
+        "partner": {
+          "id": "closed",
+          "prompt": "两扇门合到一起，挡住外面的景色。门现在是什么状态？"
+        }
+      },
+      {
+        "id": "full",
+        "en": "full",
+        "zh": "满的",
+        "ipa": "fʊl",
+        "group": "装得满",
+        "hint": "满满一篮红苹果，最上面的几个还高出了篮沿。",
+        "note": "先说 The basket is full. 想告诉别人装满了什么，就在 full 后加 of 和物品名。",
+        "sentence": "The basket is full of apples.",
+        "translation": "篮子里装满了苹果。",
+        "photo": "mindmaps/full",
+        "quiz": {
+          "answer": "full",
+          "others": [
+            "dry",
+            "wet"
+          ]
+        },
+        "partner": {
+          "id": "empty",
+          "prompt": "最后一个苹果也拿走了，篮子里什么都没剩。该用哪个词？"
+        }
+      },
+      {
+        "id": "wet",
+        "en": "wet",
+        "zh": "湿的",
+        "ipa": "wet",
+        "group": "沾上水",
+        "hint": "叶子上有许多亮晶晶的小水珠。",
+        "note": "想象雨后的叶子，摸起来湿湿的。a wet leaf 说的是一片湿叶子。",
+        "sentence": "The leaf is wet after the rain.",
+        "translation": "雨后这片叶子是湿的。",
+        "photo": "mindmaps/wet",
+        "quiz": {
+          "answer": "wet",
+          "others": [
+            "closed",
+            "empty"
+          ]
+        },
+        "partner": {
+          "id": "dry",
+          "prompt": "叶片上的水分已经干了，叶边也卷了起来。用哪个词形容它？"
+        }
+      },
+      {
+        "id": "day",
+        "en": "day",
+        "zh": "白天",
+        "ipa": "deɪ",
+        "group": "有阳光",
+        "hint": "阳光照亮了楼房，蓝天和江面都看得清。",
+        "note": "day 也能指一整天。和 night 放在一起时，day 指白天。说“在白天”可以用 during the day。",
+        "sentence": "I can see the tower during the day.",
+        "translation": "白天我能看见那座塔。",
+        "photo": "mindmaps/day",
+        "quiz": {
+          "answer": "day",
+          "others": [
+            "wet",
+            "full"
+          ]
+        },
+        "partner": {
+          "id": "night",
+          "prompt": "天黑了，塔上的灯亮了，江面出现彩色倒影。这是什么时候？"
+        }
+      },
+      {
+        "id": "closed",
+        "en": "closed",
+        "zh": "关着的",
+        "ipa": "kloʊzd",
+        "group": "门关上",
+        "hint": "拱门下面，两扇木门在中间合拢了。",
+        "note": "close the door 说关门的动作。门已经关着就说 The door is closed. 留心听词尾的 /d/ 音。",
+        "sentence": "The wooden door is closed.",
+        "translation": "木门是关着的。",
+        "photo": "mindmaps/closed",
+        "quiz": {
+          "answer": "closed",
+          "others": [
+            "full",
+            "empty"
+          ]
+        },
+        "partner": {
+          "id": "open",
+          "prompt": "两扇门向两边分开，能看见门外的景色。门现在是什么状态？"
+        }
+      },
+      {
+        "id": "empty",
+        "en": "empty",
+        "zh": "空的",
+        "ipa": "ˈempti",
+        "group": "全拿空",
+        "hint": "顺着弯弯的提手往下看，篮子里没有东西。",
+        "note": "一个空篮子是 an empty basket。记住开头用 an，拼写时别漏掉 m 后面的 p。",
+        "sentence": "Now the basket is empty.",
+        "translation": "现在篮子空了。",
+        "photo": "mindmaps/empty",
+        "quiz": {
+          "answer": "empty",
+          "others": [
+            "open",
+            "wet"
+          ]
+        },
+        "partner": {
+          "id": "full",
+          "prompt": "苹果一直装到篮口，没有地方再放了。该用哪个词形容篮子？"
+        }
+      },
+      {
+        "id": "dry",
+        "en": "dry",
+        "zh": "干的",
+        "ipa": "draɪ",
+        "group": "水干了",
+        "hint": "浅褐色的枯叶边缘卷起，旁边还有小碎片。",
+        "note": "a dry leaf 是一片干叶子。再想想刚洗好的衣服，等水分晾干了，也可以说 dry。",
+        "sentence": "This leaf is dry and easy to break.",
+        "translation": "这片叶子干了，很容易碎。",
+        "photo": "mindmaps/dry-leaf",
+        "quiz": {
+          "answer": "dry",
+          "others": [
+            "open",
+            "full"
+          ]
+        },
+        "partner": {
+          "id": "wet",
+          "prompt": "刚淋过雨，叶面上还挂着水珠。叶子摸起来是什么样的？"
+        }
+      },
+      {
+        "id": "night",
+        "en": "night",
+        "zh": "夜晚",
+        "ipa": "naɪt",
+        "group": "亮起灯",
+        "hint": "天色暗了，塔身亮起彩灯，江水里也有一条条光。",
+        "note": "说在夜里，常用 at night。和 during the day 一起记，注意两个短语开头的词不同。",
+        "sentence": "The tower lights up at night.",
+        "translation": "这座塔在夜里亮起灯来。",
+        "photo": "mindmaps/night",
+        "quiz": {
+          "answer": "night",
+          "others": [
+            "closed",
+            "empty"
+          ]
+        },
+        "partner": {
+          "id": "day",
+          "prompt": "天亮了，阳光照在江边的高楼上。和夜晚相对的是哪个时段？"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tool",
+    "en": "tool",
+    "zh": "工具",
+    "ipa": "tuːl",
+    "question": "钉子和螺丝都有尖头，哪一颗跟锤子配成对？",
+    "label": "工具找搭档",
+    "guide": "只看照片就能找搭档。从锤面、十字头、锯齿和扳手开口找线索，试着说说配对的理由。",
+    "photo_prompt": "先看工具头的形状，再在另一边找钉帽、十字槽、年轮和六条边。",
+    "nodes": [
+      {
+        "id": "hammer",
+        "en": "hammer",
+        "zh": "锤子",
+        "ipa": "ˈhæmɚ",
+        "group": "看锤面",
+        "hint": "长柄一端的金属头，一边又圆又平，另一边弯曲分叉。",
+        "note": "想象敲钉子的咚咚声。试着一口气说出这对搭档，a hammer and a nail。",
+        "sentence": "The hammer has a flat end.",
+        "translation": "锤子有一端是平的。",
+        "photo": "mindmaps/hammer",
+        "quiz": {
+          "answer": "hammer",
+          "others": [
+            "log",
+            "screw"
+          ]
+        },
+        "partner": {
+          "id": "nail",
+          "prompt": "哪件小东西有宽而平的头，下面光滑又尖，常和锤子一起出现？"
+        }
+      },
+      {
+        "id": "screwdriver",
+        "en": "screwdriver",
+        "zh": "螺丝刀",
+        "ipa": "ˈskruːˌdraɪvɚ",
+        "group": "看刀头",
+        "hint": "一头是橙黑色的手柄，另一头是细长金属杆和十字形的刀头。",
+        "note": "从长单词里找出 screw，再读 driver。两部分连起来拼成 screwdriver，指螺丝刀。",
+        "sentence": "The screwdriver has an orange and black handle.",
+        "translation": "这把螺丝刀有橙黑相间的手柄。",
+        "photo": "mindmaps/screwdriver",
+        "quiz": {
+          "answer": "screwdriver",
+          "others": [
+            "hammer",
+            "nut"
+          ]
+        },
+        "partner": {
+          "id": "screw",
+          "prompt": "哪件小东西头上有十字槽，身上还绕着一圈圈螺纹？"
+        }
+      },
+      {
+        "id": "saw",
+        "en": "saw",
+        "zh": "手锯",
+        "ipa": "sɔː",
+        "group": "看锯齿",
+        "hint": "从红色手柄沿着金属片往前看，下面一排尖齿像小山峰。",
+        "note": "a saw 是一把锯子。读 I saw a saw. 时，第一个 saw 是“看见了”，第二个才是锯子。",
+        "sentence": "The saw has a row of sharp teeth.",
+        "translation": "这把手锯有一排锋利的锯齿。",
+        "photo": "mindmaps/saw",
+        "quiz": {
+          "answer": "saw",
+          "others": [
+            "wrench",
+            "hammer"
+          ]
+        },
+        "partner": {
+          "id": "log",
+          "prompt": "哪种材料外面包着树皮，锯开的截面能看到年轮？"
+        }
+      },
+      {
+        "id": "wrench",
+        "en": "wrench",
+        "zh": "扳手",
+        "ipa": "rentʃ",
+        "group": "看开口",
+        "hint": "银色工具的两端都有开口，开口内侧有两个相对的平面。",
+        "note": "看到开口就想到 a wrench。开头的 w 不发音，试着和 write 一起读一读。",
+        "sentence": "This wrench has two open ends.",
+        "translation": "这把扳手两头都有开口。",
+        "photo": "mindmaps/wrench",
+        "quiz": {
+          "answer": "wrench",
+          "others": [
+            "saw",
+            "screwdriver"
+          ]
+        },
+        "partner": {
+          "id": "nut",
+          "prompt": "哪件小零件外面有六个平面，中间有孔，能和扳手的开口配合？"
+        }
+      },
+      {
+        "id": "nail",
+        "en": "nail",
+        "zh": "钉子",
+        "ipa": "neɪl",
+        "group": "认平头",
+        "hint": "红色背景上，一头扁平，另一头尖尖的，中间的金属杆很光滑。",
+        "note": "这里的 nail 是钉子。看一眼手指，指甲也可以叫 nail。用 hammer 帮自己记住图里的意思。",
+        "sentence": "The nail has a smooth shaft.",
+        "translation": "这颗钉子的钉身很光滑。",
+        "photo": "mindmaps/nail",
+        "quiz": {
+          "answer": "nail",
+          "others": [
+            "screw",
+            "nut"
+          ]
+        },
+        "partner": {
+          "id": "hammer",
+          "prompt": "这颗光杆钉的平头适合用哪件带圆形平面的工具敲？"
+        }
+      },
+      {
+        "id": "screw",
+        "en": "screw",
+        "zh": "螺丝",
+        "ipa": "skruː",
+        "group": "认螺纹",
+        "hint": "金属杆上绕着一圈圈螺纹，圆头上还有十字形的槽。",
+        "note": "看螺纹，把 screw 和光杆的 nail 分开记。说出 screw 后，再加上 driver，能拼出哪件工具？",
+        "sentence": "The screw has a cross-shaped slot in its head.",
+        "translation": "这颗螺丝的头上有个十字槽。",
+        "photo": "mindmaps/screw",
+        "quiz": {
+          "answer": "screw",
+          "others": [
+            "nail",
+            "log"
+          ]
+        },
+        "partner": {
+          "id": "screwdriver",
+          "prompt": "看到螺丝头上的十字槽，你会想到哪件带十字形刀头的工具？"
+        }
+      },
+      {
+        "id": "log",
+        "en": "log",
+        "zh": "原木",
+        "ipa": "lɑːɡ",
+        "group": "看年轮",
+        "hint": "从木堆里挑一根看。外面包着树皮，圆形截面上有一圈圈年轮。",
+        "note": "树干截下的一段可以说 a log。把树干想成一条面包，看看圆圆的切面。",
+        "sentence": "I can count the rings in this log.",
+        "translation": "我能数出这段原木的年轮。",
+        "photo": "mindmaps/log",
+        "quiz": {
+          "answer": "log",
+          "others": [
+            "screw",
+            "nail"
+          ]
+        },
+        "partner": {
+          "id": "saw",
+          "prompt": "哪件工具有一排尖齿，可以把木头锯成一段段？"
+        }
+      },
+      {
+        "id": "nut",
+        "en": "nut",
+        "zh": "螺母",
+        "ipa": "nʌt",
+        "group": "数六边",
+        "hint": "银灰色小零件外面有六条边，中间的圆孔里有一圈圈螺纹。",
+        "note": "在工具箱里，a nut 可以是一个螺母。在零食袋里，a nut 可以是一颗坚果。",
+        "sentence": "The nut has six sides and a hole.",
+        "translation": "这个螺母有六个侧面，中间有一个孔。",
+        "photo": "mindmaps/nut",
+        "quiz": {
+          "answer": "nut",
+          "others": [
+            "nail",
+            "log"
+          ]
+        },
+        "partner": {
+          "id": "wrench",
+          "prompt": "哪件工具的开口有两个相对的平面，能卡住六角螺母的两侧？"
+        }
+      }
+    ]
   }
 ]

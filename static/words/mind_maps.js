@@ -19,6 +19,7 @@
   const listenToggle = $('.mm-listen-toggle');
   const connect = $('.mm-connect');
   const connectToggle = $('.mm-connect-toggle');
+  const coverToggle = $('.mm-cover-toggle');
   const photoToggle = $('.mm-photo-toggle');
   const spellToggle = $('.mm-spell-toggle');
   const photosOnly = () => mode === 'recall' && photoToggle?.querySelector('input').checked;
@@ -212,6 +213,7 @@
       state.pool = shuffle(items ?? nodes.slice(0, half));
       // 即使只重练一对，右边也要从全部照片中挑选。
       state.targets = shuffle(nodes.slice(half));
+      state.covered = false;
       state.misses = new Map();
     } else {
       state.pool = shuffle(items ?? nodes);
@@ -262,6 +264,10 @@
     if (photoToggle) photoToggle.hidden = mode !== 'recall' || Boolean(complete);
     if (listenToggle) listenToggle.hidden = mode !== 'fit' && mode !== 'listen';
     if (connectToggle) connectToggle.hidden = mode !== 'partner' && mode !== 'connect';
+    if (coverToggle) {
+      coverToggle.hidden = mode !== 'connect' || complete;
+      if (mode === 'connect') coverToggle.querySelector('input').checked = round.covered;
+    }
     if (spellToggle) spellToggle.hidden = mode !== 'quiz' || complete || round.revealed;
     prompt.textContent = spelling() && !complete
       ? '看照片和中文，拼出缺少的单词。' : instructions[mode];
@@ -308,6 +314,11 @@
   photoToggle?.addEventListener('change', paint);
   listenToggle?.addEventListener('change', () => change('fit'));
   connectToggle?.addEventListener('change', () => change('partner'));
+  coverToggle?.addEventListener('change', event => {
+    stopAudio();
+    round.covered = event.target.checked;
+    paint();
+  });
   spellToggle?.addEventListener('change', () => {
     if (round.question) round.question.showChoices = false;
     paint();
@@ -454,11 +465,13 @@
   }
 
   function drawConnections(complete) {
-    const {pool, targets, chosen, done, misses} = round;
+    const {pool, targets, chosen, done, misses, covered} = round;
     const lines = connect.querySelector('.mm-lines');
     const wrong = misses.get(chosen);
     if (!complete) {
-      message.textContent = !chosen ? map.photo_prompt
+      const guide = covered ? '先选左图，再凭记忆选右边的字母。想再看一眼，可以取消勾选。'
+        : coverToggle ? '记住右边四张照片的位置，试试勾选“盖住右图”。' : map.photo_prompt;
+      message.textContent = !chosen ? guide
         : wrong ? '再看一看。' + chosen.partner.prompt : chosen.partner.prompt;
     }
     function tile(node, left) {
@@ -467,11 +480,20 @@
       const index = pool.indexOf(source);
       const item = button('', paired ? null : () => pickPhoto(node, left), 'mm-tile');
       item.dataset.choice = node.id;
-      const image = element('img');
-      image.src = node.photo.src;
-      image.alt = node.photo.alt;
-      const badge = element('span', left || paired ? String(index + 1) : '?', 'mm-end');
-      item.append(image, badge);
+      const letter = 'ABCD'[targets.indexOf(node)];
+      const badge = element('span', left || paired ? String(index + 1) : coverToggle ? letter : '?', 'mm-end');
+      if (covered && !left && !paired && !complete && !wrong?.has(node)) {
+        // 只显示位置，避免替代文本提前读出答案。选错的照片暂时翻开供核对。
+        item.setAttribute('aria-label', '翻开右图 ' + letter);
+        item.append(element('span', letter, 'mm-back'));
+        badge.textContent = '?';
+      } else {
+        const image = element('img');
+        image.src = node.photo.src;
+        image.alt = node.photo.alt;
+        item.append(image);
+      }
+      item.append(badge);
       if (paired) {
         item.dataset.say = node.en;
         item.setAttribute('aria-label', '第 ' + (index + 1) + ' 对，朗读 ' + node.en);
