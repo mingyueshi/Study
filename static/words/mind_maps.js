@@ -734,7 +734,7 @@
   }
 
   // 配对后，在完整单词里点出一段连续字母的起点。
-  function letterTask(node, word, part, instruction) {
+  function letterTask(node, word, part, instruction, replacement = '') {
     const question = round.question;
     const start = word.indexOf(part);
     const task = element('div');
@@ -751,12 +751,20 @@
       [...row.children].forEach((key, index) => {
         key.classList.toggle('is-picked', index >= from && index < from + part.length);
         if (found) {
+          if (replacement && index === start) {
+            key.textContent = replacement;
+            key.setAttribute('aria-label', '第 ' + (index + 1) + ' 个字母 ' + replacement);
+          }
           key.setAttribute('aria-disabled', 'true');
           key.tabIndex = -1;
         }
       });
       row.classList.toggle('is-found', found);
-      if (found) {
+      if (replacement) {
+        status.textContent = found
+          ? '找到了！把 ' + part + ' 换成 ' + replacement + '，' + word + ' 就变成了 ' + word.replace(part, replacement) + '。'
+          : '两个词都有这里的 ' + chunk + '。再找找哪一个字母变了。';
+      } else if (found) {
         status.textContent = '找到了！第 ' + (from + 1) + ' 到第 ' + (from + part.length) + ' 个字母连起来就是 ' + part + '。';
       } else if (map.id === 'double') {
         status.textContent = from === start + 1 ? '你点到了第二个，往左移一格试试。'
@@ -789,8 +797,12 @@
       const sentence = element('strong', target.sentence);
       sentence.lang = 'en';
       example.append(sentence, sayButton(target.sentence));
-      if (map.id === 'rhyme') {
-        const pair = button('听一对　/' + node.ipa + '/　/' + target.ipa + '/');
+      if (map.id === 'vowel') {
+        model.append(letterTask(node, node.en, node.vowel_letter,
+          '把 ' + node.en + ' 变成 ' + target.en + '，点一下要换掉的元音字母。', target.vowel_letter));
+      }
+      if (map.id === 'rhyme' || map.id === 'vowel') {
+        const pair = button(map.id === 'vowel' ? '听一对' : '听一对　/' + node.ipa + '/　/' + target.ipa + '/');
         pair.dataset.pairAudio = '';
         pair.dataset.say = node.en + ', ' + target.en + '.';
         pair.prepend($('.mm-hub svg').cloneNode(true));
@@ -951,12 +963,15 @@
   const directoryResize = new ResizeObserver(() => {
     const active = $('.mm-map-link[aria-current]');
     const list = active.closest('.sl-scroll');
-    if (!list?.clientHeight || list.scrollTop !== directoryOffset) return;
-    const offset = active.getBoundingClientRect().bottom - list.getBoundingClientRect().bottom;
-    if (offset > 0) {
-      list.scrollTop += offset + 12;
-      directoryOffset = list.scrollTop;
-    }
+    if (!list?.clientHeight) return;
+    // 缩小字号时浏览器会限制原滚动位置，当前项也可能越过上边缘。
+    const limit = list.scrollHeight - list.clientHeight;
+    if (Math.abs(list.scrollTop - Math.min(directoryOffset, limit)) > 1) return;
+    const item = active.getBoundingClientRect();
+    const box = list.getBoundingClientRect();
+    if (item.top < box.top) list.scrollTop += item.top - box.top - 12;
+    else if (item.bottom > box.bottom) list.scrollTop += item.bottom - box.bottom + 12;
+    directoryOffset = list.scrollTop;
   });
   directoryResize.observe($('.mm-side'));
   // 大字号可能让目录换行，而侧栏的可用高度保持不变。

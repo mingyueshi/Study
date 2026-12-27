@@ -2,10 +2,10 @@
 {% block title %}{{ current.en }} · 英语单词思维导图 · 乐学堂{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'study_topics/reading.css' %}?v=37b1aaceb767">
-<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=1439b977df16">
+<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=4ae8f2b91e99">
 <script src="{% static 'speech.js' %}" defer></script>
 <script src="{% static 'tts.js' %}" defer></script>
-<script src="{% static 'words/mind_maps.js' %}?v=e61bdb23c5e0" defer></script>
+<script src="{% static 'words/mind_maps.js' %}?v=4c6a5f43fc35" defer></script>
 {{ maps|json_script:'mind-maps-data' }}
 <div class="mm" data-map="{{ current.id }}" data-selected="{{ selected.id|default:'' }}" data-mode="look">
   <svg class="mm-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -156,6 +156,15 @@
         {% elif current.id == 'cook' %}
         <a href="{% url 'english-cook' %}">煎、烤、煮用哪个词？</a>
         <a href="?map=breakfast&amp;node=bread">一片面包怎么说？</a>
+        {% elif current.id == 'vowel' %}
+        <a href="?map=letter">只换开头，蛋糕怎么变成湖？</a>
+        <a href="?map=double">哪些词里有两个相同的字母挨在一起？</a>
+        {% elif current.id == 'travel' %}
+        <a href="?map=take&amp;node=bus">乘公共汽车怎么说？</a>
+        <a href="?map=job&amp;node=pilot">谁来驾驶飞机？</a>
+        {% elif current.id == 'change' %}
+        <a href="?map=tree&amp;node=blossom">树上开花了，花怎么说？</a>
+        <a href="?map=cook&amp;node=oven">烤面包还能用什么厨具？</a>
         {% endif %}
         <a href="{% url 'scenario-words' %}">场景单词</a>
       </nav>

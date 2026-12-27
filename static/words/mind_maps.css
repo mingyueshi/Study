@@ -98,7 +98,7 @@
 .mm:is([data-map="breakfast"],[data-map="material"],[data-map="opposite"]) .mm-hub strong { font-size: clamp(18px, 3.03cqw, 41px); }
 .mm:is([data-map="breakfast"],[data-map="opposite"]) .mm-hub svg { order: -1; margin: 0; }
 .mm[data-map="weather"] .mm-hub strong { font-size: clamp(19px, 3.6cqw, 48px); }
-.mm:is([data-map="habitat"],[data-map="hidden"],[data-map="builder"],[data-map="double"]) .mm-hub strong { font-size: clamp(18px, 3.24cqw, 46px); }
+.mm:is([data-map="habitat"],[data-map="hidden"],[data-map="builder"],[data-map="double"],[data-map="travel"],[data-map="change"]) .mm-hub strong { font-size: clamp(18px, 3.24cqw, 46px); }
 .mm-hub span { font-size: var(--small); }
 .mm-hub span[lang] { color: #d4ebe3; font-size: clamp(14px, 1.6cqw, 22px); }
 .mm-hub svg { margin-top: 3px; color: #ffdf96; }
@@ -150,6 +150,9 @@
 .mm[data-map="double"] [data-key]:not([data-key="sheep"]) img,
 .mm[data-map="sport"] [data-key] img,
 .mm[data-map="cook"] [data-key] img,
+.mm[data-map="vowel"] :is([data-key="pin"],[data-key="pen"],[data-key="ship"]) img,
+.mm[data-map="travel"] [data-key]:not([data-key="pedal"]) img,
+.mm[data-map="change"] [data-key] img,
 .mm[data-map="weather"] :is([data-key="cap"],[data-key="kite"],[data-key="umbrella"]) img,
 .mm[data-map="job"] [data-key="brush"] img,
 .mm[data-map="rhyme"] :is([data-key="key"],[data-key="bell"],[data-key="shell"]) img,
@@ -157,6 +160,7 @@
 .mm[data-map="move"] [data-key="climb"] img,
 .mm[data-map="hand"] [data-key="handbag"] img,
 .mm[data-map="light"] [data-key="feather"] img { object-fit: contain; background: var(--paper); }
+.mm[data-map="vowel"] [data-key="mop"] img { object-position: center bottom; }
 .mm[data-map="light"] [data-key="traffic-light"] img { object-position: center 53%; }
 .mm[data-map="tree"] [data-key="branch"] img { object-position: 75% center; }
 .mm-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; justify-content: center; padding: 4px 4px 4px 0; min-width: 0; flex: 1; }

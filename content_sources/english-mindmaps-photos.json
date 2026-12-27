@@ -1767,5 +1767,185 @@
     "url": "https://commons.wikimedia.org/wiki/File:Fried_Egg_Sunny_Side_Up.jpg",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "pin": {
+    "file": "pin.jpg",
+    "alt": "一枚银色安全别针张开着，左边绕成一个小圈，右边的针尖和针扣分开了。",
+    "caption": "找到上方的针尖，再找找扣好后藏住针尖的地方。",
+    "author": "Haragayato",
+    "url": "https://commons.wikimedia.org/wiki/File:Safety_Pin.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "map": {
+    "file": "map.jpg",
+    "alt": "一位白发男子双手展开一张折叠的城市地图，正低头看图。",
+    "caption": "看看他手里的纸，折痕之间画着密密的街道。",
+    "author": "Archibald Ballantine",
+    "url": "https://commons.wikimedia.org/wiki/File:Man_reading_Paris_city_map.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "ship": {
+    "file": "ship.jpg",
+    "alt": "一艘白色大邮轮浮在水面上，船身有一层层窗户，还挂着一排橙黄色救生艇。",
+    "caption": "从左边的船头往右看，找一找大船侧面挂着的那排小艇。",
+    "author": "Rene Cortin",
+    "url": "https://commons.wikimedia.org/wiki/File:Mariner_of_the_Seas_cruise_ship.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "bug": {
+    "file": "bug.jpg",
+    "alt": "一只红色瓢虫停在向四周散开的细丝上，带黑点的两片硬翅微微张开。",
+    "caption": "找找小虫背上的黑点，看看两片红色硬翅在哪里分开。",
+    "author": "Mkrc85",
+    "url": "https://commons.wikimedia.org/wiki/File:Seven_spot_ladybird.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "pen": {
+    "file": "pen.jpg",
+    "alt": "一支圆珠笔横放着，透明笔杆里能看到笔芯，右端有蓝色按键。",
+    "caption": "从蓝色按键往另一端看，找出握笔写字的地方。",
+    "author": "Ronggy",
+    "url": "https://commons.wikimedia.org/wiki/File:Typical_ball_point_pen.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "mop": {
+    "file": "mop.jpg",
+    "alt": "一把灰色长柄拖把靠在橙色水桶旁，浅色的棉线摊在地上。",
+    "caption": "顺着长杆往下看，哪一部分贴着地板擦地？",
+    "author": "W.carter",
+    "url": "https://commons.wikimedia.org/wiki/File:Mop_and_bucket.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "shop": {
+    "file": "shop.jpg",
+    "alt": "水果店门口的货架上摆着一箱箱水果，一位顾客正弯腰挑选。",
+    "caption": "找找挂在货架上的白色价签，看看顾客正在哪一层挑水果。",
+    "author": "Tiia Monto",
+    "url": "https://commons.wikimedia.org/wiki/File:Fruits_in_Toulouse.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "canoe": {
+    "file": "canoe.jpg",
+    "alt": "两个人穿着救生衣，一前一后坐在橙红色的独木舟里，湖面上映出小船的倒影。",
+    "caption": "沿着倒影上方的船身看，船的两头和中间，哪儿翘得高？",
+    "author": "Kmckague",
+    "url": "https://commons.wikimedia.org/wiki/File:Canoeing_on_Schmidt_Lake_in_the_Greenock_Swamp.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "helicopter": {
+    "file": "helicopter.jpg",
+    "alt": "一架黄色直升机飞在草地上方，机顶的长桨叶正转动。",
+    "caption": "先找驾驶舱，再往上找转动的长桨叶。",
+    "author": "George Hodan",
+    "url": "https://commons.wikimedia.org/wiki/File:Yellow-rescue-helicopter.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "track": {
+    "file": "track.jpg",
+    "alt": "两根钢轨铺在一排排枕木上，沿着碎石路基向远处弯去。",
+    "caption": "用两根手指沿着图中的钢轨往远处划，看它们一起向哪边拐。",
+    "author": "Bhaskaranaidu",
+    "url": "https://commons.wikimedia.org/wiki/File:Railway_track._7.JPG",
+    "license": "CC BY-SA 2.5",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.5/"
+  },
+  "pedal": {
+    "file": "pedal.jpg",
+    "alt": "自行车的红色脚踏板中间有两个长方形的开口，边缘有一圈小凸点。",
+    "caption": "找找踏板上的小凸点。鞋底踩上去，为什么不容易打滑？",
+    "author": "AndrewDressel",
+    "url": "https://commons.wikimedia.org/wiki/File:Fyxation_Bicycle_Pedal.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "paddle": {
+    "file": "paddle.jpg",
+    "alt": "穿蓝色救生衣的孩子横握一支黑色船桨，宽扁的桨叶伸向右边。",
+    "caption": "从孩子左手握着的把手往右看，哪一端用来拨水？",
+    "author": "vastateparksstaff",
+    "url": "https://commons.wikimedia.org/wiki/File:A_nice_day_for_a_paddle_(17036161138).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "rotor": {
+    "file": "rotor.jpg",
+    "alt": "从下往上看，黄色机身上方的主旋翼有四片深色桨叶，分别向四周伸出。",
+    "caption": "从中间的转轴往外看，数数有几片桨叶连在一起。",
+    "author": "Alan Radecki",
+    "url": "https://commons.wikimedia.org/wiki/File:Bell_407-rotorhead.jpg",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5/"
+  },
+  "caterpillar": {
+    "file": "caterpillar.jpg",
+    "alt": "一条黑、白、黄三色相间的毛毛虫倒挂在细长的绿叶下面。",
+    "caption": "沿着弯弯的身体看，哪几种颜色的条纹一圈圈重复出现？",
+    "author": "Carmen Aurrecoechea / NPS, Joshua Tree National Park",
+    "url": "https://commons.wikimedia.org/wiki/File:Caterpillar_(52370024424).jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "bud": {
+    "file": "bud.jpg",
+    "alt": "绿叶间，一朵红玫瑰的花苞还紧紧裹着里面的花瓣。",
+    "caption": "看花苞中间，里面的花瓣是卷在一起的，还是已经摊开了？",
+    "author": "ChickenFreak",
+    "url": "https://commons.wikimedia.org/wiki/File:Red_Rosebud.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "dough": {
+    "file": "dough.jpg",
+    "alt": "撒了面粉的木板上，一团浅色的面团鼓了起来，上面搭着一块格子布。",
+    "caption": "看看布下面鼓起来的面团，和烤好的面包比一比，哪一个颜色更浅？",
+    "author": "Gageills",
+    "url": "https://commons.wikimedia.org/wiki/File:Risen_bread_dough.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "sand": {
+    "file": "sand.jpg",
+    "alt": "沙子上留着一串脚印，从近处一直伸向海边。",
+    "caption": "顺着脚印往海边看，脚印周围铺满了什么？",
+    "author": "Tim Green",
+    "url": "https://commons.wikimedia.org/wiki/File:Footsteps_in_the_sand_(3185033165).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "butterfly": {
+    "file": "butterfly.jpg",
+    "alt": "一只帝王蝶停在粉色的花上，橙色翅膀的黑边镶着白点。",
+    "caption": "沿着翅膀的黑边找一找，那里排着什么颜色的小点？",
+    "author": "Paul Harrison",
+    "url": "https://commons.wikimedia.org/wiki/File:Monarch_Butterfly_Danaus_plexippus_Male_3941.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "loaf": {
+    "file": "loaf.jpg",
+    "alt": "金属网架上放着一整条没切开的面包，顶上鼓起，外皮呈棕色。",
+    "caption": "沿着面包的外皮从一头指到另一头，哪里烤得颜色最深？",
+    "author": "James Petts",
+    "url": "https://commons.wikimedia.org/wiki/File:Home_made_bread_(13015296415).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "sandcastle": {
+    "file": "sandcastle.jpg",
+    "alt": "沙滩上有一座方形沙堡，四个角上各有一座小塔。",
+    "caption": "从沙堡的一个角开始，绕着堡顶数一数，一共有几座小塔？",
+    "author": "Matthew Harrigan",
+    "url": "https://commons.wikimedia.org/wiki/File:Sandcastle1.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
   }
 }

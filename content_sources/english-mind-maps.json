@@ -5771,5 +5771,598 @@
     ],
     "audio_partner_prompt": "听到厨具，选这次做出的食物或饮品。听到成品，就找对应的厨具。",
     "listen_prompt": "听到厨具名选器具，听到食物或饮品名选成品。"
+  },
+  {
+    "id": "vowel",
+    "en": "vowel",
+    "zh": "元音",
+    "ipa": "ˈvaʊəl",
+    "question": "只换一个元音字母，大船怎么变成商店？",
+    "label": "换个元音",
+    "guide": "同一行的两个词只有一个字母不同。在 a、e、i、o、u 里找出换掉的元音字母。到「找搭档」里选对英文，点一下这个字母，再听听哪个音变了。",
+    "photo_prompt": "想象照片里的东西碰到了一位搭档。先说出本词，再换掉中间的一个字母，想想会出现什么。",
+    "nodes": [
+      {
+        "id": "bag",
+        "en": "bag",
+        "zh": "包",
+        "ipa": "bæɡ",
+        "group": "上学路上",
+        "hint": "两根黑色肩带，拉链一拉，课本就装好了。",
+        "note": "这张照片里的是双肩包。bag 也可以指手提包或袋子。想象拉开拉链，一只小虫飞了出来。",
+        "sentence": "A bug lands on my red bag.",
+        "translation": "一只小虫落在我的红色背包上。",
+        "photo": "open/bag",
+        "quiz": {
+          "answer": "bag",
+          "others": [
+            "ship",
+            "mop"
+          ]
+        },
+        "partner": {
+          "id": "bug",
+          "prompt": "拉开背包，什么小家伙爬出来了？它的英文和包只差一个元音字母。"
+        }
+      },
+      {
+        "id": "pin",
+        "en": "pin",
+        "zh": "别针",
+        "ipa": "pɪn",
+        "group": "文具盒里",
+        "hint": "一头绕成圈，另一头有个能护住尖头的小扣。",
+        "note": "图里这种带保护扣的别针叫 safety pin。读 pin 时先放松嘴角，再用舌尖抵住上齿后面收尾。",
+        "sentence": "I keep a pin and a pen in my pencil case.",
+        "translation": "我的文具盒里放着一枚别针和一支笔。",
+        "photo": "mindmaps/pin",
+        "quiz": {
+          "answer": "pin",
+          "others": [
+            "shop",
+            "ship"
+          ]
+        },
+        "partner": {
+          "id": "pen",
+          "prompt": "只换一个元音字母，别针就变成了哪件能在纸上写字的东西？"
+        }
+      },
+      {
+        "id": "map",
+        "en": "map",
+        "zh": "地图",
+        "ipa": "mæp",
+        "group": "教室里",
+        "hint": "把纸展开，顺着上面的街道找一条路。",
+        "note": "先张大嘴读 map，再试着读 mop。想象墙上挂着城市地图，正下方靠着一把拖把。",
+        "sentence": "The map hangs on the wall above the mop.",
+        "translation": "地图挂在墙上，就在拖把上方。",
+        "photo": "mindmaps/map",
+        "quiz": {
+          "answer": "map",
+          "others": [
+            "bug",
+            "shop"
+          ]
+        },
+        "partner": {
+          "id": "mop",
+          "prompt": "墙上挂着地图，下面靠着什么擦地工具？两个词只差一个元音字母。"
+        }
+      },
+      {
+        "id": "ship",
+        "en": "ship",
+        "zh": "大船",
+        "ipa": "ʃɪp",
+        "group": "港口边",
+        "hint": "白色的大家伙浮在水上，船身有好几层窗户。",
+        "note": "开头的 sh 合起来发一个音。用手指盖住它和末尾的 p，只换剩下的 i，就能从船上逛到岸上的商店。",
+        "sentence": "I can see a ship from the fruit shop.",
+        "translation": "从水果店里，我能看见一艘大船。",
+        "photo": "mindmaps/ship",
+        "quiz": {
+          "answer": "ship",
+          "others": [
+            "pen",
+            "pin"
+          ]
+        },
+        "partner": {
+          "id": "shop",
+          "prompt": "让开头两个字母和最后一个字母留在原地，大船会变成哪处能买水果的地方？"
+        }
+      },
+      {
+        "id": "bug",
+        "en": "bug",
+        "zh": "小虫",
+        "ipa": "bʌɡ",
+        "group": "上学路上",
+        "hint": "红背上有黑点，两片硬翅刚刚分开。",
+        "note": "这只瓢虫可以叫 ladybug。日常说话时，bug 可以泛指小虫。把 u 换成 a，想象它落到了包上。",
+        "sentence": "A little bug spreads its wings.",
+        "translation": "一只小虫张开了翅膀。",
+        "photo": "mindmaps/bug",
+        "quiz": {
+          "answer": "bug",
+          "others": [
+            "map",
+            "mop"
+          ]
+        },
+        "partner": {
+          "id": "bag",
+          "prompt": "小虫换掉一个元音字母后，变成了哪样可以背着上学的东西？"
+        }
+      },
+      {
+        "id": "pen",
+        "en": "pen",
+        "zh": "笔",
+        "ipa": "pen",
+        "group": "文具盒里",
+        "hint": "按下蓝色的按钮，前端就能伸出写字的部分。",
+        "note": "这种圆珠笔叫 ballpoint pen。对照这里的读音，读 pen 时比读 pin 时嘴巴张得稍大一点。",
+        "sentence": "I write my name with a blue pen.",
+        "translation": "我用一支蓝色的笔写名字。",
+        "photo": "mindmaps/pen",
+        "quiz": {
+          "answer": "pen",
+          "others": [
+            "ship",
+            "bag"
+          ]
+        },
+        "partner": {
+          "id": "pin",
+          "prompt": "文具盒里，什么东西能把号码布别在衣服上？它的英文和笔只差一个元音字母。"
+        }
+      },
+      {
+        "id": "mop",
+        "en": "mop",
+        "zh": "拖把",
+        "ipa": "mɑːp",
+        "group": "教室里",
+        "hint": "长杆下面连着一大束棉线，沾水后用来擦地。",
+        "note": "用手做一个来回拖地的动作，说 mop。把 o 换成 a，抬头想象墙上那张标着街道的图。",
+        "sentence": "I clean the floor with a mop.",
+        "translation": "我用拖把擦地。",
+        "photo": "mindmaps/mop",
+        "quiz": {
+          "answer": "mop",
+          "others": [
+            "pin",
+            "bug"
+          ]
+        },
+        "partner": {
+          "id": "map",
+          "prompt": "擦地工具换一个元音字母后，变成了哪样能帮你找路的东西？"
+        }
+      },
+      {
+        "id": "shop",
+        "en": "shop",
+        "zh": "商店",
+        "ipa": "ʃɑːp",
+        "group": "港口边",
+        "hint": "门口摆着好几层水果，顾客正弯腰挑选。",
+        "note": "卖水果的商店可以说 fruit shop。试着把 o 换成 i，想象你从店门口望见海上的大船。",
+        "sentence": "We buy apples at the fruit shop.",
+        "translation": "我们在水果店买苹果。",
+        "photo": "mindmaps/shop",
+        "quiz": {
+          "answer": "shop",
+          "others": [
+            "bag",
+            "map"
+          ]
+        },
+        "partner": {
+          "id": "ship",
+          "prompt": "从店门口能望见什么载人出海的交通工具？它的英文和商店只差一个元音字母。"
+        }
+      }
+    ],
+    "audio_partner_prompt": "听到一个词，在心里拼一遍。只换掉中间的元音字母，选出新词的照片。"
+  },
+  {
+    "id": "travel",
+    "en": "travel",
+    "zh": "旅行",
+    "ipa": "ˈtrævəl",
+    "question": "火车沿着什么开，独木舟用什么划？",
+    "label": "出发旅行",
+    "guide": "从左边选一种交通工具，做一个动作，让同伴猜右边的词。可以用脚往下踩，也可以用双手向后划。再从右往左猜，自己坐上了什么？",
+    "photo_prompt": "先看整辆车、整条船或整架飞机，再想它沿着什么走，或靠什么动起来。",
+    "nodes": [
+      {
+        "id": "train",
+        "en": "train",
+        "zh": "火车",
+        "ipa": "treɪn",
+        "group": "沿线走",
+        "hint": "银灰色的车头后面连着一长串车厢。",
+        "note": "把一排椅子想成一节节车厢。坐火车去旅行可以说 travel by train，by 后面直接说交通工具。",
+        "sentence": "The train runs along the track.",
+        "translation": "火车沿着轨道行驶。",
+        "photo": "prepositions/train",
+        "quiz": {
+          "answer": "train",
+          "others": [
+            "canoe",
+            "bicycle"
+          ]
+        },
+        "partner": {
+          "id": "track",
+          "prompt": "长长的一列车沿着什么向前开，遇到弯道也跟着转弯？"
+        }
+      },
+      {
+        "id": "bicycle",
+        "en": "bicycle",
+        "zh": "自行车",
+        "ipa": "ˈbaɪsəkəl",
+        "group": "用脚蹬",
+        "hint": "两只轮子一前一后，后轮上方还装了车篮。",
+        "note": "日常也常把 bicycle 叫作 bike。用两只手画出两个车轮，再用双脚做出轮流蹬踏的动作。",
+        "sentence": "I put one foot on the pedal of my bicycle.",
+        "translation": "我把一只脚放在自行车的脚踏板上。",
+        "photo": "go/bike",
+        "quiz": {
+          "answer": "bicycle",
+          "others": [
+            "train",
+            "canoe"
+          ]
+        },
+        "partner": {
+          "id": "pedal",
+          "prompt": "骑这辆两轮车时，双脚要轮流踩哪个部件？"
+        }
+      },
+      {
+        "id": "canoe",
+        "en": "canoe",
+        "zh": "独木舟",
+        "ipa": "kəˈnuː",
+        "group": "用手划",
+        "hint": "两个人一前一后坐在橙红色的小船里，水里还有倒影。",
+        "note": "看敞开的船身。读 canoe 时把后半截读得响一些、长一些，想象小船顺着这一声滑了出去。",
+        "sentence": "I use a paddle to steer my canoe.",
+        "translation": "我用船桨控制独木舟的方向。",
+        "photo": "mindmaps/canoe",
+        "quiz": {
+          "answer": "canoe",
+          "others": [
+            "train",
+            "helicopter"
+          ]
+        },
+        "partner": {
+          "id": "paddle",
+          "prompt": "坐在这条小船里，双手握着什么拨水转向？"
+        }
+      },
+      {
+        "id": "helicopter",
+        "en": "helicopter",
+        "zh": "直升机",
+        "ipa": "ˈheləˌkɑːptɚ",
+        "group": "在空中",
+        "hint": "黄色机身悬在草地上方，顶部有长长的桨叶。",
+        "note": "用一只手当机身，另一只手在上面画圈。试着让机身直直地升起，再停在空中。",
+        "sentence": "The main rotor spins above the helicopter.",
+        "translation": "主旋翼在直升机机身上方旋转。",
+        "photo": "mindmaps/helicopter",
+        "quiz": {
+          "answer": "helicopter",
+          "others": [
+            "bicycle",
+            "canoe"
+          ]
+        },
+        "partner": {
+          "id": "rotor",
+          "prompt": "飞在空中的这架飞机，机顶上哪一整组装置在转？"
+        }
+      },
+      {
+        "id": "track",
+        "en": "track",
+        "zh": "轨道",
+        "ipa": "træk",
+        "group": "沿线走",
+        "hint": "两根钢轨并排伸向远处，下面横着一排排枕木。",
+        "note": "这里的两根钢轨合在一起是一条轨道，可以说 one track。伸出两根手指，顺着弯道走一遍。",
+        "sentence": "The track curves to the left.",
+        "translation": "轨道向左弯去。",
+        "photo": "mindmaps/track",
+        "quiz": {
+          "answer": "track",
+          "others": [
+            "paddle",
+            "pedal"
+          ]
+        },
+        "partner": {
+          "id": "train",
+          "prompt": "哪种交通工具的车轮沿着这两根钢轨滚动？"
+        }
+      },
+      {
+        "id": "pedal",
+        "en": "pedal",
+        "zh": "脚踏板",
+        "ipa": "ˈpedəl",
+        "group": "用脚蹬",
+        "hint": "红色小板中间有两个开口，边缘一圈凸点能防滑。",
+        "note": "脚踩 pedal，手握 paddle。先踩两下，再做一个划水的动作。记住踏板的英文只写一个 d。",
+        "sentence": "My shoe slips off the pedal.",
+        "translation": "我的鞋从脚踏板上滑了下来。",
+        "photo": "mindmaps/pedal",
+        "quiz": {
+          "answer": "pedal",
+          "others": [
+            "rotor",
+            "track"
+          ]
+        },
+        "partner": {
+          "id": "bicycle",
+          "prompt": "把这块小板装在车身侧面，用脚蹬着转，就能骑走哪辆车？"
+        }
+      },
+      {
+        "id": "paddle",
+        "en": "paddle",
+        "zh": "船桨",
+        "ipa": "ˈpædəl",
+        "group": "用手划",
+        "hint": "穿蓝色救生衣的孩子横握一根长柄，一端又宽又扁。",
+        "note": "宽扁的桨叶能推水。读 paddle 时，开头的元音比 pedal 里的更开。写到中间，记得连写两个 d。",
+        "sentence": "I dip the paddle into the water.",
+        "translation": "我把船桨伸进水里。",
+        "photo": "mindmaps/paddle",
+        "quiz": {
+          "answer": "paddle",
+          "others": [
+            "pedal",
+            "rotor"
+          ]
+        },
+        "partner": {
+          "id": "canoe",
+          "prompt": "拿起这支单叶桨坐进哪条小船，就能向后拨水、向前滑行？"
+        }
+      },
+      {
+        "id": "rotor",
+        "en": "rotor",
+        "zh": "旋翼",
+        "ipa": "ˈroʊtɚ",
+        "group": "在空中",
+        "hint": "从下往上看，四片长长的桨叶从中心向四周伸出。",
+        "note": "试着用手指沿着一片桨叶找到中心。这里说的 rotor 是一起转动的整套旋翼，单独一片桨叶叫 blade。",
+        "sentence": "This rotor has four blades.",
+        "translation": "这副旋翼有四片桨叶。",
+        "photo": "mindmaps/rotor",
+        "quiz": {
+          "answer": "rotor",
+          "others": [
+            "pedal",
+            "paddle"
+          ]
+        },
+        "partner": {
+          "id": "helicopter",
+          "prompt": "把这副旋翼安在机身上方，它能帮哪种交通工具竖直升空？"
+        }
+      }
+    ],
+    "audio_partner_prompt": "听到交通工具，找它行驶的路线、部件或用具。听到搭档词，就找对应的交通工具全景。",
+    "listen_prompt": "听到交通工具选全景，听到路线、部件或用具就找突出它的那张照片。"
+  },
+  {
+    "id": "change",
+    "en": "change",
+    "zh": "变化",
+    "ipa": "tʃeɪndʒ",
+    "question": "毛毛虫要经过哪一步，才能长出翅膀？",
+    "label": "变化前后",
+    "guide": "从左往右看，每一对照片之间发生了什么？哪些变化靠生长，哪些要靠人动手？用手挡住左边的照片，试着从结果猜回原来的样子。",
+    "photo_prompt": "看一张照片，想象时间向前走或向后退。说出眼前的词，再猜它的搭档。",
+    "nodes": [
+      {
+        "id": "caterpillar",
+        "en": "caterpillar",
+        "zh": "毛毛虫",
+        "ipa": "ˈkætɚpɪlɚ",
+        "group": "长出翅膀",
+        "hint": "黑白黄三色条纹，身体弯起来，倒挂在绿叶下面。",
+        "note": "图里是帝王蝶的幼虫。它会先化蛹，在蛹里慢慢变化，最后才羽化成蝶。也有些毛毛虫长大后会变成蛾。",
+        "sentence": "This caterpillar will turn into a butterfly.",
+        "translation": "这条毛毛虫将变成一只蝴蝶。",
+        "photo": "mindmaps/caterpillar",
+        "quiz": {
+          "answer": "caterpillar",
+          "others": [
+            "bud",
+            "loaf"
+          ]
+        },
+        "partner": {
+          "id": "butterfly",
+          "prompt": "这条有条纹的帝王蝶幼虫化蛹以后，最终会变成哪种会飞的昆虫？"
+        }
+      },
+      {
+        "id": "bud",
+        "en": "bud",
+        "zh": "花苞",
+        "ipa": "bʌd",
+        "group": "绽开花瓣",
+        "hint": "外层的红色花瓣刚刚松开，花心还紧紧卷着。",
+        "note": "bud 也可以指叶芽。这里看得见红色的花瓣，所以是花苞。把手握成拳头，再慢慢张开手指。",
+        "sentence": "A bud opens into a flower.",
+        "translation": "一朵花苞绽放成花。",
+        "photo": "mindmaps/bud",
+        "quiz": {
+          "answer": "bud",
+          "others": [
+            "loaf",
+            "sandcastle"
+          ]
+        },
+        "partner": {
+          "id": "flower",
+          "prompt": "紧紧裹住的红色花瓣一层层展开，会变成什么？"
+        }
+      },
+      {
+        "id": "dough",
+        "en": "dough",
+        "zh": "面团",
+        "ipa": "doʊ",
+        "group": "送进烤箱",
+        "hint": "浅色的一团在木板上鼓了起来，上面还搭着格子布。",
+        "note": "想象双手揉面。dough 只有一个音节，结尾的 gh 不单独发音。说一点面团，可以用 some dough。",
+        "sentence": "We bake the dough into a loaf of bread.",
+        "translation": "我们把面团烤成了一整条面包。",
+        "photo": "mindmaps/dough",
+        "quiz": {
+          "answer": "dough",
+          "others": [
+            "sand",
+            "bud"
+          ]
+        },
+        "partner": {
+          "id": "loaf",
+          "prompt": "把发好的面团揉成长条，送进烤箱，出炉后还没切片的成品是什么？"
+        }
+      },
+      {
+        "id": "sand",
+        "en": "sand",
+        "zh": "沙子",
+        "ipa": "sænd",
+        "group": "沙滩上",
+        "hint": "踩一脚就留下脚印，抓一把又会从指缝里漏出去。",
+        "note": "说一把沙子可以用 a handful of sand。把沙子打湿，装进小桶里倒扣下来，想象一座小塔出现了。",
+        "sentence": "We make a sandcastle out of wet sand.",
+        "translation": "我们用湿沙子堆了一座沙堡。",
+        "photo": "mindmaps/sand",
+        "quiz": {
+          "answer": "sand",
+          "others": [
+            "dough",
+            "flower"
+          ]
+        },
+        "partner": {
+          "id": "sandcastle",
+          "prompt": "把湿沙装进小桶，翻过来拍一拍，堆出四座角塔，像一座什么？"
+        }
+      },
+      {
+        "id": "butterfly",
+        "en": "butterfly",
+        "zh": "蝴蝶",
+        "ipa": "ˈbʌtɚflaɪ",
+        "group": "长出翅膀",
+        "hint": "停在粉色的花上，橙色翅膀的黑边有一圈白点。",
+        "note": "看这只帝王蝶的翅膀。说一只用 one butterfly，说两只时把末尾的 y 换成 ies，写作 two butterflies。",
+        "sentence": "A butterfly lands on a pink flower.",
+        "translation": "一只蝴蝶落在一朵粉色的花上。",
+        "photo": "mindmaps/butterfly",
+        "quiz": {
+          "answer": "butterfly",
+          "others": [
+            "bud",
+            "loaf"
+          ]
+        },
+        "partner": {
+          "id": "caterpillar",
+          "prompt": "把时间倒回到化蛹之前，这只帝王蝶还是哪种会爬的小动物？"
+        }
+      },
+      {
+        "id": "flower",
+        "en": "flower",
+        "zh": "花",
+        "ipa": "ˈflaʊɚ",
+        "group": "绽开花瓣",
+        "hint": "深绿的叶子中间，一层层红色花瓣已经舒展开了。",
+        "note": "说 flower 可以指各种花。看清这朵花的样子，还能把它说得更具体一些，叫它 a red rose。",
+        "sentence": "This flower has many red petals.",
+        "translation": "这朵花有许多红色花瓣。",
+        "photo": "senses/rose",
+        "quiz": {
+          "answer": "flower",
+          "others": [
+            "loaf",
+            "sandcastle"
+          ]
+        },
+        "partner": {
+          "id": "bud",
+          "prompt": "红玫瑰盛开之前，花瓣紧紧包在一起时叫什么？"
+        }
+      },
+      {
+        "id": "loaf",
+        "en": "loaf",
+        "zh": "一条面包",
+        "ipa": "loʊf",
+        "group": "送进烤箱",
+        "hint": "棕色外皮，圆鼓鼓的顶部，放在网架上还没有切片。",
+        "note": "想象拿起一整条面包，说 a loaf of bread。切下一片，就说 a slice of bread。两条面包就说 two loaves of bread。",
+        "sentence": "I cut a slice from the loaf.",
+        "translation": "我从这条面包上切下一片。",
+        "photo": "mindmaps/loaf",
+        "quiz": {
+          "answer": "loaf",
+          "others": [
+            "butterfly",
+            "flower"
+          ]
+        },
+        "partner": {
+          "id": "dough",
+          "prompt": "这条面包在进烤箱之前，还是一团什么？"
+        }
+      },
+      {
+        "id": "sandcastle",
+        "en": "sandcastle",
+        "zh": "沙堡",
+        "ipa": "ˈsændˌkæsəl",
+        "group": "沙滩上",
+        "hint": "四个角上各有一座小塔，围成了方形的城墙。",
+        "note": "先说材料 sand，再说形状像什么。城堡是 castle。把两个词合写成 sandcastle，读的时候留意那个不发音的 t。",
+        "sentence": "My sandcastle has four towers.",
+        "translation": "我的沙堡有四座塔。",
+        "photo": "mindmaps/sandcastle",
+        "quiz": {
+          "answer": "sandcastle",
+          "others": [
+            "bud",
+            "butterfly"
+          ]
+        },
+        "partner": {
+          "id": "sand",
+          "prompt": "海浪冲平这座小城，留下的细小颗粒是什么？"
+        }
+      }
+    ],
+    "audio_partner_prompt": "听到变化前的词，找变化后的照片。听到结果，就往回想一想。",
+    "listen_prompt": "先想听到的是变化前还是变化后，再找这一步的照片。"
   }
 ]

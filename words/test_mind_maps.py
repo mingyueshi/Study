@@ -23,7 +23,8 @@ class MindMapContentTests(SimpleTestCase):
                           ('body', 8), ('opposite', 8), ('tool', 8),
                           ('letter', 8), ('menu', 8), ('music', 8),
                           ('hidden', 8), ('wear', 8), ('builder', 8),
-                          ('double', 8), ('sport', 8), ('cook', 8)])
+                          ('double', 8), ('sport', 8), ('cook', 8),
+                          ('vowel', 8), ('travel', 8), ('change', 8)])
         self.assertEqual([n['id'] for n in maps[1]['nodes']],
                          ['teacher', 'student', 'read', 'write', 'book', 'notebook', 'classroom', 'library'])
         self.assertEqual(json.loads(json.dumps(maps)), maps)
@@ -86,11 +87,12 @@ class MindMapContentTests(SimpleTestCase):
         data = mind_maps.read_json(mind_maps.SOURCE)
         charts = mind_maps.validate(data)
         urls = [node['photo']['url'] for chart in charts for node in chart['nodes']]
-        self.assertEqual(len(set(urls)), 250)
+        self.assertEqual(len(set(urls)), 274)
         self.assertEqual([chart['id'] for chart in charts if chart.get('photo_prompt')],
                          ['light', 'tree', 'breakfast', 'hand', 'move', 'home', 'baby', 'food', 'shape',
                           'weather', 'job', 'rhyme', 'sea', 'material', 'habitat', 'body', 'opposite', 'tool',
-                          'letter', 'menu', 'music', 'hidden', 'wear', 'builder', 'double', 'sport', 'cook'])
+                          'letter', 'menu', 'music', 'hidden', 'wear', 'builder', 'double', 'sport', 'cook',
+                          'vowel', 'travel', 'change'])
         breakfast = next(chart for chart in data if chart['id'] == 'breakfast')
         for prompt in ('', '先找 a glass of milk', '123', None):
             with self.subTest(prompt=prompt), self.assertRaisesRegex(ImproperlyConfigured, 'breakfast'):
@@ -124,6 +126,9 @@ class MindMapContentTests(SimpleTestCase):
             'double': [('sheep', 'wheel'), ('moon', 'spoon'), ('apple', 'pepper'), ('doll', 'pillow')],
             'sport': [('tennis', 'racket'), ('hockey', 'puck'), ('golf', 'club'), ('archery', 'target')],
             'cook': [('toaster', 'toast'), ('blender', 'smoothie'), ('oven', 'pizza'), ('pan', 'egg')],
+            'vowel': [('bag', 'bug'), ('pin', 'pen'), ('map', 'mop'), ('ship', 'shop')],
+            'travel': [('train', 'track'), ('bicycle', 'pedal'), ('canoe', 'paddle'), ('helicopter', 'rotor')],
+            'change': [('caterpillar', 'butterfly'), ('bud', 'flower'), ('dough', 'loaf'), ('sand', 'sandcastle')],
         }
         for chart in maps:
             nodes = {node['id']: node for node in chart['nodes']}
@@ -168,6 +173,20 @@ class MindMapContentTests(SimpleTestCase):
             with self.subTest(left=left, right=right), self.assertRaisesRegex(ImproperlyConfigured, 'double'):
                 data = mind_maps.read_json(mind_maps.SOURCE)
                 nodes = next(chart for chart in data if chart['id'] == 'double')['nodes']
+                for node, term in [(nodes[0], left), (nodes[4], right)]:
+                    node['en'] = node['quiz']['answer'] = term
+                nodes[0]['sentence'] = f'I see a {left} and a {right}.'
+                nodes[4]['sentence'] = f'I see a {right}.'
+                mind_maps.validate(data)
+
+    def test_vowel_pairs_swap_one_inner_vowel_and_have_unique_partners(self):
+        data = mind_maps.read_json(mind_maps.SOURCE)
+        chart = next(chart for chart in mind_maps.validate(data) if chart['id'] == 'vowel')
+        self.assertEqual([node['vowel_letter'] for node in chart['nodes']], list('aiaiueoo'))
+        for left, right in [('bg', 'bug'), ('beag', 'bug'), ('ag', 'ug'), ('ba', 'bu'),
+                            ('bag', 'bun'), ('pan', 'pun')]:
+            with self.subTest(left=left, right=right), self.assertRaisesRegex(ImproperlyConfigured, 'vowel'):
+                nodes = next(chart for chart in data if chart['id'] == 'vowel')['nodes']
                 for node, term in [(nodes[0], left), (nodes[4], right)]:
                     node['en'] = node['quiz']['answer'] = term
                 nodes[0]['sentence'] = f'I see a {left} and a {right}.'
@@ -317,7 +336,8 @@ class MindMapPageTests(SimpleTestCase):
                 self.assertContains(page, 'data-mode="quiz"', count=int(key in mind_maps.QUIZ_MAPS))
                 self.assertContains(page, 'data-mode="partner"', count=int(key in mind_maps.PARTNER_MAPS))
                 self.assertContains(page, 'class="mm-photo-toggle"', count=int(key in mind_maps.PHOTO_MAPS))
-                audio_partner = key in {'letter', 'menu', 'music', 'hidden', 'wear', 'builder', 'double', 'sport', 'cook'}
+                audio_partner = key in {'letter', 'menu', 'music', 'hidden', 'wear', 'builder',
+                                        'double', 'sport', 'cook', 'vowel', 'travel', 'change'}
                 self.assertContains(page, 'class="mm-partner-modes"', count=int(audio_partner))
                 self.assertContains(page, 'value="audioPartner"', count=int(audio_partner))
                 covering = audio_partner or key in {'body', 'opposite', 'tool'}

@@ -297,7 +297,7 @@ SPECIAL_ENTRIES = (
      'blurb': 'I 和 me 怎么选？从人称、物主等八类代词入手，看音标和双语例句，跟着家长一起开口练。'},
     {'route': 'word-mind-maps', 'subject': '英语', 'area': 'english', 'icon': 'pairs', 'color': 'english',
      'name': '英语单词思维导图', 'tag': '看图想单词 →',
-     'blurb': '绵羊和车轮怎么成了搭档？在 sheep 和 wheel 里找找相同的字母。用三十三张实拍导图练拼写、听音配对，给运动和器材连线。'},
+     'blurb': '只换一个字母，ship 怎么变成 shop？用三十六张实拍导图练拼写、听音配对，从独木舟想到船桨，给毛毛虫和蝴蝶连线。'},
     {'route': 'english-mnemonics', 'subject': '英语', 'area': 'english', 'icon': 'phrases', 'color': 'english',
      'name': '英语口诀', 'tag': '记一句，试一题 →',
      'blurb': 'a 还是 an？借入用 borrow 还是 lend？用中文短口诀记住区别，对照英文例句，再换一道题试试。'},

@@ -6,7 +6,8 @@ const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const url = new URL('/words/maps/', process.argv[2] || 'http://127.0.0.1:8012');
 const maps = require('../content_sources/english-mind-maps.json');
 const photos = require('../content_sources/english-mindmaps-photos.json');
-const audioPartnerMaps = ['letter', 'menu', 'music', 'hidden', 'wear', 'builder', 'double', 'sport', 'cook'];
+const audioPartnerMaps = ['letter', 'menu', 'music', 'hidden', 'wear', 'builder',
+  'double', 'sport', 'cook', 'vowel', 'travel', 'change'];
 const coverMaps = ['body', 'opposite', 'tool', ...audioPartnerMaps];
 const connectMaps = ['sea', 'material', 'habitat', ...coverMaps];
 const listenMaps = ['weather', 'job', 'rhyme', ...connectMaps];
@@ -430,7 +431,8 @@ async function partner(page, map) {
   const pairAudio = part.locator('[data-pair-audio]');
   const choices = part.locator('.mm-options button');
   const terms = part.locator('.mm-partner-card strong');
-  const letterTask = map.id === 'hidden' || map.id === 'double';
+  const swap = map.id === 'vowel';
+  const letterTask = map.id === 'hidden' || map.id === 'double' || swap;
   const pick = text => part.getByRole('button', {name: text, exact: true}).press('Enter');
   const seen = new Set();
   let retry;
@@ -460,7 +462,8 @@ async function partner(page, map) {
     }
     await pick(target.en);
     if (letterTask) {
-      const [short, long] = map.id === 'double' ? [target.en.match(/([a-z])\1/)[0], target.en]
+      const [short, long] = swap ? [word.match(/[aeiou]/)[0], word]
+        : map.id === 'double' ? [target.en.match(/([a-z])\1/)[0], target.en]
         : word.length === 3 ? [word, target.en] : [target.en, word];
       const letters = part.locator('.mm-letters button');
       const start = long.indexOf(short);
@@ -477,7 +480,11 @@ async function partner(page, map) {
         assert.deepEqual(await marked.allTextContents(), [...long.slice(wrong, wrong + short.length)]);
       }
       await letters.nth(start).press('Space');
-      assert.deepEqual(await marked.allTextContents(), [...short]);
+      assert.deepEqual(await marked.allTextContents(), swap ? [target.en[start]] : [...short]);
+      if (swap) {
+        assert.equal(await marked.getAttribute('aria-label'), '第 ' + (start + 1) + ' 个字母 ' + target.en[start]);
+        assert((await part.innerText('.mm-feedback')).includes(word + ' 就变成了 ' + target.en));
+      }
       assert.match(await part.innerText('.mm-feedback'), /找到了/);
       assert.equal(await part.locator('.mm-letters [aria-disabled="true"]').count(), long.length);
     } else {
@@ -489,6 +496,7 @@ async function partner(page, map) {
       await mode(page, 'partner');
     }
     assert.deepEqual(await terms.allTextContents(), [word, target.en]);
+    if (swap) assert.deepEqual(await part.locator('.mm-letters button').allTextContents(), [...target.en]);
     assert.equal(await part.locator('.mm-partner-model strong').innerText(), target.sentence);
     assert.equal(await part.locator('.mm-partner-model p').innerText(), target.translation);
     for (const [pos, node] of [cue, target].entries()) {
@@ -500,7 +508,7 @@ async function partner(page, map) {
       await part.getByRole('button', {name: '朗读 ' + text, exact: true}).click();
       assert.deepEqual(await page.evaluate(() => window.spoken.at(-1)), [text, 'en-US']);
     }
-    if (map.id === 'rhyme') {
+    if (map.id === 'rhyme' || swap) {
       await pairAudio.press('Enter');
       assert.deepEqual(await page.evaluate(() => window.spoken.at(-1)), [cue.en + ', ' + target.en + '.', 'en-US']);
     } else {
@@ -742,8 +750,15 @@ async function main() {
       await open(page, map);
       await page.waitForFunction(currentInView);
       if (connectMaps.includes(map.id)) {
-        await page.evaluate(() => { document.documentElement.dataset.readingSize = 'large'; });
-        await page.waitForFunction(currentInView);
+        // 缩小字号时目录也会变短，原来的滚动位置可能把当前项留在上方。
+        for (const size of ['large', 'medium', 'large']) {
+          await page.evaluate(async size => {
+            document.documentElement.dataset.readingSize = size;
+            await document.fonts.ready;
+            for (let i = 0; i < 4; i++) await new Promise(requestAnimationFrame);
+          }, size);
+          await page.waitForFunction(currentInView);
+        }
       }
       assert.equal(await page.evaluate(() => scrollY), 0);
     }

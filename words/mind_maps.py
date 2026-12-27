@@ -22,8 +22,12 @@ MAP_SIZES = {
     'letter': 8, 'menu': 8, 'music': 8,
     'hidden': 8, 'wear': 8, 'builder': 8,
     'double': 8, 'sport': 8, 'cook': 8,
+    'vowel': 8, 'travel': 8, 'change': 8,
 }
-AUDIO_PARTNER_MAPS = {'letter', 'menu', 'music', 'hidden', 'wear', 'builder', 'double', 'sport', 'cook'}
+AUDIO_PARTNER_MAPS = {
+    'letter', 'menu', 'music', 'hidden', 'wear', 'builder',
+    'double', 'sport', 'cook', 'vowel', 'travel', 'change',
+}
 COVER_MAPS = {'body', 'opposite', 'tool'} | AUDIO_PARTNER_MAPS
 CONNECT_MAPS = {'sea', 'material', 'habitat'} | COVER_MAPS
 LISTEN_MAPS = {'weather', 'job', 'rhyme'} | CONNECT_MAPS
@@ -173,6 +177,18 @@ def validate(data):
                 if key in AUDIO_PARTNER_MAPS and index < size // 2:
                     require(re.search(r"\b" + re.escape(opposite['en']) + r"\b", node['sentence']),
                             f'{location} 听音配对的左列例句需要同时包含两个词')
+        if key == 'vowel':
+            frames = []
+            for node in nodes:
+                term = node['en']
+                vowels = re.findall('[aeiou]', term)
+                require(len(vowels) == 1 and term[0] != vowels[0] and term[-1] != vowels[0],
+                        f'vowel/{term} 词中需要恰好一个元音字母')
+                node['vowel_letter'] = vowels[0]
+                frames.append(term.replace(vowels[0], '_'))
+            half = size // 2
+            require(frames[:half] == frames[half:] and len(set(frames)) == half,
+                    'vowel 只换一个元音字母，且每个词只能有一个搭档')
         if key == 'double':
             # 逐位检查，三个相同字母连写也会产生两个可能的起点。
             for node in nodes:
