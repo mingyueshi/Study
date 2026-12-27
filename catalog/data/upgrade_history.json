@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "6c8dd6d157f7cf49daba964ec588cc71565e0f4b",
+      "date": "2026-12-28",
+      "title": "首页专题随滚动分批加载"
+    },
+    {
       "revision": "b4cd5edfdb5d3f36a24f78cdea257a3166553c1d",
       "date": "2026-12-28",
       "title": "完成词以类聚第八阶段并补齐英式音标"
