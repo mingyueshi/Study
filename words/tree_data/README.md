@@ -1,7 +1,7 @@
 # 词以类聚数据维护说明
 
 `/words/tree/` 默认打开拼写家族。侧栏还可选择词根词缀树、单词家谱、拼读辨析、构词实验室、复合词工坊和专项练习。
-Django 直接读取并校验十八份课程文件，课程数据无需生成或入库。登录后提交专项练习会保存[复习记录](#今日复习与薄弱点)，场景词卡的掌握记录仍由 `/words/` 管理。
+Django 直接读取并校验二十二份课程文件，课程数据无需生成或入库。登录后提交专项练习会保存[复习记录](#今日复习与薄弱点)，场景词卡的掌握记录仍由 `/words/` 管理。
 
 ## 搜索和定位
 
@@ -121,7 +121,7 @@ Django 直接读取并校验十八份课程文件，课程数据无需生成或�
 
 `/words/tree/?root=practice` 默认混合抽 10 题。`kind` 指定题型，`size` 可选 5、10、20 或 `all`。
 `question` 可指定首题，如 `?root=practice&kind=build&question=build-prediction`。
-[`word-practice.json`](../../content_sources/word-practice.json) 维护前八种题型。[出题器](../tree_practice.py)合并十一份题源，用题型和目标词生成唯一题号。调整题序、提示或干扰项时保留题号。
+[`word-practice.json`](../../content_sources/word-practice.json) 维护前八种题型。[出题器](../tree_practice.py)合并十五份题源，题号包含题型与目标词，语境写词另含来源。调整题序、提示或干扰项时保留题号。
 每棵家谱各有一道词形变换、一道综合应用和一道独立词形填空，三题的目标词互不相同。综合应用使用新场景，新增题的 `reason` 应解释正确用法及其余三个选项。
 
 | 题型 | 数量 | 来源和校验 |
@@ -142,8 +142,9 @@ Django 直接读取并校验十八份课程文件，课程数据无需生成或�
 | 单词纠错 `correct` | 60 | 找错、改词、选原因，三项合计一题 |
 | 短文里的单词家族 `reading` | 90 | 六个主题各五篇，每篇三个空，逐空提交 |
 | 独立写词 `recall` | 447 | 听音 58 题、看图 91 题、看释义 103 题、家谱填词 195 题，全部输入完整英文单词 |
+| 语境写词 `usage` | 243 | 跨课共用词 25 题、拼写家族 65 题、词根词缀 72 题、家谱词基 81 题，提交后高亮句中依据 |
 
-专项练习共 16 类 1,382 题。拼写覆盖 80 组，构词与猜义合计覆盖 105 个家族，词形变换覆盖 100 棵家谱，听音与同音词辨析合计覆盖 40 组辨析词。
+专项练习共 17 类 1,625 题。拼写覆盖 80 组，构词与猜义合计覆盖 105 个家族，词形变换覆盖 100 棵家谱，听音与同音词辨析合计覆盖 40 组辨析词。
 
 [复合词题源](../../content_sources/word-practice-compounds.json)按主题各选 4 道看图、3 道拆词、3 道语境题，工坊的 100 个复合词各出现一次。[复合词出题器](../tree_compound_practice.py)按词头取图、拆分和回课链接。拆词题的 `cuts` 只记录两个错误分界点的左段长度。
 
@@ -163,7 +164,7 @@ Django 直接读取并校验十八份课程文件，课程数据无需生成或�
 
 ### 独立写词
 
-`/words/tree/?root=practice&kind=recall` 混合四种方式。用 `mode` 单练，默认 `all`。指定 `question=recall-won` 可直达一道题。题号按 `recall-目标词` 固定，修改题干或提示时保留。每个义项只补一道。所有 725 个专项练习义项都可独立输入，包括 446 个有选择题的义项。100 个复合词都可练书写，105 个词根词缀单元各有至少 1 个可独写词，100 棵家谱各有至少 3 个。
+`/words/tree/?root=practice&kind=recall` 混合四种方式。用 `mode` 单练，默认 `all`。指定 `question=recall-won` 可直达一道题。题号按 `recall-目标词` 固定，修改题干或提示时保留。本题型每个义项只补一道。100 个复合词都可练书写。
 
 - [听音写词](../../content_sources/word-recall-audio.json)用 `audio`。49 题取自拼读辨析，9 题取自拼写家族。`branch` 和 `word` 定位原课。13 道同音题播完整新句，其余 45 道播目标词。可重听，听不到可看文字提示。答后展示完整句子与音标。`notes` 按组补充适合新句的同音词辨析。见[听写校验及合并入口](../tree_recall.py)。
 - [看图和看释义写词](../../content_sources/word-recall-clues.json)用 `image` 或 `definition`。按 `word` 复用复合词工坊插图，按 `entry` 定位构词卡。情境后给出中文意思、首字母和总字母数。词块、完整拼写和朗读留到提交后。拼写变体在题面标明。见[题面和提示校验](../tree_recall_clues.py)。
@@ -171,6 +172,15 @@ Django 直接读取并校验十八份课程文件，课程数据无需生成或�
 - [补充写词](../../content_sources/word-recall-extra.json)给原来只有拼块或纠错的 79 个义项各补一题。[出题校验](../tree_recall_extra.py)复用上述三种形式。`image` 30 题和 `definition` 39 题有两级提示，第二级只给构词或拼写线索。`family` 10 题沿用三级提示。答前不显示原词块或错拼。
 
 [判分](../tree_review.py)和[成长报告](../tree_growth.py)共用[作答方式](../tree_practice.py)。四种方式独立答对都记“会拼写”，其中家谱填词再记“会运用”。听写可听到目标词，即使播的是完整句子也只计拼写。提示后答对单列，朗读失败后自动显示的提示同样计入。无脚本时可按当前方式逐题阅读、查看提示和展开解析。
+
+### 语境写词
+
+`/words/tree/?root=practice&kind=usage` 默认混练。用 `mode=family`、`spelling`、`morphology` 或 `base` 单练。题号固定为 `usage-来源-目标词`，例如 `question=usage-family-predict`。一题只记一个词义，同一义项在不同课程里共用成绩。名词“锁”用 `usage-spelling-lock`，动词“锁上”用 `usage-family-lock`，各自回课和计分。
+
+- [跨课共用词](../../content_sources/word-usage-family.json)、[拼写家族](../../content_sources/word-usage-spelling.json)、[词根词缀](../../content_sources/word-usage-morphology.json) 的 `ref` 分别取家谱词基、拼写组 ID、构词卡 ID。[家谱词基](../../content_sources/word-usage-base.json)要求 `ref` 与 `word` 相同，沿用 `family` 题号。100 个词基中，跨课共用词已有 18 个，拼写家族已有 light，这里补齐其余 81 个。[出题器](../tree_usage.py)校验原课和 `word`，按义项补齐其他原课地址。仅在需要变形时显示词基。
+- `sentence` 存新句，目标词小写、完整出现一次。`prompt` 用中文给场景和必要的词形、首字母或长度限制。`hint` 提供额外提示。可选的 `scene` 和 `alt` 一起提供，分别对应[本地场景图](../../static/words/usage)的文件名（不含扩展名）和中文替代文字。题面不出现答案或朗读示范。
+- `cue` 为句中目标词以外唯一出现的一段原文，答后高亮。`reason` 解释语境和语法，再从课程卡补充用法、音标或构词式。提交后可听完整句子，禁用脚本时可展开解析和回课链接。
+- [抽题](../../static/words/tree_review_plan.js)复用[个人清单的可见词检查](../tree_mastery.py)。小轮、今日复习和薄弱点避开会相互提示的语境题。重练错题时把冲突题留到下一轮。选「全部」保留所有题，优先完成会被其他题提示的语境题。明确指定的首题仍排在第一位。同形的两道语境题、被指定首题提前提示的语境题会分轮，点击继续后再出，全部完成后汇总。
 
 ### 今日复习与薄弱点
 
@@ -180,7 +190,7 @@ Django 直接读取并校验十八份课程文件，课程数据无需生成或�
 - 展开「举一反三」可自选 60 组规律，或从 258 道已关联原题的纠错记录继续练习。从答后反馈点「重练原题」或「换词再试」会单独计分，可以返回原来的轮次。额外加练不占今日复习题数。
 - [换词进度](../../static/words/tree_review_plan.js)根据每题最近 10 次记录和当天复习记录的先后关系判断。以最近一次答错为起点，首次改对原题后，分别看两个新词最近一次的作答结果。提示答对单列，重复独立答对同一题只计一次。原题再错则重新开始。若多道原题关联同一组，分别从各自改对的时间计算。原错误超出记录范围时不推算成绩。
 - [复习重点](../tree_skills.py)依照题目考查的拼写、语音、词义或语法给出一项练习建议。每组用最近 10 次作答统计独立答对、提示答对和答错。可从待加强的组回看具体词卡或点「练这一组」。归类只反映题目涉及的知识点。
-- 账号提交到 `POST /words/tree/api/attempt/`。请求携带 CSRF、当前页面的 `owner`、唯一 `event_id`、`question_id`、`answer`、`hinted` 与 `daily_size`（非今日复习为 0）。[服务端](../tree_review.py)依据当前登录账号、题库和日期判分并追加记录。独立填空与短文的 `answer` 同拼写题，忽略首尾空格及大小写。纠错的 `answer` 为对象，`mark` 是从零起的字母位置，`word` 是改后单词，`reason` 是原始理由序号，从零起。三项全部正确才算答对。`TreeReviewAttempt` 不存输入原文。重试沿用原事件，内容不同或账号改变时返回冲突。网络中断时可在离开当前页面前重试。
+- 账号提交到 `POST /words/tree/api/attempt/`。请求携带 CSRF、当前页面的 `owner`、唯一 `event_id`、`question_id`、`answer`、`hinted` 与 `daily_size`（非今日复习为 0）。[服务端](../tree_review.py)依据当前登录账号、题库和日期判分并追加记录。独立填空、短文与语境写词的 `answer` 同拼写题，忽略首尾空格及大小写。纠错的 `answer` 为对象，`mark` 是从零起的字母位置，`word` 是改后单词，`reason` 是原始理由序号，从零起。三项全部正确才算答对。`TreeReviewAttempt` 不存输入原文。重试沿用原事件，内容不同或账号改变时返回冲突。网络中断时可在离开当前页面前重试。
 - 游客答题记录使用本机 `words_tree_review_v1:guest`，不上传或转入账号。原 `words_tree_mistakes_v1:guest` 和 `words_tree_mistakes_v1:user-账号编号` 继续保留。只有旧错题 ID 时可重练，不推算历史成绩。该题有账号记录后优先采用账号最近一次结果。禁止存储时游客仍能在本页重练。
 
 ## 我的词汇成长
@@ -190,22 +200,23 @@ Django 直接读取并校验十八份课程文件，课程数据无需生成或�
 - **浏览**。登录后，课程内容进入前台可见区域时，[浏览脚本](../../static/words/tree_visits.js)带 CSRF、`owner`、`root`、`reference` 请求 `POST /words/tree/api/visit/`。[服务端](../tree_visits.py)核对账号和 525 个单元的目录，按账号、日期、课程类型和单元标识去重，写入 `TreeStudyVisit`。不保存搜索词，不回填历史浏览。游客、禁用脚本及只查看目录不记录浏览。
 - **练习与近期进步**。按现有题号读取账号的全部有效 `TreeReviewAttempt`。练过的题按题号去重。独立答对率以全部作答次数为分母，含答错和提示后答对。最近 7 天含今天，与此前 7 天用原始次数计算百分点差。任一时段无作答则不比较。
 - **知识点**。色条和次数汇总近 14 天内的全部作答。标签按每道题最近一次结果判断，优先标出仍需重练的题，其次是提示后答对、独立答对。
-- **家谱与错题**。100 棵家谱按练过、只浏览过、待探索区分。家谱和实验室按词基合并浏览，练习只计原课指向该家谱的题。曾经答错的题按最近一次结果分组。推荐从错题、提示题、换词练习或待练家谱中选取，附练习和讲解链接。
+- **家谱与错题**。100 棵家谱按练过、只浏览过、待探索区分。家谱和实验室按词基合并浏览，练习只计原课指向该家谱的题。曾经答错的题按最近一次结果分组。推荐优先给出一道从拼写到运用的练习，再从错题、提示题、换词练习或待练家谱中选取，附练习和讲解链接。
 
 ### 词汇掌握地图和个人复习
 
 [按词汇总](../tree_mastery.py)沿用[一词多学的义项](../tree_connections.py)，例如“火车”和“训练”的 train 分开。用 `?map=family&unit=strong#word-map`、`?map=morphology&unit=morph-root-meter#word-map` 或 `?map=spelling&unit=spelling-at#word-map` 定位。地图的[查找和定位](../../static/words/tree_growth.js)只在当前页面筛选。
 
-- “已认识”只表示浏览过本组课程。逐词查看最近的选择和独立输入记录。选对标“会辨认”，输入正确标“会拼写”，语境填词正确还标“会运用”。均须未用提示。拼块、纠错只展示实际作答。选择与书写分别显示题型、日期和结果。
-- 三张地图合计 1,422 个不同义项，608 个可独立验证。其余 814 个显示“暂无独立验证题”，可看词卡。可验证的义项分“可练，尚未作答”“已练，仍需独立答对”和已有能力标记。进度以可验证义项为分母，同一词义在单图和总览分别去重。
+- “已认识”只表示浏览过本组课程。逐词查看最近的选择和独立输入记录。选对标“会辨认”，输入正确标“会拼写”，语境填词正确还标“会运用”。均须未用提示。拼块、纠错只展示实际作答。分别保留最近一次选择、专门拼写与语境运用的题型、日期和结果。只拼对词不能证明会运用，之后再做拼写题也不会覆盖运用记录。
+- 全库 958 个义项可独立输入，618 个有语境运用题。三张地图合计 1,422 个不同义项，841 个可独立验证。100 棵家谱每棵至少 4 个义项可独写、3 个可练运用。105 个构词单元和 80 个拼写组每组至少 2 个义项可独写、1 个可练运用。其余 581 个义项显示“暂无独立验证题”，可看词卡。可验证的义项分“可练，尚未作答”“已练，仍需独立答对”和已有能力标记。进度以可验证义项为分母，同一词义在单图和总览分别去重。
 - “记得牢”要求同题相隔至少 7 天再次独立答对，答错或使用提示后重新计算。最近一次仍错，且与同题上次独立答对跨日，列为容易遗忘。独立选对后可验证书写，已有书写错答或使用提示的词与从未书写的词分开列出。
 - 本周新掌握按北京时间周一至今天首次独立写对的词统计，要求最近一次书写仍独立答对。同词同义只计一次。选择日历中的其他日期不会改变本周范围。
-- 登录后打开 `?root=practice&plan=personal#tree-workspace` 按当前账号的清单开始练习。优先选隔天又错、书写待加强、错题和提示题，再选隔天回测、待验证书写和七天复测。完成拼块或纠错后也可接着写词。每个义项一题，最多 10 题。检查题面、词基、选项、提示、短文和解析，避开会互相展示答案的题，冲突的候选留到后面再练。用 `step` 指定从第几题开始，旧清单的 `question` 链接仍可用。按通常规则保存作答和更新复习时间，`daily_size` 为 0，不占今日复习题数。再次打开清单时按最新记录重新选题。
-- 同一天先见过同一词义的答案再独立写对，次日可自测。按服务端作答顺序判断，先写后选不会因此触发。隔天自测 `?root=practice&plan=retest#tree-workspace` 只取个人清单中今天还没做过该词义的书写题。成长页有自测任务时先收起词名和详细记录，可主动展开。自测沿用原题号和判分，跨题型答对不能合并计算“记得牢”。
+- 10 个义项同时有专门拼写题和语境写词题。独立拼对后可选「换个句子试试」，加练后回到原练习的下一题。已在加练、原轮已有该题或与余题互相提示时不再追加。成长页的「会拼写，再练运用」和地图按同一词义推荐，最近一次语境写词独立答对后移出。
+- 登录后打开 `?root=practice&plan=personal#tree-workspace` 按当前账号的清单开始练习。先选已独立拼对、还没独立用对的语境题，再选隔天又错、书写待加强、错题和提示题，最后选隔天回测、待验证书写和七天复测。完成拼块或纠错后也可接着写词。每个义项一题，最多 10 题。检查题面、词基、选项、提示、短文和解析，避开会互相展示答案的题，冲突的候选留到后面再练。用 `step` 指定从第几题开始，旧清单的 `question` 链接仍可用。按通常规则保存作答和更新复习时间，`daily_size` 为 0，不占今日复习题数。再次打开清单时按最新记录重新选题。
+- 同一天先见过同一词义的答案再独立写对，次日可自测。按服务端作答顺序判断，先写后选不会因此触发。隔天自测 `?root=practice&plan=retest#tree-workspace` 只取个人清单中今天还没作答过同一拼写的书写题。同一天先拼对再用对，即使又复习拼写，隔天也优先自测那道语境题。成长页有自测任务时先收起词名和详细记录，可主动展开。自测沿用原题号和判分，跨题型答对不能合并计算“记得牢”。
 
 ## 修改后检查
 
-运行 `.venv/bin/python manage.py test words.test_morphology words.test_tree words.test_pedigrees words.test_tree_lessons words.test_tree_lab words.test_tree_lab_demos words.test_tree_growth words.test_tree_mastery words.test_tree_visits words.test_tree_practice words.test_tree_compound_practice words.test_tree_transfer words.test_tree_transfer_extra words.test_tree_fill words.test_tree_correct words.test_tree_reading words.test_tree_recall words.test_tree_recall_clues words.test_tree_recall_family words.test_tree_recall_extra words.test_tree_connections words.test_compounds words.test_tree_review`。
+运行 `.venv/bin/python manage.py test words.test_morphology words.test_tree words.test_pedigrees words.test_tree_lessons words.test_tree_lab words.test_tree_lab_demos words.test_tree_growth words.test_tree_mastery words.test_tree_visits words.test_tree_practice words.test_tree_compound_practice words.test_tree_transfer words.test_tree_transfer_extra words.test_tree_fill words.test_tree_correct words.test_tree_reading words.test_tree_recall words.test_tree_recall_clues words.test_tree_recall_family words.test_tree_recall_extra words.test_tree_usage words.test_tree_connections words.test_compounds words.test_tree_review`。
 账号复习需要 `words.0007_tree_review_attempt`，浏览与成长报告另需 `words.0008_tree_study_visit`。在隔离环境按[本地开发说明](../../docs/local-development.md)应用迁移。
 更新课程文件后重启本地服务以刷新缓存，核对默认入口、家族、例词深链接和范围搜索。
 家谱和辨析共用 `words/tree_lessons.py`、`tree_lessons.js` 和 `tree_lessons.css`。

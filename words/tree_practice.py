@@ -246,6 +246,8 @@ def build_questions(data):
 
 def answer_mode(q):
     """判分和成长报告按实际作答方式归类。听写有语音示范，只证明拼写。"""
+    if q['kind'] == 'usage':
+        return 'fill'
     if q['kind'] == 'recall':
         return 'fill' if q['recall_mode'] == 'family' else 'spell'
     return q.get('transfer_mode', q['kind'])
@@ -260,6 +262,7 @@ def get_questions():
     from .tree_recall import get_recall_questions
     from .tree_transfer import get_transfer_questions
     from .tree_transfer_extra import get_extra_questions
+    from .tree_usage import get_usage_questions
 
     try:
         data = json.loads(SOURCE.read_text(encoding="utf-8"))
@@ -270,6 +273,7 @@ def get_questions():
                  *get_fill_questions(), *get_correct_questions(), *get_reading_questions()]
     questions.extend(get_extra_questions(questions))
     questions.extend(get_recall_questions(questions))
+    questions.extend(get_usage_questions(questions))
     require(len({q["id"] for q in questions}) == len(questions), "跨题库题号重复")
     for q in questions:
         require(q.get("skill") in SKILLS, f"缺少复习重点：{q['id']}")

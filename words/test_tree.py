@@ -166,10 +166,10 @@ class TreeActivitiesTests(SimpleTestCase):
 
     def test_practice_filters_and_plain_page(self):
         for kind in ('odd', 'listen', 'build', 'meaning', 'spell', 'form', 'homophone', 'apply',
-                     'picture', 'split', 'context', 'transfer', 'fill', 'correct', 'reading'):
+                     'picture', 'split', 'context', 'transfer', 'fill', 'correct', 'reading', 'recall', 'usage'):
             with self.subTest(kind=kind):
                 page = self.client.get('/words/tree/', {'root': 'practice', 'kind': kind, 'size': '5'})
-                self.assertEqual(len(page.context['questions']), 1382)
+                self.assertEqual(len(page.context['questions']), 1625)
                 self.assertEqual(page.context['practice_size'], '5')
                 self.assertContains(page, 'data-owner="guest"')
                 self.assertContains(page, 'data-practice-static')

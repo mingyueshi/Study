@@ -21,7 +21,7 @@ from .tree_review import by_id, mark_answer
 
 class RecallTests(SimpleTestCase):
     def test_every_previously_unwritten_sense_gets_exactly_one_writing_task(self):
-        links = question_index()[0]
+        links = {qid: link for qid, link in question_index()[0].items() if not qid.startswith('usage-')}
         old = [link for qid, link in links.items() if not qid.startswith('recall-')]
         selected = {q['key'] for q in old if ability(q['mode']) == '会辨认'}
         written = {q['key'] for q in old if q['mode'] in WRITTEN}
@@ -97,10 +97,10 @@ class RecallTests(SimpleTestCase):
                                              'question': 'recall-' + word})
                 context = page.context
                 self.assertEqual(context['sample_question']['word'], word)
-                self.assertEqual([row[2] for row in context['recall_modes']], [447, 58, 91, 103, 195])
+                self.assertEqual([row[2] for row in context['practice_pickers']['recall']], [447, 58, 91, 103, 195])
                 if mode != 'unknown':
                     self.assertEqual(context['next_question']['recall_mode'], mode)
-                self.assertEqual(context['recall_mode'], 'all' if mode == 'unknown' else mode)
+                self.assertEqual(context['practice_mode'], 'all' if mode == 'unknown' else mode)
 
 
 class RecallAttemptTests(TestCase):

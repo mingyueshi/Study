@@ -15,7 +15,7 @@ async function connections(page) {
   await page.goto(tree + 'spelling&branch=spelling-ite');
   await page.locator('.family-memory-detail[href*="word=write"]').click();
   const related = page.locator('#tree-word-card .tree-related');
-  assert.equal(await related.locator('a').count(), 6);
+  assert.equal(await related.locator('a').count(), 7);
   await layout(page);
   await related.locator('[href*="root=family"]').click();
   await page.locator('[data-relative-card=write]:visible').waitFor();
@@ -41,7 +41,7 @@ async function connections(page) {
   const write = page.locator('[data-explore-word=write]');
   await write.waitFor();
   assert.equal(new URL(page.url()).searchParams.has('within'), false);
-  assert.equal(await write.locator('a').count(), 7);
+  assert.equal(await write.locator('a').count(), 8);
   await layout(page);
   await write.locator('[href*="question=homophone-write"]').click();
   await page.locator('[data-exercise][data-question=homophone-write]').waitFor();

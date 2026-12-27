@@ -244,12 +244,12 @@ function createTreeWriting({get, byId, button, shuffle, setAnswer, stopAudio, ch
     const reading = q.kind === 'reading';
     const mode = q.transfer_mode || q.kind;
     const filling = mode === 'fill' || q.recall_mode === 'family';
-    input.hidden = !(fixing || reading || filling || mode === 'spell' || q.kind === 'recall');
+    input.hidden = !(fixing || reading || filling || mode === 'spell' || q.kind === 'recall' || q.kind === 'usage');
     input.disabled = input.hidden || q.recall_mode === 'audio';
     input.placeholder = input.disabled && !input.hidden ? '先听一听，或查看提示' : '在这里拼出单词';
     input.value = '';
     input.setCustomValidity('');
-    get('base-row').hidden = !(reading || filling);
+    get('base-row').hidden = !(reading || filling || (q.kind === 'usage' && q.base));
     get('stem').textContent = q.base || '';
     get('writing-label').textContent = '写出合适的词形';
     get('fix-where').hidden = get('fix-why').hidden = !fixing;

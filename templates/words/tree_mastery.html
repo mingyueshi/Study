@@ -6,6 +6,7 @@
     </div>
     {% if mastery.plan %}
     <p>每个词义练一题，最多 10 题，不占「今日复习」的题数。</p>
+    {% if mastery.usage %}<p class="growth-note">先把会拼的词用进句子。今天练过的词，明天再不看词名自测。</p>{% endif %}
     {% if mastery.retest %}
     <p><a href="{% url 'words-tree' %}?root=practice&amp;plan=retest#tree-workspace">先做隔天自测 · {{ mastery.retest|length }} 题 →</a> 先不看词名，试试还记不记得怎么写。</p>
     {% endif %}
@@ -34,6 +35,19 @@
         {% empty %}<li>试试独立拼写或语境填空。</li>{% endfor %}
       </ul>
     </details>
+    {% if mastery.usage %}
+    <details id="usage-pending"{% if not mastery.retest and mastery.usage|length <= 4 %} open{% endif %}>
+      <summary>会拼写，再练运用 · {{ mastery.usage|length }} 个</summary>
+      <ul class="growth-proof">
+        {% for item in mastery.usage %}
+        <li>
+          <a href="{{ item.link.url }}"><b lang="en">{{ item.link.word }}</b> · 换个句子试试 →</a>
+          <span>{{ item.spelled.last_day|date:'n/j' }} 独立拼对 · {% if item.applied %}{{ item.applied.last_day|date:'n/j' }} {% if item.applied.outcome == 'help' %}提示后填对{% else %}填错了{% endif %}{% else %}还没在句子里写过{% endif %}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% endif %}
     <details id="forgotten">
       <summary>容易遗忘的单词 · {{ mastery.forgotten|length }} 个</summary>
       <ul class="growth-proof">
@@ -86,7 +100,7 @@
   <details class="map-guide">
     <summary>怎样看这张图？</summary>
     <p>同一个词的同一种用法只计一次。进度条和每组数字只比较已独立答对和可验证的词义。暂无独立验证题的词可以看词卡，不计入进度。“已认识”只表示浏览过本组课程。</p>
-    <p>最近一次独立选对标“会辨认”，独立输入正确标“会拼写”，在句子或短文里独立填对再标“会运用”。拼块、纠错和借助提示答对单独记录。</p>
+    <p>最近一次独立选对标“会辨认”，独立输入正确标“会拼写”，在句子或短文里独立填对再标“会运用”。拼写题和运用题分别保留最近结果，借助提示答对会单独标明。</p>
     <p>同一题相隔至少 7 天再次独立答对，期间没有答错或使用提示，标“记得牢”。点单词看原课，点日期看当天记录。</p>
   </details>
   <div class="map-layout">
@@ -131,11 +145,12 @@
           <small>
             {% if row.retained %}{{ row.streak_start|date:'Y/n/j' }} 和{% endif %}
             <a href="?day={{ row.last_day|date:'Y-m-d' }}&amp;map={{ word_map.root }}&amp;unit={{ word_map.selected.id }}#calendar">{{ row.last_day|date:'Y/n/j' }}</a>
-            · {{ row.link.kind }} · {% if row.outcome == 'miss' %}答错{% elif row.outcome == 'help' %}提示后答对{% else %}独立答对{% endif %}
+            · {% if row.link.mode == 'spell' %}拼写 · {% elif row.link.mode == 'fill' or row.link.mode == 'reading' %}运用 · {% endif %}{{ row.link.kind }} · {% if row.outcome == 'miss' %}答错{% elif row.outcome == 'help' %}提示后答对{% else %}独立答对{% endif %}
           </small>
           {% endfor %}
         </div>
-        {% if card.exercise %}<a href="{{ card.exercise.url }}">{% if card.exercise.is_writing %}练书写{% else %}练一题{% endif %} →</a>{% else %}<a href="{{ card.lesson }}">看词卡 →</a>{% endif %}
+        {% if card.challenge %}<a class="map-usage" href="{{ card.challenge.url }}">换个句子试试 →</a>
+        {% elif card.exercise %}<a href="{{ card.exercise.url }}">{% if card.exercise.is_writing %}练书写{% else %}练一题{% endif %} →</a>{% else %}<a href="{{ card.lesson }}">看词卡 →</a>{% endif %}
       </article>
       {% endfor %}
     </div>

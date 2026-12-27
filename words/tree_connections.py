@@ -15,7 +15,7 @@ PRACTICE_KINDS = {
     'homophone': '同音词辨析', 'apply': '综合应用',
     'picture': '看图拼词', 'split': '拆分复合词', 'context': '语境选词', 'transfer': '举一反三',
     'fill': '独立词形填空', 'correct': '单词纠错', 'reading': '短文里的单词家族',
-    'recall': '独立写词',
+    'recall': '独立写词', 'usage': '语境写词',
 }
 
 # 相同拼写可有不同用法。只有指定来源单列，其余沿用原课的释义。

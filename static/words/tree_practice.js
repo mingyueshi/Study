@@ -6,15 +6,21 @@
   if (!root) return;
   const get = key => root.querySelector('[data-' + key + ']');
   const questions = JSON.parse(document.getElementById('tree-question-data').textContent);
+  const clues = JSON.parse(document.getElementById('tree-usage-clues').textContent);
+  const usagePairs = JSON.parse(document.getElementById('tree-usage-pairs').textContent);
+  for (const q of questions) q.clues = clues[q.id];
   const byId = new Map(questions.map(q => [q.id, q]));
   const links = [...document.querySelectorAll('[data-practice-kind]')];
   const names = new Map(links.map(link => [link.dataset.practiceKind, link.querySelector('span').textContent]));
   const sizes = [...root.querySelectorAll('[data-round-size]')];
-  const picker = get('recall-picker');
-  const modes = [...picker.querySelectorAll('[data-recall-mode]')];
-  const labels = new Map(modes.map(el => [el.dataset.recallMode, el.querySelector('span').textContent]));
-  let recallMode = picker.querySelector('[aria-current]').dataset.recallMode;
-  get('round').before(picker);
+  const pickers = [...root.querySelectorAll('[data-picker]')];
+  const modes = pickers.flatMap(picker => [...picker.querySelectorAll('a')]);
+  const modeOf = el => el.dataset[el.parentElement.dataset.picker + 'Mode'];
+  const labels = new Map(modes.map(el => [el.parentElement.dataset.picker + '-' + modeOf(el),
+    el.querySelector('span').textContent]));
+  const current = modes.find(el => !el.parentElement.hidden && el.hasAttribute('aria-current'));
+  let selectedMode = current ? modeOf(current) : 'all';
+  get('round').before(...pickers);
   const storageKey = 'words_tree_mistakes_v1:' + root.dataset.owner;
   const form = get('exercise');
   const spelling = get('spell');
@@ -25,7 +31,7 @@
   const options = get('options');
   let kind = root.dataset.kind;
   let size = root.dataset.size;
-  let round, review, index, missed, assisted, question, answer, checked, hinted;
+  let round, breaks, review, index, missed, deferred, assisted, question, answer, checked, hinted;
   let playId = 0;
   let canSave = true;
   let mistakes = new Set();
@@ -34,8 +40,8 @@
   let resume = null, originId = null;
   const tracker = createTreeReview(root, questions, byId, () => mistakes, start);
   const listening = q => q.kind === 'listen' || q.transfer_mode === 'listen';
-  const pictured = q => q.kind === 'picture' || q.recall_mode === 'image';
-  const inMode = q => kind !== 'recall' || recallMode === 'all' || q.recall_mode === recallMode;
+  const pictured = q => q.kind === 'picture' || q.recall_mode === 'image' || (q.kind === 'usage' && q.image);
+  const inMode = q => selectedMode === 'all' || q[kind + '_mode'] === selectedMode;
   let hintIndex, completed, storyKey;
   const writing = createTreeWriting({get, byId, button, shuffle, setAnswer, stopAudio, choose(key) {
     storyKey = key;
@@ -105,7 +111,7 @@
     }
     const at = list.findIndex(q => q.id === first);
     if (at > 0) list.unshift(...list.splice(at, 1));
-    return size === 'all' ? list : list.slice(0, Number(size));
+    return size === 'all' ? TreeReviewPlan.fullRounds(list, first) : [TreeReviewPlan.draw(list, Number(size))];
   }
 
   function stopAudio() {
@@ -281,8 +287,9 @@
     form.dataset.question = q.id;
     const dictation = q.recall_mode === 'audio';
     const sentence = q.kind === 'homophone' || (dictation && q.skill === 'homophone');
-    get('kind-name').textContent = labels.get(q.recall_mode) || names.get(q.kind);
-    get('kind-name').hidden = !review && kind !== 'all' && !(kind === 'recall' && recallMode === 'all');
+    const label = labels.get(q.kind + '-' + q[q.kind + '_mode']);
+    get('kind-name').textContent = label || names.get(q.kind);
+    get('kind-name').hidden = !review && kind !== 'all' && !(label && selectedMode === 'all');
     get('prompt').textContent = q.prompt;
     get('target').hidden = !q.target || q.kind === 'reading';
     get('target').textContent = q.target;
@@ -315,12 +322,14 @@
     // 长题面先留出作答空间，复习工具仍在本页并跟随键盘阅读顺序。
     const live = get('practice-live');
     const hub = get('review-hub');
-    if (root.dataset.planTitle || ['reading', 'correct', 'fill', 'recall'].includes(kind)) live.append(hub);
+    if (root.dataset.planTitle || ['reading', 'correct', 'fill', 'recall', 'usage'].includes(kind)) live.append(hub);
     else live.prepend(hub);
-    get('round-title').textContent = review ? title : names.get(kind);
+    const part = breaks.filter(at => at <= index).length + 1;
+    get('round-title').textContent = review ? title : names.get(kind) +
+      (breaks.length ? ' · 第 ' + part + ' / ' + (breaks.length + 1) + ' 轮' : '');
     get('setup').hidden = review;
     get('reading-picker').hidden = review || kind !== 'reading';
-    picker.hidden = review || kind !== 'recall';
+    for (const picker of pickers) picker.hidden = review || kind !== picker.dataset.picker;
     get('sizes').hidden = kind === 'reading';
     get('leave-review').hidden = !review;
     get('leave-review').textContent = resume ? '返回原练习' : '返回专项练习';
@@ -329,13 +338,15 @@
   }
 
   function start(list, {isReview = true, focus = true, title = '错题重练', target = 0,
-                        back = null, origin = null} = {}) {
+                        back = null, origin = null, later = [], boundaries = []} = {}) {
     if (!list.length) return;
     resume = back;
     originId = origin;
     round = list;
+    breaks = boundaries;
     index = assisted = 0;
     missed = [];
+    deferred = later;
     completed = new Set();
     review = isReview;
     dailySize = target;
@@ -345,10 +356,11 @@
 
   function follow(activity) {
     // 追加的练习单独计分，返回时从刚答过的那道题继续，保留原轮次和今日进度。
-    const saved = {round, index, assisted, missed, completed, review, dailySize, originId, title: get('round-title').textContent};
+    const saved = {round, breaks, index, assisted, missed, deferred, completed, review, dailySize, originId,
+      title: get('round-title').textContent};
     const back = resume || (() => {
       resume = null;
-      ({round, index, assisted, missed, completed, review, dailySize, originId} = saved);
+      ({round, breaks, index, assisted, missed, deferred, completed, review, dailySize, originId} = saved);
       showRound(saved.title);
       advanceRound();
     });
@@ -371,9 +383,9 @@
     }
     // 小题组只显示实际能抽到的题数。回到普通题组时保留此前的每轮题数。
     for (const el of modes) {
-      const mode = el.dataset.recallMode;
-      el.href = '?root=practice&kind=recall&mode=' + mode + '&size=' + size + '#tree-workspace';
-      if (mode === recallMode) el.setAttribute('aria-current', 'true');
+      const mode = modeOf(el);
+      el.href = '?root=practice&kind=' + el.parentElement.dataset.picker + '&mode=' + mode + '&size=' + size + '#tree-workspace';
+      if (mode === selectedMode) el.setAttribute('aria-current', 'true');
       else el.removeAttribute('aria-current');
     }
     const count = kind === 'all' ? questions.length : questions.filter(q => q.kind === kind && inMode(q)).length;
@@ -390,7 +402,7 @@
       url.searchParams.delete('step');
       delete root.dataset.planTitle;
       url.searchParams.delete('mode');
-      if (kind === 'recall' && recallMode !== 'all') url.searchParams.set('mode', recallMode);
+      if (selectedMode !== 'all') url.searchParams.set('mode', selectedMode);
       url.searchParams.delete('passage');
       url.searchParams.delete('size');
       if (kind === 'reading') url.searchParams.set('passage', storyKey);
@@ -402,7 +414,10 @@
       start(list, {title: root.dataset.planTitle, focus: false});
       return;
     }
-    start(kind === 'reading' ? writing.readingRound(first) : draw(first), {isReview: false, focus});
+    const rounds = kind === 'reading' ? [writing.readingRound(first)] : draw(first);
+    let total = 0;
+    const boundaries = rounds.slice(0, -1).map(batch => (total += batch.length));
+    start(rounds.flat(), {isReview: false, focus, boundaries});
   }
 
   for (const el of sizes) el.onclick = () => {
@@ -413,8 +428,8 @@
   for (const link of [...links, ...modes]) link.onclick = event => {
     if (event.button !== 0 || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
     event.preventDefault();
-    kind = link.dataset.practiceKind || 'recall';
-    recallMode = link.dataset.recallMode || 'all';
+    kind = link.dataset.practiceKind || link.parentElement.dataset.picker;
+    selectedMode = link.dataset.practiceKind ? 'all' : modeOf(link);
     configure(true);
   };
 
@@ -470,17 +485,38 @@
     get('explanation').textContent = question.explanation;
     writing.feedback(question, answer, completed, !review && kind === 'reading');
     if (question.kind === 'recall' && question.target) get('target').textContent = question.speech;
+    if (question.cue) {
+      const {speech, cue, cue_start: offset} = question;
+      const mark = document.createElement('mark');
+      mark.textContent = cue;
+      get('target').replaceChildren(speech.slice(0, offset), mark, speech.slice(offset + cue.length));
+    }
     showImage(get('result-image'), question.image && !pictured(question) && question);
-    const activity = tracker.followUp(question, round.slice(index + 1), originId);
+    const remaining = round.slice(index + 1);
+    const activity = tracker.followUp(question, remaining, originId);
     get('follow').hidden = !activity;
     if (activity) {
       get('follow').textContent = activity.label;
       get('follow').onclick = () => follow(activity);
     }
+    const usage = byId.get(usagePairs[question.id]);
+    const tryUsage = get('try-usage');
+    tryUsage.hidden = !(correct && !hinted && usage && !resume && !round.includes(usage) &&
+      TreeReviewPlan.fits(usage, remaining));
+    tryUsage.onclick = tryUsage.hidden ? null : () => follow({list: [usage], title: '换个句子试试'});
     get('source').href = question.url;
+    const more = get('more-lessons');
+    more.hidden = !question.more_lessons;
+    more.replaceChildren(...(question.more_lessons || []).map(lesson => {
+      const link = get('source').cloneNode(false);
+      link.removeAttribute('data-source');
+      link.href = lesson.url;
+      link.textContent = lesson.label + ' ↗';
+      return link;
+    }));
     get('explore').href = '?root=explore&q=' + encodeURIComponent(question.word) + '#tree-results';
     get('hear-answer').textContent = question.speech.includes(' ') ? '听完整句子' : '听单词';
-    next.textContent = index + 1 < round.length ? '下一题 →' : '看结果 →';
+    next.textContent = breaks.includes(index + 1) ? '看本轮结果 →' : index + 1 < round.length ? '下一题 →' : '看结果 →';
     next.focus({preventScroll: true});
     get('result').scrollIntoView({block: 'nearest'});
   };
@@ -489,23 +525,45 @@
   });
 
   function advanceRound() {
-    if (++index < round.length) return showQuestion(true);
+    index++;
+    const more = breaks.includes(index);
+    if (!more && index < round.length) return showQuestion(true);
     stopAudio();
     tracker.round(false);
     get('round').hidden = true;
     get('finish').hidden = false;
-    const correct = round.length - missed.length;
-    get('total').textContent = '本轮完成 · 答对 ' + correct + ' / ' + round.length + ' 题';
+    const correct = index - missed.length;
+    get('another').hidden = more;
+    get('continue-round').hidden = !more;
+    if (more) {
+      get('total').textContent = '本轮完成 · 已答对 ' + correct + ' / ' + index + ' 题';
+      get('summary').textContent = '为避免互相提示，余下 ' + (round.length - index) + ' 题分开练。全部完成后可以重练错题。';
+      get('redo').hidden = true;
+      get('total').focus();
+      return;
+    }
+    get('total').textContent = (breaks.length ? '全部完成' : '本轮完成') + ' · 答对 ' + correct + ' / ' + round.length + ' 题';
     get('summary').textContent = '独立答对 ' + (correct - assisted) + ' 题，看提示后答对 ' + assisted
       + ' 题。' + (missed.length ? '本轮答错 ' + missed.length + ' 题，可以再练一次。' : '这一轮全部答对了！');
-    get('redo').hidden = !missed.length;
+    if (deferred.length) get('summary').textContent += '为避免互相提示，另有 ' + deferred.length + ' 道错题留到下一轮。';
+    get('redo').hidden = !missed.length && !deferred.length;
+    get('redo').textContent = deferred.length ? '继续重练错题' : '重练本轮错题';
     get('another').textContent = resume ? '返回原练习' : review ? '继续专项练习' :
       kind === 'reading' && storyKey !== 'all' ? '读下一篇 →' : '再来一轮';
     get('total').focus();
   }
+  get('continue-round').onclick = () => {
+    showRound();
+    showQuestion(true);
+  };
   next.onclick = () => { if (checked) advanceRound(); };
-  get('review').onclick = () => start(shuffle([...mistakes].map(id => byId.get(id))));
-  get('redo').onclick = () => start(shuffle(missed), {back: resume, origin: originId});
+  function retry(pool, options) {
+    const list = TreeReviewPlan.draw(pool, pool.length);
+    const chosen = new Set(list);
+    start(list, {...options, later: pool.filter(q => !chosen.has(q))});
+  }
+  get('review').onclick = () => retry(shuffle([...mistakes].map(id => byId.get(id))));
+  get('redo').onclick = () => retry([...deferred, ...shuffle(missed)], {back: resume, origin: originId});
   get('leave-review').onclick = get('another').onclick = () => {
     if (resume) resume();
     else if (!review && kind === 'reading' && storyKey !== 'all') writing.nextStory();

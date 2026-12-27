@@ -141,6 +141,7 @@
 }
 .map-word [lang="en"] { font-size: 1.16em; font-weight: 700; }
 .map-word small { display: block; margin-top: 4px; }
+.map-word .map-usage { padding: 4px 10px; border-radius: 10px; background: var(--soft); font-weight: 650; }
 .map-badges { display: flex; flex-wrap: wrap; gap: 4px; }
 .map-badges strong { font-size: .88em; background: #e1f2e6; color: #18593c; padding: 2px 9px; border-radius: 8px; }
 @media (max-width: 1020px) {

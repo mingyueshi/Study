@@ -142,7 +142,7 @@ function createTreeReview(root, questions, byId, mistakes, start) {
         practice.type = 'button';
         practice.onclick = () => {
           const related = questions.filter(q => q.skill === group.key && !group.examples.includes(q));
-          startPractice([...group.examples, ...related].slice(0, 5), title);
+          startPractice(plan.draw([...group.examples, ...related], 5), title);
         };
         links.append(practice);
         for (const q of group.examples.slice(0, 3)) {
@@ -236,7 +236,7 @@ function createTreeReview(root, questions, byId, mistakes, start) {
     const tip = get('review-tip');
     // 短文的同族词会连续设空，通用例词可能包含下一空的答案。
     tip.textContent = correct && !hinted ? '独立答对 · ' + name :
-      root.dataset.planTitle || q.passage || q.kind === 'transfer' || q.kind === 'recall'
+      root.dataset.planTitle || q.passage || q.kind === 'transfer' || q.kind === 'recall' || q.kind === 'usage'
         ? name + ' · 明天再练。' : name + ' · ' + clue + ' 明天再练。';
     refresh();
   }

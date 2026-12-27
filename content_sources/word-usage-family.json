@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "questions": [
+    {
+      "word": "action",
+      "ref": "act",
+      "sentence": "Our class took action to save the pond.",
+      "prompt": "全班为保护池塘采取了行动。用词基变出一个名词。",
+      "cue": "took",
+      "hint": "想想「采取行动」这个搭配。这个名词的结尾和 station 一样。",
+      "reason": "took 是 take 的过去式。大家已经动手保护池塘了，用 take action 表示「采取行动」。"
+    },
+    {
+      "word": "care",
+      "ref": "care",
+      "sentence": "Will you care for my kitten while I am away?",
+      "prompt": "我不在家时，请你照料小猫。写出 c 开头的动词。",
+      "cue": "for my kitten",
+      "hint": "空格后的介词和这个动词合起来，表示喂它、照顾它。",
+      "reason": "小猫需要人照顾。Will you 后用动词原形，和后面的 for 连起来读。"
+    },
+    {
+      "word": "careful",
+      "ref": "care",
+      "sentence": "Mia is a careful reader.",
+      "prompt": "米娅读书很仔细。用给出的词基描述她是怎样的读者。",
+      "cue": "reader",
+      "hint": "空格后是一个人。想想该用表示特点还是表示做事方式的词。",
+      "reason": "reader 指读者，前面用形容词。换成「Mia reads carefully.」就用副词说她怎样读书。"
+    },
+    {
+      "word": "cook",
+      "ref": "cook",
+      "sentence": "We can cook the soup over a campfire.",
+      "prompt": "露营时，大家可以在篝火上煮汤。写出 c 开头的四字母动词。",
+      "cue": "over a campfire",
+      "hint": "想想怎样用火把食材做熟。can 后面不加表示过去的词尾。",
+      "reason": "篝火是热源，汤是我们要做的食物。can 后接表示烹调的动词原形。"
+    },
+    {
+      "word": "coworker",
+      "ref": "work",
+      "sentence": "Dad shares a desk with a coworker at the museum.",
+      "prompt": "爸爸和博物馆里的一位同事共用一张办公桌。用给出的词基变出一个词，不加连字符。",
+      "cue": "shares a desk",
+      "hint": "先把工作这个动作变成「工作的人」，再在开头加上表示「共同」的部分。",
+      "reason": "两人在同一个地方工作。a 后面要填一个人的称呼，表示一位同事。"
+    },
+    {
+      "word": "design",
+      "ref": "design",
+      "sentence": "Can we design a poster for the puppet show?",
+      "prompt": "木偶剧要开演了，我们能设计一张海报吗？写出 d 开头的六字母动词。",
+      "cue": "a poster",
+      "hint": "要决定画面怎样安排、标题放在哪里。词尾有一个不发音的辅音字母，后面还跟着 n。",
+      "reason": "海报是要设计的东西。问 Can we … 时，后面用动词原形。"
+    },
+    {
+      "word": "enjoy",
+      "ref": "joy",
+      "sentence": "I enjoy watching the otters slide into the river.",
+      "prompt": "我很喜欢看水獭滑进河里。用给出的词基变出一个动词，用一般现在时。",
+      "cue": "watching",
+      "hint": "后面是一件让人开心的事。给词基加上两个字母的前缀。",
+      "reason": "watching 说的是喜欢做的事。主语是 I，要填表示「喜爱」的动词原形。"
+    },
+    {
+      "word": "fear",
+      "ref": "fear",
+      "sentence": "Reading to my teddy helped me overcome my fear of speaking in class.",
+      "prompt": "给小熊玩偶朗读，帮我克服了在班里发言的恐惧。用 f 开头的四字母名词。",
+      "cue": "of speaking in class",
+      "hint": "看看空格前的 my，想想自己克服的是哪一种心情。",
+      "reason": "在班里发言是让我害怕的事。overcome my 后面要接一个名词，说出我克服了什么。"
+    },
+    {
+      "word": "grow",
+      "ref": "grow",
+      "sentence": "Do these beans grow faster in the sun?",
+      "prompt": "这些豆苗在阳光下长得更快吗？写出 g 开头的动词。",
+      "cue": "faster in the sun",
+      "hint": "这里说的是豆苗自己的变化。句首已经有了帮忙提问的动词。",
+      "reason": "比较的是豆苗生长的速度。用 Do 提问，后面表示生长的动词用原形。"
+    },
+    {
+      "word": "guess",
+      "ref": "guess",
+      "sentence": "Can you guess how many buttons are in the jar?",
+      "prompt": "别打开罐子，猜猜里面有多少颗纽扣。写出 g 开头的五字母动词。",
+      "cue": "how many buttons",
+      "hint": "还没数过，只能先试着说一个数。末尾有两个相同的字母。",
+      "reason": "how many 引出要猜的问题。Can you 后面填一个表示猜测的动词原形。"
+    },
+    {
+      "word": "joy",
+      "ref": "joy",
+      "sentence": "Our puppy wagged his tail with joy when we came home.",
+      "prompt": "我们一回家，小狗就高兴得摇起尾巴。用 j 开头的名词表示喜悦。",
+      "cue": "wagged his tail",
+      "hint": "看看空格前的 with。这里需要一个表示心情的三字母名词。",
+      "reason": "摇尾巴让人看出小狗有多开心。with 后接表示喜悦的名词，合起来说它高兴地摇尾巴。"
+    },
+    {
+      "word": "kind",
+      "ref": "kind",
+      "sentence": "It was kind of you to share your umbrella with me.",
+      "prompt": "下雨时你愿意和我共撑一把伞，真体贴。写出 k 开头的词。",
+      "cue": "of you to share",
+      "hint": "这里要夸一个人待人友善，填一个四个字母的形容词。",
+      "reason": "分享雨伞是体贴的举动。It was … of you to 后面接具体做的事，空格用形容词来夸人。"
+    },
+    {
+      "word": "outrun",
+      "ref": "run",
+      "sentence": "Can a fox outrun a hound in a race?",
+      "prompt": "比赛时，狐狸能跑得比猎犬快吗？用给出的词基写一个动词。",
+      "cue": "a hound in a race",
+      "hint": "空格后是要超过的对手。把表示「胜过」的部分加在词基前面。",
+      "reason": "这里直接说跑赢谁，后面可以紧跟 a hound。情态动词 Can 后的主要动词用原形。"
+    },
+    {
+      "word": "pack",
+      "ref": "pack",
+      "sentence": "Please pack your boots in the big suitcase.",
+      "prompt": "出发前，请把靴子装进行李箱。用 p 开头、四个字母的动词。",
+      "cue": "in the big suitcase",
+      "hint": "说的是整理行李。请别人做一件事时，动词不用变成过去式。",
+      "reason": "靴子要装进行李箱。Please 后面直接说请对方做的动作，用动词原形。"
+    },
+    {
+      "word": "predict",
+      "ref": "predict",
+      "sentence": "Can you predict which paper boat will sink first?",
+      "prompt": "你能预测哪只纸船会先沉吗？用 p 开头的动词。",
+      "cue": "Can you",
+      "hint": "两只纸船都还浮在水面上，先说出你认为会发生的事。这个词有 7 个字母。",
+      "reason": "Can you 后面要用动词原形 predict。换成 make a prediction（作出预测）时，a 后面用名词 prediction。",
+      "scene": "paper-boats",
+      "alt": "两只颜色不同的折纸船浮在水面上。"
+    },
+    {
+      "word": "rest",
+      "ref": "rest",
+      "sentence": "We stopped to rest after the long climb.",
+      "prompt": "爬了很久，我们停下来休息。写出 r 开头的四字母动词。",
+      "cue": "stopped to",
+      "hint": "停下脚步是为了恢复力气。前一个动词已经说明事情发生过了。",
+      "reason": "stopped to 后接动词原形，表示停下来做什么。刚爬完长坡，大家想歇一歇。"
+    },
+    {
+      "word": "run",
+      "ref": "run",
+      "sentence": "The twins run a mile before breakfast every day.",
+      "prompt": "双胞胎每天早饭前跑一英里。写出 r 开头的三字母动词。",
+      "cue": "every day",
+      "hint": "说的是日常习惯。看看主语指一个人还是两个人。",
+      "reason": "every day 表示每天都做。双胞胎是两个人，表示跑步的动词不用加 s。"
+    },
+    {
+      "word": "skate",
+      "ref": "skate",
+      "sentence": "We learnt to skate backwards on the ice.",
+      "prompt": "我们穿着冰鞋学会了倒着滑。填一个以 sk 开头的五字母动词。",
+      "cue": "on the ice",
+      "hint": "想想在冰面上做的这项运动。表示「学会做某事」时，动词原形紧跟在 to 后面。",
+      "reason": "冰面限定了这项运动。learnt 已经表示过去，to 后面接滑冰这个动作的原形。"
+    },
+    {
+      "word": "slow",
+      "ref": "slow",
+      "sentence": "The slow lift took a whole minute to go up one floor.",
+      "prompt": "电梯上一层楼就要整整一分钟，实在太慢了。用 s 开头的四字母词形容它。",
+      "cue": "a whole minute",
+      "hint": "空格就在电梯这个名词前面，想想应该填表示特点还是表示方式的词。",
+      "reason": "一层楼就要一分钟，说明速度很慢。lift 是名词，前面用形容词。"
+    },
+    {
+      "word": "strong",
+      "ref": "strong",
+      "sentence": "My little sister is strong enough to lift both bags.",
+      "prompt": "妹妹力气很大，能同时提起两个袋子。用 s 开头的六字母词形容她。",
+      "cue": "lift both bags",
+      "hint": "这里说她力气足够大。空格后的词可以放在形容词后，表示「足够」。",
+      "reason": "能同时提起两个袋子，看得出妹妹很有力气。is 后用形容词，enough 放在它后面。"
+    },
+    {
+      "word": "teach",
+      "ref": "teach",
+      "sentence": "Will you teach me how to fold a paper crane?",
+      "prompt": "你愿意教我折纸鹤吗？写出 t 开头的五字母动词。",
+      "cue": "me how to fold",
+      "hint": "我还不会折，要请你一步一步教我。注意谁是学的人。",
+      "reason": "me 是学折纸鹤的人，how to fold 说明要教什么。Will you 后面接动词原形。"
+    },
+    {
+      "word": "think",
+      "ref": "think",
+      "sentence": "Take a moment to think about your next move.",
+      "prompt": "下一步棋怎么走？花点时间想一想。写出 t 开头的五字母动词。",
+      "cue": "about your next move",
+      "hint": "先在脑子里试几种走法。这个动词和后面的介词一起表示「考虑」。",
+      "reason": "下一步棋是要考虑的事。Take a moment to 后面接动词原形。"
+    },
+    {
+      "word": "trust",
+      "ref": "trust",
+      "sentence": "I trust Sam to keep my secret.",
+      "prompt": "我信任萨姆，相信他会为我保密。用 t 开头的五字母动词。",
+      "cue": "keep my secret",
+      "hint": "我愿意把秘密告诉他，因为我相信他靠得住。这个动词的首尾字母相同。",
+      "reason": "愿意把秘密交给萨姆，说明我信得过他。空格里填动词，后面接我信任的人。"
+    },
+    {
+      "word": "undercook",
+      "ref": "cook",
+      "sentence": "If you undercook the rice, the grains will still be hard.",
+      "prompt": "米饭没煮够，米粒就会发硬。给词基加前缀，表示火候不足。",
+      "cue": "still be hard",
+      "hint": "想想哪个前缀能表示「低于需要的程度」。",
+      "reason": "米粒还硬，说明煮的时间太短。这里说一般情况，主语是 you，动词用原形。"
+    },
+    {
+      "word": "useless",
+      "ref": "use",
+      "sentence": "A key is useless if it fits no lock.",
+      "prompt": "一把钥匙要是哪把锁都打不开，就没用了。给词基加后缀。",
+      "cue": "fits no lock",
+      "hint": "这把钥匙完全派不上用场。想想表示「没有」的后缀。",
+      "reason": "哪把锁都打不开，说明钥匙没用。is 后需要说明钥匙特点的形容词。"
+    }
+  ]
+}

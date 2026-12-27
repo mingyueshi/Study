@@ -152,7 +152,7 @@ def family_progress(browsed, latest, links, families):
             'seen': counts['seen'], 'new': counts['new']}
 
 
-def recommendations(latest, links, transfers, families):
+def recommendations(latest, links, transfers, families, usage):
     """先给有记录支持的建议。同一知识点只选一题，给新家谱留一个位置。"""
     result, included = [], set()
 
@@ -162,6 +162,9 @@ def recommendations(latest, links, transfers, families):
             result.append({'link': link, 'reason': reason, 'title': title})
             included.add(key)
 
+    if usage:
+        item = usage[0]
+        add(item['link'], item['reason'] + '。', '从拼写到运用')
     for status, reason in [('miss', '上次答错了，先看看讲解再做一次。'), ('help', '上次用过提示，这次试着自己完成。')]:
         for qid, outcome in latest.items():
             if outcome == status and len(result) < 2:
@@ -240,5 +243,5 @@ def growth_page(request):
     return render(request, 'words/tree_growth.html', {
         **overview, **calendar_context(day, today, attempts, visits, links), 'families': progress,
         'mastery': report, 'word_map': mastery_map(request.GET, report, browsed),
-        'suggestions': recommendations(latest, links, transfers, progress), 'tried': len(latest),
+        'suggestions': recommendations(latest, links, transfers, progress, report['usage']), 'tried': len(latest),
     })

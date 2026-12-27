@@ -15,15 +15,17 @@ from .compounds import compound_context
 from .families import ROOT_KEY as SPELLING_ROOT_KEY, load_spelling_root
 from .morphology import ROOT_KEY as MORPHOLOGY_ROOT_KEY, load_data as load_morphology_data, load_morphology_root
 from .tree_connections import PRACTICE_KINDS, compound_links, explore_context, related_links, tree_url
-from .tree_growth import personal_questions
+from .tree_growth import personal_questions, question_index
 from .tree_lab import lab_context
 from .tree_lab_demos import demo_context
 from .tree_lessons import LESSON_ROOTS, lesson_context, lesson_root
+from .tree_mastery import usage_clues, usage_pairs
 from .tree_practice import get_questions
 from .tree_reading import get_passages
 from .tree_recall import RECALL_MODES
 from .tree_review import INTERVALS, review_history
 from .tree_skills import SKILLS
+from .tree_usage import USAGE_MODES
 
 
 class QuestionEncoder(DjangoJSONEncoder):
@@ -50,12 +52,17 @@ def practice_context(request, personal=None):
         if plan == 'retest' or 'step' in request.GET:
             selected = next((qid for i, qid in enumerate(personal, 1)
                              if str(i) == request.GET.get('step')), personal[0])
-    counts = Counter(q['recall_mode'] for q in questions if q['kind'] == 'recall')
-    mode = request.GET.get('mode') if kind == 'recall' else None
-    if mode not in counts:
+    filters = {'recall': RECALL_MODES, 'usage': USAGE_MODES}
+    pickers = {}
+    for key, labels in filters.items():
+        counts = Counter(q[key + '_mode'] for q in questions if q['kind'] == key)
+        pickers[key] = [('all', '全部', counts.total()),
+                        *((code, name, counts[code]) for code, name in labels.items() if counts[code])]
+    mode = request.GET.get('mode')
+    if mode not in filters.get(kind, {}):
         mode = 'all'
     if mode != 'all':
-        pool = [q for q in pool if q['recall_mode'] == mode]
+        pool = [q for q in pool if q[kind + '_mode'] == mode]
     passages = {
         key: {**item, 'image': static(f'words/readings/{key}.svg')}
         for key, item in get_passages().items()
@@ -78,17 +85,20 @@ def practice_context(request, personal=None):
     if first['kind'] == 'build' and ''.join(choices) == first['answer']:
         choices.reverse()
     index = pool.index(first)
+    cue = first.get('cue', '')
+    offset = first.get('cue_start', 0)
     return {
         'review_history': review_history(request.user), 'review_skills': SKILLS, 'review_intervals': INTERVALS,
         'question_data': json_script(questions, 'tree-question-data', encoder=QuestionEncoder),
+        'usage_clues': usage_clues(),
+        'usage_pairs': {qid: link['id'] for qid, link in usage_pairs(question_index()[0]).items()},
         'questions': questions, 'practice_kind': kind, 'practice_size': size if size in sizes else '10',
         'practice_sizes': sizes, 'personal': personal[index:] + personal[:index] if personal else None,
         'personal_plan': plan, 'plan_title': '隔天自测' if plan == 'retest' else '个人复习清单',
         'next_step': (index + 1) % len(pool) + 1,
-        'recall_mode': mode,
-        'recall_modes': [('all', '全部', counts.total()),
-                         *((key, name, counts[key]) for key, name in RECALL_MODES.items() if counts[key])],
-        'sample_mode': RECALL_MODES.get(first.get('recall_mode')),
+        'practice_mode': mode, 'practice_pickers': pickers,
+        'sample_mode': filters.get(first['kind'], {}).get(first.get(first['kind'] + '_mode')),
+        'cue_before': first['speech'][:offset], 'cue_after': first['speech'][offset + len(cue):],
         'practice_kinds': [
             {'key': key, 'name': name, 'count': sum(key == 'all' or q['kind'] == key for q in questions)}
             for key, name in PRACTICE_KINDS.items()

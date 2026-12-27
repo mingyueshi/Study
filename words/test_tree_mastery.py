@@ -66,7 +66,9 @@ class WordMasteryTests(TestCase):
         family = self.client.get(self.url, {'map': 'family', 'unit': 'train'}).context['word_map']
         self.assertTrue(family['selected']['seen'])
         self.assertEqual(family['selected']['verified'], 0)
-        self.assertFalse(any(c['exercise'] for c in family['details'] if c['word'] == 'train'))
+        verb = next(c for c in family['details'] if c['word'] == 'train')
+        self.assertEqual((verb['state'], verb['exercise']['id']), ('ready', 'usage-family-train'))
+        self.assertFalse(self.report()['usage'])
         spelling = self.client.get(self.url, {'map': 'spelling', 'unit': 'spelling-ain'}).context['word_map']
         self.assertFalse(spelling['selected']['seen'])
         self.assertEqual(spelling['selected']['verified'], 1)
@@ -161,7 +163,10 @@ class WordMasteryTests(TestCase):
         self.attempt('reading-running', 'solo')
         self.attempt('spell-write', 'solo')
         data = self.report()
-        self.assertFalse(data['forgotten'] or data['gaps'] or data['pending'] or data['plan'])
+        self.assertFalse(data['forgotten'] or data['gaps'] or data['pending'])
+        self.assertEqual([q['link']['id'] for q in data['plan']], ['usage-family-write'])
+        self.attempt('usage-family-write', 'solo')
+        self.assertFalse(self.report()['plan'])
         self.assertRedirects(self.client.get(self.practice), self.url + '#personal', fetch_redirect_response=False)
         self.client.force_login(self.other)
         self.assertEqual(self.client.get(self.practice).context['personal'], ['spell-train'])
@@ -171,7 +176,7 @@ class WordMasteryTests(TestCase):
     def test_review_cap_deduplication_and_retest(self):
         self.attempt('spell-write', 'solo', 7)
         self.attempt('spell-cat', 'solo', 6)
-        self.assertEqual([r['link']['id'] for r in self.report()['plan']], ['spell-write'])
+        self.assertEqual([r['link']['id'] for r in self.report()['plan']], ['usage-family-write'])
         for qid in [key for key in by_id() if key.startswith('form-')][:12]:
             self.attempt(qid, 'miss')
         self.attempt('form-running', 'miss')
@@ -179,7 +184,50 @@ class WordMasteryTests(TestCase):
         ids = self.client.get(self.practice).context['personal']
         self.assertEqual(len(ids), 10)
         self.assertEqual(len({by_id()[qid]['word'] for qid in ids}), 10)
-        self.assertEqual(ids[0], 'transfer-running')
+        # transfer-running 的讲解含有 write。先练语境，再补回刚才跳过的错题。
+        self.assertEqual(ids[0], 'usage-family-write')
+        self.assertNotIn('transfer-running', ids)
+        self.attempt('usage-family-write', 'solo')
+        self.assertEqual(self.client.get(self.practice).context['personal'][0], 'transfer-running')
+
+    def test_spelling_prompts_usage_then_blind_retest_of_the_sentence(self):
+        spell, use = 'spell-sun', 'usage-family-sun'
+        self.attempt(spell, 'solo')
+        page = self.client.get(self.url, {'map': 'family', 'unit': 'sun'})
+        report = page.context['mastery']
+        self.assertEqual([r['link']['id'] for r in report['plan']], [use])
+        self.assertFalse(report['retest'])
+        self.assertEqual(page.context['suggestions'][0]['link']['id'], use)
+        card = next(c for c in page.context['word_map']['details'] if c['word'] == 'sun')
+        self.assertEqual(card['badges'], ['会拼写'])
+        self.assertEqual(card['challenge']['id'], use)
+        self.assertContains(page, '换个句子试试')
+        self.attempt(use, 'help')
+        item = self.report()['usage'][0]
+        self.assertEqual((item['spelled']['outcome'], item['applied']['outcome']), ('solo', 'help'))
+        self.attempt(use, 'solo')
+        self.attempt(spell, 'solo')
+        report = self.report()
+        self.assertFalse(report['usage'] or report['plan'])
+        self.assertEqual([r['question_id'] for r in report['tomorrow']], [use])
+        with patch('words.tree_growth.timezone.localdate', return_value=self.today + timedelta(days=1)):
+            blind = self.client.get('/words/tree/?root=practice&plan=retest')
+            self.assertEqual(blind.context['personal'], [use])
+            self.attempt(use, 'solo', -1)
+            report = self.report()
+            self.assertFalse(report['retest'] or report['tomorrow'])
+            self.assertEqual(report['words']['sun', '']['badges'], ['会拼写', '会运用'])
+        self.assertFalse(TreeReviewAttempt.objects.exclude(daily_size=0).exists())
+
+    def test_same_spelling_hides_blind_retest_without_merging_senses(self):
+        self.attempt('usage-spelling-lock', 'miss', 1)
+        self.assertEqual(self.report()['retest'][0]['link']['id'], 'usage-spelling-lock')
+        self.attempt('usage-family-lock', 'solo')
+        report = self.report()
+        self.assertFalse(report['retest'])
+        self.assertEqual(report['words']['lock', '']['badges'], ['会拼写', '会运用'])
+        self.assertEqual(report['words']['lock', '锁（名词）']['badges'], [])
+        self.assertEqual(report['plan'][0]['link']['id'], 'usage-spelling-lock')
 
     def test_transfer_submission_and_plan_are_separate_from_today(self):
         for qid in ('transfer-hat', 'transfer-kindness'):
@@ -196,12 +244,12 @@ class WordMasteryTests(TestCase):
         self.attempt('form-carefully', 'miss')
         self.attempt('fill-careless', 'solo')
         self.attempt('build-bilingual', 'solo')
-        roots = [('family', 'care', 614, 388), ('morphology', 'morph-prefix-bi', 503, 166),
-                 ('spelling', 'spelling-ain', 400, 124)]
+        roots = [('family', 'care', 614, 487), ('morphology', 'morph-prefix-bi', 503, 244),
+                 ('spelling', 'spelling-ain', 400, 205)]
         for root, unit, total, available in roots:
             page = self.client.get(self.url, {'map': root, 'unit': unit})
             data = page.context['word_map']
-            self.assertEqual(data['overall'], {'total': 1422, 'available': 608, 'verified': 1})
+            self.assertEqual(data['overall'], {'total': 1422, 'available': 841, 'verified': 1})
             self.assertEqual((data['totals']['total'], data['totals']['available']), (total, available))
             for group in data['topics'].values():
                 for row in group:
@@ -209,9 +257,10 @@ class WordMasteryTests(TestCase):
                     self.assertLessEqual(row['available'], row['total'])
             if root == 'family':
                 cards = {w['word']: w for w in data['details']}
-                self.assertEqual((data['selected']['available'], data['selected']['verified']), (3, 1))
-                self.assertEqual(cards['care']['state'], 'unavailable')
-                self.assertIsNone(cards['care']['exercise'])
+                self.assertEqual((data['selected']['available'], data['selected']['verified']), (5, 1))
+                self.assertEqual(cards['care']['exercise']['id'], 'usage-family-care')
+                self.assertEqual(cards['carefulness']['state'], 'unavailable')
+                self.assertIsNone(cards['carefulness']['exercise'])
                 self.assertEqual(cards['carefully']['state'], 'tried')
                 self.assertEqual(cards['careless']['state'], 'verified')
                 self.assertEqual(cards['carelessness']['state'], 'ready')
@@ -293,3 +342,23 @@ class WordMasteryTests(TestCase):
         for qid in ('recall-won', 'recall-baseball', 'recall-blue'):
             self.assertNotIn(qid, ids)
         self.assertEqual(self.client.get(self.practice + '&step=3').context['personal'], ids[2:] + ids[:2])
+
+    def test_usage_has_its_own_evidence_and_retention_clock(self):
+        for root, word in [('spelling', 'light'), ('morphology', 'microscope'), ('morphology', 'thermometer')]:
+            spell, use = 'recall-' + word, f'usage-{root}-{word}'
+            self.attempt(use, 'solo', 7)
+            self.attempt(spell, 'solo')
+            report = self.report()
+            row = report['words'][word, '']
+            self.assertEqual(row['badges'], ['会拼写', '会运用'])
+            self.assertCountEqual([r['question_id'] for r in row['proof']], [spell, use])
+            self.attempt(use, 'solo')
+            self.assertIn('记得牢', self.report()['words'][word, '']['badges'])
+            for outcome in ('miss', 'help'):
+                self.attempt(use, outcome)
+                self.attempt(spell, 'solo')
+                report = self.report()
+                self.assertEqual(report['words'][word, '']['badges'], ['会拼写'])
+                self.assertEqual([q['link']['id'] for q in report['plan'] if q['link']['word'] == word], [use])
+            self.attempt(use, 'solo')
+            self.assertEqual(self.report()['words'][word, '']['badges'], ['会拼写', '会运用'])

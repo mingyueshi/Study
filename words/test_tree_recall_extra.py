@@ -24,7 +24,7 @@ class ExtraRecallTests(SimpleTestCase):
         super().setUpClass()
         cls.data = json.loads(SOURCE.read_text(encoding="utf-8"))
         cls.questions = get_extra_recall_questions()
-        cls.previous = [q for q in get_questions() if q["kind"] != "recall"]
+        cls.previous = [q for q in get_questions() if q["kind"] not in ("recall", "usage")]
 
     def test_exactly_the_senses_with_only_blocks_or_corrections(self):
         supported = {sense(q) for q in self.previous if answer_mode(q) in ASSISTED_FORMATS}

@@ -1,0 +1,734 @@
+{
+  "schema_version": 1,
+  "questions": [
+    {
+      "word": "achieve",
+      "ref": "achieve",
+      "sentence": "Daily practice helped me achieve my goal of swimming a mile.",
+      "prompt": "我每天练习，终于实现了游完一英里的目标。填 a 开头的七字母动词。",
+      "cue": "my goal",
+      "hint": "目标已经定好了，现在要说努力之后把它变成现实。留意中间两个相邻元音字母的顺序。",
+      "reason": "my goal 是我的目标。helped me 后可以直接接动词原形，说出练习帮我做到了什么。"
+    },
+    {
+      "word": "act",
+      "ref": "act",
+      "sentence": "We must act fast to save our melting ice castle.",
+      "prompt": "冰城堡快化了，我们必须赶紧采取行动！填 a 开头的三字母动词。",
+      "cue": "must",
+      "hint": "冰快化了，得马上做点什么。试着把“行动”这个英文名词末尾的 -ion 去掉。",
+      "reason": "冰城堡正在融化，得马上行动。must 后接动词原形，fast 说明行动要快。"
+    },
+    {
+      "word": "agree",
+      "ref": "agree",
+      "sentence": "The twins agree on a name for their new puppy.",
+      "prompt": "双胞胎对新小狗的名字意见一致。用 a 开头的五字母动词，写现在的情况。",
+      "cue": "on a name",
+      "hint": "两个人商量出了同一个名字。要找的词末尾有两个相同的元音字母。",
+      "reason": "on a name 指出双方达成一致的是名字。主语 The twins 指两个人，动词不加 s。"
+    },
+    {
+      "word": "answer",
+      "ref": "answer",
+      "sentence": "Who can answer the riddle on this treasure map?",
+      "prompt": "藏宝图上有个谜语，谁能回答？用 a 开头的六字母动词。",
+      "cue": "the riddle",
+      "hint": "谜语在等人作答。想想问答题里“答案”这个名词能不能直接作动词。",
+      "reason": "the riddle 就是要回答的谜语，can 后接动词原形。这里问的是谁能说出谜底。"
+    },
+    {
+      "word": "art",
+      "ref": "art",
+      "sentence": "We turned empty tins into a work of art.",
+      "prompt": "我们把空罐头盒变成了一件艺术品。补出 a 开头的三字母名词。",
+      "cue": "a work of",
+      "hint": "这里说的是一件创作出来、可以供大家欣赏的作品。想想画画和雕塑都属于什么。",
+      "reason": "a work of 后接表示艺术的名词，合起来就是“一件艺术品”。这里的 work 指一件作品。"
+    },
+    {
+      "word": "bake",
+      "ref": "bake",
+      "sentence": "How long should I bake these apple pies in the oven?",
+      "prompt": "这些苹果派放进烤箱要烤多久？用 b 开头的四字母动词。",
+      "cue": "in the oven",
+      "hint": "做派时，热空气会把面皮烤得酥脆。这个动词的末尾有一个不发音的元音字母。",
+      "reason": "in the oven 指在烤箱里，空格要填烤派的动作。问句里的 should 提醒我们用动词原形。"
+    },
+    {
+      "word": "beauty",
+      "ref": "beauty",
+      "sentence": "Visitors praised the garden for its beauty.",
+      "prompt": "游客们称赞这座花园的美。请用 b 开头的六字母名词。",
+      "cue": "for its",
+      "hint": "这里说的是吸引游客的那份美。把“美丽的”这个英文词去掉 -ful 后，结尾的 i 要换回哪个字母？",
+      "reason": "for its 引出游客赞美花园的原因。its 表示“它的”，后面要用名词表示花园的美。"
+    },
+    {
+      "word": "believe",
+      "ref": "believe",
+      "sentence": "I could hardly believe my eyes when the tiny robot waved.",
+      "prompt": "小机器人竟然向我挥手，我简直不敢相信自己的眼睛！用 b 开头的七字母动词。",
+      "cue": "my eyes",
+      "hint": "眼前的事让人吃惊。想想这个表示信以为真的动词，中间先写 i 还是 e。",
+      "reason": "my eyes 指自己的眼睛。could hardly 表示几乎不能，后面用动词原形，整句写出了惊讶的心情。"
+    },
+    {
+      "word": "build",
+      "ref": "build",
+      "sentence": "Could we build a shelter out of fallen branches?",
+      "prompt": "我们能用落下的树枝搭一个避雨棚吗？填 b 开头的五字母动词。",
+      "cue": "out of fallen branches",
+      "hint": "树枝是材料，一根根架起来就能搭出遮雨的地方。动词中间有两个相邻的元音字母。",
+      "reason": "out of fallen branches 写出搭棚用的材料。Could we 后面要用动词原形，表示用这些材料搭建。"
+    },
+    {
+      "word": "change",
+      "ref": "change",
+      "sentence": "It is time to change the water in the fish tank.",
+      "prompt": "该给鱼缸换水了。请用 c 开头的六字母动词。",
+      "cue": "the water in the fish tank",
+      "hint": "要把原来的水换成新水。留意空格前面表示“该做某事了”的说法。",
+      "reason": "the water in the fish tank 是要换的水。It is time to 后用动词原形。"
+    },
+    {
+      "word": "check",
+      "ref": "check",
+      "sentence": "Before I post a letter, I always check the address.",
+      "prompt": "每次寄信前，我都会核对地址。填 c 开头的五字母动词。",
+      "cue": "the address",
+      "hint": "要确认门牌号和街名没写错。要找的词开头和结尾都各有两个辅音字母。",
+      "reason": "the address 是要核对的内容。always 说明这是寄信前的习惯，主语是 I，动词用原形。"
+    },
+    {
+      "word": "cheer",
+      "ref": "cheer",
+      "sentence": "The fans began to cheer when the ball hit the net.",
+      "prompt": "球一进网，球迷们就开始欢呼。填 ch 开头、r 结尾的五字母动词。",
+      "cue": "when the ball hit the net",
+      "hint": "球迷看到精彩的进球，会高兴地喊出来。这个词中间有一对相同的元音字母。",
+      "reason": "when the ball hit the net 说明欢呼发生在进球时。began 已经表示过去，to 后的动词用原形。"
+    },
+    {
+      "word": "clean",
+      "ref": "clean",
+      "sentence": "After a good scrub, my muddy boots were clean again.",
+      "prompt": "用力刷过之后，我沾满泥巴的靴子又干净了。填 c 开头的五字母形容词。",
+      "cue": "After a good scrub",
+      "hint": "靴子上的泥已经刷掉了。这里要形容靴子洗完的样子，词尾是 n。",
+      "reason": "After a good scrub 表示彻底刷洗过后。were 后面用形容词说明靴子洗完的状态。"
+    },
+    {
+      "word": "cloud",
+      "ref": "cloud",
+      "sentence": "Look at that cloud shaped like a dragon!",
+      "prompt": "快看天上那朵像龙一样的云！用 c 开头的五字母名词。",
+      "cue": "shaped like a dragon",
+      "hint": "抬头看天，有时它像小动物，有时它又散开了。注意前面表示“那一个”的词。",
+      "reason": "shaped like a dragon 说明这朵云像条龙。that 指向其中一朵，名词用单数。"
+    },
+    {
+      "word": "collect",
+      "ref": "collect",
+      "sentence": "Please collect your prize at the front desk.",
+      "prompt": "请到前台领取你的奖品。用 c 开头的七字母动词。",
+      "cue": "your prize",
+      "hint": "奖品已经在那里等你去拿了。要找的词中间有两个相同的辅音字母。",
+      "reason": "your prize 指分给你的奖品。这里请得奖的人来取，Please 后面用动词原形。"
+    },
+    {
+      "word": "colour",
+      "ref": "colour",
+      "sentence": "What colour do you get when you mix blue and yellow paint?",
+      "prompt": "把蓝色和黄色颜料混在一起，会得到什么颜色？请用英式拼写，填六字母名词。",
+      "cue": "blue and yellow paint",
+      "hint": "蓝色、黄色都是它的例子。按题目要求，结尾的 r 前面还有一个 u。",
+      "reason": "blue and yellow paint 说明混合的是两种颜料。What 后接名词，问混合后得到的是哪一种颜色。"
+    },
+    {
+      "word": "comfort",
+      "ref": "comfort",
+      "sentence": "The twins sang a lullaby to comfort the crying baby.",
+      "prompt": "双胞胎唱起摇篮曲，想安慰哭泣的宝宝。用 com 开头的七字母动词。",
+      "cue": "the crying baby",
+      "hint": "歌声可以让难过的小宝宝感到安心。想想“舒适的”这个英文形容词去掉后缀后还剩什么。",
+      "reason": "the crying baby 是需要安慰的对象。唱起摇篮曲是为了让宝宝安心，to 后用动词原形说明目的。"
+    },
+    {
+      "word": "communicate",
+      "ref": "communicate",
+      "sentence": "How do astronauts communicate with people on Earth?",
+      "prompt": "宇航员怎样和地球上的人交流？填一个以 c 开头、有十一个字母的动词。",
+      "cue": "with people on Earth",
+      "hint": "双方能互相传递消息。拼写时注意，词中有两个相邻的 m。",
+      "reason": "with people on Earth 指出交流的另一方。问句前面已经有 do，空格里的动词用原形。"
+    },
+    {
+      "word": "count",
+      "ref": "count",
+      "sentence": "At bedtime I count sheep until I fall asleep.",
+      "prompt": "每晚临睡前，我都数绵羊，一直数到睡着。用 c 开头的五字母动词。",
+      "cue": "until I fall asleep",
+      "hint": "一只羊、两只羊……每多一只，就报出下一个数。这里写的是平常的习惯。",
+      "reason": "until I fall asleep 表示直到睡着。说自己睡前数羊的习惯，动词用原形。"
+    },
+    {
+      "word": "create",
+      "ref": "create",
+      "sentence": "We can create a shadow monster with our hands.",
+      "prompt": "我们可以用双手创造出一个影子怪兽。填 c 开头的六字母动词。",
+      "cue": "with our hands",
+      "hint": "动动手指，墙上就有了原先没有的形象。开头的两个字母是 cr。",
+      "reason": "with our hands 说的是动手创作的方式，影子怪兽是创作出来的形象。can 后面用动词原形。"
+    },
+    {
+      "word": "cycle",
+      "ref": "cycle",
+      "sentence": "On sunny days we cycle along the canal.",
+      "prompt": "天气晴朗时，我们常沿运河骑自行车。填 c 开头的五字母动词。",
+      "cue": "along the canal",
+      "hint": "这里用一个词说出骑自行车这个动作。想想两个车轮转圈的样子，词中也有两个 c。",
+      "reason": "along the canal 说明骑行的路线。这里说的是平时的习惯，主语是 we，动词用原形。"
+    },
+    {
+      "word": "dance",
+      "ref": "dance",
+      "sentence": "Can the two toy robots dance together when the music starts?",
+      "prompt": "音乐一响，这两个玩具机器人能一起跳舞吗？填 d 开头的五字母动词。",
+      "cue": "when the music starts",
+      "hint": "想想听到音乐后，机器人可以怎样摆动手脚、踩着节拍转圈。",
+      "reason": "when the music starts 说明音乐一响就有动作。这里问机器人会不会一起跳舞，前面有 Can，动词用原形。"
+    },
+    {
+      "word": "decide",
+      "ref": "decide",
+      "sentence": "We tossed a coin to decide who would go first.",
+      "prompt": "我们抛了一枚硬币来决定谁先开始。用 d 开头的六字母动词。",
+      "cue": "who would go first",
+      "hint": "硬币落下时，看哪一面朝上，大家就知道轮到谁了。动词里有两个 d。",
+      "reason": "who would go first 是需要决定的事。抛硬币是为了定下顺序，to 后接动词原形说明目的。"
+    },
+    {
+      "word": "develop",
+      "ref": "develop",
+      "sentence": "The engineers hope to develop a quieter engine.",
+      "prompt": "工程师希望研制一种噪声更小的发动机。请填 d 开头、p 结尾的七字母动词。",
+      "cue": "a quieter engine",
+      "hint": "这里说的是把想法一步步做成新产品。要找的动词里有两个 e，读起来分成三个音节。",
+      "reason": "a quieter engine 是工程师打算研制的东西。hope to 后接动词原形，表示希望做成这件事。"
+    },
+    {
+      "word": "discover",
+      "ref": "discover",
+      "sentence": "Divers may discover a new species of fish near the reef.",
+      "prompt": "潜水员也许能在珊瑚礁附近发现一种以前没人见过的鱼。用 d 开头的八字母动词。",
+      "cue": "a new species of fish",
+      "hint": "这种鱼原本就生活在水中，只是还没人找到过它。想想哪个词以 dis 开头。",
+      "reason": "a new species of fish 指一种新发现的鱼。may 说明这是可能发生的事，后面接动词原形。"
+    },
+    {
+      "word": "employ",
+      "ref": "employ",
+      "sentence": "Does the zoo employ a vet to look after its animals?",
+      "prompt": "这家动物园雇用兽医照顾动物吗？用 e 开头、y 结尾的六字母动词。",
+      "cue": "a vet",
+      "hint": "动物园提供这份工作，兽医来上班。想想应该从谁的角度写这个动作。",
+      "reason": "a vet 是受雇来工作的兽医。这里问动物园是否雇用兽医，句首已有 Does，动词用原形。"
+    },
+    {
+      "word": "experiment",
+      "ref": "experiment",
+      "sentence": "We did an experiment to find out which fabric dried fastest.",
+      "prompt": "我们做了一个实验，看看哪种布料干得最快。用 e 开头的十字母名词。",
+      "cue": "which fabric dried fastest",
+      "hint": "把不同布料同时打湿，在相同条件下比较结果，想想科学课上管这样的活动叫什么。",
+      "reason": "which fabric dried fastest 是想弄清的问题。用 an 引出一次实验，名词用单数。"
+    },
+    {
+      "word": "explore",
+      "ref": "explore",
+      "sentence": "The rover will explore a crater on Mars.",
+      "prompt": "探测车将去探索火星上的一座环形山。填 exp 开头的七字母动词。",
+      "cue": "a crater on Mars",
+      "hint": "探测车会到那里四处看看，弄清地形。想想表示“探险家”的词去掉末尾的 r 会怎样。",
+      "reason": "a crater on Mars 指出这次要探查的地方。will 表示将要做的事，后面接动词原形。"
+    },
+    {
+      "word": "finish",
+      "ref": "finish",
+      "sentence": "The first runner to finish the race gets a gold medal.",
+      "prompt": "第一个跑完全程的选手能得到金牌。用 f 开头的六字母动词，表示完成比赛。",
+      "cue": "the race",
+      "hint": "想想选手冲过终点线时，比赛对他来说到了哪一步。空格前有 to。",
+      "reason": "the race 是要跑完的比赛。the first runner to 后接动词原形，说明谁最先完成这件事。"
+    },
+    {
+      "word": "friend",
+      "ref": "friend",
+      "sentence": "I made a new friend in the lunch queue.",
+      "prompt": "排队领午餐时，我交了一位新朋友。填 f 开头的六字母名词。",
+      "cue": "made a new",
+      "hint": "英语里说“交朋友”时，可以用表示“做”的动词。空格填一个人的身份。",
+      "reason": "made a new 后面接单数名词，表示交了一位新朋友。后来要说结交好几位朋友，就说 make friends。"
+    },
+    {
+      "word": "happy",
+      "ref": "happy",
+      "sentence": "The silly puppet show made everyone happy.",
+      "prompt": "滑稽的木偶戏逗得大家都很开心。填 h 开头的五字母形容词。",
+      "cue": "made everyone",
+      "hint": "想想观众笑起来时的心情。这个词中间有两个相同的辅音字母。",
+      "reason": "made everyone 后面的词说明木偶戏让大家有了怎样的感受。这里要用形容词表示开心。"
+    },
+    {
+      "word": "help",
+      "ref": "help",
+      "sentence": "The map will help us find the hidden waterfall.",
+      "prompt": "这张地图能帮助我们找到藏在山里的瀑布。填 h 开头的四字母动词。",
+      "cue": "find the hidden waterfall",
+      "hint": "地图能让寻找瀑布变得容易些。想想哪个动词后面可以先说人，再说他要做的事。",
+      "reason": "find the hidden waterfall 是我们要完成的事。地图能帮我们找到瀑布，will 后接动词原形。"
+    },
+    {
+      "word": "home",
+      "ref": "home",
+      "sentence": "An owl made its home in a hollow tree.",
+      "prompt": "一只猫头鹰把家安在一棵空心树里。填 h 开头的四字母名词。",
+      "cue": "in a hollow tree",
+      "hint": "这里指猫头鹰长期居住的地方。空格前有表示“它的”的词。",
+      "reason": "in a hollow tree 指出猫头鹰在哪里安家。its 后用名词，made its home 表示它在这里住了下来。"
+    },
+    {
+      "word": "hope",
+      "ref": "hope",
+      "sentence": "The first green shoot gave us hope.",
+      "prompt": "我们以为种子不会发芽了，第一棵嫩芽却给了我们希望。用 h 开头的四字母名词。",
+      "cue": "gave us",
+      "hint": "看见绿芽，我们又觉得以后能有好收成了。这里要写一种让人期待的心情。",
+      "reason": "gave us 后面要填一个名词，说明嫩芽给了我们什么。看到它，我们又相信种子能长成小苗了。"
+    },
+    {
+      "word": "imagine",
+      "ref": "imagine",
+      "sentence": "Can you imagine a world without clocks?",
+      "prompt": "你能想象一个没有钟表的世界吗？用 i 开头的七字母动词。",
+      "cue": "a world without clocks",
+      "hint": "试着在脑海里画出一幅现实中看不到的画面。这个动词的最后一个字母不发音。",
+      "reason": "a world without clocks 是要在脑海里想出的情景。Can you 后的动词要用原形。"
+    },
+    {
+      "word": "improve",
+      "ref": "improve",
+      "sentence": "Reading aloud can improve your pronunciation.",
+      "prompt": "大声朗读能改善你的发音。用 i 开头的七字母动词。",
+      "cue": "your pronunciation",
+      "hint": "把词音读得更准确，就是让自己的发音变得更好。注意词首的两个字母 im。",
+      "reason": "your pronunciation 是要改善的发音。can 后面接动词原形。"
+    },
+    {
+      "word": "invent",
+      "ref": "invent",
+      "sentence": "Lina wants to invent a machine that folds socks.",
+      "prompt": "莉娜想发明一台能自动叠袜子的机器。填 i 开头的六字母动词。",
+      "cue": "a machine that folds socks",
+      "hint": "她要设计出一种全新的机器。想想表示“发明家”的英文单词去掉表示人的词尾后还剩什么。",
+      "reason": "a machine that folds socks 是莉娜想发明的东西。wants to 后用动词原形说出她的愿望。"
+    },
+    {
+      "word": "know",
+      "ref": "know",
+      "sentence": "Only the twins know the secret code.",
+      "prompt": "现在只有这对双胞胎知道暗号。填 k 开头的四字母动词。",
+      "cue": "Only the twins",
+      "hint": "即使句首说“只有”，这里仍然有两个人。想想动词要不要加 s。",
+      "reason": "Only the twins 指的还是两个人。这里说他们现在知道暗号，主语是复数，动词用原形。"
+    },
+    {
+      "word": "lead",
+      "ref": "lead",
+      "sentence": "Every spring the ducks lead their ducklings to the pond.",
+      "prompt": "每年春天，鸭子们都会领着小鸭走到池塘边。用 l 开头的四字母动词。",
+      "cue": "the ducks",
+      "hint": "小鸭们跟在后面，大鸭子走在前面。年年都会做的事，该用什么时态？",
+      "reason": "the ducks 是带路的大鸭子。主语是复数，说每年的习惯时动词用原形。"
+    },
+    {
+      "word": "learn",
+      "ref": "learn",
+      "sentence": "Where did you learn to juggle three balls at once?",
+      "prompt": "你在哪儿学会了同时抛接三个球？填 l 开头的五字母动词。",
+      "cue": "did you",
+      "hint": "这是后来学会的本领。问题里的助动词已经表示过去，空格里的动词还需要变成过去式吗？",
+      "reason": "did you 中的 did 已经表示过去，所以“学会”要用动词原形。后面的 to juggle 说的是学会的本领。"
+    },
+    {
+      "word": "like",
+      "ref": "like",
+      "sentence": "Do you like pineapple on pizza?",
+      "prompt": "你喜欢披萨上放菠萝吗？用 li 开头的四字母动词。",
+      "cue": "pineapple on pizza",
+      "hint": "有人觉得加菠萝很好吃，有人宁愿不加。想想平时怎样询问别人的口味。",
+      "reason": "pineapple on pizza 是这里问到的口味。用 Do you 开头询问对方的喜好，后面接动词原形。"
+    },
+    {
+      "word": "lock",
+      "ref": "lock",
+      "sentence": "Please lock your bike to the rack before you go inside.",
+      "prompt": "进屋前，请把自行车锁在停车架上。写出 l 开头的四字母动词。",
+      "cue": "to the rack",
+      "hint": "想想怎样让别人没法直接把车骑走。空格后面的自行车是这个动作的对象。",
+      "reason": "to the rack 说明要把车锁在停车架上。Please 后用动词原形，lock your bike 就是把自行车锁好。"
+    },
+    {
+      "word": "love",
+      "ref": "love",
+      "sentence": "The twins love their baby brother with all their hearts.",
+      "prompt": "双胞胎全心全意地爱着小弟弟。用 l 开头、第三个字母是 v 的动词，写一般现在时。",
+      "cue": "with all their hearts",
+      "hint": "注意主语是两个人。这种强烈的感情比一般的喜欢更深。",
+      "reason": "with all their hearts 表示全心全意。主语 The twins 指两个人，一般现在时用 love。"
+    },
+    {
+      "word": "manage",
+      "ref": "manage",
+      "sentence": "Two pupils manage the school shop and decide what to sell.",
+      "prompt": "两名同学负责管理校园小店，还决定卖什么。请用 m 开头的六字母动词，写一般现在时。",
+      "cue": "decide what to sell",
+      "hint": "他们负责店里的日常事务。后一个并列动词的形式也能帮助你。",
+      "reason": "decide what to sell 是管理小店的一项工作。主语是两名同学，manage 和 decide 都用原形。"
+    },
+    {
+      "word": "measure",
+      "ref": "measure",
+      "sentence": "We used a ruler to measure the length of a feather.",
+      "prompt": "我们用尺子量了一根羽毛的长度。请用 m 开头的七字母动词。",
+      "cue": "the length of a feather",
+      "hint": "想想尺子能帮我们得到什么数值。前面的 to 表示目的。",
+      "reason": "the length of a feather 是要量的尺寸。used 说明事情发生在过去，to 后仍用动词原形 measure。"
+    },
+    {
+      "word": "move",
+      "ref": "move",
+      "sentence": "Could you help me move the sofa closer to the window?",
+      "prompt": "能帮我把沙发往窗边挪一挪吗？用 m 开头的四字母动词。",
+      "cue": "closer to the window",
+      "hint": "沙发还在同一间屋子里，只是要换个位置。",
+      "reason": "closer to the window 说明要改变沙发的位置。help me 后可以直接接动词原形 move。"
+    },
+    {
+      "word": "observe",
+      "ref": "observe",
+      "sentence": "We used a telescope to observe the rings of Saturn.",
+      "prompt": "我们用望远镜仔细观察土星环。请用 o 开头的七字母动词。",
+      "cue": "the rings of Saturn",
+      "hint": "想想借助望远镜能怎样研究远方天体的细节。",
+      "reason": "the rings of Saturn 是观察对象。to 后接动词原形 observe，说明使用望远镜的目的。"
+    },
+    {
+      "word": "organise",
+      "ref": "organise",
+      "sentence": "Our class will organise a talent show and arrange the order of the acts.",
+      "prompt": "我们班要组织才艺表演，还要安排节目顺序。请用 o 开头的八字母动词，按原课写含 s 的拼法。",
+      "cue": "arrange the order of the acts",
+      "hint": "想想谁负责把整场演出筹办起来。will 后面用动词原形。",
+      "reason": "arrange the order of the acts 是筹办演出的一部分。will 后面接并列的两个动词原形 organise 和 arrange。"
+    },
+    {
+      "word": "paint",
+      "ref": "paint",
+      "sentence": "We will paint the wooden boat bright yellow with these brushes.",
+      "prompt": "我们要用这些刷子把木船漆成亮黄色。写出 p 开头的五字母动词。",
+      "cue": "bright yellow with these brushes",
+      "hint": "刷子是工具，亮黄色是做完这件事后船身的颜色。",
+      "reason": "bright yellow with these brushes 交代了颜色和工具。will 后用动词原形 paint，后面先说刷什么，再说刷成什么颜色。"
+    },
+    {
+      "word": "patient",
+      "ref": "patient",
+      "sentence": "Dad stayed patient while I tried to tie my shoelaces again and again.",
+      "prompt": "我一次次试着系好鞋带，爸爸始终很有耐心。填 p 开头的七字母形容词。",
+      "cue": "tried to tie my shoelaces again and again",
+      "hint": "爸爸愿意慢慢等，始终没有催我。空格描述他的态度。",
+      "reason": "tried to tie my shoelaces again and again 说明孩子试了许多次。stayed 后接形容词 patient，表示爸爸一直有耐心。"
+    },
+    {
+      "word": "peace",
+      "ref": "peace",
+      "sentence": "When the machines stopped, peace and quiet returned to the workshop.",
+      "prompt": "机器停了，车间又恢复了安宁与寂静。请用 p 开头的五字母名词。",
+      "cue": "When the machines stopped",
+      "hint": "听不到机器的噪声了。想想和 quiet 并列，表示安宁的那个词。",
+      "reason": "When the machines stopped 提示吵闹声消失了。peace 和 quiet 在这里都是名词，合起来指安宁清静。"
+    },
+    {
+      "word": "plan",
+      "ref": "plan",
+      "sentence": "What do you plan to do with your prize money?",
+      "prompt": "你打算用奖金做什么？空格里填 p 开头的四字母动词。",
+      "cue": "with your prize money",
+      "hint": "问的是对这笔钱的打算，注意空格后面还有一个表示做事的短语。",
+      "reason": "with your prize money 点明了要安排的是奖金的用途。疑问句已有助动词 do，所以用动词原形 plan。"
+    },
+    {
+      "word": "plant",
+      "ref": "plant",
+      "sentence": "In autumn we plant tulip bulbs in the soil so they can flower in spring.",
+      "prompt": "每年秋天我们把郁金香种球种进土里，让它们春天开花。请用 p 开头、t 结尾的五字母动词，写一般现在时。",
+      "cue": "in the soil",
+      "hint": "从种球到开花，先要把种球埋到适合生长的地方。",
+      "reason": "in the soil 说的是把种球种到哪里。主语是 we，说每年的习惯时用动词原形 plant。"
+    },
+    {
+      "word": "play",
+      "ref": "play",
+      "sentence": "Would you like to play a game of badminton after class?",
+      "prompt": "下课后，你愿意来打一局羽毛球吗？写出 p 开头的四字母动词。",
+      "cue": "a game of badminton",
+      "hint": "这是在邀请别人一起参加球类运动。留意前面的 to。",
+      "reason": "a game of badminton 是一局羽毛球比赛。would like to 后接动词原形 play。"
+    },
+    {
+      "word": "polite",
+      "ref": "polite",
+      "sentence": "Mum said it was polite to ask before borrowing a toy.",
+      "prompt": "妈妈说，借玩具前先征得同意是有礼貌的。用 p 开头的六字母形容词。",
+      "cue": "ask before borrowing a toy",
+      "hint": "想想先问一声表现出怎样的待人态度。",
+      "reason": "ask before borrowing a toy 是尊重别人的做法。was 后接形容词 polite，评价这件事。"
+    },
+    {
+      "word": "print",
+      "ref": "print",
+      "sentence": "Could you print six copies of the lunch menu for our tables?",
+      "prompt": "能把午餐菜单打印六份，放到各桌上吗？请用 p 开头的五字母动词。",
+      "cue": "six copies of the lunch menu",
+      "hint": "屏幕上已经有一份菜单，现在要让每桌都有一张纸质菜单。",
+      "reason": "six copies of the lunch menu 提示需要六份菜单。Could you 后用动词原形 print，礼貌地提出请求。"
+    },
+    {
+      "word": "quick",
+      "ref": "quick",
+      "sentence": "We had just enough time for a quick snack before the bus arrived.",
+      "prompt": "公交车到站前，我们只来得及匆匆吃点东西。用 q 开头的五字母形容词。",
+      "cue": "before the bus arrived",
+      "hint": "空格修饰的是后面的名词，想想怎样形容花的时间很短。",
+      "reason": "before the bus arrived 说明要赶在车到之前吃完。用形容词 quick 修饰 snack，表示匆匆吃的一点东西。"
+    },
+    {
+      "word": "quiet",
+      "ref": "quiet",
+      "sentence": "The hall grew quiet as the last few voices faded away.",
+      "prompt": "最后几个人的说话声渐渐消失，大厅里安静下来。用 q 开头的五字母形容词。",
+      "cue": "the last few voices faded away",
+      "hint": "想想声音越来越小时，大厅呈现出什么状态。空格里要描述大厅。",
+      "reason": "the last few voices faded away 说明说话声消失了。grew 在这里表示变得，后接形容词 quiet。"
+    },
+    {
+      "word": "rain",
+      "ref": "rain",
+      "sentence": "Two days of heavy rain left puddles all over the pitch.",
+      "prompt": "连续两天的大雨让球场上到处都是水洼。写出 r 开头的四字母名词。",
+      "cue": "left puddles all over the pitch",
+      "hint": "注意 heavy 修饰的是一种从天上落下来的水。",
+      "reason": "left puddles all over the pitch 说明球场上积了水。heavy 后面用名词 rain，表示大雨。"
+    },
+    {
+      "word": "read",
+      "ref": "read",
+      "sentence": "Could you read the poem aloud to the class?",
+      "prompt": "你能为全班大声朗读这首诗吗？用 r 开头的四字母动词。",
+      "cue": "aloud to the class",
+      "hint": "眼睛看着诗句，再把文字念出声来。注意空格处用原形。",
+      "reason": "aloud to the class 说明要把诗念给全班听。Could you 后接动词原形 read。"
+    },
+    {
+      "word": "research",
+      "ref": "research",
+      "sentence": "Our research into how ancient ships were built began with a visit to the harbour.",
+      "prompt": "我们从参观港口开始研究古代船只的建造方法。请填 r 开头的八字母名词。",
+      "cue": "how ancient ships were built",
+      "hint": "空格和后面的 into 连用，引出我们想弄清楚的问题。",
+      "reason": "how ancient ships were built 是我们研究的问题。Our 后用名词 research，和后面的 into 连起来读。"
+    },
+    {
+      "word": "safe",
+      "ref": "safe",
+      "sentence": "The missing kittens were found without a scratch and are now safe at home.",
+      "prompt": "走失的小猫找回来了，毫发无伤，现在已经平安到家。用 s 开头的四字母形容词。",
+      "cue": "without a scratch",
+      "hint": "想想这几只小猫现在还处在危险中吗？",
+      "reason": "without a scratch 说明小猫没有受伤。are 后接形容词 safe，表示它们现在平安无事。"
+    },
+    {
+      "word": "serve",
+      "ref": "serve",
+      "sentence": "Does this cafe serve breakfast all day?",
+      "prompt": "这家咖啡馆全天供应早餐吗？请写 s 开头的五字母动词。",
+      "cue": "breakfast all day",
+      "hint": "想想这家店在午后还能不能给顾客端上早餐。",
+      "reason": "breakfast all day 问的是早餐的供应时间。句首已有 Does，主语后用动词原形 serve。"
+    },
+    {
+      "word": "snow",
+      "ref": "snow",
+      "sentence": "Our boots left deep footprints in the fresh snow.",
+      "prompt": "我们的靴子在新下的雪里留下了深深的脚印。写出 s 开头的四字母名词。",
+      "cue": "deep footprints",
+      "hint": "想想冬天刚落到地面、又白又松软的是什么。",
+      "reason": "deep footprints 提示地面上有松软的东西。fresh 后用名词 snow，表示新下的雪。"
+    },
+    {
+      "word": "speak",
+      "ref": "speak",
+      "sentence": "Our guide can speak both French and Spanish.",
+      "prompt": "我们的导游既会说法语，也会说西班牙语。请用 s 开头的五字母动词。",
+      "cue": "French and Spanish",
+      "hint": "看空格后面的两种语言，想想怎样表达说某种语言的能力。",
+      "reason": "French and Spanish 是两种语言。can 后接动词原形 speak，表示会说这些语言。"
+    },
+    {
+      "word": "spell",
+      "ref": "spell",
+      "sentence": "Please spell the word aloud, one letter at a time.",
+      "prompt": "请把这个词的字母按顺序念出来。用 s 开头的五字母动词。",
+      "cue": "one letter at a time",
+      "hint": "要按顺序说出组成这个词的每个字母。",
+      "reason": "one letter at a time 说明要逐个说出字母。Please 后接动词原形 spell，请对方逐个报出字母。"
+    },
+    {
+      "word": "start",
+      "ref": "start",
+      "sentence": "Turn the key to start the engine of the boat.",
+      "prompt": "转动钥匙，启动小船的发动机。请用 s 开头的五字母动词。",
+      "cue": "the engine of the boat",
+      "hint": "转动钥匙前，发动机还没运转。想想做这个动作的目的。",
+      "reason": "the engine of the boat 是要启动的机器。to 后用动词原形 start，说明为什么要转动钥匙。"
+    },
+    {
+      "word": "storm",
+      "ref": "storm",
+      "sentence": "A sudden storm brought strong winds and heavy rain to the coast.",
+      "prompt": "海边突然来了一场暴风雨，刮起大风，下起大雨。用 s 开头的五字母名词。",
+      "cue": "strong winds and heavy rain",
+      "hint": "要把风和雨合起来说，前面的 a 说明只写一场。",
+      "reason": "strong winds and heavy rain 是暴风雨的特征。A sudden 后接单数名词 storm，表示突如其来的一场暴风雨。"
+    },
+    {
+      "word": "succeed",
+      "ref": "succeed",
+      "sentence": "Did your team succeed in solving the puzzle before time ran out?",
+      "prompt": "你们队在时间用完前成功解开谜题了吗？请用 s 开头的七字母动词。",
+      "cue": "solving the puzzle before time ran out",
+      "hint": "这里问的是有没有达成目标。想想哪个动词可以和后面的 in 搭配。",
+      "reason": "solving the puzzle before time ran out 是队伍的目标。过去的时间已经由 Did 表明，空格里填原形 succeed。"
+    },
+    {
+      "word": "sun",
+      "ref": "sun",
+      "sentence": "Earth takes about a year to go around the sun.",
+      "prompt": "地球绕太阳转一圈大约需要一年。请写 s 开头的三字母名词。",
+      "cue": "about a year to go around",
+      "hint": "想想地球绕着哪一颗给我们光和热的恒星转。",
+      "reason": "about a year to go around 提示地球公转一圈所需的时间。the 后填名词 sun，指出它绕着什么转。"
+    },
+    {
+      "word": "swim",
+      "ref": "swim",
+      "sentence": "The ducklings can swim across the pond before they learn to fly.",
+      "prompt": "小鸭子还没学会飞，就能游到池塘对面。写出 s 开头的四字母动词。",
+      "cue": "across the pond",
+      "hint": "它们用脚蹼划水，从池塘的这一边到另一边。",
+      "reason": "across the pond 点出了穿过池塘的路线。can 后接动词原形 swim，表示小鸭子已经有了这项本领。"
+    },
+    {
+      "word": "test",
+      "ref": "test",
+      "sentence": "We will test the new glue to see how well it holds.",
+      "prompt": "我们要测试这种新胶水，看看它粘得牢不牢。用 t 开头的四字母动词。",
+      "cue": "to see how well it holds",
+      "hint": "我们还不知道胶水的效果，想做个小实验来检验。",
+      "reason": "to see how well it holds 说明要检验胶水的效果。will 后用动词原形 test。"
+    },
+    {
+      "word": "train",
+      "ref": "train",
+      "sentence": "The museum will train new guides to lead school tours.",
+      "prompt": "博物馆将培训新讲解员，让他们能带领学生参观。用 t 开头、n 结尾的五字母动词。",
+      "cue": "to lead school tours",
+      "hint": "讲解员要通过学习和练习掌握带队的本领。",
+      "reason": "to lead school tours 是新讲解员要学会的本领。will 后用动词原形 train，后面先说培训谁，再说学做什么。"
+    },
+    {
+      "word": "try",
+      "ref": "try",
+      "sentence": "At the next race I will try to break the school record.",
+      "prompt": "下一场比赛，我会尝试打破校纪录。请用 t 开头的三字母动词。",
+      "cue": "break the school record",
+      "hint": "我愿意为这个目标尽力，但还不知道能否做到。",
+      "reason": "break the school record 是想要达成的目标。will 后接动词原形 try，表示要作出尝试。"
+    },
+    {
+      "word": "understand",
+      "ref": "understand",
+      "sentence": "Can you understand the instructions without looking at the pictures?",
+      "prompt": "不看图片，你能看懂这些说明吗？用 u 开头的十字母动词。",
+      "cue": "without looking at the pictures",
+      "hint": "能把说明的意思讲给别人听，就说明你弄明白了。",
+      "reason": "without looking at the pictures 问的是只看文字能不能弄懂。Can you 后用动词原形 understand。"
+    },
+    {
+      "word": "use",
+      "ref": "use",
+      "sentence": "We use a calendar to keep track of birthdays.",
+      "prompt": "我们平时用日历记住大家的生日。请用 u 开头的三字母动词，写一般现在时。",
+      "cue": "to keep track of birthdays",
+      "hint": "日历是帮助我们记住日期的工具。看看空格后面先出现的是哪件东西。",
+      "reason": "to keep track of birthdays 说明日历的用途。主语是 We，写日常习惯时用动词原形 use。"
+    },
+    {
+      "word": "walk",
+      "ref": "walk",
+      "sentence": "Shall we walk to the market instead of taking the bus?",
+      "prompt": "我们走路去市场，好吗？这次就不坐公交车了。写出 w 开头的四字母动词。",
+      "cue": "instead of taking the bus",
+      "hint": "跟同伴提议靠双脚到达目的地。",
+      "reason": "instead of taking the bus 表示换一种出行方式。提建议时，Shall we 后接动词原形 walk。"
+    },
+    {
+      "word": "wash",
+      "ref": "wash",
+      "sentence": "Please wash the grapes under running water.",
+      "prompt": "请用流动的水把葡萄洗干净。写出 w 开头的四字母动词。",
+      "cue": "under running water",
+      "hint": "葡萄表面沾了灰尘，想想怎样用水去掉它。",
+      "reason": "under running water 提示要用水清洗。Please 后填动词原形 wash，后面接要洗的葡萄。"
+    },
+    {
+      "word": "water",
+      "ref": "water",
+      "sentence": "At the cafe I asked for a glass of water with ice.",
+      "prompt": "在咖啡馆里，我要了一杯加冰的水。请用 w 开头的五字母名词。",
+      "cue": "a glass of",
+      "hint": "想想杯子里装的是什么。杯子可以数，里面这种液体按杯来计量。",
+      "reason": "a glass of 表示一杯，后面接表示液体的名词 water。with ice 补充说明杯里还加了冰。"
+    },
+    {
+      "word": "work",
+      "ref": "work",
+      "sentence": "Will the old windmill still work on a day with no wind?",
+      "prompt": "在没有风的日子里，这座老风车还能运转吗？请用 w 开头的四字母动词。",
+      "cue": "on a day with no wind",
+      "hint": "想想风车平时靠什么获得动力。空格要表示机器正常运转。",
+      "reason": "on a day with no wind 说明风车少了动力来源。Will 已经提前，主语后用动词原形 work，询问机器能否运转。"
+    },
+    {
+      "word": "write",
+      "ref": "write",
+      "sentence": "Let us write a letter to our future selves.",
+      "prompt": "我们给未来的自己写一封信吧。请用 w 开头的五字母动词。",
+      "cue": "a letter to our future selves",
+      "hint": "想象你拿起笔，把现在的想法留给多年后的自己。",
+      "reason": "a letter to our future selves 说的是一封给未来自己的信。Let us 后面用动词原形 write，表示提议一起写信。"
+    }
+  ]
+}

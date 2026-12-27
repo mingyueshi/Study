@@ -115,3 +115,41 @@ test('改对后优先安排同组未练过的新词，保留到期顺序、当�
   const retry = schedule.daily(history, bank, new Set(['q0', 'q1']), day);
   assert.ok(!retry.list.some(q => q.kind === 'transfer'));
 });
+
+test('语境写词小轮避开会提前给出答案的题，今日复习续练也检查已做的题', () => {
+  const applied = {id: 'usage-family-careful', kind: 'usage', word: 'careful', skill: 'usage',
+    clues: ['care', 'careful', 'carefully']};
+  const recall = {id: 'recall-carefully', word: 'carefully', kind: 'recall', skill: 'suffix', clues: ['careful']};
+  const base = {id: 'usage-family-care', word: 'care', kind: 'usage', skill: 'usage', clues: ['care']};
+  assert.deepEqual(schedule.draw([applied, recall, base, ...questions], 2), [applied, questions[0]]);
+  assert.deepEqual(schedule.draw([base, applied, recall], 2), [base, recall]);
+  const history = [{...event(1, 'miss', day, 5), question_id: applied.id}];
+  const bank = [applied, recall, base, ...questions];
+  const review = schedule.daily(history, bank, new Set([recall.id, base.id]), day);
+  assert.equal(review.list.length, 4);
+  assert.ok(review.list.every(q => questions.includes(q)));
+});
+
+test('全部练习保留首题和总数，同形的两种用法分轮，先做会被提示的题', () => {
+  const usage = (id, word, ...clues) => ({id, word, kind: 'usage', clues: [word, ...clues]});
+  const noun = usage('usage-spelling-lock', 'lock');
+  const verb = usage('usage-family-lock', 'lock');
+  const clue = usage('usage-family-useless', 'useless', 'lock');
+  const care = usage('usage-family-care', 'care');
+  const careful = usage('usage-family-careful', 'careful', 'care');
+  const all = [noun, verb, clue, careful, care];
+  for (const first of [noun, verb, clue, careful]) {
+    const rounds = schedule.fullRounds([first, ...all.filter(q => q !== first)], first.id);
+    assert.equal(rounds[0][0], first);
+    assert.deepEqual(rounds.flat().map(q => q.id).sort(), all.map(q => q.id).sort());
+    assert.equal(rounds.filter(batch => batch.some(q => q.word === 'lock')).length, 2);
+    for (const batch of rounds) {
+      const shown = new Set();
+      for (const q of batch) {
+        assert.ok(!shown.has(q.word));
+        q.clues.forEach(word => shown.add(word));
+      }
+    }
+  }
+  assert.deepEqual(schedule.fullRounds([careful, care]), [[care, careful]]);
+});

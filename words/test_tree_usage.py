@@ -1,0 +1,154 @@
+import json
+import re
+from collections import Counter, defaultdict
+from urllib.parse import parse_qs, urlsplit
+from xml.etree import ElementTree
+
+from django.conf import settings
+from django.core.exceptions import ImproperlyConfigured
+from django.test import SimpleTestCase
+
+from .tree_growth import question_index
+from .tree_mastery import MAPS, WRITTEN, ability, map_units, usage_clues, usage_pairs, visible_words
+from .tree_practice import answer_mode, get_questions
+from .tree_review import mark_answer
+from .tree_usage import SOURCES, build_usage_questions
+
+
+class UsageTests(SimpleTestCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.sources = {root: json.loads(path.read_text(encoding='utf-8')) for root, path in SOURCES.items()}
+        cls.old = [q for q in get_questions() if q['kind'] != 'usage']
+        cls.questions = [q for q in get_questions() if q['kind'] == 'usage']
+        cls.links = question_index()[0]
+
+    def test_coverage_by_sense_in_every_course_unit(self):
+        self.assertEqual(len(self.old), 1382)
+        self.assertEqual(Counter(q['usage_mode'] for q in self.questions),
+                         {'family': 25, 'spelling': 65, 'morphology': 72, 'base': 81})
+        old = {self.links[q['id']]['key'] for q in self.old}
+        new = [self.links[q['id']]['key'] for q in self.questions]
+        self.assertEqual(len(set(new)), 243)
+        self.assertEqual(old.intersection(new), {(w, '') for w in (
+            'light', 'microscope', 'thermometer', 'bake', 'cloud', 'rain', 'snow', 'sun', 'walk', 'write',
+        )})
+        self.assertIn(('lock', '锁（名词）'), new)
+        self.assertIn(('lock', ''), new)
+        written = {q['key'] for q in self.links.values() if q['mode'] in WRITTEN}
+        applied = {q['key'] for q in self.links.values() if ability(q['mode']) == '会运用'}
+        self.assertEqual((len(written), len(applied)), (958, 618))
+        self.assertEqual(written, old.union(new))
+        lessons = defaultdict(set)
+        for root in MAPS:
+            for unit in map_units(root).values():
+                keys = {card['key'] for card in unit['cards']}
+                self.assertGreaterEqual(len(keys & written), 4 if root == 'family' else 2, unit['id'])
+                self.assertGreaterEqual(len(keys & applied), 3 if root == 'family' else 1, unit['id'])
+                if root == 'family':
+                    self.assertIn(unit['cards'][0]['key'], applied)
+                for card in unit['cards']:
+                    lessons[card['key']].add(card['lesson'])
+        self.assertEqual((len(lessons), len(lessons.keys() & written)), (1422, 841))
+        self.assertEqual(sum(len(lessons[key]) for key in new), 283)
+        for q, key in zip(self.questions, new):
+            self.assertCountEqual([q['url'], *(link['url'] for link in q.get('more_lessons', ()))], lessons[key])
+            self.assertEqual(parse_qs(urlsplit(q['url']).query)['root'],
+                             ['family' if q['usage_mode'] == 'base' else q['usage_mode']])
+
+    def test_base_completes_roots_and_matches_spelling_by_sense(self):
+        bases = [q for q in self.questions if q['usage_mode'] == 'base']
+        roots = {unit['cards'][0]['key'] for unit in map_units('family').values()}
+        previous = {self.links[q['id']]['key'] for q in self.questions if q['usage_mode'] != 'base'}
+        self.assertEqual({self.links[q['id']]['key'] for q in bases}, roots - previous)
+        self.assertTrue(all(not q.get('base') for q in bases))
+        self.assertEqual(sum(1 + len(q.get('more_lessons', ())) for q in bases), 86)
+        pairs = usage_pairs(self.links)
+        self.assertEqual(set(pairs), {
+            'spell-sun', 'spell-snow', 'spell-write', 'transfer-bake', 'recall-rain', 'recall-cloud',
+            'recall-light', 'recall-walk', 'recall-microscope', 'recall-thermometer',
+        })
+        for qid, link in pairs.items():
+            self.assertEqual(self.links[qid]['key'], link['key'])
+            self.assertEqual(link['kind'], '语境写词')
+        row = next(q for q in self.sources['family']['questions'] if q['word'] == 'careful')
+        with self.assertRaises(ImproperlyConfigured):
+            build_usage_questions({'base': {**self.sources['base'], 'questions': [row]}}, self.old)
+
+    def test_independent_grading_and_feedback(self):
+        for q in self.questions:
+            word = q['word']
+            with self.subTest(word=word):
+                root = 'family' if q['usage_mode'] == 'base' else q['usage_mode']
+                self.assertEqual(q['id'], f'usage-{root}-{word}')
+                self.assertEqual((q['choices'], answer_mode(q)), ([], 'fill'))
+                self.assertNotEqual(word, q.get('base'))
+                self.assertNotIn(word, q['target'].lower())
+                for field in ('prompt', 'hint'):
+                    self.assertNotIn(word, re.sub('[^a-z]', '', q[field].lower()))
+                self.assertEqual(q['target'].count('___'), 1)
+                self.assertEqual(q['target'].replace('___', word), q['speech'])
+                self.assertIn(q['cue'], q['target'])
+                self.assertTrue(q['speech'].startswith(q['cue'], q['cue_start']))
+                self.assertEqual(mark_answer(q, '  ' + word.upper() + ' '), (word, True))
+                self.assertEqual(mark_answer(q, 'wrong'), ('wrong', False))
+                with self.assertRaises(ValueError):
+                    mark_answer(q, 'two words')
+        by_word = {q['word']: q for q in self.questions}
+        self.assertEqual(by_word['careful']['base'], 'care')
+        self.assertIn('双写 d', by_word['reddish']['explanation'])
+        self.assertIn('carefully', by_word['careful']['explanation'])
+        self.assertEqual(len(by_word['predict']['more_lessons']), 2)
+
+    def test_scenes_are_local_and_do_not_name_answers(self):
+        folder = settings.BASE_DIR / 'static' / 'words' / 'usage'
+        scenes = {q['word']: q for q in self.questions if 'image' in q}
+        self.assertEqual(set(scenes), {'predict', 'bat', 'microscope', 'thermometer'})
+        for word, q in scenes.items():
+            self.assertNotIn(word, q['alt'].lower())
+            self.assertNotIn(word, q['image'].lower())
+            image = ElementTree.parse(folder / q['image'].rsplit('/', 1)[1])
+            self.assertEqual(image.getroot().get('viewBox'), '0 0 320 240')
+            self.assertFalse({node.tag.split('}')[-1] for node in image.iter()} &
+                             {'text', 'image', 'script', 'foreignObject'})
+
+    def test_source_rejects_ambiguous_incomplete_or_revealing_questions(self):
+        sources = {root: {**data, 'questions': data['questions'][::-1]} for root, data in self.sources.items()}
+        self.assertCountEqual(build_usage_questions(sources, self.old), self.questions)
+        source = sources['family']
+        row = next(q for q in source['questions'] if q['word'] == 'careful')
+        for change in ({'questions': []}, {'questions': [None]}, {'schema_version': True},
+                       {'questions': [row, row]}, {'unexpected': 'field'}):
+            with self.assertRaises(ImproperlyConfigured):
+                build_usage_questions({'family': {**source, **change}}, self.old)
+        for edit in ({'ref': 'cook'}, {'word': 'care'}, {'sentence': 'Be careful with the glass cups.'},
+                     {'sentence': 'A careful child is careful.'}, {'cue': 'careful'}, {'cue': 'read'},
+                     {'prompt': '试试careful。'}, {'hint': '用 care + ful。'}, {'reason': 'English only'},
+                     {'cue': None}, {'id': 'foo'}, {'scene': 'oven-dial'},
+                     {'scene': '../outside', 'alt': '插图'}, {'scene': 'paper-boats', 'alt': '填 careful'}):
+            with self.subTest(edit=edit), self.assertRaises(ImproperlyConfigured):
+                build_usage_questions({'family': {**source, 'questions': [{**row, **edit}]}}, self.old)
+        with self.assertRaises(ImproperlyConfigured):
+            build_usage_questions({'family': source}, self.questions)
+
+    def test_mode_links_and_no_script_clue(self):
+        for mode, example in [('family', 'predict'), ('spelling', 'lock'), ('morphology', 'microscope'), ('base', 'lock')]:
+            root = 'family' if mode == 'base' else mode
+            qid = f'usage-{root}-{example}'
+            page = self.client.get('/words/tree/', {'root': 'practice', 'kind': 'usage', 'mode': mode, 'question': qid})
+            self.assertEqual(page.context['sample_question']['id'], qid)
+            self.assertEqual(page.context['next_question']['usage_mode'], mode)
+            self.assertEqual([item[2] for item in page.context['practice_pickers']['usage']], [243, 25, 65, 72, 81])
+            self.assertContains(page, '<mark>' + page.context['sample_question']['cue'] + '</mark>')
+            self.assertContains(page, 'kind=usage&amp;mode=' + mode + '&amp;question=')
+
+    def test_short_round_clues_include_other_questions_and_reading_passages(self):
+        clues = usage_clues()
+        self.assertIn('carefully', clues['usage-family-careful'])
+        self.assertIn('careful', clues['recall-carefully'])
+        self.assertIn('light', clues['recall-light'])
+        self.assertIn('balloon', clues['usage-morphology-pressure'])
+        targets = {q['word'] for q in self.questions}
+        for qid, words in visible_words().items():
+            self.assertEqual(set(clues.get(qid, [])) & targets, words & targets, qid)

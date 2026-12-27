@@ -1,0 +1,592 @@
+{
+  "schema_version": 1,
+  "questions": [
+    {
+      "word": "bag",
+      "ref": "spelling-ag",
+      "sentence": "A tiny frog jumped out of my school bag.",
+      "prompt": "一只小青蛙从我装课本的书包里跳了出来！补一个三字母名词。",
+      "cue": "my school",
+      "hint": "课本平时装在哪里？这里把“学校”和“包”分开写，只填后面一个词。",
+      "reason": "my school 后面缺一个名词。school bag 指书包，青蛙就躲在里面。"
+    },
+    {
+      "word": "balloon",
+      "ref": "spelling-oon",
+      "sentence": "The clown twisted a long balloon into a dog.",
+      "prompt": "小丑把一个长条气球扭成了小狗的样子。填 b 开头的名词，写出他用的材料。",
+      "cue": "into a dog",
+      "hint": "它能吹大，还能打结。拼写时有两对相邻的相同字母。",
+      "reason": "into a dog 表示把它扭成了小狗的样子。能这样扭的是长气球，a long 后填单数名词。"
+    },
+    {
+      "word": "bat",
+      "ref": "spelling-at",
+      "sentence": "A bat hung upside down in the cave.",
+      "prompt": "山洞里有只会飞的小兽，正倒挂着休息。用 b 开头的三字母词写出它的名字。",
+      "cue": "hung upside down",
+      "hint": "它有翅膀，常在天黑后出来捕虫。",
+      "reason": "hung upside down 是“倒挂着”。这里的 bat 指会倒挂的蝙蝠，句首的 A 表明只有一只。",
+      "scene": "night-cave",
+      "alt": "一只小动物收起翅膀，倒挂在洞顶。"
+    },
+    {
+      "word": "bed",
+      "ref": "spelling-ed",
+      "sentence": "The puppy curls up at the foot of my bed every night.",
+      "prompt": "每天晚上，小狗都蜷在我的床尾。填 b 开头的三字母名词。",
+      "cue": "at the foot of",
+      "hint": "枕头放在一头，小狗睡在另一头。想想这是哪件家具。",
+      "reason": "at the foot of 在这里说的是放脚的那一头。my 后接名词 bed，at the foot of my bed 就是“在我的床尾”。"
+    },
+    {
+      "word": "bee",
+      "ref": "spelling-ee",
+      "sentence": "A bee flew back to the hive with pollen on its legs.",
+      "prompt": "一只小昆虫腿上沾着花粉，正飞回蜂巢。写出 b 开头的三字母名词。",
+      "cue": "the hive",
+      "hint": "它能酿蜜。表示长元音的两个相同字母紧挨着。",
+      "reason": "the hive 指蜂巢，带着花粉飞回去的是蜜蜂。句首的 A 提醒我们用单数。"
+    },
+    {
+      "word": "bell",
+      "ref": "spelling-ell",
+      "sentence": "The tiny bell on the kitten's collar jingled.",
+      "prompt": "小猫脖子上挂的小东西叮当响了起来。填 b 开头的四字母名词。",
+      "cue": "on the kitten's collar",
+      "hint": "它一摇就响，末尾有两个相同的辅音字母。",
+      "reason": "on the kitten's collar 说明它挂在小猫的项圈上。能发出叮当声的是铃铛，填名词 bell。"
+    },
+    {
+      "word": "boat",
+      "ref": "spelling-oat",
+      "sentence": "We crossed the lake by boat because there was no bridge.",
+      "prompt": "湖上没有桥，我们只好乘船过湖。用 b 开头的四字母词表示交通工具。",
+      "cue": "crossed the lake by",
+      "hint": "这里说的是出行方式。要找的词中间有两个相邻的元音字母。",
+      "reason": "crossed the lake by 后面要说怎么过湖。乘船用 by boat，这种说法里不用加 a。"
+    },
+    {
+      "word": "brown",
+      "ref": "spelling-own",
+      "sentence": "The paint on the door was brown like milk chocolate.",
+      "prompt": "门上的油漆和巧克力一样，是棕色的。填 b 开头的颜色词。",
+      "cue": "like milk chocolate",
+      "hint": "想想牛奶巧克力的颜色。这个颜色词和表示“向下”的英文词押韵。",
+      "reason": "like milk chocolate 用牛奶巧克力来比颜色。was 后用形容词 brown 说明油漆是什么颜色的。"
+    },
+    {
+      "word": "dam",
+      "ref": "spelling-am",
+      "sentence": "The beavers built a dam across the stream.",
+      "prompt": "河狸用树枝在小溪里筑起一道拦水的坝。填三个字母。",
+      "cue": "across the stream",
+      "hint": "它横在水流中间，能把水拦住。开头是 d。",
+      "reason": "across the stream 表示横跨小溪。河狸筑起的是拦水的坝，a 后用单数名词 dam。"
+    },
+    {
+      "word": "dig",
+      "ref": "spelling-ig",
+      "sentence": "Can you dig a hole for this apple tree?",
+      "prompt": "你能帮这棵苹果树挖个坑吗？填 d 开头的动词。",
+      "cue": "a hole",
+      "hint": "要用铲子把土往外弄。问句开头的 can 提醒你用原形。",
+      "reason": "a hole 是一个坑，dig a hole 就是挖坑。Can you 后接动词原形。"
+    },
+    {
+      "word": "dog",
+      "ref": "spelling-og",
+      "sentence": "Our dog barked at its own reflection in the mirror.",
+      "prompt": "我家的小狗冲着镜子里的自己汪汪叫。用 d 开头的三字母词写出这种动物。",
+      "cue": "barked at",
+      "hint": "它会摇尾巴，开心时还会叼着球跑回来。空格填一个单数名词。",
+      "reason": "barked at 表示冲着什么汪汪叫。这里是狗在叫，its own 也提示只说一只。"
+    },
+    {
+      "word": "fit",
+      "ref": "spelling-it",
+      "sentence": "These jeans fit me perfectly now.",
+      "prompt": "这条牛仔裤现在穿在我身上正合适。用 f 开头的动词，写现在的情况。",
+      "cue": "These jeans",
+      "hint": "一条牛仔裤在英语里也用复数。想想动词末尾要不要加 s。",
+      "reason": "These jeans 是复数主语。说现在裤子很合身，用 fit me，动词不加 s。"
+    },
+    {
+      "word": "flash",
+      "ref": "spelling-ash",
+      "sentence": "We saw a flash of lightning above the hills.",
+      "prompt": "山那边突然有一道闪电划过。补出 f 开头、表示“一闪”的五字母名词，词尾是 h。",
+      "cue": "of lightning",
+      "hint": "和表示“洗”的英文词一样，最后两个字母合起来发一个音。这里说的是一瞬间的亮光。",
+      "reason": "of lightning 说明亮光来自闪电。a flash of lightning 指一道闪电，a 后用单数名词。"
+    },
+    {
+      "word": "fold",
+      "ref": "spelling-old",
+      "sentence": "Please fold the map in half along the dotted line.",
+      "prompt": "请沿着虚线把地图对折。填 f 开头的动词。",
+      "cue": "in half",
+      "hint": "让地图的两边重合，不用剪刀。请求别人做这件事，用动词原形。",
+      "reason": "in half 表示分成两半。沿线对折可以说 fold the map in half，Please 后用动词原形。"
+    },
+    {
+      "word": "grain",
+      "ref": "spelling-ain",
+      "sentence": "A tiny bird picked up a single grain of rice.",
+      "prompt": "小鸟只叼起了一粒米。用 g 开头的名词表示其中一粒。",
+      "cue": "a single",
+      "hint": "英语里通常不直接在米前面加数字。想数出一粒米，需要一个表示颗粒的词。",
+      "reason": "a single 强调只有一粒。用单数名词 grain 把米数出来，a single grain of rice 就是一粒米。"
+    },
+    {
+      "word": "green",
+      "ref": "spelling-een",
+      "sentence": "The traffic light turned green and the bus moved off.",
+      "prompt": "信号灯变成了允许通行的颜色，公交车开动了。填 g 开头的颜色词。",
+      "cue": "the bus moved off",
+      "hint": "车开动了，想想这时亮的是哪种颜色的灯。词中有一对相同的元音字母。",
+      "reason": "the bus moved off 表示公交车开动了。灯变绿了，turned 后接表示颜色的形容词 green。"
+    },
+    {
+      "word": "hair",
+      "ref": "spelling-air",
+      "sentence": "Mum tied my hair into a ponytail.",
+      "prompt": "妈妈把我的头发扎成了马尾辫。填 h 开头的四字母名词。",
+      "cue": "into a ponytail",
+      "hint": "这里没有一根一根地数，所以词尾不用加表示复数的 s。",
+      "reason": "into a ponytail 是说扎成了马尾辫。这里说的是整头头发，用 hair，不加 s。"
+    },
+    {
+      "word": "heat",
+      "ref": "spelling-eat",
+      "sentence": "The ice melted in the heat of the sun.",
+      "prompt": "太阳的热量让冰融化了。填 h 开头的四字母名词。",
+      "cue": "The ice melted",
+      "hint": "冰块晒着太阳渐渐变暖。想想它从阳光里吸收了什么。",
+      "reason": "The ice melted 表示冰融化了。这里说太阳带来的热量，the 后填名词 heat。"
+    },
+    {
+      "word": "hid",
+      "ref": "spelling-id",
+      "sentence": "The rabbit saw the fox and hid under a log.",
+      "prompt": "兔子看见狐狸，赶紧躲到了木头底下。用三个字母写出“藏起来”的动作。",
+      "cue": "saw the fox",
+      "hint": "兔子看见狐狸和躲起来都发生在过去。这个动词的过去式不加 ed。",
+      "reason": "saw the fox 已经用了过去式。and 后的“藏起来”也用过去式，hide 变成 hid。"
+    },
+    {
+      "word": "jar",
+      "ref": "spelling-ar",
+      "sentence": "I twisted the lid off a glass jar of jam.",
+      "prompt": "我拧开了一罐果酱的盖子。装果酱的是一个玻璃广口瓶，填 j 开头的三字母词。",
+      "cue": "of jam",
+      "hint": "这种容器口大，勺子能伸进去。它的英文名和表示“汽车”的词押韵。",
+      "reason": "of jam 说的是里面装了果酱。a glass jar 是一个玻璃广口瓶，a 后用单数。"
+    },
+    {
+      "word": "last",
+      "ref": "spelling-ast",
+      "sentence": "I ate the last biscuit and left the tin empty.",
+      "prompt": "我吃掉了最后一块饼干，铁盒空了。用 l 开头的词说明这是哪一块。",
+      "cue": "left the tin empty",
+      "hint": "吃完这一块就一块也不剩了。填在饼干前面，说明它排在最末。",
+      "reason": "left the tin empty 表示盒子空了，可见吃掉的是最后一块。last 放在 biscuit 前面说明顺序。"
+    },
+    {
+      "word": "lend",
+      "ref": "spelling-end",
+      "sentence": "Could you lend me your ruler until lunch?",
+      "prompt": "能把你的尺子借给我用到午饭时吗？用 l 开头、d 结尾的动词表示「借出」。",
+      "cue": "me your ruler",
+      "hint": "尺子从你手里交到我手里。这里问的是你能不能把东西借出去。",
+      "reason": "me your ruler 先说借给谁，再说借什么。借出用 lend，Could you 后接动词原形。"
+    },
+    {
+      "word": "light",
+      "ref": "spelling-ight",
+      "sentence": "The plants by the window get plenty of light.",
+      "prompt": "窗边的植物能得到充足的光。填 l 开头的五字母名词。",
+      "cue": "plenty of",
+      "hint": "空格要说出照到叶片上的东西。这个词和表示“夜晚”的英文词押韵。",
+      "reason": "plenty of 后面说植物能得到什么。这里的 light 指照进来的光，表示光照时不用加 s。"
+    },
+    {
+      "word": "lock",
+      "ref": "spelling-ock",
+      "sentence": "The key fits this lock.",
+      "prompt": "这把钥匙正好能开这把锁。请填 l 开头的四字母名词。",
+      "cue": "The key fits",
+      "hint": "空格前有表示“这个”的词，这里要填一个物件的名称。",
+      "reason": "The key fits 说明钥匙和锁正好配上。this 后接单数名词 lock，这里指一把锁。"
+    },
+    {
+      "word": "make",
+      "ref": "spelling-ake",
+      "sentence": "Can we make a puppet out of an old sock?",
+      "prompt": "我们能用一只旧袜子做个手偶吗？用 m 开头的动词表示制作。",
+      "cue": "out of an old sock",
+      "hint": "袜子是材料，手偶是做出来的东西。开头的 Can 提醒你填动词原形。",
+      "reason": "out of an old sock 说的是用旧袜子作材料。make a puppet 表示制作手偶，Can we 后用原形。"
+    },
+    {
+      "word": "mug",
+      "ref": "spelling-ug",
+      "sentence": "I held the mug of hot chocolate by its handle.",
+      "prompt": "我握住杯把，端起那杯热巧克力。用 m 开头的三字母词写出这种杯子。",
+      "cue": "by its handle",
+      "hint": "这里要填一件有把手的饮具，想想你会用什么喝热饮。",
+      "reason": "by its handle 表示握着它的把手。带把手的杯子可以叫 mug，a mug of hot chocolate 就是一杯热巧克力。"
+    },
+    {
+      "word": "name",
+      "ref": "spelling-ame",
+      "sentence": "We gave our new puppy the name Pepper.",
+      "prompt": "我们给新来的小狗取名叫「胡椒」。空格里填表示名字的四字母单词。",
+      "cue": "We gave",
+      "hint": "新来的小狗以后怎么称呼呢？空格里的词和表示“游戏”的英文词押韵。",
+      "reason": "We gave 后面先说给谁，再说给了什么。这里给小狗取名字，the name Pepper 就是「胡椒」这个名字。"
+    },
+    {
+      "word": "nap",
+      "ref": "spelling-ap",
+      "sentence": "Grandpa took a short nap in the hammock after lunch.",
+      "prompt": "午饭后，爷爷在吊床上小睡了一会儿。填 n 开头的名词。",
+      "cue": "took a short",
+      "hint": "午饭后睡一小会儿，就能精神不少。注意空格前的 a，填单数名词。",
+      "reason": "took a short 后面缺一个单数名词。小睡一会儿常说 take a nap，这里讲过去的事，take 已变成 took。"
+    },
+    {
+      "word": "net",
+      "ref": "spelling-et",
+      "sentence": "The goalkeeper missed the ball and it hit the back of the net.",
+      "prompt": "守门员没扑到球，球撞上了球门后面的网。填三个字母。",
+      "cue": "missed the ball",
+      "hint": "它由许多绳线交织而成，能把进门的球拦下来。",
+      "reason": "missed the ball 表示守门员没接住球。球飞进了球门，the back of the net 就是球网的后部。"
+    },
+    {
+      "word": "nose",
+      "ref": "spelling-ose",
+      "sentence": "We used a carrot for the snowman's nose.",
+      "prompt": "我们把胡萝卜安在雪人脸上当鼻子。用 n 开头的名词。",
+      "cue": "used a carrot",
+      "hint": "想想雪人脸上两只眼睛下方，什么部位会向外突出。",
+      "reason": "used a carrot 说的是拿胡萝卜当材料。它在雪人脸上充当鼻子，一个鼻子用单数 nose。"
+    },
+    {
+      "word": "pan",
+      "ref": "spelling-an",
+      "sentence": "I cracked an egg into a frying pan.",
+      "prompt": "我往平底锅里打了一个鸡蛋。补出这个炊具名称的最后一个词。",
+      "cue": "a frying",
+      "hint": "煎蛋常用底平、边浅的锅。空格里只有三个字母。",
+      "reason": "a frying 后面要接炊具的名字。frying pan 是煎东西用的平底锅，这里用它来煎蛋。"
+    },
+    {
+      "word": "paw",
+      "ref": "spelling-aw",
+      "sentence": "Our puppy put one muddy paw on my clean shirt.",
+      "prompt": "小狗把一只沾了泥的爪子搭在我干净的衬衫上。填 p 开头的三字母名词。",
+      "cue": "one muddy",
+      "hint": "说的是小狗用来走路的整个脚掌。只搭上来一只。",
+      "reason": "one muddy 后面要填单数名词。小狗的爪子叫 paw，muddy 说明它沾了泥。"
+    },
+    {
+      "word": "pay",
+      "ref": "spelling-ay",
+      "sentence": "May I pay for these stamps with coins?",
+      "prompt": "买这些邮票，我能用硬币付款吗？请填一个三字母动词。",
+      "cue": "with coins",
+      "hint": "空格后面有 for，引出买的东西。想一想顾客在柜台前要做什么。",
+      "reason": "with coins 说明用硬币付款。买东西付钱可以说 pay for，May I 后用动词原形。"
+    },
+    {
+      "word": "pen",
+      "ref": "spelling-en",
+      "sentence": "My pen ran out of ink halfway through the letter.",
+      "prompt": "信写到一半，我的笔没墨水了。用 p 开头的三字母词写出这种文具。",
+      "cue": "ran out of ink",
+      "hint": "它写字要用墨水，和需要削尖的铅笔不同。",
+      "reason": "ran out of ink 表示墨水用完了。这里写信用的是有墨水的笔，填名词 pen。"
+    },
+    {
+      "word": "pot",
+      "ref": "spelling-ot",
+      "sentence": "A deep pot of soup bubbled on the stove.",
+      "prompt": "灶台上一口深锅里，汤正咕嘟咕嘟冒泡。填 p 开头的三字母词，和“热的”一词押韵。",
+      "cue": "of soup",
+      "hint": "这口锅边高，能盛下不少汤。想想「热的」怎么拼，换掉开头的字母试试。",
+      "reason": "of soup 说明锅里盛的是汤。煮汤的深锅叫 pot，a pot of soup 就是一锅汤。"
+    },
+    {
+      "word": "price",
+      "ref": "spelling-ice",
+      "sentence": "The price of the kite dropped from ten pounds to six.",
+      "prompt": "风筝降价了，原来十英镑，现在六英镑。填 p 开头的名词，说明降下来的是什么。",
+      "cue": "from ten pounds to six",
+      "hint": "想想商品标签上标明的是这只风筝值多少钱。这个词和表示“米饭”的英文词押韵。",
+      "reason": "from ten pounds to six 比较的是两个价钱。the price of the kite 指风筝的价格，price 在这里是名词。"
+    },
+    {
+      "word": "pump",
+      "ref": "spelling-ump",
+      "sentence": "I used a bicycle pump to put air in the flat tyre.",
+      "prompt": "自行车轮胎瘪了，我用打气筒往里打气。填 p 开头的四字母名词。",
+      "cue": "put air in",
+      "hint": "想想修车时用来把空气压进轮胎的工具。这个词的开头和结尾是同一个字母。",
+      "reason": "put air in 说明要往轮胎里打气。a bicycle pump 指一个自行车打气筒，填单数名词。"
+    },
+    {
+      "word": "rang",
+      "ref": "spelling-ang",
+      "sentence": "The phone rang just as I opened the front door.",
+      "prompt": "我刚打开前门，电话就响了。用 r 开头的动词，讲刚才发生的事。",
+      "cue": "I opened",
+      "hint": "这两个动作都发生过了。表示铃声响起的动词变成过去式时，中间的元音字母要换掉。",
+      "reason": "I opened 说明开门发生在过去。电话也在那时响了，所以 ring 要变成过去式 rang。"
+    },
+    {
+      "word": "ride",
+      "ref": "spelling-ide",
+      "sentence": "Can you ride a bike up this steep hill?",
+      "prompt": "你能骑自行车上这个陡坡吗？用 r 开头的动词。",
+      "cue": "a bike",
+      "hint": "想想人坐在车座上，脚踩踏板是在做什么。问句开头的 Can 提示用原形。",
+      "reason": "a bike 是骑的东西，ride a bike 表示骑自行车。Can you 后用动词原形。"
+    },
+    {
+      "word": "rush",
+      "ref": "spelling-ush",
+      "sentence": "We had to rush to the station to catch the last train.",
+      "prompt": "为了赶上末班车，我们只好急忙赶去车站。动词以 r 开头、sh 结尾。",
+      "cue": "to catch the last train",
+      "hint": "眼看就要误车了，动作得快。had to 后面要填动词原形。",
+      "reason": "to catch the last train 说明赶时间的原因。rush to the station 表示赶去车站，had to 后用原形。"
+    },
+    {
+      "word": "sad",
+      "ref": "spelling-ad",
+      "sentence": "I felt sad when my best friend moved away.",
+      "prompt": "最好的朋友搬走了，我心里很难过。用 s 开头的三字母词写出这种心情。",
+      "cue": "my best friend moved away",
+      "hint": "填在表示感受的动词后面，用形容词说心情。想想这个词和表示“爸爸”的哪个词押韵。",
+      "reason": "my best friend moved away 说明朋友搬走了。felt 后面接形容词 sad，说出我当时难过的心情。"
+    },
+    {
+      "word": "sent",
+      "ref": "spelling-ent",
+      "sentence": "Last week I sent a postcard to my cousin.",
+      "prompt": "上周我给表哥寄出了一张明信片。请用 s 开头的四字母动词。",
+      "cue": "Last week",
+      "hint": "想想“寄出”的动词原形。变过去式时，把末尾的 d 换成另一个辅音字母。",
+      "reason": "Last week 说明已经过去了。给某人寄明信片用 send a postcard to，send 在这里要变成 sent。"
+    },
+    {
+      "word": "shine",
+      "ref": "spelling-ine",
+      "sentence": "The stars shine brightly on clear nights.",
+      "prompt": "晴朗的夜晚，星星闪闪发光。请用 s 开头的五字母动词，说说常见的情景。",
+      "cue": "The stars",
+      "hint": "想一想，天上发光的星星不止一颗，动词还需要加 s 吗？",
+      "reason": "The stars 是复数主语。说星星经常这样发光，用动词原形 shine，brightly 说明光很亮。"
+    },
+    {
+      "word": "shut",
+      "ref": "spelling-ut",
+      "sentence": "Please shut the gate so the goats stay in the field.",
+      "prompt": "请把栅栏门关上，别让山羊跑出去。填 sh 开头的四字母动词。",
+      "cue": "stay in the field",
+      "hint": "山羊要留在围栏里，门就不能敞着。开头的 Please 说明这是一个请求。",
+      "reason": "stay in the field 说的是让山羊留在地里，所以要把门关上。Please 后接动词原形 shut。"
+    },
+    {
+      "word": "sing",
+      "ref": "spelling-ing",
+      "sentence": "Will you sing the first verse while I play the guitar?",
+      "prompt": "我弹吉他，你来唱第一段歌词，好吗？填四个字母的动词。",
+      "cue": "the first verse",
+      "hint": "歌词要配上旋律，用嗓子把它唱出来。问句里有 Will，后面的动词不用变形。",
+      "reason": "the first verse 是第一段歌词。跟着吉他唱歌词用 sing，Will you 后接动词原形。"
+    },
+    {
+      "word": "sip",
+      "ref": "spelling-ip",
+      "sentence": "I like to sip my hot cocoa slowly.",
+      "prompt": "喝热可可时，我喜欢一小口一小口地慢慢喝。填 s 开头的三字母动词。",
+      "cue": "slowly",
+      "hint": "每次只喝一点点。这个动作和大口喝、一下喝完有什么不同？",
+      "reason": "slowly 说明喝得很慢。小口喝可以用 sip，like to 后面接动词原形。"
+    },
+    {
+      "word": "sleep",
+      "ref": "spelling-eep",
+      "sentence": "Do dolphins sleep with one eye open?",
+      "prompt": "海豚会睁着一只眼睛睡觉吗？用 s 开头的五字母动词。",
+      "cue": "with one eye open",
+      "hint": "平常我们做这件事时会闭上双眼。问句开头有 Do，注意动词的形式。",
+      "reason": "with one eye open 表示睁着一只眼。这里问海豚睡觉时的样子，Do 引出的问句里用原形 sleep。"
+    },
+    {
+      "word": "sound",
+      "ref": "spelling-ound",
+      "sentence": "I woke up to the sound of rain on the roof.",
+      "prompt": "雨点打在屋顶上的声音把我唤醒了。请用 s 开头的五字母名词。",
+      "cue": "of rain on the roof",
+      "hint": "你是用耳朵听到它的。空格前后正好能组成“……的声音”。",
+      "reason": "of rain on the roof 说明耳朵听到了什么。the sound of 后面接声音的来源，这里是打在屋顶上的雨。"
+    },
+    {
+      "word": "space",
+      "ref": "spelling-ace",
+      "sentence": "The rocket carried a tiny satellite into space.",
+      "prompt": "火箭载着一颗小卫星飞入太空。用 s 开头的五字母词写出目的地。",
+      "cue": "a tiny satellite",
+      "hint": "那里在地球大气层之外。这个词末尾的 e 不发音。",
+      "reason": "a tiny satellite 是火箭运送的小卫星。说飞入太空用 into space，space 前面不用加 the。"
+    },
+    {
+      "word": "sprout",
+      "ref": "spelling-out",
+      "sentence": "How soon will these beans sprout in damp cotton wool?",
+      "prompt": "把这些豆子放在湿棉花里，多久能发芽？用 s 开头的六字母动词。",
+      "cue": "in damp cotton wool",
+      "hint": "豆子先吸水，接着长出小白芽。问句里有 will，要用动词原形。",
+      "reason": "in damp cotton wool 表示豆子放在湿棉花里。问多久能发芽，用 sprout，前面有 will，不加词尾。"
+    },
+    {
+      "word": "stand",
+      "ref": "spelling-and",
+      "sentence": "Please stand on one foot for ten seconds.",
+      "prompt": "请单脚站立十秒钟。用 s 开头的五字母动词。",
+      "cue": "on one foot",
+      "hint": "要把一只脚抬起来，另一只脚留在地面上。想一想身体是什么姿势。",
+      "reason": "on one foot 说明只用一只脚支撑身体。单脚站立可以说 stand on one foot，Please 后用动词原形。"
+    },
+    {
+      "word": "still",
+      "ref": "spelling-ill",
+      "sentence": "The heron stood perfectly still as a fish swam past.",
+      "prompt": "一条鱼游过时，苍鹭站得一动不动。填 s 开头的五字母形容词。",
+      "cue": "stood perfectly",
+      "hint": "苍鹭已经站在那里了。空格要说明它的身体有没有动。",
+      "reason": "stood perfectly 后面写站着时的状态。still 在这里是形容词，意思是静止的，perfectly still 就是一动不动。"
+    },
+    {
+      "word": "stop",
+      "ref": "spelling-op",
+      "sentence": "Press the red button to stop the toy train.",
+      "prompt": "按下红色按钮，让玩具火车停下来。用 s 开头的四字母动词。",
+      "cue": "Press the red button",
+      "hint": "火车本来在跑，按下按钮后就不再前进了。留意空格前的 to。",
+      "reason": "Press the red button 是要做的动作。后面用 to 说明目的，也就是让火车停下，用动词原形 stop。"
+    },
+    {
+      "word": "street",
+      "ref": "spelling-eet",
+      "sentence": "The bakery is just across the street from our house.",
+      "prompt": "面包店就在我家对面，和我家隔着一条街。填 s 开头的六字母名词。",
+      "cue": "across the",
+      "hint": "面包店和我家之间隔着一条两边有房子的路。这个词里有两个相邻的 e。",
+      "reason": "across the 表示在另一边。across the street from our house 就是隔着一条街和我家相对。"
+    },
+    {
+      "word": "swish",
+      "ref": "spelling-ish",
+      "sentence": "The arrow flew past the target with a swish.",
+      "prompt": "箭从靶子旁边嗖的一声飞过。用 sw 开头的五字母词写出这个声音。",
+      "cue": "flew past the target",
+      "hint": "这个词模仿东西快速掠过空气的声音，和表示“鱼”的英文词押韵。",
+      "reason": "flew past the target 表示箭从靶旁飞过。with a swish 写出箭飞过时嗖的一声，a 后填名词。"
+    },
+    {
+      "word": "tall",
+      "ref": "spelling-all",
+      "sentence": "How tall is the giraffe at the zoo?",
+      "prompt": "动物园里那头长颈鹿有多高？用 t 开头的四字母形容词。",
+      "cue": "the giraffe",
+      "hint": "想问从脚底到头顶的高度。问“多高”时，表示高度的词跟在 How 后面。",
+      "reason": "the giraffe 是要量身高的动物。问一头长颈鹿有多高，可以用 How tall 开头。"
+    },
+    {
+      "word": "team",
+      "ref": "spelling-eam",
+      "sentence": "Our football team needs one more player.",
+      "prompt": "我们这支足球队还差一名球员。填 t 开头的四字母名词。",
+      "cue": "needs one more player",
+      "hint": "球员们组成一个集体。这里说的是整个集体，用单数。",
+      "reason": "needs one more player 说明还缺一位球员。由球员组成的队伍叫 team，football team 就是足球队。"
+    },
+    {
+      "word": "thank",
+      "ref": "spelling-ank",
+      "sentence": "I want to thank you for fixing my kite.",
+      "prompt": "你帮我修好了风筝，我想向你道谢。用 t 开头的五字母动词。",
+      "cue": "for fixing my kite",
+      "hint": "想想收到帮助时常说的那句英语，空格里只写其中表示感谢的动词。",
+      "reason": "for fixing my kite 说明道谢的原因。thank you for 后面可接做过的事，want to 后面的 thank 用原形。"
+    },
+    {
+      "word": "thick",
+      "ref": "spelling-ick",
+      "sentence": "This book is five centimetres thick.",
+      "prompt": "这本书足足有五厘米厚。用 t 开头的五字母形容词表示书的厚度。",
+      "cue": "five centimetres",
+      "hint": "从封面量到封底，量出的是书的厚度。这个词的末尾是 ck。",
+      "reason": "five centimetres 是量出来的厚度。英语里先说数值和单位，再接形容词 thick，表示有多厚。"
+    },
+    {
+      "word": "tool",
+      "ref": "spelling-ool",
+      "sentence": "Which tool do I need to tighten this screw?",
+      "prompt": "要拧紧这颗螺丝，我需要哪种工具？填 t 开头的四字母名词。",
+      "cue": "tighten this screw",
+      "hint": "螺丝刀和扳手都属于这一类。写出它们的总称，用单数。",
+      "reason": "tighten this screw 表示拧紧螺丝。Which tool 问要选哪种工具，这里选一件，用单数。"
+    },
+    {
+      "word": "toss",
+      "ref": "spelling-oss",
+      "sentence": "Can you toss me the beanbag from your seat?",
+      "prompt": "你能坐在座位上把沙包轻轻抛给我吗？用 t 开头的四字母动词。",
+      "cue": "me the beanbag",
+      "hint": "轻轻一抛就行。要找的动词末尾有两个相同的辅音字母。",
+      "reason": "me the beanbag 先说抛给谁，再说抛什么。toss me the beanbag 表示把沙包轻轻抛给我，Can you 后用原形。"
+    },
+    {
+      "word": "trail",
+      "ref": "spelling-ail",
+      "sentence": "We followed a narrow trail through the forest.",
+      "prompt": "我们沿着一条狭窄的林间小径往前走。填 t 开头、l 结尾的五字母名词。",
+      "cue": "through the forest",
+      "hint": "想想人们在树林里徒步走的路。这个词和表示“尾巴”的英文词押韵。",
+      "reason": "through the forest 说的是穿过森林。这里说我们沿着一条小径走，a narrow 后用单数名词 trail。"
+    },
+    {
+      "word": "truck",
+      "ref": "spelling-uck",
+      "sentence": "A truck delivered a load of bricks to the building site.",
+      "prompt": "一辆卡车把一车砖运到工地。请用 t 开头的五字母名词。",
+      "cue": "a load of bricks",
+      "hint": "它能拉一大批货物，车身比普通小汽车大。末尾两个字母是 ck。",
+      "reason": "a load of bricks 是满满一车砖，运货的车可以叫 truck。句首有 A，用单数。"
+    },
+    {
+      "word": "white",
+      "ref": "spelling-ite",
+      "sentence": "The zebra had black stripes and white stripes.",
+      "prompt": "斑马身上的条纹是黑白相间的。用 w 开头的颜色词形容另一种条纹。",
+      "cue": "black stripes",
+      "hint": "想想斑马身上常见的两种颜色，空格处的词和黑色相对。",
+      "reason": "black stripes 是黑色条纹。and 后面同样用形容词修饰 stripes，白色条纹就是 white stripes。"
+    },
+    {
+      "word": "win",
+      "ref": "spelling-in",
+      "sentence": "We need one more point to win the match.",
+      "prompt": "再得一分，我们就能赢得这场比赛。填 w 开头的三字母动词。",
+      "cue": "one more point",
+      "hint": "比赛还没有结束，说的是接下来想达到的目标。留意空格前的 to。",
+      "reason": "one more point 是还差的一分。to 后面用动词原形写出目标，win the match 就是赢得比赛。"
+    }
+  ]
+}

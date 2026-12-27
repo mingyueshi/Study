@@ -30,6 +30,8 @@
 .practice-question { padding: clamp(18px, 3.1cqi, 36px); background: #f1f7ee; border-radius: 16px; color: #1b4236; }
 .practice-question [data-kind-name] { color: #38664e; font-size: .94em; font-weight: 700; margin-bottom: 6px; }
 .practice-question [data-target] { font-size: 1.52em; font-weight: 750; line-height: 1.4; margin-top: 14px; }
+.tree-practice mark { color: #563c0d; background: #ffea9e; border-radius: .16em; }
+.tree-practice [data-more-lessons] { display: contents; }
 .practice-question [data-listen] { margin-top: 16px; }
 .practice-question [data-spell] {
   margin-top: 20px; padding: 14px; border-radius: 12px; background: white; color: var(--ink);

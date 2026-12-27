@@ -1,4 +1,6 @@
 {{ question_data }}
+{{ usage_clues|json_script:"tree-usage-clues" }}
+{{ usage_pairs|json_script:"tree-usage-pairs" }}
 {{ passages|json_script:"tree-passage-data" }}
 {{ review_skills|json_script:"tree-skill-data" }}
 {{ review_intervals|json_script:"tree-review-intervals" }}
@@ -9,15 +11,17 @@
          data-owner="{% if user.is_authenticated %}user-{{ user.pk }}{% else %}guest{% endif %}"
          data-save-url="{% url 'words-tree-attempt' %}"
          data-kind="{{ practice_kind }}" data-size="{{ practice_size }}">
-  <nav class="recall-picker" data-recall-picker aria-label="独立写词方式"{% if practice_kind != 'recall' %} hidden{% endif %}>
-    {% for key, label, count in recall_modes %}
-    <a href="?root=practice&amp;kind=recall&amp;mode={{ key }}&amp;size={{ practice_size }}#tree-workspace"
-       data-recall-mode="{{ key }}"{% if key == recall_mode %} aria-current="true"{% endif %}><span>{{ label }}</span> <small>{{ count }}</small></a>
+  {% for kind, modes in practice_pickers.items %}
+  <nav class="recall-picker" data-picker="{{ kind }}" data-{{ kind }}-picker aria-label="{% if kind == 'usage' %}语境写词分组{% else %}独立写词方式{% endif %}"{% if practice_kind != kind %} hidden{% endif %}>
+    {% for key, label, count in modes %}
+    <a href="?root=practice&amp;kind={{ kind }}&amp;mode={{ key }}&amp;size={{ practice_size }}#tree-workspace"
+       data-{{ kind }}-mode="{{ key }}"{% if key == practice_mode %} aria-current="true"{% endif %}><span>{{ label }}</span> <small>{{ count }}</small></a>
     {% endfor %}
   </nav>
+  {% endfor %}
   <div data-practice-static>
     <h2>{% if personal %}{{ plan_title }}{% else %}专项练习{% endif %} · {{ sample_kind }}</h2>
-    {% if sample_mode %}<p>{{ sample_mode }} · 根据图文写出完整单词。</p>{% endif %}
+    {% if sample_mode %}<p>{{ sample_mode }} · {% if sample_question.cue %}读句子，补上一个词。{% else %}根据图文写出完整单词。{% endif %}</p>{% endif %}
     {% if sample_passage %}
     <details><summary>选短文</summary>
       {% for key, passage in passages.items %}
@@ -43,20 +47,22 @@
       <details><summary>再看构词提示</summary><p>{{ sample_question.hint2 }}</p></details>
     </details>{% endif %}
     {% if sample_mode and not sample_question.hint2 %}<details><summary>看提示</summary><p>{{ sample_question.hint }}</p></details>{% endif %}
-    {% if sample_question.kind == 'picture' or sample_question.recall_mode == 'image' %}<img class="practice-image" src="{{ sample_question.image }}" alt="{{ sample_question.alt }}">{% endif %}
+    {% if sample_question.kind == 'picture' or sample_mode and sample_question.image %}<img class="practice-image" src="{{ sample_question.image }}" alt="{{ sample_question.alt }}">{% endif %}
     {% if sample_question.kind == 'listen' or sample_question.transfer_mode == 'listen' %}<p>{{ sample_question.hint }}</p>{% endif %}
     {% if sample_choices %}<p>{% for choice in sample_choices %}{{ choice }}{% if not forloop.last %} · {% endif %}{% endfor %}</p>{% endif %}
     <details><summary>看答案和解析</summary>
       <p><b>{{ sample_question.answer }}</b> · {{ sample_question.explanation }}</p>
       {% if sample_question.formation %}<p lang="en">{{ sample_question.formation }}</p>{% endif %}
       {% if sample_question.typo %}<p>{{ sample_question.reasons.0 }}</p><a href="{{ sample_question.lab_url }}">构词实验室</a>{% endif %}
-      {% if sample_passage or sample_mode and sample_question.target %}<p lang="en">{{ sample_question.speech }}</p>{% endif %}
+      {% if sample_question.cue %}<p lang="en">{{ cue_before }}<mark>{{ sample_question.cue }}</mark>{{ cue_after }}</p>
+      {% elif sample_passage or sample_mode and sample_question.target %}<p lang="en">{{ sample_question.speech }}</p>{% endif %}
       {% if sample_question.image and sample_question.kind != 'picture' and not sample_mode %}<img class="practice-image" loading="lazy" src="{{ sample_question.image }}" alt="{{ sample_question.alt }}">{% endif %}
       {% if sample_question.contrast %}<p>{{ sample_question.contrast }}</p>{% endif %}
       <a href="{{ sample_question.url }}">回看原课</a>
+      {% for link in sample_question.more_lessons %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
       <a href="?root=explore&amp;q={{ sample_question.word|urlencode }}#tree-results">一词多学</a>
     </details>
-    <a class="tree-tool" href="?root=practice&amp;{% if personal %}plan={{ personal_plan }}&amp;step={{ next_step }}{% else %}kind={{ practice_kind }}{% if practice_kind == 'recall' %}&amp;mode={{ recall_mode }}{% endif %}&amp;question={{ next_question.id }}{% endif %}#tree-workspace">下一题 →</a>
+    <a class="tree-tool" href="?root=practice&amp;{% if personal %}plan={{ personal_plan }}&amp;step={{ next_step }}{% else %}kind={{ practice_kind }}{% if practice_kind in practice_pickers %}&amp;mode={{ practice_mode }}{% endif %}&amp;question={{ next_question.id }}{% endif %}#tree-workspace">下一题 →</a>
     <p>开启 JavaScript 后可以听音、拖动、检查答案和重练错题。</p>
   </div>
   <div data-practice-live hidden>
@@ -129,11 +135,13 @@
         <div class="practice-tools">
           <button type="button" class="button" data-next>下一题 →</button>
           <button type="button" class="tree-tool" data-follow hidden></button>
+          <button type="button" class="tree-tool" data-try-usage hidden>换个句子试试</button>
           <button type="button" class="tree-tool" data-hear-answer>听读音</button>
           <button type="button" class="tree-tool" data-replay-fix hidden>再看字母变化</button>
           <a data-fix-lab target="_blank" rel="noopener" hidden>构词实验室 ↗</a>
           <a data-open-passage target="_blank" rel="noopener" hidden>练整篇 ↗</a>
           <a data-source target="_blank" rel="noopener">回看原课 ↗</a>
+          <span data-more-lessons hidden></span>
           <a data-explore target="_blank" rel="noopener">一词多学 ↗</a>
         </div>
       </section>
@@ -143,6 +151,7 @@
       <h3 tabindex="-1" data-total></h3>
       <p data-summary></p>
       <div class="practice-tools">
+        <button type="button" class="button" data-continue-round hidden>开始下一轮 →</button>
         <button type="button" class="button" data-redo>重练本轮错题</button>
         <button type="button" class="tree-tool" data-another>再来一轮</button>
         {% if personal %}<a class="tree-tool" href="{% url 'words-tree-growth' %}#personal">查看复习清单</a>{% endif %}

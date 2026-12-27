@@ -75,7 +75,7 @@ class TreeConnectionTests(SimpleTestCase):
         self.assertIn('火车', noun['zh'])
         self.assertIn('训练', verb['zh'])
         self.assertEqual([link['mode'] for link in noun['links']], ['spelling', 'practice'])
-        self.assertEqual([link['mode'] for link in verb['links']], ['family', 'lab'])
+        self.assertEqual([link['mode'] for link in verb['links']], ['family', 'lab', 'practice'])
         self.assertNotIn('lab', {link['mode'] for link in related_links('lock', 'spelling')})
         self.assertEqual(len(course_index()['ring']), 2)
         self.assertNotIn('compound', {link['mode'] for link in related_links('ring', 'spelling')})

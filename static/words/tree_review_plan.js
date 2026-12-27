@@ -81,6 +81,57 @@ const TreeReviewPlan = (() => {
     return {groups, rows, latest};
   }
 
+  // 语境题的词基、选项或答后讲解可能给出另一题的答案。小轮留到下次再出。
+  function fits(q, selected) {
+    return !selected.some(other => (q.kind === 'usage' || other.kind === 'usage') &&
+      (q.word === other.word || q.clues?.includes(other.word) || other.clues?.includes(q.word)));
+  }
+
+  function draw(pool, size) {
+    const selected = [];
+    for (const q of pool) {
+      if (selected.length === size) break;
+      if (fits(q, selected)) selected.push(q);
+    }
+    return selected;
+  }
+
+  // 「全部」不丢题。相同拼写的两道语境题分轮，指定首题会提示的词也留到下一轮。
+  function fullRounds(pool, first) {
+    const pinned = pool[0]?.id === first ? pool[0] : null;
+    const pending = new Map(), later = [], shared = new Set();
+    for (const q of pool) {
+      if (q.kind !== 'usage') continue;
+      if (pending.has(q.word)) {
+        shared.add(pending.get(q.word));
+        later.push(q);
+      } else {
+        pending.set(q.word, q);
+      }
+    }
+    for (const word of pinned?.clues || []) {
+      const q = pending.get(word);
+      if (q && q !== pinned) {
+        // 指定的首题也可能给出 lock。两种用法都需延后，再分别安排。
+        shared.delete(q);
+        pending.delete(word);
+        later.push(q);
+      }
+    }
+    const ordered = [], seen = new Set(later);
+    function add(q) {
+      if (!q || seen.has(q)) return;
+      seen.add(q);
+      if (q !== pinned) for (const word of q.clues || []) add(pending.get(word));
+      ordered.push(q);
+    }
+    pool.forEach(add);
+    if (!later.length) return [ordered];
+    // 分界必须落在第一种用法之后。下一轮仍先做会被后面题目提示的语境题。
+    const cut = Math.max(Math.ceil(pool.length / 2), ...[...shared].map(q => ordered.indexOf(q) + 1));
+    return [ordered.slice(0, cut), ...fullRounds([...later, ...ordered.slice(cut)])];
+  }
+
   function daily(history, questions, mistakes, day, progress = transfers(history, questions)) {
     const now = dayNumber(day);
     const done = new Set();
@@ -109,13 +160,20 @@ const TreeReviewPlan = (() => {
     if (!target) target = Math.min(10, Math.max(5, due.length));
     due.sort((a, b) => a.rank - b.rank || a.date - b.date);
     extra.sort((a, b) => a.date - b.date);
-    const selected = due.slice(0, Math.max(0, target - done.size)).map(item => item.q);
+    const completed = questions.filter(q => done.has(q.id));
+    const selected = [];
+    const remaining = Math.max(0, target - done.size);
+    const eligible = q => fits(q, completed) && fits(q, selected);
+    for (const item of due) {
+      if (selected.length >= remaining) break;
+      if (eligible(item.q)) selected.push(item.q);
+    }
     // 到期题优先。改对原题后，先从相应的对照组补一道没做过的新题。
     for (const row of progress.rows) {
-      if (selected.length + done.size >= target) break;
+      if (selected.length >= remaining) break;
       if (!row.corrected || row.pair.some(q => selected.includes(q))) continue;
       const next = row.pair.find(q => !records.has(q.id) && !mistakes.has(q.id));
-      if (next) selected.push(next);
+      if (next && eligible(next)) selected.push(next);
     }
     const skills = new Set(selected.map(q => q.skill));
     // 每日轮换起点，先练同一薄弱点的其他题，再补不同知识点。新题用尽才提前温习。
@@ -124,18 +182,20 @@ const TreeReviewPlan = (() => {
       .filter(q => q.kind !== 'transfer' || !q.origins.some(id => mistakes.has(id)));
     for (const test of [q => weak.has(q.skill) && !skills.has(q.skill), q => !skills.has(q.skill), () => true]) {
       for (const q of pool) {
-        if (selected.length + done.size >= target) break;
-        if (!selected.includes(q) && test(q)) {
+        if (selected.length >= remaining) break;
+        if (!selected.includes(q) && test(q) && eligible(q)) {
           selected.push(q);
           skills.add(q.skill);
         }
       }
     }
-    const needed = Math.max(0, target - done.size - selected.length);
-    const list = selected.concat(extra.slice(0, needed).map(item => item.q));
-    return {list, done: done.size, target, due: due.length, next: extra.length ? extra[0].date - now : 0};
+    for (const item of extra) {
+      if (selected.length >= remaining) break;
+      if (eligible(item.q)) selected.push(item.q);
+    }
+    return {list: selected, done: done.size, target, due: due.length, next: extra.length ? extra[0].date - now : 0};
   }
-  return {today, recent, advance, summary, transfers, daily};
+  return {today, recent, advance, summary, transfers, daily, draw, fullRounds, fits};
 })();
 
 if (typeof module !== 'undefined') module.exports = TreeReviewPlan;
