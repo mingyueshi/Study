@@ -2,10 +2,10 @@
 {% block title %}{{ current.en }} · 英语单词思维导图 · 乐学堂{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'study_topics/reading.css' %}?v=37b1aaceb767">
-<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=4ae8f2b91e99">
+<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=ab6c16a8c993">
 <script src="{% static 'speech.js' %}" defer></script>
 <script src="{% static 'tts.js' %}" defer></script>
-<script src="{% static 'words/mind_maps.js' %}?v=4c6a5f43fc35" defer></script>
+<script src="{% static 'words/mind_maps.js' %}?v=bbd4fe2497d2" defer></script>
 {{ maps|json_script:'mind-maps-data' }}
 <div class="mm" data-map="{{ current.id }}" data-selected="{{ selected.id|default:'' }}" data-mode="look">
   <svg class="mm-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -165,6 +165,15 @@
         {% elif current.id == 'change' %}
         <a href="?map=tree&amp;node=blossom">树上开花了，花怎么说？</a>
         <a href="?map=cook&amp;node=oven">烤面包还能用什么厨具？</a>
+        {% elif current.id == 'silent' %}
+        <a href="?map=body&amp;node=comb">梳子的英文里，最后一个字母读出来了吗？</a>
+        <a href="?map=vowel">只换一个元音字母，会听到什么变化？</a>
+        {% elif current.id == 'group' %}
+        <a href="?map=baby&amp;node=duckling">一只小鸭长大后叫什么？</a>
+        <a href="?map=double&amp;node=sheep">一只羊和两只羊，英文变了吗？</a>
+        {% elif current.id == 'visit' %}
+        <a href="?map=job&amp;node=pilot">飞机从跑道上起飞，谁来驾驶？</a>
+        <a href="?map=sea">水族馆里还能遇见哪些海洋动物？</a>
         {% endif %}
         <a href="{% url 'scenario-words' %}">场景单词</a>
       </nav>

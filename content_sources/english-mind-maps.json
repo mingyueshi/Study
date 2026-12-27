@@ -6364,5 +6364,610 @@
     ],
     "audio_partner_prompt": "听到变化前的词，找变化后的照片。听到结果，就往回想一想。",
     "listen_prompt": "先想听到的是变化前还是变化后，再找这一步的照片。"
+  },
+  {
+    "id": "silent",
+    "en": "silent",
+    "zh": "不发音的",
+    "ipa": "ˈsaɪlənt",
+    "question": "膝盖和餐刀，开头哪个字母写了却没读出来？",
+    "label": "不发音的字母",
+    "guide": "先听同一行的两个词，再对照拼写。它们有一个相同的辅音字母，写时要写，读时却听不见。到「找搭档」选对英文，点出这个字母，再听一对。",
+    "photo_prompt": "看照片说英文，伸出手指拼一遍，别漏掉那个不发音的辅音字母。",
+    "nodes": [
+      {
+        "id": "knee",
+        "en": "knee",
+        "zh": "膝盖",
+        "ipa": "niː",
+        "group": "餐桌边",
+        "hint": "看前面那条腿，大腿和小腿在什么地方弯了个直角？",
+        "note": "摸摸膝盖，读 knee。开头写 kn，读的时候从 n 开始。再用手指写一遍，别忘了最前面的 k 和最后两个 e。",
+        "sentence": "The knife is on the table, and my knee is under it.",
+        "translation": "餐刀在桌上，我的膝盖在桌下。",
+        "photo": "mindmaps/knee",
+        "quiz": {
+          "answer": "knee",
+          "others": [
+            "island",
+            "castle"
+          ]
+        },
+        "partner": {
+          "id": "knife",
+          "prompt": "坐在桌边，膝盖在桌下。桌上哪件切食物的餐具和膝盖的英文开头两个字母一样？"
+        },
+        "silent_letter": "k"
+      },
+      {
+        "id": "lamb",
+        "en": "lamb",
+        "zh": "小羊",
+        "ipa": "læm",
+        "group": "牧场里",
+        "hint": "身上披着白色卷毛，粉色鼻子，两只耳朵垂向两边。",
+        "note": "看这只站在草地上的小羊。读到 m 时把嘴唇合上，停住。词尾的 b 要写下来，读的时候不用再张嘴。",
+        "sentence": "A lamb licks my thumb.",
+        "translation": "一只小羊舔了舔我的大拇指。",
+        "photo": "mindmaps/lamb",
+        "quiz": {
+          "answer": "lamb",
+          "others": [
+            "aisle",
+            "whistle"
+          ]
+        },
+        "partner": {
+          "id": "thumb",
+          "prompt": "小羊舔了舔你点赞时竖起的那根手指。它和小羊的英文末尾有同一个不发音的辅音字母。是哪根手指？"
+        },
+        "silent_letter": "b"
+      },
+      {
+        "id": "castle",
+        "en": "castle",
+        "zh": "城堡",
+        "ipa": "ˈkæsəl",
+        "group": "城门外",
+        "hint": "高高的塔楼连着厚厚的石墙，想想古代守卫会站在哪里。",
+        "note": "用手挡住 castle 里的 t，再听读音。你能听到 s，接着就读到后面一节了。写的时候记得把 t 放回去。",
+        "sentence": "I blow a whistle outside the castle.",
+        "translation": "我在城堡外吹响哨子。",
+        "photo": "mindmaps/castle",
+        "quiz": {
+          "answer": "castle",
+          "others": [
+            "thumb",
+            "knife"
+          ]
+        },
+        "partner": {
+          "id": "whistle",
+          "prompt": "站在城门外，吹响哪件能发出尖锐声音的小东西？这两个词的最后四个字母一样。"
+        },
+        "silent_letter": "t"
+      },
+      {
+        "id": "island",
+        "en": "island",
+        "zh": "岛屿",
+        "ipa": "ˈaɪlənd",
+        "group": "去旅行",
+        "hint": "从空中往下看，四周都是水，中间有一片陆地。",
+        "note": "先说 I，再接上 island 的后半截。拼写时 i 和 l 中间还隔着一个 s，读的时候却听不到它。",
+        "sentence": "On the flight to the island, I sit by the aisle.",
+        "translation": "飞往小岛时，我坐在靠过道的座位上。",
+        "photo": "mindmaps/island",
+        "quiz": {
+          "answer": "island",
+          "others": [
+            "whistle",
+            "thumb"
+          ]
+        },
+        "partner": {
+          "id": "aisle",
+          "prompt": "坐飞机去小岛，座位旁边供人走动的那条通道叫什么？两个词都藏着同一个不发音的辅音字母。"
+        },
+        "silent_letter": "s"
+      },
+      {
+        "id": "knife",
+        "en": "knife",
+        "zh": "餐刀",
+        "ipa": "naɪf",
+        "group": "餐桌边",
+        "hint": "木柄上有四枚圆钉，另一头是切食物用的金属片。",
+        "note": "这把餐刀可以说 table knife。把 knife 和 knee 放在一起读，两个词都从 n 的音开始。拼写时要先写 k。",
+        "sentence": "I spread butter on my toast with a knife.",
+        "translation": "我用餐刀把黄油抹在吐司上。",
+        "photo": "mindmaps/knife",
+        "quiz": {
+          "answer": "knife",
+          "others": [
+            "castle",
+            "island"
+          ]
+        },
+        "partner": {
+          "id": "knee",
+          "prompt": "餐刀放在桌上。坐下时，腿上哪个关节在桌下弯了起来？它的英文也从同样的两个字母开始。"
+        },
+        "silent_letter": "k"
+      },
+      {
+        "id": "thumb",
+        "en": "thumb",
+        "zh": "大拇指",
+        "ipa": "θʌm",
+        "group": "牧场里",
+        "hint": "把手握起来点赞，单独竖起的是哪根手指？",
+        "note": "竖起大拇指，舌尖轻碰上下门牙之间，送气读出 th 的音。末尾合上嘴发 m，写的时候再补上 b。",
+        "sentence": "I press the button with my thumb.",
+        "translation": "我用大拇指按下按钮。",
+        "photo": "mindmaps/thumb",
+        "quiz": {
+          "answer": "thumb",
+          "others": [
+            "island",
+            "castle"
+          ]
+        },
+        "partner": {
+          "id": "lamb",
+          "prompt": "给牧场里披着卷毛的小家伙点个赞。哪种小动物和大拇指的英文末尾有同一个不发音的辅音字母？"
+        },
+        "silent_letter": "b"
+      },
+      {
+        "id": "whistle",
+        "en": "whistle",
+        "zh": "哨子",
+        "ipa": "ˈwɪsəl",
+        "group": "城门外",
+        "hint": "一头扁扁的，另一头圆鼓鼓，上面留着一个长方形小孔。",
+        "note": "哨子能发出响亮的声音，whistle 中的 t 却很安静。把 whistle 和 castle 的末尾对齐，找找相同的 stle。",
+        "sentence": "The coach blows a whistle.",
+        "translation": "教练吹响哨子。",
+        "photo": "mindmaps/whistle",
+        "quiz": {
+          "answer": "whistle",
+          "others": [
+            "knife",
+            "thumb"
+          ]
+        },
+        "partner": {
+          "id": "castle",
+          "prompt": "听到哨声，守卫关上了大门。哪座有塔楼的建筑，英文结尾四个字母和哨子一样？"
+        },
+        "silent_letter": "t"
+      },
+      {
+        "id": "aisle",
+        "en": "aisle",
+        "zh": "过道",
+        "ipa": "aɪl",
+        "group": "去旅行",
+        "hint": "两排货架之间留着一条能推购物车走的路。",
+        "note": "超市货架之间、飞机座位之间都有 aisle。读起来像先说 I 再接上 l 的音。拼写时在 i 后面加上不发音的 s。",
+        "sentence": "I push my cart down the aisle.",
+        "translation": "我推着购物车沿过道往前走。",
+        "photo": "mindmaps/aisle",
+        "quiz": {
+          "answer": "aisle",
+          "others": [
+            "thumb",
+            "knife"
+          ]
+        },
+        "partner": {
+          "id": "island",
+          "prompt": "坐在飞机过道旁，往窗外看。哪片四面环水的陆地和过道的英文都藏着同一个不发音的辅音字母？"
+        },
+        "silent_letter": "s"
+      }
+    ],
+    "audio_partner_prompt": "听到一个词，想想哪个辅音字母写了却没读出来。在另一边找出同一个辅音字母也不发音的搭档。"
+  },
+  {
+    "id": "group",
+    "en": "group",
+    "zh": "群，组",
+    "ipa": "ɡruːp",
+    "question": "同样说“一群”，大象和海豚用同一个词吗？",
+    "label": "一只到一群",
+    "guide": "先看左边，认出一只动物，再看右边的一群。每行学一种常用搭配。到「找搭档」里选对英文，点带箭头的按钮跟读，听听动物的名字也变了吗？",
+    "photo_prompt": "先数照片里有几只。单只说动物的名字，成群就回忆这一行表示群体的词。",
+    "nodes": [
+      {
+        "id": "elephant",
+        "en": "elephant",
+        "zh": "大象",
+        "ipa": "ˈeləfənt",
+        "group": "草原上",
+        "hint": "耳朵像两把扇子，长鼻子末端向里卷起。",
+        "note": "用一条胳膊比出象鼻。一头大象是 one elephant，几头大象要在词尾加 s。伸开双手，比出一整群大象。",
+        "sentence": "A young elephant walks with the herd.",
+        "translation": "一头小象跟着象群走。",
+        "photo": "mindmaps/elephant",
+        "quiz": {
+          "answer": "elephant",
+          "others": [
+            "goose",
+            "dolphin"
+          ]
+        },
+        "partner": {
+          "id": "herd",
+          "prompt": "这头小象跟着大象一起走。英语里常用哪个词说一群象、牛这类大型动物？"
+        },
+        "plural": "elephants"
+      },
+      {
+        "id": "goose",
+        "en": "goose",
+        "zh": "鹅",
+        "ipa": "ɡuːs",
+        "group": "水边",
+        "hint": "白羽毛、橙色的嘴，长长的脖子在水里映出倒影。",
+        "note": "看这只白鹅。说一只用 one goose，说两只用 two geese。把中间的 oo 换成 ee，再听一遍元音的变化。",
+        "sentence": "One goose calls to the flock.",
+        "translation": "一只鹅朝鹅群叫。",
+        "photo": "mindmaps/goose",
+        "quiz": {
+          "answer": "goose",
+          "others": [
+            "wolf",
+            "elephant"
+          ]
+        },
+        "partner": {
+          "id": "flock",
+          "prompt": "水边的白鹅叫了一声，同伴都聚拢了。说一群鸟时常用哪个词？"
+        },
+        "plural": "geese"
+      },
+      {
+        "id": "wolf",
+        "en": "wolf",
+        "zh": "狼",
+        "ipa": "wʊlf",
+        "group": "树林里",
+        "hint": "尖耳朵竖着，金色的眼睛看向一旁，长长的嘴前端是黑色的鼻子。",
+        "note": "先说 one wolf，再说 two wolves。写复数时，去掉结尾的 f，换成 ves。听听读到最后有什么变化。",
+        "sentence": "A wolf howls to call the pack.",
+        "translation": "一只狼长嚎着呼唤狼群。",
+        "photo": "mindmaps/wolf",
+        "quiz": {
+          "answer": "wolf",
+          "others": [
+            "goose",
+            "dolphin"
+          ]
+        },
+        "partner": {
+          "id": "pack",
+          "prompt": "听见这只狼长嚎了吗？说一起行动的一群狼，最常用哪个词？"
+        },
+        "plural": "wolves"
+      },
+      {
+        "id": "dolphin",
+        "en": "dolphin",
+        "zh": "海豚",
+        "ipa": "ˈdɑːlfɪn",
+        "group": "跃出水面",
+        "hint": "一只灰色的动物跃出水面，身体弯成弧形，尾巴也离开了水。",
+        "note": "让手掌跃出想象中的水面，说 dolphin。中间的 ph 合起来发一个音，听起来和 fish 开头的 f 一样。",
+        "sentence": "A dolphin leaps ahead of the pod.",
+        "translation": "一只海豚在海豚群前面跃起。",
+        "photo": "mindmaps/dolphin",
+        "quiz": {
+          "answer": "dolphin",
+          "others": [
+            "wolf",
+            "elephant"
+          ]
+        },
+        "partner": {
+          "id": "pod",
+          "prompt": "这只海豚回到同伴身边了。这张图用哪个词表示一群海豚？它只有三个字母。"
+        },
+        "plural": "dolphins"
+      },
+      {
+        "id": "herd",
+        "en": "herd",
+        "zh": "群（如象群）",
+        "ipa": "hɝːd",
+        "group": "草原上",
+        "hint": "草地上好几条长鼻子，两头大个子中间还有小家伙。",
+        "note": "把整队看成一个群体，说 a herd of elephants。把大象换成牛，还能说 a herd of cows。",
+        "sentence": "A herd of elephants crosses the grassland.",
+        "translation": "一群大象穿过草原。",
+        "photo": "mindmaps/herd",
+        "quiz": {
+          "answer": "herd",
+          "others": [
+            "flock",
+            "pod"
+          ]
+        },
+        "partner": {
+          "id": "elephant",
+          "prompt": "看看这一群里耳朵像扇子、鼻子能卷起草的成员，单独一头叫什么？"
+        }
+      },
+      {
+        "id": "flock",
+        "en": "flock",
+        "zh": "群（如鹅群）",
+        "ipa": "flɑːk",
+        "group": "水边",
+        "hint": "数一数草地上的长脖子，四个橙色的嘴朝着同一个方向。",
+        "note": "把四只鹅一起圈起来，说 a flock of geese。这个词也常用于一群绵羊，可以说 a flock of sheep。",
+        "sentence": "A flock of geese walks across the grass.",
+        "translation": "一群鹅从草地上走过。",
+        "photo": "mindmaps/flock",
+        "quiz": {
+          "answer": "flock",
+          "others": [
+            "herd",
+            "pack"
+          ]
+        },
+        "partner": {
+          "id": "goose",
+          "prompt": "从这些白色长脖子水鸟里单挑一只，它的英文单数怎么说？"
+        }
+      },
+      {
+        "id": "pack",
+        "en": "pack",
+        "zh": "群（如狼群）",
+        "ipa": "pæk",
+        "group": "树林里",
+        "hint": "树荫下聚着好几只尖耳朵的灰色动物，有的正看向镜头。",
+        "note": "说一群狼可以用 a pack of wolves。听到 pack，想象几只狼一起穿过树林，再说出最后的 wolves。",
+        "sentence": "A pack of wolves rests in the shade.",
+        "translation": "一群狼在树荫下休息。",
+        "photo": "mindmaps/pack",
+        "quiz": {
+          "answer": "pack",
+          "others": [
+            "flock",
+            "pod"
+          ]
+        },
+        "partner": {
+          "id": "wolf",
+          "prompt": "想象树荫下的这一群开始长嚎。单独一只尖耳朵的灰色动物叫什么？"
+        }
+      },
+      {
+        "id": "pod",
+        "en": "pod",
+        "zh": "群（如海豚群）",
+        "ipa": "pɑːd",
+        "group": "跃出水面",
+        "hint": "三只流线型的动物一起跃起，身下溅起白色的水花。",
+        "note": "三只海豚一起跃出水面，想想 a pod of dolphins。说一群鲸时也可以用 pod，试着说 a pod of whales。",
+        "sentence": "A pod of dolphins swims beside the boat.",
+        "translation": "一群海豚在船边游。",
+        "photo": "mindmaps/pod",
+        "quiz": {
+          "answer": "pod",
+          "others": [
+            "flock",
+            "goose"
+          ]
+        },
+        "partner": {
+          "id": "dolphin",
+          "prompt": "看这三只一起跃起的动物，单独一只叫什么？想想它弯弯的嘴角和背鳍。"
+        }
+      }
+    ],
+    "audio_partner_prompt": "听到动物名，就找它们聚在一起的照片。听到表示群体的词，就选这一组里单独的那只动物。",
+    "listen_prompt": "听到动物名，找单只的照片。听到表示群体的词，找多只在一起的照片。"
+  },
+  {
+    "id": "visit",
+    "en": "visit",
+    "zh": "参观",
+    "ipa": "ˈvɪzɪt",
+    "question": "走进这四个地方，在哪里能用望远镜看星星？",
+    "label": "去参观",
+    "guide": "把每一行想成一站。先说要去哪里，再说能看到什么。换个方向，让同伴只描述右边的照片，你来猜他去了哪一站。",
+    "photo_prompt": "看建筑或大厅，回忆这一站的名字。再从展品、动物或设备往回猜，想起它们和哪一站有关。",
+    "nodes": [
+      {
+        "id": "museum",
+        "en": "museum",
+        "zh": "博物馆",
+        "ipa": "mjuːˈziːəm",
+        "group": "看化石",
+        "hint": "走上台阶，两座高塔中间有个大拱门。这里收藏和展出许多标本。",
+        "note": "照片里是伦敦自然史博物馆。说“参观博物馆”可以用 visit a museum。读 museum 时，把中间那一节读得响一些。",
+        "sentence": "We see a dinosaur skeleton at the museum.",
+        "translation": "我们在博物馆里看到一副恐龙骨架。",
+        "photo": "mindmaps/museum",
+        "quiz": {
+          "answer": "museum",
+          "others": [
+            "airport",
+            "observatory"
+          ]
+        },
+        "partner": {
+          "id": "skeleton",
+          "prompt": "参观自然史博物馆，哪件展品让你看见恐龙从头到尾的骨头是怎样连起来的？"
+        }
+      },
+      {
+        "id": "aquarium",
+        "en": "aquarium",
+        "zh": "水族馆",
+        "ipa": "əˈkweriəm",
+        "group": "看海洋",
+        "hint": "沿着透明隧道往前走，抬头能看到鱼从头顶游过。",
+        "note": "家里养鱼的玻璃缸也可以叫 aquarium。看看这里的游客和头顶的鱼，猜猜这次说的是鱼缸还是一座可以参观的场馆。",
+        "sentence": "A shark swims past us at the aquarium.",
+        "translation": "在水族馆里，一条鲨鱼从我们面前游过。",
+        "photo": "mindmaps/aquarium",
+        "quiz": {
+          "answer": "aquarium",
+          "others": [
+            "museum",
+            "airport"
+          ]
+        },
+        "partner": {
+          "id": "shark",
+          "prompt": "来到水族馆，隔着玻璃看见哪种背上有鳍、嘴里有尖牙的大鱼？"
+        }
+      },
+      {
+        "id": "airport",
+        "en": "airport",
+        "zh": "机场",
+        "ipa": "ˈerpɔːrt",
+        "group": "看飞机",
+        "hint": "红色和蓝色的机尾排在候机楼外，旅客从这里出发。",
+        "note": "先找出 airport 里的 air，再读整个词。机场里有候机楼，也有飞机起飞和降落用的跑道。",
+        "sentence": "Our plane lands on a runway at the airport.",
+        "translation": "我们的飞机降落在机场的一条跑道上。",
+        "photo": "mindmaps/airport",
+        "quiz": {
+          "answer": "airport",
+          "others": [
+            "aquarium",
+            "museum"
+          ]
+        },
+        "partner": {
+          "id": "runway",
+          "prompt": "从机场的候机楼向外看，飞机要在哪条画着标线的长道上加速起飞？"
+        }
+      },
+      {
+        "id": "observatory",
+        "en": "observatory",
+        "zh": "天文台",
+        "ipa": "əbˈzɝːvətɔːri",
+        "group": "看星空",
+        "hint": "树丛后有一个白色圆顶，侧面敞开一道观测口。",
+        "note": "想象圆顶打开，里面的望远镜对准星空。看到 observatory 开头的 observ，可以想起 observe，意思是观察。",
+        "sentence": "We use a telescope at the observatory.",
+        "translation": "我们在天文台用望远镜观测。",
+        "photo": "mindmaps/observatory",
+        "quiz": {
+          "answer": "observatory",
+          "others": [
+            "airport",
+            "aquarium"
+          ]
+        },
+        "partner": {
+          "id": "telescope",
+          "prompt": "走进天文台的圆顶，想看清月球上的环形山，该用哪种有长镜筒的仪器？"
+        }
+      },
+      {
+        "id": "skeleton",
+        "en": "skeleton",
+        "zh": "骨架",
+        "ipa": "ˈskelətən",
+        "group": "看化石",
+        "hint": "从头骨沿着脊柱看到尾巴，背上还竖着一片片骨板。",
+        "note": "一块骨头叫 a bone，整副骨架叫 a skeleton。顺着这副剑龙骨架的背部看，你能找到弯弯的肋骨吗？",
+        "sentence": "The skeleton has a long tail.",
+        "translation": "这副骨架有一条长长的尾巴。",
+        "photo": "mindmaps/skeleton",
+        "quiz": {
+          "answer": "skeleton",
+          "others": [
+            "runway",
+            "telescope"
+          ]
+        },
+        "partner": {
+          "id": "museum",
+          "prompt": "想仔细观察这副剑龙骨架，行程中哪一站专门收藏、展出自然标本？"
+        }
+      },
+      {
+        "id": "shark",
+        "en": "shark",
+        "zh": "鲨鱼",
+        "ipa": "ʃɑːrk",
+        "group": "看海洋",
+        "hint": "灰色的背、浅色的肚子，背上竖着鳍，嘴里露出尖牙。",
+        "note": "读 shark 时，开头两个字母 sh 合起来发一个音。看这条游过玻璃前的沙虎鲨，你能看清它的背鳍吗？",
+        "sentence": "The shark swims to the right.",
+        "translation": "这条鲨鱼向右游。",
+        "photo": "mindmaps/shark",
+        "quiz": {
+          "answer": "shark",
+          "others": [
+            "skeleton",
+            "telescope"
+          ]
+        },
+        "partner": {
+          "id": "aquarium",
+          "prompt": "哪一站能让你走进透明隧道，隔着玻璃观察游动的鱼？"
+        }
+      },
+      {
+        "id": "runway",
+        "en": "runway",
+        "zh": "跑道",
+        "ipa": "ˈrʌnweɪ",
+        "group": "看飞机",
+        "hint": "两边是白线，近处有一排白色长条，飞机从这里离开地面。",
+        "note": "把 run 和 way 连起来写成 runway。想象飞机先在地面上越跑越快，再离开跑道飞向天空。",
+        "sentence": "The plane speeds down the runway.",
+        "translation": "飞机沿着跑道快速前进。",
+        "photo": "mindmaps/runway",
+        "quiz": {
+          "answer": "runway",
+          "others": [
+            "telescope",
+            "shark"
+          ]
+        },
+        "partner": {
+          "id": "airport",
+          "prompt": "看到飞机起降用的这条长道，想想哪一站还能看到候机楼和停机坪？"
+        }
+      },
+      {
+        "id": "telescope",
+        "en": "telescope",
+        "zh": "望远镜",
+        "ipa": "ˈteləskoʊp",
+        "group": "看星空",
+        "hint": "长长的白色镜筒装在深色支架上，旁边还有一支小镜筒。",
+        "note": "图里是观测星空的天文望远镜。英语里，说用望远镜看月亮，可以说 look at the moon through a telescope。",
+        "sentence": "I can see the moon through the telescope.",
+        "translation": "我透过望远镜看到了月亮。",
+        "photo": "mindmaps/telescope",
+        "quiz": {
+          "answer": "telescope",
+          "others": [
+            "runway",
+            "skeleton"
+          ]
+        },
+        "partner": {
+          "id": "observatory",
+          "prompt": "这架望远镜装在能打开的圆顶里。行程中哪一站专门用来观测星空？"
+        }
+      }
+    ],
+    "audio_partner_prompt": "听到地点，就找这一站能见到的事物。听到事物，就找这次行程中与它搭配的地点。",
+    "listen_prompt": "听到地点就选建筑或场馆全景，听到展品、动物或设备就选突出它的那张照片。"
   }
 ]

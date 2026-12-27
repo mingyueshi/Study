@@ -760,7 +760,12 @@
         }
       });
       row.classList.toggle('is-found', found);
-      if (replacement) {
+      if (map.id === 'silent') {
+        status.textContent = found
+          ? '找到了！' + node.en + ' 和 ' + word + ' 里的 ' + part + ' 都不发音，拼写时要留下它。'
+          : /[aeiou]/.test(chunk) ? chunk + ' 是元音字母。再找找两个词里都不发音的辅音字母。'
+            : '你点了 ' + chunk + '。听一听，再找找两个词都写了却没读出来的辅音字母。';
+      } else if (replacement) {
         status.textContent = found
           ? '找到了！把 ' + part + ' 换成 ' + replacement + '，' + word + ' 就变成了 ' + word.replace(part, replacement) + '。'
           : '两个词都有这里的 ' + chunk + '。再找找哪一个字母变了。';
@@ -788,6 +793,14 @@
     return task;
   }
 
+  function pairAudioButton(label, first, second) {
+    const pair = button(label);
+    pair.dataset.pairAudio = '';
+    pair.dataset.say = first + ', ' + second + '.';
+    pair.prepend($('.mm-hub svg').cloneNode(true));
+    return pair;
+  }
+
   function findPartner() {
     const node = round.pool[round.done.size];
     const target = byId.get(node.partner.id);
@@ -797,16 +810,19 @@
       const sentence = element('strong', target.sentence);
       sentence.lang = 'en';
       example.append(sentence, sayButton(target.sentence));
-      if (map.id === 'vowel') {
-        model.append(letterTask(node, node.en, node.vowel_letter,
-          '把 ' + node.en + ' 变成 ' + target.en + '，点一下要换掉的元音字母。', target.vowel_letter));
-      }
-      if (map.id === 'rhyme' || map.id === 'vowel') {
-        const pair = button(map.id === 'vowel' ? '听一对' : '听一对　/' + node.ipa + '/　/' + target.ipa + '/');
-        pair.dataset.pairAudio = '';
-        pair.dataset.say = node.en + ', ' + target.en + '.';
-        pair.prepend($('.mm-hub svg').cloneNode(true));
-        model.append(pair);
+      if (map.id === 'silent' || map.id === 'vowel') {
+        const task = map.id === 'silent'
+          ? letterTask(node, target.en, target.silent_letter,
+            '在 ' + target.en + ' 里点出它和 ' + node.en + ' 都不读的那个辅音字母。')
+          : letterTask(node, node.en, node.vowel_letter,
+            '把 ' + node.en + ' 变成 ' + target.en + '，点一下要换掉的元音字母。', target.vowel_letter);
+        model.append(task, pairAudioButton('听一对', node.en, target.en));
+      } else if (map.id === 'group') {
+        const one = 'one ' + (node.plural ? node.en : target.en);
+        model.append(element('h3', '从一只到一群，跟着读一读。'),
+          pairAudioButton(one + ' → ' + node.group_phrase, one, node.group_phrase));
+      } else if (map.id === 'rhyme') {
+        model.append(pairAudioButton('听一对　/' + node.ipa + '/　/' + target.ipa + '/', node.en, target.en));
       } else if (map.id === 'hidden') {
         const [short, long] = nodes.indexOf(node) < nodes.length / 2 ? [node.en, target.en] : [target.en, node.en];
         model.append(letterTask(node, long, short, '点一下 ' + short + ' 在 ' + long + ' 里开始的位置。'));

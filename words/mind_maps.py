@@ -23,10 +23,12 @@ MAP_SIZES = {
     'hidden': 8, 'wear': 8, 'builder': 8,
     'double': 8, 'sport': 8, 'cook': 8,
     'vowel': 8, 'travel': 8, 'change': 8,
+    'silent': 8, 'group': 8, 'visit': 8,
 }
 AUDIO_PARTNER_MAPS = {
     'letter', 'menu', 'music', 'hidden', 'wear', 'builder',
     'double', 'sport', 'cook', 'vowel', 'travel', 'change',
+    'silent', 'group', 'visit',
 }
 COVER_MAPS = {'body', 'opposite', 'tool'} | AUDIO_PARTNER_MAPS
 CONNECT_MAPS = {'sea', 'material', 'habitat'} | COVER_MAPS
@@ -177,6 +179,28 @@ def validate(data):
                 if key in AUDIO_PARTNER_MAPS and index < size // 2:
                     require(re.search(r"\b" + re.escape(opposite['en']) + r"\b", node['sentence']),
                             f'{location} 听音配对的左列例句需要同时包含两个词')
+        if key == 'silent':
+            # 不按拼写猜读音。用课程标注的目标辅音，核对每对词的点击位置。
+            letters = []
+            for node in nodes:
+                term = node['en']
+                check_fields(node, ('silent_letter',), f'silent/{term}')
+                letter = node['silent_letter']
+                require(re.fullmatch('[b-df-hj-np-tv-z]', letter) and term.count(letter) == 1,
+                        f'silent/{term} 的目标辅音字母必须只出现一次')
+                letters.append(letter)
+            half = size // 2
+            require(letters[:half] == letters[half:] and len(set(letters)) == half,
+                    'silent 的目标辅音字母必须同行相同、不同行不同')
+        if key == 'group':
+            half = size // 2
+            for animal, collective in zip(nodes[:half], nodes[half:]):
+                check_fields(animal, ('plural',), 'group 动物复数')
+                require(re.fullmatch('[a-z]+', animal['plural']), 'group 动物复数需要一个单词')
+                phrase = f"a {collective['en']} of {animal['plural']}"
+                require(re.search(r"\b" + re.escape(phrase) + r"\b", collective['sentence'].lower()),
+                        f'group 例句缺少词组 {phrase}')
+                animal['group_phrase'] = collective['group_phrase'] = phrase
         if key == 'vowel':
             frames = []
             for node in nodes:

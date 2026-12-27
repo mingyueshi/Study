@@ -7,7 +7,7 @@ const url = new URL('/words/maps/', process.argv[2] || 'http://127.0.0.1:8012');
 const maps = require('../content_sources/english-mind-maps.json');
 const photos = require('../content_sources/english-mindmaps-photos.json');
 const audioPartnerMaps = ['letter', 'menu', 'music', 'hidden', 'wear', 'builder',
-  'double', 'sport', 'cook', 'vowel', 'travel', 'change'];
+  'double', 'sport', 'cook', 'vowel', 'travel', 'change', 'silent', 'group', 'visit'];
 const coverMaps = ['body', 'opposite', 'tool', ...audioPartnerMaps];
 const connectMaps = ['sea', 'material', 'habitat', ...coverMaps];
 const listenMaps = ['weather', 'job', 'rhyme', ...connectMaps];
@@ -432,7 +432,8 @@ async function partner(page, map) {
   const choices = part.locator('.mm-options button');
   const terms = part.locator('.mm-partner-card strong');
   const swap = map.id === 'vowel';
-  const letterTask = map.id === 'hidden' || map.id === 'double' || swap;
+  const silent = map.id === 'silent';
+  const letterTask = map.id === 'hidden' || map.id === 'double' || swap || silent;
   const pick = text => part.getByRole('button', {name: text, exact: true}).press('Enter');
   const seen = new Set();
   let retry;
@@ -463,6 +464,7 @@ async function partner(page, map) {
     await pick(target.en);
     if (letterTask) {
       const [short, long] = swap ? [word.match(/[aeiou]/)[0], word]
+        : silent ? [cue.silent_letter, target.en]
         : map.id === 'double' ? [target.en.match(/([a-z])\1/)[0], target.en]
         : word.length === 3 ? [word, target.en] : [target.en, word];
       const letters = part.locator('.mm-letters button');
@@ -472,9 +474,10 @@ async function partner(page, map) {
       assert.equal(await part.locator('.mm-letters button:focus').count(), 1);
       assert.equal(await marked.count(), 0);
       if (!index) {
-        const wrong = map.id === 'double' ? start + 1 : long.length - 1;
+        const wrong = map.id === 'double' ? start + 1 : silent ? long.search(/[aeiou]/) : long.length - 1;
         await letters.nth(wrong).press('Enter');
         assert.match(await part.innerText('.mm-feedback'), map.id === 'double' ? /往左移一格/ : /再找找/);
+        if (silent) assert.match(await part.innerText('.mm-feedback'), /元音字母/);
         await mode(page, 'look');
         await mode(page, 'partner');
         assert.deepEqual(await marked.allTextContents(), [...long.slice(wrong, wrong + short.length)]);
@@ -497,6 +500,10 @@ async function partner(page, map) {
     }
     assert.deepEqual(await terms.allTextContents(), [word, target.en]);
     if (swap) assert.deepEqual(await part.locator('.mm-letters button').allTextContents(), [...target.en]);
+    if (silent) {
+      assert.equal(await part.locator('.mm-letters .is-picked').innerText(), cue.silent_letter);
+      assert((await part.innerText('.mm-feedback')).includes(cue.silent_letter + ' 都不发音'));
+    }
     assert.equal(await part.locator('.mm-partner-model strong').innerText(), target.sentence);
     assert.equal(await part.locator('.mm-partner-model p').innerText(), target.translation);
     for (const [pos, node] of [cue, target].entries()) {
@@ -508,7 +515,14 @@ async function partner(page, map) {
       await part.getByRole('button', {name: '朗读 ' + text, exact: true}).click();
       assert.deepEqual(await page.evaluate(() => window.spoken.at(-1)), [text, 'en-US']);
     }
-    if (map.id === 'rhyme' || swap) {
+    if (map.id === 'group') {
+      const [animal, collective] = map.nodes.indexOf(cue) < half ? [cue, target] : [target, cue];
+      const one = 'one ' + animal.en;
+      const many = 'a ' + collective.en + ' of ' + animal.plural;
+      assert.equal(await pairAudio.innerText(), one + ' → ' + many);
+      await pairAudio.press('Enter');
+      assert.deepEqual(await page.evaluate(() => window.spoken.at(-1)), [one + ', ' + many + '.', 'en-US']);
+    } else if (map.id === 'rhyme' || swap || silent) {
       await pairAudio.press('Enter');
       assert.deepEqual(await page.evaluate(() => window.spoken.at(-1)), [cue.en + ', ' + target.en + '.', 'en-US']);
     } else {

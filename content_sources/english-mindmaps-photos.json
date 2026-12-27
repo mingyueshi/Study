@@ -1947,5 +1947,222 @@
     "url": "https://commons.wikimedia.org/wiki/File:Sandcastle1.jpg",
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "knee": {
+    "file": "knee.jpg",
+    "alt": "侧面近照里，两条腿都弯着，前面那条腿的膝盖清晰可见。",
+    "caption": "沿着前面那条腿，从大腿往小腿看，在哪里拐了个弯？",
+    "author": "Genusfotografen (genusfotografen.se) & Wikimedia Sverige (wikimedia.se)",
+    "url": "https://commons.wikimedia.org/wiki/File:Human_knees.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author_url": "https://www.genusfotografen.se/"
+  },
+  "lamb": {
+    "file": "lamb.jpg",
+    "alt": "一只白色小羊羔站在草地上，胸前的毛卷卷的，粉红色的小鼻子朝着镜头。",
+    "caption": "先看小羊羔两边垂下的耳朵，再找找它在草地上的影子。",
+    "author": "PiggiusMax",
+    "url": "https://commons.wikimedia.org/wiki/File:Dainty_white_lamb.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "castle": {
+    "file": "castle.jpg",
+    "alt": "蓝天下，一座石头城堡立在护城河中，几座圆塔和高高的城墙连在一起。",
+    "caption": "从圆塔往两边看，沿着城墙顶上一高一低的边缘画一画。",
+    "author": "VanBeem",
+    "url": "https://commons.wikimedia.org/wiki/File:Bodiam_Castle.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "island": {
+    "file": "island.jpg",
+    "alt": "从空中看，一座小岛四周都是海水，岛上有白色沙滩和一片绿树。",
+    "caption": "找到绿树旁的白沙滩，沿着海岸线绕小岛走一圈。",
+    "author": "Dr. Ondřej Havelka (cestovatel)",
+    "url": "https://commons.wikimedia.org/wiki/File:1_Small_Island,_Maldives.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "knife": {
+    "file": "knife.jpg",
+    "alt": "一把餐刀斜放在白色背景上，左上方是木柄，右下方是银蓝色刀身。",
+    "caption": "数一数木柄上的圆钉，再找找木柄和刀身在哪里相接。",
+    "author": "TheDraco",
+    "url": "https://commons.wikimedia.org/wiki/File:Tafelmesser_noBG.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "thumb": {
+    "file": "thumb.jpg",
+    "alt": "一只手做出点赞的手势，四根手指弯向掌心，只有大拇指朝上竖起。",
+    "caption": "比个赞，看看你和照片里竖起的是不是同一根手指。",
+    "author": "HomerunHomer",
+    "url": "https://commons.wikimedia.org/wiki/File:Thumb-up.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "whistle": {
+    "file": "whistle.jpg",
+    "alt": "一只金属哨子放在白色背景上，一端是扁扁的吹嘴，另一端圆鼓鼓的。",
+    "caption": "从扁扁的吹嘴往圆头看，找一找上面的长方形开口。",
+    "author": "Zephyris at the English-language Wikipedia",
+    "url": "https://commons.wikimedia.org/wiki/File:Pea_Whistle.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "aisle": {
+    "file": "aisle.jpg",
+    "alt": "杂货店的两排货架上摆满瓶瓶罐罐，中间留着一条灰色的过道。",
+    "caption": "从画面下方出发，沿着两排货架中间的空地往里走。",
+    "author": "MildredStore",
+    "url": "https://commons.wikimedia.org/wiki/File:Groceries_line_the_aisle.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "elephant": {
+    "file": "elephant.jpg",
+    "alt": "一头大象侧身站在干草地上，长鼻子的末端向内卷起。",
+    "caption": "沿着象牙旁边的长鼻子往下看，鼻尖朝哪边弯？",
+    "author": "Stephen Jacobs (Why Steve)",
+    "url": "https://commons.wikimedia.org/wiki/File:African_elephant_standing.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "goose": {
+    "file": "goose.jpg",
+    "alt": "一只白鹅浮在水面上，伸着长脖子，橙色的嘴朝左。",
+    "caption": "从白鹅的脖子往下看，水面上还能看到它的倒影。",
+    "author": "Thegreenj",
+    "url": "https://commons.wikimedia.org/wiki/File:Domestic_goose_thegreenj.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "wolf": {
+    "file": "wolf.jpg",
+    "alt": "一只灰狼竖着两只尖耳朵，侧着脸望向右边。",
+    "caption": "从金色的眼睛往前看，找找黑色的鼻尖。",
+    "author": "Quartl",
+    "url": "https://commons.wikimedia.org/wiki/File:Canis_lupus_lupus_qtl2.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "dolphin": {
+    "file": "dolphin.jpg",
+    "alt": "一只海豚跃出蓝色的水面，身体弯成一道弧线，身边溅起许多水珠。",
+    "caption": "从抬起的嘴尖看到尾鳍，尾鳍也离开水面了吗？",
+    "author": "Quartl",
+    "url": "https://commons.wikimedia.org/wiki/File:Dolphin_salto_qtl1.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "herd": {
+    "file": "herd.jpg",
+    "alt": "一群大象走在草地上，前面两头大象之间有两头小象。",
+    "caption": "先找到最小的那头象，再看看它身旁的象有多高。",
+    "author": "Benh LIEU SONG",
+    "url": "https://commons.wikimedia.org/wiki/File:Herd_of_Elephants.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "flock": {
+    "file": "flock.jpg",
+    "alt": "四只白鹅站在草地上，都伸着长脖子，橙色的嘴朝向同一边。",
+    "caption": "有的翅膀被挡住了。数一数橙色的嘴，能找到几只鹅？",
+    "author": "Francesco Canu",
+    "url": "https://commons.wikimedia.org/wiki/File:Four_white_goose.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "pack": {
+    "file": "pack.jpg",
+    "alt": "一群灰狼聚在树旁的草地上，好几只朝镜头这边看。",
+    "caption": "从右边那只抬起前爪的狼开始，往左找找它的同伴。",
+    "author": "Harlequeen",
+    "url": "https://commons.wikimedia.org/wiki/File:Wolf_Pack.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "pod": {
+    "file": "pod.jpg",
+    "alt": "三只海豚一起跃出蓝色的水面，身下溅起白色水花。",
+    "caption": "从左上方往右下方看，哪只海豚跃得最高？",
+    "author": "Quartl",
+    "url": "https://commons.wikimedia.org/wiki/File:Dolphins_jumping_qtl1.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "museum": {
+    "file": "museum.jpg",
+    "alt": "伦敦自然史博物馆正面有两座尖顶高塔，宽阔的台阶通向两座塔楼之间的大拱门。",
+    "caption": "先找两座高塔，再从中间的大拱门往下看，数数有几扇小拱门。",
+    "author": "Daniel Lu",
+    "url": "https://commons.wikimedia.org/wiki/File:Natural_History_Museum_London_front_facade_2025_dllu.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "aquarium": {
+    "file": "aquarium.jpg",
+    "alt": "水族馆里，游客穿过透明的拱形隧道，成群的小鱼在头顶游动。",
+    "caption": "沿着隧道的弧形边框往上看，找找头顶的鱼群。",
+    "author": "Diliff",
+    "url": "https://commons.wikimedia.org/wiki/File:Georgia_Aquarium_-_Ocean_Voyager_Tunnel_Jan_2006.jpg",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5/"
+  },
+  "airport": {
+    "file": "airport.jpg",
+    "alt": "机场的航站楼外停着几架客机，有的尾翼是红色的，有的是深蓝色的。",
+    "caption": "先找蓝白色的航站楼，再往左找停在楼外的客机。",
+    "author": "Ken Hodge",
+    "url": "https://commons.wikimedia.org/wiki/File:Darwin_Airport_Apron_and_Civil_Terminal_in_March_2012.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "observatory": {
+    "file": "observatory.jpg",
+    "alt": "树丛后面露出天文台的白色圆顶，圆顶左边打开了一道长长的口子。",
+    "caption": "沿着圆顶上的开口往上看，想想里面的望远镜能朝哪儿看。",
+    "author": "Coneslayer at English Wikipedia",
+    "url": "https://commons.wikimedia.org/wiki/File:P200_Dome_Open.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "skeleton": {
+    "file": "skeleton.jpg",
+    "alt": "展台上立着一副剑龙骨架，能看到张开的上下颌、弯曲的肋骨和背上竖起的骨板。",
+    "caption": "从头骨沿着脊柱往后找，看看背上的骨板哪里大，哪里小。",
+    "author": "Jeremy Knight",
+    "url": "https://commons.wikimedia.org/wiki/File:Stegosaurus_(Natural_History_Museum,_London).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "shark": {
+    "file": "shark.jpg",
+    "alt": "一条鲨鱼向右游，灰色的背上有三角形的鳍，微张的嘴里露出尖牙。",
+    "caption": "从嘴边往后看，先找眼睛，再找身体侧面一道道的鳃裂。",
+    "author": "Jeff Kubina",
+    "url": "https://commons.wikimedia.org/wiki/File:Carcharias_taurus_newport.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "runway": {
+    "file": "runway.jpg",
+    "alt": "灰色的机场跑道向远山延伸，近处画着一排白色长条和白色的“04 L”标记。",
+    "caption": "从近处的白色长条往远处看，用手指沿着跑道两边的白线划一划。",
+    "author": "Olivier Cleynen",
+    "url": "https://commons.wikimedia.org/wiki/File:Threshold_of_RWY_04L_at_NCE.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "telescope": {
+    "file": "telescope.jpg",
+    "alt": "圆顶下，天文望远镜的白色长镜筒架在深色支架上，上面还装着一支黑色的小镜筒。",
+    "caption": "先找白色的长镜筒，再找上面那支朝着相同方向的小镜筒。",
+    "author": "Fieldsde",
+    "url": "https://commons.wikimedia.org/wiki/File:Interior_view_of_dome_and_TAO_refractor_telescope,_used_for_hand-on_viewing_at_Stargazes_and_classes.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   }
 }
