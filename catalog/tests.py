@@ -272,6 +272,37 @@ class CatalogTests(PlatformFixture):
         self.assertEqual(len(response.context['entry_cards']),
                          Module.objects.filter(is_active=True).count() + len(SPECIAL_ENTRIES))
 
+    def test_home_batches_after_filtering_and_preserves_card_order(self):
+        for params in ({}, {'area': 'english'}):
+            with self.subTest(params=params):
+                response = self.client.get('/', params)
+                cards = response.context['entry_cards']
+                batches = response.context['entry_batches']
+                self.assertEqual([card for batch in batches for card in batch], cards)
+                self.assertTrue(all(len(batch) == 12 for batch in batches[:-1]))
+                self.assertTrue(1 <= len(batches[-1]) <= 12)
+                first, rest = response.content.decode().split('<template>', 1)
+                self.assertEqual(first.count('class="module-card '), 12)
+                self.assertEqual(rest.count('class="module-card '), len(cards) - 12)
+                self.assertContains(response, f'已显示 12 / {len(cards)} 个专题')
+                self.assertContains(response, 'home-topics.js')
+
+        short = self.client.get('/?area=history')
+        self.assertNotContains(short, '<template>')
+        self.assertNotContains(short, 'more-topics')
+        self.assertNotContains(short, 'home-topics.js')
+
+    def test_home_fallback_preserves_filter_but_does_not_follow_other_links(self):
+        response = self.client.get('/?area=english&grade=primary-4')
+        self.assertContains(response, 'href="?area=english&amp;grade=primary-4&amp;topics=all#modules-title"')
+        full = self.client.get('/?area=english&grade=primary-4&topics=all')
+        self.assertNotContains(full, '<template>')
+        self.assertNotContains(full, 'more-topics')
+        self.assertContains(full, 'class="module-card ', count=len(response.context['entry_cards']))
+        self.assertContains(full, 'href="/modules/english/?grade=primary-4"')
+        self.assertContains(full, 'href="?area=math&amp;grade=primary-4"')
+        self.assertNotContains(full, 'topics=all')
+
     def test_home_questionbank_special_entry_in_heading(self):
         """题库跨学科、内部再分领域：整体入口在专题区标题右侧特殊放置，网格不出现「挑战题库」卡；
         奥数挑战作为数学向专题单独上网格。"""

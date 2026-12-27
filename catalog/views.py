@@ -1,4 +1,5 @@
 import re
+from itertools import batched
 
 from django.core.paginator import Paginator
 from django.db.models import Q, Count
@@ -57,6 +58,7 @@ def _entry_cards(request, modules, counts):
     模板一个循环渲染；新增玩法只改注册表，不动模板。"""
     params = request.GET.copy()
     params.pop('area', None)  # 专题筛选不跟着进模块页链接
+    params.pop('topics', None)
     query = ('?' + params.urlencode()) if params else ''
     cards = []
     for module in modules:
@@ -79,6 +81,7 @@ def _entry_cards(request, modules, counts):
 def _area_url(request, area):
     """单选筛选的切换链接：替换 area 参数，保留书架的其他筛选。"""
     params = request.GET.copy()
+    params.pop('topics', None)
     if area:
         params['area'] = area
     else:
@@ -117,6 +120,8 @@ def home(request):
         area = 'science'
     selected = area if area in {card['area'] for card in all_cards} else ''
     entry_cards = [card for card in all_cards if not selected or card['area'] == selected]
+    # 12 张在 2、3、4、6 列下都能排满整行。无脚本时可通过普通链接查看全部。
+    entry_batches = [entry_cards] if request.GET.get('topics') == 'all' else list(batched(entry_cards, 12))
     digest = None
     incentive = None
     if request.user.is_authenticated:
@@ -126,6 +131,7 @@ def home(request):
         incentive = home_summary(request.user)
     return render(request, 'catalog/home.html', {
         'entry_cards': entry_cards,
+        'entry_batches': entry_batches,
         'entry_total': len(all_cards),
         'area_chips': _area_chips(request, all_cards, selected),
         'digest': digest,
