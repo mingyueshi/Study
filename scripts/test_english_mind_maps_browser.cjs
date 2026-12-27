@@ -28,6 +28,7 @@ async function open(page, map) {
     };
   });
   assert.equal(await page.locator('.mm-board .mm-lines path').count(), map.nodes.length);
+  assert.deepEqual(await page.locator('.mm-card .mm-ipa:visible').allTextContents(), map.nodes.map(node => `/${node.ipa}/`));
   assert.equal(await page.locator('.mm-card img').evaluateAll(images => images.every(img => img.naturalWidth && img.alt)), true);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   if (map.id === 'breakfast' || connectMaps.includes(map.id)) {
@@ -76,6 +77,7 @@ async function checkCards(page, map) {
 
 async function recall(page, map) {
   await mode(page, 'recall');
+  assert.equal(await page.locator('.mm-card .mm-ipa:visible').count(), 0);
   assert.equal(await page.locator('.mm-branch.is-blank').count(), map.nodes.length);
   const first = map.nodes[0];
   const toggle = page.getByRole('checkbox', {name: '只看照片'});
@@ -125,6 +127,7 @@ async function recall(page, map) {
 
 async function fit(page, map) {
   await mode(page, 'fit');
+  assert.equal(await page.locator('.mm-card .mm-ipa:visible').count(), 0);
   const [first, second] = map.nodes;
   await chip(page, first.id).press('Enter');
   await branch(page, second.id).locator('.mm-card').press('Enter');

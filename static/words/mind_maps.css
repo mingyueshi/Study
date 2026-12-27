@@ -157,7 +157,9 @@
 .mm-group { color: var(--label); font-size: calc(.76 * var(--base)); line-height: 1.5; font-weight: 750; padding-inline: 9px; margin-bottom: 4px; border-radius: 6px; background: color-mix(in srgb,var(--twig) 15%, var(--card)); }
 .mm-copy strong { font-size: clamp(calc(1.05 * var(--base)),calc(1.75cqw * var(--reading-scale, 1)),calc(1.62 * var(--base))); line-height: 1.17; font-weight: 760; text-wrap: balance; }
 .mm[data-map="letter"] .mm-branch:not(.is-blank) .mm-copy strong::first-letter { color: var(--label); text-decoration: underline; text-underline-offset: .13em; }
-.mm-zh { color: var(--muted); font-size: calc(.92 * var(--base)); }
+.mm-ipa, .mm-zh { color: var(--muted); font-size: calc(.92 * var(--base)); }
+.mm-ipa { line-height: 1.25; text-wrap: balance; }
+.mm:not([data-mode="look"]) .mm-ipa { display: none; }
 .mm .mm-audio, .mm .mm-hint, .mm .mm-close {
   display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
   background: var(--soft); color: var(--green); font-weight: 750;
@@ -312,6 +314,10 @@
   .mm .mm-hub { width: 20cqw; }
   .mm-branch :is(.mm-audio,.mm-hint) { top: 3px; right: 2px; }
   .mm-group { padding-inline: 6px; font-size: calc(.72 * var(--base)); }
+}
+@media (orientation:landscape) {
+  /* 给右上角的朗读按钮留出空间，长短语仍可用满整行。 */
+  .mm[data-mode="look"] .mm-copy { padding-block: 8px 0; }
 }
 @media (orientation:portrait) and (min-height: 1150px) {
   .mm .mm-branch.is-photo .mm-card img { height: clamp(170px, 27cqw, 300px); }

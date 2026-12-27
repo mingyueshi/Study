@@ -2,7 +2,7 @@
 {% block title %}{{ current.en }} · 英语单词思维导图 · 乐学堂{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'study_topics/reading.css' %}?v=37b1aaceb767">
-<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=931e28ee2172">
+<link rel="stylesheet" href="{% static 'words/mind_maps.css' %}?v=3e85981ee88d">
 <script src="{% static 'speech.js' %}" defer></script>
 <script src="{% static 'tts.js' %}" defer></script>
 <script src="{% static 'words/mind_maps.js' %}?v=744e5c25b282" defer></script>
@@ -185,7 +185,9 @@
               <button type="button" class="mm-card" aria-haspopup="dialog">
                 <img src="{{ node.photo.src }}" alt="{{ node.photo.alt }}">
                 <span class="mm-copy"><span class="mm-group">{{ node.group }}</span>
-                  <strong lang="en">{{ node.en }}</strong><span class="mm-zh">{{ node.zh }}</span>
+                  <strong lang="en">{{ node.en }}</strong>
+                  <span class="mm-ipa" lang="en">/{{ node.ipa }}/</span>
+                  <span class="mm-zh">{{ node.zh }}</span>
                 </span>
               </button>
               <button type="button" class="mm-audio" data-say="{{ node.en }}" aria-label="朗读 {{ node.en }}"><svg aria-hidden="true"><use href="#mm-sound"/></svg></button>
