@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "b4cd5edfdb5d3f36a24f78cdea257a3166553c1d",
+      "date": "2026-12-28",
+      "title": "完成词以类聚第八阶段并补齐英式音标"
+    },
+    {
       "revision": "9fdfb806997201ca4e42be2d649e60472a142456",
       "date": "2026-12-27",
       "title": "新增 join、cover、season 英语单词思维导图与合成词练习"
