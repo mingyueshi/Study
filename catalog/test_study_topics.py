@@ -837,8 +837,8 @@ class StudyTopicEntryTests(TestCase):
             with self.subTest(area=area):
                 response = self.client.get(reverse('home'), {'area': area})
                 self.assertEqual([card['url'] for card in response.context['entry_cards']], urls)
-                self.assertNotContains(response, 'href="?area=exploration"')
-                self.assertContains(response, 'href="?area=science" class="on"')
+                self.assertNotContains(response, 'href="?area=exploration#modules-title"')
+                self.assertContains(response, 'href="?area=science#modules-title" class="on"')
         assert_home_contains(self, 'icons/matter-lab.svg', 'icons/microbe.svg')
         for name in ('science-body', 'human-origins', 'mysteries', 'science-rumors'):
             response = self.client.get(reverse(name))
@@ -849,8 +849,8 @@ class StudyTopicEntryTests(TestCase):
             with self.subTest(area=area):
                 assert_home_contains(self, f'href="{reverse(route)}"', f'<h3>{title}</h3>', area=area)
                 response = self.client.get(reverse('home'), {'area': area})
-                self.assertNotContains(response, 'href="?area=astronomy"')
-                self.assertNotContains(response, 'href="?area=literature"')
+                self.assertNotContains(response, 'href="?area=astronomy#modules-title"')
+                self.assertNotContains(response, 'href="?area=literature#modules-title"')
 
     def test_history_and_geography_keep_their_primary_cards_first(self):
         for area, shown, hidden in (

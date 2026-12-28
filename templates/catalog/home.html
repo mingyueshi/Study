@@ -1,5 +1,6 @@
 {% extends 'base.html' %}{% load static %}
 {% block content %}
+<link rel="stylesheet" href="{% static 'home-topics.css' %}?v=1">
 <section class="hero">
   <div class="hero-copy"><p class="eyebrow">你的日常学习小天地</p><h1>今天，想探索<br><span>哪一种精彩？</span></h1><p class="lead">从课本里的一个知识点，到世界里的一个小问号。<br>选一本学习册，用自己的节奏慢慢读懂。</p><a class="button" href="#modules-title">开始探索 <span aria-hidden="true">↗</span></a></div>
   <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-bubble art-book"><img src="{% static 'icons/book.svg' %}" alt=""></div><div class="art-bubble art-globe"><img src="{% static 'icons/globe.svg' %}" alt=""></div><div class="art-bubble art-math"><img src="{% static 'icons/math.svg' %}" alt=""></div><span class="spark spark-one">✦</span><span class="spark spark-two">✧</span><span class="art-note">保持好奇，天天有新发现</span></div>
@@ -9,8 +10,30 @@
 {% elif incentive %}
 {% include 'includes/incentive_strip.html' %}
 {% endif %}
-<section class="modules-section" aria-labelledby="modules-title"><div class="section-heading"><div><p class="eyebrow">跟着兴趣出发</p><h2 id="modules-title">每一科，都有新发现</h2></div><div class="section-aside"><a class="special-entry" href="{% url 'questionbank' %}"><img src="{% static 'icons/quiz.svg' %}" alt="" width="30" height="30">挑战题库<span class="arrow" aria-hidden="true">→</span></a></div></div>
-<nav class="area-chips" aria-label="按学科筛选专题">{% for chip in area_chips %}<a href="{{ chip.url }}" {% if chip.on %}class="on" aria-current="page"{% endif %}>{{ chip.label }}<i>{{ chip.count }}</i></a>{% endfor %}</nav>
+<section class="modules-section" aria-labelledby="modules-title">
+<div class="section-heading">
+  <div><p class="eyebrow">跟着兴趣出发</p><h2 id="modules-title">每一科，都有新发现</h2></div>
+  <form class="topic-search" method="get" action="{% url 'home' %}#modules-title" role="search" aria-label="查找专题">
+    {% for key, values in search_params %}{% for value in values %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}{% endfor %}
+    <input type="search" name="topic" aria-label="专题关键词" maxlength="80" value="{{ topic_query }}" placeholder="{% if topic_groups %}输入单词、短语或知识点{% else %}输入专题名或关键词{% endif %}">
+    <button class="button small" type="submit">搜专题</button>
+  </form>
+  <div class="section-aside"><a class="special-entry" href="{% url 'questionbank' %}"><img src="{% static 'icons/quiz.svg' %}" alt="" width="30" height="30">挑战题库<span class="arrow" aria-hidden="true">→</span></a></div>
+</div>
+<nav class="area-chips" aria-label="按学科筛选专题">{% for chip in area_chips %}<a href="{{ chip.url }}#modules-title" {% if chip.on %}class="on" aria-current="page"{% endif %}>{{ chip.label }}<i>{{ chip.count }}</i></a>{% endfor %}</nav>
+{% if topic_groups %}
+<nav class="topic-groups" aria-label="英语专题分类">
+  {% for group in topic_groups %}
+  <a href="{% querystring group=group.key|default:None page=None topics=None %}#modules-title" {% if topic_group == group.key %}aria-current="page"{% endif %}>{{ group.label }} <span>{{ group.count }}</span></a>
+  {% endfor %}
+</nav>
+{% endif %}
+{% if topic_query %}
+<div class="topic-results">
+  <span>{% if entry_cards %}找到 {{ entry_page.paginator.count }} 个专题{% else %}没有找到相关专题，试试换个关键词或分类。{% endif %}</span>
+  <a href="{% url 'home' %}{% querystring topic=None page=None topics=None %}#modules-title">清除搜索</a>
+</div>
+{% endif %}
 <div class="module-grid" id="home-topics">
   {% include 'catalog/_entry_cards.html' %}
 </div>
@@ -22,7 +45,7 @@
 </nav>
 {% endif %}
 {% if next_url %}
-<script src="{% static 'home-topics.js' %}?v=2" defer></script>
+<script src="{% static 'home-topics.js' %}?v=3" defer></script>
 {% endif %}
 </section>
 {% endblock %}

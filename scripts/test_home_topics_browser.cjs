@@ -75,6 +75,35 @@ async function verifyRetry(browser) {
   await page.close();
 }
 
+async function verifySearch(browser, viewport) {
+  const page = await browser.newPage({viewport, reducedMotion: 'reduce'});
+  await page.goto(base);
+  await page.locator('.area-chips a').filter({hasText: '英语'}).click();
+  const groups = page.getByRole('navigation', {name: '英语专题分类'});
+  await groups.waitFor();
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), viewport.width);
+  await groups.getByText('单词与构词').click();
+  await page.locator('.topic-groups a[aria-current]').filter({hasText: '单词与构词'}).waitFor();
+  const search = page.getByRole('searchbox', {name: '专题关键词'});
+  await search.fill('时态');
+  await search.press('Enter');
+  await page.getByText(/没有找到相关专题/).waitFor();
+  await groups.getByText('全部英语').click();
+  await page.locator('#home-topics a[href="/english-timeline/"]').waitFor();
+  await page.getByText('清除搜索').click();
+  await page.locator(cards).nth(11).waitFor();
+  assert.equal(await search.inputValue(), '');
+  await search.fill('词根');
+  await page.getByRole('button', {name: '搜专题'}).click();
+  const result = page.locator('#home-topics a[href="/words/tree/"]');
+  await result.click();
+  await page.goBack();
+  await result.waitFor();
+  assert.equal(await search.inputValue(), '词根');
+  assert.equal(await page.locator(cards).count(), 1);
+  await page.close();
+}
+
 async function verifyManualAndBack(browser) {
   const page = await browser.newPage({reducedMotion: 'reduce'});
   await page.addInitScript(() => { delete window.IntersectionObserver; });
@@ -96,7 +125,7 @@ async function verifyManualAndBack(browser) {
   await page.waitForFunction(y => Math.abs(scrollY - y) < 5, position);
   assert.deepEqual(await links(page), before);
   assert.equal(new URL(page.url()).searchParams.get('area'), 'english');
-  await page.locator('.area-chips a[href="?area=history"]').click();
+  await page.locator('.area-chips a[href="?area=history#modules-title"]').click();
   assert.equal(await page.locator('#more-topics').isVisible(), false);
   await page.close();
 }
@@ -122,6 +151,7 @@ async function verifyWithoutJavaScript(browser) {
   try {
     for (const viewport of [{width: 1080, height: 1920}, {width: 1920, height: 1080}]) {
       await verifyScroll(browser, viewport);
+      await verifySearch(browser, viewport);
     }
     await verifyRetry(browser);
     await verifyManualAndBack(browser);

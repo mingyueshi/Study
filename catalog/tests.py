@@ -12,7 +12,7 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils.html import escape
 from config.test_helpers import home_pages, next_home_url
-from .entry_registry import SPECIAL_ENTRIES
+from .entry_registry import ENGLISH_TOPIC_GROUPS, SPECIAL_ENTRIES
 from .importing import import_snapshot
 from .models import ContentItem, Grade, Module, Placement, Stage, Subject, Textbook, TextbookBook, TextbookEdition, Unit, \
     published_items, published_textbook_books
@@ -295,7 +295,7 @@ class CatalogTests(PlatformFixture):
         self.assertNotContains(response, 'href="/words/tree/"')
         self.assertNotContains(response, 'topics=all')
         self.assertContains(response, 'href="/modules/english/?grade=primary-4"')
-        self.assertContains(response, 'href="?area=math&amp;grade=primary-4"')
+        self.assertContains(response, 'href="?area=math&amp;grade=primary-4#modules-title"')
         self.assertContains(response, 'home-topics.js')
         short = self.client.get('/?area=history')
         self.assertNotContains(short, 'more-topics')
@@ -319,7 +319,7 @@ class CatalogTests(PlatformFixture):
         self.assertEqual(payload['html'].count('class="module-card '), len(cards))
         self.assertContains(second, payload['html'])
         self.assertContains(second, 'rel="prev"')
-        self.assertContains(second, 'href="?area=math&amp;grade=primary-4"')
+        self.assertContains(second, 'href="?area=math&amp;grade=primary-4#modules-title"')
         self.assertNotContains(first, f'<h3>{escape(cards[0]["name"])}</h3>')
         self.assertNotContains(first, f'href="{cards[0]["url"]}"')
 
@@ -328,6 +328,41 @@ class CatalogTests(PlatformFixture):
         self.assertEqual(last.status_code, 200)
         self.assertEqual(last.json()['next_url'], '')
         self.assertIn(f'href="{reverse("words-tree")}"', last.json()['html'])
+
+    def test_english_groups_cover_every_entry_once(self):
+        cards = [card for page in home_pages(self, area='english') for card in page.context['entry_cards']]
+        keys = [card['key'] for card in cards]
+        self.assertCountEqual(keys, [key for _, _, entries in ENGLISH_TOPIC_GROUPS for key in entries])
+        for group, _, entries in ENGLISH_TOPIC_GROUPS:
+            with self.subTest(group=group):
+                response = self.client.get('/', {'area': 'english', 'group': group})
+                expected = [key for key in keys if key in entries]
+                self.assertEqual([card['key'] for card in response.context['entry_cards']], expected[:12])
+        self.assertNotContains(self.client.get('/?area=math&group=words'), '英语专题分类')
+
+    def test_search_across_english_pages_and_grammar_examples(self):
+        for term, first in [('词根', 'words-tree'), ('时态', 'english-timeline'), ('BORROW', 'english-borrow'),
+                            ('ｉｎ', 'english-prepositions'), ('look for', 'english-find'),
+                            ('don’t', 'english-negation'), ('borrow from', 'english-borrow')]:
+            with self.subTest(term=term):
+                page = self.client.get('/', {'topic': term})
+                self.assertEqual(page.context['entry_cards'][0]['key'], first)
+        page = self.client.get('/', {'area': 'english', 'group': 'words', 'topic': '时态'})
+        self.assertContains(page, '没有找到相关专题')
+        self.assertContains(page, '清除搜索')
+        self.assertNotContains(page, 'more-topics')
+        self.assertEqual(page.context['topic_groups'][0]['count'], 1)
+
+    def test_search_filters_before_paging_and_keeps_module_links_clean(self):
+        page = self.client.get('/', {'area': 'english', 'topic': '英语', 'grade': 'primary-4'})
+        self.assertContains(page, 'class="module-card ', count=12)
+        self.assertContains(page, 'href="/modules/english/?grade=primary-4"')
+        url = next_home_url(page)
+        self.assertEqual(parse_qs(urlsplit(url).query)['topic'], ['英语'])
+        data = self.client.get(url, headers={'Accept': 'application/json'}).json()
+        self.assertEqual(data['total'], page.context['entry_page'].paginator.count)
+        self.assertEqual(data['html'].count('class="module-card '), 12)
+        self.assertEqual(parse_qs(urlsplit(data['next_url']).query)['topic'], ['英语'])
 
     def test_home_questionbank_special_entry_in_heading(self):
         """题库跨学科、内部再分领域：整体入口在专题区标题右侧特殊放置，网格不出现「挑战题库」卡；

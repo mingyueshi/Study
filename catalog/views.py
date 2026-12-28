@@ -1,4 +1,5 @@
 import re
+import unicodedata
 
 from django.core.paginator import Paginator
 from django.db.models import Q, Count
@@ -10,7 +11,7 @@ from django.views.decorators.http import require_GET
 from django.views.decorators.vary import vary_on_headers
 from .english_word_links import english_word_expressions, english_word_links
 from .forms import CatalogFilter
-from .entry_registry import entry_for, special_entries
+from .entry_registry import ENGLISH_TOPIC_GROUPS, entry_for, special_entries
 from learning.models import Progress
 from learning.services import effective_status
 from lexicon.chinese import safe_word_item, safe_search, request_resolver, LessonResolver, presentation_tokens
@@ -69,7 +70,7 @@ def _entry_cards(modules, counts, params):
             url += query
         count = counts.get(module.pk, 0)
         cards.append({
-            'url': url, 'icon': module.icon, 'color_code': module.subject.code,
+            'key': module.code, 'url': url, 'icon': module.icon, 'color_code': module.subject.code,
             'subject_label': module.subject.name, 'area': module.subject.code,
             'name': module.name, 'blurb': module.description,
             'badge': f'{count} 本学习册' if count else (entry['tag'] if entry else '暂无匹配学习册'),
@@ -103,6 +104,47 @@ def _area_chips(params, cards, selected):
     return chips
 
 
+def _topic_text(text):
+    return unicodedata.normalize('NFKC', text).casefold().replace('’', "'")
+
+
+def _english_groups(cards, selected):
+    groups = [{'key': '', 'label': '全部英语', 'count': len(cards)}]
+    results = cards
+    for key, label, entries in ENGLISH_TOPIC_GROUPS:
+        members = [card for card in cards if card['key'] in entries]
+        if key == selected:
+            results = members
+        if members or key == selected:
+            groups.append({'key': key, 'label': label, 'count': len(members)})
+    return groups, results
+
+
+def _search_topics(cards, query):
+    """先查整个学科，再分页。标题中的单词排在简介和例句命中之前。"""
+    from grammar.navigation import load_navigation
+
+    terms = re.findall(r"[a-z]+(?:'[a-z]+)?|[\u4e00-\u9fff]+|[0-9]+", _topic_text(query))
+    if not terms:
+        return []
+    # 短词按完整单词查找，避免搜 in 时命中所有以 -ing 结尾的词。
+    short_words = {term for term in terms if re.fullmatch('[a-z]{1,3}', term)}
+    keywords = set(terms) - short_words
+    examples = {}
+    if any(card['area'] == 'english' for card in cards):
+        examples = {item['route']: f"{item['focus']} {item['sample']}" for item in load_navigation()['directory']}
+    titles, others = [], []
+    for card in cards:
+        title = _topic_text(card['name'])
+        fields = (title, card['subject_label'], card['blurb'], card['badge'], examples.get(card['key'], ''))
+        text = _topic_text(' '.join(fields))
+        words = set(re.findall(r"[a-z]+(?:'[a-z]+)?", text))
+        if short_words <= words and all(term in text for term in keywords):
+            matches = titles if all(term in title for term in terms) else others
+            matches.append(card)
+    return titles + others
+
+
 @never_cache
 @require_GET
 @vary_on_headers('Accept')
@@ -117,17 +159,36 @@ def home(request):
     params = request.GET.copy()
     params.pop('page', None)
     params.pop('topics', None)
+    params.pop('group', None)
+    params.pop('topic', None)
     all_cards = _entry_cards(modules, counts, params)
     area = params.get('area', '')
     if area == 'exploration':
         area = 'science'
     selected = area if area in {card['area'] for card in all_cards} else ''
     filtered = [card for card in all_cards if not selected or card['area'] == selected]
+    topic = request.GET.get('topic', '').strip()[:80]
+    if topic:
+        filtered = _search_topics(filtered, topic)
+        params['topic'] = topic
+    search_params = params.copy()
+    search_params.pop('topic', None)
+    groups = []
+    group = ''
+    if selected == 'english':
+        group = request.GET.get('group', '')
+        if group not in {key for key, _, _ in ENGLISH_TOPIC_GROUPS}:
+            group = ''
+        groups, filtered = _english_groups(filtered, group)
+        if group:
+            search_params['group'] = group
     # 12 张在 2、3、4、6 列下都能排满整行。
     page = Paginator(filtered, 12).get_page(request.GET.get('page'))
 
     def page_url(number):
         query = params.copy()
+        if group:
+            query['group'] = group
         query['page'] = number
         return '?' + query.urlencode() + '#modules-title'
 
@@ -151,6 +212,10 @@ def home(request):
         'entry_page': page,
         'entry_total': len(all_cards),
         'area_chips': _area_chips(params, all_cards, selected),
+        'topic_query': topic,
+        'topic_groups': groups,
+        'topic_group': group,
+        'search_params': search_params.lists(),
         'previous_url': page_url(page.previous_page_number()) if page.has_previous() else '',
         'next_url': next_url,
         'digest': digest,

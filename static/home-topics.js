@@ -72,6 +72,8 @@
 
   function startObserving() {
     if (window.scrollY <= 0) return;
+    // 学科切换和搜索会定位到专题区，等读者继续下滚再取下一批。
+    if (location.hash === '#modules-title' && grid.closest('section').getBoundingClientRect().top >= 0) return;
     window.removeEventListener('scroll', startObserving);
     scrolled = true;
     if (!loading && !failed && more.isConnected) observer.observe(more);

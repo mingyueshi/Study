@@ -1,0 +1,39 @@
+#modules-title { scroll-margin-top: 56px; }
+.modules-section .section-heading { align-items: center; flex-wrap: wrap; }
+.topic-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 340px;
+  max-width: 580px;
+  min-width: 0;
+  margin-inline-start: auto;
+}
+.topic-search .button { flex: none; }
+.topic-search input[type="search"] { min-height: 52px; padding-block: 9px; }
+.topic-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding-top: 12px;
+  margin: -8px 0 22px;
+  border-top: 1px solid var(--line);
+}
+.topic-groups a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: var(--green-dark);
+  font-size: 16px;
+  font-weight: 650;
+}
+.topic-groups span { font-size: 14px; font-weight: 500; }
+.topic-groups a:hover { background: var(--white); }
+.topic-groups a[aria-current] { background: var(--green); color: var(--white); }
+.topic-results { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-bottom: 18px; }
+.topic-results a { color: var(--green); font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 1150px) {
+  .topic-search { order: 1; flex-basis: 100%; max-width: none; }
+}

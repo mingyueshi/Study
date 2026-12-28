@@ -460,9 +460,32 @@ SPECIAL_ENTRIES = (
 )
 
 
+# 学习广场的英语分类。教材和学习模块使用模块 code，专题使用注册路由名。
+ENGLISH_TOPIC_GROUPS = (
+    ('basics', '教材与发音', ('english', 'phonetics')),
+    ('words', '单词与构词', ('words', 'word-mind-maps', 'words-tree', 'plurals')),
+    ('grammar', '语法与句型', (
+        'grammar', 'pronouns', 'english-mnemonics', 'english-timeline', 'english-sentence-lab',
+        'english-comparison', 'english-prepositions', 'english-negation',
+    )),
+    ('talk', '日常交流', (
+        'phrases', 'english-speaking', 'english-borrow', 'english-bring', 'english-good',
+    )),
+    ('travel', '出行与购物', (
+        'english-go', 'english-directions', 'english-catch', 'english-shop', 'english-buy',
+    )),
+    ('life', '生活与动作', (
+        'english-cut', 'english-melt', 'english-rise', 'english-pour', 'english-open',
+        'english-cook', 'english-clean', 'english-grow', 'english-wear',
+    )),
+    ('learning', '学习与比赛', ('english-learn', 'english-make', 'english-win')),
+    ('senses', '观察与感受', ('english-looking', 'english-find', 'english-senses')),
+)
+
+
 def special_entries():
     """解析好的首页专题卡列表，字段与模块卡完全同形，模板一个循环渲染。"""
-    return [{'url': reverse(spec['route']), 'icon': spec['icon'], 'color_code': spec['color'],
+    return [{'key': spec['route'], 'url': reverse(spec['route']), 'icon': spec['icon'], 'color_code': spec['color'],
              'subject_label': spec['subject'], 'area': spec['area'],
              'name': spec['name'], 'blurb': spec['blurb'], 'badge': spec['tag']}
             for spec in SPECIAL_ENTRIES]
