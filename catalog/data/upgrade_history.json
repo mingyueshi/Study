@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "f68de182be4a9ad315b883e08b5112acab34ad07",
+      "date": "2026-12-28",
+      "title": "修复发布镜像清理和爬虫规则误拦"
+    },
+    {
       "revision": "1ec1a8be35534a6e7ec73998332c47bdfefabcce",
       "date": "2026-12-28",
       "title": "首页专题改为服务端按需加载"
