@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "f3bca9ee8ef93089fddd956da1c5663d2fc61a01",
+      "date": "2026-12-28",
+      "title": "忽略仓库根目录下的 tmp 临时文件"
+    },
+    {
       "revision": "f68de182be4a9ad315b883e08b5112acab34ad07",
       "date": "2026-12-28",
       "title": "修复发布镜像清理和爬虫规则误拦"
