@@ -45,6 +45,11 @@ if args[:2] == ['image', 'inspect']:
     if ref == repo + ':local':
         print(image_id)
     elif '.RepoTags' in args[-2] and ref in known:
+        # Docker 26 returns []interface{} for a composite inspect template.
+        if 'join .RepoTags' in args[-2] or ref == os.environ.get('TEST_INSPECT_FAILED'):
+            sys.exit('cannot inspect tags')
+        if args[-2] != '{{.Id}}{{range .RepoTags}} {{.}}{{end}}':
+            sys.exit('unexpected tag format')
         print(known[ref], ref + (' other:keep' if ref == os.environ.get('TEST_PINNED') else ''))
     elif ref not in known:
         sys.exit(1)
@@ -124,6 +129,22 @@ if args[-1:] == ['deploy-backup']:
             removed = [call[-1] for call in calls if call[0:3] == ['docker', 'image', 'rm']]
             self.assertEqual(removed, [] if enabled == '0' else [tags[7]])
             self.assertEqual(history.read_text().splitlines(), ids[:-1])
+
+    def test_tag_inspection_failure_skips_deletion_and_warns(self):
+        repo = self.env['TEST_REPO']
+        ids = ['sha256:' + ch * 64 for ch in 'abcdef']
+        tags = [repo + ':deploy-success-' + value[7:] for value in ids]
+        history = self.root / 'lexuetang' / 'test-engine' / repo / 'successful-images'
+        history.parent.mkdir(parents=True)
+        history.write_text('\n'.join(ids) + '\n')
+        self.env.update(TEST_TAGS=json.dumps(dict(zip(tags, ids))), TEST_INSPECT_FAILED=tags[4])
+        result = subprocess.run(['make', 'apply', f'ENV_FILE={self.config}'], cwd=ROOT, env=self.env,
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('cannot inspect tags', result.stderr)
+        self.assertIn('告警', result.stderr)
+        calls = [json.loads(line) for line in self.trace.read_text().splitlines()]
+        self.assertFalse(any(call[:3] == ['docker', 'image', 'rm'] for call in calls))
 
     def test_changed_live_version_skips_registration_and_cleanup(self):
         self.env['TEST_LIVE_ID'] = 'sha256:' + 'b' * 64

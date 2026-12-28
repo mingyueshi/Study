@@ -10,8 +10,11 @@ upstream study_primary_app {
 map $http_user_agent $study_crawler {
     default 0;
     "" 1;
-    ~*(?:bot|spider|crawl|scrap(?:e|y|ing)|slurp|archiver|webcopier|httrack|headlesschrome|phantomjs) 1;
-    ~*(?:googleother|google-inspectiontool|google-extended|google-read-aloud|google-site-verification|googleproducer|mediapartners-google|apis-google|feedfetcher|bingpreview|yandex|sogou|baidupreview) 1;
+    # bot 作为标识后缀匹配。仅排除当前设备词，继续检查同一 UA 的其他爬虫标识。
+    ~*(?:^|[^a-z0-9])(?!cubot(?:[^a-z]|$))[a-z0-9]*bot(?:[^a-z]|$) 1;
+    ~*(?:googlebot|bingbot|gptbot|botify|spider|crawl|scrap(?:e|y|ing)|slurp|archiver|webcopier|httrack|headlesschrome|phantomjs) 1;
+    ~*(?:googleother|google-inspectiontool|google-extended|google-read-aloud|google-site-verification|googleproducer|mediapartners-google|apis-google|feedfetcher|bingpreview|baidupreview) 1;
+    ~*(?:yandex|sogou)(?!(?:mobile)?browser(?:[^a-z]|$)) 1;
     ~*(?:chatgpt-user|claude-user|claude-web|anthropic-ai|perplexity-user|mistralai-user|meta-externalagent|meta-externalfetcher|facebookexternalhit|facebookcatalog|amazon-kendra|cohere-ai|diffbot) 1;
     ~*(?:linkpreview|urlpreview|embedly|quora.link.preview|skypeuripreview|semrush|ahrefs|screaming.frog|dataforseo|sitebulb|netcraft|zgrab|aiohttp/) 1;
     ~*^(?:pinterest/|feedly/|whatsapp/|wget/|python-requests/|python-httpx/|python-urllib/|libwww-perl/|go-http-client/|node-fetch/) 1;

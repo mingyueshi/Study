@@ -80,7 +80,8 @@ while read -r id tag; do
     if ! printf '%s\n' "$digests" | awk -v prefix="$repo@" 'NF && index($0,prefix) != 1 {exit 1}'; then
         echo "保留 ${tag}：有其他仓库摘要引用。"; continue
     fi
-    refs=$(docker image inspect --format '{{.Id}} {{join .RepoTags " "}}' "$tag")
+    # Docker 26 的复合模板中 RepoTags 可能为 []interface{}，用 range 逐个输出并保留完整引用校验。
+    refs=$(docker image inspect --format '{{.Id}}{{range .RepoTags}} {{.}}{{end}}' "$tag")
     if [ "$refs" != "$id $tag" ]; then echo "保留 ${tag}：标签已变更或有其他标签引用。"; continue; fi
     if docker image rm --no-prune "$tag"; then echo "已移除过期成功标签 $tag"
     else warn "清理 $tag 失败，下次成功发布重试。"; fi

@@ -52,7 +52,7 @@ location / {
 
 多音字页 `/hanzi/polyphones/`、诗词目录 `/poetry/` 和数字编号的诗词详情页仅对不带 Cookie、Authorization 和非空 `study_return` 的 GET、HEAD 启用 gzip。扩展到其他域名时，确保 http 层的 map 变量和 upstream 名称唯一。
 
-Study 全站禁止爬取。宝塔完整配置在 HTTP 和 HTTPS 上直接提供 `/robots.txt`，对 `User-agent: *` 声明 `Disallow: /`。除该文件和证书验证路径外，入口对匹配 `$study_crawler` 的搜索、AI、预览和自动化客户端以及空 User-Agent 返回 403，覆盖页面、静态文件和接口。Django 容器内的健康探测不经过公网入口。普通访客仍可访问，伪装成普通浏览器的抓取可能无法识别。发布后检查 robots.txt 正文，并对比正常浏览器与爬虫标识的实际状态码。
+Study 全站禁止爬取。宝塔完整配置在 HTTP 和 HTTPS 上直接提供 `/robots.txt`，对 `User-agent: *` 声明 `Disallow: /`。除该文件和证书验证路径外，入口对匹配 `$study_crawler` 的搜索、AI、预览和自动化客户端以及空 User-Agent 返回 403，覆盖页面、静态文件和接口。Django 容器内的健康探测不经过公网入口。普通访客仍可访问，伪装成普通浏览器的抓取可能无法识别。发布后核对 robots.txt 正文、正常浏览器与爬虫的状态码。设备或浏览器名称如 CUBOT、SogouMobileBrowser 和 YandexBrowser 不应单独触发拦截，含爬虫标识的混合请求仍需拒绝。
 
 应用前先备份原站点配置，再替换并检查：
 
