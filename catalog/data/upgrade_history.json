@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "4499b624cb4eb8a79b294f932a3f429442e99411",
+      "date": "2026-12-28",
+      "title": "学习广场新增英语专题分类和中英文搜索"
+    },
+    {
       "revision": "f3bca9ee8ef93089fddd956da1c5663d2fc61a01",
       "date": "2026-12-28",
       "title": "忽略仓库根目录下的 tmp 临时文件"
