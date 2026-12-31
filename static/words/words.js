@@ -24,7 +24,8 @@
   const sceneWords = state.words.concat(state.extensions || []);
   const allWords = sceneWords.concat(state.textbook_words || []);
   const params = new URLSearchParams(location.search);
-  let stage = Object.hasOwn(stageLabels, params.get('stage')) ? params.get('stage') : 'primary';
+  // 默认「全部」，四个学段的词一起看；地址带 ?stage= 时按指定学段进入。
+  let stage = Object.hasOwn(stageLabels, params.get('stage')) ? params.get('stage') : 'all';
   const WORDS_BY_ID = new Map(allWords.map((word) => [word.id, word]));
   const units = new Map(state.scenarios.map((unit) => [unit.id, unit]));
   const wordsInUnit = new Map(state.scenarios.map(unit => [unit.id, []]));
