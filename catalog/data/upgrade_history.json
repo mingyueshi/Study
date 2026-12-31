@@ -2,6 +2,16 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "c863de16e0ed74ba3b586a69b219ce8fdaea7892",
+      "date": "2027-01-01",
+      "title": "场景单词补常见词到 2,644 个并去掉每场景 18 词上限"
+    },
+    {
+      "revision": "f94abaf3f2ec99ae2a530cc39309b8332b2efe1b",
+      "date": "2027-01-01",
+      "title": "场景单词默认学段改为全部"
+    },
+    {
       "revision": "4499b624cb4eb8a79b294f932a3f429442e99411",
       "date": "2026-12-28",
       "title": "学习广场新增英语专题分类和中英文搜索"
