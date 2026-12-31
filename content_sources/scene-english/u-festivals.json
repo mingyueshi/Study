@@ -19,7 +19,19 @@
     ["parade","/pəˈreɪd/","n. 游行；庆祝队伍","🥁",["join the parade","加入游行队伍"],["a colourful street parade","色彩缤纷的街头游行"]],
     ["costume","/ˈkɒstjuːm/","n. 节庆服装；戏服","👘",["wear a dragon costume","穿上龙形表演服"],["a prize for the best costume","最佳装扮奖"]],
     ["decorate","/ˈdekəreɪt/","v. 装饰","🎄",["decorate the hall with flowers","用鲜花装饰大厅"],["decorate biscuits with icing","用糖霜装饰饼干"]],
-    ["invitation","/ˌɪnvɪˈteɪʃn/","n. 邀请；请柬","💌",["send a party invitation","发出聚会请柬"],["accept an invitation","接受邀请"]]
+    ["invitation","/ˌɪnvɪˈteɪʃn/","n. 邀请；请柬","💌",["send a party invitation","发出聚会请柬"],["accept an invitation","接受邀请"]],
+    ["mooncake","/ˈmuːnkeɪk/","n. 月饼","🥮",["a mooncake for the Mid-Autumn Festival","中秋节吃的月饼"],["share a mooncake","分吃一块月饼"]],
+    ["envelope","/ˈenvələʊp/","n. 信封；红包","🧧",["a red envelope","红包"],["seal the envelope","封上信封"]],
+    ["couplet","/ˈkʌplət/","n. 对联","🟥",["Spring Festival couplets","春联"],["a pair of couplets","一副对联"]],
+    ["fireworks","/ˈfaɪəwɜːks/","n. 烟花","🎆",["watch the fireworks","看烟花"],["a fireworks display","烟花表演"]],
+    ["candle","/ˈkændl/","n. 蜡烛","🕯️",["blow out the candles","吹灭蜡烛"],["light a candle","点蜡烛"]],
+    ["ribbon","/ˈrɪbən/","n. 丝带","🎀",["a pink ribbon","粉色丝带"],["tie the gift with a ribbon","用丝带把礼物系起来"]],
+    ["present","/ˈpreznt/","n. 礼物","🎁",["a birthday present","生日礼物"],["wrap the present","包礼物"]],
+    ["celebration","/ˌselɪˈbreɪʃən/","n. 庆祝","🎉",["a birthday celebration","生日庆祝"],["in celebration of the New Year","为庆祝新年"]],
+    ["wreath","/riːθ/","n. 花环","🌿",["a Christmas wreath","圣诞花环"],["a wreath on the door","门上的花环"]],
+    ["cracker","/ˈkrækə/","n. 彩包爆竹；饼干","🧨",["pull a cracker","拉响彩包爆竹"],["a Christmas cracker","圣诞彩包爆竹"]],
+    ["pudding","/ˈpʊdɪŋ/","n. 布丁；甜点","🍮",["a Christmas pudding","圣诞布丁"],["rice pudding","大米布丁"]],
+    ["reindeer","/ˈreɪndɪə/","n. 驯鹿","🦌",["Santa's reindeer","圣诞老人的驯鹿"],["a herd of reindeer","一群驯鹿"]]
   ],
   "senior": [
     ["tradition","/trəˈdɪʃn/","n. 传统","🎊",["a family tradition","家庭传统"],["keep a tradition alive","把传统传承下去"]],
@@ -35,6 +47,18 @@
     ["festivity","/fesˈtɪvəti/","n. 欢庆；喜庆","🎊",["the streets full of festivity","充满喜庆气氛的街道"],["the festivity of the lantern show","灯会的欢庆气氛"]],
     ["feast","/fiːst/","n. 盛宴；节日大餐","🍽️",["prepare a feast for the whole family","为全家准备一顿盛宴"],["a feast of dumplings and fish","一顿有饺子和鱼的大餐"]],
     ["commemorate","/kəˈmeməreɪt/","v. 纪念","🕯️",["commemorate the poet with dragon boat races","举办龙舟赛纪念那位诗人"],["a plaque to commemorate the school","一块纪念这所学校的牌匾"]],
-    ["procession","/prəˈseʃən/","n. 游行队伍；行列","🎏",["watch the lantern procession","观看提灯游行"],["a procession through the main street","一支穿过大街的游行队伍"]]
+    ["procession","/prəˈseʃən/","n. 游行队伍；行列","🎏",["watch the lantern procession","观看提灯游行"],["a procession through the main street","一支穿过大街的游行队伍"]],
+    ["jubilee","/ˈdʒuːbɪliː/","n. 周年纪念","👑",["a golden jubilee","金禧纪念"],["celebrate the jubilee","庆祝周年纪念"]],
+    ["gala","/ˈɡɑːlə/","n. 盛会","🎊",["a charity gala","慈善晚会"],["a gala dinner","庆典晚宴"]],
+    ["bonfire","/ˈbɒnfaɪə/","n. 篝火","🔥",["a bonfire on the beach","海滩上的篝火"],["light a bonfire","点起篝火"]],
+    ["customary","/ˈkʌstəməri/","adj. 习惯上的","📜",["a customary greeting","惯常的问候"],["customary practice","惯例"]],
+    ["ritual","/ˈrɪtʃuəl/","n. 仪式；习惯","📿",["a morning ritual","晨间的固定习惯"],["an ancient ritual","古老的仪式"]],
+    ["observance","/əbˈzɜːvəns/","n. 庆祝；遵守","🪷",["the observance of the New Year","新年的庆祝"],["a religious observance","宗教仪式"]],
+    ["merriment","/ˈmerɪmənt/","n. 欢乐","😁",["an evening of merriment","欢乐的夜晚"],["laughter and merriment","欢声笑语"]],
+    ["revelry","/ˈrevlri/","n. 狂欢","🪅",["midnight revelry","午夜狂欢"],["join the revelry","加入狂欢"]],
+    ["jubilant","/ˈdʒuːbɪlənt/","adj. 欢欣鼓舞的","🎺",["a jubilant crowd","欢腾的人群"],["jubilant fans","欢欣鼓舞的球迷"]],
+    ["commemoration","/kəˌmeməˈreɪʃən/","n. 纪念","🎖️",["a commemoration of the fallen","对逝者的纪念"],["in commemoration of the victory","为纪念胜利"]],
+    ["eve","/iːv/","n. 前夕","🌙",["New Year's Eve","除夕"],["on the eve of the festival","节日前夜"]],
+    ["centennial","/senˈteniəl/","n. 一百周年","💯",["a centennial celebration","百年庆典"],["the school's centennial","学校百年校庆"]]
   ]
 }

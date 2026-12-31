@@ -19,7 +19,22 @@
     ["pull","/pʊl/","v. 拉；拖","🪢",["pull a chair closer","把椅子拉近一点"],["pull the rope together","一起拉绳子"]],
     ["throw","/θrəʊ/","v. 扔；投","🤾",["throw a ball to me","把球扔给我"],["throw away the wrapper","扔掉包装纸"]],
     ["catch","/kætʃ/","v. 接住；抓住","🧤",["catch a falling cup","接住掉下来的杯子"],["catch the ball with both hands","双手接球"]],
-    ["climb","/klaɪm/","v. 攀登；爬","🧗",["climb the stairs","上楼梯"],["climb into bed","爬上床"]]
+    ["climb","/klaɪm/","v. 攀登；爬","🧗",["climb the stairs","上楼梯"],["climb into bed","爬上床"]],
+    ["hop","/hɒp/","v. 单脚跳","🐇",["hop like a bunny","像小兔子一样跳"],["hop over the puddle","跳过水坑"]],
+    ["skip","/skɪp/","v. 蹦蹦跳跳；跳绳","🎀",["skip down the street","蹦蹦跳跳地沿街走"],["skip rope","跳绳"]],
+    ["kick","/kɪk/","v. 踢","⚽",["kick the ball","踢球"],["kick off your shoes","踢掉鞋子"]],
+    ["clap","/klæp/","v. 鼓掌","👏",["clap your hands","拍手"],["clap for the performers","为表演者鼓掌"]],
+    ["dig","/dɪɡ/","v. 挖","⛏️",["dig a hole","挖一个洞"],["dig in the sand","在沙子里挖"]],
+    ["pour","/pɔː/","v. 倒；灌","🫗",["pour the milk","倒牛奶"],["pour water into the glass","往杯子里倒水"]],
+    ["fix","/fɪks/","v. 修理","🔧",["fix the bike","修理自行车"],["fix a leaking tap","修理漏水的水龙头"]],
+    ["shake","/ʃeɪk/","v. 摇；抖动","🫨",["shake the bottle","摇瓶子"],["shake hands","握手"]],
+    ["yawn","/jɔːn/","v. 打哈欠","🥱",["yawn in class","在课堂上打哈欠"],["yawn and stretch","打哈欠伸懒腰"]],
+    ["sit","/sɪt/","v. 坐","🪑",["sit down","坐下"],["sit on the floor","坐在地上"]],
+    ["stand","/stænd/","v. 站","🧍",["stand up","起立"],["stand in a line","站成一排"]],
+    ["draw","/drɔː/","v. 画","🖍️",["draw a picture","画一幅画"],["draw with crayons","用蜡笔画画"]],
+    ["lie","/laɪ/","v. 躺","🛋️",["lie on the sofa","躺在沙发上"],["lie down and rest","躺下休息"]],
+    ["kneel","/niːl/","v. 跪","🧎",["kneel on the floor","跪在地上"],["kneel down to tie your shoes","跪下来系鞋带"]],
+    ["bounce","/baʊns/","v. 弹跳","⚽",["bounce the ball","拍球"],["bounce up and down","上下弹跳"]]
   ],
   "senior": [
     ["stretch","/stretʃ/","v. 伸展；伸手够","🤸",["stretch your arms above your head","双臂向上伸过头顶"],["stretch across the table for the salt","探身去够桌对面的盐"]],
@@ -35,6 +50,18 @@
     ["crouch","/kraʊtʃ/","v. 蹲下；俯身","🧎",["crouch down to tie a shoelace","蹲下来系鞋带"],["crouch behind the wall","蹲在墙后面"]],
     ["tiptoe","/ˈtɪptəʊ/","v. 踮着脚走","🩰",["tiptoe past the sleeping baby","踮着脚走过熟睡的婴儿"],["tiptoe downstairs for a snack","踮着脚下楼找点心"]],
     ["savour","/ˈseɪvə/","v. 品味；享用","🍲",["savour every bite of the cake","细细品味每一口蛋糕"],["savour the quiet morning","享受安静的早晨"]],
-    ["scramble","/ˈskræməl/","v. 快速攀爬；争先恐后","🧗",["scramble up the steep hill","爬上陡峭的小山"],["scramble for the best seats","争抢最好的座位"]]
+    ["scramble","/ˈskræməl/","v. 快速攀爬；争先恐后","🧗",["scramble up the steep hill","爬上陡峭的小山"],["scramble for the best seats","争抢最好的座位"]],
+    ["waddle","/ˈwɒdl/","v. 摇摇摆摆地走","🦆",["ducklings waddle","小鸭子摇摇摆摆地走"],["waddle along the shore","摇摇摆摆地在岸边走"]],
+    ["hobble","/ˈhɒbl/","v. 一瘸一拐地走","🦴",["hobble home","一瘸一拐地走回家"],["hobble on a sprained ankle","扭着脚踝一瘸一拐地走"]],
+    ["twirl","/twɜːl/","v. 旋转","🌀",["twirl around","转身旋转"],["twirl the ribbon","转动丝带"]],
+    ["flick","/flɪk/","v. 轻弹；轻按","💫",["flick the switch","轻按开关"],["flick through a magazine","浏览杂志"]],
+    ["squat","/skwɒt/","v. 蹲","🏋️",["squat down","蹲下"],["squat by the fire","蹲在火边"]],
+    ["wring","/rɪŋ/","v. 拧；绞","🧦",["wring out the cloth","把布拧干"],["wring your hands","搓手"]],
+    ["pirouette","/ˌpɪruˈet/","v. 用脚尖旋转","🩰",["pirouette on one toe","用脚尖旋转"],["pirouette across the stage","在舞台上旋转"]],
+    ["shudder","/ˈʃʌdə/","v. 发抖","🥶",["shudder at the thought","一想到就发抖"],["shudder in the cold","冷得发抖"]],
+    ["trudge","/trʌdʒ/","v. 步履艰难地走","🥾",["trudge through the snow","在雪地里艰难前行"],["trudge home","拖着脚步回家"]],
+    ["saunter","/ˈsɔːntə/","v. 漫步","🚶",["saunter into the room","慢悠悠地走进房间"],["saunter along the beach","沿着海滩漫步"]],
+    ["lurch","/lɜːtʃ/","v. 突然前倾；摇晃","🚌",["the bus lurches forward","公交车突然向前一冲"],["lurch to a stop","猛地停住"]],
+    ["slither","/ˈslɪðə/","v. 滑行；蜿蜒滑动","🐍",["snakes slither","蛇滑行"],["slither down the slope","滑下坡"]]
   ]
 }

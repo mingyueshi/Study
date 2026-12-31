@@ -18,7 +18,19 @@
     ["busy","/ˈbɪzi/","adj. 忙碌的","🏃",["a busy week","忙碌的一周"],["be busy with homework","忙着做家庭作业"]],
     ["free","/friː/","adj. 有空的；空闲的","🛋️",["a free afternoon","一个空闲的下午"],["Are you free on Friday?","你星期五有空吗？"]],
     ["twice","/twaɪs/","adv. 两次","✌️",["twice a week","每周两次"],["check the date twice","核对两遍日期"]],
-    ["arrange","/əˈreɪndʒ/","v. 安排；约定","📋",["arrange a meeting","安排一次会议"],["arrange to meet after school","约好放学后见面"]]
+    ["arrange","/əˈreɪndʒ/","v. 安排；约定","📋",["arrange a meeting","安排一次会议"],["arrange to meet after school","约好放学后见面"]],
+    ["tonight","/təˈnaɪt/","adv. 今晚","🌙",["see you tonight","今晚见"],["tonight's meeting","今晚的会议"]],
+    ["once","/wʌns/","adv. 一次；曾经","☝️",["once more","再来一次"],["once upon a time","很久以前"]],
+    ["everyday","/ˈevrideɪ/","adj. 每天的；日常的","☑️",["everyday life","日常生活"],["everyday clothes","日常穿的衣服"]],
+    ["sometime","/ˈsʌmtaɪm/","adv. 某个时候","🤔",["come over sometime","改天过来玩"],["sometime next week","下周某个时候"]],
+    ["spare","/speə/","adj. 空闲的；多余的","🧰",["spare time","空闲时间"],["a spare key","备用钥匙"]],
+    ["errand","/ˈerənd/","n. 差事；跑腿","🏃",["run errands","跑腿办事"],["errands for grandma","帮奶奶跑腿"]],
+    ["hobby","/ˈhɒbi/","n. 爱好","🎨",["a hobby group","兴趣小组"],["take up a hobby","培养一个爱好"]],
+    ["sleepover","/ˈsliːpəʊvə/","n. 在朋友家过夜的聚会","🛌",["a sleepover at a friend's house","在朋友家过夜的聚会"],["invite friends for a sleepover","请朋友来家里过夜"]],
+    ["someday","/ˈsʌmdeɪ/","adv. 将来某一天","🌠",["someday I will travel","总有一天我要去旅行"],["someday soon","不久的某一天"]],
+    ["outing","/ˈaʊtɪŋ/","n. 出游；外出","🚶",["a family outing","家庭出游"],["a school outing","学校组织的外出活动"]],
+    ["afterwards","/ˈɑːftəwədz/","adv. 之后","⏭️",["soon afterwards","不久之后"],["afterwards we went home","之后我们就回家了"]],
+    ["volunteer","/ˌvɒlənˈtɪə/","n. 志愿者；v. 自愿做","🙌",["a weekend volunteer","周末做志愿者"],["volunteer at the food bank","在食物银行做志愿者"]]
   ],
   "senior": [
     ["schedule","/ˈʃedjuːl/","n. 日程表；进度安排","🗓️",["a weekly schedule","一周的日程表"],["finish ahead of schedule","提前完成"]],
@@ -34,6 +46,18 @@
     ["consecutive","/kənˈsekjətɪv/","adj. 连续的","📅",["rain for three consecutive days","连续三天下雨"],["consecutive weekends at home","连续几个周末待在家里"]],
     ["recurring","/rɪˈkɜːrɪŋ/","adj. 反复出现的；周期性的","🔁",["a recurring appointment on Mondays","每周一固定的预约"],["recurring dreams about flying","反复出现的飞行梦"]],
     ["overlap","/ˌəʊvəˈlæp/","v. 部分重叠；交叠","🗓️",["the two lessons overlap on Friday","这两节课在周五有重叠"],["my holiday overlaps with yours","我的假期和你的有一段重合"]],
-    ["weeknight","/ˈwiːknaɪt/","n. 工作日的晚上","🌙",["stay in on a weeknight","工作日的晚上待在家里"],["go to bed early on weeknights","工作日的晚上早点睡"]]
+    ["weeknight","/ˈwiːknaɪt/","n. 工作日的晚上","🌙",["stay in on a weeknight","工作日的晚上待在家里"],["go to bed early on weeknights","工作日的晚上早点睡"]],
+    ["fortnightly","/ˈfɔːtnaɪtli/","adv. 每两周","📆",["a fortnightly meeting","每两周一次的会议"],["published fortnightly","每两周出版一次"]],
+    ["midweek","/ˌmɪdˈwiːk/","n. 周中","🗓️",["midweek matches","周中的比赛"],["travel midweek","周中出行"]],
+    ["habitual","/həˈbɪtʃuəl/","adj. 习惯性的","🔄",["a habitual liar","惯于说谎的人"],["habitual behaviour","习惯性行为"]],
+    ["recurrent","/rɪˈkʌrənt/","adj. 反复出现的","🔁",["a recurrent problem","反复出现的问题"],["recurrent dreams","反复做的梦"]],
+    ["sporadic","/spəˈrædɪk/","adj. 零星的","🌦️",["sporadic fighting","零星的战斗"],["sporadic outbursts","零星的爆发"]],
+    ["biweekly","/baɪˈwiːkli/","adv. 每两周；每周两次","🗂️",["a biweekly meeting","双周例会"],["published biweekly","每两周出版一次"]],
+    ["intermittent","/ˌɪntəˈmɪtənt/","adj. 断断续续的","⚡",["intermittent rain","断断续续的雨"],["intermittent power cuts","时断时续的停电"]],
+    ["hectic","/ˈhektɪk/","adj. 忙碌的","🌀",["a hectic week","忙碌的一周"],["a hectic schedule","排得满满的日程"]],
+    ["mundane","/mʌnˈdeɪn/","adj. 平凡的；平淡的","🧱",["mundane tasks","平淡琐碎的任务"],["a mundane routine","平淡的日常"]],
+    ["monotonous","/məˈnɒtənəs/","adj. 单调的","📉",["a monotonous voice","单调的声音"],["monotonous work","单调的工作"]],
+    ["relentless","/rɪˈlentləs/","adj. 不停歇的","🌊",["relentless rain","下个不停的雨"],["a relentless schedule","一刻不停的时间表"]],
+    ["leisure","/ˈleʒə/","n. 闲暇","☕",["leisure time","闲暇时间"],["leisure activities","休闲活动"]]
   ]
 }

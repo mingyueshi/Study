@@ -19,7 +19,19 @@
     ["dive","/daɪv/","v. 潜水；潜入水中","🤿",["dive below the surface","潜到水面以下"],["learn to dive","学潜水"]],
     ["deep","/diːp/","adj. 深的","🐋",["deep water","深水"],["How deep is the sea?","海有多深？"]],
     ["fin","/fɪn/","n. 鳍","🦈",["a fin above the water","露出水面的鳍"],["a pair of fins","一对鳍"]],
-    ["seal","/siːl/","n. 海豹","🦭",["a seal on the ice","冰面上的一只海豹"],["watch seals from a boat","在船上观察海豹"]]
+    ["seal","/siːl/","n. 海豹","🦭",["a seal on the ice","冰面上的一只海豹"],["watch seals from a boat","在船上观察海豹"]],
+    ["shore","/ʃɔː/","n. 岸；海滨","🏖️",["walk along the shore","沿着岸边散步"],["shells washed up on the shore","被冲上岸的贝壳"]],
+    ["seagull","/ˈsiːɡʌl/","n. 海鸥","🕊️",["a seagull swooping for chips","俯冲下来抢薯条的海鸥"],["seagulls circling the harbour","在港口上空盘旋的海鸥"]],
+    ["seahorse","/ˈsiːhɔːs/","n. 海马","🐠",["a male seahorse carrying its young","带着宝宝的雄海马"],["a seahorse gripping a strand of seaweed","抓着一根海草的海马"]],
+    ["seaweed","/ˈsiːwiːd/","n. 海藻；海草","🌿",["dried seaweed wrapped around rice","包着米饭的海苔"],["seaweed swaying in the shallows","在浅水里摇摆的海草"]],
+    ["splash","/splæʃ/","v. 溅起水花；泼","💦",["dolphins splash in the waves","海豚在浪花里溅起水花"],["splash water on your face","往脸上泼水"]],
+    ["float","/fləʊt/","v. 漂浮","🛟",["leaves float on the pond","叶子浮在池塘上"],["logs float down the river","木头顺流漂下"]],
+    ["surf","/sɜːf/","v. 冲浪","🏄",["learn to surf in the summer","在夏天学冲浪"],["surf the waves off the beach","在海边的浪上冲浪"]],
+    ["anchor","/ˈæŋkə/","n. 锚","⚓",["drop anchor in the bay","在海湾里抛锚"],["pull up the anchor","起锚"]],
+    ["harbour","/ˈhɑːbə/","n. 港口","🚢",["fishing boats in the harbour","港口里的渔船"],["a safe harbour from the storm","躲避风暴的安全港湾"]],
+    ["pier","/pɪə/","n. 栈桥；码头","🛳️",["stroll along the pier","沿着栈桥散步"],["a pier stretching into the sea","一直伸到海里的栈桥"]],
+    ["sail","/seɪl/","v. 乘船航行","⛵",["sail across the bay","乘船横渡海湾"],["sail round the island in a yacht","乘帆船环岛航行"]],
+    ["lighthouse","/ˈlaɪthaʊs/","n. 灯塔","🗼",["a lighthouse on the cliff","悬崖上的灯塔"],["the beam from the lighthouse","灯塔射出的光束"]]
   ],
   "senior": [
     ["marine","/məˈriːn/","adj. 海洋的；海生的","🐬",["marine life","海洋生物"],["protect the marine environment","保护海洋环境"]],
@@ -35,6 +47,18 @@
     ["crustacean","/krʌˈsteɪʃən/","n. 甲壳类动物","🦀",["a crustacean with ten legs","有十条腿的甲壳类动物"],["crabs and lobsters are crustaceans","蟹和龙虾是甲壳类动物"]],
     ["mollusc","/ˈmɒləsk/","n. 软体动物","🐚",["an octopus is a mollusc","章鱼是软体动物"],["a mollusc with a spiral shell","带螺旋形贝壳的软体动物"]],
     ["typhoon","/taɪˈfuːn/","n. 台风","🌀",["a typhoon approaches the coast","台风逼近海岸"],["classes stop during the typhoon","台风期间停课"]],
-    ["submarine","/ˈsʌbməriːn/","n. 潜艇","⚓",["a submarine dives beneath the waves","潜艇潜到海浪之下"],["a yellow submarine","一艘黄色潜艇"]]
+    ["submarine","/ˈsʌbməriːn/","n. 潜艇","⚓",["a submarine dives beneath the waves","潜艇潜到海浪之下"],["a yellow submarine","一艘黄色潜艇"]],
+    ["seabed","/ˈsiːbed/","n. 海床；海底","🪸",["starfish on the seabed","海床上的海星"],["explore the seabed in a submarine","乘潜水器探索海底"]],
+    ["undertow","/ˈʌndətəʊ/","n. 离岸回流","🌀",["a strong undertow near the pier","栈桥附近强劲的回流"],["beware of the undertow","当心离岸回流"]],
+    ["barnacle","/ˈbɑːnəkl/","n. 藤壶","🦪",["barnacles clinging to the rocks","附着在岩石上的藤壶"],["barnacles on a whale's skin","长在鲸鱼皮肤上的藤壶"]],
+    ["driftwood","/ˈdrɪftwʊd/","n. 浮木","🪵",["a pile of driftwood on the beach","海滩上的一堆浮木"],["make a frame from driftwood","用浮木做个相框"]],
+    ["riptide","/ˈrɪptaɪd/","n. 激流；裂流","🌊",["swimmers caught in a riptide","被激流困住的游泳者"],["a riptide pulling swimmers out to sea","把游泳者卷向大海的激流"]],
+    ["brine","/braɪn/","n. 盐水","🧂",["pickle cucumbers in brine","把黄瓜泡在盐水里腌"],["soak the cheese in brine","把奶酪泡在盐水里"]],
+    ["invertebrate","/ɪnˈvɜːtɪbrət/","n. 无脊椎动物","🪼",["a jellyfish is an invertebrate","水母是无脊椎动物"],["marine invertebrates without a backbone","没有脊柱的海洋无脊椎动物"]],
+    ["tidal","/ˈtaɪdl/","adj. 潮汐的","🌗",["a tidal pool full of hermit crabs","满是寄居蟹的潮池"],["the tidal range of the bay","海湾的潮差"]],
+    ["shoal","/ʃəʊl/","n. 鱼群","🐟",["a shoal of silver fish","一群银色的鱼"],["a shoal of herring","一群鲱鱼"]],
+    ["flotsam","/ˈflɒtsəm/","n. 漂浮的杂物","🗑️",["flotsam washed up on the shore","被冲上岸的漂浮杂物"],["seabirds tangled in plastic flotsam","被塑料漂浮物缠住的海鸟"]],
+    ["pelagic","/pəˈlædʒɪk/","adj. 远洋的","🔵",["pelagic fish such as tuna","金枪鱼这类远洋鱼"],["pelagic birds spend months at sea","远洋海鸟一连数月都在海上"]],
+    ["cetacean","/sɪˈteɪʃən/","n. 鲸类动物","🐋",["whales and dolphins are cetaceans","鲸和海豚都是鲸类动物"],["a cetacean surfacing to breathe","浮出水面呼吸的鲸类动物"]]
   ]
 }

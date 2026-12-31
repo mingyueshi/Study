@@ -20,7 +20,22 @@
     ["meal","/miːl/","n. 一餐；饭","🍱",["a hot meal","一顿热饭"],["share a meal with friends","和朋友一起吃顿饭"]],
     ["order","/ˈɔːdə/","v. 点餐；订购","🧾",["order some noodles","点些面条"],["order a pizza online","在网上订一个比萨"]],
     ["salty","/ˈsɔːlti/","adj. 咸的","🧂",["a salty sauce","咸味酱汁"],["too salty for me","对我来说太咸"]],
-    ["taste","/teɪst/","v. 尝；尝起来","👅",["taste the soup","尝尝汤"],["taste a little sour","尝起来有点酸"]]
+    ["taste","/teɪst/","v. 尝；尝起来","👅",["taste the soup","尝尝汤"],["taste a little sour","尝起来有点酸"]],
+    ["pork","/pɔːk/","n. 猪肉","🥓",["roast pork","烤猪肉"],["pork dumplings","猪肉饺子"]],
+    ["mutton","/ˈmʌtn/","n. 羊肉","🐑",["mutton stew","炖羊肉"],["a leg of mutton","一只羊腿"]],
+    ["meat","/miːt/","n. 肉","🥩",["a slice of meat","一片肉"],["fresh meat from the butcher","肉铺里的鲜肉"]],
+    ["shrimp","/ʃrɪmp/","n. 虾；小虾","🦐",["fried shrimp","炸虾"],["a bowl of shrimp noodles","一碗虾仁面"]],
+    ["tofu","/ˈtəʊfuː/","n. 豆腐","🥡",["mapo tofu","麻婆豆腐"],["soft tofu in soup","汤里的嫩豆腐"]],
+    ["dumpling","/ˈdʌmplɪŋ/","n. 饺子；团子","🥟",["boil the dumplings","把饺子煮熟"],["a plate of dumplings","一盘饺子"]],
+    ["porridge","/ˈpɒrɪdʒ/","n. 粥；燕麦粥","🥣",["a bowl of porridge","一碗粥"],["stir the porridge","搅拌粥"]],
+    ["sugar","/ˈʃʊɡə/","n. 糖","🍬",["a spoonful of sugar","一勺糖"],["too much sugar in the drink","饮料里糖太多"]],
+    ["salt","/sɔːlt/","n. 盐","🧂",["a pinch of salt","一撮盐"],["dissolve the salt in water","让盐在水里溶化"]],
+    ["oil","/ɔɪl/","n. 油","🫒",["cooking oil","食用油"],["heat the oil in the pan","把锅里的油烧热"]],
+    ["sauce","/sɔːs/","n. 酱；调味汁","🥫",["soy sauce","酱油"],["tomato sauce","番茄酱"]],
+    ["delicious","/dɪˈlɪʃəs/","adj. 美味的","😋",["a delicious meal","一顿美餐"],["delicious and healthy","美味又健康"]],
+    ["spicy","/ˈspaɪsi/","adj. 辛辣的","🌶️",["spicy hotpot","麻辣火锅"],["a spicy sauce","辣酱"]],
+    ["bitter","/ˈbɪtə/","adj. 苦的","🍵",["bitter medicine","苦药"],["the coffee is bitter","咖啡是苦的"]],
+    ["tasty","/ˈteɪsti/","adj. 好吃的","😋",["a tasty meal","一顿美餐"],["tasty dumplings","好吃的饺子"]]
   ],
   "senior": [
     ["ingredient","/ɪnˈɡriːdiənt/","n. 原料；配料","🍅",["the main ingredient","主要原料"],["mix the dry ingredients","混合干性原料"]],
@@ -36,6 +51,19 @@
     ["spice","/spaɪs/","n. 香料；调味品","🌶️",["add spice to the soup","给汤加香料"],["a spice market with piles of pepper","堆满胡椒的香料市场"]],
     ["staple","/ˈsteɪpəl/","n. 主食；主要产品","🍚",["rice is a staple food here","大米是这里的主食"],["a staple of the local diet","当地饮食的主食"]],
     ["simmer","/ˈsɪmə/","v. 用文火慢煮","🍲",["simmer the soup for an hour","把汤用文火炖一个小时"],["leave the stew to simmer","让炖菜慢慢煨着"]],
-    ["leftover","/ˈleftəʊvə/","n. 剩菜；残留物","🍱",["eat the leftovers for lunch","把剩菜当午饭吃"],["leftover rice for fried rice","用剩米饭做炒饭"]]
+    ["leftover","/ˈleftəʊvə/","n. 剩菜；残留物","🍱",["eat the leftovers for lunch","把剩菜当午饭吃"],["leftover rice for fried rice","用剩米饭做炒饭"]],
+    ["steam","/stiːm/","v. 蒸","♨️",["steam the fish","把鱼蒸熟"],["steam the buns","蒸馒头"]],
+    ["bake","/beɪk/","v. 烤；烘焙","🧁",["bake a cake","烤一个蛋糕"],["bake bread in the oven","用烤箱烤面包"]],
+    ["roast","/rəʊst/","v. 烤（肉等）","🍗",["roast a chicken","烤一只鸡"],["roast the vegetables","烤蔬菜"]],
+    ["grill","/ɡrɪl/","v. 烧烤","🍖",["grill the meat","烤肉"],["grill sausages","烤香肠"]],
+    ["broth","/brɒθ/","n. 清汤","🍲",["a clear broth","清汤"],["chicken broth","鸡汤"]],
+    ["stew","/stjuː/","n. 炖菜","🥘",["beef stew","炖牛肉"],["a hearty stew","一锅丰盛的炖菜"]],
+    ["mince","/mɪns/","v. 剁碎；绞碎","🔪",["mince the garlic","把大蒜剁碎"],["mince pork for the filling","把猪肉剁成馅"]],
+    ["seasoning","/ˈsiːzənɪŋ/","n. 调味料","🫙",["add seasoning to taste","按口味加调料"],["a blend of seasonings","混合调味料"]],
+    ["appetiser","/ˈæpɪtaɪzə/","n. 开胃菜","🥗",["a cold appetiser","一道冷开胃菜"],["appetisers before the main course","主菜前的开胃菜"]],
+    ["tender","/ˈtendə/","adj. 嫩的","🥕",["tender meat","嫩肉"],["tender and juicy","鲜嫩多汁"]],
+    ["crispy","/ˈkrɪspi/","adj. 酥脆的","🍟",["crispy duck","脆皮鸭"],["crispy fried chicken","炸酥鸡"]],
+    ["savoury","/ˈseɪvəri/","adj. 咸味的","🫑",["a savoury snack","咸味小吃"],["savoury pancakes","咸味煎饼"]],
+    ["greasy","/ˈɡriːsi/","adj. 油腻的","🍟",["greasy fingers","油腻的手指"],["a greasy pan","油腻的平底锅"]]
   ]
 }

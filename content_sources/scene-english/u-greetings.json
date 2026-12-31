@@ -19,7 +19,19 @@
     ["introduce","/ˌɪntrəˈdjuːs/","v. 介绍","🤝",["introduce yourself to the class","向全班介绍自己"],["May I introduce my friend?","我可以介绍一下我的朋友吗？"]],
     ["invite","/ɪnˈvaɪt/","v. 邀请","💌",["invite a friend over","请朋友来家里玩"],["invite someone to dinner","邀请某人吃晚饭"]],
     ["reply","/rɪˈplaɪ/","v. 回答；答复","💬",["reply to a message","回复消息"],["Please reply by Friday.","请最迟在周五答复。"]],
-    ["thanks","/θæŋks/","interj. 谢谢","🙏",["Thanks a lot!","太感谢了！"],["Thanks for coming.","谢谢你来。"]]
+    ["thanks","/θæŋks/","interj. 谢谢","🙏",["Thanks a lot!","太感谢了！"],["Thanks for coming.","谢谢你来。"]],
+    ["pardon","/ˈpɑːdn/","int. 请再说一遍","👂",["i beg your pardon","请您再说一遍"],["pardon me","对不起，请原谅"]],
+    ["hug","/hʌɡ/","n. 拥抱","🤗",["give your friend a hug","给你的朋友一个拥抱"],["a big warm hug","一个大大的温暖拥抱"]],
+    ["nod","/nɒd/","v. 点头","👍",["nod to a neighbour","向邻居点头示意"],["nod in agreement","点头表示同意"]],
+    ["cheer","/tʃɪə/","v. 欢呼；加油","📣",["cheer for the team","为队伍加油"],["cheer when the goal is scored","进球时欢呼"]],
+    ["bless","/bles/","v. 祝福；保佑","🙏",["bless you","保佑你"],["bless the new couple","祝福这对新人"]],
+    ["congrats","/kənˈɡræts/","n. 祝贺（口语）","🎊",["congrats on your award","祝贺你获奖"],["congrats to the winners","祝贺获胜者们"]],
+    ["mention","/ˈmenʃən/","v. 提到","💬",["don't mention it","不用客气"],["mention the party to him","跟他提一下聚会"]],
+    ["bow","/baʊ/","v. 鞠躬","🙇‍♂️",["bow to the audience","向观众鞠躬"],["bow politely at the meeting","在会上礼貌地鞠躬"]],
+    ["salute","/səˈluːt/","v. 敬礼","🫡",["salute the flag","向国旗敬礼"],["salute the officers","向军官敬礼"]],
+    ["address","/əˈdres/","v. 称呼","📛",["address the teacher as sir","称呼老师为先生"],["how should i address you","我该怎么称呼您"]],
+    ["greeting","/ˈɡriːtɪŋ/","n. 问候；祝贺","💌",["season's greetings","节日问候"],["a warm greeting from the host","主人热情的问候"]],
+    ["visit","/ˈvɪzɪt/","v. 拜访；参观","🚪",["visit grandma after school","放学后去看奶奶"],["visit relatives at the weekend","周末探亲"]]
   ],
   "senior": [
     ["apologise","/əˈpɒlədʒaɪz/","v. 道歉","🙇",["apologise for the delay","为耽搁道歉"],["apologise to a friend","向朋友道歉"]],
@@ -35,6 +47,18 @@
     ["acquaintance","/əˈkweɪntəns/","n. 熟人；相识","🤝",["an old acquaintance from primary school","小学时认识的一位老熟人"],["make the acquaintance of a new neighbour","结识一位新邻居"]],
     ["hospitality","/ˌhɒspɪˈtæləti/","n. 好客；款待","🍵",["thank the hosts for their hospitality","感谢主人的款待"],["famous for warm hospitality","以热情好客著称"]],
     ["cordial","/ˈkɔːdiəl/","adj. 热情友好的","🤝",["a cordial handshake at the door","在门口热情友好的握手"],["a cordial welcome for the visitors","对来客的热诚欢迎"]],
-    ["farewell","/ˌfeəˈwel/","n. 告别；欢送会","👋",["wave farewell at the station","在车站挥手告别"],["a farewell party for the teacher","为老师举办的欢送会"]]
+    ["farewell","/ˌfeəˈwel/","n. 告别；欢送会","👋",["wave farewell at the station","在车站挥手告别"],["a farewell party for the teacher","为老师举办的欢送会"]],
+    ["handshake","/ˈhændʃeɪk/","n. 握手","🫱",["a firm handshake","有力的握手"],["greet guests with a handshake","与客人握手致意"]],
+    ["salutation","/ˌsæljuːˈteɪʃən/","n. 称呼语；致意","✉️",["a formal salutation","正式的开头称呼"],["begin a letter with a salutation","信件以称呼语开头"]],
+    ["pleasantry","/ˈplezəntri/","n. 客套话","🍵",["open the meeting with a pleasantry","以一句客套话开场"],["a pleasantry about the weather","一句关于天气的寒暄"]],
+    ["courteous","/ˈkɜːtiəs/","adj. 有礼貌的","🎩",["a courteous reply","礼貌的答复"],["courteous to every guest","对每位客人都彬彬有礼"]],
+    ["amiable","/ˈeɪmiəbl/","adj. 和蔼可亲的","😊",["an amiable host","和蔼可亲的主人"],["amiable and easy to talk to","和蔼可亲，容易交谈"]],
+    ["genial","/ˈdʒiːniəl/","adj. 亲切友好的","☀️",["a genial smile","亲切的微笑"],["genial company","令人愉快的同伴"]],
+    ["convivial","/kənˈvɪviəl/","adj. 欢乐友善的","🍻",["a convivial dinner","欢乐的晚餐"],["a convivial atmosphere","欢乐友好的气氛"]],
+    ["civility","/sɪˈvɪləti/","n. 礼貌","🤝",["treat each other with civility","以礼相待"],["a basic level of civility","基本的礼貌"]],
+    ["affable","/ˈæfəbl/","adj. 和善的","🙂",["an affable guide","和善的向导"],["affable to newcomers","对新人很友善"]],
+    ["gracious","/ˈɡreɪʃəs/","adj. 亲切有礼的","👸",["a gracious hostess","彬彬有礼的女主人"],["gracious in defeat","败得有风度"]],
+    ["formality","/fɔːˈmæləti/","n. 礼节；正式手续","📋",["a mere formality","只是走个形式"],["without too much formality","不必太拘礼"]],
+    ["deference","/ˈdefərəns/","n. 尊重；敬重","🎖️",["treat elders with deference","对长辈毕恭毕敬"],["in deference to tradition","出于对传统的尊重"]]
   ]
 }

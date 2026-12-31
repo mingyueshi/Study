@@ -20,7 +20,20 @@
     ["holiday","/ˈhɒlədeɪ/","n. 假期；假日","🏖️",["a public holiday","公共假日"],["plan a holiday in July","计划七月去度假"]],
     ["weekly","/ˈwiːkli/","adj. 每周的","🗓️",["a weekly meeting","每周例会"],["a weekly magazine","一本周刊"]],
     ["monthly","/ˈmʌnθli/","adj. 每月的","🌙",["a monthly plan","月度计划"],["a monthly bus pass","公交月票"]],
-    ["term","/tɜːm/","n. 学期","🎒",["the autumn term","秋季学期"],["the last day of term","学期最后一天"]]
+    ["term","/tɜːm/","n. 学期","🎒",["the autumn term","秋季学期"],["the last day of term","学期最后一天"]],
+    ["leap","/liːp/","n. 跳跃；闰年","🐸",["a leap year","闰年"],["leap over the fence","跳过栅栏"]],
+    ["upcoming","/ˈʌpkʌmɪŋ/","adj. 即将到来的","📅",["the upcoming holiday","即将到来的假期"],["an upcoming exam","即将到来的考试"]],
+    ["following","/ˈfɒləʊɪŋ/","adj. 接下来的","➡️",["the following day","第二天"],["the following week","接下来的一周"]],
+    ["recently","/ˈriːsntli/","adv. 最近","🕰️",["until recently","直到最近"],["recently renovated","最近翻新的"]],
+    ["earlier","/ˈɜːliə/","adv. 更早地","⏮️",["earlier than usual","比平时早"],["arrive earlier","早点到"]],
+    ["due","/djuː/","adj. 到期的；预期的","📌",["the report is due tomorrow","报告明天到期"],["due next week","下周到期"]],
+    ["earliest","/ˈɜːliɪst/","adj. 最早的","🌅",["the earliest train","最早的班次列车"],["at the earliest opportunity","一有机会就"]],
+    ["timely","/ˈtaɪmli/","adj. 及时的","⏰",["a timely reminder","及时的提醒"],["timely help","及时的帮助"]],
+    ["yearly","/ˈjɪəli/","adj. 每年的","🗓️",["a yearly check-up","年度体检"],["yearly events","年度活动"]],
+    ["century","/ˈsentʃəri/","n. 世纪","🏛️",["the twenty-first century","二十一世纪"],["a century ago","一个世纪前"]],
+    ["half-term","/ˌhɑːfˈtɜːm/","n. 期中假（英式叫法）","🧳",["a half-term break","期中假"],["go away for half-term","期中假期外出"]],
+    ["year-end","/ˈjɪərend/","n. 年末","🎇",["a year-end review","年终回顾"],["at year-end","在年末"]],
+    ["annually","/ˈænjuəli/","adv. 每年","📅",["the festival is held annually","这个节日每年举办"],["checked annually","每年检查一次"]]
   ],
   "senior": [
     ["annual","/ˈænjuəl/","adj. 每年的；一年一度的","📅",["an annual event","一年一度的活动"],["the annual report","年度报告"]],
@@ -36,6 +49,18 @@
     ["equinox","/ˈiːkwɪnɒks/","n. 春分；秋分","🌗",["the spring equinox falls in March","春分在三月"],["day and night are equal at the equinox","春分和秋分时昼夜等长"]],
     ["millennium","/mɪˈleniəm/","n. 千年；千禧年","🎉",["the new millennium began in 2000","新千年从 2000 年开始"],["a millennium-old temple","一座有一千年历史的寺庙"]],
     ["chronological","/ˌkrɒnəˈlɒdʒɪkəl/","adj. 按时间顺序的","📜",["list the kings in chronological order","按时间顺序列出历代国王"],["a chronological account of the town","小镇按年代编写的沿革"]],
-    ["epoch","/ˈiːpɒk/","n. 时代；纪元","⏳",["the dawn of a new epoch","新纪元的开端"],["a peaceful epoch in history","历史上一个和平的时代"]]
+    ["epoch","/ˈiːpɒk/","n. 时代；纪元","⏳",["the dawn of a new epoch","新纪元的开端"],["a peaceful epoch in history","历史上一个和平的时代"]],
+    ["timeline","/ˈtaɪmlaɪn/","n. 时间线","📈",["a timeline of events","大事年表"],["project timeline","项目时间表"]],
+    ["retrospect","/ˈretrəspekt/","n. 回顾","🔍",["in retrospect","回想起来"],["a retrospect of the decade","对这十年的回顾"]],
+    ["periodic","/ˌpɪəriˈɒdɪk/","adj. 周期性的","🔁",["periodic checks","定期检查"],["periodic reviews","定期审查"]],
+    ["interim","/ˈɪntərɪm/","adj. 临时的","🏗️",["an interim report","中期报告"],["in the interim","在此期间"]],
+    ["centenary","/senˈtiːnəri/","n. 一百周年","🏁",["the school's centenary","学校百年校庆"],["celebrate a centenary","庆祝百年纪念"]],
+    ["inception","/ɪnˈsepʃən/","n. 开始","🌱",["since its inception","自成立以来"],["the inception of the plan","计划的开始"]],
+    ["yesteryear","/ˌjestəˈjɪə/","n. 往昔","🗞️",["computers of yesteryear","过去的电脑"],["a reminder of yesteryear","对往昔的回忆"]],
+    ["biannual","/baɪˈænjuəl/","adj. 一年两次的","🔀",["a biannual report","半年一次的报告"],["biannual meetings","一年两次的会议"]],
+    ["almanac","/ˈɔːlmənæk/","n. 年历；历书","📖",["a farmer's almanac","农家历书"],["an astronomical almanac","天文年历"]],
+    ["chronicle","/ˈkrɒnɪkl/","n. 编年史","📜",["a chronicle of the war","战争编年史"],["chronicle the events of the year","记录这一年发生的事"]],
+    ["millennial","/mɪˈleniəl/","adj. 千年的；千禧一代的","🌌",["the millennial generation","千禧一代"],["millennial celebrations","千年庆典"]],
+    ["annals","/ˈænlz/","n. 编年史；年鉴","📚",["in the annals of history","在史册上"],["the annals of the society","学会的年鉴"]]
   ]
 }

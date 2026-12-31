@@ -19,7 +19,20 @@
     ["pain","/peɪn/","n. 疼痛","🤕",["a sharp pain in my back","我背部的一阵剧痛"],["describe the pain","描述疼痛的感觉"]],
     ["clinic","/ˈklɪnɪk/","n. 诊所；门诊部","🏥",["a local clinic","附近的诊所"],["wait outside the clinic","在诊所外等候"]],
     ["sore","/sɔː/","adj. 疼痛的","😣",["a sore throat","喉咙痛"],["sore feet after a long walk","走了很久后酸痛的双脚"]],
-    ["appointment","/əˈpɔɪntmənt/","n. 预约","📆",["book an appointment","预约就诊"],["cancel a dental appointment","取消看牙的预约"]]
+    ["appointment","/əˈpɔɪntmənt/","n. 预约","📆",["book an appointment","预约就诊"],["cancel a dental appointment","取消看牙的预约"]],
+    ["flu","/fluː/","n. 流感","🤒",["catch the flu","得了流感"],["a bad case of the flu","一场严重的流感"]],
+    ["pill","/pɪl/","n. 药丸","💊",["swallow a pill with water","就着水吞下一粒药"],["sleeping pills","安眠药"]],
+    ["dizzy","/ˈdɪzi/","adj. 头晕的","😵",["feel dizzy after the ride","坐完游乐设施后觉得头晕"],["a dizzy spell","一阵头晕"]],
+    ["sneeze","/sniːz/","v. 打喷嚏","🤧",["cover your mouth when you sneeze","打喷嚏时捂住嘴"],["sneeze three times in a row","一连打了三个喷嚏"]],
+    ["injection","/ɪnˈdʒekʃən/","n. 注射","💉",["give the patient an injection","给病人打针"],["an injection in the arm","在胳膊上打一针"]],
+    ["x-ray","/ˈeksreɪ/","n. X 光片","🩻",["an x-ray of the broken arm","手臂骨折的 X 光片"],["send him for an x-ray","送他去拍 X 光片"]],
+    ["bruise","/bruːz/","n. 淤青","🥊",["a bruise on the shin","小腿上的淤青"],["nasty bruises from the fall","摔倒后留下的淤青"]],
+    ["bleed","/bliːd/","v. 流血","🩸",["my nose bleeds","我的鼻子流血了"],["bleed through the bandage","血渗出了绷带"]],
+    ["vomit","/ˈvɒmɪt/","v. 呕吐","🤮",["vomit after eating too much","吃太多后呕吐"],["make you vomit","让你想吐"]],
+    ["germ","/dʒɜːm/","n. 细菌；病菌","🦠",["wash your hands to kill germs","洗手杀灭细菌"],["germs spread quickly in winter","病菌在冬天传播得很快"]],
+    ["virus","/ˈvaɪrəs/","n. 病毒","🧫",["a nasty virus","一种厉害的病毒"],["the virus spreads through coughs","病毒通过咳嗽传播"]],
+    ["unwell","/ˌʌnˈwel/","adj. 不舒服的","🛌",["feel unwell at school","在学校觉得不舒服"],["slightly unwell","有点不舒服"]],
+    ["tablet","/ˈtæblət/","n. 药片","💊",["take a tablet for the pain","吃一片止痛药"],["swallow the tablet with water","用水吞服药片"]]
   ],
   "senior": [
     ["symptom","/ˈsɪmptəm/","n. 症状","🤧",["describe your symptoms","描述你的症状"],["the first symptom","最先出现的症状"]],
@@ -35,6 +48,18 @@
     ["antibiotic","/ˌæntibaɪˈɒtɪk/","n. 抗生素","💊",["finish the course of antibiotics","服完整个疗程的抗生素"],["an antibiotic for the infection","治疗感染的抗生素"]],
     ["allergy","/ˈælədʒi/","n. 过敏；过敏症","🤧",["an allergy to peanuts","花生过敏"],["a pollen allergy in spring","春天的花粉过敏"]],
     ["vaccine","/ˈvæksiːn/","n. 疫苗","💉",["the flu vaccine every autumn","每年秋天的流感疫苗"],["a vaccine given before travel","出行前接种的疫苗"]],
-    ["fatigue","/fəˈtiːɡ/","n. 疲劳；劳累","😴",["suffer from fatigue after the race","比赛后感到疲惫"],["a sign of fatigue","疲劳的迹象"]]
+    ["fatigue","/fəˈtiːɡ/","n. 疲劳；劳累","😴",["suffer from fatigue after the race","比赛后感到疲惫"],["a sign of fatigue","疲劳的迹象"]],
+    ["capsule","/ˈkæpsjuːl/","n. 胶囊","🔘",["swallow the capsule whole","整粒吞下胶囊"],["a capsule twice a day","每天两次，每次一粒胶囊"]],
+    ["ointment","/ˈɔɪntmənt/","n. 药膏","🧴",["soothing ointment for the rash","缓解皮疹的药膏"],["a tube of ointment","一管药膏"]],
+    ["nausea","/ˈnɔːziə/","n. 恶心","🤢",["a wave of nausea","一阵恶心"],["nausea brought on by the boat","晕船引起的恶心"]],
+    ["fracture","/ˈfræktʃə/","n. 骨折","🩼",["a hairline fracture","一处细微的裂纹骨折"],["a fracture of the wrist","手腕骨折"]],
+    ["sprain","/spreɪn/","n. 扭伤","🤕",["a sprain in the ankle","脚踝扭伤"],["a knee sprain","膝盖扭伤"]],
+    ["pneumonia","/njuːˈməʊniə/","n. 肺炎","🫁",["recover from pneumonia","肺炎康复"],["pneumonia affects the lungs","肺炎影响肺部"]],
+    ["dose","/dəʊs/","n. 一剂；剂量","🥄",["the correct dose of medicine","正确的药量"],["a dose of cough syrup","一剂止咳糖浆"]],
+    ["immune","/ɪˈmjuːn/","adj. 免疫的","🛡️",["immune to the disease","对这种病免疫"],["a strong immune system","强大的免疫系统"]],
+    ["physician","/fɪˈzɪʃən/","n. 医生；内科医生","🩺",["a family physician","家庭医生"],["consult a physician","请医生诊治"]],
+    ["inhaler","/ɪnˈheɪlə/","n. 吸入器","💨",["use an inhaler for asthma","用吸入器缓解哮喘"],["carry an inhaler in your pocket","口袋里带着吸入器"]],
+    ["epidemic","/ˌepɪˈdemɪk/","n. 流行病","📈",["an epidemic of flu","流感流行"],["the epidemic spread through the town","流行病在城里蔓延开来"]],
+    ["contagious","/kənˈteɪdʒəs/","adj. 有传染性的","🔄",["a contagious disease","一种传染病"],["highly contagious and easily spread","传染性很强，极易传播"]]
   ]
 }

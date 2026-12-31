@@ -32,7 +32,14 @@
     ["zip","/zɪp/","n. 拉链","🤐",["pull the zip up","拉上拉链"],["a jacket with a broken zip","一件拉链坏了的夹克"]],
     ["hoodie","/ˈhʊdi/","n. 连帽衫；连帽卫衣","👕",["throw on a hoodie","随手套上一件连帽衫"],["a hoodie with a front pocket","一件前面带口袋的连帽衫"]],
     ["sandal","/ˈsændəl/","n. 凉鞋","👡",["wear sandals at the beach","在海滩上穿凉鞋"],["a pair of leather sandals","一双皮凉鞋"]],
-    ["swimsuit","/ˈswɪmsuːt/","n. 泳衣","🩱",["pack a swimsuit for the trip","旅行时带上泳衣"],["a one-piece swimsuit","一件连体泳衣"]]
+    ["swimsuit","/ˈswɪmsuːt/","n. 泳衣","🩱",["pack a swimsuit for the trip","旅行时带上泳衣"],["a one-piece swimsuit","一件连体泳衣"]],
+    ["jeans","/dʒiːnz/","n. 牛仔裤","👖",["a pair of jeans","一条牛仔裤"],["ripped jeans","破洞牛仔裤"]],
+    ["vest","/vest/","n. 背心；马甲","🦺",["a woolly vest","羊毛背心"],["a life vest","救生衣"]],
+    ["blouse","/blaʊz/","n. 女式衬衫","👚",["a silk blouse","真丝女式衬衫"],["a white blouse","白色女式衬衫"]],
+    ["sew","/səʊ/","v. 缝","🧵",["sew a button","钉扣子"],["sew the hem","缝衣服下摆"]],
+    ["jumper","/ˈdʒʌmpə/","n. 套头毛衣","🧥",["a woolly jumper","羊毛套头衫"],["take off your jumper","脱下套头衫"]],
+    ["cardigan","/ˈkɑːdɪɡən/","n. 开衫","🪡",["a long cardigan","长款开衫"],["button up your cardigan","扣好开衫"]],
+    ["leggings","/ˈleɡɪŋz/","n. 紧身裤","🦵",["a pair of leggings","一条紧身裤"],["black leggings","黑色紧身裤"]]
   ],
   "senior": [
     ["fabric","/ˈfæbrɪk/","n. 面料","🧵",["choose fabric for a dress","挑选连衣裙面料"],["a sample of the fabric","一块面料小样"]],
@@ -54,6 +61,17 @@
     ["lining","/ˈlaɪnɪŋ/","n. 衬里；内衬","🧵",["a coat with a fur lining","一件毛皮衬里的大衣"],["tear the lining of the jacket","夹克的衬里撕破了"]],
     ["buckle","/ˈbʌkəl/","n. 搭扣；扣环","🧷",["do up the buckle","扣好搭扣"],["a belt with a brass buckle","一条带黄铜扣环的腰带"]],
     ["drawstring","/ˈdrɔːstrɪŋ/","n. 抽绳；拉绳","🩱",["pull the drawstring tight","把抽绳拉紧"],["trousers with a drawstring","一条带抽绳的裤子"]],
-    ["denim","/ˈdenɪm/","n. 牛仔布；斜纹棉布","👖",["a denim jacket","一件牛仔外套"],["stiff denim","硬挺的牛仔布"]]
+    ["denim","/ˈdenɪm/","n. 牛仔布；斜纹棉布","👖",["a denim jacket","一件牛仔外套"],["stiff denim","硬挺的牛仔布"]],
+    ["linen","/ˈlɪnɪn/","n. 亚麻布","🌾",["a linen shirt","亚麻衬衫"],["linen curtains","亚麻窗帘"]],
+    ["velvet","/ˈvelvɪt/","n. 天鹅绒","🎀",["a velvet dress","天鹅绒连衣裙"],["red velvet curtains","红色天鹅绒窗帘"]],
+    ["corduroy","/ˈkɔːndərɔɪ/","n. 灯芯绒","🟤",["corduroy trousers","灯芯绒裤子"],["a corduroy jacket","灯芯绒夹克"]],
+    ["seam","/siːm/","n. 接缝","📏",["the seam of the dress","连衣裙的接缝"],["sew the seam","缝合接缝"]],
+    ["stitch","/stɪtʃ/","n. 一针；v. 缝","🪡",["a stitch in time","及时的一针"],["stitch the fabric","缝布料"]],
+    ["embroidery","/ɪmˈbrɔɪdəri/","n. 刺绣","🌸",["embroidery on the sleeve","袖子上的刺绣"],["learn embroidery","学刺绣"]],
+    ["wool","/wʊl/","n. 羊毛","🐑",["a ball of wool","一团羊毛线"],["a coat made of wool","羊毛外套"]],
+    ["satin","/ˈsætɪn/","n. 缎子","🎀",["a satin ribbon","缎带"],["a satin dress","缎面连衣裙"]],
+    ["pleat","/pliːt/","n. 褶","👗",["a pleat in the skirt","裙子上的褶"],["iron a pleat","熨出褶痕"]],
+    ["knit","/nɪt/","v. 编织","🧶",["knit a scarf","织围巾"],["learn to knit socks","学着织袜子"]],
+    ["patch","/pætʃ/","n. 补丁","🩹",["a patch on the knee","膝盖上的补丁"],["sew on a patch","缝上补丁"]]
   ]
 }

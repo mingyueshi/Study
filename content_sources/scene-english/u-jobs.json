@@ -19,7 +19,21 @@
     ["manager","/ˈmænɪdʒə/","n. 经理；负责人","👩‍💼",["a hotel manager","酒店经理"],["speak to the manager","和负责人谈谈"]],
     ["reporter","/rɪˈpɔːtə/","n. 记者","🎤",["a sports reporter","一名体育记者"],["work as a reporter","当记者"]],
     ["dentist","/ˈdentɪst/","n. 牙医","🦷",["a visit to the dentist","去看一次牙医"],["our family dentist","我们家的牙医"]],
-    ["factory","/ˈfæktəri/","n. 工厂","🏭",["a toy factory","玩具厂"],["work in a factory","在工厂上班"]]
+    ["factory","/ˈfæktəri/","n. 工厂","🏭",["a toy factory","玩具厂"],["work in a factory","在工厂上班"]],
+    ["worker","/ˈwɜːkə/","n. 工人；工作者","👷",["a construction worker","建筑工人"],["a hard worker","勤奋的工人"]],
+    ["scientist","/ˈsaɪəntɪst/","n. 科学家","🔬",["a famous scientist","著名的科学家"],["scientists study the stars","科学家研究星星"]],
+    ["writer","/ˈraɪtə/","n. 作家","✍️",["a well-known writer","知名作家"],["the writer of the story","这个故事的作者"]],
+    ["lawyer","/ˈlɔːjə/","n. 律师","⚖️",["consult a lawyer","咨询律师"],["a lawyer in the city","城里的一位律师"]],
+    ["soldier","/ˈsəʊldʒə/","n. 士兵","🪖",["a young soldier","年轻的士兵"],["soldiers march in step","士兵们迈着整齐的步伐行进"]],
+    ["firefighter","/ˈfaɪəfaɪtə/","n. 消防员","🚒",["firefighters put out the fire","消防员把火扑灭"],["a brave firefighter","勇敢的消防员"]],
+    ["cleaner","/ˈkliːnə/","n. 保洁员","🧽",["a street cleaner","环卫工人"],["the cleaner empties the bins","保洁员清空垃圾桶"]],
+    ["gardener","/ˈɡɑːdnə/","n. 园丁","🪴",["a gardener trimming the hedge","修剪树篱的园丁"],["the school gardener","学校的园丁"]],
+    ["photographer","/fəˈtɒɡrəfə/","n. 摄影师","📸",["a wedding photographer","婚礼摄影师"],["the photographer adjusts the light","摄影师调整光线"]],
+    ["baker","/ˈbeɪkə/","n. 面包师","👨‍🍳",["the baker kneads the dough","面包师揉面团"],["a baker up before dawn","天亮前就起床的面包师"]],
+    ["barber","/ˈbɑːbə/","n. 理发师","💈",["a short cut at the barber's","在理发店剪短发"],["the barber trims his beard","理发师给他修剪胡须"]],
+    ["judge","/dʒʌdʒ/","n. 法官","👨‍⚖️",["the judge listens to both sides","法官听取双方的意见"],["a fair judge","公正的法官"]],
+    ["fisherman","/ˈfɪʃəmən/","n. 渔民","🎣",["a fisherman mends his nets","渔民补渔网"],["the fisherman gets up early","渔民很早起床"]],
+    ["sailor","/ˈseɪlə/","n. 水手","⛵",["a sailor ties the ropes","水手系绳子"],["the sailor sings a song","水手唱着歌"]]
   ],
   "senior": [
     ["career","/kəˈrɪə/","n. 职业；职业生涯","💼",["choose a career","选择职业"],["a career in medicine","医疗行业的职业生涯"]],
@@ -35,6 +49,19 @@
     ["architect","/ˈɑːkɪtekt/","n. 建筑师","🏛️",["the architect who designed the bridge","设计这座桥的建筑师"],["train as an architect","接受建筑师培训"]],
     ["accountant","/əˈkaʊntənt/","n. 会计；会计师","🧮",["an accountant checks the figures","会计核对数字"],["hire an accountant for the shop","为商店雇一名会计"]],
     ["psychologist","/saɪˈkɒlədʒɪst/","n. 心理学家；心理医生","🧠",["a psychologist who studies memory","研究记忆的心理学家"],["a school psychologist helps with worries","学校心理老师帮助疏解烦恼"]],
-    ["recruit","/rɪˈkruːt/","v. 招募；招聘","📢",["recruit volunteers for the fair","为义卖会招募志愿者"],["recruit new members for the club","为社团招新成员"]]
+    ["recruit","/rɪˈkruːt/","v. 招募；招聘","📢",["recruit volunteers for the fair","为义卖会招募志愿者"],["recruit new members for the club","为社团招新成员"]],
+    ["mechanic","/məˈkænɪk/","n. 技工；修理工","🔧",["a car mechanic","汽车修理工"],["the mechanic fixed the engine","技工修好了发动机"]],
+    ["plumber","/ˈplʌmə/","n. 水管工","🚰",["call a plumber to fix the leak","打电话叫水管工修漏水"],["a plumber with a toolbox","带着工具箱的水管工"]],
+    ["carpenter","/ˈkɑːpəntə/","n. 木匠","🪚",["a carpenter making a table","做桌子的木匠"],["the village carpenter","村里的木匠"]],
+    ["electrician","/ˌelekˈtrɪʃən/","n. 电工","⚡",["an electrician rewires the house","电工给房子重新布线"],["call an electrician","叫电工来"]],
+    ["librarian","/laɪˈbreəriən/","n. 图书管理员","📚",["ask the librarian for help","请图书管理员帮忙"],["a friendly librarian","友好的图书管理员"]],
+    ["interpreter","/ɪnˈtɜːprətə/","n. 口译员","🗣️",["work as an interpreter","当口译员"],["an interpreter at the conference","会议口译员"]],
+    ["receptionist","/rɪˈsepʃənɪst/","n. 前台接待员","🛎️",["the receptionist answers the phone","前台接待员接电话"],["ask the receptionist for directions","向前台问路"]],
+    ["intern","/ˈɪntɜːn/","n. 实习生","🧑‍💻",["an intern at the hospital","医院实习生"],["work as an intern for a year","做一年实习生"]],
+    ["apprentice","/əˈprentɪs/","n. 学徒","🛠️",["an apprentice carpenter","木匠学徒"],["apprentices learn by watching","学徒通过观察学习"]],
+    ["veterinarian","/ˌvetərɪˈneəriən/","n. 兽医","🐕‍🦺",["the veterinarian examines the puppy","兽医给小狗做检查"],["a veterinarian for farm animals","看牲畜的兽医"]],
+    ["surgeon","/ˈsɜːdʒən/","n. 外科医生","🧑‍⚕️",["a skilled surgeon","技术娴熟的外科医生"],["the surgeon operates on the patient","外科医生给病人做手术"]],
+    ["optician","/ɒpˈtɪʃən/","n. 配镜师","👓",["get new glasses at the optician's","在眼镜店配新眼镜"],["an optician checks your eyes","配镜师检查你的眼睛"]],
+    ["chemist","/ˈkemɪst/","n. 化学家","⚗️",["a chemist mixes the liquids","化学家混合液体"],["the chemist studies the sample","化学家研究样本"]]
   ]
 }

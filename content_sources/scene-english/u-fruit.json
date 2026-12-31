@@ -20,7 +20,21 @@
     ["juicy","/ˈdʒuːsi/","adj. 多汁的","🍊",["a juicy orange","一个汁水丰富的橙子"],["keep the filling juicy","让馅料保持多汁"]],
     ["peel","/piːl/","v. 削皮；剥皮","🍌",["peel a mango","给芒果去皮"],["peel the apples before cooking","煮苹果前先削皮"]],
     ["slice","/slaɪs/","n. 薄片","🍉",["a thin slice of apple","一片薄薄的苹果"],["cut the melon into slices","把瓜切成片"]],
-    ["bunch","/bʌntʃ/","n. 串；束","🍇",["a small bunch of red grapes","一小串红葡萄"],["bananas sold by the bunch","按把卖的香蕉"]]
+    ["bunch","/bʌntʃ/","n. 串；束","🍇",["a small bunch of red grapes","一小串红葡萄"],["bananas sold by the bunch","按把卖的香蕉"]],
+    ["melon","/ˈmelən/","n. 瓜；甜瓜","🍈",["a slice of melon","一块甜瓜"],["a ripe melon","一个熟透的瓜"]],
+    ["coconut","/ˈkəʊkənʌt/","n. 椰子","🥥",["crack open a coconut","敲开一个椰子"],["coconut milk","椰奶"]],
+    ["plum","/plʌm/","n. 李子；梅子","🟣",["a sweet ripe plum","一颗熟甜的李子"],["plums turning purple","渐渐变紫的李子"]],
+    ["apricot","/ˈeɪprɪkɒt/","n. 杏子","🟠",["a ripe apricot","一个熟杏"],["dried apricots","杏干"]],
+    ["berry","/ˈberi/","n. 浆果","🫐",["pick a ripe berry","摘一颗熟浆果"],["a berry bush","一丛浆果"]],
+    ["core","/kɔː/","n. 果核；核心","🌀",["cut out the apple core","挖掉苹果核"],["the core of the pear","梨的果核"]],
+    ["grapefruit","/ˈɡreɪpfruːt/","n. 西柚；葡萄柚","🍊",["half a grapefruit","半个西柚"],["grapefruit juice","西柚汁"]],
+    ["tangerine","/ˌtændʒəˈriːn/","n. 橘子","🟡",["peel a tangerine","剥橘子"],["a tangerine in your stocking","袜子里的橘子"]],
+    ["lime","/laɪm/","n. 青柠","🍋‍🟩",["a slice of lime","一片青柠"],["lime juice","青柠汁"]],
+    ["papaya","/pəˈpaɪə/","n. 木瓜","🧡",["a ripe papaya","一个熟木瓜"],["papaya salad","木瓜沙拉"]],
+    ["fig","/fɪɡ/","n. 无花果","🌿",["a fresh fig","一个新鲜无花果"],["figs drying in the sun","在太阳下晒干的无花果"]],
+    ["flesh","/fleʃ/","n. 果肉","🟤",["the flesh of the mango","芒果的果肉"],["white flesh inside the melon","甜瓜里白色的果肉"]],
+    ["crisp","/krɪsp/","adj. 脆的","🍏",["a crisp apple","一个脆苹果"],["crisp fresh pears","脆生生的梨"]],
+    ["pit","/pɪt/","n. 果核","🍑",["a cherry pit","樱桃核"],["spit out the pit","把核吐出来"]]
   ],
   "senior": [
     ["orchard","/ˈɔːtʃəd/","n. 果园","🌳",["a family apple orchard","一座家庭苹果园"],["walk through a pear orchard","穿过梨园"]],
@@ -36,6 +50,20 @@
     ["pomegranate","/ˈpɒmɪɡrænɪt/","n. 石榴","🔴",["a pomegranate full of red seeds","一个满是红色籽儿的石榴"],["pomegranate juice","石榴汁"]],
     ["lychee","/ˌlaɪˈtʃiː/","n. 荔枝","🍒",["peel a lychee","剥荔枝"],["fresh lychees from the market","市场买的新鲜荔枝"]],
     ["fibre","/ˈfaɪbə/","n. 纤维；膳食纤维","🌾",["fruit is rich in fibre","水果富含纤维"],["a high-fibre breakfast","一顿高纤维的早餐"]],
-    ["seedless","/ˈsiːdləs/","adj. 无籽的","🍇",["seedless grapes are easy to eat","无籽葡萄吃起来方便"],["a seedless watermelon","一个无籽西瓜"]]
+    ["seedless","/ˈsiːdləs/","adj. 无籽的","🍇",["seedless grapes are easy to eat","无籽葡萄吃起来方便"],["a seedless watermelon","一个无籽西瓜"]],
+    ["persimmon","/pəˈsɪmən/","n. 柿子","🟧",["a ripe persimmon","一个熟柿子"],["persimmons hanging on the tree","挂在树上的柿子"]],
+    ["mulberry","/ˈmʌlbəri/","n. 桑葚","🫐",["a mulberry tree","一棵桑树"],["pick a ripe mulberry","摘一颗熟桑葚"]],
+    ["nectarine","/ˈnektəriːn/","n. 油桃","🍑",["a smooth-skinned nectarine","一个表皮光滑的油桃"],["nectarine jam","油桃果酱"]],
+    ["pulp","/pʌlp/","n. 果肉","🥤",["orange pulp","橙子果肉"],["mango pulp","芒果果肉"]],
+    ["ripen","/ˈraɪpən/","v. 成熟","🌞",["bananas ripen quickly","香蕉熟得很快"],["ripen on the vine","在藤上成熟"]],
+    ["fragrant","/ˈfreɪɡrənt/","adj. 芳香的","🌷",["a fragrant mango","一个香气浓郁的芒果"],["fragrant and sweet","香甜"]],
+    ["succulent","/ˈsʌkjələnt/","adj. 多汁的","🫧",["succulent peaches","多汁的桃子"],["succulent and ripe","多汁又成熟"]],
+    ["pomelo","/ˈpɒmələʊ/","n. 柚子","🌕",["peel a pomelo","剥柚子"],["a pomelo bigger than a grapefruit","比西柚还大的柚子"]],
+    ["unripe","/ˌʌnˈraɪp/","adj. 未成熟的","🍏",["an unripe banana","一根没熟的香蕉"],["unripe and sour","又生又酸"]],
+    ["zest","/zest/","n. 柑橘的皮屑","🍋",["lemon zest","柠檬皮屑"],["add the zest of an orange","加一点橙子皮屑"]],
+    ["durian","/ˈdjʊəriən/","n. 榴莲","🟨",["the smell of durian","榴莲的气味"],["durian ice cream","榴莲冰淇淋"]],
+    ["kumquat","/ˈkʌmkwɒt/","n. 金桔","🟠",["a tiny kumquat","一颗小小的金桔"],["kumquat jam","金桔酱"]],
+    ["guava","/ˈɡwɑːvə/","n. 番石榴","🍈",["a ripe guava","熟透的番石榴"],["guava juice","番石榴汁"]],
+    ["quince","/kwɪns/","n. 榅桲","🍋",["a quince tree","榅桲树"],["quince jam","榅桲果酱"]]
   ]
 }

@@ -19,7 +19,21 @@
     ["grow","/ɡrəʊ/","v. 生长；种植","🌱",["grow beans in a pot","在花盆里种豆子"],["grow towards the light","向着光生长"]],
     ["pot","/pɒt/","n. 花盆","🪴",["a clay pot","一个陶土花盆"],["move the plant to a bigger pot","把植物移到大一点的盆里"]],
     ["sunlight","/ˈsʌnlaɪt/","n. 阳光","🌞",["direct sunlight","直射的阳光"],["need more sunlight","需要更多阳光"]],
-    ["bud","/bʌd/","n. 芽；花蕾","🌷",["a tiny flower bud","一颗小花苞"],["new buds on the branches","枝头的新芽"]]
+    ["bud","/bʌd/","n. 芽；花蕾","🌷",["a tiny flower bud","一颗小花苞"],["new buds on the branches","枝头的新芽"]],
+    ["pine","/paɪn/","n. 松树","🌲",["a pine forest on the hillside","山坡上的松树林"],["pine cones falling on the path","掉在小路上的松果"]],
+    ["oak","/əʊk/","n. 橡树","🌳",["a tall oak tree","一棵高大的橡树"],["a table made of solid oak","橡木做的桌子"]],
+    ["willow","/ˈwɪləʊ/","n. 柳树","🍃",["a willow bending over the river","俯身垂向河面的柳树"],["willow branches swaying in the breeze","在微风中摇曳的柳枝"]],
+    ["orchid","/ˈɔːkɪd/","n. 兰花","🌸",["a rare orchid in the rainforest","雨林里的一种珍稀兰花"],["an orchid blooming on the windowsill","窗台上开花的兰花"]],
+    ["lily","/ˈlɪli/","n. 百合；睡莲","💮",["a white lily in a vase","花瓶里的白百合"],["a water lily floating on the pond","浮在池塘水面上的睡莲"]],
+    ["daisy","/ˈdeɪzi/","n. 雏菊","🌼",["a daisy growing in the lawn","草坪上长出的雏菊"],["make a daisy chain","把雏菊编成花环"]],
+    ["weed","/wiːd/","n. 杂草","🪴",["pull the weeds out of the garden","拔掉花园里的杂草"],["weeds choking the vegetable patch","把菜地盖住的杂草"]],
+    ["vine","/vaɪn/","n. 藤；葡萄藤","🍇",["a grape vine along the wall","沿着墙生长的葡萄藤"],["a pumpkin ripening on the vine","藤上正在成熟的南瓜"]],
+    ["moss","/mɒs/","n. 苔藓","🟩",["moss covering the rocks","覆满岩石的苔藓"],["a carpet of moss on the forest floor","林地上铺着的苔藓"]],
+    ["fern","/fɜːn/","n. 蕨类植物","🌿",["a fern unrolling in spring","春天舒展开的蕨叶"],["ferns growing in the shade","长在阴凉处的蕨类"]],
+    ["thorn","/θɔːn/","n. 刺；荆棘","🥀",["a thorn pricked my thumb","一根刺扎了我的拇指"],["mind the thorns on the rose bush","小心玫瑰丛上的刺"]],
+    ["blossom","/ˈblɒsəm/","n. 花；花朵","🌺",["apple blossom in spring","春天的苹果花"],["cherry blossom falling like snow","像雪一样飘落的樱花"]],
+    ["rake","/reɪk/","n. 耙子","🍂",["a rake in the shed","棚里的耙子"],["a rake for the leaves","耙树叶的耙子"]],
+    ["prune","/pruːn/","v. 修剪","✂️",["prune the roses","修剪玫瑰"],["prune the apple trees in winter","冬天修剪苹果树"]]
   ],
   "senior": [
     ["adapt","/əˈdæpt/","v. 适应","🌵",["adapt to dry conditions","适应干旱的环境"],["plants that adapt quickly","适应能力强的植物"]],
@@ -35,6 +49,18 @@
     ["deciduous","/dɪˈsɪdʒuəs/","adj. 落叶的","🍂",["deciduous trees lose their leaves in autumn","落叶树秋天掉叶子"],["a deciduous forest","一片落叶林"]],
     ["shrub","/ʃrʌb/","n. 灌木","🌿",["a flowering shrub by the path","小路旁一丛开花的灌木"],["trim the shrubs into shapes","把灌木修剪成造型"]],
     ["petal","/ˈpetəl/","n. 花瓣","🌸",["a petal falls from the rose","一片花瓣从玫瑰上落下"],["soft petals after the rain","雨后柔软的花瓣"]],
-    ["trunk","/trʌŋk/","n. 树干；象鼻；后备箱","🌳",["the trunk of an old oak","一棵老橡树的树干"],["an elephant picks up food with its trunk","大象用鼻子卷起食物"]]
+    ["trunk","/trʌŋk/","n. 树干；象鼻；后备箱","🌳",["the trunk of an old oak","一棵老橡树的树干"],["an elephant picks up food with its trunk","大象用鼻子卷起食物"]],
+    ["evergreen","/ˈevəɡriːn/","adj. 常绿的","🎄",["pines are evergreen trees","松树是常绿树"],["an evergreen shrub by the gate","门旁的常绿灌木"]],
+    ["perennial","/pəˈreniəl/","n. 多年生植物","🍀",["a hardy perennial","耐寒的多年生植物"],["perennials come back year after year","多年生植物年复一年地重新生长"]],
+    ["stamen","/ˈsteɪmən/","n. 雄蕊","⚜️",["the stamen of a lily","百合的雄蕊"],["insects brush against the stamen","昆虫擦过雄蕊"]],
+    ["chlorophyll","/ˈklɒrəfɪl/","n. 叶绿素","🟢",["chlorophyll gives leaves their green colour","叶绿素让叶子呈现绿色"],["chlorophyll absorbs sunlight","叶绿素吸收阳光"]],
+    ["tendril","/ˈtendrəl/","n. 卷须","🌀",["a pea tendril curling round a stick","绕着棍子卷起来的豌豆卷须"],["tendrils gripping the trellis","缠住棚架的卷须"]],
+    ["sapling","/ˈsæplɪŋ/","n. 幼树","🌱",["plant a sapling in the yard","在院子里种一棵幼树"],["a row of saplings along the road","沿路种着的一排幼树"]],
+    ["foliage","/ˈfəʊliɪdʒ/","n. 枝叶","🍁",["dense tropical foliage","茂密的热带枝叶"],["autumn foliage turning red","变红的秋叶"]],
+    ["flora","/ˈflɔːrə/","n. 某地区的植物群","🌷",["the flora of the island","岛上的植物"],["the native flora and fauna","本土的动植物"]],
+    ["propagate","/ˈprɒpəɡeɪt/","v. 繁殖","🧬",["propagate plants from cuttings","用插条繁殖植物"],["ferns propagate by spores","蕨类通过孢子繁殖"]],
+    ["bonsai","/ˈbɒnsaɪ/","n. 盆景","🎍",["prune a bonsai tree","给盆景树修剪"],["a tiny bonsai in a shallow pot","种在浅盆里的小盆景"]],
+    ["sap","/sæp/","n. 树液","🍯",["maple sap flowing in spring","春天流动的枫树汁液"],["sap oozing from the cut branch","从砍断的树枝里渗出的树液"]],
+    ["xylem","/ˈzaɪləm/","n. 木质部","💧",["water travels up the xylem","水分沿着木质部向上运输"],["xylem vessels in the stem","茎里的木质部导管"]]
   ]
 }

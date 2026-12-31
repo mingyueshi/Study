@@ -20,7 +20,20 @@
     ["bored","/bɔːd/","adj. 厌倦的；无聊的","🥱",["get bored on a long journey","长途旅行时觉得无聊"],["bored with the same game","玩腻了同一个游戏"]],
     ["calm","/kɑːm/","adj. 平静的；镇定的","😌",["stay calm under pressure","在压力下保持镇定"],["a calm voice","平静的声音"]],
     ["relaxed","/rɪˈlækst/","adj. 放松的；自在的","🛋️",["feel relaxed around friends","和朋友在一起时感到自在"],["a relaxed atmosphere","轻松的氛围"]],
-    ["upset","/ˌʌpˈset/","adj. 难过的；心烦的","😟",["upset about losing the game","因为输掉比赛而难过"],["Why are you so upset?","你怎么这么难过？"]]
+    ["upset","/ˌʌpˈset/","adj. 难过的；心烦的","😟",["upset about losing the game","因为输掉比赛而难过"],["Why are you so upset?","你怎么这么难过？"]],
+    ["surprised","/səˈpraɪzd/","adj. 惊讶的","😲",["a surprised look on her face","她脸上惊讶的表情"],["surprised by the loud noise","被巨响吓了一跳"]],
+    ["sleepy","/ˈsliːpi/","adj. 困的","😪",["feel sleepy after lunch","午饭后犯困"],["a sleepy little town","一座困倦的小镇"]],
+    ["glad","/ɡlæd/","adj. 高兴的","😄",["glad to see you","见到你很高兴"],["glad about the good news","为这个好消息高兴"]],
+    ["afraid","/əˈfreɪd/","adj. 害怕的","😨",["afraid of the dark","怕黑"],["afraid to ask for help","不敢寻求帮助"]],
+    ["brave","/breɪv/","adj. 勇敢的","🦸",["a brave little girl","勇敢的小女孩"],["brave enough to try","敢于尝试"]],
+    ["cheerful","/ˈtʃɪəfl/","adj. 快活的","😀",["a cheerful smile","愉快的微笑"],["cheerful even on rainy days","即使在下雨天也很快活"]],
+    ["comfortable","/ˈkʌmftəbl/","adj. 舒适的","🛋️",["a comfortable sofa","一张舒服的沙发"],["comfortable shoes for walking","适合走路的舒适鞋子"]],
+    ["disappointed","/ˌdɪsəˈpɔɪntɪd/","adj. 失望的","😞",["disappointed with the result","对结果感到失望"],["a disappointed fan","失望的球迷"]],
+    ["silly","/ˈsɪli/","adj. 傻的；可笑的","🤪",["a silly mistake","一个愚蠢的错误"],["don't be silly","别傻了"]],
+    ["confused","/kənˈfjuːzd/","adj. 困惑的","😕",["confused by the instructions","被说明弄糊涂了"],["a confused expression","困惑的表情"]],
+    ["annoyed","/əˈnɔɪd/","adj. 恼火的","😤",["annoyed by the noise","被噪音吵得很恼火"],["annoyed with his brother","生哥哥的气"]],
+    ["jealous","/ˈdʒeləs/","adj. 嫉妒的","😒",["jealous of her new bike","嫉妒她的新自行车"],["a jealous classmate","一个爱嫉妒的同学"]],
+    ["frightened","/ˈfraɪtnd/","adj. 害怕的","😨",["frightened of the dark","害怕黑暗"],["a frightened kitten","受惊的小猫"]]
   ],
   "senior": [
     ["anxious","/ˈæŋkʃəs/","adj. 焦虑的；担忧的","😰",["anxious about the results","为结果担忧"],["an anxious wait","焦急的等待"]],
@@ -36,6 +49,18 @@
     ["overwhelm","/ˌəʊvəˈwelm/","v. 使不知所措；压倒","🌊",["too much homework can overwhelm a pupil","太多作业会让学生不知所措"],["overwhelm the senses with bright lights","明亮的灯光让人应接不暇"]],
     ["resent","/rɪˈzent/","v. 怨恨；对…感到气愤","😠",["resent being treated like a child","讨厌被当成小孩对待"],["resent unfair rules","对不公平的规定感到不满"]],
     ["envy","/ˈenvi/","n. 羡慕；嫉妒","👀",["envy of a sibling's new bike","羡慕兄弟姐妹的新自行车"],["envy the birds their wings","羡慕鸟儿有翅膀"]],
-    ["dread","/dred/","v. 非常害怕；担忧","😨",["dread the trip to the dentist","害怕去看牙医"],["dread opening the exam paper","害怕打开试卷"]]
+    ["dread","/dred/","v. 非常害怕；担忧","😨",["dread the trip to the dentist","害怕去看牙医"],["dread opening the exam paper","害怕打开试卷"]],
+    ["delighted","/dɪˈlaɪtɪd/","adj. 高兴的","🤩",["delighted with the gift","对礼物很满意"],["delighted to help","乐意帮忙"]],
+    ["furious","/ˈfjʊəriəs/","adj. 暴怒的","😡",["furious about the delay","因为延误而大发雷霆"],["a furious argument","一场激烈的争吵"]],
+    ["miserable","/ˈmɪzərəbl/","adj. 痛苦的","😩",["feel miserable with a cold","感冒了很难受"],["a miserable rainy afternoon","一个凄冷的下雨午后"]],
+    ["guilty","/ˈɡɪlti/","adj. 内疚的","😔",["guilty about lying","为撒谎感到内疚"],["a guilty conscience","内疚的心"]],
+    ["ashamed","/əˈʃeɪmd/","adj. 羞愧的","😳",["ashamed of his behaviour","为自己的行为感到羞愧"],["ashamed to admit it","羞于承认"]],
+    ["desperate","/ˈdespərət/","adj. 绝望的；极想要的","😰",["desperate for a drink","极度想喝一杯水"],["a desperate attempt","一次不顾一切的尝试"]],
+    ["thrilled","/θrɪld/","adj. 非常兴奋的","🎉",["thrilled about the trip","对这次旅行兴奋不已"],["thrilled to bits","开心极了"]],
+    ["content","/kənˈtent/","adj. 满足的","☕",["content with a simple life","对简单的生活心满意足"],["content to stay at home","甘愿待在家里"]],
+    ["awkward","/ˈɔːkwəd/","adj. 尴尬的","🫣",["an awkward silence","一阵尴尬的沉默"],["feel awkward at parties","在聚会上感到不自在"]],
+    ["sympathetic","/ˌsɪmpəˈθetɪk/","adj. 有同情心的","🫂",["a sympathetic listener","善于倾听的贴心人"],["sympathetic to their plight","同情他们的处境"]],
+    ["sorrow","/ˈsɒrəʊ/","n. 悲伤","😢",["a look of deep sorrow","满是悲伤的表情"],["sorrow at the loss","因失去而悲伤"]],
+    ["overjoyed","/ˌəʊvəˈdʒɔɪd/","adj. 欣喜若狂的","🥳",["overjoyed at the news","听到消息欣喜若狂"],["overjoyed to be home","回到家欣喜若狂"]]
   ]
 }

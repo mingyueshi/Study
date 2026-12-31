@@ -19,7 +19,20 @@
     ["paw","/pɔː/","n. 爪子","🐾",["paw prints","爪印"],["lift a paw","抬起一只爪子"]],
     ["bark","/bɑːk/","v. 吠叫","🐶",["bark at strangers","冲陌生人叫"],["bark loudly","大声吠叫"]],
     ["gentle","/ˈdʒentəl/","adj. 温柔的；轻柔的","🫶",["be gentle with animals","温柔地对待动物"],["a gentle touch","轻轻的抚摸"]],
-    ["vet","/vet/","n. 兽医","🩺",["take the cat to the vet","带猫去看兽医"],["work as a vet","当兽医"]]
+    ["vet","/vet/","n. 兽医","🩺",["take the cat to the vet","带猫去看兽医"],["work as a vet","当兽医"]],
+    ["nest","/nest/","n. 鸟窝；巢","🪺",["a bird building a nest","筑巢的鸟"],["a nest full of eggs","装满鸟蛋的窝"]],
+    ["whisker","/ˈwɪskə/","n. 猫、鼠等嘴边的胡须","🐱",["a cat twitching its whiskers","抖动胡须的猫"],["a cat with long white whiskers","长着白色长胡须的猫"]],
+    ["canary","/kəˈneəri/","n. 金丝雀","🎵",["a canary singing in its cage","在笼子里唱歌的金丝雀"],["a yellow canary","一只黄色的金丝雀"]],
+    ["budgie","/ˈbʌdʒi/","n. 虎皮鹦鹉","🦜",["a budgie perched on a finger","停在手指上的虎皮鹦鹉"],["teach a budgie to say hello","教虎皮鹦鹉说你好"]],
+    ["perch","/pɜːtʃ/","v. 栖息；停落","🪵",["sparrows perch on the power lines","麻雀停在电线上"],["parrots perch on a wooden bar","鹦鹉停在木杆上"]],
+    ["crate","/kreɪt/","n. 板条箱；宠物笼","📦",["a dog sleeping in its crate","睡在笼子里的狗"],["a wooden crate by the door","门边的一只木箱"]],
+    ["treat","/triːt/","n. 奖励的零食","🦴",["give the puppy a treat","给小狗一块零食"],["a treat for good behaviour","表现好的奖励零食"]],
+    ["scratch","/skrætʃ/","v. 抓；挠","🐾",["cats scratch the sofa","猫会抓沙发"],["scratch behind the cat's ears","挠挠猫的耳后"]],
+    ["cuddle","/ˈkʌdl/","v. 搂抱；依偎","🤗",["cuddle the kitten gently","轻轻抱着小猫"],["the puppies cuddle up together","小狗们依偎在一起"]],
+    ["wag","/wæɡ/","v. 摇（尾巴）","🐕",["the dog wags its tail","狗摇着尾巴"],["puppies wag their tails happily","小狗开心地摇尾巴"]],
+    ["hiss","/hɪs/","v. 发出嘶嘶声","😾",["cats hiss when they are scared","猫害怕时会发出嘶嘶声"],["the goose hisses at strangers","鹅冲陌生人嘶嘶叫"]],
+    ["fluffy","/ˈflʌfi/","adj. 毛茸茸的","🐑",["a fluffy white rabbit","一只毛茸茸的白兔"],["a fluffy towel","一条蓬松的毛巾"]],
+    ["tame","/teɪm/","adj. 驯服的","🦜",["a tame parrot","温驯的鹦鹉"],["a tame rabbit sits on your lap","温顺的兔子坐在你腿上"]]
   ],
   "senior": [
     ["adopt","/əˈdɒpt/","v. 领养；采纳","🏠",["adopt a stray cat","领养一只流浪猫"],["adopt a new approach","采用新方法"]],
@@ -35,6 +48,18 @@
     ["kennel","/ˈkenəl/","n. 狗窝；犬舍","🏠",["the dog sleeps in its kennel","狗睡在狗窝里"],["a wooden kennel by the gate","门边的一个木狗窝"]],
     ["stray","/streɪ/","n. 流浪动物；走失的动物","🐕",["take in a stray","收留一只流浪动物"],["a stray looking for food","一只正在找食物的流浪动物"]],
     ["purr","/pɜː/","v. （猫）发出呼噜声","🐱",["cats purr when they feel safe","猫感到安全时会发出呼噜声"],["purr softly on the sofa","在沙发上轻轻打呼噜"]],
-    ["litter","/ˈlɪtə/","n. 一窝幼崽；猫砂","🐱",["a litter of six kittens","一窝六只小猫"],["change the litter tray","更换猫砂盆里的猫砂"]]
+    ["litter","/ˈlɪtə/","n. 一窝幼崽；猫砂","🐱",["a litter of six kittens","一窝六只小猫"],["change the litter tray","更换猫砂盆里的猫砂"]],
+    ["terrarium","/təˈreəriəm/","n. 玻璃饲养箱","🪴",["keep a tortoise in a terrarium","把乌龟养在玻璃饲养箱里"],["a glass terrarium for small reptiles","饲养小型爬行动物的玻璃箱"]],
+    ["aviary","/ˈeɪviəri/","n. 鸟舍","🏡",["parrots flying free in an aviary","在鸟舍里自由飞翔的鹦鹉"],["a walk-in aviary at the zoo","动物园里可以走进去的鸟舍"]],
+    ["harness","/ˈhɑːnɪs/","n. 胸背带","🦮",["put a harness on the cat","给猫戴上胸背带"],["a small harness for a puppy","给小狗用的小号胸背带"]],
+    ["muzzle","/ˈmʌzl/","n. 口套","⛓️",["a dog wearing a muzzle","戴着口套的狗"],["fit the dog with a muzzle","给狗戴上口套"]],
+    ["neuter","/ˈnjuːtə/","v. 给动物绝育","✂️",["neuter your cat at six months","在小猫六个月时做绝育"],["have the vet neuter the kitten","请兽医给小猫做绝育"]],
+    ["vaccinate","/ˈvæksɪneɪt/","v. 给…接种疫苗","💉",["vaccinate your dog every year","每年给狗接种疫苗"],["vaccinate kittens against disease","给小猫接种疫苗预防疾病"]],
+    ["microchip","/ˈmaɪkrəʊtʃɪp/","n. 微芯片；皮下芯片","📍",["scan the microchip in a lost dog","扫描走失的狗身上的芯片"],["a tiny microchip under the skin","皮下的一枚小芯片"]],
+    ["obedience","/əˈbiːdiəns/","n. 服从；听话","🎓",["an obedience class for puppies","幼犬服从训练班"],["obedience training for young dogs","幼犬的服从训练"]],
+    ["docile","/ˈdəʊsaɪl/","adj. 温顺的","😌",["a docile old dog","一条温顺的老狗"],["a docile pony","一匹温顺的小马"]],
+    ["ferret","/ˈferɪt/","n. 雪貂","🦦",["a ferret sleeping in a hammock","睡在吊床里的雪貂"],["pet ferrets are lively and curious","宠物雪貂活泼又好奇"]],
+    ["placid","/ˈplæsɪd/","adj. 温和安静的","🧘",["a placid tabby cat","一只安静的虎斑猫"],["a placid golden retriever","一只温和的金毛寻回犬"]],
+    ["nimble","/ˈnɪmbl/","adj. 灵活的；敏捷的","🤸",["a nimble kitten chasing a feather","追着羽毛灵活蹦跳的小猫"],["nimble paws on the climbing frame","在爬架上灵活攀爬的爪子"]]
   ]
 }

@@ -19,7 +19,21 @@
     ["along","/əˈlɒŋ/","prep. 沿着","🛣️",["walk along the river","沿着河走"],["trees along the road","路边的一排排树"]],
     ["towards","/təˈwɔːdz/","prep. 朝；向","➡️",["head towards the exit","朝出口走去"],["point towards the station","指向车站"]],
     ["entrance","/ˈentrəns/","n. 入口","🚪",["the main entrance","正门"],["meet at the park entrance","在公园入口碰面"]],
-    ["exit","/ˈeksɪt/","n. 出口","🚶",["follow the exit signs","跟着出口标志走"],["take the next exit","从下一个出口驶出"]]
+    ["exit","/ˈeksɪt/","n. 出口","🚶",["follow the exit signs","跟着出口标志走"],["take the next exit","从下一个出口驶出"]],
+    ["east","/iːst/","n. 东；东方","🌅",["the sun rises in the east","太阳从东方升起"],["head east","向东走"]],
+    ["west","/west/","n. 西；西方","🌇",["travel west","向西走"],["the west coast","西海岸"]],
+    ["north","/nɔːθ/","n. 北；北方","⬆️",["birds fly north in spring","鸟儿春天向北飞"],["up north","在北方"]],
+    ["south","/saʊθ/","n. 南；南方","⬇️",["head south for the winter","去南方过冬"],["south of the river","河的南边"]],
+    ["across","/əˈkrɒs/","prep. 穿过；在对面","🌉",["walk across the bridge","走过桥"],["the shop across the road","马路对面的商店"]],
+    ["past","/pɑːst/","prep. 经过","🚶",["walk past the bank","走过银行"],["go past the church","经过教堂"]],
+    ["ahead","/əˈhed/","adv. 在前面","⏩",["the school is straight ahead","学校就在正前方"],["look ahead","向前看"]],
+    ["cross","/krɒs/","v. 穿过；横过","➕",["cross the street","过街"],["cross the river","过河"]],
+    ["forward","/ˈfɔːwəd/","adv. 向前","▶️",["move forward","向前移动"],["lean forward","身体前倾"]],
+    ["direction","/dəˈrekʃən/","n. 方向","🧭",["in the wrong direction","朝错误的方向"],["the direction of the school","学校的方向"]],
+    ["follow","/ˈfɒləʊ/","v. 跟随；沿着","👣",["follow me","跟我来"],["follow the signs","跟着指示牌走"]],
+    ["reach","/riːtʃ/","v. 到达","🎯",["reach the station","到达车站"],["reach the top of the hill","到达山顶"]],
+    ["backward","/ˈbækwəd/","adv. 向后","🔙",["look backward over your shoulder","回头向后看"],["count backward from ten","从十倒数"]],
+    ["miss","/mɪs/","v. 错过","🚏",["miss the bus","错过公交车"],["miss the turning","错过拐弯处"]]
   ],
   "senior": [
     ["landmark","/ˈlændmɑːk/","n. 地标；路标","🗼",["a famous local landmark","当地著名的地标"],["use the tower as a landmark","用那座塔作参照物"]],
@@ -35,6 +49,18 @@
     ["adjacent","/əˈdʒeɪsənt/","adj. 邻近的；毗连的","📍",["a library adjacent to the park","毗邻公园的一座图书馆"],["rooms adjacent to the entrance","入口旁边的几个房间"]],
     ["latitude","/ˈlætɪtjuːd/","n. 纬度","🌐",["the latitude of the equator is zero","赤道的纬度是零度"],["find the latitude on a map","在地图上找出纬度"]],
     ["longitude","/ˈlɒndʒɪtjuːd/","n. 经度","🌐",["the longitude of the observatory","天文台的经度"],["lines of longitude run from pole to pole","经线从北极连到南极"]],
-    ["signpost","/ˈsaɪnpəʊst/","n. 路标；指示牌","🪧",["follow the signpost to the museum","跟着路标去博物馆"],["a signpost pointing up the hill","一个指向上山的路标"]]
+    ["signpost","/ˈsaɪnpəʊst/","n. 路标；指示牌","🪧",["follow the signpost to the museum","跟着路标去博物馆"],["a signpost pointing up the hill","一个指向上山的路标"]],
+    ["perpendicular","/ˌpɜːpənˈdɪkjələ/","adj. 垂直的","📐",["perpendicular streets","互相垂直的街道"],["a perpendicular line","一条垂线"]],
+    ["diagonal","/daɪˈæɡənl/","adj. 斜的","🔲",["a diagonal path across the park","斜穿过公园的小路"],["diagonal lines","斜线"]],
+    ["lateral","/ˈlætərəl/","adj. 侧面的","↔️",["lateral movement","横向移动"],["a lateral turn","侧转"]],
+    ["clockwise","/ˈklɒkwaɪz/","adv. 顺时针方向","🕐",["turn clockwise","顺时针转动"],["stir clockwise","顺时针搅拌"]],
+    ["anticlockwise","/ˌæntiˈklɒkwaɪz/","adv. 逆时针方向","🕘",["turn anticlockwise","逆时针转动"],["stir anticlockwise","逆时针搅拌"]],
+    ["bearing","/ˈbeərɪŋ/","n. 方位","🧭",["lose your bearings","迷失方向"],["take a bearing from the sun","根据太阳确定方位"]],
+    ["backtrack","/ˈbæktræk/","v. 原路返回","🔙",["backtrack to the corner","原路回到街角"],["backtrack along the path","沿原路返回"]],
+    ["meander","/miˈændə/","v. 蜿蜒而行","🐍",["a river meanders through the valley","蜿蜒穿过山谷的河"],["meander through the old town","在老城里闲逛"]],
+    ["veer","/vɪə/","v. 转向","↪️",["veer left","向左转"],["veer off the road","偏离道路"]],
+    ["heading","/ˈhedɪŋ/","n. 朝向","🛞",["a heading of north","朝北"],["change heading","改变航向"]],
+    ["orientation","/ˌɔːriənˈteɪʃən/","n. 方向；朝向","🧿",["the orientation of the building","建筑的朝向"],["lose orientation in the fog","在雾中迷失方向"]],
+    ["southward","/ˈsaʊθwəd/","adv. 向南","🐧",["head southward","向南走"],["southward to the coast","向南到海边"]]
   ]
 }

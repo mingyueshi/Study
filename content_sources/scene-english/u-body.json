@@ -23,7 +23,21 @@
     ["neck","/nek/","n. 脖子","🧣",["a scarf around her neck","她脖子上围着的围巾"],["stretch your neck","伸长脖子"]],
     ["back","/bæk/","n. 背部","🎒",["lie on your back","仰卧"],["carry a bag on your back","背着一个包"]],
     ["thumb","/θʌm/","n. 拇指","👍",["give me a thumbs-up","向我竖起大拇指"],["between your thumb and finger","在拇指和另一根手指之间"]],
-    ["skin","/skɪn/","n. 皮肤","🖐️",["soft skin","柔软的皮肤"],["the skin on your hands","手上的皮肤"]]
+    ["skin","/skɪn/","n. 皮肤","🖐️",["soft skin","柔软的皮肤"],["the skin on your hands","手上的皮肤"]],
+    ["toe","/təʊ/","n. 脚趾","🦶",["wiggle your toes","动动脚趾"],["stub your toe on the bed","脚趾碰到床脚"]],
+    ["heel","/hiːl/","n. 脚后跟；鞋跟","👠",["shoes with high heels","高跟鞋"],["a sore heel after the hike","远足后酸痛的脚后跟"]],
+    ["lip","/lɪp/","n. 嘴唇","👄",["biting your lip","咬着嘴唇"],["lip balm","润唇膏"]],
+    ["cheek","/tʃiːk/","n. 脸颊","😊",["rosy cheeks","红润的脸颊"],["kiss grandpa on the cheek","亲亲爷爷的脸颊"]],
+    ["chin","/tʃɪn/","n. 下巴","🙂",["rest your chin on your hand","用手托着下巴"],["a chin covered in foam","沾满泡沫的下巴"]],
+    ["chest","/tʃest/","n. 胸部","🫁",["a pain in the chest","胸部疼痛"],["keep your chest up when you run","跑步时挺胸"]],
+    ["waist","/weɪst/","n. 腰","👖",["a belt round the waist","系在腰上的皮带"],["measure your waist","量腰围"]],
+    ["tongue","/tʌŋ/","n. 舌头","👅",["stick out your tongue","伸出舌头"],["your tongue tastes the soup","舌头尝出汤的味道"]],
+    ["throat","/θrəʊt/","n. 喉咙","🗣️",["a dry and itchy throat","又干又痒的喉咙"],["clear your throat before speaking","说话前清清嗓子"]],
+    ["stomach","/ˈstʌmək/","n. 胃；肚子","🥣",["my stomach is rumbling","我的肚子在咕咕叫"],["an upset stomach","闹肚子"]],
+    ["nail","/neɪl/","n. 指甲；钉子","💅",["trim your nails","剪指甲"],["bite your nails","咬指甲"]],
+    ["eyebrow","/ˈaɪbraʊ/","n. 眉毛","👀",["raise an eyebrow","扬起一边眉毛"],["thick black eyebrows","浓密的黑眉毛"]],
+    ["hip","/hɪp/","n. 髋部；臀部","🦴",["hands on your hips","双手叉腰"],["a bag on your hip","挎在髋部的包"]],
+    ["forehead","/ˈfɒrɪd/","n. 前额","🌡️",["wipe your forehead","擦擦额头"],["a kiss on the forehead","亲一下额头"]]
   ],
   "senior": [
     ["muscle","/ˈmʌsəl/","n. 肌肉","💪",["relax your muscles","放松肌肉"],["strong leg muscles","强健的腿部肌肉"]],
@@ -39,6 +53,18 @@
     ["rib","/rɪb/","n. 肋骨","🦴",["the ribs protect the heart and lungs","肋骨保护心脏和肺"],["bruise a rib during a football match","踢足球时撞伤了一根肋骨"]],
     ["organ","/ˈɔːɡən/","n. 器官；管风琴","🫀",["the heart is a vital organ","心脏是重要器官"],["play the organ at the concert","在音乐会上弹奏管风琴"]],
     ["vein","/veɪn/","n. 静脉；叶脉","🩸",["blue veins on the wrist","手腕上蓝色的静脉"],["the veins on a leaf","叶片上的叶脉"]],
-    ["limb","/lɪm/","n. 四肢；枝干","🦿",["stretch every limb before running","跑步前伸展四肢"],["an insect has six limbs","昆虫有六条腿"]]
+    ["limb","/lɪm/","n. 四肢；枝干","🦿",["stretch every limb before running","跑步前伸展四肢"],["an insect has six limbs","昆虫有六条腿"]],
+    ["armpit","/ˈɑːmpɪt/","n. 腋窝","🧍",["sweaty armpits","出汗的腋窝"],["a tickle in the armpit","胳肢窝里痒痒的"]],
+    ["nostril","/ˈnɒstrəl/","n. 鼻孔","👃",["a ring through one nostril","穿过一侧鼻孔的鼻环"],["flared nostrils","张开的鼻孔"]],
+    ["knuckle","/ˈnʌkl/","n. 指关节","🦴",["scraped knuckles","擦破的指关节"],["knuckles rapping on the door","敲在门上的指关节"]],
+    ["thigh","/θaɪ/","n. 大腿","🦵",["a pulled thigh muscle","拉伤的大腿肌肉"],["thigh-high socks","长筒袜"]],
+    ["calf","/kɑːf/","n. 小腿；小牛","🐄",["a cramp in the calf","小腿抽筋"],["a calf nuzzling its mother","依偎着妈妈的小牛"]],
+    ["jaw","/dʒɔː/","n. 下颌","😬",["a strong jaw","结实的下颌"],["your jaw drops in surprise","惊讶得张大了嘴"]],
+    ["palm","/pɑːm/","n. 手掌；棕榈树","🌴",["sweaty palms","出汗的手掌"],["a coconut palm","一棵椰子树"]],
+    ["fist","/fɪst/","n. 拳头","✊",["clench your fists","握紧拳头"],["a fist bump","碰拳"]],
+    ["eyelash","/ˈaɪlæʃ/","n. 睫毛","👁️",["long dark eyelashes","又长又黑的睫毛"],["an eyelash on your cheek","脸颊上的一根睫毛"]],
+    ["molar","/ˈməʊlə/","n. 臼齿；磨牙","🦷",["a cracked molar","裂了的臼齿"],["the dentist filled my molar","牙医给我的磨牙补了牙"]],
+    ["scar","/skɑː/","n. 伤疤","🩹",["a scar on his knee","膝盖上的伤疤"],["a scar left by the cut","割伤留下的疤"]],
+    ["beard","/bɪəd/","n. 胡须","🧔",["a bushy beard","浓密的胡须"],["shave off his beard","剃掉他的胡须"]]
   ]
 }

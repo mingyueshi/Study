@@ -19,7 +19,23 @@
     ["tourist","/ˈtʊərɪst/","n. 游客","📷",["a tourist attraction","一处旅游景点"],["foreign tourists","外国游客"]],
     ["abroad","/əˈbrɔːd/","adv. 在国外；到国外","🌍",["study abroad","出国留学"],["go abroad on holiday","出国度假"]],
     ["local","/ˈləʊkəl/","adj. 当地的","📍",["local food","当地美食"],["the local language","当地的语言"]],
-    ["delay","/dɪˈleɪ/","n. 延误；耽搁","⏳",["a two-hour delay","两小时的延误"],["without delay","毫不耽搁"]]
+    ["delay","/dɪˈleɪ/","n. 延误；耽搁","⏳",["a two-hour delay","两小时的延误"],["without delay","毫不耽搁"]],
+    ["customs","/ˈkʌstəmz/","n. 海关","🛃",["go through customs","过海关"],["a customs officer","海关人员"]],
+    ["boarding","/ˈbɔːdɪŋ/","n. 登机；上车","🎫",["boarding passes","登机牌"],["boarding time","登机时间"]],
+    ["baggage","/ˈbæɡɪdʒ/","n. 行李","🛅",["baggage claim","行李提取处"],["excess baggage","超重行李"]],
+    ["shuttle","/ˈʃʌtl/","n. 班车；穿梭巴士","🚌",["a shuttle bus","班车"],["an airport shuttle","机场班车"]],
+    ["tour","/tʊə/","n. 导游；观光","🗺️",["a bus tour","观光巴士游"],["a tour of the castle","城堡之旅"]],
+    ["traveller","/ˈtrævələ/","n. 旅行者","🎒",["a seasoned traveller","经验丰富的旅行者"],["travellers at the airport","机场里的旅客"]],
+    ["cruise","/kruːz/","n. 邮轮旅行","🛳️",["a cruise around the islands","环岛邮轮之旅"],["go on a cruise","乘邮轮旅行"]],
+    ["resort","/rɪˈzɔːt/","n. 度假村","🌴",["a ski resort","滑雪度假村"],["a seaside resort","海滨度假村"]],
+    ["sightseeing","/ˈsaɪtsiːɪŋ/","n. 观光","🗽",["a day of sightseeing","观光的一天"],["go sightseeing","去观光"]],
+    ["pack","/pæk/","v. 打包","🧳",["pack your suitcase","整理行李箱"],["pack light","轻装出行"]],
+    ["arrival","/əˈraɪvəl/","n. 到达","🛬",["arrival at the hotel","到达酒店"],["the arrival of the train","火车进站"]],
+    ["vacation","/vəˈkeɪʃən/","n. 假期（美式叫法）","⛱️",["on vacation","在度假"],["a summer vacation","暑假"]],
+    ["voyage","/ˈvɔɪɪdʒ/","n. 航行","⛴️",["a long voyage","漫长的航行"],["the voyage across the ocean","横渡大洋的航行"]],
+    ["direct","/dəˈrekt/","adj. 直达的","➡️",["a direct bus to the airport","去机场的直达公交车"],["a direct train to the coast","去海边的直达列车"]],
+    ["overnight","/ˌəʊvəˈnaɪt/","adv. 过夜","🌙",["stay overnight","过夜停留"],["an overnight trip","一次过夜的旅行"]],
+    ["one-way","/ˌwʌnˈweɪ/","adj. 单程的","🎫",["a one-way ticket","单程票"],["a one-way street","单行道"]]
   ],
   "senior": [
     ["destination","/ˌdestɪˈneɪʃən/","n. 目的地","🏁",["reach our destination","到达目的地"],["a popular holiday destination","热门度假胜地"]],
@@ -35,6 +51,18 @@
     ["currency","/ˈkʌrənsi/","n. 货币；通货","💱",["exchange money into the local currency","把钱兑换成当地货币"],["a strong currency","一种坚挺的货币"]],
     ["stopover","/ˈstɒpəʊvə/","n. 中途停留","✈️",["a stopover in Shanghai","在上海中途停留"],["a two-day stopover on the way home","回家路上两天的中途停留"]],
     ["immigration","/ˌɪmɪˈɡreɪʃən/","n. 边检；移民","🛃",["queue at immigration control","在边检排队"],["an immigration officer checks the passport","边检人员查验护照"]],
-    ["backpacker","/ˈbækpækə/","n. 背包客","🎒",["a backpacker travelling on a small budget","一个花很少钱旅行的背包客"],["a hostel full of backpackers","一家住满背包客的旅舍"]]
+    ["backpacker","/ˈbækpækə/","n. 背包客","🎒",["a backpacker travelling on a small budget","一个花很少钱旅行的背包客"],["a hostel full of backpackers","一家住满背包客的旅舍"]],
+    ["excursion","/ɪkˈskɜːʃən/","n. 短途旅行","🚍",["a day excursion","一日游"],["an excursion to the island","去岛上的短途旅行"]],
+    ["layover","/ˈleɪəʊvə/","n. 中途停留","⏳",["a long layover","长时间的中转停留"],["a layover between flights","两段航班之间的停留"]],
+    ["transit","/ˈtrænzɪt/","n. 运输；中转","🛄",["in transit","在运输途中"],["transit passengers","中转旅客"]],
+    ["jet-lag","/ˈdʒetlæɡ/","n. 时差反应","🥱",["bad jet-lag","严重的时差反应"],["recover from jet-lag","从时差反应中恢复"]],
+    ["couchette","/kuːˈʃet/","n. 火车卧铺","🛏️",["a couchette on the night train","夜车卧铺"],["book a couchette","预订卧铺"]],
+    ["sojourn","/ˈsɒdʒən/","n. 逗留","🏡",["a brief sojourn","短暂逗留"],["a sojourn in the countryside","在乡间的逗留"]],
+    ["outbound","/ˈaʊtbaʊnd/","adj. 出发的；出境的","🛫",["an outbound flight","出境航班"],["outbound traffic","出城车流"]],
+    ["wanderlust","/ˈwɒndəlʌst/","n. 旅行癖","🌍",["a sense of wanderlust","旅行的冲动"],["wanderlust takes hold","旅行欲涌上心头"]],
+    ["globetrotter","/ˈɡləʊbtrɒtə/","n. 环球旅行者","👟",["a seasoned globetrotter","经验丰富的环球旅行者"],["globetrotters collect stories","环球旅行者积累故事"]],
+    ["embark","/ɪmˈbɑːk/","v. 上船；开始","⛴️",["embark on a journey","踏上旅程"],["embark at the harbour","在港口上船"]],
+    ["disembark","/ˌdɪsɪmˈbɑːk/","v. 下船；下机","🚪",["disembark at the port","在港口下船"],["passengers disembark","旅客下机"]],
+    ["homestay","/ˈhəʊmsteɪ/","n. 民宿寄宿","🏠",["a homestay with a local family","住在当地人家里的民宿"],["book a homestay","预订民宿"]]
   ]
 }

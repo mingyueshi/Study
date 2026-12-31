@@ -19,7 +19,21 @@
     ["niece","/niːs/","n. 侄女；外甥女","👧",["my niece's birthday","我侄女的生日"],["read to my niece","读书给外甥女听"]],
     ["twins","/twɪnz/","n. 双胞胎","👯",["a pair of twins","一对双胞胎"],["tell the twins apart","分辨出这对双胞胎"]],
     ["elder","/ˈeldə/","adj. 年长的","👵",["my elder sister","我的姐姐"],["the elder of the two brothers","兄弟俩中的哥哥"]],
-    ["married","/ˈmærid/","adj. 已婚的","💍",["a married couple","一对夫妻"],["get married in June","在六月结婚"]]
+    ["married","/ˈmærid/","adj. 已婚的","💍",["a married couple","一对夫妻"],["get married in June","在六月结婚"]],
+    ["son","/sʌn/","n. 儿子","👦",["a proud father and son","自豪的父子"],["their eldest son","他们的长子"]],
+    ["daughter","/ˈdɔːtə/","n. 女儿","👧",["a mother and her daughter","妈妈和她的女儿"],["an only daughter","独生女"]],
+    ["husband","/ˈhʌzbənd/","n. 丈夫","🤵",["her husband of thirty years","和她结婚三十年的丈夫"],["a caring husband","体贴的丈夫"]],
+    ["wife","/waɪf/","n. 妻子","👰",["his wife and children","他的妻子和孩子"],["a young wife","一位年轻的妻子"]],
+    ["grandmother","/ˈɡrænmʌðə/","n. 奶奶；外婆","👵",["my grandmother makes dumplings","我奶奶包饺子"],["a grandmother of four","有四个孙辈的奶奶"]],
+    ["grandfather","/ˈɡrænfɑːðə/","n. 爷爷；外公","👴",["grandfather tells old stories","爷爷讲过去的故事"],["a grandfather clock","一台落地摆钟"]],
+    ["parent","/ˈpeərənt/","n. 父亲或母亲","👪",["a single parent","一位单亲家长"],["every parent wants the best","每个父母都希望给孩子最好的"]],
+    ["couple","/ˈkʌpl/","n. 夫妇；一对","👫",["a young couple","一对年轻夫妇"],["a couple of minutes","几分钟"]],
+    ["divorce","/dɪˈvɔːs/","n. 离婚","💔",["go through a divorce","经历离婚"],["divorce is never easy","离婚从来都不容易"]],
+    ["grandchild","/ˈɡræntʃaɪld/","n. 孙子；外孙","🧒",["a grandmother and her grandchild","奶奶和她的孙子"],["their first grandchild","他们的第一个孙辈"]],
+    ["stepfather","/ˈstepfɑːðə/","n. 继父","👨‍👧",["live with her stepfather","和继父一起生活"],["a kind stepfather","一位善良的继父"]],
+    ["stepmother","/ˈstepmʌðə/","n. 继母","👩‍👦",["a wicked stepmother in the tale","故事里狠毒的继母"],["get to know his stepmother","慢慢了解他的继母"]],
+    ["single","/ˈsɪŋɡl/","adj. 单身的","🧍",["a single bed","单人床"],["my uncle is still single","我叔叔还是单身"]],
+    ["marriage","/ˈmærɪdʒ/","n. 婚姻","💒",["a happy marriage","幸福的婚姻"],["a marriage of thirty years","三十年的婚姻"]]
   ],
   "senior": [
     ["generation","/ˌdʒenəˈreɪʃən/","n. 一代人","👪",["three generations under one roof","三代人住在一起"],["pass stories on to the next generation","把故事传给下一代"]],
@@ -35,6 +49,18 @@
     ["descendant","/dɪˈsendənt/","n. 后代；后裔","🌳",["a descendant of the first settlers","最早那批移民的后代"],["the descendants of a noble family","一个贵族家庭的后裔"]],
     ["offspring","/ˈɒfsprɪŋ/","n. 子女；后代","👶",["feed the offspring until they can fly","喂幼鸟直到它们会飞"],["the offspring of two musicians","两位音乐家的子女"]],
     ["maternal","/məˈtɜːnəl/","adj. 母亲的；母系的","👩",["my maternal grandmother","我的外祖母"],["maternal instincts","母性的本能"]],
-    ["paternal","/pəˈtɜːnəl/","adj. 父亲的；父系的","👨",["my paternal grandfather","我的祖父"],["paternal ancestors from the north","来自北方的父系祖先"]]
+    ["paternal","/pəˈtɜːnəl/","adj. 父亲的；父系的","👨",["my paternal grandfather","我的祖父"],["paternal ancestors from the north","来自北方的父系祖先"]],
+    ["spouse","/spaʊs/","n. 配偶","💑",["support your spouse","支持你的配偶"],["a spouse and two children","配偶和两个孩子"]],
+    ["widow","/ˈwɪdəʊ/","n. 寡妇","⚫",["a widow with three children","带着三个孩子的寡妇"],["the widow of a soldier","一位士兵的遗孀"]],
+    ["widower","/ˈwɪdəʊə/","n. 鳏夫","🖤",["an elderly widower","一位年老的鳏夫"],["the widower lives alone","鳏夫独自生活"]],
+    ["engagement","/ɪnˈɡeɪdʒmənt/","n. 订婚","💍",["announce their engagement","宣布订婚"],["a long engagement","订婚很久"]],
+    ["custody","/ˈkʌstədi/","n. 抚养权","⚖️",["custody of the children","孩子的抚养权"],["a custody battle","一场抚养权之争"]],
+    ["kinship","/ˈkɪnʃɪp/","n. 亲属关系","🧬",["a sense of kinship","一种亲情"],["kinship ties across generations","跨越几代的亲属纽带"]],
+    ["newlywed","/ˈnjuːliwed/","n. 新婚的人","🥂",["a newlywed couple","一对新婚夫妇"],["newlyweds move into their first home","新婚夫妇搬进他们的第一个家"]],
+    ["kin","/kɪn/","n. 亲属；家人","👨‍👩‍👧",["kin gathered for the funeral","亲人们聚在一起参加葬礼"],["next of kin","直系亲属"]],
+    ["parenthood","/ˈpeərənthʊd/","n. 为人父母","🍼",["the joys of parenthood","为人父母的乐趣"],["enter parenthood together","一起步入为人父母的阶段"]],
+    ["forefather","/ˈfɔːfɑːðə/","n. 祖先","🏛️",["our forefathers sailed here","我们的祖辈乘船来到这里"],["honour the forefathers","纪念祖先"]],
+    ["stepchild","/ˈsteptʃaɪld/","n. 继子；继女","🧩",["raise a stepchild as your own","把继子当亲生孩子抚养"],["a stepchild from his first marriage","他第一次婚姻带来的孩子"]],
+    ["genealogy","/ˌdʒiːniˈælədʒi/","n. 家谱；家系","📜",["trace your genealogy","追溯你的家谱"],["genealogy records in the archive","档案里的家系记录"]]
   ]
 }

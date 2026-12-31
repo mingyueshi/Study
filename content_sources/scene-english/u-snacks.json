@@ -19,7 +19,25 @@
     ["biscuit","/ˈbɪskɪt/","n. 饼干","🍪",["a tin of biscuits","一盒饼干"],["dip a biscuit in milk","把饼干蘸进牛奶里"]],
     ["snack","/snæk/","n. 零食；点心","🍿",["an after-school snack","放学后吃的点心"],["pack a snack for the journey","带点路上吃的零食"]],
     ["sweet","/swiːt/","adj. 甜的","🍬",["a sweet drink","一杯甜饮料"],["too sweet for me","对我来说太甜了"]],
-    ["dessert","/dɪˈzɜːt/","n. 餐后甜点","🍮",["have fruit for dessert","饭后吃水果当甜点"],["share a dessert","分着吃一份甜点"]]
+    ["dessert","/dɪˈzɜːt/","n. 餐后甜点","🍮",["have fruit for dessert","饭后吃水果当甜点"],["share a dessert","分着吃一份甜点"]],
+    ["chips","/tʃɪps/","n. 炸薯条；薯片","🍟",["chips out of the fryer","刚出锅的薯条"],["a bag of chips","一袋薯片"]],
+    ["donut","/ˈdəʊnʌt/","n. 甜甜圈","🍩",["a jam donut","果酱甜甜圈"],["donuts covered in sugar","裹着糖的甜甜圈"]],
+    ["pie","/paɪ/","n. 馅饼；派","🥧",["an apple pie","一个苹果派"],["a slice of pie","一块馅饼"]],
+    ["toast","/təʊst/","n. 吐司；烤面包片","🍞",["a slice of toast","一片吐司"],["butter your toast","给吐司涂黄油"]],
+    ["jam","/dʒæm/","n. 果酱","🍓",["strawberry jam","草莓酱"],["jam on toast","吐司上的果酱"]],
+    ["cream","/kriːm/","n. 奶油","🥛",["whipped cream","打发的奶油"],["cream cakes","奶油蛋糕"]],
+    ["straw","/strɔː/","n. 吸管；稻草","🧃",["drink through a straw","用吸管喝"],["a paper straw","一根纸吸管"]],
+    ["lollipop","/ˈlɒlipɒp/","n. 棒棒糖","🍭",["a cherry lollipop","樱桃味棒棒糖"],["lick a lollipop","舔棒棒糖"]],
+    ["cola","/ˈkəʊlə/","n. 可乐","🥤",["a can of cola","一罐可乐"],["cola with ice","加冰可乐"]],
+    ["lemonade","/ˌleməˈneɪd/","n. 柠檬水","🍋",["a glass of lemonade","一杯柠檬水"],["homemade lemonade","自制柠檬水"]],
+    ["cheese","/tʃiːz/","n. 奶酪","🧀",["a slice of cheese","一片奶酪"],["cheese and biscuits","奶酪和饼干"]],
+    ["nut","/nʌt/","n. 坚果","🥜",["a bowl of nuts","一碗坚果"],["crack a nut","敲开坚果"]],
+    ["soda","/ˈsəʊdə/","n. 汽水","🥤",["a glass of soda","一杯汽水"],["orange soda","橙味汽水"]],
+    ["crisps","/krɪsps/","n. 薯片","🍟",["a bag of crisps","一袋薯片"],["cheese and onion crisps","奶酪洋葱味薯片"]],
+    ["pretzel","/ˈpretsl/","n. 椒盐卷饼","🥨",["a salty pretzel","咸味椒盐卷饼"],["share a pretzel","分享一个椒盐卷饼"]],
+    ["muffin","/ˈmʌfɪn/","n. 松饼","🧁",["a chocolate muffin","巧克力松饼"],["warm muffins for breakfast","早餐吃热松饼"]],
+    ["waffle","/ˈwɒfl/","n. 华夫饼","🧇",["waffles with honey","蜂蜜华夫饼"],["a waffle with ice cream","配冰淇淋的华夫饼"]],
+    ["smoothie","/ˈsmuːði/","n. 果昔","🍹",["a strawberry smoothie","草莓果昔"],["blend a banana smoothie","打一杯香蕉果昔"]]
   ],
   "senior": [
     ["wrapper","/ˈræpə/","n. 包装纸","🍫",["a chocolate wrapper","一张巧克力包装纸"],["tear off the wrapper","撕掉包装纸"]],
@@ -35,6 +53,18 @@
     ["carbonated","/ˈkɑːbəneɪtɪd/","adj. 碳酸的；含气的","🥤",["a carbonated drink full of bubbles","一杯满是气泡的碳酸饮料"],["carbonated water with lemon","加柠檬的气泡水"]],
     ["gluten","/ˈɡluːtən/","n. 麸质；面筋","🌾",["bread contains gluten","面包含有麸质"],["a gluten-free cake","一个无麸质蛋糕"]],
     ["crave","/kreɪv/","v. 渴望；很想得到","🍫",["crave something sweet after dinner","晚饭后很想吃点甜的"],["crave a cold drink on a hot day","热天很想喝一杯冷饮"]],
-    ["sugary","/ˈʃʊɡəri/","adj. 含糖的；太甜的","🍭",["a sugary drink before bed","睡前喝含糖饮料"],["sugary snacks between meals","两餐之间的高糖零食"]]
+    ["sugary","/ˈʃʊɡəri/","adj. 含糖的；太甜的","🍭",["a sugary drink before bed","睡前喝含糖饮料"],["sugary snacks between meals","两餐之间的高糖零食"]],
+    ["croissant","/ˈkrwæsɒŋ/","n. 羊角面包","🥐",["a butter croissant","一个黄油羊角面包"],["croissants fresh from the oven","刚出炉的羊角面包"]],
+    ["muesli","/ˈmjuːzli/","n. 水果坚果麦片","🌾",["a bowl of muesli","一碗水果坚果麦片"],["muesli with yogurt","配酸奶的水果坚果麦片"]],
+    ["toffee","/ˈtɒfi/","n. 太妃糖","🟫",["sticky toffee","黏牙的太妃糖"],["a bag of toffees","一袋太妃糖"]],
+    ["fudge","/fʌdʒ/","n. 软糖","🍫",["chocolate fudge","巧克力软糖"],["a piece of fudge","一块软糖"]],
+    ["sorbet","/ˈsɔːbeɪ/","n. 果汁冰糕","🍧",["lemon sorbet","柠檬冰糕"],["a scoop of sorbet","一份果汁冰糕"]],
+    ["decaf","/ˈdiːkæf/","n. 无咖啡因咖啡","🫖",["a cup of decaf","一杯无咖啡因咖啡"],["switch to decaf","改喝无咖啡因咖啡"]],
+    ["caramel","/ˈkærəml/","n. 焦糖","🍮",["caramel sauce","焦糖酱"],["a caramel topping","焦糖浇头"]],
+    ["shortbread","/ˈʃɔːtbred/","n. 黄油酥饼","🧈",["a piece of shortbread","一块黄油酥饼"],["homemade shortbread","自制酥饼"]],
+    ["macaron","/ˌmækəˈrɒn/","n. 马卡龙","🩷",["a strawberry macaron","一个草莓马卡龙"],["a box of macarons","一盒马卡龙"]],
+    ["pastry","/ˈpeɪstri/","n. 糕点；油酥面团","🧁",["a flaky pastry","一层层的酥皮点心"],["pastry fresh from the bakery","面包房刚出炉的糕点"]],
+    ["granola","/ɡrəˈnəʊlə/","n. 燕麦脆片","🥣",["granola bars","燕麦脆片棒"],["granola with milk","配牛奶的燕麦脆片"]],
+    ["liquorice","/ˈlɪkərɪʃ/","n. 甘草糖","🌀",["black liquorice","黑色甘草糖"],["liquorice sweets","甘草糖"]]
   ]
 }

@@ -19,7 +19,19 @@
     ["length","/leŋθ/","n. 长度","📏",["measure the length","测量长度"],["the same length","一样长"]],
     ["width","/wɪdθ/","n. 宽度","↔️",["the width of the desk","书桌的宽度"],["double the width","把宽度加倍"]],
     ["area","/ˈeəriə/","n. 面积；区域","🟩",["find the area","求面积"],["a play area","一块游戏区"]],
-    ["round","/raʊnd/","adj. 圆形的","⚪",["a round window","一扇圆窗"],["a round face","一张圆脸"]]
+    ["round","/raʊnd/","adj. 圆形的","⚪",["a round window","一扇圆窗"],["a round face","一张圆脸"]],
+    ["point","/pɔɪnt/","n. 点；尖端","📍",["the point of a pin","针尖"],["points on a map","地图上的点"]],
+    ["dot","/dɒt/","n. 小圆点","⚫",["dots on the ladybug","瓢虫身上的点"],["a dot in the middle","中间的一个点"]],
+    ["curve","/kɜːv/","n. 曲线","🌊",["a gentle curve","平缓的弯"],["the curve of the moon","月亮的弧线"]],
+    ["arch","/ɑːtʃ/","n. 拱；拱门","🌉",["a stone arch","石拱"],["an arch over the gate","门上方的拱"]],
+    ["arc","/ɑːk/","n. 弧","🌈",["the arc of a rainbow","彩虹的弧"],["swing in an arc","划出一道弧线"]],
+    ["ring","/rɪŋ/","n. 环；戒指","💍",["a gold ring","金戒指"],["a key ring","钥匙环"]],
+    ["arrow","/ˈærəʊ/","n. 箭头","🏹",["follow the arrow","跟着箭头走"],["a red arrow","红色箭头"]],
+    ["zigzag","/ˈzɪɡzæɡ/","n. 之字形","⚡",["a zigzag path","之字形小路"],["zigzag lines","锯齿形线条"]],
+    ["spiral","/ˈspaɪrəl/","n. 螺旋形","🌀",["a spiral staircase","螺旋楼梯"],["a spiral shell","螺旋形贝壳"]],
+    ["semicircle","/ˈsemisɜːkl/","n. 半圆","🌗",["sit in a semicircle","围成半圆坐"],["a semicircle of stones","石头围成的半圆"]],
+    ["degree","/dɪˈɡriː/","n. 度；程度","🌡️",["a ninety-degree angle","一个九十度的角"],["a degree in maths","数学学位"]],
+    ["edge","/edʒ/","n. 边；边缘","📐",["the edge of the table","桌子边缘"],["a sharp edge","锋利的边"]]
   ],
   "senior": [
     ["parallel","/ˈpærəlel/","adj. 平行的","🛤️",["parallel lines","平行线"],["parallel to the ground","与地面平行"]],
@@ -35,6 +47,18 @@
     ["perimeter","/pəˈrɪmɪtə/","n. 周长；周边","📐",["work out the perimeter of the field","算出这块地的周长"],["walk the perimeter of the camp","绕营地四周走一圈"]],
     ["cylinder","/ˈsɪlɪndə/","n. 圆柱体；圆筒","🥫",["a tin can is shaped like a cylinder","锡罐的形状像一个圆柱体"],["a cylinder has two circular ends","圆柱体有两个圆形的端面"]],
     ["sphere","/sfɪə/","n. 球体","🔮",["the earth is not a perfect sphere","地球不是一个完美的球体"],["roll the clay into a sphere","把黏土搓成一个球"]],
-    ["polygon","/ˈpɒlɪɡən/","n. 多边形","🔹",["a hexagon is a polygon with six sides","六边形是有六条边的多边形"],["draw a polygon on the grid","在方格纸上画一个多边形"]]
+    ["polygon","/ˈpɒlɪɡən/","n. 多边形","🔹",["a hexagon is a polygon with six sides","六边形是有六条边的多边形"],["draw a polygon on the grid","在方格纸上画一个多边形"]],
+    ["ellipse","/ɪˈlɪps/","n. 椭圆","🥚",["the orbit of a planet is an ellipse","行星轨道是椭圆"],["draw an ellipse","画一个椭圆"]],
+    ["trapezium","/trəˈpiːziəm/","n. 梯形（英式叫法）","🪜",["a trapezium has four sides","梯形有四条边"],["the area of a trapezium","梯形的面积"]],
+    ["helix","/ˈhiːlɪks/","n. 螺旋结构","🪢",["a double helix","双螺旋"],["the helix of a shell","贝壳的螺旋纹"]],
+    ["rhombus","/ˈrɒmbəs/","n. 菱形","🔶",["a rhombus has equal sides","菱形的四条边相等"],["a rhombus on the card","卡片上的菱形"]],
+    ["vertex","/ˈvɜːteks/","n. 顶点","🔺",["the vertex of an angle","角的顶点"],["meet at the vertex","在顶点相交"]],
+    ["octagon","/ˈɒktəɡən/","n. 八边形","🛑",["an octagon with eight sides","有八条边的八边形"],["a stop sign is an octagon","停车标志是八边形"]],
+    ["hexagon","/ˈheksəɡən/","n. 六边形","🐝",["a hexagon has six sides","六边形有六条边"],["hexagon tiles","六边形瓷砖"]],
+    ["pentagon","/ˈpentəɡən/","n. 五边形","🏠",["a pentagon has five sides","五边形有五条边"],["draw a pentagon","画一个五边形"]],
+    ["prism","/ˈprɪzəm/","n. 棱柱；棱镜","🔮",["a glass prism","玻璃棱镜"],["light through a prism","穿过棱镜的光"]],
+    ["crescent","/ˈkresnt/","n. 新月形","🌙",["a crescent moon","新月"],["a crescent of sand","月牙形的沙洲"]],
+    ["lozenge","/ˈlɒzɪndʒ/","n. 菱形；润喉糖","💊",["a lozenge for a sore throat","润喉糖"],["a lozenge shape","菱形"]],
+    ["concentric","/kənˈsentrɪk/","adj. 同心的","🎯",["concentric circles","同心圆"],["concentric rings","同心环"]]
   ]
 }

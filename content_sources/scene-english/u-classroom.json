@@ -35,7 +35,12 @@
     ["note","/nəʊt/","n. 笔记；便条","📝",["take notes during the lesson","课上做笔记"],["a note passed under the desk","课桌下传的一张纸条"]],
     ["duty","/ˈdjuːti/","n. 值日；职责","📋",["be on duty to clean the board","值日擦黑板"],["the duty roster on the wall","墙上的值日表"]],
     ["grade","/ɡreɪd/","n. 成绩；年级","💯",["get a good grade in maths","数学取得好成绩"],["the pupils in Grade Four","四年级的学生"]],
-    ["break","/breɪk/","n. 课间休息；间歇","⏸️",["play tag during the break","课间玩捉人游戏"],["a ten-minute break between lessons","两节课之间十分钟的课间休息"]]
+    ["break","/breɪk/","n. 课间休息；间歇","⏸️",["play tag during the break","课间玩捉人游戏"],["a ten-minute break between lessons","两节课之间十分钟的课间休息"]],
+    ["screen","/skriːn/","n. 屏幕","🖥️",["the computer screen","电脑屏幕"],["look at the screen","看屏幕"]],
+    ["laptop","/ˈlæptɒp/","n. 笔记本电脑","💻",["a laptop on the desk","桌上的笔记本电脑"],["use a laptop in class","在课堂上用笔记本电脑"]],
+    ["wall","/wɔːl/","n. 墙","🧱",["a picture on the wall","墙上的画"],["the walls of the classroom","教室的墙"]],
+    ["floor","/flɔː/","n. 地板","🟫",["a toy on the floor","地上的玩具"],["the floor is wet","地板是湿的"]],
+    ["ceiling","/ˈsiːlɪŋ/","n. 天花板","💡",["a lamp on the ceiling","天花板上的灯"],["a spider on the ceiling","天花板上的蜘蛛"]]
   ],
   "senior": [
     ["projector","/prəˈdʒektə/","n. 投影仪","📽️",["connect a laptop to the projector","把笔记本电脑接到投影仪上"],["adjust the projector","调节投影仪"]],

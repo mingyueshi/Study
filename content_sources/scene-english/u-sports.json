@@ -20,7 +20,22 @@
     ["goal","/ɡəʊl/","n. 球门；进球","🥅",["stand in front of the goal","站在球门前"],["the first goal of the season","本赛季的第一个进球"]],
     ["player","/ˈpleɪə/","n. 运动员；队员","⛹️",["the youngest player on the team","队里最年轻的队员"],["eleven players on the pitch","场上的十一名球员"]],
     ["champion","/ˈtʃæmpiən/","n. 冠军","🏆",["a world champion","一位世界冠军"],["become the school chess champion","成为学校的国际象棋冠军"]],
-    ["practice","/ˈpræktɪs/","n. 练习；训练","🏃",["football practice","足球训练"],["put a new skill into practice","把新技巧用到实战中"]]
+    ["practice","/ˈpræktɪs/","n. 练习；训练","🏃",["football practice","足球训练"],["put a new skill into practice","把新技巧用到实战中"]],
+    ["swimming","/ˈswɪmɪŋ/","n. 游泳","🏊",["a swimming pool","游泳池"],["go swimming","去游泳"]],
+    ["running","/ˈrʌnɪŋ/","n. 跑步","🏃",["running shoes","跑鞋"],["go running","去跑步"]],
+    ["boxing","/ˈbɒksɪŋ/","n. 拳击","🥊",["a boxing match","一场拳击比赛"],["boxing gloves","拳击手套"]],
+    ["yoga","/ˈjəʊɡə/","n. 瑜伽","🧘",["do yoga","做瑜伽"],["a yoga class","一堂瑜伽课"]],
+    ["golf","/ɡɒlf/","n. 高尔夫球","⛳",["play golf","打高尔夫"],["a golf course","高尔夫球场"]],
+    ["rugby","/ˈrʌɡbi/","n. 橄榄球（英式）","🏉",["play rugby","打橄榄球"],["a rugby ball","一个橄榄球"]],
+    ["ski","/skiː/","v. 滑雪","⛷️",["learn to ski","学滑雪"],["ski down the slope","滑雪下山"]],
+    ["rowing","/ˈrəʊɪŋ/","n. 划船","🚣",["a rowing boat","划艇"],["go rowing","去划船"]],
+    ["gymnastics","/dʒɪmˈnæstɪks/","n. 体操","🤸",["do gymnastics","做体操"],["a gymnastics competition","一场体操比赛"]],
+    ["marathon","/ˈmærəθən/","n. 马拉松","🏅",["run a marathon","跑马拉松"],["a marathon runner","马拉松跑者"]],
+    ["sprint","/sprɪnt/","n. 短跑；冲刺","💨",["a hundred-metre sprint","百米短跑"],["a sprint to the finish","冲向终点"]],
+    ["lose","/luːz/","v. 输；丢失","😞",["lose a game","输掉比赛"],["lose by two points","以两分之差落败"]],
+    ["bowling","/ˈbəʊlɪŋ/","n. 保龄球","🎳",["go bowling","去打保龄球"],["a bowling alley","保龄球馆"]],
+    ["athletics","/æθˈletɪks/","n. 田径","🏃",["an athletics competition","田径比赛"],["an athletics track","田径跑道"]],
+    ["skateboarding","/ˈskeɪtbɔːdɪŋ/","n. 滑板运动","🛹",["skateboarding in the park","在公园里玩滑板"],["a skateboarding competition","滑板比赛"]]
   ],
   "senior": [
     ["athlete","/ˈæθliːt/","n. 运动员","🏃‍♀️",["a professional athlete","职业运动员"],["train young athletes","培养青少年运动员"]],
@@ -36,6 +51,18 @@
     ["substitute","/ˈsʌbstɪtjuːt/","n. 替补队员；代替者","🔄",["come on as a substitute in the second half","下半场作为替补上场"],["a substitute for the injured goalkeeper","受伤守门员的替补"]],
     ["amateur","/ˈæmətə/","n. 业余爱好者；业余运动员","🎾",["an amateur who plays for fun","为乐趣打球的业余爱好者"],["an amateur photographer","一位业余摄影师"]],
     ["stamina","/ˈstæmɪnə/","n. 耐力；持久力","🏃",["build up stamina by running","通过跑步增强耐力"],["the stamina to finish the race","完成比赛的耐力"]],
-    ["spectator","/spekˈteɪtə/","n. 观众；旁观者","🎟️",["thousands of spectators fill the stands","数千名观众坐满了看台"],["a noisy spectator","一个吵闹的观众"]]
+    ["spectator","/spekˈteɪtə/","n. 观众；旁观者","🎟️",["thousands of spectators fill the stands","数千名观众坐满了看台"],["a noisy spectator","一个吵闹的观众"]],
+    ["judo","/ˈdʒuːdəʊ/","n. 柔道","🥋",["a judo belt","柔道腰带"],["practise judo","练柔道"]],
+    ["taekwondo","/ˌtaɪkwɒnˈdəʊ/","n. 跆拳道","🦶",["a taekwondo class","跆拳道课"],["a taekwondo master","跆拳道高手"]],
+    ["aerobics","/eəˈrəʊbɪks/","n. 有氧运动","🏃‍♀️",["an aerobics class","一节有氧操课"],["do aerobics","做有氧运动"]],
+    ["pentathlon","/penˈtæθlən/","n. 五项运动","🎽",["the modern pentathlon","现代五项"],["compete in a pentathlon","参加五项比赛"]],
+    ["relay","/ˈriːleɪ/","n. 接力","🏃‍♂️",["a relay race","接力赛"],["the final leg of the relay","接力的最后一棒"]],
+    ["knockout","/ˈnɒkaʊt/","n. 击倒；淘汰赛","💤",["win by knockout","击倒获胜"],["the knockout stage","淘汰赛阶段"]],
+    ["dribble","/ˈdrɪbl/","v. 运球","🏀",["dribble the ball","运球"],["dribble past a defender","运球过人"]],
+    ["offside","/ˌɒfˈsaɪd/","adj. 越位的","🚩",["an offside position","越位位置"],["flag the player offside","判球员越位"]],
+    ["triathlon","/traɪˈæθlən/","n. 铁人三项","🏊🚴",["compete in a triathlon","参加铁人三项"],["train for a triathlon","为铁人三项训练"]],
+    ["semifinal","/ˌsemiˈfaɪnl/","n. 半决赛","🎟️",["reach the semifinal","进入半决赛"],["a semifinal match","一场半决赛"]],
+    ["scoreboard","/ˈskɔːbɔːd/","n. 记分板","📟",["the scoreboard lights up","记分牌亮起"],["glance at the scoreboard","看一眼记分牌"]],
+    ["umpire","/ˈʌmpaɪə/","n. 裁判（棒球、网球等）","🥎",["the umpire calls a strike","裁判判一个好球"],["argue with the umpire","和裁判争辩"]]
   ]
 }

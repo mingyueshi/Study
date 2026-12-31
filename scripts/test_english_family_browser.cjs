@@ -187,10 +187,10 @@ async function sceneStages(page) {
   await page.goto(url('/words/'));
   const cards = page.locator('#words-cards .wcard');
   const stage = key => page.click('#words-stages [data-stage="' + key + '"]');
-  // 默认「全部」：四个学段一起列出并逐卡标学段，只有小学词能标记掌握。
+  // 默认「全部」：四个学段一起列出并逐卡标学段，只有小学词能标记掌握（教室小学 16、初中 23、高中 6、高中以上 18）。
   assert.equal(await page.getAttribute('#words-stages [aria-pressed=true]', 'data-stage'), 'all');
-  assert.equal(await cards.count(), 58);
-  assert.equal(await cards.locator('.word-pairs mark').count(), 116);
+  assert.equal(await cards.count(), 63);
+  assert.equal(await cards.locator('.word-pairs mark').count(), 126);
   assert.equal(await cards.locator('[data-learn]').count(), 16);
   assert.deepEqual([...new Set(await cards.locator('.unit-tag').allInnerTexts())], ['小学', '初中', '高中', '高中以上']);
   // 地址指定学段时按指定学段进入。
@@ -199,7 +199,7 @@ async function sceneStages(page) {
   assert.equal(await cards.count(), 16);
   assert.equal(await cards.locator('.word-pairs mark').count(), 32);
   await stage('junior');
-  assert.equal(await cards.count(), 18);
+  assert.equal(await cards.count(), 23);
   await page.click('.ef-bar [data-skip="0"]');
   assert.equal(await spoken(page), 'row');
   await stage('senior');
@@ -229,9 +229,9 @@ async function sceneStages(page) {
   assert.equal(await spoken(page), 'participate');
   await press(page, 'exit');
   await stage('all');
-  assert.equal(await cards.count(), 58);
+  assert.equal(await cards.count(), 63);
   assert.equal(await cards.locator('[data-learn]').count(), 16);
-  assert.equal(await cards.locator('.word-pairs mark').count(), 116);
+  assert.equal(await cards.locator('.word-pairs mark').count(), 126);
   await layout(page);
   if (page.viewportSize().width >= 760) {
     await page.fill('#words-search', 'encourage everyone to participate');

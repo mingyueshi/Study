@@ -19,7 +19,26 @@
     ["sale","/seɪl/","n. 特价销售；出售","🏷️",["a winter sale","冬季促销"],["items for sale","待售物品"]],
     ["customer","/ˈkʌstəmə/","n. 顾客","🛒",["serve a customer","接待一位顾客"],["a regular customer","一位老顾客"]],
     ["cash","/kæʃ/","n. 现金","💵",["pay in cash","用现金付款"],["carry some cash","带点现金"]],
-    ["offer","/ˈɒfə/","n. 优惠；提议","🎁",["a special offer","特别优惠"],["an offer that ends today","今天截止的优惠"]]
+    ["offer","/ˈɒfə/","n. 优惠；提议","🎁",["a special offer","特别优惠"],["an offer that ends today","今天截止的优惠"]],
+    ["shop","/ʃɒp/","n. 商店","🏪",["a corner shop","街角小店"],["a gift shop","礼品店"]],
+    ["store","/stɔː/","n. 商店（美式叫法）","🏬",["a grocery store","杂货店"],["a furniture store","家具店"]],
+    ["brand","/brænd/","n. 品牌","🏷️",["a famous brand","知名品牌"],["my favourite brand","我最喜欢的品牌"]],
+    ["bag","/bæɡ/","n. 袋子；包","👜",["a shopping bag","购物袋"],["a paper bag","纸袋"]],
+    ["coin","/kɔɪn/","n. 硬币","🪙",["a gold coin","一枚金币"],["a coin for the machine","投进机器的硬币"]],
+    ["bill","/bɪl/","n. 账单","🧾",["pay the bill","付账"],["the bill for the meal","这顿饭的账单"]],
+    ["checkout","/ˈtʃekaʊt/","n. 结账处","🛒",["queue at the checkout","在结账处排队"],["a checkout line","结账的队伍"]],
+    ["online","/ˌɒnˈlaɪn/","adj. 在线的；网上的","🖥️",["shop online","网上购物"],["an online store","网店"]],
+    ["spend","/spend/","v. 花费","💸",["spend your pocket money","花零花钱"],["spend less than you earn","花的比挣的少"]],
+    ["save","/seɪv/","v. 攒钱；节省","🐷",["save up for a new bike","攒钱买新自行车"],["save money","省钱"]],
+    ["seller","/ˈselə/","n. 卖家","🧑‍💼",["a friendly seller","友善的卖家"],["the seller wraps the gift","卖家把礼物包起来"]],
+    ["item","/ˈaɪtəm/","n. 一件商品；物品","🛍️",["a popular item","热门商品"],["an item on the list","清单上的一项"]],
+    ["purse","/pɜːs/","n. 钱包","👛",["a leather purse","皮质钱包"],["open your purse","打开钱包"]],
+    ["borrow","/ˈbɒrəʊ/","v. 借入","📖",["borrow a pen from a friend","向朋友借支笔"],["borrow an umbrella from a neighbour","向邻居借把伞"]],
+    ["list","/lɪst/","n. 清单","📝",["a shopping list","购物清单"],["check the list","核对清单"]],
+    ["wrap","/ræp/","v. 包；裹","🎁",["wrap the gift","包装礼物"],["wrap the sandwiches in paper","用纸包好三明治"]],
+    ["clerk","/klɑːk/","n. 店员","🧑‍💼",["ask the clerk for help","请店员帮忙"],["the clerk scans the items","店员扫描商品"]],
+    ["deliver","/dɪˈlɪvə/","v. 配送","🚚",["deliver the parcel","投递包裹"],["deliver milk to the door","把牛奶送到门口"]],
+    ["shopkeeper","/ˈʃɒpkiːpə/","n. 店主","🏪",["the shopkeeper smiles","店主微笑"],["pay the shopkeeper","付钱给店主"]]
   ],
   "senior": [
     ["discount","/ˈdɪskaʊnt/","n. 折扣","🏷️",["get a student discount","享受学生折扣"],["a discount on winter coats","冬季外套的折扣"]],
@@ -35,6 +54,18 @@
     ["warranty","/ˈwɒrənti/","n. 保修单；保修期","🧾",["a two-year warranty on the new fridge","新冰箱的两年保修"],["keep the receipt for the warranty","保留收据以便保修"]],
     ["voucher","/ˈvaʊtʃə/","n. 代金券；票券","🎟️",["a gift voucher for the bookstore","一张书店礼券"],["win a voucher for free ice cream","赢得一张免费冰淇淋代金券"]],
     ["trolley","/ˈtrɒli/","n. 购物车；手推车（英式）","🛒",["push a trolley down the aisle","推着购物车走过货架通道"],["return the trolley to the entrance","把购物车推回到入口处"]],
-    ["deposit","/dɪˈpɒzɪt/","n. 押金；存款","💰",["pay a deposit to hire the bike","付押金租这辆自行车"],["get the deposit back at the end","最后取回押金"]]
+    ["deposit","/dɪˈpɒzɪt/","n. 押金；存款","💰",["pay a deposit to hire the bike","付押金租这辆自行车"],["get the deposit back at the end","最后取回押金"]],
+    ["instalment","/ɪnˈstɔːlmənt/","n. 分期付款","🗓️",["pay in instalments","分期付款"],["monthly instalments","按月分期"]],
+    ["markup","/ˈmɑːkʌp/","n. 加价","💹",["a huge markup","很高的加价"],["the markup on designer clothes","名牌服装的加价"]],
+    ["boutique","/buːˈtiːk/","n. 精品店","🎀",["a little boutique","一家小精品店"],["a fashion boutique","时装精品店"]],
+    ["haggle","/ˈhæɡl/","v. 讨价还价","🗣️",["haggle over the price","讨价还价"],["haggle with the seller","和卖家砍价"]],
+    ["reimbursement","/ˌriːɪmˈbɜːsmənt/","n. 报销；退款","💳",["claim reimbursement","申请报销"],["travel reimbursement","差旅费报销"]],
+    ["counterfeit","/ˈkaʊntəfɪt/","adj. 伪造的","🚨",["counterfeit goods","假冒商品"],["a counterfeit note","一张假币"]],
+    ["thrift","/θrɪft/","n. 节俭","🧺",["a thrift shop","旧货店"],["the virtue of thrift","节俭的美德"]],
+    ["overpriced","/ˌəʊvəˈpraɪst/","adj. 价格过高的","😤",["an overpriced hotel","价格过高的酒店"],["overpriced souvenirs","太贵的纪念品"]],
+    ["clearance","/ˈklɪərəns/","n. 清仓","🈹",["a clearance sale","清仓大甩卖"],["clearance prices","清仓价"]],
+    ["wholesale","/ˈhəʊlseɪl/","n. 批发","📦",["at wholesale prices","按批发价"],["buy wholesale","批发购买"]],
+    ["retail","/ˈriːteɪl/","n. 零售","📊",["retail prices","零售价"],["work in retail","从事零售业"]],
+    ["barter","/ˈbɑːtə/","v. 以物易物","🤝",["barter with neighbours","和邻居以物易物"],["barter goods for services","用物品换取服务"]]
   ]
 }

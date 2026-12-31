@@ -19,7 +19,19 @@
     ["piece","/piːs/","n. 块；棋子","🧩",["a missing piece","缺少的一块"],["move a chess piece","移动一枚棋子"]],
     ["invent","/ɪnˈvent/","v. 发明；创造","💡",["invent a new game","发明一种新游戏"],["invent a character","虚构一个角色"]],
     ["collect","/kəˈlekt/","v. 收集","🧸",["collect toy cars","收集玩具汽车"],["collect all the pieces","把所有零件收齐"]],
-    ["fair","/feə/","adj. 公平的","⚖️",["a fair game","一场公平的比赛"],["That's not fair!","这不公平！"]]
+    ["fair","/feə/","adj. 公平的","⚖️",["a fair game","一场公平的比赛"],["That's not fair!","这不公平！"]],
+    ["teddy","/ˈtedi/","n. 泰迪熊","🧸",["hug a teddy","抱着泰迪熊"],["a teddy bear","一只泰迪熊"]],
+    ["yo-yo","/ˈjəʊjəʊ/","n. 悠悠球","🪀",["play with a yo-yo","玩悠悠球"],["a yo-yo trick","一个悠悠球花招"]],
+    ["top","/tɒp/","n. 陀螺；顶端","🌀",["spin a top","抽陀螺"],["from top to bottom","从上到下"]],
+    ["ball","/bɔːl/","n. 球","⚽",["bounce a ball","拍球"],["throw the ball to me","把球扔给我"]],
+    ["clay","/kleɪ/","n. 黏土","🏺",["mould clay into a little dog","把黏土捏成小狗"],["a lump of clay","一块黏土"]],
+    ["frisbee","/ˈfrɪzbi/","n. 飞盘","🥏",["throw a frisbee","扔飞盘"],["catch the frisbee","接住飞盘"]],
+    ["puppet","/ˈpʌpɪt/","n. 木偶；手偶","🪆",["a hand puppet","手偶"],["a puppet show","木偶戏"]],
+    ["chess","/tʃes/","n. 国际象棋","♟️",["play chess","下国际象棋"],["a game of chess","一盘棋"]],
+    ["bubble","/ˈbʌbl/","n. 泡泡","🫧",["blow bubbles","吹泡泡"],["a bubble bath","泡泡浴"]],
+    ["seesaw","/ˈsiːsɔː/","n. 跷跷板","⚖️",["play on the seesaw","玩跷跷板"],["up and down on the seesaw","在跷跷板上一起一落"]],
+    ["stack","/stæk/","v. 叠放；堆起","📚",["stack the cups","把杯子摞起来"],["a stack of cards","一摞卡片"]],
+    ["domino","/ˈdɒmɪnəʊ/","n. 多米诺骨牌","⬜",["line up the dominoes","把骨牌排成一排"],["topple the dominoes","推倒骨牌"]]
   ],
   "senior": [
     ["strategy","/ˈstrætədʒi/","n. 策略","♟️",["a winning strategy","获胜策略"],["change your strategy","改变你的策略"]],
@@ -35,6 +47,18 @@
     ["carousel","/ˌkærəˈsel/","n. 旋转木马","🎠",["ride the carousel at the fair","在游乐场骑旋转木马"],["a carousel with painted horses","一列画着彩马的旋转木马"]],
     ["arcade","/ɑːˈkeɪd/","n. 游戏厅；拱廊","🕹️",["play video games at the arcade","在游戏厅玩电子游戏"],["an arcade full of flashing machines","一家满是闪烁机器的游戏厅"]],
     ["origami","/ˌɒrɪˈɡɑːmi/","n. 折纸；折纸艺术","🕊️",["fold a crane using origami","用折纸折一只鹤"],["an origami workshop for children","一个儿童折纸工作坊"]],
-    ["prototype","/ˈprəʊtətaɪp/","n. 原型；样品","🧩",["build a prototype of the new toy","做一个新玩具的原型"],["a working prototype of the robot","一个能运转的机器人原型"]]
+    ["prototype","/ˈprəʊtətaɪp/","n. 原型；样品","🧩",["build a prototype of the new toy","做一个新玩具的原型"],["a working prototype of the robot","一个能运转的机器人原型"]],
+    ["marionette","/ˌmærɪəˈnet/","n. 提线木偶","🎭",["a marionette on strings","挂在丝线上的提线木偶"],["work a marionette","操纵提线木偶"]],
+    ["kaleidoscope","/kəˈlaɪdəskəʊp/","n. 万花筒","🪞",["look through a kaleidoscope","透过万花筒看"],["a kaleidoscope of colours","五彩缤纷的万花筒景象"]],
+    ["boomerang","/ˈbuːməræŋ/","n. 回旋镖","🪃",["throw a boomerang","扔回旋镖"],["a boomerang returns","回旋镖飞回来"]],
+    ["pinwheel","/ˈpɪnwiːl/","n. 风车玩具","🎐",["a paper pinwheel","纸风车"],["the pinwheel spins","风车转起来"]],
+    ["skateboard","/ˈskeɪtbɔːd/","n. 滑板","🛹",["ride a skateboard","玩滑板"],["a skateboard ramp","滑板坡道"]],
+    ["catapult","/ˈkætəpʌlt/","n. 弹弓；投石机","🏹",["a toy catapult","玩具弹弓"],["catapult pebbles into the pond","用弹弓把小石子弹进池塘"]],
+    ["robotics","/rəʊˈbɒtɪks/","n. 机器人技术","🤖",["a robotics club","机器人社团"],["study robotics","学习机器人技术"]],
+    ["whirligig","/ˈwɜːlɪɡɪɡ/","n. 旋转玩具","🎡",["a wooden whirligig","木制旋转玩具"],["whirligigs spinning in the wind","在风中打转的旋转玩具"]],
+    ["automaton","/ɔːˈtɒmətən/","n. 自动机械装置","🗿",["a clockwork automaton","发条机器人"],["a mechanical automaton","机械自动装置"]],
+    ["playset","/ˈpleɪset/","n. 一套玩具场景","🚂",["a wooden playset","一套木制玩具"],["a farm playset","一套农场玩具"]],
+    ["slingshot","/ˈslɪŋʃɒt/","n. 弹弓（美式叫法）","🧶",["aim a slingshot","用弹弓瞄准"],["a slingshot in his pocket","口袋里的弹弓"]],
+    ["puppeteer","/ˌpʌpɪˈtɪə/","n. 木偶戏艺人","🎪",["a skilled puppeteer","熟练的木偶戏艺人"],["the puppeteer pulls the strings","木偶戏艺人拉动提线"]]
   ]
 }

@@ -317,10 +317,13 @@ class ScenarioPlayTests(TestCase):
         # 学段栏依次是小学、初中、高中、高中以上、全部；拓展词没有掌握字段。
         self.assertContains(page, 'data-stage="college">高中以上<span></span></button>')
         self.assertContains(page, 'data-stage=', count=5)
+        # 测试库里只有常用动作场景，它补过常见词：初中 21、高中 6、高中以上 18。
         extensions = page.context['state']['extensions']
-        self.assertEqual(len(extensions), 18)
+        self.assertEqual(len(extensions), 45)
         self.assertEqual([card['en'] for card in extensions if card['stage'] == 'college'],
-                         ['juggle', 'stroll', 'crouch', 'tiptoe', 'savour', 'scramble'])
+                         ['juggle', 'stroll', 'crouch', 'tiptoe', 'savour', 'scramble',
+                          'waddle', 'hobble', 'twirl', 'flick', 'squat', 'wring',
+                          'pirouette', 'shudder', 'trudge', 'saunter', 'lurch', 'slither'])
         self.assertTrue(all('learned' not in card and 'target_id' not in card for card in extensions))
         # 测试库的词卡没有 go 的说法，不挂专题讲解链接。
         self.assertTrue(all('topic' not in card for card in page.context['state']['words']))

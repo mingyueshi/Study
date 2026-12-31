@@ -29,7 +29,9 @@
     ["vacuum","/ˈvækjuːm/","n. 吸尘器；真空","🤖",["vacuum the carpet","用吸尘器吸地毯"],["the vacuum is in the hall cupboard","吸尘器在门厅的橱柜里"]],
     ["rag","/ræɡ/","n. 抹布；破布","🧻",["wipe the table with a damp rag","用湿抹布擦桌子"],["an old rag for polishing shoes","擦鞋用的一块旧抹布"]],
     ["dryer","/ˈdraɪə/","n. 烘干机；干燥剂","🧺",["put the towels in the dryer","把毛巾放进烘干机"],["a tumble dryer","一台滚筒烘干机"]],
-    ["bin","/bɪn/","n. 垃圾箱；箱","🗑️",["empty the bin","倒垃圾"],["throw the wrapper in the bin","把包装纸扔进垃圾箱"]]
+    ["bin","/bɪn/","n. 垃圾箱；箱","🗑️",["empty the bin","倒垃圾"],["throw the wrapper in the bin","把包装纸扔进垃圾箱"]],
+    ["recycle","/ˌriːˈsaɪkl/","v. 回收利用","♻️",["recycle old newspapers","回收旧报纸"],["recycle plastic bottles","回收塑料瓶"]],
+    ["apron","/ˈeɪprən/","n. 围裙","🥼",["put on an apron","系上围裙"],["a kitchen apron","厨房围裙"]]
   ],
   "senior": [
     ["responsibility","/rɪˌspɒnsəˈbɪləti/","n. 责任","🏠",["take responsibility for the garden","承担打理花园的责任"],["a sense of responsibility","责任感"]],
@@ -51,6 +53,17 @@
     ["lint","/lɪnt/","n. 毛絮；线头","🧺",["remove the lint from the filter","清理过滤器上的毛絮"],["lint on a dark sweater","深色毛衣上的毛絮"]],
     ["duster","/ˈdʌstə/","n. 掸子；除尘掸","🪶",["wipe the shelves with a duster","用掸子掸架子"],["a feather duster","一把羽毛掸子"]],
     ["stain","/steɪn/","n. 污渍","🍷",["get the stain out of the tablecloth","把桌布上的污渍洗掉"],["a coffee stain","一块咖啡渍"]],
-    ["squeegee","/ˈskwiːdʒiː/","n. 刮水器；橡皮滚轴","🚿",["wipe the glass with a squeegee","用刮水器刮玻璃"],["a squeegee for the shower door","一个刮淋浴门水珠的刮水器"]]
+    ["squeegee","/ˈskwiːdʒiː/","n. 刮水器；橡皮滚轴","🚿",["wipe the glass with a squeegee","用刮水器刮玻璃"],["a squeegee for the shower door","一个刮淋浴门水珠的刮水器"]],
+    ["sanitise","/ˈsænɪtaɪz/","v. 给…消毒","🧴",["sanitise the surfaces","给台面消毒"],["sanitise your hands","给双手消毒"]],
+    ["housekeeping","/ˈhaʊskiːpɪŋ/","n. 家务管理","🛎️",["hotel housekeeping","酒店客房清洁"],["share the housekeeping","分担家务"]],
+    ["spotless","/ˈspɒtləs/","adj. 一尘不染的","✨",["a spotless kitchen","一尘不染的厨房"],["spotless floors","洁净无瑕的地板"]],
+    ["drudgery","/ˈdrʌdʒəri/","n. 枯燥的苦差事","😮‍💨",["the drudgery of housework","家务的枯燥劳碌"],["endless drudgery","没完没了的苦差事"]],
+    ["biodegradable","/ˌbaɪəʊdɪˈɡreɪdəbl/","adj. 可生物降解的","☘️",["biodegradable bags","可降解袋子"],["biodegradable packaging","可降解包装"]],
+    ["cobweb","/ˈkɒbweb/","n. 蜘蛛网","🕸️",["sweep away the cobwebs","扫掉蜘蛛网"],["a cobweb in the corner","角落里的蜘蛛网"]],
+    ["landfill","/ˈlændfɪl/","n. 垃圾填埋场","🗑️",["a landfill site","垃圾填埋场"],["send waste to landfill","把垃圾送去填埋"]],
+    ["declutter","/ˌdiːˈklʌtə/","v. 清理杂物","📦",["declutter the wardrobe","清理衣柜"],["declutter your desk","整理书桌上的杂物"]],
+    ["upholstery","/ʌpˈhəʊlstəri/","n. 软包家具面料","🛋️",["clean the upholstery","清洁沙发面料"],["a stain on the upholstery","沙发面料上的污渍"]],
+    ["menial","/ˈmiːniəl/","adj. 枯燥琐碎的","🧹",["menial jobs","琐碎的杂活"],["menial tasks at home","家里的琐碎家务"]],
+    ["immaculate","/ɪˈmækjələt/","adj. 一尘不染的","✨",["an immaculate kitchen","一尘不染的厨房"],["keep the floor immaculate","让地板保持洁净"]]
   ]
 }

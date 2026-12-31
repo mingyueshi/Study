@@ -25,7 +25,16 @@
     ["slipper","/ˈslɪpə/","n. 拖鞋","🩴",["put on warm slippers","穿上保暖拖鞋"],["a pair of slippers by the bed","床边的一双拖鞋"]],
     ["bathrobe","/ˈbɑːθrəʊb/","n. 浴袍","🧖",["wrap up in a bathrobe","裹上浴袍"],["a fluffy bathrobe","一件毛茸茸的浴袍"]],
     ["sunscreen","/ˈsʌnskriːn/","n. 防晒霜","🧴",["put on sunscreen before going out","出门前涂防晒霜"],["a bottle of sunscreen","一瓶防晒霜"]],
-    ["pipe","/paɪp/","n. 管子；管道","🚰",["water drips from a pipe","水从管子里滴下来"],["the pipes under the sink","洗手池下面的水管"]]
+    ["pipe","/paɪp/","n. 管子；管道","🚰",["water drips from a pipe","水从管子里滴下来"],["the pipes under the sink","洗手池下面的水管"]],
+    ["bathtub","/ˈbɑːθtʌb/","n. 浴缸","🛁",["fill the bathtub","往浴缸里放水"],["a bubble bath in the bathtub","在浴缸里洗泡泡浴"]],
+    ["gargle","/ˈɡɑːɡl/","v. 漱口","💧",["gargle with mouthwash","用漱口水漱口"],["gargle after brushing","刷完牙后漱口"]],
+    ["cotton","/ˈkɒtn/","n. 棉；棉球","☁️",["a ball of cotton","一个棉球"],["cotton wool","药棉"]],
+    ["mat","/mæt/","n. 垫子","🟫",["a bath mat","浴室地垫"],["wipe your feet on the mat","在垫子上擦脚"]],
+    ["hook","/hʊk/","n. 挂钩","🪝",["hang the towel on the hook","把毛巾挂在挂钩上"],["a row of hooks","一排挂钩"]],
+    ["scale","/skeɪl/","n. 秤；规模","⚖️",["weigh yourself on the scale","用体重秤称体重"],["a bathroom scale","体重秤"]],
+    ["drip","/drɪp/","v. 滴水","🚿",["the tap drips at night","水龙头夜里滴水"],["drip water on the floor","水滴到地上"]],
+    ["foam","/fəʊm/","n. 泡沫","🫧",["shaving foam","剃须泡沫"],["a layer of foam","一层泡沫"]],
+    ["spit","/spɪt/","v. 吐","🪥",["spit out the toothpaste","吐出牙膏"],["spit into the sink","吐到水池里"]]
   ],
   "senior": [
     ["hygiene","/ˈhaɪdʒiːn/","n. 卫生；清洁","🧼",["personal hygiene","个人卫生"],["good hygiene habits","良好的卫生习惯"]],
@@ -49,6 +58,14 @@
     ["moisturiser","/ˈmɔɪstʃəraɪzə/","n. 润肤霜；保湿霜","🧴",["apply moisturiser after washing","洗完后涂润肤霜"],["a jar of hand moisturiser","一罐护手润肤霜"]],
     ["plunger","/ˈplʌndʒə/","n. 搋子；活塞","🪠",["use a plunger to clear the toilet","用搋子疏通马桶"],["a plunger in the cupboard","橱柜里的一把搋子"]],
     ["dispenser","/dɪˈspensə/","n. 给皂器；分配器","🧴",["a soap dispenser above the sink","洗手池上方的一个给皂器"],["press the dispenser twice","按两下给皂器"]],
-    ["loo","/luː/","n. 厕所（英式口语）","🚻",["May I use the loo?","我可以用一下厕所吗？"],["the loo is at the top of the stairs","厕所在楼梯顶端"]]
+    ["loo","/luː/","n. 厕所（英式口语）","🚻",["May I use the loo?","我可以用一下厕所吗？"],["the loo is at the top of the stairs","厕所在楼梯顶端"]],
+    ["loofah","/ˈluːfə/","n. 丝瓜络擦洗巾","🌿",["scrub with a loofah","用丝瓜络擦洗"],["a natural loofah","天然丝瓜络"]],
+    ["bidet","/ˈbiːdeɪ/","n. 坐浴盆","🚽",["a bidet next to the toilet","马桶旁的坐浴盆"],["install a bidet","安装坐浴盆"]],
+    ["exfoliate","/eksˈfɒlieɪt/","v. 去角质","🧖",["exfoliate your skin","给皮肤去角质"],["exfoliate once a week","每周去一次角质"]],
+    ["swab","/swɒb/","n. 棉签；药签","🩹",["clean the cut with a swab","用棉签清理伤口"],["a sterile swab","一根消毒棉签"]],
+    ["mildew","/ˈmɪldjuː/","n. 霉斑","🦠",["mildew on the tiles","瓷砖上的霉斑"],["scrub off the mildew","擦掉霉斑"]],
+    ["grime","/ɡraɪm/","n. 污垢","🧽",["years of grime on the tiles","瓷砖上多年的污垢"],["wash off the grime","洗掉污垢"]],
+    ["toner","/ˈtəʊnə/","n. 爽肤水","🧴",["apply toner with cotton wool","用棉片涂爽肤水"],["a bottle of toner","一瓶爽肤水"]],
+    ["serum","/ˈsɪərəm/","n. 精华液","💧",["a drop of serum","一滴精华液"],["anti-ageing serum","抗老精华液"]]
   ]
 }

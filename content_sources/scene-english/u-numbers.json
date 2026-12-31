@@ -23,7 +23,25 @@
     ["half","/hɑːf/","n. 一半；半","🌗",["half an hour","半小时"],["half of the class","班里一半的同学"]],
     ["double","/ˈdʌbəl/","v. 使加倍；翻倍","✌️",["double the number","把这个数翻一倍"],["double the amount of milk","把牛奶的量加倍"]],
     ["total","/ˈtəʊtəl/","n. 总数；合计","🧮",["a total of thirty points","总共三十分"],["work out the total","算出总数"]],
-    ["even","/ˈiːvən/","adj. 偶数的；均等的","👯",["an even number","一个偶数"],["divide the class into even groups","把全班分成人数相同的小组"]]
+    ["even","/ˈiːvən/","adj. 偶数的；均等的","👯",["an even number","一个偶数"],["divide the class into even groups","把全班分成人数相同的小组"]],
+    ["fourteen","/ˌfɔːˈtiːn/","num. 十四","🧮",["fourteen days","十四天"],["chapter fourteen","第十四章"]],
+    ["sixteen","/ˌsɪksˈtiːn/","num. 十六","🎲",["sixteen years old","十六岁"],["sixteen candles","十六支蜡烛"]],
+    ["seventeen","/ˌsevnˈtiːn/","num. 十七","🎈",["seventeen students","十七名学生"],["page seventeen","第十七页"]],
+    ["eighteen","/ˌeɪˈtiːn/","num. 十八","🎓",["eighteen apples","十八个苹果"],["eighteen players","十八名球员"]],
+    ["nineteen","/ˌnaɪnˈtiːn/","num. 十九","🍰",["nineteen people","十九个人"],["in nineteen ninety","在 1990 年"]],
+    ["thirty","/ˈθɜːti/","num. 三十","📅",["thirty minutes","三十分钟"],["thirty degrees","三十度"]],
+    ["forty","/ˈfɔːti/","num. 四十","⚽",["forty kilometres","四十公里"],["forty years old","四十岁"]],
+    ["fifty","/ˈfɪfti/","num. 五十","🎬",["fifty percent","百分之五十"],["fifty centimetres","五十厘米"]],
+    ["sixty","/ˈsɪksti/","num. 六十","⏱️",["sixty seconds","六十秒"],["sixty years ago","六十年前"]],
+    ["seventy","/ˈsevnti/","num. 七十","🎯",["seventy kilometres an hour","每小时七十公里"],["a seventy-year-old man","一位七十岁的老人"]],
+    ["eighty","/ˈeɪti/","num. 八十","🎵",["eighty percent","百分之八十"],["eighty years ago","八十年前"]],
+    ["ninety","/ˈnaɪnti/","num. 九十","🔔",["ninety degrees","九十度"],["a ninety-year-old tree","一棵九十岁的树"]],
+    ["zero","/ˈzɪərəʊ/","num. 零","⭕",["zero degrees","零度"],["count from zero","从零开始数"]],
+    ["count","/kaʊnt/","v. 数","🔢",["count the apples","数苹果"],["count from one to ten","从一数到十"]],
+    ["number","/ˈnʌmbə/","n. 数字；号码","📱",["a phone number","电话号码"],["the number of pupils","学生的数量"]],
+    ["first","/fɜːst/","num. 第一","🥇",["the first day of term","开学第一天"],["first place","第一名"]],
+    ["third","/θɜːd/","num. 第三","🥉",["the third floor","三楼"],["a third of the cake","三分之一块蛋糕"]],
+    ["fourth","/fɔːθ/","num. 第四","🎂",["the fourth of July","七月四日"],["a fourth attempt","第四次尝试"]]
   ],
   "senior": [
     ["fraction","/ˈfrækʃən/","n. 分数；小部分","🍕",["write a decimal as a fraction","把小数写成分数"],["a fraction of a second","一眨眼的工夫"]],
@@ -39,6 +57,18 @@
     ["digit","/ˈdɪdʒɪt/","n. 数字（0 到 9）；数位","🔢",["the number 345 has three digits","345 是一个三位数"],["write each digit clearly","把每个数字写清楚"]],
     ["decimal","/ˈdesɪməl/","n. 小数；十进制","🔢",["round the decimal to two places","把小数保留两位"],["the decimal point","小数点"]],
     ["odd","/ɒd/","adj. 奇数的；奇怪的","🔢",["seven is an odd number","七是奇数"],["an odd number of chairs around the table","桌子周围单数把椅子"]],
-    ["probability","/ˌprɒbəˈbɪləti/","n. 概率；可能性","🎲",["the probability of rolling a six","掷出六点的概率"],["a high probability of rain","下雨的可能性很大"]]
+    ["probability","/ˌprɒbəˈbɪləti/","n. 概率；可能性","🎲",["the probability of rolling a six","掷出六点的概率"],["a high probability of rain","下雨的可能性很大"]],
+    ["trillion","/ˈtrɪljən/","num. 万亿","🪙",["a trillion stars","一万亿颗星星"],["a trillion dollars","一万亿美元"]],
+    ["numeral","/ˈnjuːmərəl/","n. 数字","🔢",["roman numerals","罗马数字"],["an arabic numeral","阿拉伯数字"]],
+    ["integer","/ˈɪntɪdʒə/","n. 整数","➕",["a positive integer","正整数"],["negative integers","负整数"]],
+    ["numerator","/ˈnjuːməreɪtə/","n. 分子","🧮",["the numerator of a fraction","分数的分子"],["a numerator of three","分子为三"]],
+    ["denominator","/dɪˈnɒmɪneɪtə/","n. 分母","➗",["the denominator of a fraction","分数的分母"],["a denominator of four","分母为四"]],
+    ["multiple","/ˈmʌltɪpl/","n. 倍数","✖️",["a multiple of three","三的倍数"],["common multiples","公倍数"]],
+    ["divisible","/dɪˈvɪzəbl/","adj. 可整除的","🉑",["divisible by two","能被二整除"],["divisible without a remainder","除尽无余数"]],
+    ["infinity","/ɪnˈfɪnəti/","n. 无穷大","♾️",["to infinity","直至无穷"],["infinity goes on forever","无穷无尽"]],
+    ["percentile","/pəˈsentaɪl/","n. 百分位","📊",["the ninetieth percentile","第九十百分位"],["score in the top percentile","位列最高百分位"]],
+    ["myriad","/ˈmɪriəd/","n. 无数","🌌",["a myriad of colours","五彩缤纷"],["myriads of stars","无数星星"]],
+    ["finite","/ˈfaɪnaɪt/","adj. 有限的","⏳",["a finite number","有限的数"],["finite resources","有限的资源"]],
+    ["sequential","/sɪˈkwenʃəl/","adj. 按顺序的","🎞️",["sequential steps","按顺序的步骤"],["in sequential order","按先后顺序"]]
   ]
 }

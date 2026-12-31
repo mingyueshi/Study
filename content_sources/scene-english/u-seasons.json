@@ -23,7 +23,22 @@
     ["snow","/snəʊ/","n. 雪；积雪","🌨️",["play in the snow","在雪地里玩"],["clear the snow from the path","清除小路上的积雪"]],
     ["wind","/wɪnd/","n. 风","🌬️",["a strong wind","一阵大风"],["ride against the wind","逆风骑车"]],
     ["storm","/stɔːm/","n. 暴风雨","⛈️",["a sudden storm","一场突如其来的暴风雨"],["after the storm","暴风雨过后"]],
-    ["foggy","/ˈfɒɡi/","adj. 有雾的","🌫️",["a foggy morning","一个有雾的早晨"],["It's getting foggy.","起雾了。"]]
+    ["foggy","/ˈfɒɡi/","adj. 有雾的","🌫️",["a foggy morning","一个有雾的早晨"],["It's getting foggy.","起雾了。"]],
+    ["ice","/aɪs/","n. 冰","🧊",["a block of ice","一块冰"],["ice on the road","路上的冰"]],
+    ["frost","/frɒst/","n. 霜","❄️",["frost on the window","窗上的霜"],["a hard frost","严霜"]],
+    ["mist","/mɪst/","n. 薄雾","🌫️",["mist over the lake","湖上的薄雾"],["morning mist","晨雾"]],
+    ["lightning","/ˈlaɪtnɪŋ/","n. 闪电","⚡",["a flash of lightning","一道闪电"],["thunder and lightning","雷电交加"]],
+    ["mild","/maɪld/","adj. 温和的","🍃",["a mild winter","暖冬"],["mild weather","温和的天气"]],
+    ["chilly","/ˈtʃɪli/","adj. 寒冷的","🧥",["a chilly morning","寒冷的早晨"],["feel chilly","觉得冷"]],
+    ["freeze","/friːz/","v. 结冰；冷冻","🥶",["water freezes at zero","水在零度结冰"],["freeze the leftovers","冷冻剩菜"]],
+    ["melt","/melt/","v. 融化","🫠",["the snow melts","雪融化了"],["melt the butter","把黄油融化"]],
+    ["damp","/dæmp/","adj. 潮湿的","💧",["a damp basement","潮湿的地下室"],["damp clothes","潮湿的衣服"]],
+    ["puddle","/ˈpʌdl/","n. 水坑","💦",["jump in puddles","跳水坑"],["a puddle on the path","小路上的水坑"]],
+    ["stormy","/ˈstɔːmi/","adj. 暴风雨的","⛈️",["a stormy night","暴风雨之夜"],["stormy weather","风暴天气"]],
+    ["icy","/ˈaɪsi/","adj. 结冰的；冰冷的","⛸️",["icy roads","结冰的路"],["an icy wind","寒冷的风"]],
+    ["snowflake","/ˈsnəʊfleɪk/","n. 雪花","❄️",["a snowflake lands on your sleeve","一片雪花落在袖子上"],["no two snowflakes are the same","没有两片相同的雪花"]],
+    ["thunderstorm","/ˈθʌndəstɔːm/","n. 雷暴","⛈️",["a thunderstorm at night","夜里的雷暴"],["a thunderstorm rolls in","雷暴袭来"]],
+    ["fog","/fɒɡ/","n. 雾","🌁",["thick fog on the road","路上浓雾"],["the fog lifts by noon","雾在中午前散去"]]
   ],
   "senior": [
     ["climate","/ˈklaɪmət/","n. 气候","🌍",["a mild climate","温和的气候"],["study climate change","研究气候变化"]],
@@ -39,6 +54,18 @@
     ["blizzard","/ˈblɪzəd/","n. 暴风雪","❄️",["get caught in a blizzard","遇上暴风雪"],["a blizzard blocked the roads","暴风雪封住了道路"]],
     ["overcast","/ˌəʊvəˈkɑːst/","adj. 阴天的；多云的","☁️",["an overcast morning with no sunshine","一个没有阳光的阴天早晨"],["the sky stays overcast all day","天空整天阴沉沉的"]],
     ["downpour","/ˈdaʊnpɔː/","n. 倾盆大雨","🌧️",["get soaked in a sudden downpour","被一阵突如其来的倾盆大雨浇透"],["a heavy downpour flooded the street","一场大雨让街道积水"]],
-    ["heatwave","/ˈhiːtweɪv/","n. 热浪；酷暑期","🥵",["stay indoors during the heatwave","热浪来袭时待在室内"],["a heatwave lasting two weeks","持续两周的酷热"]]
+    ["heatwave","/ˈhiːtweɪv/","n. 热浪；酷暑期","🥵",["stay indoors during the heatwave","热浪来袭时待在室内"],["a heatwave lasting two weeks","持续两周的酷热"]],
+    ["gust","/ɡʌst/","n. 一阵风","🌬️",["a gust of wind","一阵风"],["strong gusts","强阵风"]],
+    ["gale","/ɡeɪl/","n. 大风","🌪️",["gale-force winds","大风"],["a howling gale","呼啸的大风"]],
+    ["flurry","/ˈflʌri/","n. 小雪；一阵","🌨️",["a flurry of snow","一阵小雪"],["a flurry of activity","一阵忙乱"]],
+    ["sleet","/sliːt/","n. 雨夹雪","☔",["sleet falling","下着雨夹雪"],["a mix of sleet and rain","雨夹雪"]],
+    ["sweltering","/ˈsweltərɪŋ/","adj. 酷热的","🥵",["a sweltering afternoon","酷热的下午"],["sweltering heat","酷热"]],
+    ["humid","/ˈhjuːmɪd/","adj. 潮湿闷热的","🧖",["humid air","潮湿闷热的空气"],["hot and humid","又热又闷"]],
+    ["hazy","/ˈheɪzi/","adj. 雾蒙蒙的","🌁",["a hazy morning","雾蒙蒙的早晨"],["hazy sunshine","朦胧的阳光"]],
+    ["torrential","/təˈrenʃəl/","adj. 倾泻的","🌊",["torrential rain","倾盆大雨"],["torrential floods","汹涌的洪水"]],
+    ["scorching","/ˈskɔːtʃɪŋ/","adj. 灼热的","🔥",["scorching hot","酷热"],["a scorching day","灼热的一天"]],
+    ["frosty","/ˈfrɒsti/","adj. 严寒的；结霜的","☃️",["a frosty morning","霜冻的早晨"],["frosty windowpanes","结霜的窗玻璃"]],
+    ["muggy","/ˈmʌɡi/","adj. 闷热潮湿的","🫧",["a muggy night","闷热的夜晚"],["hot and muggy","又热又闷"]],
+    ["blustery","/ˈblʌstəri/","adj. 大风的","💨",["a blustery day","大风天"],["blustery winds","狂风"]]
   ]
 }

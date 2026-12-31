@@ -19,7 +19,23 @@
     ["dawn","/dɔːn/","n. 黎明；拂晓","🌅",["just before dawn","天亮前不久"],["watch the sky at dawn","观察黎明时的天空"]],
     ["shine","/ʃaɪn/","v. 照耀；发光","✨",["stars that shine at night","夜晚闪耀的星星"],["shine through the clouds","穿过云层照下来"]],
     ["sunset","/ˈsʌnset/","n. 日落；晚霞","🌇",["watch the sunset","看日落"],["just before sunset","太阳落山前不久"]],
-    ["land","/lænd/","v. 着陆；降落","🛬",["land on the Moon","在月球上着陆"],["land safely on Earth","安全降落在地球上"]]
+    ["land","/lænd/","v. 着陆；降落","🛬",["land on the Moon","在月球上着陆"],["land safely on Earth","安全降落在地球上"]],
+    ["moonlight","/ˈmuːnlaɪt/","n. 月光","🌙",["bathed in moonlight","沐浴在月光里"],["moonlight glinting on the water","在水面上闪烁的月光"]],
+    ["sunrise","/ˈsʌnraɪz/","n. 日出","🌅",["watch the sunrise from the hill","在山上看日出"],["leave before sunrise","日出前出发"]],
+    ["twilight","/ˈtwaɪlaɪt/","n. 暮色；黄昏","🌆",["the sky deepening in twilight","在暮色中变暗的天空"],["fireflies flickering at twilight","黄昏时分闪烁的萤火虫"]],
+    ["glow","/ɡləʊ/","n. 柔和的光","🟠",["the soft glow of a lamp","台灯柔和的光"],["a warm glow in the sky at sunset","日落时天边暖融融的光"]],
+    ["sparkle","/ˈspɑːkl/","v. 闪耀","✨",["stars sparkle in the night sky","星星在夜空中闪耀"],["her eyes sparkle with joy","她的眼睛闪着喜悦的光"]],
+    ["meteor","/ˈmiːtiə/","n. 流星","☄️",["a meteor streaking across the sky","划过天空的流星"],["make a wish on a meteor","对着流星许愿"]],
+    ["launch","/lɔːntʃ/","v. 发射","🚀",["launch a rocket into space","把火箭发射到太空"],["launch the satellite at dawn","在黎明发射卫星"]],
+    ["spacecraft","/ˈspeɪskrɑːft/","n. 航天器","🛰️",["a spacecraft orbiting the earth","绕地球飞行的航天器"],["a robotic spacecraft","一艘无人航天器"]],
+    ["alien","/ˈeɪliən/","n. 外星人","👽",["an alien landing on earth","降落在地球上的外星人"],["aliens from a distant planet","来自遥远行星的外星人"]],
+    ["starlight","/ˈstɑːlaɪt/","n. 星光","🌟",["travel by starlight","借着星光赶路"],["starlight reflected on the lake","映在湖面上的星光"]],
+    ["twinkle","/ˈtwɪŋkl/","v. 闪烁","⭐",["stars twinkle on a clear night","晴朗的夜空星星闪烁"],["lights twinkle along the shore","沿岸的灯火闪烁"]],
+    ["beam","/biːm/","n. 光束","🔦",["a beam of sunlight through the clouds","透过云层的一束阳光"],["the beam of a lighthouse sweeping the sea","灯塔扫过海面的光束"]],
+    ["gleam","/ɡliːm/","v. 闪光","✨",["stars gleam in the sky","星星在天空中闪烁"],["lights gleam on the water","灯光在水面上闪亮"]],
+    ["shimmer","/ˈʃɪmə/","v. 闪烁","🌊",["the lake shimmers in the sun","湖水在阳光下闪闪发亮"],["heat shimmers over the road","热气在路上蒸腾闪烁"]],
+    ["daylight","/ˈdeɪlaɪt/","n. 日光","🌤️",["in the daylight","在日光下"],["daylight fades at dusk","日光在黄昏时消失"]],
+    ["nightfall","/ˈnaɪtfɔːl/","n. 黄昏","🌆",["come home before nightfall","天黑前回家"],["at nightfall the bats come out","黄昏时蝙蝠出来"]]
   ],
   "senior": [
     ["orbit","/ˈɔːbɪt/","n. 轨道","🪐",["enter orbit","进入轨道"],["the orbit of a planet","行星的运行轨道"]],
@@ -35,6 +51,18 @@
     ["horizon","/həˈraɪzən/","n. 地平线","🌅",["the sun sinks below the horizon","太阳落到地平线以下"],["a ship on the horizon","地平线上的一艘船"]],
     ["asteroid","/ˈæstərɔɪd/","n. 小行星","☄️",["an asteroid orbits the sun","一颗小行星绕太阳运行"],["an asteroid made of rock and metal","一颗由岩石和金属构成的小行星"]],
     ["nebula","/ˈnebjələ/","n. 星云","🌌",["a nebula is a cloud of gas and dust","星云是气体和尘埃组成的云"],["stars are born inside a nebula","恒星在星云中诞生"]],
-    ["supernova","/ˈsuːpənəʊvə/","n. 超新星","💥",["a supernova shines for weeks","一颗超新星会亮上几个星期"],["the remains of a supernova","一颗超新星的残骸"]]
+    ["supernova","/ˈsuːpənəʊvə/","n. 超新星","💥",["a supernova shines for weeks","一颗超新星会亮上几个星期"],["the remains of a supernova","一颗超新星的残骸"]],
+    ["celestial","/səˈlestiəl/","adj. 天上的","🌌",["celestial bodies such as stars","恒星这类天体"],["a celestial map of the heavens","天体图"]],
+    ["galactic","/ɡəˈlæktɪk/","adj. 银河系的","🌀",["the galactic centre","银心"],["galactic dust clouds","银河系的尘埃云"]],
+    ["planetary","/ˈplænɪtri/","adj. 行星的","🪐",["planetary orbits","行星轨道"],["planetary motion","行星运动"]],
+    ["interstellar","/ˌɪntəˈstelə/","adj. 星际的","🌠",["interstellar travel","星际旅行"],["interstellar dust between the stars","恒星之间的星际尘埃"]],
+    ["quasar","/ˈkweɪzɑː/","n. 类星体","💥",["a distant quasar","一个遥远的类星体"],["a quasar blazing at the edge of the visible universe","在可见宇宙边缘燃烧的类星体"]],
+    ["pulsar","/ˈpʌlsɑː/","n. 脉冲星","📡",["a pulsar spinning hundreds of times a second","每秒自转数百圈的脉冲星"],["radio pulses from a pulsar","来自脉冲星的射电脉冲"]],
+    ["zenith","/ˈzenɪθ/","n. 天顶","🎯",["the sun at its zenith","太阳位于天顶"],["the zenith of a star's path across the sky","恒星运行轨迹的最高点"]],
+    ["aurora","/ɔːˈrɔːrə/","n. 极光","💠",["the aurora glowing green over the arctic","在北极上空发出绿光的极光"],["watch the aurora from a snowy field","在雪地里看极光"]],
+    ["cosmos","/ˈkɒzmɒs/","n. 宇宙","🌐",["the origin of the cosmos","宇宙的起源"],["wonders of the cosmos","宇宙的奇观"]],
+    ["stratosphere","/ˈstrætəsfɪə/","n. 平流层","🛩️",["planes fly in the stratosphere","飞机在平流层飞行"],["the cold thin air of the stratosphere","平流层又冷又稀薄的空气"]],
+    ["astronomical","/ˌæstrəˈnɒmɪkl/","adj. 天文的；极其巨大的","🔭",["astronomical observations","天文观测"],["an astronomical telescope","天文望远镜"]],
+    ["light-year","/ˈlaɪtjɪə/","n. 光年","📏",["a star four light-years away","四光年外的一颗恒星"],["measure distance in light-years","用光年计量距离"]]
   ]
 }

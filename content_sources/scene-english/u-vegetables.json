@@ -19,7 +19,20 @@
     ["cut","/kʌt/","v. 切；割","✂️",["cut the onion in half","把洋葱切成两半"],["cut into thin strips","切成细条"]],
     ["boil","/bɔɪl/","v. 煮沸；水煮","🫕",["boil some water","烧些开水"],["boil the carrots","用水煮胡萝卜"]],
     ["fry","/fraɪ/","v. 煎；炒","🍳",["fry an egg","煎一个鸡蛋"],["fry the onions gently","用小火炒洋葱"]],
-    ["serve","/sɜːv/","v. 端上；供应","🍽️",["serve dinner","端上晚饭"],["serve with rice","配米饭上桌"]]
+    ["serve","/sɜːv/","v. 端上；供应","🍽️",["serve dinner","端上晚饭"],["serve with rice","配米饭上桌"]],
+    ["leek","/liːk/","n. 韭葱","🥬",["leek and potato soup","韭葱土豆汤"],["slice the leek","把韭葱切片"]],
+    ["herb","/hɜːb/","n. 香草；药草","🌿",["fresh herbs","新鲜香草"],["herbs growing on the windowsill","长在窗台上的香草"]],
+    ["raw","/rɔː/","adj. 生的","🍣",["raw vegetables","生蔬菜"],["eat raw carrots","生吃胡萝卜"]],
+    ["ginger","/ˈdʒɪndʒə/","n. 姜","🫚",["grated ginger","姜末"],["a piece of ginger","一块姜"]],
+    ["chilli","/ˈtʃɪli/","n. 辣椒","🌶️",["a red chilli","一个红辣椒"],["chilli sauce","辣椒酱"]],
+    ["mint","/mɪnt/","n. 薄荷","🍃",["mint tea","薄荷茶"],["fresh mint leaves","新鲜薄荷叶"]],
+    ["dice","/daɪs/","v. 把…切成丁","🎲",["dice the carrots","把胡萝卜切丁"],["dice the onion","把洋葱切丁"]],
+    ["stalk","/stɔːk/","n. 茎；梗","🪵",["celery stalks","芹菜杆"],["cut the stalks short","把茎切短"]],
+    ["shred","/ʃred/","v. 切丝","🧵",["shred the cabbage","把卷心菜切丝"],["shred the carrots","把胡萝卜切丝"]],
+    ["grate","/ɡreɪt/","v. 擦碎；擦成丝","🪥",["grate the cheese","把奶酪擦碎"],["grate a carrot","擦胡萝卜丝"]],
+    ["mash","/mæʃ/","v. 捣烂","🥔",["mash the potatoes","把土豆捣成泥"],["mash the bananas","把香蕉捣成泥"]],
+    ["crunchy","/ˈkrʌntʃi/","adj. 松脆的","🥕",["crunchy carrots","脆脆的胡萝卜"],["crunchy and fresh","又脆又新鲜"]],
+    ["chop","/tʃɒp/","v. 切；砍","🔪",["chop the carrots","切胡萝卜"],["chop the wood into pieces","把木头劈成小块"]]
   ],
   "senior": [
     ["organic","/ɔːˈɡænɪk/","adj. 有机的","🌿",["organic farming","有机农业"],["organic produce","有机农产品"]],
@@ -35,6 +48,22 @@
     ["pesticide","/ˈpestɪsaɪd/","n. 杀虫剂；农药","🐛",["wash off pesticide before eating","吃之前洗掉农药残留"],["farmers use less pesticide now","农民现在用更少的农药"]],
     ["sprout","/spraʊt/","v. 发芽；抽枝","🌱",["beans sprout within a week","豆子一周内发芽"],["buds sprout on the branches in spring","春天枝头抽出嫩芽"]],
     ["vitamin","/ˈvɪtəmɪn/","n. 维生素","💊",["spinach is full of vitamins","菠菜富含维生素"],["a vitamin supplement in winter","冬天服用的维生素补充剂"]],
-    ["compost","/ˈkɒmpɒst/","n. 堆肥；混合肥料","🌿",["make compost from vegetable peelings","用菜叶果皮做堆肥"],["a compost heap at the bottom of the garden","花园尽头的堆肥堆"]]
+    ["compost","/ˈkɒmpɒst/","n. 堆肥；混合肥料","🌿",["make compost from vegetable peelings","用菜叶果皮做堆肥"],["a compost heap at the bottom of the garden","花园尽头的堆肥堆"]],
+    ["asparagus","/əˈspærəɡəs/","n. 芦笋","🟢",["grilled asparagus","烤芦笋"],["a bundle of asparagus","一把芦笋"]],
+    ["kale","/keɪl/","n. 羽衣甘蓝","🥦",["a bunch of kale","一把羽衣甘蓝"],["kale chips","羽衣甘蓝脆片"]],
+    ["beetroot","/ˈbiːtruːt/","n. 甜菜根","🔴",["beetroot soup","甜菜根汤"],["roast beetroot","烤甜菜根"]],
+    ["cauliflower","/ˈkɒliflaʊə/","n. 花椰菜","☁️",["a head of cauliflower","一颗花椰菜"],["cauliflower cheese","奶酪花椰菜"]],
+    ["courgette","/kʊˈʒet/","n. 西葫芦","🥒",["slice the courgette","把西葫芦切片"],["stuffed courgettes","填馅西葫芦"]],
+    ["aubergine","/ˈəʊbəʒiːn/","n. 茄子（英式叫法）","🍆",["roast aubergine","烤茄子"],["an aubergine in the market","菜场里的一根茄子"]],
+    ["lentil","/ˈlentl/","n. 扁豆","🫘",["lentil soup","扁豆汤"],["a bowl of lentils","一碗扁豆"]],
+    ["chickpea","/ˈtʃɪkpiː/","n. 鹰嘴豆","🟤",["chickpea salad","鹰嘴豆沙拉"],["mashed chickpeas","鹰嘴豆泥"]],
+    ["turnip","/ˈtɜːnɪp/","n. 芜菁；大头菜","⚪",["mashed turnip","芜菁泥"],["a turnip growing in the soil","长在土里的大头菜"]],
+    ["nutritious","/njuːˈtrɪʃəs/","adj. 有营养的","💪",["a nutritious meal","一顿有营养的饭"],["nutritious and filling","有营养又顶饱"]],
+    ["edible","/ˈedəbl/","adj. 可以吃的","✅",["edible mushrooms","可食用的蘑菇"],["edible flowers","可食用的花"]],
+    ["wholesome","/ˈhəʊlsəm/","adj. 有益健康的","💚",["wholesome food","有益健康的食物"],["a wholesome breakfast","一顿健康早餐"]],
+    ["okra","/ˈəʊkrə/","n. 秋葵","🫛",["fried okra","炒秋葵"],["okra in the soup","汤里的秋葵"]],
+    ["taro","/ˈtɑːrəʊ/","n. 芋头","🥔",["taro cakes","芋头糕"],["mashed taro","芋泥"]],
+    ["fibrous","/ˈfaɪbrəs/","adj. 富含纤维的","🌾",["fibrous vegetables","纤维多的蔬菜"],["a fibrous stem","纤维状的茎"]],
+    ["starchy","/ˈstɑːtʃi/","adj. 含淀粉多的","🍚",["starchy food","淀粉类食物"],["starchy potatoes","淀粉多的土豆"]]
   ]
 }

@@ -18,7 +18,23 @@
     ["silver","/ˈsɪlvə/","adj. 银色的","🥈",["a silver car","一辆银色的汽车"],["silver stars on a dress","裙子上的银色星星"]],
     ["bright","/braɪt/","adj. 鲜艳的；明亮的","🌟",["bright colours","鲜艳的颜色"],["a bright room","明亮的房间"]],
     ["pale","/peɪl/","adj. 浅色的；苍白的","🕊️",["pale blue walls","浅蓝色的墙壁"],["look pale","看上去脸色苍白"]],
-    ["mix","/mɪks/","v. 混合；调和","🎨",["mix red and yellow","把红色和黄色混合"],["mix paint with water","用水调颜料"]]
+    ["mix","/mɪks/","v. 混合；调和","🎨",["mix red and yellow","把红色和黄色混合"],["mix paint with water","用水调颜料"]],
+    ["dark","/dɑːk/","adj. 深色的；黑暗的","🌑",["a dark blue shirt","一件深蓝色衬衫"],["dark clouds","乌云"]],
+    ["colourful","/ˈkʌləfl/","adj. 色彩鲜艳的","🎨",["a colourful dress","一条色彩鲜艳的连衣裙"],["colourful flags","彩旗"]],
+    ["dye","/daɪ/","v. 给…染色","🧪",["dye your hair red","把头发染成红色"],["dye the cloth blue","把布染成蓝色"]],
+    ["shiny","/ˈʃaɪni/","adj. 闪亮的","🪩",["shiny shoes","闪亮的鞋子"],["a shiny new bike","一辆闪亮的新自行车"]],
+    ["dull","/dʌl/","adj. 暗淡的","🌫️",["a dull grey sky","灰蒙蒙的天空"],["dull and faded","暗淡褪色"]],
+    ["tone","/təʊn/","n. 色调","🎵",["warm tones of orange","暖橙色调"],["a soft tone of green","柔和的绿色调"]],
+    ["blend","/blend/","v. 混合；融合","🫧",["blend blue and yellow","把蓝色和黄色混合"],["blend in with the wall","与墙融为一体"]],
+    ["tint","/tɪnt/","n. 淡色调；染色","🌸",["a pink tint","淡淡的粉色调"],["tint the glass","给玻璃染色"]],
+    ["glossy","/ˈɡlɒsi/","adj. 光滑发亮的","🧶",["glossy paper","光面纸"],["glossy leaves","发亮的叶子"]],
+    ["stripe","/straɪp/","n. 条纹","🦓",["a shirt with stripes","带条纹的衬衫"],["white stripes","白色条纹"]],
+    ["ink","/ɪŋk/","n. 墨水","🖋️",["a bottle of ink","一瓶墨水"],["ink stains","墨渍"]],
+    ["faint","/feɪnt/","adj. 淡的；微弱的","🔭",["a faint blue line","一条淡淡的蓝线"],["faint and hard to see","很淡，几乎看不清"]],
+    ["colouring","/ˈkʌlərɪŋ/","n. 着色剂","🖍️",["food colouring","食用色素"],["a drop of colouring in the icing","糖霜里加一滴色素"]],
+    ["deepen","/ˈdiːpən/","v. 加深","🌘",["the red deepens at dusk","红色在黄昏时加深"],["deepen the blue with a little ink","加一点墨水让蓝色更深"]],
+    ["muddy","/ˈmʌdi/","adj. 泥色的；浑浊的","🟤",["muddy boots","沾满泥的靴子"],["a muddy path","泥泞的小路"]],
+    ["pastel","/ˈpæstl/","n. 柔和色","🎨",["pastel shades","柔和的色调"],["a pastel pink dress","淡粉色的连衣裙"]]
   ],
   "senior": [
     ["shade","/ʃeɪd/","n. 色调；深浅不同的颜色","🟦",["a darker shade of blue","一种更深的蓝色"],["different shades of green","深浅不同的绿色"]],
@@ -34,6 +50,18 @@
     ["turquoise","/ˈtɜːkwɔɪz/","n. 绿松石；青绿色","💎",["a turquoise bracelet","一条绿松石手链"],["the turquoise sea","青绿色的海水"]],
     ["crimson","/ˈkrɪmzən/","adj. 深红的；绯红的","❤️",["crimson leaves in autumn","秋天深红色的叶子"],["a crimson scarf","一条绯红的围巾"]],
     ["beige","/beɪʒ/","adj. 米色的；浅黄褐色的","🤎",["a beige sofa","一张米色沙发"],["beige walls in the hall","门厅里米色的墙"]],
-    ["hue","/hjuː/","n. 色相；色调；色彩","🎨",["leaves change from green to a golden hue","叶子从绿色变成金黄色"],["every hue of the rainbow","彩虹的每一种颜色"]]
+    ["hue","/hjuː/","n. 色相；色调；色彩","🎨",["leaves change from green to a golden hue","叶子从绿色变成金黄色"],["every hue of the rainbow","彩虹的每一种颜色"]],
+    ["maroon","/məˈruːn/","adj. 栗色的","🟤",["a maroon hat","栗色帽子"],["maroon curtains","栗色窗帘"]],
+    ["magenta","/məˈdʒentə/","adj. 品红的","🟥",["a magenta dress","品红色连衣裙"],["magenta ink","品红色墨水"]],
+    ["ochre","/ˈəʊkə/","n. 赭黄色","🟨",["ochre walls","赭黄色的墙"],["a shade of ochre","一种赭黄色"]],
+    ["lavender","/ˈlævəndə/","adj. 淡紫色的","💜",["lavender fields","薰衣草田"],["a lavender scarf","淡紫色围巾"]],
+    ["lilac","/ˈlaɪlək/","adj. 淡紫色的","🪻",["lilac blossoms","丁香花"],["a lilac cardigan","淡紫色开衫"]],
+    ["teal","/tiːl/","adj. 蓝绿色的","🦆",["teal curtains","蓝绿色窗帘"],["a teal dress","蓝绿色连衣裙"]],
+    ["amber","/ˈæmbə/","adj. 琥珀色的","🟠",["amber light","琥珀色的灯光"],["an amber necklace","琥珀项链"]],
+    ["indigo","/ˈɪndɪɡəʊ/","adj. 靛蓝的","🟦",["indigo dye","靛蓝染料"],["deep indigo","深靛蓝"]],
+    ["metallic","/məˈtælɪk/","adj. 金属般的","🥈",["metallic paint","金属漆"],["a metallic sheen","金属般的光泽"]],
+    ["fluorescent","/ˌflɔːˈresnt/","adj. 荧光的","🟢",["fluorescent lights","荧光灯"],["fluorescent markers","荧光笔"]],
+    ["luminous","/ˈluːmɪnəs/","adj. 发光的","🏮",["luminous hands on a clock","钟表上发光的指针"],["luminous paint","发光涂料"]],
+    ["matte","/mæt/","adj. 哑光的","⬛",["matte black","哑光黑"],["a matte finish","哑光效果"]]
   ]
 }

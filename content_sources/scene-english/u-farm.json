@@ -19,7 +19,21 @@
     ["crop","/krɒp/","n. 庄稼；收成","🌾",["grow different crops","种植不同作物"],["a good crop of apples","苹果大丰收"]],
     ["harvest","/ˈhɑːvɪst/","v. 收割；采收","🧺",["harvest rice in autumn","秋天收割水稻"],["harvest the first strawberries","采收第一批草莓"]],
     ["wheat","/wiːt/","n. 小麦","🌾",["grow wheat","种小麦"],["turn wheat into flour","把小麦磨成面粉"]],
-    ["goat","/ɡəʊt/","n. 山羊","🐐",["a baby goat","一只小山羊"],["milk a goat","挤羊奶"]]
+    ["goat","/ɡəʊt/","n. 山羊","🐐",["a baby goat","一只小山羊"],["milk a goat","挤羊奶"]],
+    ["hen","/hen/","n. 母鸡","🐔",["a hen laying an egg in the nest","在窝里下蛋的母鸡"],["a hen clucking to her chicks","咯咯叫着唤小鸡的母鸡"]],
+    ["rooster","/ˈruːstə/","n. 公鸡","🐓",["the rooster crows at dawn","公鸡在黎明打鸣"],["a rooster strutting around the yard","在院子里神气走动的公鸡"]],
+    ["chick","/tʃɪk/","n. 小鸡","🐤",["a fluffy yellow chick","一只毛茸茸的小黄鸡"],["chicks pecking at the grain","啄食谷粒的小鸡"]],
+    ["duckling","/ˈdʌklɪŋ/","n. 小鸭","🦆",["a duckling following its mother","跟着妈妈的小鸭"],["ducklings paddling in the pond","在池塘里划水的小鸭"]],
+    ["donkey","/ˈdɒŋki/","n. 驴","🫏",["ride a donkey along the beach","骑着驴沿着海滩走"],["a donkey carrying firewood","驮着柴火的驴"]],
+    ["goose","/ɡuːs/","n. 鹅","🪿",["a goose chasing the children","追着孩子跑的鹅"],["a white goose on the pond","池塘里的白鹅"]],
+    ["windmill","/ˈwɪndmɪl/","n. 风车","🌀",["an old windmill on the hill","山坡上的老风车"],["a windmill pumping water from the well","从井里抽水的风车"]],
+    ["scarecrow","/ˈskeəkrəʊ/","n. 稻草人","👨‍🌾",["a scarecrow in the rice field","稻田里的稻草人"],["a scarecrow wearing an old hat","戴着旧帽子的稻草人"]],
+    ["stable","/ˈsteɪbl/","n. 马厩","🐴",["a horse dozing in the stable","在马厩里打盹的马"],["muck out the stable","把马厩打扫干净"]],
+    ["sickle","/ˈsɪkl/","n. 镰刀","🗡️",["cut the wheat with a sickle","用镰刀割小麦"],["a sickle hanging on the barn wall","挂在谷仓墙上的镰刀"]],
+    ["cart","/kɑːt/","n. 马车；手推车","🛞",["a cart loaded with hay","装满干草的马车"],["pull a cart of vegetables up the hill","拉着满满一车蔬菜上山"]],
+    ["shovel","/ˈʃʌvl/","n. 铲子","⚒️",["dig a hole with a shovel","用铲子挖一个坑"],["a shovel leaning by the door","靠在门边的铲子"]],
+    ["tool","/tuːl/","n. 工具","🛠️",["a tool for digging","挖土的工具"],["tools in the shed","棚里的工具"]],
+    ["cowshed","/ˈkaʊʃed/","n. 牛棚","🐄",["cows sleep in the cowshed","奶牛睡在牛棚里"],["clean the cowshed","打扫牛棚"]]
   ],
   "senior": [
     ["agriculture","/ˈæɡrɪkʌltʃə/","n. 农业","🚜",["modern agriculture","现代农业"],["use of water in agriculture","农业用水"]],
@@ -35,6 +49,18 @@
     ["pasture","/ˈpɑːstʃə/","n. 牧场；草地","🐄",["cows graze in the pasture","奶牛在牧场吃草"],["a lush pasture by the river","河边一片茂盛的牧场"]],
     ["plough","/plaʊ/","v. 犁（地）；耕地","🚜",["plough the field in spring","春天犁地"],["plough through the heavy soil","费力地犁过硬土"]],
     ["sow","/səʊ/","v. 播种","🌱",["sow seeds in neat rows","把种子播成整齐的几行"],["sow wheat in autumn","秋天播种小麦"]],
-    ["reap","/riːp/","v. 收割；获得","🌾",["reap the wheat in summer","夏天收割小麦"],["reap a rich harvest","获得丰收"]]
+    ["reap","/riːp/","v. 收割；获得","🌾",["reap the wheat in summer","夏天收割小麦"],["reap a rich harvest","获得丰收"]],
+    ["silo","/ˈsaɪləʊ/","n. 筒仓","🛢️",["a tall silo beside the barn","谷仓旁的高大筒仓"],["grain stored in a silo","储存在筒仓里的谷物"]],
+    ["granary","/ˈɡrænəri/","n. 粮仓","🧺",["a granary full of wheat","装满小麦的粮仓"],["the granary keeps the seed dry","粮仓让种子保持干燥"]],
+    ["thresher","/ˈθreʃə/","n. 脱粒机","🚜",["an old thresher driven by a belt","由皮带带动的老式脱粒机"],["the thresher separates grain from stalks","脱粒机把谷粒和秸秆分开"]],
+    ["furrow","/ˈfʌrəʊ/","n. 犁沟","🛤️",["plough a straight furrow","犁出一道直沟"],["water running along the furrow","沿着犁沟流淌的水"]],
+    ["manure","/məˈnjʊə/","n. 粪肥","💩",["spread manure on the field","给田里施粪肥"],["a pile of manure behind the barn","谷仓后面的一堆粪肥"]],
+    ["stubble","/ˈstʌbl/","n. 收割后留下的茬","🧔",["a field of wheat stubble","只剩麦茬的田地"],["the stubble left after the harvest","收割后留下的茬子"]],
+    ["fallow","/ˈfæləʊ/","adj. 休耕的","😴",["leave the field fallow for a year","让这块地休耕一年"],["a fallow field","一块休耕地"]],
+    ["haystack","/ˈheɪstæk/","n. 干草堆","🌾",["a needle in a haystack","干草堆里找针"],["children jumping off a haystack","从干草堆上跳下来的孩子"]],
+    ["sheaf","/ʃiːf/","n. 一捆麦秆","🪢",["a sheaf of wheat","一捆小麦"],["tie the stalks into a sheaf","把秸秆捆成一捆"]],
+    ["thresh","/θreʃ/","v. 脱粒","⚙️",["thresh the wheat by hand","用手给小麦脱粒"],["farmers thresh grain on a stone floor","农民在石板上给谷物脱粒"]],
+    ["harrow","/ˈhærəʊ/","n. 耙","🧹",["break up the soil with a harrow","用耙把土弄松"],["a harrow pulled by the tractor","由拖拉机拉着的耙"]],
+    ["trough","/trɒf/","n. 饲料槽；水槽","🥣",["pigs feeding at the trough","在食槽边吃食的猪"],["fill the trough with water","把水槽灌满水"]]
   ]
 }

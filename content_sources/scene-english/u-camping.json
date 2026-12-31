@@ -19,7 +19,22 @@
     ["torch","/tɔːtʃ/","n. 手电筒","🔦",["shine a torch on the map","用手电筒照地图"],["a torch with fresh batteries","一支换了新电池的手电筒"]],
     ["rope","/rəʊp/","n. 绳子","🪢",["a length of rope","一段绳子"],["tie a knot in the rope","在绳子上打个结"]],
     ["outdoors","/ˌaʊtˈdɔːz/","adv. 在户外","🏞️",["eat outdoors","在户外吃饭"],["spend the weekend outdoors","在户外度周末"]],
-    ["campsite","/ˈkæmpsaɪt/","n. 露营地","⛺",["book a campsite","预订露营地"],["a campsite near the beach","海滩附近的营地"]]
+    ["campsite","/ˈkæmpsaɪt/","n. 露营地","⛺",["book a campsite","预订露营地"],["a campsite near the beach","海滩附近的营地"]],
+    ["stove","/stəʊv/","n. 野营炉","🏕️",["cook on a camping stove","用野营炉做饭"],["light the stove","点着炉子"]],
+    ["axe","/æks/","n. 斧头","🪓",["chop wood with an axe","用斧头劈柴"],["a sharp axe","一把锋利的斧头"]],
+    ["wood","/wʊd/","n. 木头；柴火","🪵",["a pile of wood","一堆木头"],["carve a piece of wood","雕刻一块木头"]],
+    ["fire","/ˈfaɪə/","n. 火","🔥",["light a fire","生火"],["put out the fire","把火扑灭"]],
+    ["rucksack","/ˈrʌksæk/","n. 背包（英式叫法）","🎒",["pack a rucksack","收拾背包"],["a rucksack on his back","背在背上的背包"]],
+    ["canoe","/kəˈnuː/","n. 独木舟","🛶",["paddle a canoe","划独木舟"],["a canoe on the lake","湖上的独木舟"]],
+    ["fishing","/ˈfɪʃɪŋ/","n. 钓鱼","🎣",["go fishing","去钓鱼"],["a fishing rod","钓鱼竿"]],
+    ["hiking","/ˈhaɪkɪŋ/","n. 徒步","🚶",["go hiking in the mountains","去山里徒步"],["hiking boots","徒步靴"]],
+    ["knot","/nɒt/","n. 结","🪢",["tie a knot","打个结"],["untie the knot","解开结"]],
+    ["whistle","/ˈwɪsl/","n. 哨子","🔔",["blow the whistle","吹哨子"],["a referee's whistle","裁判的哨子"]],
+    ["footpath","/ˈfʊtpɑːθ/","n. 小路（英式叫法）","🛤️",["a muddy footpath","泥泞的小路"],["walk along the footpath","沿着小路走"]],
+    ["trek","/trek/","n. 长途徒步","🥾",["a trek through the jungle","穿越丛林的徒步"],["a three-day trek","三天的徒步"]],
+    ["stick","/stɪk/","n. 小树枝","🪵",["a stick for the fire","生火用的小树枝"],["throw a stick for the dog","扔小棍给狗捡"]],
+    ["wander","/ˈwɒndə/","v. 漫步","🚶",["wander along the beach","沿着海滩漫步"],["wander through the market","逛市场"]],
+    ["pebble","/ˈpebl/","n. 鹅卵石","🪨",["a smooth pebble","光滑的鹅卵石"],["skip pebbles across the water","打水漂"]]
   ],
   "senior": [
     ["equipment","/ɪˈkwɪpmənt/","n. 装备；设备","🎒",["camping equipment","露营装备"],["check the equipment","检查装备"]],
@@ -35,6 +50,20 @@
     ["repellent","/rɪˈpelənt/","n. 驱虫剂；防水剂","🦟",["spray insect repellent before the hike","远足前喷驱虫剂"],["a mosquito repellent that smells of lemon","一种有柠檬味的驱蚊剂"]],
     ["ranger","/ˈreɪndʒə/","n. 护林员；公园管理员","🌲",["ask the ranger about the trail","向护林员询问步道的情况"],["a park ranger checks the permits","一位公园管理员查验许可证"]],
     ["durable","/ˈdjʊərəbəl/","adj. 耐用的；持久的","🎒",["a durable pair of hiking boots","一双耐穿的登山靴"],["durable tents for all weather","适合各种天气的耐用帐篷"]],
-    ["insulate","/ˈɪnsjəleɪt/","v. 使隔热；使绝缘；使隔离","🧥",["insulate the tent against the cold","给帐篷做防寒处理"],["insulate the wires with plastic","用塑料使电线绝缘"]]
+    ["insulate","/ˈɪnsjəleɪt/","v. 使隔热；使绝缘；使隔离","🧥",["insulate the tent against the cold","给帐篷做防寒处理"],["insulate the wires with plastic","用塑料使电线绝缘"]],
+    ["kindling","/ˈkɪndlɪŋ/","n. 引火柴","🪵",["gather kindling","收集引火柴"],["dry kindling","干引火柴"]],
+    ["bivouac","/ˈbɪvuæk/","n. 临时营地","⛺",["a bivouac on the ridge","山脊上的临时营地"],["bivouac under the stars","在星空下露营"]],
+    ["carabiner","/ˌkærəˈbiːnə/","n. 登山扣","🔗",["clip a carabiner","扣上登山扣"],["a carabiner on the rope","绳子上的登山扣"]],
+    ["bushcraft","/ˈbʊʃkrɑːft/","n. 野外生存技能","🌿",["learn bushcraft","学习野外生存技能"],["a bushcraft course","一门野外生存课"]],
+    ["waypoint","/ˈweɪpɔɪnt/","n. 航点；途径点","📍",["mark a waypoint","标记一个航点"],["the next waypoint","下一个航点"]],
+    ["backcountry","/ˈbækkʌntri/","n. 偏远荒野","🏔️",["backcountry hiking","荒野徒步"],["backcountry trails","荒野小径"]],
+    ["trekking","/ˈtrekɪŋ/","n. 徒步旅行","🚶",["trekking poles","徒步手杖"],["go trekking","去徒步旅行"]],
+    ["windbreak","/ˈwɪndbreɪk/","n. 防风林；挡风物","🌬️",["a windbreak of trees","一排防风林"],["a windbreak on the beach","海滩上的挡风栅"]],
+    ["orienteer","/ˌɔːriənˈtɪə/","v. 定向越野","🧭",["orienteer through the forest","在森林里定向越野"],["learn to orienteer","学习定向越野"]],
+    ["kayak","/ˈkaɪæk/","n. 皮划艇","🌊",["paddle a kayak","划皮划艇"],["a kayak on the river","河上的皮划艇"]],
+    ["binoculars","/bɪˈnɒkjələz/","n. 双筒望远镜","🔭",["watch birds with binoculars","用双筒望远镜观鸟"],["a pair of binoculars","一副双筒望远镜"]],
+    ["paracord","/ˈpærəkɔːd/","n. 伞绳","🪢",["a length of paracord","一段伞绳"],["tie the tent with paracord","用伞绳把帐篷固定住"]],
+    ["guyline","/ˈɡaɪlaɪn/","n. 帐篷拉绳","⛺",["tighten the guyline","拉紧帐篷绳"],["a guyline pegged into the ground","钉在地上的帐篷拉绳"]],
+    ["portage","/ˈpɔːtɪdʒ/","n. 陆路搬运独木舟","🛶",["a short portage around the rapids","绕过急流的短途搬运"],["carry the canoe on the portage","在陆路上扛独木舟"]]
   ]
 }

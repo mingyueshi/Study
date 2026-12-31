@@ -19,7 +19,19 @@
     ["stream","/striːm/","n. 小溪","🏞️",["cross a stream","过小溪"],["a mountain stream","山间小溪"]],
     ["view","/vjuː/","n. 景色；视野","🌄",["a view of the mountains","群山的景色"],["come into view","映入眼帘"]],
     ["hilltop","/ˈhɪltɒp/","n. 山顶","⛰️",["on a hilltop","在山顶上"],["a hilltop village","一座山顶村庄"]],
-    ["environment","/ɪnˈvaɪrənmənt/","n. 环境","🌍",["protect the environment","保护环境"],["the natural environment","自然环境"]]
+    ["environment","/ɪnˈvaɪrənmənt/","n. 环境","🌍",["protect the environment","保护环境"],["the natural environment","自然环境"]],
+    ["cliff","/klɪf/","n. 悬崖","⛰️",["waves crashing against the cliff","拍打着悬崖的海浪"],["a bird nesting on the cliff","在悬崖上筑巢的鸟"]],
+    ["pond","/pɒnd/","n. 池塘","💧",["ducks paddling on the pond","在池塘里划水的鸭子"],["frogs croaking in the pond","在池塘里呱呱叫的青蛙"]],
+    ["meadow","/ˈmedəʊ/","n. 草地；牧场","🐝",["a meadow full of wildflowers","开满野花的草地"],["cows grazing in the meadow","在草地上吃草的奶牛"]],
+    ["mud","/mʌd/","n. 泥；泥浆","🟤",["boots covered in mud","沾满泥的靴子"],["a pig wallowing in the mud","在泥里打滚的猪"]],
+    ["sunshine","/ˈsʌnʃaɪn/","n. 阳光","☀️",["bask in the sunshine","晒太阳"],["a room full of sunshine","洒满阳光的房间"]],
+    ["bush","/bʊʃ/","n. 灌木丛","🫐",["a rabbit hiding in the bush","躲在灌木丛里的兔子"],["berries growing on the bush","长在灌木上的浆果"]],
+    ["marsh","/mɑːʃ/","n. 沼泽；湿地","🦆",["reeds growing in the marsh","长在沼泽里的芦苇"],["a heron standing in the marsh","立在沼泽里的苍鹭"]],
+    ["ridge","/rɪdʒ/","n. 山脊","🗻",["walk along the mountain ridge","沿着山脊行走"],["a ridge of snow on the roof","屋顶上的一道雪棱"]],
+    ["crater","/ˈkreɪtə/","n. 火山口；坑","🌋",["a crater at the top of the volcano","火山顶部的火山口"],["peering into the crater","往火山口里张望"]],
+    ["hillside","/ˈhɪlsaɪd/","n. 山坡","🌄",["terraced fields on the hillside","山坡上的梯田"],["sheep grazing on the hillside","在山坡上吃草的绵羊"]],
+    ["swamp","/swɒmp/","n. 沼泽","🐊",["a swamp teeming with mosquitoes","蚊子成群的沼泽"],["drain the swamp","排干沼泽里的水"]],
+    ["breeze","/briːz/","n. 微风","🌬️",["a cool breeze from the sea","海上吹来的凉风"],["leaves rustling in the breeze","在微风中沙沙作响的树叶"]]
   ],
   "senior": [
     ["landscape","/ˈlændskeɪp/","n. 风景；地貌","🏞️",["a mountain landscape","山地景色"],["shape the landscape","塑造地貌"]],
@@ -35,6 +47,18 @@
     ["glacier","/ˈɡlæsiə/","n. 冰川","🧊",["the glacier moves a few metres a year","冰川每年移动几米"],["meltwater from the glacier","冰川融水"]],
     ["canyon","/ˈkænjən/","n. 峡谷","🏜️",["a river carved the canyon","河流刻出了这道峡谷"],["stand at the edge of the canyon","站在峡谷边缘"]],
     ["summit","/ˈsʌmɪt/","n. 山顶；峰会","🏔️",["reach the summit before noon","中午前到达山顶"],["a summit meeting of world leaders","一次世界各国领导人的峰会"]],
-    ["magma","/ˈmæɡmə/","n. 岩浆","🌋",["magma rises inside the volcano","岩浆在火山内部上升"],["magma cools into hard rock","岩浆冷却成坚硬的岩石"]]
+    ["magma","/ˈmæɡmə/","n. 岩浆","🌋",["magma rises inside the volcano","岩浆在火山内部上升"],["magma cools into hard rock","岩浆冷却成坚硬的岩石"]],
+    ["peninsula","/pəˈnɪnsjələ/","n. 半岛","📍",["a peninsula jutting into the sea","伸入海中的半岛"],["a narrow peninsula","狭长的半岛"]],
+    ["foothill","/ˈfʊthɪl/","n. 山麓丘陵","🥾",["a village in the foothills","山麓丘陵里的村庄"],["foothills covered with vineyards","种满葡萄园的山麓"]],
+    ["headland","/ˈhedlənd/","n. 岬角","🧭",["a lighthouse on the headland","岬角上的灯塔"],["waves battering the headland","拍打岬角的波浪"]],
+    ["geyser","/ˈɡiːzə/","n. 间歇泉","⛲",["a geyser erupting every hour","每小时喷发一次的间歇泉"],["wait for the geyser to erupt","等间歇泉喷发"]],
+    ["ravine","/rəˈviːn/","n. 沟壑；深谷","🪨",["a narrow ravine","一道狭窄的沟壑"],["a stream rushing through the ravine","穿过深谷奔流的小溪"]],
+    ["cavern","/ˈkævən/","n. 大洞穴","🕳️",["a cavern lit by lanterns","灯笼照亮的大洞穴"],["stalactites hanging from the cavern roof","洞顶垂下的钟乳石"]],
+    ["cascade","/kæˈskeɪd/","n. 小瀑布","💦",["a cascade tumbling over the rocks","从岩石上倾泻而下的小瀑布"],["a cascade of icy water","一泻而下的冰凉的水"]],
+    ["tributary","/ˈtrɪbjətri/","n. 支流","🏞️",["a tributary feeding into the river","汇入大河的支流"],["the largest tributary of the river","这条河最大的支流"]],
+    ["watershed","/ˈwɔːtəʃed/","n. 分水岭","🔝",["a watershed between the two river basins","两个流域之间的分水岭"],["rain falling on either side of the watershed","落在分水岭两侧的雨"]],
+    ["delta","/ˈdeltə/","n. 三角洲","🔺",["a river delta","一处河流三角洲"],["farmland on the delta","三角洲上的农田"]],
+    ["tundra","/ˈtʌndrə/","n. 苔原","❄️",["the arctic tundra","北极苔原"],["reindeer roaming the tundra","在苔原上游荡的驯鹿"]],
+    ["savanna","/səˈvænə/","n. 稀树草原","🦁",["lions stalking prey on the savanna","在稀树草原上潜行捕猎的狮子"],["acacia trees dotting the savanna","点缀着稀树草原的金合欢树"]]
   ]
 }

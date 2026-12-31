@@ -20,7 +20,22 @@
     ["theatre","/ˈθɪətə/","n. 剧院","🎭",["a seat at the front of the theatre","剧院前排的座位"],["go to the theatre","看戏"]],
     ["bridge","/brɪdʒ/","n. 桥","🌉",["cross the bridge","过桥"],["an old stone bridge","一座古老的石桥"]],
     ["centre","/ˈsentə/","n. 中心；活动中心","🏙️",["a sports centre","体育中心"],["in the centre of town","在城镇中心"]],
-    ["station","/ˈsteɪʃn/","n. 车站；站点","🚉",["a railway station","火车站"],["meet at the station entrance","在车站入口碰头"]]
+    ["station","/ˈsteɪʃn/","n. 车站；站点","🚉",["a railway station","火车站"],["meet at the station entrance","在车站入口碰头"]],
+    ["village","/ˈvɪlɪdʒ/","n. 村庄","🏡",["a small village by the river","河边的小村庄"],["village life","乡村生活"]],
+    ["city","/ˈsɪti/","n. 城市","🏙️",["a busy city","一座繁忙的城市"],["the city centre","市中心"]],
+    ["neighbourhood","/ˈneɪbəhʊd/","n. 街区；社区","🏘️",["a quiet neighbourhood","一个安静的社区"],["shops in the neighbourhood","社区里的商店"]],
+    ["street","/striːt/","n. 街道","🚏",["a busy street","一条热闹的街道"],["walk down the street","沿着街走"]],
+    ["cafe","/ˈkæfeɪ/","n. 咖啡馆；小餐馆","☕",["a cosy cafe","一家舒适的小咖啡馆"],["meet at the cafe","在咖啡馆见面"]],
+    ["church","/tʃɜːtʃ/","n. 教堂","⛪",["an old church","一座老教堂"],["church bells","教堂的钟声"]],
+    ["temple","/ˈtempl/","n. 寺庙","🛕",["an ancient temple","一座古寺"],["pray at the temple","在寺庙祈福"]],
+    ["castle","/ˈkɑːsl/","n. 城堡","🏰",["a castle on the hill","山上的城堡"],["tour the castle","参观城堡"]],
+    ["crowd","/kraʊd/","n. 人群","👥",["a crowd of shoppers","一群购物的人"],["crowds at the festival","节日里的人群"]],
+    ["block","/blɒk/","n. 街区","🧱",["walk two blocks","走两个街区"],["the block where i live","我住的那个街区"]],
+    ["sidewalk","/ˈsaɪdwɔːk/","n. 人行道（美式叫法）","🚶",["kids drawing on the sidewalk","在人行道上画画的孩子们"],["a sidewalk cafe","人行道边的咖啡馆"]],
+    ["crosswalk","/ˈkrɒswɔːk/","n. 人行横道（美式叫法）","🚸",["wait at the crosswalk","在人行横道前等候"],["paint a new crosswalk","新画一条人行横道"]],
+    ["bench","/bentʃ/","n. 长椅","🪑",["sit on a bench","坐在长椅上"],["a bench in the park","公园里的长椅"]],
+    ["mall","/mɔːl/","n. 购物中心","🏬",["a shopping mall","购物中心"],["park at the mall","把车停在商场"]],
+    ["avenue","/ˈævənjuː/","n. 大街","🛣️",["a tree-lined avenue","绿树成荫的大街"],["walk down the avenue","沿着大街走"]]
   ],
   "senior": [
     ["community","/kəˈmjuːnəti/","n. 社区；社群","🏘️",["a community garden","社区花园"],["serve the local community","为当地社区服务"]],
@@ -36,6 +51,20 @@
     ["suburb","/ˈsʌbɜːb/","n. 郊区；市郊","🏘️",["a quiet suburb with good schools","一个有好学校的安静郊区"],["travel from the suburb to the city centre","从郊区到市中心"]],
     ["infrastructure","/ˈɪnfrəstrʌktʃə/","n. 基础设施","🏗️",["spend money on roads and other infrastructure","花钱修路和其他基础设施"],["the town's ageing infrastructure","这座城镇老化的基础设施"]],
     ["gallery","/ˈɡæləri/","n. 美术馆；画廊","🖼️",["an art gallery by the park","公园旁的一家美术馆"],["visit the gallery on a rainy day","下雨天去逛画廊"]],
-    ["pavement","/ˈpeɪvmənt/","n. 人行道（英式）","🚶",["walk on the pavement, not the road","走人行道，不要走车道"],["draw chalk pictures on the pavement","在人行道上用粉笔画画"]]
+    ["pavement","/ˈpeɪvmənt/","n. 人行道（英式）","🚶",["walk on the pavement, not the road","走人行道，不要走车道"],["draw chalk pictures on the pavement","在人行道上用粉笔画画"]],
+    ["municipality","/mjuːˌnɪsɪˈpæləti/","n. 市政当局","🏢",["the municipality repairs the roads","市政部门修路"],["run by the municipality","由市政当局管理"]],
+    ["metropolis","/məˈtrɒpəlɪs/","n. 大都市","🌃",["a bustling metropolis","一座繁华的大都市"],["the metropolis never sleeps","这座大都市从不入睡"]],
+    ["boulevard","/ˈbuːləvɑːd/","n. 林荫大道","🌴",["a tree-lined boulevard","绿树成荫的林荫大道"],["stroll down the boulevard","沿着林荫大道散步"]],
+    ["plaza","/ˈplɑːzə/","n. 广场","🟦",["a public plaza","一个公共广场"],["meet in the plaza","在广场见面"]],
+    ["promenade","/ˌprɒməˈnɑːd/","n. 海滨步道","🚶‍♀️",["a seaside promenade","海滨步道"],["walk along the promenade","沿着步道散步"]],
+    ["bazaar","/bəˈzɑː/","n. 集市；市场","🧧",["a street bazaar","街头集市"],["a bustling bazaar","热闹的集市"]],
+    ["civic","/ˈsɪvɪk/","adj. 城市的；市政的","🏛️",["a civic centre","市政中心"],["civic pride","市民的自豪感"]],
+    ["derelict","/ˈderəlɪkt/","adj. 废弃的","🏚️",["a derelict factory","废弃的工厂"],["derelict buildings by the docks","码头边的废弃建筑"]],
+    ["bustling","/ˈbʌslɪŋ/","adj. 熙熙攘攘的","🚶",["a bustling market","热闹的市场"],["bustling streets at night","夜晚熙熙攘攘的街道"]],
+    ["skyscraper","/ˈskaɪskreɪpə/","n. 摩天大楼","🌆",["a glass skyscraper","玻璃幕墙的摩天大楼"],["skyscrapers along the river","沿河的摩天大楼"]],
+    ["waterfront","/ˈwɔːtəfrʌnt/","n. 滨水区","🛥️",["a restored waterfront","改造一新的滨水区"],["apartments on the waterfront","滨水区的公寓"]],
+    ["outskirts","/ˈaʊtskɜːts/","n. 郊区","🌳",["on the outskirts of town","在市郊"],["a farm on the outskirts","郊区的农场"]],
+    ["edifice","/ˈedɪfɪs/","n. 宏伟建筑","🏛️",["a grand edifice","宏伟的建筑"],["the old edifice towers over the square","古老的建筑高耸在广场上"]],
+    ["townhouse","/ˈtaʊnhaʊs/","n. 联排别墅","🏘️",["a brick townhouse","砖砌的联排别墅"],["a townhouse with a small garden","带小花园的联排别墅"]]
   ]
 }

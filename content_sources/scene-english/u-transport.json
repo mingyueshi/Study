@@ -20,7 +20,23 @@
     ["underground","/ˈʌndəɡraʊnd/","n. 地铁","🚇",["take the underground","坐地铁"],["a map of the London Underground","伦敦地铁线路图"]],
     ["journey","/ˈdʒɜːni/","n. 行程；旅途","🚆",["a long train journey","漫长的火车之旅"],["plan the return journey","规划返程"]],
     ["wheel","/wiːl/","n. 车轮；方向盘","🛞",["a bike with two wheels","两轮自行车"],["hold the steering wheel","握住方向盘"]],
-    ["fare","/feə/","n. 车费；船费","🎫",["pay the bus fare","付公交车费"],["a reduced fare for children","儿童优惠票价"]]
+    ["fare","/feə/","n. 车费；船费","🎫",["pay the bus fare","付公交车费"],["a reduced fare for children","儿童优惠票价"]],
+    ["truck","/trʌk/","n. 卡车（美式叫法）","🚚",["a delivery truck","送货卡车"],["a truck loaded with sand","装满沙子的卡车"]],
+    ["van","/væn/","n. 厢式货车","🚐",["a removal van","搬家货车"],["a van full of tools","装满工具的货车"]],
+    ["helmet","/ˈhelmɪt/","n. 头盔","⛑️",["wear a helmet","戴头盔"],["a bike helmet","自行车头盔"]],
+    ["engine","/ˈendʒɪn/","n. 发动机；引擎","🚂",["start the engine","发动引擎"],["the engine roars","引擎轰鸣"]],
+    ["motorbike","/ˈməʊtəbaɪk/","n. 摩托车","🏍️",["ride a motorbike","骑摩托车"],["a motorbike helmet","摩托车头盔"]],
+    ["scooter","/ˈskuːtə/","n. 滑板车；小型摩托车","🛴",["a kick scooter","滑板车"],["ride a scooter to school","踩滑板车去学校"]],
+    ["motorway","/ˈməʊtəweɪ/","n. 高速公路（英式叫法）","🛣️",["drive on the motorway","在高速公路上开车"],["a motorway exit","高速公路出口"]],
+    ["lorry","/ˈlɒri/","n. 卡车（英式叫法）","🚛",["a lorry driver","卡车司机"],["a lorry full of hay","装满干草的卡车"]],
+    ["arrive","/əˈraɪv/","v. 到达","🚉",["arrive at the station","到达车站"],["arrive on time","准时到达"]],
+    ["depart","/dɪˈpɑːt/","v. 出发","🛫",["depart at noon","中午出发"],["depart from the airport","从机场出发"]],
+    ["petrol","/ˈpetrəl/","n. 汽油（英式叫法）","⛽",["a petrol station","加油站"],["run out of petrol","汽油用完了"]],
+    ["electric","/ɪˈlektrɪk/","adj. 电动的；电的","🔌",["an electric car","电动汽车"],["an electric bike","电动自行车"]],
+    ["seat","/siːt/","n. 座位","💺",["take a seat","坐下"],["a window seat","靠窗的座位"]],
+    ["speed","/spiːd/","n. 速度","🏎️",["the speed of the train","火车的速度"],["drive at a low speed","低速行驶"]],
+    ["traffic","/ˈtræfɪk/","n. 交通","🚗",["stuck in traffic","堵在路上"],["traffic lights","红绿灯"]],
+    ["helicopter","/ˈhelɪkɒptə/","n. 直升机","🚁",["a helicopter lands on the roof","直升机降落在屋顶"],["travel by helicopter","乘直升机出行"]]
   ],
   "senior": [
     ["commute","/kəˈmjuːt/","v. 通勤","🚌",["commute by train","坐火车上下班"],["commute from the suburbs","从郊区通勤"]],
@@ -36,6 +52,18 @@
     ["accelerate","/əkˈseləreɪt/","v. 加速；加快","🏎️",["accelerate down the motorway","沿高速公路加速行驶"],["the car accelerates smoothly","汽车平稳地加速"]],
     ["carriage","/ˈkærɪdʒ/","n. （火车）车厢；马车","🚃",["find the right carriage on the train","找到火车上对应的车厢"],["a first-class carriage","一节头等车厢"]],
     ["lane","/leɪn/","n. 车道；小巷","🛣️",["a bus lane along the main road","主干道旁的公交车道"],["cycle in the bike lane","在自行车道上骑车"]],
-    ["brake","/breɪk/","n. 刹车；制动器","🚗",["press the brake gently","轻轻踩刹车"],["check the brakes before a long journey","长途出行前检查刹车"]]
+    ["brake","/breɪk/","n. 刹车；制动器","🚗",["press the brake gently","轻轻踩刹车"],["check the brakes before a long journey","长途出行前检查刹车"]],
+    ["tanker","/ˈtæŋkə/","n. 油轮；罐车","🛢️",["an oil tanker","油轮"],["a milk tanker","牛奶罐车"]],
+    ["hovercraft","/ˈhɒvəkrɑːft/","n. 气垫船","🛸",["cross the channel on a hovercraft","乘气垫船渡过海峡"],["a hovercraft skimming the water","掠过水面的气垫船"]],
+    ["convertible","/kənˈvɜːtəbl/","n. 敞篷车","🚗",["a red convertible","一辆红色敞篷车"],["drive a convertible","开敞篷车"]],
+    ["hitchhike","/ˈhɪtʃhaɪk/","v. 搭便车","🧍",["hitchhike across the country","搭便车穿越全国"],["hitchhike to the coast","搭便车去海边"]],
+    ["odometer","/əʊˈdɒmɪtə/","n. 里程表","🔢",["check the odometer","查看里程表"],["an odometer showing the distance","显示距离的里程表"]],
+    ["jet","/dʒet/","n. 喷气式飞机","✈️",["a private jet","私人喷气机"],["a jet flying overhead","从头顶飞过的喷气机"]],
+    ["dock","/dɒk/","n. 码头","🪝",["a ship in the dock","停在码头里的船"],["the docks at sunrise","日出时的码头"]],
+    ["cargo","/ˈkɑːɡəʊ/","n. 货物","📦",["a cargo ship","货船"],["carry cargo across the ocean","载着货物横渡大洋"]],
+    ["freight","/freɪt/","n. 货运","🚆",["freight trains","货运列车"],["send goods by freight","货运发货"]],
+    ["locomotive","/ˌləʊkəˈməʊtɪv/","n. 火车头","🚃",["a steam locomotive","蒸汽机车"],["an electric locomotive","电力机车"]],
+    ["gondola","/ˈɡɒndələ/","n. 贡多拉小船；缆车舱","🚤",["a gondola on the canal","运河上的贡多拉"],["ride a gondola up the mountain","乘缆车上山"]],
+    ["rickshaw","/ˈrɪkʃɔː/","n. 人力车；三轮车","🛺",["pedal a rickshaw","蹬三轮车"],["a rickshaw ride through the old town","坐三轮车逛老城"]]
   ]
 }

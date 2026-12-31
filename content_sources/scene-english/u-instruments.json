@@ -19,7 +19,19 @@
     ["tune","/tjuːn/","n. 曲调；旋律","🎶",["a familiar tune","熟悉的曲调"],["play a tune on the piano","用钢琴弹一支曲子"]],
     ["choir","/ˈkwaɪə/","n. 合唱团","🎙️",["sing in a choir","在合唱团唱歌"],["choir practice","合唱团排练"]],
     ["audience","/ˈɔːdiəns/","n. 观众；听众","👥",["perform in front of an audience","在观众面前表演"],["a large audience","众多听众"]],
-    ["perform","/pəˈfɔːm/","v. 表演；演奏","🎭",["perform on stage","登台表演"],["perform a new song","演唱一首新歌"]]
+    ["perform","/pəˈfɔːm/","v. 表演；演奏","🎭",["perform on stage","登台表演"],["perform a new song","演唱一首新歌"]],
+    ["cello","/ˈtʃeləʊ/","n. 大提琴","🎻",["play the cello","拉大提琴"],["a cello solo","大提琴独奏"]],
+    ["harp","/hɑːp/","n. 竖琴","🪉",["strum a harp","弹竖琴"],["a golden harp","金色竖琴"]],
+    ["keyboard","/ˈkiːbɔːd/","n. 电子琴；键盘","🎹",["play the keyboard","弹电子琴"],["a keyboard player","键盘手"]],
+    ["accordion","/əˈkɔːdiən/","n. 手风琴","🪗",["play the accordion","拉手风琴"],["an accordion player","手风琴手"]],
+    ["saxophone","/ˈsæksəfəʊn/","n. 萨克斯管","🎷",["a saxophone solo","萨克斯独奏"],["play the saxophone","吹萨克斯"]],
+    ["harmonica","/hɑːˈmɒnɪkə/","n. 口琴","🎵",["play the harmonica","吹口琴"],["a harmonica in his pocket","口袋里的口琴"]],
+    ["microphone","/ˈmaɪkrəfəʊn/","n. 麦克风","🎙️",["speak into the microphone","对着麦克风说话"],["a wireless microphone","无线麦克风"]],
+    ["pitch","/pɪtʃ/","n. 音高","🎚️",["a high pitch","高音"],["match the pitch","对准音高"]],
+    ["string","/strɪŋ/","n. 弦","➰",["pluck a string","拨动琴弦"],["the strings of a guitar","吉他的弦"]],
+    ["ukulele","/ˌjuːkəˈleɪli/","n. 尤克里里","🪕",["strum a ukulele","弹尤克里里"],["a ukulele lesson","一节尤克里里课"]],
+    ["tambourine","/ˌtæmbəˈriːn/","n. 铃鼓","🥁",["shake a tambourine","摇铃鼓"],["tap the tambourine","敲铃鼓"]],
+    ["recorder","/rɪˈkɔːdə/","n. 竖笛；录音机","🪈",["play the recorder","吹竖笛"],["a recorder lesson","一节竖笛课"]]
   ],
   "senior": [
     ["rhythm","/ˈrɪðəm/","n. 节奏","🪘",["follow the rhythm","跟着节奏"],["a change of rhythm","节奏的变化"]],
@@ -35,6 +47,19 @@
     ["improvise","/ˈɪmprəvaɪz/","v. 即兴创作；临时凑成","🎷",["improvise a tune on the piano","在钢琴上即兴弹一段曲子"],["improvise when you forget the words","忘了词时就即兴发挥"]],
     ["encore","/ˈɒŋkɔː/","n. 返场加演；再唱一个","👏",["the audience calls for an encore","观众喊着要再来一个"],["play an encore on the violin","用小提琴返场加演一曲"]],
     ["symphony","/ˈsɪmfəni/","n. 交响乐；交响曲","🎻",["a symphony orchestra performs downtown","一支交响乐团在市中心演出"],["a symphony with four movements","一部有四个乐章的交响曲"]],
-    ["genre","/ˈʒɒnrə/","n. 流派；体裁","🎭",["a new genre of music","一种新的音乐流派"],["the fantasy genre","奇幻体裁"]]
+    ["genre","/ˈʒɒnrə/","n. 流派；体裁","🎭",["a new genre of music","一种新的音乐流派"],["the fantasy genre","奇幻体裁"]],
+    ["sonata","/səˈnɑːtə/","n. 奏鸣曲","🎼",["a piano sonata","钢琴奏鸣曲"],["perform a sonata","演奏奏鸣曲"]],
+    ["prelude","/ˈpreljuːd/","n. 前奏曲","🎶",["the prelude to the opera","歌剧前奏曲"],["a piano prelude","钢琴前奏曲"]],
+    ["crescendo","/krəˈʃendəʊ/","n. 渐强","🔊",["rise to a crescendo","渐强到高潮"],["a crescendo of applause","越来越响的掌声"]],
+    ["timbre","/ˈtæmbə/","n. 音色","🎨",["the timbre of a violin","小提琴的音色"],["a warm timbre","温暖的音色"]],
+    ["falsetto","/fɒlˈsetəʊ/","n. 假声","🎤",["sing in falsetto","用假声唱"],["a falsetto voice","假嗓子"]],
+    ["vibrato","/vɪˈbrɑːtəʊ/","n. 颤音","🌊",["a slight vibrato","轻微的颤音"],["sing with vibrato","用颤音演唱"]],
+    ["maestro","/ˈmaɪstrəʊ/","n. 音乐大师","🎩",["the maestro raises his baton","大师举起指挥棒"],["a jazz maestro","爵士乐大师"]],
+    ["orchestral","/ɔːˈkestrəl/","adj. 管弦乐的","🎻",["an orchestral arrangement","管弦乐改编"],["orchestral music","管弦乐"]],
+    ["virtuoso","/ˌvɜːtʃuˈəʊsəʊ/","n. 演奏大师","🏆",["a violin virtuoso","小提琴大师"],["a virtuoso performance","大师级的演奏"]],
+    ["clarinet","/ˌklærəˈnet/","n. 单簧管","🟤",["play the clarinet","吹单簧管"],["a clarinet reed","单簧管簧片"]],
+    ["oboe","/ˈəʊbəʊ/","n. 双簧管","🪘",["an oboe solo","双簧管独奏"],["play the oboe","吹双簧管"]],
+    ["xylophone","/ˈzaɪləfəʊn/","n. 木琴","🔔",["strike the xylophone","敲木琴"],["a wooden xylophone","木制木琴"]],
+    ["cacophony","/kəˈkɒfəni/","n. 刺耳嘈杂的声音","📢",["a cacophony of horns","刺耳的喇叭声"],["the cacophony of the playground","操场上嘈杂的喧闹"]]
   ]
 }

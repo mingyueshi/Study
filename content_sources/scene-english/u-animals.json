@@ -20,7 +20,24 @@
     ["feather","/ˈfeðə/","n. 羽毛","🪶",["a peacock feather","一根孔雀羽毛"],["a bird with bright feathers","一只羽毛鲜艳的鸟"]],
     ["lion","/ˈlaɪən/","n. 狮子","🦁",["a lion's mane","狮子的鬃毛"],["a pride of lions","一群狮子"]],
     ["giraffe","/dʒəˈrɑːf/","n. 长颈鹿","🦒",["a giraffe's long neck","长颈鹿的长脖子"],["a baby giraffe","一只小长颈鹿"]],
-    ["zebra","/ˈzebrə/","n. 斑马","🦓",["a herd of zebras","一群斑马"],["a zebra crossing","一条人行横道"]]
+    ["zebra","/ˈzebrə/","n. 斑马","🦓",["a herd of zebras","一群斑马"],["a zebra crossing","一条人行横道"]],
+    ["fox","/fɒks/","n. 狐狸","🦊",["a red fox with a bushy tail","一只尾巴蓬松的赤狐"],["foxes hunting at dusk","黄昏时出来捕猎的狐狸"]],
+    ["wolf","/wʊlf/","n. 狼","🐺",["a lone wolf","一匹独狼"],["hear a wolf howl at the moon","听见狼对着月亮嚎叫"]],
+    ["bear","/beə/","n. 熊","🐻",["a polar bear on the ice","冰面上的北极熊"],["a bear catching fish in a stream","在溪流里抓鱼的熊"]],
+    ["deer","/dɪə/","n. 鹿","🦌",["a deer grazing at the forest edge","在森林边吃草的鹿"],["a herd of deer in the clearing","林间空地上的一群鹿"]],
+    ["snake","/sneɪk/","n. 蛇","🐍",["a snake coiled in the grass","盘在草丛里的蛇"],["a snake shedding its skin","正在蜕皮的蛇"]],
+    ["mouse","/maʊs/","n. 老鼠","🐭",["a field mouse","一只田鼠"],["a mouse nibbling at the cheese","一点点啃着奶酪的老鼠"]],
+    ["rat","/ræt/","n. 大老鼠","🐀",["a rat darting along the fence","沿着栅栏窜过的大老鼠"],["the cat caught a rat","猫捉住了一只大老鼠"]],
+    ["squirrel","/ˈskwɪrəl/","n. 松鼠","🐿️",["a squirrel gathering nuts for winter","为过冬囤坚果的松鼠"],["a red squirrel up a pine tree","松树上的一只红松鼠"]],
+    ["camel","/ˈkæml/","n. 骆驼","🐫",["ride a camel across the desert","骑骆驼穿过沙漠"],["a camel with two humps","长着两个驼峰的骆驼"]],
+    ["bat","/bæt/","n. 蝙蝠","🦇",["a bat hanging upside down","倒挂着的蝙蝠"],["bats flying out of the cave","飞出山洞的蝙蝠"]],
+    ["kangaroo","/ˌkæŋɡəˈruː/","n. 袋鼠","🦘",["a kangaroo hopping across the road","蹦跳着过马路的袋鼠"],["a baby kangaroo riding in its mother's pouch","待在妈妈育儿袋里的小袋鼠"]],
+    ["koala","/kəʊˈlɑːlə/","n. 考拉；树袋熊","🐨",["a koala clinging to a eucalyptus tree","抱着桉树的考拉"],["a koala sleeping for most of the day","一天大部分时间都在睡觉的考拉"]],
+    ["ostrich","/ˈɒstrɪtʃ/","n. 鸵鸟","🐦",["an ostrich runs fast","鸵鸟跑得快"],["ostrich eggs are big","鸵鸟蛋很大"]],
+    ["tortoise","/ˈtɔːtəs/","n. 陆龟","🐢",["a tortoise moves slowly","陆龟爬得慢"],["a tortoise hides in its shell","陆龟缩进壳里"]],
+    ["lizard","/ˈlɪzəd/","n. 蜥蜴","🦎",["a lizard on a rock","岩石上的蜥蜴"],["a lizard changes colour","蜥蜴会变色"]],
+    ["leopard","/ˈlepəd/","n. 豹","🐆",["a leopard has spots","豹身上有斑点"],["a leopard climbs a tree","豹爬上树"]],
+    ["gorilla","/ɡəˈrɪlə/","n. 大猩猩","🦍",["a gorilla beats its chest","大猩猩捶胸"],["a gorilla eats leaves","大猩猩吃树叶"]]
   ],
   "senior": [
     ["habitat","/ˈhæbɪtæt/","n. 栖息地","🌳",["a natural habitat","天然栖息地"],["restore wildlife habitats","恢复野生动物的栖息地"]],
@@ -36,6 +53,20 @@
     ["nocturnal","/nɒkˈtɜːnəl/","adj. 夜间活动的；夜行的","🦇",["nocturnal animals sleep by day","夜行动物白天睡觉"],["the owl is a nocturnal hunter","猫头鹰是夜间的猎手"]],
     ["hibernate","/ˈhaɪbəneɪt/","v. 冬眠；蛰伏","🐻‍❄️",["bears hibernate all winter","熊整个冬天冬眠"],["hedgehogs hibernate in piles of leaves","刺猬在落叶堆里冬眠"]],
     ["extinct","/ɪkˈstɪŋkt/","adj. 灭绝的；绝迹的","🦕",["dinosaurs became extinct long ago","恐龙很久以前就灭绝了"],["save animals from becoming extinct","拯救动物免于灭绝"]],
-    ["ecosystem","/ˈiːkəʊsɪstəm/","n. 生态系统","🌍",["a forest ecosystem full of life","充满生机的森林生态系统"],["protect the ecosystem of the lake","保护湖泊的生态系统"]]
+    ["ecosystem","/ˈiːkəʊsɪstəm/","n. 生态系统","🌍",["a forest ecosystem full of life","充满生机的森林生态系统"],["protect the ecosystem of the lake","保护湖泊的生态系统"]],
+    ["cheetah","/ˈtʃiːtə/","n. 猎豹","🐆",["a cheetah chasing its prey","追逐猎物的猎豹"],["a cheetah resting in the shade","在阴凉处休息的猎豹"]],
+    ["chimpanzee","/ˌtʃɪmpænˈziː/","n. 黑猩猩","🐵",["a chimpanzee using a stick as a tool","把树枝当工具用的黑猩猩"],["a baby chimpanzee riding on its mother's back","趴在妈妈背上的小黑猩猩"]],
+    ["antelope","/ˈæntɪləʊp/","n. 羚羊","🦌",["a herd of antelope grazing on the plain","在平原上吃草的一群羚羊"],["an antelope drinking at the stream","在溪边饮水的羚羊"]],
+    ["sloth","/sləʊθ/","n. 树懒","🦥",["a sloth hanging from a branch","挂在树枝上的树懒"],["a sloth moving at a snail's pace","慢得像蜗牛一样的树懒"]],
+    ["hippo","/ˈhɪpəʊ/","n. 河马","🦛",["a hippo wallowing in the mud","在泥里打滚的河马"],["a hippo surfacing to breathe","浮出水面呼吸的河马"]],
+    ["rhinoceros","/raɪˈnɒsərəs/","n. 犀牛","🦏",["a rhinoceros with a sharp horn","长着尖角的犀牛"],["a rhinoceros charging through the bush","冲过灌木丛的犀牛"]],
+    ["cobra","/ˈkəʊbrə/","n. 眼镜蛇","🐍",["a cobra raising its hood","昂起脖颈的眼镜蛇"],["a cobra swaying to a flute","随着笛声摆动的眼镜蛇"]],
+    ["mongoose","/ˈmɒŋɡuːs/","n. 獴","🦡",["a mongoose attacking a venomous snake","攻击毒蛇的獴"],["a mongoose hunting rats in the field","在田里捕鼠的獴"]],
+    ["orangutan","/əˌræŋuːˈtæn/","n. 猩猩","🦧",["an orangutan swinging through the trees","在树间荡来荡去的猩猩"],["an orangutan building a nest in the canopy","在树冠上搭窝的猩猩"]],
+    ["porcupine","/ˈpɔːkjuːpaɪn/","n. 豪猪","🌵",["a porcupine covered in sharp quills","浑身是尖刺的豪猪"],["a porcupine with its quills raised","竖起尖刺的豪猪"]],
+    ["raccoon","/rəˈkuːn/","n. 浣熊","🦝",["a raccoon washing its food before eating","吃东西前先把食物洗一洗的浣熊"],["a raccoon rummaging through the bins","在垃圾桶里翻找东西的浣熊"]],
+    ["hedgehog","/ˈhedʒhɒɡ/","n. 刺猬","🦔",["a hedgehog curling into a ball","蜷成一团的刺猬"],["a hedgehog snuffling along the hedge","沿着树篱嗅来嗅去的刺猬"]],
+    ["buffalo","/ˈbʌfələʊ/","n. 水牛","🐃",["a herd of buffalo","一群水牛"],["buffalo graze by the river","水牛在河边吃草"]],
+    ["hyena","/haɪˈiːnə/","n. 鬣狗","🐺",["a hyena laughs at night","鬣狗夜里嚎叫"],["hyenas hunt in a pack","鬣狗成群捕猎"]]
   ]
 }

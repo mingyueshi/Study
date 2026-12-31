@@ -20,7 +20,21 @@
     ["shy","/ʃaɪ/","adj. 害羞的","☺️",["feel shy at first","起初觉得害羞"],["be shy around strangers","在陌生人面前害羞"]],
     ["honest","/ˈɒnɪst/","adj. 诚实的；坦率的","🤝",["an honest answer","一个诚实的回答"],["be honest with your friends","对朋友坦诚"]],
     ["curly","/ˈkɜːli/","adj. 卷曲的","🧑‍🦱",["long curly hair","长卷发"],["naturally curly hair","天生的卷发"]],
-    ["outgoing","/ˌaʊtˈɡəʊɪŋ/","adj. 外向的；爱交际的","😄",["an outgoing classmate","一位性格外向的同学"],["become more outgoing","变得更开朗"]]
+    ["outgoing","/ˌaʊtˈɡəʊɪŋ/","adj. 外向的；爱交际的","😄",["an outgoing classmate","一位性格外向的同学"],["become more outgoing","变得更开朗"]],
+    ["trust","/trʌst/","v. 信任","🤝",["trust your best friend","信任你最好的朋友"],["trust her to keep the secret","相信她会保守秘密"]],
+    ["helpful","/ˈhelpfl/","adj. 乐于助人的","🙋",["a helpful neighbour","乐于助人的邻居"],["helpful with the homework","在作业上帮忙"]],
+    ["funny","/ˈfʌni/","adj. 滑稽的；好笑的","😂",["a funny story","一个好笑的故事"],["funny and kind","风趣又善良"]],
+    ["clever","/ˈklevə/","adj. 聪明的","🧠",["a clever answer","聪明的回答"],["clever with his hands","动手能力强"]],
+    ["active","/ˈæktɪv/","adj. 活跃的","⚽",["an active child","好动的孩子"],["active in the school club","在学校社团里很活跃"]],
+    ["modest","/ˈmɒdɪst/","adj. 谦虚的","🙇",["modest about his success","对自己的成功很谦虚"],["a modest little room","一间朴素的小房间"]],
+    ["hardworking","/ˌhɑːdˈwɜːkɪŋ/","adj. 勤奋的","💪",["a hardworking student","勤奋的学生"],["hardworking and never late","勤奋而且从不迟到"]],
+    ["close","/kləʊs/","adj. 亲密的","👯",["a close friend of mine","我的一位密友"],["close to her cousin","和她的表亲很亲"]],
+    ["stranger","/ˈstreɪndʒə/","n. 陌生人","🎭",["a stranger asked for directions","一个陌生人问路"],["no longer a stranger","不再是陌生人"]],
+    ["buddy","/ˈbʌdi/","n. 好伙伴","👬",["my old buddy from school","我学生时代的老伙伴"],["buddy up with a classmate","和同学结成伙伴"]],
+    ["teammate","/ˈtiːmmeɪt/","n. 队友","🤾",["pass the ball to a teammate","把球传给队友"],["teammates cheer from the bench","队友在场边加油"]],
+    ["forgive","/fəˈɡɪv/","v. 原谅","💚",["forgive a small mistake","原谅一个小错误"],["forgive and forget","既往不咎"]],
+    ["loyal","/ˈlɔɪəl/","adj. 忠诚的","🤝",["a loyal friend","忠诚的朋友"],["loyal to the team","对团队忠诚"]],
+    ["quarrel","/ˈkwɒrəl/","v. 争吵","💢",["quarrel with your brother","和哥哥争吵"],["the two friends quarrel over a toy","两个朋友为一个玩具争吵"]]
   ],
   "senior": [
     ["personality","/ˌpɜːsəˈnæləti/","n. 性格；个性","🎭",["a lively personality","活泼的性格"],["show your personality","展现你的个性"]],
@@ -36,6 +50,18 @@
     ["introvert","/ˈɪntrəvɜːt/","n. 性格内向的人","😌",["an introvert who loves quiet rooms","一个喜欢安静房间的内向者"],["an introvert needs time alone after a party","内向的人聚会后需要独处"]],
     ["extrovert","/ˈekstrəvɜːt/","n. 性格外向的人","🎉",["an extrovert who makes friends easily","一个容易交到朋友的外向者"],["an extrovert gets energy from crowds","外向的人从人群中获得能量"]],
     ["freckle","/ˈfrekəl/","n. 雀斑","🧑",["a freckle on the tip of the nose","鼻尖上的一颗雀斑"],["freckles appear in the summer sun","夏天阳光下显出雀斑"]],
-    ["dimple","/ˈdɪmpəl/","n. 酒窝；凹痕","😊",["a dimple in each cheek","两边脸颊各有一个酒窝"],["a dimple appears when smiling","微笑时露出酒窝"]]
+    ["dimple","/ˈdɪmpəl/","n. 酒窝；凹痕","😊",["a dimple in each cheek","两边脸颊各有一个酒窝"],["a dimple appears when smiling","微笑时露出酒窝"]],
+    ["chatty","/ˈtʃæti/","adj. 爱聊天的","💬",["a chatty taxi driver","爱聊天的出租车司机"],["chatty and warm","健谈又热情"]],
+    ["easygoing","/ˌiːziˈɡəʊɪŋ/","adj. 随和的","😎",["an easygoing teacher","一位随和的老师"],["easygoing about small things","对小事不计较"]],
+    ["trustworthy","/ˈtrʌstwɜːði/","adj. 值得信赖的","🔐",["a trustworthy friend","值得信赖的朋友"],["trustworthy with a secret","能保守秘密"]],
+    ["reserved","/rɪˈzɜːvd/","adj. 内向寡言的","🤐",["a quiet reserved boy","一个安静寡言的男孩"],["reserved around strangers","在陌生人面前不苟言笑"]],
+    ["dependable","/dɪˈpendəbl/","adj. 可靠的","🧱",["a dependable colleague","可靠的同事"],["dependable in a crisis","危难时靠得住"]],
+    ["sociable","/ˈsəʊʃəbl/","adj. 好交际的","🎉",["a sociable girl","一个爱交际的女孩"],["sociable by nature","天生爱交际"]],
+    ["timid","/ˈtɪmɪd/","adj. 胆小的","🐭",["a timid child","一个胆小的孩子"],["timid around new people","在新认识的人面前胆怯"]],
+    ["thoughtful","/ˈθɔːtfl/","adj. 体贴的","🎁",["a thoughtful gesture","体贴的举动"],["thoughtful towards others","对别人很体贴"]],
+    ["compassionate","/kəmˈpæʃənət/","adj. 有同情心的","🫶",["a compassionate nurse","一位富有同情心的护士"],["compassionate care","充满关爱的照护"]],
+    ["humorous","/ˈhjuːmərəs/","adj. 幽默的","😄",["a humorous speaker","幽默的演讲者"],["humorous about his own mistakes","拿自己的错误开玩笑"]],
+    ["witty","/ˈwɪti/","adj. 机智风趣的","💡",["a witty reply","机智的回答"],["witty and quick","机敏风趣"]],
+    ["supportive","/səˈpɔːtɪv/","adj. 支持的","🤲",["supportive parents","支持孩子的父母"],["supportive of each other","互相支持"]]
   ]
 }

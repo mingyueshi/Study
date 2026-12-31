@@ -19,7 +19,20 @@
     ["honey","/ˈhʌni/","n. 蜂蜜","🍯",["a jar of honey","一罐蜂蜜"],["bees that make honey","酿蜜的蜜蜂"]],
     ["silk","/sɪlk/","n. 丝；蚕丝","🧵",["a fine thread of silk","一根细丝"],["a scarf made of silk","一条蚕丝围巾"]],
     ["caterpillar","/ˈkætəpɪlə/","n. 毛毛虫","🐛",["a striped caterpillar","一条有条纹的毛毛虫"],["a caterpillar eating a leaf","正在吃叶子的毛毛虫"]],
-    ["bite","/baɪt/","n. 叮咬；咬痕","🦟",["an insect bite","虫子叮的包"],["an itchy bite","发痒的叮咬处"]]
+    ["bite","/baɪt/","n. 叮咬；咬痕","🦟",["an insect bite","虫子叮的包"],["an itchy bite","发痒的叮咬处"]],
+    ["beetle","/ˈbiːtl/","n. 甲虫","🪲",["a beetle crawling over a log","爬过木头的甲虫"],["a shiny green beetle","一只亮绿色的甲虫"]],
+    ["cricket","/ˈkrɪkɪt/","n. 蟋蟀；板球","🦗",["a cricket chirping in the grass","在草丛里鸣叫的蟋蟀"],["play cricket after school","放学后打板球"]],
+    ["wasp","/wɒsp/","n. 黄蜂","🟡",["a wasp buzzing around the jam","绕着果酱嗡嗡飞的黄蜂"],["a wasp nest under the roof","屋檐下的黄蜂窝"]],
+    ["bug","/bʌɡ/","n. 小虫子","🐛",["a bug crawling up the wall","爬上墙的小虫子"],["bugs drawn to the lantern","被灯笼吸引来的虫子"]],
+    ["moth","/mɒθ/","n. 飞蛾","🦋",["a moth fluttering around the lamp","绕着台灯飞的飞蛾"],["a moth with pale grey wings","长着浅灰色翅膀的飞蛾"]],
+    ["flea","/fliː/","n. 跳蚤","🪳",["a dog scratching at its fleas","挠跳蚤的狗"],["fleas jump from one animal to another","跳蚤从一只动物跳到另一只身上"]],
+    ["cicada","/sɪˈkɑːdə/","n. 蝉","🌞",["a cicada buzzing in the heat","在炎热天气里鸣叫的蝉"],["the loud song of a cicada","蝉响亮的鸣叫"]],
+    ["locust","/ˈləʊkəst/","n. 蝗虫","🪰",["a swarm of locusts","一大群蝗虫"],["locusts stripping the crops bare","把庄稼啃得精光的蝗虫"]],
+    ["mantis","/ˈmæntɪs/","n. 螳螂","🙏",["a mantis waiting to snatch a fly","等着捉苍蝇的螳螂"],["a praying mantis on a leaf","叶子上的螳螂"]],
+    ["cocoon","/kəˈkuːn/","n. 茧","🧵",["a silkworm spinning a cocoon","结茧的蚕"],["a moth breaking out of its cocoon","破茧而出的飞蛾"]],
+    ["buzz","/bʌz/","v. 嗡嗡作响","🔊",["bees buzz among the flowers","蜜蜂在花丛中嗡嗡飞"],["a fly buzzes against the window","一只苍蝇嗡嗡地撞着窗户"]],
+    ["crawl","/krɔːl/","v. 爬；爬行","🦎",["babies crawl before they walk","婴儿先爬后走"],["watch a spider crawl up the wall","看蜘蛛爬上墙"]],
+    ["chirp","/tʃɜːp/","v. 啁啾；唧唧叫","🦗",["crickets chirp at night","蟋蟀在夜里鸣叫"],["birds chirp in the morning","鸟儿在清晨啁啾"]]
   ],
   "senior": [
     ["colony","/ˈkɒləni/","n. 群体；群落","🐜",["a colony of ants","一群共同生活的蚂蚁"],["protect the whole colony","保护整个群体"]],
@@ -35,6 +48,18 @@
     ["pupa","/ˈpjuːpə/","n. 蛹","🐛",["the pupa hangs from a branch","蛹挂在树枝上"],["a pupa inside a silken cocoon","丝茧里的蛹"]],
     ["swarm","/swɔːm/","n. 蜂群；一大群","🐝",["a swarm of bees settles in the tree","一群蜜蜂落在树上"],["a swarm of ants carrying leaves","一群搬着叶子的蚂蚁"]],
     ["sting","/stɪŋ/","n. 螫针；刺痛","🐝",["a bee sting that swells up","肿起来的蜜蜂蜇伤"],["the sting of a wasp","黄蜂的蜇刺"]],
-    ["antenna","/ænˈtenə/","n. 触角；天线","📡",["the antenna of a butterfly","蝴蝶的触角"],["a radio antenna on the roof","屋顶上的无线电天线"]]
+    ["antenna","/ænˈtenə/","n. 触角；天线","📡",["the antenna of a butterfly","蝴蝶的触角"],["a radio antenna on the roof","屋顶上的无线电天线"]],
+    ["arachnid","/əˈræknɪd/","n. 蛛形纲动物","🕷️",["a spider is an arachnid","蜘蛛是蛛形纲动物"],["arachnids have eight legs","蛛形纲动物有八条腿"]],
+    ["thorax","/ˈθɔːræks/","n. 昆虫的胸部","🫁",["an insect's legs attach to its thorax","昆虫的腿长在胸部"],["the thorax between the head and the abdomen","位于头和腹部之间的胸部"]],
+    ["abdomen","/ˈæbdəmən/","n. 腹部","🎯",["a dragonfly's slender abdomen","蜻蜓细长的腹部"],["the abdomen of a wasp","黄蜂的腹部"]],
+    ["nymph","/nɪmf/","n. 若虫；仙女","🧚",["a dragonfly nymph living underwater","生活在水下的蜻蜓若虫"],["a nymph shedding its skin","蜕皮的若虫"]],
+    ["chrysalis","/ˈkrɪsəlɪs/","n. 蝶蛹","🟫",["a monarch butterfly emerging from its chrysalis","从蛹里钻出来的帝王蝶"],["a chrysalis hanging from a twig","挂在细枝上的蝶蛹"]],
+    ["entomology","/ˌentəˈmɒlədʒi/","n. 昆虫学","🔬",["study entomology at university","在大学学习昆虫学"],["a professor of entomology","昆虫学教授"]],
+    ["instar","/ˈɪnstɑː/","n. 昆虫的龄期","📏",["a caterpillar in its third instar","处于三龄的毛毛虫"],["each instar lasts about a week","每个龄期大约持续一周"]],
+    ["gossamer","/ˈɡɒsəmə/","n. 蛛丝；薄纱","🕸️",["gossamer threads floating in the air","飘在空气中的蛛丝"],["wings as fine as gossamer","像薄纱一样纤细的翅膀"]],
+    ["ephemeral","/ɪˈfemərəl/","adj. 短暂的","⏳",["mayflies have an ephemeral life","蜉蝣的生命十分短暂"],["the ephemeral beauty of a rainbow","彩虹转瞬即逝的美"]],
+    ["iridescent","/ˌɪrɪˈdesnt/","adj. 闪彩虹光的","✨",["iridescent beetle wings","闪耀虹光的甲虫翅膀"],["the iridescent scales on a butterfly's wings","蝴蝶翅膀上闪虹光的鳞粉"]],
+    ["scavenger","/ˈskævɪndʒə/","n. 食腐动物","🦅",["a scavenger feeding on dead leaves","吃枯叶的食腐动物"],["scavengers clean up the forest floor","食腐动物把森林地面清理干净"]],
+    ["spinneret","/ˌspɪnəˈret/","n. 纺器","🪡",["silk flows from the spinneret","丝从纺器里流出来"],["a spider's spinneret at the back of its abdomen","蜘蛛腹部末端的纺器"]]
   ]
 }
