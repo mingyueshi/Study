@@ -2,6 +2,16 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "c752e0984e9c212a61f7007de3224c14fab12886",
+      "date": "2027-01-01",
+      "title": "补齐词以类聚全学段练习题并修复相关入口"
+    },
+    {
+      "revision": "ab7a470e49d0e78c0a9906472a4961641dd42f3e",
+      "date": "2027-01-01",
+      "title": "词以类聚专题优化，但是未做完"
+    },
+    {
       "revision": "f09e0f669b84ffcfc7bf77cad1fe1698f3e87c73",
       "date": "2027-01-01",
       "title": "重新导出基础包，补登记词以类聚的两个迁移，修复本机全新初始化失败"
