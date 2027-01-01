@@ -278,27 +278,28 @@ class WordMasteryTests(TestCase):
                     self.assertEqual(planned, [] if expected == 'solo' else [qid])
         self.assertFalse(TreeReviewAttempt.objects.exclude(daily_size=0).exists())
 
-    def test_verifiable_senses_are_deduplicated_and_missing_exercises_do_not_count(self):
+    def test_every_sense_is_verifiable_and_deduplicated(self):
         self.attempt('form-carefully', 'miss')
         self.attempt('fill-careless', 'solo')
         self.attempt('build-bilingual', 'solo')
-        roots = [('family', 'care', 614, 487), ('morphology', 'morph-prefix-bi', 503, 244),
-                 ('spelling', 'spelling-ain', 400, 205)]
-        for root, unit, total, available in roots:
+        roots = [('family', 'care', 614), ('morphology', 'morph-prefix-bi', 503),
+                 ('spelling', 'spelling-ain', 400)]
+        for root, unit, total in roots:
             page = self.client.get(self.url, {'map': root, 'unit': unit})
             data = page.context['word_map']
-            self.assertEqual(data['overall'], {'total': 1422, 'available': 841, 'verified': 1})
-            self.assertEqual((data['totals']['total'], data['totals']['available']), (total, available))
+            self.assertEqual(data['overall'], {'total': 1422, 'available': 1422, 'verified': 1})
+            self.assertEqual((data['totals']['total'], data['totals']['available']), (total, total))
             for group in data['topics'].values():
                 for row in group:
                     self.assertLessEqual(row['verified'], row['available'])
-                    self.assertLessEqual(row['available'], row['total'])
+                    self.assertEqual(row['available'], row['total'])
             if root == 'family':
                 cards = {w['word']: w for w in data['details']}
-                self.assertEqual((data['selected']['available'], data['selected']['verified']), (5, 1))
+                self.assertEqual((data['selected']['available'], data['selected']['verified']), (7, 1))
                 self.assertEqual(cards['care']['exercise']['id'], 'usage-family-care')
-                self.assertEqual(cards['carefulness']['state'], 'unavailable')
-                self.assertIsNone(cards['carefulness']['exercise'])
+                self.assertEqual(cards['carefulness']['state'], 'ready')
+                self.assertEqual(cards['carefulness']['exercise']['id'], 'recall-carefulness')
+                self.assertEqual(cards['carelessly']['exercise']['id'], 'recall-carelessly')
                 self.assertEqual(cards['carefully']['state'], 'tried')
                 self.assertEqual(cards['careless']['state'], 'verified')
                 self.assertEqual(cards['carelessness']['state'], 'ready')

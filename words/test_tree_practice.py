@@ -27,13 +27,13 @@ class TreePracticeTests(SimpleTestCase):
 
     def test_coverage_and_reorder_preserve_question_identity(self):
         combined = get_questions()
-        self.assertEqual(len(combined), 1965)
-        self.assertEqual(len({q["id"] for q in combined}), 1965)
+        self.assertEqual(len(combined), 3000)
+        self.assertEqual(len({q["id"] for q in combined}), 3000)
         self.assertEqual({q["kind"] for q in combined} | {"all"}, PRACTICE_KINDS.keys())
         self.assertEqual(Counter(q["kind"] for q in combined),
                          {"odd": 32, "listen": 32, "build": 56, "meaning": 57, "spell": 80, "form": 100,
                           "homophone": 8, "apply": 100, "picture": 40, "split": 30, "context": 30, "transfer": 120,
-                          "fill": 100, "correct": 60, "reading": 90, "recall": 447, "usage": 583})
+                          "fill": 100, "correct": 60, "reading": 90, "recall": 1028, "usage": 1037})
         self.assertEqual({q["id"]: q for q in combined if q["kind"] in BASE_KINDS}, self.by_id)
         reordered = deepcopy(self.data)
         for key in BASE_KINDS:

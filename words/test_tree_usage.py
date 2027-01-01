@@ -27,12 +27,12 @@ class UsageTests(SimpleTestCase):
         cls.links = question_index()[0]
 
     def test_coverage_by_sense_in_every_course_unit(self):
-        self.assertEqual(len(self.old), 1382)
+        self.assertEqual(len(self.old), 1963)
         self.assertEqual(Counter(q['usage_mode'] for q in self.questions),
-                         {'family': 25, 'spelling': 167, 'morphology': 173, 'base': 81, 'contrast': 46, 'compound': 91})
+                         {'family': 25, 'spelling': 362, 'morphology': 432, 'base': 81, 'contrast': 46, 'compound': 91})
         old = {self.links[q['id']]['key'] for q in self.old}
         new = [self.links[q['id']]['key'] for q in self.questions]
-        self.assertEqual(len(set(new)), 583)
+        self.assertEqual(len(set(new)), 1037)
         self.assertEqual(old.intersection(new[:243]), {(w, '') for w in (
             'light', 'microscope', 'thermometer', 'bake', 'cloud', 'rain', 'snow', 'sun', 'walk', 'write',
         )})
@@ -40,20 +40,18 @@ class UsageTests(SimpleTestCase):
         self.assertIn(('lock', ''), new)
         written = {q['key'] for q in self.links.values() if q['mode'] in WRITTEN}
         applied = {q['key'] for q in self.links.values() if ability(q['mode']) == '会运用'}
-        self.assertEqual(len(written), 958)
+        self.assertEqual(len(written), 1539)
         self.assertEqual(written, applied)
         self.assertEqual(written, old.union(new))
         lessons = defaultdict(set)
         for root in MAPS:
             for unit in map_units(root).values():
                 keys = {card['key'] for card in unit['cards']}
-                self.assertGreaterEqual(len(keys & written), 4 if root == 'family' else 2, unit['id'])
-                self.assertGreaterEqual(len(keys & applied), 4 if root == 'family' else 2, unit['id'])
-                if root == 'family':
-                    self.assertIn(unit['cards'][0]['key'], applied)
+                self.assertFalse(keys - written, unit['id'])
+                self.assertFalse(keys - applied, unit['id'])
                 for card in unit['cards']:
                     lessons[card['key']].add(card['lesson'])
-        self.assertEqual((len(lessons), len(lessons.keys() & written)), (1422, 841))
+        self.assertEqual((len(lessons), len(lessons.keys() & written)), (1422, 1422))
         self.assertEqual(sum(len(lessons[key]) for key in new[:243]), 283)
         for i, (q, key) in enumerate(zip(self.questions, new)):
             expected = set(lessons[key])
@@ -75,9 +73,11 @@ class UsageTests(SimpleTestCase):
         self.assertTrue(all(not q.get('base') for q in bases))
         self.assertEqual(sum(1 + len(q.get('more_lessons', ())) for q in bases), 86)
         pairs = usage_pairs(self.links)
-        self.assertEqual(len(pairs), 352)
-        self.assertEqual(len({link['key'] for link in pairs.values()}), 350)
+        self.assertEqual(len(pairs), 806)
+        self.assertEqual(len({link['key'] for link in pairs.values()}), 804)
         self.assertEqual(pairs['spell-train']['id'], 'usage-spelling-train')
+        self.assertEqual(pairs['recall-test']['id'], 'usage-spelling-test')
+        self.assertNotEqual(pairs['recall-test']['key'], self.links['usage-family-test']['key'])
         for word in ('feet', 'sang'):
             self.assertEqual(pairs['spell-' + word], pairs['transfer-' + word])
         for qid, link in pairs.items():
@@ -97,13 +97,13 @@ class UsageTests(SimpleTestCase):
                 root = parse_qs(urlsplit(q['url']).query)['root'][0]
                 missing[root].add(key)
         self.assertEqual({k: len(v) for k, v in missing.items()},
-                         {'spelling': 102, 'morphology': 101, 'contrast': 46, 'compound': 91})
+                         {'spelling': 297, 'morphology': 360, 'contrast': 46, 'compound': 91})
         added = self.questions[243:]
-        self.assertEqual(len(added), 340)
+        self.assertEqual(len(added), 794)
         for mode, keys in missing.items():
             batch = [q for q in added if q['usage_mode'] == mode]
             self.assertCountEqual([self.links[q['id']]['key'] for q in batch], keys)
-        self.assertEqual(sum(1 + len(q.get('more_lessons', ())) for q in added[:249]), 288)
+        self.assertEqual(sum(1 + len(q.get('more_lessons', ())) for q in added if q['usage_mode'] != 'compound'), 744)
 
     def test_compound_uses_the_same_picture_and_explains_the_parts_in_a_new_sentence(self):
         originals = {q['word']: q for q in self.old if q.get('recall_mode') == 'image'}
@@ -161,7 +161,7 @@ class UsageTests(SimpleTestCase):
                 self.assertIn(q['cue'], q['target'])
                 self.assertTrue(q['speech'].startswith(q['cue'], q['cue_start']))
                 self.assertEqual(mark_answer(q, '  ' + word.upper() + ' '), (word, True))
-                self.assertEqual(mark_answer(q, 'wrong'), ('wrong', False))
+                self.assertEqual(mark_answer(q, word[:-1]), (word[:-1], False))
                 with self.assertRaises(ValueError):
                     mark_answer(q, 'two words')
         by_word = {q['word']: q for q in self.questions}
@@ -209,7 +209,7 @@ class UsageTests(SimpleTestCase):
             page = self.client.get('/words/tree/', {'root': 'practice', 'kind': 'usage', 'mode': mode, 'question': qid})
             self.assertEqual(page.context['sample_question']['id'], qid)
             self.assertEqual(page.context['next_question']['usage_mode'], mode)
-            self.assertEqual([item[2] for item in page.context['practice_pickers']['usage']], [583, 25, 167, 173, 81, 46, 91])
+            self.assertEqual([item[2] for item in page.context['practice_pickers']['usage']], [1037, 25, 362, 432, 81, 46, 91])
             self.assertContains(page, '<mark>' + page.context['sample_question']['cue'] + '</mark>')
             self.assertContains(page, 'kind=usage&amp;mode=' + mode + '&amp;question=')
 

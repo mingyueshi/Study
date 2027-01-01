@@ -170,7 +170,7 @@ class TreeActivitiesTests(SimpleTestCase):
                      'picture', 'split', 'context', 'transfer', 'fill', 'correct', 'reading', 'recall', 'usage'):
             with self.subTest(kind=kind):
                 page = self.client.get('/words/tree/', {'root': 'practice', 'kind': kind, 'size': '5'})
-                self.assertEqual(len(page.context['questions']), 1965)
+                self.assertEqual(len(page.context['questions']), 3000)
                 self.assertEqual(page.context['practice_size'], '5')
                 self.assertContains(page, 'data-owner="guest"')
                 self.assertContains(page, 'data-practice-static')

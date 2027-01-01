@@ -222,7 +222,7 @@ class TreeGrowthTests(TestCase):
     def test_first_usage_uses_one_batch_for_every_previously_seen_sentence(self):
         pairs = usage_pairs(question_index()[0])
         targets = sorted({link['id'] for link in pairs.values()})
-        self.assertEqual((len(pairs), len(targets)), (352, 350))
+        self.assertEqual((len(pairs), len(targets)), (806, 804))
         TreeReviewAttempt.objects.bulk_create([
             TreeReviewAttempt(user=self.child, event_id=uuid4(), day=self.today, step=0, due=self.today,
                               question_id=qid, outcome=outcome, fingerprint='test')
@@ -230,11 +230,11 @@ class TreeGrowthTests(TestCase):
         ])
         with self.assertNumQueries(8):
             page = self.client.get(self.url)
-        self.assertEqual(page.context['first_usage'], {'solo': 350, 'total': 350, 'rate': 100})
+        self.assertEqual(page.context['first_usage'], {'solo': 804, 'total': 804, 'rate': 100})
 
     def test_every_question_can_be_displayed_without_per_question_queries(self):
         links, families, transfers = question_index()
-        self.assertEqual((len(links), len(families), len(transfers)), (1965, 100, 258))
+        self.assertEqual((len(links), len(families), len(transfers)), (3000, 100, 258))
         self.assertIn('transfer-running', families['run'])
         TreeReviewAttempt.objects.bulk_create([
             TreeReviewAttempt(user=self.child, event_id=uuid4(), day=self.today, step=0, due=self.today,
@@ -245,6 +245,6 @@ class TreeGrowthTests(TestCase):
             page = self.client.get(self.url)
         self.assertEqual(page.context['families']['practised'], 100)
         self.assertEqual(len(page.context['skills']), 24)
-        self.assertEqual(page.context['error_count'], 1965)
-        self.assertEqual(page.context['day_count'], 1965)
+        self.assertEqual(page.context['error_count'], 3000)
+        self.assertEqual(page.context['day_count'], 3000)
         self.assertContains(page, 'data-state="practised"', count=100)

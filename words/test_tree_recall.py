@@ -14,6 +14,7 @@ from .models import TreeReviewAttempt
 from .tree_growth import question_index
 from .tree_mastery import WRITTEN, ability, map_units, word_key
 from .tree_recall import SOURCE, build_audio_questions, get_audio_questions
+from .tree_recall_gaps import get_gap_questions
 from .tree_review import by_id, mark_answer
 
 
@@ -27,12 +28,14 @@ class RecallTests(SimpleTestCase):
         added = [link for qid, link in links.items() if qid.startswith('recall-')]
         original = {q['key'] for q in old}
         self.assertEqual(len(original - selected - written), 79)
-        self.assertCountEqual([q['key'] for q in added], original - written)
+        gaps = {links[q['id']]['key'] for q in get_gap_questions()}
+        self.assertFalse(gaps & original)
+        self.assertCountEqual([q['key'] for q in added], (original - written) | gaps)
         self.assertEqual(sum(q['key'] in selected for q in added), 368)
-        self.assertEqual(Counter(q['mode'] for q in added), {'spell': 252, 'fill': 195})
+        self.assertEqual(Counter(q['mode'] for q in added), {'spell': 706, 'fill': 322})
         covered = {q['key'] for q in links.values() if q['mode'] in WRITTEN}
-        self.assertEqual(len(covered), 725)
-        self.assertEqual(original, covered)
+        self.assertEqual(len(covered), 1306)
+        self.assertEqual(original | gaps, covered)
         self.assertTrue(selected <= covered)
         units = map_units('family')
         self.assertEqual(len(units), 100)
@@ -88,7 +91,7 @@ class RecallTests(SimpleTestCase):
                                              'question': 'recall-' + word})
                 context = page.context
                 self.assertEqual(context['sample_question']['word'], word)
-                self.assertEqual([row[2] for row in context['practice_pickers']['recall']], [447, 58, 91, 103, 195])
+                self.assertEqual([row[2] for row in context['practice_pickers']['recall']], [1028, 58, 91, 557, 322])
                 if mode != 'unknown':
                     self.assertEqual(context['next_question']['recall_mode'], mode)
                 self.assertEqual(context['practice_mode'], 'all' if mode == 'unknown' else mode)

@@ -226,7 +226,7 @@ async function allQuestions(page) {
       attempt(false);
     }
     check(locks.size === 2 && trains.size === 2 && pears.size === 2, '同形异义、同音对照分轮');
-    check(get('total').textContent.includes('1948 / 1965') && wrong.size === 17, '混合轮统计');
+    check(get('total').textContent.includes('2983 / 3000') && wrong.size === 17, '混合轮统计');
     for (let i = 0; i < 17; i++) {
       if (!get('finish').hidden) click('redo');
       attempt(true);
@@ -234,7 +234,7 @@ async function allQuestions(page) {
     check(/看提示后答对 [1-9]\d* 题/.test(get('summary').textContent) && get('redo').hidden, '错题反馈');
     return [coverage.size, kinds.size, wrong.size, get('mistakes').textContent];
   });
-  assert.deepEqual(totals, [1965, 17, 0, '0']);
+  assert.deepEqual(totals, [3000, 17, 0, '0']);
 }
 
 async function dailyReview(page) {
@@ -485,7 +485,7 @@ async function recallExercises(page) {
     assert.match(await get('verdict').innerText(), /看提示后答对/);
   }
   await openPractice(page, route + '&mode=audio&question=recall-pool');
-  for (const [mode, count] of [['image', 91], ['definition', 103], ['family', 195], ['all', 447]]) {
+  for (const [mode, count] of [['image', 91], ['definition', 557], ['family', 322], ['all', 1028]]) {
     const filter = page.locator('[data-recall-mode="' + mode + '"]');
     await filter.press('Enter');
     assert.equal(await filter.getAttribute('aria-current'), 'true');
@@ -521,7 +521,7 @@ async function usageExercises(page) {
   await get('spell').fill('carefully');
   await get('spell').press('Enter');
   assert.match(await get('writing-feedback').innerText(), /词形要换/);
-  for (const [mode, count] of [['spelling', 167], ['morphology', 173], ['family', 25], ['base', 81], ['contrast', 46], ['compound', 91], ['all', 583]]) {
+  for (const [mode, count] of [['spelling', 362], ['morphology', 432], ['family', 25], ['base', 81], ['contrast', 46], ['compound', 91], ['all', 1037]]) {
     await page.locator('[data-usage-mode="' + mode + '"]').press('Enter');
     assert.equal(new URL(page.url()).searchParams.get('mode'), mode === 'all' ? null : mode);
     assert.equal(await get('turn').innerText(), '第 1 / ' + count + ' 题');
@@ -770,7 +770,7 @@ async function fallback(browser) {
       await usageExercises(page);
       assert.deepEqual(errors, []);
       await page.close();
-      console.log(engine, viewport.width, '构词实验、1965 题、语境写词、独立写词、拖放、键盘、今日复习、薄弱点和举一反三通过');
+      console.log(engine, viewport.width, '构词实验、3000 题、语境写词、独立写词、拖放、键盘、今日复习、薄弱点和举一反三通过');
     }
     await fallback(browser);
     console.log(engine, '无脚本、朗读与存储不可用通过');

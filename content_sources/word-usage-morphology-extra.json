@@ -909,6 +909,2337 @@
       "cue": "nightly habits of badgers",
       "hint": "开头的词根表示动物，词尾表示研究这一领域的人。",
       "reason": "研究獾在夜间怎样活动属于动物学的研究范围。A 后面要用表示一位研究者的单数名词。"
+    },
+    {
+      "word": "annually",
+      "ref": "root-ann-annually",
+      "sentence": "The club elects a new captain annually at its September meeting.",
+      "prompt": "俱乐部在九月的会议上选新队长，每年一次。用 a 开头的副词表示频率。",
+      "cue": "September meeting",
+      "hint": "想想把表示“每年的”的形容词变成副词，拼写上会出现哪两处双写。",
+      "reason": "September meeting 说明选举在哪次会议上举行。annually 修饰 elects，表示每年选举一次。"
+    },
+    {
+      "word": "backward",
+      "ref": "suffix-ward-backward",
+      "sentence": "The crab took a step backward to avoid the wave.",
+      "prompt": "螃蟹向后退了一步，避开浪头。填 b 开头的八字母方向词。",
+      "cue": "to avoid the wave",
+      "hint": "写出后退的方向，采用末尾没有 s 的形式。",
+      "reason": "to avoid the wave 说明后退的目的。take a step backward 表示向后退一步。"
+    },
+    {
+      "word": "dangerous",
+      "ref": "suffix-ous-dangerous",
+      "sentence": "The bend is dangerous because drivers cannot see oncoming cars.",
+      "prompt": "这个弯道很危险，因为司机看不见迎面驶来的车。填 d 开头的形容词。",
+      "cue": "cannot see",
+      "hint": "这里要说明弯道有什么特点，词尾读 /əs/。",
+      "reason": "cannot see 说明了风险的来源。is 后用形容词 dangerous 描写弯道。"
+    },
+    {
+      "word": "driver",
+      "ref": "suffix-er-driver",
+      "sentence": "The bus driver stopped to let us cross the road.",
+      "prompt": "公交车司机停下来让我们过马路。填 d 开头的职业名词。",
+      "cue": "stopped",
+      "hint": "想想是谁控制着车速和刹车。",
+      "reason": "stopped 是停车的动作。bus driver 指驾驶公交车的人。"
+    },
+    {
+      "word": "electric",
+      "ref": "root-electr-electric",
+      "sentence": "Our new electric bike has a battery under the seat.",
+      "prompt": "我们的新电动自行车座位下面有一块电池。填 e 开头的八字母形容词。",
+      "cue": "battery",
+      "hint": "电池给车上的电机供能，空格修饰自行车。",
+      "reason": "battery 提示动力来自电。electric bike 是电动自行车的常用说法。"
+    },
+    {
+      "word": "farmer",
+      "ref": "suffix-er-farmer",
+      "sentence": "The farmer drove a tractor across the field.",
+      "prompt": "农民开着拖拉机穿过田野。填 f 开头的职业名词。",
+      "cue": "across the field",
+      "hint": "这个人靠耕种土地为生，词尾表示从事这项工作的人。",
+      "reason": "across the field 说明车开过了田野。farmer 指从事务农工作的人，是句子的主语。"
+    },
+    {
+      "word": "injection",
+      "ref": "root-ject-injection",
+      "sentence": "The nurse gave the patient an injection in the arm.",
+      "prompt": "护士给病人的手臂打了一针。填 i 开头的名词。",
+      "cue": "in the arm",
+      "hint": "冠词后需要一个可数名词，表示一次打针。",
+      "reason": "in the arm 指出打针的位置。give someone an injection 表示给某人打针。"
+    },
+    {
+      "word": "tractor",
+      "ref": "root-tract-tractor",
+      "sentence": "The farmer used a tractor to pull a heavy trailer.",
+      "prompt": "农民用拖拉机牵引一辆很重的拖车。填 t 开头的七字母名词。",
+      "cue": "to pull",
+      "hint": "空格里是提供拉力的农用车辆。",
+      "reason": "to pull 表明需要牵引力。tractor 指前方拉车的机器，trailer 是后面的拖车。"
+    },
+    {
+      "word": "underground",
+      "ref": "prefix-under-underground",
+      "sentence": "Some animals live underground in burrows.",
+      "prompt": "有些动物住在地下的洞穴里。用 u 开头的一个词表示在地下。",
+      "cue": "in burrows",
+      "hint": "把“在……下面”和“地面”这两部分合成一个地点副词。",
+      "reason": "in burrows 说明动物住在洞穴中。underground 在这里作副词，表示在地下。"
+    },
+    {
+      "word": "windy",
+      "ref": "suffix-y-windy",
+      "sentence": "It was so windy that my hat blew off.",
+      "prompt": "风太大了，我的帽子都被吹掉了。填 w 开头的五字母形容词。",
+      "cue": "blew off",
+      "hint": "空格前的词强调程度，想想什么天气会把帽子吹飞。",
+      "reason": "blew off 表示被吹掉。so windy that 把大风和帽子被吹掉这个结果连了起来。"
+    },
+    {
+      "word": "equator",
+      "ref": "root-equ-equator",
+      "sentence": "The ship crossed the equator from north to south.",
+      "prompt": "船从北向南越过了赤道。填 e 开头的七字母名词。",
+      "cue": "from north to south",
+      "hint": "想想从北半球驶进南半球时会跨过哪条纬线。",
+      "reason": "from north to south 说的是航行方向。cross the equator 表示越过南北半球的分界线。"
+    },
+    {
+      "word": "wonderful",
+      "ref": "suffix-ful-wonderful",
+      "sentence": "The choir gave a wonderful performance and the audience stood up to clap.",
+      "prompt": "合唱团的演出精彩极了，观众都起立鼓掌。填 w 开头的九字母形容词。",
+      "cue": "stood up to clap",
+      "hint": "观众的反应能看出演出有多出色。",
+      "reason": "stood up to clap 表示起立鼓掌。wonderful 修饰 performance，说明演出令人赞叹。"
+    },
+    {
+      "word": "unfair",
+      "ref": "prefix-un-unfair",
+      "sentence": "It seems unfair to give only one team extra time.",
+      "prompt": "只给一队加时似乎不公平。以 u 开头，共 6 个字母。",
+      "cue": "only one team",
+      "hint": "这里用形容词。想想表示“不”的前缀。",
+      "reason": "同场比赛却只有一队得到照顾，前缀否定了公平。"
+    },
+    {
+      "word": "reread",
+      "ref": "prefix-re-reread",
+      "sentence": "Please reread the last paragraph more slowly.",
+      "prompt": "请把最后一段再慢读一遍。以 r 开头，共 6 个字母。",
+      "cue": "last paragraph",
+      "hint": "这里用动词。想想表示“再一次”的前缀。",
+      "reason": "已读过一遍，现在要求重复阅读同一段。"
+    },
+    {
+      "word": "disappear",
+      "ref": "prefix-dis-disappear",
+      "sentence": "We watched the ship disappear into the fog.",
+      "prompt": "我们看着船消失在雾里。以 d 开头，共 9 个字母。",
+      "cue": "fog",
+      "hint": "这里用动词。想想表示“相反”的前缀。",
+      "reason": "雾遮住了船，它从看得见变成了看不见。"
+    },
+    {
+      "word": "disconnect",
+      "ref": "prefix-dis-disconnect",
+      "sentence": "Please disconnect the printer from the computer.",
+      "prompt": "请断开打印机与电脑的连接。以 d 开头，共 10 个字母。",
+      "cue": "computer",
+      "hint": "这里用动词。想想表示“分开”的前缀。",
+      "reason": "两台设备本来相连，现在要解除连接。"
+    },
+    {
+      "word": "dishonest",
+      "ref": "prefix-dis-dishonest",
+      "sentence": "It was dishonest to hide the truth from his teammates.",
+      "prompt": "他向队友隐瞒真相，这样做不诚实。以 d 开头，共 9 个字母。",
+      "cue": "hide the truth",
+      "hint": "这里用形容词。想想表示“不”的前缀。",
+      "reason": "瞒着真相就是没有做到诚实。"
+    },
+    {
+      "word": "misread",
+      "ref": "prefix-mis-misread",
+      "sentence": "I often misread that messy handwriting.",
+      "prompt": "那潦草的字迹我常常会读错。以 m 开头，共 7 个字母。",
+      "cue": "messy handwriting",
+      "hint": "这里用动词。想想表示“错误地”的前缀。",
+      "reason": "字迹难辨，容易把字看成另外的字。"
+    },
+    {
+      "word": "prepay",
+      "ref": "prefix-pre-prepay",
+      "sentence": "Guests must prepay for meals before arrival.",
+      "prompt": "客人须在抵达前预付餐费。连写成一个词。以 p 开头，共 6 个字母。",
+      "cue": "before arrival",
+      "hint": "这里用动词。想想表示“预先”的前缀。",
+      "reason": "到达前就要付款，重点是时间提前了。"
+    },
+    {
+      "word": "preschool",
+      "ref": "prefix-pre-preschool",
+      "sentence": "Our daughter starts preschool at three.",
+      "prompt": "女儿三岁开始上学前班。连写成一个词。以 p 开头，共 9 个字母。",
+      "cue": "at three",
+      "hint": "这里用名词。想想表示“在……之前”的前缀。",
+      "reason": "三岁还未上小学，空格里填此前的教育阶段。"
+    },
+    {
+      "word": "preheat",
+      "ref": "prefix-pre-preheat",
+      "sentence": "Please preheat the oven before mixing the batter.",
+      "prompt": "请在搅拌面糊前预热烤箱。以 p 开头，共 7 个字母。",
+      "cue": "before mixing the batter",
+      "hint": "这里用动词。想想表示“预先”的前缀。",
+      "reason": "先让烤箱升温，稍后才放入面糊。"
+    },
+    {
+      "word": "overeat",
+      "ref": "prefix-over-overeat",
+      "sentence": "I tend to overeat when I skip lunch.",
+      "prompt": "我不吃午饭时，之后往往吃得过多。以 o 开头，共 7 个字母。",
+      "cue": "skip lunch",
+      "hint": "这里用动词。想想表示“过量”的前缀。",
+      "reason": "少吃一餐后容易饿过头，下一餐吃得超过需要。"
+    },
+    {
+      "word": "overload",
+      "ref": "prefix-over-overload",
+      "sentence": "These extra boxes might overload the small van.",
+      "prompt": "这些额外的箱子可能会让小货车超载。以 o 开头，共 8 个字母。",
+      "cue": "small van",
+      "hint": "这里用动词。想想表示“过量”的前缀。",
+      "reason": "车小而箱子又多，重量可能超过限度。"
+    },
+    {
+      "word": "overfill",
+      "ref": "prefix-over-overfill",
+      "sentence": "Do not overfill the cup or the milk will spill.",
+      "prompt": "杯子别装得太满，否则牛奶会洒出来。以 o 开头，共 8 个字母。",
+      "cue": "spill",
+      "hint": "这里用动词。想想表示“过量”的前缀。",
+      "reason": "液面太高就会溢出，前缀表示过量。"
+    },
+    {
+      "word": "underestimate",
+      "ref": "prefix-under-underestimate",
+      "sentence": "Do not underestimate the time needed to pack.",
+      "prompt": "别低估收拾行李所需的时间。以 u 开头，共 13 个字母。",
+      "cue": "time needed",
+      "hint": "这里用动词。想想表示“估得不足”的前缀。",
+      "reason": "实际所需时间可能比你估计的长。"
+    },
+    {
+      "word": "nonstop",
+      "ref": "prefix-non-nonstop",
+      "sentence": "The band played nonstop for three hours.",
+      "prompt": "乐队连续演奏了三个小时。连写成一个词。以 n 开头，共 7 个字母。",
+      "cue": "three hours",
+      "hint": "这里用副词。想想表示“不”的前缀。",
+      "reason": "整段时间里没有停顿，这里修饰演奏的动作。"
+    },
+    {
+      "word": "nonmetal",
+      "ref": "prefix-non-nonmetal",
+      "sentence": "Carbon is a nonmetal found in both coal and diamonds.",
+      "prompt": "碳是煤和金刚石中都含有的非金属元素。以 n 开头，共 8 个字母。",
+      "cue": "both coal and diamonds",
+      "hint": "这里用名词。想想表示“非”的前缀。",
+      "reason": "这里按元素的类别为碳命名，前缀表示排除金属这一类。"
+    },
+    {
+      "word": "interact",
+      "ref": "prefix-inter-interact",
+      "sentence": "Visitors can interact with the robots by asking questions.",
+      "prompt": "参观者可以通过提问和机器人互动。以 i 开头，共 8 个字母。",
+      "cue": "asking questions",
+      "hint": "这里用动词。想想表示“行动；起作用”的词根。",
+      "reason": "一方提问，另一方回应，构成双向交流。"
+    },
+    {
+      "word": "interlock",
+      "ref": "prefix-inter-interlock",
+      "sentence": "The teeth of the two gears interlock as they turn.",
+      "prompt": "两个齿轮转动时轮齿相互咬合。以 i 开头，共 9 个字母。",
+      "cue": "gears",
+      "hint": "这里用动词。想想表示“相互”的前缀。",
+      "reason": "一边的齿嵌进另一边的空隙，两个轮子才能一起转。"
+    },
+    {
+      "word": "interplanetary",
+      "ref": "prefix-inter-interplanetary",
+      "sentence": "The probe began an interplanetary journey from Earth to Mars.",
+      "prompt": "探测器开始了从地球到火星的行星际旅行。以 i 开头，共 14 个字母。",
+      "cue": "from Earth to Mars",
+      "hint": "这里用形容词。想想表示“在……之间”的前缀。",
+      "reason": "地球和火星是两颗行星，旅程跨越两者之间的空间。"
+    },
+    {
+      "word": "antivirus",
+      "ref": "prefix-anti-antivirus",
+      "sentence": "Our antivirus software checks each download.",
+      "prompt": "我们的防病毒软件会检查每个下载项。连写成一个词。以 a 开头，共 9 个字母。",
+      "cue": "download",
+      "hint": "这里用形容词。想想表示“防范”的前缀。",
+      "reason": "这里说明软件的用途是防范计算机病毒。"
+    },
+    {
+      "word": "antiwar",
+      "ref": "prefix-anti-antiwar",
+      "sentence": "The crowd waved antiwar banners calling for peace.",
+      "prompt": "人群挥动着呼吁和平的反战横幅。连写成一个词。以 a 开头，共 7 个字母。",
+      "cue": "peace",
+      "hint": "这里用形容词。想想表示“反对”的前缀。",
+      "reason": "呼吁和平点明横幅所表达的是反对战争的立场。"
+    },
+    {
+      "word": "antisocial",
+      "ref": "prefix-anti-antisocial",
+      "sentence": "Playing loud music on a crowded bus is antisocial.",
+      "prompt": "在拥挤的公交车上外放很响的音乐有损公共利益。连写成一个词。以 a 开头，共 10 个字母。",
+      "cue": "on a crowded bus",
+      "hint": "这里用形容词。想想表示“违背；不愿参与”的前缀。",
+      "reason": "噪声干扰其他乘客，这里说的是不顾他人的行为。"
+    },
+    {
+      "word": "autobiography",
+      "ref": "prefix-auto-autobiography",
+      "sentence": "In her autobiography, the pilot describes her own childhood.",
+      "prompt": "飞行员在自传里描写了自己的童年。以 a 开头，共 13 个字母。",
+      "cue": "her own childhood",
+      "hint": "这里用名词。想想表示“自己”的前缀。",
+      "reason": "书中讲的是作者本人的生平。"
+    },
+    {
+      "word": "autopilot",
+      "ref": "prefix-auto-autopilot",
+      "sentence": "The captain switched off the autopilot and steered by hand.",
+      "prompt": "船长关掉自动驾驶仪，改用手动操舵。以 a 开头，共 9 个字母。",
+      "cue": "steered by hand",
+      "hint": "这里用名词。想想表示“自动”的前缀。",
+      "reason": "转为手动之前，设备会自动控制航向。"
+    },
+    {
+      "word": "autocorrect",
+      "ref": "prefix-auto-autocorrect",
+      "sentence": "My phone uses autocorrect to fix typing errors.",
+      "prompt": "我的手机用自动纠错功能修正输入错误。以 a 开头，共 11 个字母。",
+      "cue": "fix typing errors",
+      "hint": "这里用名词。想想表示“自动”的前缀。",
+      "reason": "输入时自动改正打错的字，就是这项功能的用途。"
+    },
+    {
+      "word": "superstar",
+      "ref": "prefix-super-superstar",
+      "sentence": "Fans queued for hours to meet the tennis superstar.",
+      "prompt": "球迷排了几个小时的队去见这位网球巨星。以 s 开头，共 9 个字母。",
+      "cue": "tennis",
+      "hint": "这里用名词。想想表示“特别出众”的前缀。",
+      "reason": "大批球迷愿意长时间等候，说明这位运动员极受欢迎。"
+    },
+    {
+      "word": "superpower",
+      "ref": "prefix-super-superpower",
+      "sentence": "Invisibility is my favourite comic book superpower.",
+      "prompt": "隐身是我最喜欢的漫画超能力。以 s 开头，共 10 个字母。",
+      "cue": "comic book",
+      "hint": "这里用名词。想想表示“超常”的前缀。",
+      "reason": "漫画人物能隐身，拥有超出常人的能力。"
+    },
+    {
+      "word": "supercomputer",
+      "ref": "prefix-super-supercomputer",
+      "sentence": "A supercomputer simulated millions of collisions in seconds.",
+      "prompt": "一台超级计算机在几秒内模拟了数百万次碰撞。以 s 开头，共 13 个字母。",
+      "cue": "millions of collisions",
+      "hint": "这里用名词。想想表示“超强”的前缀。",
+      "reason": "短时间完成海量计算，突出了机器强大的计算能力。"
+    },
+    {
+      "word": "subsoil",
+      "ref": "prefix-sub-subsoil",
+      "sentence": "We found clay in the subsoil beneath the topsoil.",
+      "prompt": "我们在表土下面的底土里发现了黏土。以 s 开头，共 7 个字母。",
+      "cue": "beneath the topsoil",
+      "hint": "这里用名词。想想表示“在……下方”的前缀。",
+      "reason": "表土以下的土层就是底土。"
+    },
+    {
+      "word": "subheading",
+      "ref": "prefix-sub-subheading",
+      "sentence": "A bold subheading introduces the section on tides.",
+      "prompt": "一个粗体小标题引出了关于潮汐的那一节。以 s 开头，共 10 个字母。",
+      "cue": "section on tides",
+      "hint": "这里用名词。想想表示“次一级”的前缀。",
+      "reason": "各节在大标题之下，各有自己的标题。"
+    },
+    {
+      "word": "subgroup",
+      "ref": "prefix-sub-subgroup",
+      "sentence": "A small subgroup of the choir practises on Fridays.",
+      "prompt": "合唱团里的一个小组每周五排练。以 s 开头，共 8 个字母。",
+      "cue": "choir",
+      "hint": "这里用名词。想想表示“下一级”的前缀。",
+      "reason": "只涉及合唱团中的一部分成员。"
+    },
+    {
+      "word": "midway",
+      "ref": "prefix-mid-midway",
+      "sentence": "We stopped for lunch midway between the two towns.",
+      "prompt": "我们在两镇中间停下来吃午饭。以 m 开头，共 6 个字母。",
+      "cue": "between the two towns",
+      "hint": "这里用副词。想想表示“在……中间”的前缀。",
+      "reason": "两镇是起点和终点，停下的地方在中途。"
+    },
+    {
+      "word": "midterm",
+      "ref": "prefix-mid-midterm",
+      "sentence": "Our chemistry midterm falls halfway through the term.",
+      "prompt": "我们的化学期中考试安排在学期过半时。以 m 开头，共 7 个字母。",
+      "cue": "halfway through the term",
+      "hint": "这里用名词。想想表示“在……中间”的前缀。",
+      "reason": "学期中间举行的考试，用一个名词概括。"
+    },
+    {
+      "word": "midsummer",
+      "ref": "prefix-mid-midsummer",
+      "sentence": "The roses are in full bloom in the heat of midsummer.",
+      "prompt": "玫瑰在炎热的仲夏盛开。以 m 开头，共 9 个字母。",
+      "cue": "the heat of",
+      "hint": "这里用名词。想想表示“在……中间”的前缀。",
+      "reason": "这里说的是夏季正中最热的那段日子。"
+    },
+    {
+      "word": "outgrow",
+      "ref": "prefix-out-outgrow",
+      "sentence": "Will the twins outgrow their school uniforms by next spring?",
+      "prompt": "到明年春天，这对双胞胎会长得穿不下校服吗？以 o 开头，共 7 个字母。",
+      "cue": "school uniforms",
+      "hint": "这里用动词。想想表示“超过”的前缀。",
+      "reason": "孩子长高后可能超过原有的衣服尺码。"
+    },
+    {
+      "word": "outlive",
+      "ref": "prefix-out-outlive",
+      "sentence": "Some parrots outlive their owners.",
+      "prompt": "有些鹦鹉比主人活得久。以 o 开头，共 7 个字母。",
+      "cue": "their owners",
+      "hint": "这里用动词。想想表示“超过”的前缀。",
+      "reason": "比较的是鹦鹉和主人寿命的长短。"
+    },
+    {
+      "word": "outshine",
+      "ref": "prefix-out-outshine",
+      "sentence": "Few stars can outshine Sirius in the night sky.",
+      "prompt": "夜空中很少有星星比天狼星更亮。以 o 开头，共 8 个字母。",
+      "cue": "Sirius",
+      "hint": "这里用动词。想想表示“胜过”的前缀。",
+      "reason": "拿天狼星作比较，动词表示亮度超过它。"
+    },
+    {
+      "word": "semicircular",
+      "ref": "prefix-semi-semicircular",
+      "sentence": "The stage has a semicircular roof shaped like half a disc.",
+      "prompt": "舞台顶棚呈半圆形，像半个圆盘。以 s 开头，共 12 个字母。",
+      "cue": "half a disc",
+      "hint": "这里用形容词。想想表示“一半”的前缀。",
+      "reason": "圆盘的一半就是半圆，空格处修饰顶棚。"
+    },
+    {
+      "word": "semiannual",
+      "ref": "prefix-semi-semiannual",
+      "sentence": "The clinic sends semiannual reminders every six months.",
+      "prompt": "诊所每隔六个月发一次提醒。连写成一个词。以 s 开头，共 10 个字母。",
+      "cue": "every six months",
+      "hint": "这里用形容词。想想表示“一半”的前缀。",
+      "reason": "十二个月的一半是六个月，所以一年发两次。"
+    },
+    {
+      "word": "semicolon",
+      "ref": "prefix-semi-semicolon",
+      "sentence": "Use a semicolon to join two related independent clauses.",
+      "prompt": "用分号连接两个意思相关的独立分句。以 s 开头，共 9 个字母。",
+      "cue": "two related independent clauses",
+      "hint": "这里用名词。想想表示“半”的前缀。",
+      "reason": "两个分句各自都能成句，关系紧密时可用分号相连。"
+    },
+    {
+      "word": "bifocal",
+      "ref": "prefix-bi-bifocal",
+      "sentence": "Grandpa uses bifocal lenses for near and distant objects.",
+      "prompt": "爷爷用双焦点镜片看近处和远处的物体。以 b 开头，共 7 个字母。",
+      "cue": "near and distant objects",
+      "hint": "这里用形容词。想想表示“双”的前缀。",
+      "reason": "近用和远用两种焦点合在同一副镜片里。"
+    },
+    {
+      "word": "bisect",
+      "ref": "prefix-bi-bisect",
+      "sentence": "Use a ruler to bisect the line segment at its midpoint.",
+      "prompt": "请用尺子在中点把这条线段平分。以 b 开头，共 6 个字母。",
+      "cue": "at its midpoint",
+      "hint": "这里用动词。想想表示“切；分”的词根。",
+      "reason": "中点把线段分成长度相等的两段。"
+    },
+    {
+      "word": "bivalve",
+      "ref": "prefix-bi-bivalve",
+      "sentence": "An oyster is a bivalve protected by a pair of shells.",
+      "prompt": "牡蛎是一种双壳类动物，有两扇贝壳保护身体。以 b 开头，共 7 个字母。",
+      "cue": "a pair of shells",
+      "hint": "这里用名词。想想表示“两个”的前缀。",
+      "reason": "两扇壳包住柔软的身体，点明了动物的类别。"
+    },
+    {
+      "word": "tricolour",
+      "ref": "prefix-tri-tricolour",
+      "sentence": "The French tricolour has blue, white and red stripes.",
+      "prompt": "法国三色旗有蓝、白、红三色条纹。用英式拼法。以 t 开头，共 9 个字母。",
+      "cue": "blue, white and red",
+      "hint": "这里用名词。想想表示“三”的前缀。",
+      "reason": "列出的三种颜色共同组成一面旗帜。"
+    },
+    {
+      "word": "trilingual",
+      "ref": "prefix-tri-trilingual",
+      "sentence": "Our trilingual guide speaks Arabic, English and French.",
+      "prompt": "我们的三语导游会说阿拉伯语、英语和法语。以 t 开头，共 10 个字母。",
+      "cue": "Arabic, English and French",
+      "hint": "这里用形容词。想想表示“语言”的词根。",
+      "reason": "列举的语言正好有三种，形容导游的语言能力。"
+    },
+    {
+      "word": "triathlon",
+      "ref": "prefix-tri-triathlon",
+      "sentence": "She trained for the triathlon by swimming, cycling and running.",
+      "prompt": "她练习游泳、骑车和跑步，备战铁人三项赛。以 t 开头，共 9 个字母。",
+      "cue": "swimming, cycling and running",
+      "hint": "这里用名词。想想表示“比赛”的词根。",
+      "reason": "三项运动按顺序组成同一场比赛。"
+    },
+    {
+      "word": "multicoloured",
+      "ref": "prefix-multi-multicoloured",
+      "sentence": "A multicoloured scarf showed every shade of the rainbow.",
+      "prompt": "那条五颜六色的围巾集齐了彩虹的所有颜色。用英式拼法。以 m 开头，共 13 个字母。",
+      "cue": "every shade of the rainbow",
+      "hint": "这里用形容词。想想表示“多种”的前缀。",
+      "reason": "彩虹包含多种颜色，空格处要修饰围巾。"
+    },
+    {
+      "word": "multicultural",
+      "ref": "prefix-multi-multicultural",
+      "sentence": "Our multicultural festival celebrates traditions from many lands.",
+      "prompt": "我们的多元文化节展示各地传统。以 m 开头，共 13 个字母。",
+      "cue": "traditions from many lands",
+      "hint": "这里用形容词。想想表示“多种”的前缀。",
+      "reason": "多地传统汇集在一起，体现不同文化的交融。"
+    },
+    {
+      "word": "multipurpose",
+      "ref": "prefix-multi-multipurpose",
+      "sentence": "This multipurpose room serves as a gym and a theatre.",
+      "prompt": "这间多功能室兼作体育馆和剧场。以 m 开头，共 12 个字母。",
+      "cue": "a gym and a theatre",
+      "hint": "这里用形容词。想想表示“多种”的前缀。",
+      "reason": "同一间屋子有多种用途。"
+    },
+    {
+      "word": "postdoctoral",
+      "ref": "prefix-post-postdoctoral",
+      "sentence": "She began postdoctoral research after earning her doctorate.",
+      "prompt": "拿到博士学位后，她开始了博士后研究。以 p 开头，共 12 个字母。",
+      "cue": "after earning her doctorate",
+      "hint": "这里用形容词。想想表示“在……之后”的前缀。",
+      "reason": "博士学位已取得，这里描述之后的研究阶段。"
+    },
+    {
+      "word": "postnatal",
+      "ref": "prefix-post-postnatal",
+      "sentence": "The hospital offers postnatal support after childbirth.",
+      "prompt": "医院在分娩后提供产后支持。以 p 开头，共 9 个字母。",
+      "cue": "after childbirth",
+      "hint": "这里用形容词。想想表示“在……之后”的前缀。",
+      "reason": "分娩是时间分界点，这项支持发生在它之后。"
+    },
+    {
+      "word": "postseason",
+      "ref": "prefix-post-postseason",
+      "sentence": "The team reached the postseason by winning its division.",
+      "prompt": "这支球队赢得分区冠军，进入了季后赛阶段。以 p 开头，共 10 个字母。",
+      "cue": "winning its division",
+      "hint": "这里用名词。想想表示“在……之后”的前缀。",
+      "reason": "常规赛取得好成绩，才有机会参加下一阶段的比赛。"
+    },
+    {
+      "word": "transcontinental",
+      "ref": "prefix-trans-transcontinental",
+      "sentence": "A transcontinental train runs from coast to coast across Canada.",
+      "prompt": "一列横贯大陆的火车从加拿大的一侧海岸开往另一侧。以 t 开头，共 16 个字母。",
+      "cue": "from coast to coast",
+      "hint": "这里用形容词。想想表示“横跨”的前缀。",
+      "reason": "连接大陆两侧海岸，强调横跨整个大陆。"
+    },
+    {
+      "word": "transnational",
+      "ref": "prefix-trans-transnational",
+      "sentence": "The river requires transnational cooperation among three countries.",
+      "prompt": "治理这条河需要三个国家开展跨国合作。以 t 开头，共 13 个字母。",
+      "cue": "among three countries",
+      "hint": "这里用形容词。想想表示“跨越”的前缀。",
+      "reason": "三国共同参与，说明合作跨越了国界。"
+    },
+    {
+      "word": "transplant",
+      "ref": "prefix-trans-transplant",
+      "sentence": "In autumn we transplant young trees from the nursery to the park.",
+      "prompt": "秋天我们把小树从苗圃移栽到公园。以 t 开头，共 10 个字母。",
+      "cue": "from the nursery",
+      "hint": "这里用动词。想想表示“转移”的前缀。",
+      "reason": "树已经在苗圃里生长，现在要换一个地方栽种。"
+    },
+    {
+      "word": "copilot",
+      "ref": "prefix-co-copilot",
+      "sentence": "The copilot checked the instruments while the captain spoke to passengers.",
+      "prompt": "机长向乘客讲话时，副驾驶员检查了仪表。连写成一个词。以 c 开头，共 7 个字母。",
+      "cue": "the captain",
+      "hint": "这里用名词。想想表示“共同”的前缀。",
+      "reason": "与机长一起在驾驶舱里执行飞行任务的是副驾驶员。"
+    },
+    {
+      "word": "cooperate",
+      "ref": "prefix-co-cooperate",
+      "sentence": "The two classes will cooperate on a shared project.",
+      "prompt": "两个班将合作完成一个共同项目。连写成一个词。以 c 开头，共 9 个字母。",
+      "cue": "on a shared project",
+      "hint": "这里用动词。想想表示“一起”的前缀。",
+      "reason": "为了同一项目一起工作，动词强调协作。"
+    },
+    {
+      "word": "coexist",
+      "ref": "prefix-co-coexist",
+      "sentence": "Can wolves and farmers coexist in the same valley?",
+      "prompt": "狼和农民能在同一个山谷中共存吗？连写成一个词。以 c 开头，共 7 个字母。",
+      "cue": "in the same valley",
+      "hint": "这里用动词。想想表示“共同”的前缀。",
+      "reason": "双方长期生活在同一片地方，重点是能否共处。"
+    },
+    {
+      "word": "foreword",
+      "ref": "prefix-fore-foreword",
+      "sentence": "A guest writer introduces the book in a short foreword.",
+      "prompt": "一位特邀作家在简短的序言里介绍了这本书。以 f 开头，共 8 个字母。",
+      "cue": "introduces the book",
+      "hint": "这里用名词。想想表示“在前面”的前缀。",
+      "reason": "正文开始前由他人介绍全书的文字叫序言。"
+    },
+    {
+      "word": "foresee",
+      "ref": "prefix-fore-foresee",
+      "sentence": "Nobody could foresee the sudden change in weather.",
+      "prompt": "没人能预见天气的突变。以 f 开头，共 7 个字母。",
+      "cue": "sudden change",
+      "hint": "这里用动词。想想表示“预先”的前缀。",
+      "reason": "变化很突然，事先没人能料到。"
+    },
+    {
+      "word": "foretell",
+      "ref": "prefix-fore-foretell",
+      "sentence": "In this legend, dark clouds foretell the arrival of a dragon.",
+      "prompt": "在这个传说中，乌云预示着一条龙即将到来。以 f 开头，共 8 个字母。",
+      "cue": "the arrival of a dragon",
+      "hint": "这里用动词。想想表示“预先”的前缀。",
+      "reason": "龙还没有出现，云却先给出了征兆。"
+    },
+    {
+      "word": "miniskirt",
+      "ref": "prefix-mini-miniskirt",
+      "sentence": "Her denim miniskirt ends well above the knee.",
+      "prompt": "她的牛仔迷你裙下摆远在膝盖上方。以 m 开头，共 9 个字母。",
+      "cue": "well above the knee",
+      "hint": "这里用名词。想想表示“很短的”的前缀。",
+      "reason": "下摆离膝盖还有一段距离，说明裙子很短。"
+    },
+    {
+      "word": "miniseries",
+      "ref": "prefix-mini-miniseries",
+      "sentence": "The novel became a miniseries shown over three nights.",
+      "prompt": "小说被改编成一部连播三晚的迷你剧。以 m 开头，共 10 个字母。",
+      "cue": "over three nights",
+      "hint": "这里用名词。想想表示“短”的前缀。",
+      "reason": "故事分集播出，三晚就能播完，篇幅很短。"
+    },
+    {
+      "word": "minibar",
+      "ref": "prefix-mini-minibar",
+      "sentence": "The hotel charges extra for drinks from the room minibar.",
+      "prompt": "酒店对客房迷你吧里的饮料另行收费。以 m 开头，共 7 个字母。",
+      "cue": "room",
+      "hint": "这里用名词。想想表示“小型”的前缀。",
+      "reason": "客房内备有饮料的小冰箱常称为迷你吧。"
+    },
+    {
+      "word": "uphill",
+      "ref": "prefix-up-uphill",
+      "sentence": "We pedalled uphill towards the summit.",
+      "prompt": "我们朝山顶骑车上坡。以 u 开头，共 6 个字母。",
+      "cue": "towards the summit",
+      "hint": "这里用副词。想想表示“向上”的前缀。",
+      "reason": "向山顶前进，说明骑行方向是往坡上。"
+    },
+    {
+      "word": "upgrade",
+      "ref": "prefix-up-upgrade",
+      "sentence": "We can upgrade the app to the latest version.",
+      "prompt": "我们可以把应用升级到最新版本。以 u 开头，共 7 个字母。",
+      "cue": "the latest version",
+      "hint": "这里用动词。想想表示“提高”的前缀。",
+      "reason": "从旧版换到新版，用动词表示升级。"
+    },
+    {
+      "word": "uplift",
+      "ref": "prefix-up-uplift",
+      "sentence": "The school band chose a lively tune to uplift the tired runners.",
+      "prompt": "校乐队选了一首欢快的曲子给疲惫的跑者打气。以 u 开头，共 6 个字母。",
+      "cue": "the tired runners",
+      "hint": "这里用动词。想想表示“向上”的前缀。",
+      "reason": "欢快的音乐能让疲惫的人振作起来。"
+    },
+    {
+      "word": "darkness",
+      "ref": "suffix-ness-darkness",
+      "sentence": "The tunnel plunged into darkness when the lights failed.",
+      "prompt": "灯灭后，隧道陷入黑暗。以 d 开头，共 8 个字母。",
+      "cue": "the lights failed",
+      "hint": "这里用名词。想想表示“黑暗的”的词基。",
+      "reason": "灯光消失后出现的是一片漆黑的状态。"
+    },
+    {
+      "word": "sadness",
+      "ref": "suffix-ness-sadness",
+      "sentence": "I felt a wave of sadness as we said goodbye.",
+      "prompt": "告别时，一阵悲伤涌上我的心头。以 s 开头，共 7 个字母。",
+      "cue": "said goodbye",
+      "hint": "这里用名词。想想表示“悲伤的”的词基。",
+      "reason": "分别引起的是一种情绪，介词后接名词。"
+    },
+    {
+      "word": "illness",
+      "ref": "suffix-ness-illness",
+      "sentence": "Her friends took turns walking her dog during her illness.",
+      "prompt": "她生病期间，朋友们轮流替她遛狗。以 i 开头，共 7 个字母。",
+      "cue": "took turns walking her dog",
+      "hint": "这里用名词。想想表示“生病的”的词基。",
+      "reason": "表示一段患病的时期，物主代词后接名词。"
+    },
+    {
+      "word": "drinkable",
+      "ref": "suffix-able-drinkable",
+      "sentence": "Is the tap water here drinkable?",
+      "prompt": "这里的自来水可以饮用吗？以 d 开头，共 9 个字母。",
+      "cue": "tap water",
+      "hint": "这里用形容词。想想表示“喝”的词基。",
+      "reason": "空格处描述水是否适合饮用。"
+    },
+    {
+      "word": "pianist",
+      "ref": "suffix-ist-pianist",
+      "sentence": "The pianist rested her fingers on the black and white keys.",
+      "prompt": "钢琴演奏者把手指放在黑白琴键上。以 p 开头，共 7 个字母。",
+      "cue": "black and white keys",
+      "hint": "这里用名词。想想表示“钢琴”的词基。",
+      "reason": "黑白琴键提示乐器，空格处要写演奏它的人。"
+    },
+    {
+      "word": "violinist",
+      "ref": "suffix-ist-violinist",
+      "sentence": "The violinist tucked the instrument under her chin.",
+      "prompt": "小提琴演奏者把琴夹在下巴下面。以 v 开头，共 9 个字母。",
+      "cue": "under her chin",
+      "hint": "这里用名词。想想表示“小提琴”的词基。",
+      "reason": "持琴姿势提示所奏的乐器，填演奏者的名称。"
+    },
+    {
+      "word": "visitor",
+      "ref": "suffix-or-visitor",
+      "sentence": "Every visitor must sign the guest book.",
+      "prompt": "每位访客都要在来宾簿上签名。以 v 开头，共 7 个字母。",
+      "cue": "guest book",
+      "hint": "这里用名词。想想表示“参观；拜访”的词基。",
+      "reason": "来宾簿由来访的人填写，every 后用单数。"
+    },
+    {
+      "word": "director",
+      "ref": "suffix-or-director",
+      "sentence": "The director asked the actors to repeat the scene.",
+      "prompt": "导演让演员们重演这一场。以 d 开头，共 8 个字母。",
+      "cue": "repeat the scene",
+      "hint": "这里用名词。想想表示“导演；指导”的词基。",
+      "reason": "指挥演员如何拍摄场景的人是导演。"
+    },
+    {
+      "word": "longish",
+      "ref": "suffix-ish-longish",
+      "sentence": "His longish hair just covers his ears.",
+      "prompt": "他的头发稍长，刚好盖住耳朵。以 l 开头，共 7 个字母。",
+      "cue": "just covers his ears",
+      "hint": "这里用形容词。想想表示“长的”的词基。",
+      "reason": "头发才盖住耳朵，后缀把程度减弱为略微。"
+    },
+    {
+      "word": "childish",
+      "ref": "suffix-ish-childish",
+      "sentence": "Throwing a tantrum over a lost game seems rather childish.",
+      "prompt": "输场比赛就发脾气，显得颇为幼稚。以 c 开头，共 8 个字母。",
+      "cue": "rather",
+      "hint": "这里用形容词。想想表示“孩子”的词基。",
+      "reason": "这里批评不成熟的行为，带有贬义。"
+    },
+    {
+      "word": "foolish",
+      "ref": "suffix-ish-foolish",
+      "sentence": "It was foolish to ignore the warning signs.",
+      "prompt": "无视警示牌很不明智。以 f 开头，共 7 个字母。",
+      "cue": "ignore the warning signs",
+      "hint": "这里用形容词。想想表示“傻瓜”的词基。",
+      "reason": "明明看见警示却不理会，说明判断欠妥。"
+    },
+    {
+      "word": "poisonous",
+      "ref": "suffix-ous-poisonous",
+      "sentence": "Do not eat those berries because they are highly poisonous.",
+      "prompt": "别吃那些浆果，它们有剧毒。以 p 开头，共 9 个字母。",
+      "cue": "highly",
+      "hint": "这里用形容词。想想表示“毒物；毒素”的词基。",
+      "reason": "不能食用的原因是含毒，程度副词修饰形容词。"
+    },
+    {
+      "word": "famous",
+      "ref": "suffix-ous-famous",
+      "sentence": "The village is famous for its handmade pottery.",
+      "prompt": "这个村庄以手工陶器闻名。以 f 开头，共 6 个字母。",
+      "cue": "handmade pottery",
+      "hint": "这里用形容词。想想表示“名声”的词基。",
+      "reason": "介词 for 后列出让村庄出名的事物。"
+    },
+    {
+      "word": "musical",
+      "ref": "suffix-al-musical",
+      "sentence": "She has a musical ear and can copy any tune.",
+      "prompt": "她很有音乐天赋，听到什么曲调都能模仿。以 m 开头，共 7 个字母。",
+      "cue": "copy any tune",
+      "hint": "这里用形容词。想想表示“音乐”的词基。",
+      "reason": "能听出并复现曲调，说明有音乐方面的天赋。"
+    },
+    {
+      "word": "personal",
+      "ref": "suffix-al-personal",
+      "sentence": "Please keep your personal diary in a safe place.",
+      "prompt": "请把私人日记放在妥当的地方。以 p 开头，共 8 个字母。",
+      "cue": "diary",
+      "hint": "这里用形容词。想想表示“人；个人”的词基。",
+      "reason": "日记属于自己，形容词强调私人性质。"
+    },
+    {
+      "word": "national",
+      "ref": "suffix-al-national",
+      "sentence": "Schools across the country close for this national holiday.",
+      "prompt": "全国各地的学校都为这个全国性节日放假。以 n 开头，共 8 个字母。",
+      "cue": "across the country",
+      "hint": "这里用形容词。想想表示“国家”的词基。",
+      "reason": "节日由整个国家共同庆祝，形容词修饰节日。"
+    },
+    {
+      "word": "poetic",
+      "ref": "suffix-ic-poetic",
+      "sentence": "Her poetic description made the moon sound like a silver coin.",
+      "prompt": "她充满诗意的描写把月亮比作银币。以 p 开头，共 6 个字母。",
+      "cue": "moon sound like a silver coin",
+      "hint": "这里用形容词。想想表示“诗人”的词基。",
+      "reason": "用形象的比喻描绘月亮，语言富有诗意。"
+    },
+    {
+      "word": "rhythmic",
+      "ref": "suffix-ic-rhythmic",
+      "sentence": "We marched to the rhythmic beat of the drums.",
+      "prompt": "我们踏着有节奏的鼓点行进。以 r 开头，共 8 个字母。",
+      "cue": "beat of the drums",
+      "hint": "这里用形容词。想想表示“节奏”的词基。",
+      "reason": "鼓点规律地重复，队伍才能跟着节拍走。"
+    },
+    {
+      "word": "heroic",
+      "ref": "suffix-ic-heroic",
+      "sentence": "The firefighter made a heroic rescue in the flood.",
+      "prompt": "消防员在洪水中进行了英勇的救援。以 h 开头，共 6 个字母。",
+      "cue": "rescue",
+      "hint": "这里用形容词。想想表示“英雄”的词基。",
+      "reason": "冒险救人体现了勇气，这里用形容词修饰救援行动。"
+    },
+    {
+      "word": "membership",
+      "ref": "suffix-ship-membership",
+      "sentence": "Club membership includes free use of the pool.",
+      "prompt": "俱乐部会员资格包含免费使用游泳池的权益。以 m 开头，共 10 个字母。",
+      "cue": "free use of the pool",
+      "hint": "这里用名词。想想表示“成员”的词基。",
+      "reason": "要享受会员权益，先要取得会员身份。"
+    },
+    {
+      "word": "partnership",
+      "ref": "suffix-ship-partnership",
+      "sentence": "Two local bakers entered into a partnership to open a cafe.",
+      "prompt": "两位本地面包师建立合作关系，一起开咖啡馆。以 p 开头，共 11 个字母。",
+      "cue": "to open a cafe",
+      "hint": "这里用名词。想想表示“伙伴；合作者”的词基。",
+      "reason": "一起经营同一家店，两人就成了生意伙伴。"
+    },
+    {
+      "word": "ownership",
+      "ref": "suffix-ship-ownership",
+      "sentence": "This document proves ownership of the land.",
+      "prompt": "这份文件证明了土地的所有权。以 o 开头，共 9 个字母。",
+      "cue": "land",
+      "hint": "这里用名词。想想表示“所有者；物主”的词基。",
+      "reason": "文件证明的是土地归谁所有，用表示权利的名词。"
+    },
+    {
+      "word": "adulthood",
+      "ref": "suffix-hood-adulthood",
+      "sentence": "Turning eighteen marked the beginning of adulthood for my sister.",
+      "prompt": "对姐姐而言，十八岁标志着成年期的开始。以 a 开头，共 9 个字母。",
+      "cue": "for my sister",
+      "hint": "这里用名词。想想表示“成年人”的词基。",
+      "reason": "这里说的是从孩子成长为大人后的人生阶段。"
+    },
+    {
+      "word": "parenthood",
+      "ref": "suffix-hood-parenthood",
+      "sentence": "The couple prepared for parenthood before their baby arrived.",
+      "prompt": "这对夫妇在孩子出生前为初为父母做准备。以 p 开头，共 10 个字母。",
+      "cue": "before their baby arrived",
+      "hint": "这里用名词。想想表示“父亲或母亲”的词基。",
+      "reason": "孩子出生后两人将拥有新的身份。"
+    },
+    {
+      "word": "brotherhood",
+      "ref": "suffix-hood-brotherhood",
+      "sentence": "Years of serving together created a sense of brotherhood among the sailors.",
+      "prompt": "多年共同服役让水手们有了同袍之情。以 b 开头，共 11 个字母。",
+      "cue": "among the sailors",
+      "hint": "这里用名词。想想表示“兄弟”的词基。",
+      "reason": "长期并肩工作使他们产生兄弟般的情谊。"
+    },
+    {
+      "word": "darken",
+      "ref": "suffix-en-darken",
+      "sentence": "Thick clouds began to darken the afternoon sky.",
+      "prompt": "浓云开始使午后的天空变暗。以 d 开头，共 6 个字母。",
+      "cue": "afternoon sky",
+      "hint": "这里用动词。想想表示“暗的”的词基。",
+      "reason": "云遮住阳光，天空的亮度随之降低。"
+    },
+    {
+      "word": "soften",
+      "ref": "suffix-en-soften",
+      "sentence": "Leave the butter on the counter to soften before spreading it.",
+      "prompt": "把黄油放在台面上，等它变软后再涂抹。以 s 开头，共 6 个字母。",
+      "cue": "before spreading it",
+      "hint": "这里用动词。想想表示“软的”的词基。",
+      "reason": "黄油太硬不易抹开，要先让它变软。"
+    },
+    {
+      "word": "shorten",
+      "ref": "suffix-en-shorten",
+      "sentence": "Can you shorten the speech by two minutes?",
+      "prompt": "你能把讲话缩短两分钟吗？以 s 开头，共 7 个字母。",
+      "cue": "by two minutes",
+      "hint": "这里用动词。想想表示“短的”的词基。",
+      "reason": "时间要比原来少两分钟，动词表示让时长变短。"
+    },
+    {
+      "word": "supportive",
+      "ref": "suffix-ive-supportive",
+      "sentence": "My coach was supportive even when I lost.",
+      "prompt": "即便我输了，教练也很支持我。以 s 开头，共 10 个字母。",
+      "cue": "when I lost",
+      "hint": "这里用形容词。想想表示“支持”的词基。",
+      "reason": "失利时仍给予鼓励，说明教练的态度是支持的。"
+    },
+    {
+      "word": "reflective",
+      "ref": "suffix-ive-reflective",
+      "sentence": "The cyclist wore a reflective vest that shone in the headlights.",
+      "prompt": "骑车人穿的反光背心在车灯下闪亮。以 r 开头，共 10 个字母。",
+      "cue": "shone in the headlights",
+      "hint": "这里用形容词。想想表示“反射；思考”的词基。",
+      "reason": "车灯照上去才亮，说明背心能反射光线。"
+    },
+    {
+      "word": "decorative",
+      "ref": "suffix-ive-decorative",
+      "sentence": "These buttons are purely decorative and fasten nothing.",
+      "prompt": "这些纽扣只起装饰作用，什么也扣不住。以 d 开头，共 10 个字母。",
+      "cue": "fasten nothing",
+      "hint": "这里用形容词。想想表示“装饰”的词基。",
+      "reason": "没有扣合的实际功能，缝上去只是为了美观。"
+    },
+    {
+      "word": "reality",
+      "ref": "suffix-ity-reality",
+      "sentence": "Her dream of opening a cafe became a reality last spring.",
+      "prompt": "去年春天，她开咖啡馆的梦想变成了现实。以 r 开头，共 7 个字母。",
+      "cue": "last spring",
+      "hint": "这里用名词。想想表示“真实的”的词基。",
+      "reason": "梦想已经实现，表示从想象变为事实。"
+    },
+    {
+      "word": "popularity",
+      "ref": "suffix-ity-popularity",
+      "sentence": "The growing crowds showed the popularity of street chess.",
+      "prompt": "围观的人越来越多，可见街头象棋有多受欢迎。以 p 开头，共 10 个字母。",
+      "cue": "growing crowds",
+      "hint": "这里用名词。想想表示“受欢迎的”的词基。",
+      "reason": "观众数量反映了这项活动的人气。"
+    },
+    {
+      "word": "similarity",
+      "ref": "suffix-ity-similarity",
+      "sentence": "I noticed a similarity between the twins in the way they laugh.",
+      "prompt": "我发现这对双胞胎笑起来有个相似之处。以 s 开头，共 10 个字母。",
+      "cue": "the way they laugh",
+      "hint": "这里用名词。想想表示“相似的”的词基。",
+      "reason": "比较两人笑的方式，找出他们共有的一点。"
+    },
+    {
+      "word": "finalise",
+      "ref": "suffix-ise-finalise",
+      "sentence": "We will finalise the guest list after the last reply.",
+      "prompt": "收到最后一份回复后，我们将最终确定宾客名单。采用原课中用 s 的英式拼法。以 f 开头，共 8 个字母。",
+      "cue": "after the last reply",
+      "hint": "这里用动词。想想表示“最后的；确定的”的词基。",
+      "reason": "所有回复到齐，名单就能定稿。"
+    },
+    {
+      "word": "familiarise",
+      "ref": "suffix-ise-familiarise",
+      "sentence": "Take a minute to familiarise yourself with the controls.",
+      "prompt": "花一分钟让自己熟悉这些控制装置。采用原课中用 s 的英式拼法。以 f 开头，共 11 个字母。",
+      "cue": "with the controls",
+      "hint": "这里用动词。想想表示“熟悉的”的词基。",
+      "reason": "先认识每个装置的用法，搭配是动词加反身代词再接 with。"
+    },
+    {
+      "word": "crystallise",
+      "ref": "suffix-ise-crystallise",
+      "sentence": "The sugar may crystallise as the syrup cools.",
+      "prompt": "糖浆冷却时，里面的糖可能结晶。采用原课中用 s 的英式拼法。以 c 开头，共 11 个字母。",
+      "cue": "as the syrup cools",
+      "hint": "这里用动词。想想表示“晶体”的词基。",
+      "reason": "溶解的糖形成了固体小晶体，动词表示这个变化。"
+    },
+    {
+      "word": "downward",
+      "ref": "suffix-ward-downward",
+      "sentence": "The arrow points downward towards the floor.",
+      "prompt": "箭头朝下，指向地板。以 d 开头，共 8 个字母。",
+      "cue": "towards the floor",
+      "hint": "这里用副词。想想表示“下”的词基。",
+      "reason": "地板在下方，副词说明箭头所指的方向。"
+    },
+    {
+      "word": "westward",
+      "ref": "suffix-ward-westward",
+      "sentence": "We sailed westward towards the setting sun.",
+      "prompt": "我们朝着落日向西航行。以 w 开头，共 8 个字母。",
+      "cue": "towards the setting sun",
+      "hint": "这里用副词。想想表示“西方”的词基。",
+      "reason": "太阳落下的方向是西，空格处写航行方向。"
+    },
+    {
+      "word": "childlike",
+      "ref": "suffix-like-childlike",
+      "sentence": "Grandpa showed childlike wonder at his first snowfall.",
+      "prompt": "爷爷第一次见到下雪时，流露出孩子般的惊奇。以 c 开头，共 9 个字母。",
+      "cue": "at his first snowfall",
+      "hint": "这里用形容词。想想表示“孩子”的词基。",
+      "reason": "这里欣赏的是天真和好奇，带有喜爱之情。"
+    },
+    {
+      "word": "dreamlike",
+      "ref": "suffix-like-dreamlike",
+      "sentence": "The floating staircases gave the painting a dreamlike quality.",
+      "prompt": "画中悬浮的楼梯营造出梦幻般的感觉。以 d 开头，共 9 个字母。",
+      "cue": "floating staircases",
+      "hint": "这里用形容词。想想表示“梦”的词基。",
+      "reason": "空中漂浮的楼梯令人联想到梦里的景象。"
+    },
+    {
+      "word": "birdlike",
+      "ref": "suffix-like-birdlike",
+      "sentence": "The flute produced a birdlike chirp.",
+      "prompt": "长笛发出一声鸟鸣般的短音。以 b 开头，共 8 个字母。",
+      "cue": "chirp",
+      "hint": "这里用形容词。想想表示“鸟”的词基。",
+      "reason": "啾啾的叫声让人联想到小鸟。"
+    },
+    {
+      "word": "postage",
+      "ref": "suffix-age-postage",
+      "sentence": "I added a second stamp to cover the extra postage.",
+      "prompt": "为了付清多出的邮费，我又贴了一张邮票。以 p 开头，共 7 个字母。",
+      "cue": "cover the extra",
+      "hint": "这里用名词。想想表示“邮寄”的词基。",
+      "reason": "邮票用来支付寄信的费用。"
+    },
+    {
+      "word": "breakage",
+      "ref": "suffix-age-breakage",
+      "sentence": "Wrap the glasses in paper to prevent breakage during shipping.",
+      "prompt": "用纸包好玻璃杯，防止运输途中破损。以 b 开头，共 8 个字母。",
+      "cue": "during shipping",
+      "hint": "这里用名词。想想表示“打破；破碎”的词基。",
+      "reason": "包住易碎物品是为了避免它们在运送时碎裂。"
+    },
+    {
+      "word": "coinage",
+      "ref": "suffix-age-coinage",
+      "sentence": "The king put his portrait on the new silver coinage.",
+      "prompt": "国王把自己的肖像印在新铸的银币上。以 c 开头，共 7 个字母。",
+      "cue": "new silver",
+      "hint": "这里用名词。想想表示“硬币”的词基。",
+      "reason": "这里用一个集合名词指整批新铸的硬币。"
+    },
+    {
+      "word": "appearance",
+      "ref": "suffix-ance-appearance",
+      "sentence": "The first appearance of green shoots told us spring was near.",
+      "prompt": "嫩芽初现，告诉我们春天近了。以 a 开头，共 10 个字母。",
+      "cue": "green shoots",
+      "hint": "这里用名词。想想表示“出现”的词基。",
+      "reason": "第一次看见嫩芽，指它们开始出现这件事。"
+    },
+    {
+      "word": "attendance",
+      "ref": "suffix-ance-attendance",
+      "sentence": "Concert attendance reached a thousand on Saturday.",
+      "prompt": "周六音乐会的出席人数达到一千。以 a 开头，共 10 个字母。",
+      "cue": "reached a thousand",
+      "hint": "这里用名词。想想表示“出席；参加”的词基。",
+      "reason": "后面给出人数，这里要填表示到场人数的名词。"
+    },
+    {
+      "word": "acceptance",
+      "ref": "suffix-ance-acceptance",
+      "sentence": "Her letter confirmed acceptance of the job offer.",
+      "prompt": "她在信中确认接受了这份工作邀请。以 a 开头，共 10 个字母。",
+      "cue": "job offer",
+      "hint": "这里用名词。想想表示“接受”的词基。",
+      "reason": "邀请已得到肯定答复，用名词表示接受。"
+    },
+    {
+      "word": "boredom",
+      "ref": "suffix-dom-boredom",
+      "sentence": "We played cards to relieve the boredom of the long wait.",
+      "prompt": "我们打牌来缓解长时间等待的无聊。以 b 开头，共 7 个字母。",
+      "cue": "the long wait",
+      "hint": "这里用名词。想想表示“使厌烦”的词基。",
+      "reason": "久等而无事可做，打牌可以消磨这种厌倦感。"
+    },
+    {
+      "word": "stardom",
+      "ref": "suffix-dom-stardom",
+      "sentence": "Her journey to stardom began in a small comedy club.",
+      "prompt": "她在一家小小的喜剧俱乐部踏上了成名之路。以 s 开头，共 7 个字母。",
+      "cue": "in a small comedy club",
+      "hint": "这里用名词。想想表示“明星”的词基。",
+      "reason": "俱乐部是起点，旅程的终点是成为明星。"
+    },
+    {
+      "word": "fandom",
+      "ref": "suffix-dom-fandom",
+      "sentence": "The show has a loyal fandom that meets every year.",
+      "prompt": "这部剧有一群每年聚会的忠实粉丝。以 f 开头，共 6 个字母。",
+      "cue": "meets every year",
+      "hint": "这里用名词。想想表示“迷；爱好者”的词基。",
+      "reason": "能相约聚会的是爱好者组成的群体。"
+    },
+    {
+      "word": "droplet",
+      "ref": "suffix-let-droplet",
+      "sentence": "A single droplet of ink stained the page.",
+      "prompt": "一小滴墨水弄脏了书页。以 d 开头，共 7 个字母。",
+      "cue": "stained the page",
+      "hint": "这里用名词。想想表示“水滴；液滴”的词基。",
+      "reason": "能在纸上留下小点的是极少量的液体。"
+    },
+    {
+      "word": "leaflet",
+      "ref": "suffix-let-leaflet",
+      "sentence": "A volunteer handed me a leaflet about the exhibition.",
+      "prompt": "志愿者递给我一张展览宣传单。以 l 开头，共 7 个字母。",
+      "cue": "about the exhibition",
+      "hint": "这里用名词。想想表示“叶；一张纸”的词基。",
+      "reason": "能递到手里并介绍展览的是印刷小传单。"
+    },
+    {
+      "word": "ringlet",
+      "ref": "suffix-let-ringlet",
+      "sentence": "The hairdresser wound a lock of hair into a ringlet.",
+      "prompt": "理发师把一绺头发绕成了卷。以 r 开头，共 7 个字母。",
+      "cue": "a lock of hair",
+      "hint": "这里用名词。想想表示“环；圈”的词基。",
+      "reason": "一小绺头发弯成了环状，名词强调卷曲的形状。"
+    },
+    {
+      "word": "northernmost",
+      "ref": "suffix-most-northernmost",
+      "sentence": "The compass helped us find the northernmost tent in our camp.",
+      "prompt": "指南针帮我们找到了营地里最靠北的帐篷。以 n 开头，共 12 个字母。",
+      "cue": "in our camp",
+      "hint": "这里用形容词。想想表示“北部的”的词基。",
+      "reason": "先用指南针确定北方，再找沿这个方向最远的帐篷。"
+    },
+    {
+      "word": "southernmost",
+      "ref": "suffix-most-southernmost",
+      "sentence": "Penguins gathered at the southernmost tip of the island, closest to Antarctica.",
+      "prompt": "企鹅聚集在岛屿最南端，那里离南极洲最近。以 s 开头，共 12 个字母。",
+      "cue": "closest to Antarctica",
+      "hint": "这里用形容词。想想表示“南部的”的词基。",
+      "reason": "朝南极洲方向伸得最远的岛角就是南端。"
+    },
+    {
+      "word": "topmost",
+      "ref": "suffix-most-topmost",
+      "sentence": "The flag flew from the topmost point above all the windows.",
+      "prompt": "旗子飘扬在高过所有窗户的最高处。以 t 开头，共 7 个字母。",
+      "cue": "above all the windows",
+      "hint": "这里用形容词。想想表示“顶部”的词基。",
+      "reason": "所有窗户都在下方，说明挂旗的位置最高。"
+    },
+    {
+      "word": "windproof",
+      "ref": "suffix-proof-windproof",
+      "sentence": "This windproof jacket blocks cold gusts.",
+      "prompt": "这件防风夹克能挡住阵阵冷风。以 w 开头，共 9 个字母。",
+      "cue": "blocks cold gusts",
+      "hint": "这里用形容词。想想表示“风”的词基。",
+      "reason": "挡住冷风是夹克的特点，后缀表示能抵御。"
+    },
+    {
+      "word": "dustproof",
+      "ref": "suffix-proof-dustproof",
+      "sentence": "The dustproof cover keeps fine particles out of the camera.",
+      "prompt": "防尘罩能防止微粒进入相机。以 d 开头，共 9 个字母。",
+      "cue": "fine particles",
+      "hint": "这里用形容词。想想表示“灰尘”的词基。",
+      "reason": "隔开空气里的细小尘粒正是罩子的用途。"
+    },
+    {
+      "word": "leakproof",
+      "ref": "suffix-proof-leakproof",
+      "sentence": "Pack the soup in a leakproof jar so nothing spills.",
+      "prompt": "把汤装进防漏罐，这样一点也不会洒。以 l 开头，共 9 个字母。",
+      "cue": "nothing spills",
+      "hint": "这里用形容词。想想表示“渗漏”的词基。",
+      "reason": "盛液体的罐子要防止汤从缝隙流出来。"
+    },
+    {
+      "word": "crosswise",
+      "ref": "suffix-wise-crosswise",
+      "sentence": "Slice the carrot crosswise into rounds.",
+      "prompt": "把胡萝卜横着切成圆片。以 c 开头，共 9 个字母。",
+      "cue": "into rounds",
+      "hint": "这里用副词。想想表示“横过；交叉”的词基。",
+      "reason": "垂直于长轴横切，切面才是圆形。"
+    },
+    {
+      "word": "stepwise",
+      "ref": "suffix-wise-stepwise",
+      "sentence": "The guide describes a stepwise process with four stages.",
+      "prompt": "指南介绍了一个分四个阶段逐步推进的过程。连写成一个词。以 s 开头，共 8 个字母。",
+      "cue": "four stages",
+      "hint": "这里用形容词。想想表示“步骤”的词基。",
+      "reason": "过程分阶段进行，每一步都接着前一步。"
+    },
+    {
+      "word": "likewise",
+      "ref": "suffix-wise-likewise",
+      "sentence": "I folded my napkin and my sister did likewise beside me.",
+      "prompt": "我叠好餐巾，旁边的妹妹也照做了。以 l 开头，共 8 个字母。",
+      "cue": "beside me",
+      "hint": "这里用副词。想想表示“相似的”的词基。",
+      "reason": "妹妹重复了我的动作，用一个副词代替前面的做法。"
+    },
+    {
+      "word": "import",
+      "ref": "root-port-import",
+      "sentence": "We import olive oil from Greece.",
+      "prompt": "我们从希腊进口橄榄油。以 i 开头，共 6 个字母。",
+      "cue": "from Greece",
+      "hint": "这里用动词。想想表示“运送”的词根。",
+      "reason": "从国外购入商品，方向是向国内运进。"
+    },
+    {
+      "word": "export",
+      "ref": "root-port-export",
+      "sentence": "Local farms export apples to other countries.",
+      "prompt": "当地农场向其他国家出口苹果。以 e 开头，共 6 个字母。",
+      "cue": "to other countries",
+      "hint": "这里用动词。想想表示“运送”的词根。",
+      "reason": "把本地产品运往国外销售，方向是向外。"
+    },
+    {
+      "word": "porter",
+      "ref": "root-port-porter",
+      "sentence": "The hotel porter carried our suitcases upstairs.",
+      "prompt": "酒店行李员把我们的箱子搬上楼。以 p 开头，共 6 个字母。",
+      "cue": "suitcases",
+      "hint": "这里用名词。想想表示“搬运”的词根。",
+      "reason": "在酒店为客人搬运行李的是行李员。"
+    },
+    {
+      "word": "construct",
+      "ref": "root-struct-construct",
+      "sentence": "Engineers will construct a new bridge over the canal.",
+      "prompt": "工程师们将在运河上建一座新桥。以 c 开头，共 9 个字母。",
+      "cue": "new bridge",
+      "hint": "这里用动词。想想表示“建造”的词根。",
+      "reason": "要把桥梁建起来，动词表示搭建。"
+    },
+    {
+      "word": "reconstruct",
+      "ref": "root-struct-reconstruct",
+      "sentence": "We used old photos to reconstruct the ruined hall.",
+      "prompt": "我们借助老照片重建了毁坏的大厅。以 r 开头，共 11 个字母。",
+      "cue": "ruined hall",
+      "hint": "这里用动词。想想表示“建造”的词根。",
+      "reason": "大厅曾经存在，如今按原貌再次建造。"
+    },
+    {
+      "word": "structural",
+      "ref": "root-struct-structural",
+      "sentence": "The engineer checked the bridge for structural damage to its support beams.",
+      "prompt": "工程师检查了桥梁支撑梁有无结构性损伤。以 s 开头，共 10 个字母。",
+      "cue": "support beams",
+      "hint": "这里用形容词。想想表示“建造或组织”的词根。",
+      "reason": "支撑梁承担重量，它的损伤涉及桥梁结构。"
+    },
+    {
+      "word": "dictate",
+      "ref": "root-dict-dictate",
+      "sentence": "Please dictate the message slowly so I can write it down.",
+      "prompt": "请慢慢口述这条消息，让我记下来。以 d 开头，共 7 个字母。",
+      "cue": "so I can write it down",
+      "hint": "这里用动词。想想表示“说”的词根。",
+      "reason": "一人说出内容，另一人照着记录。"
+    },
+    {
+      "word": "contradict",
+      "ref": "root-dict-contradict",
+      "sentence": "How can you contradict your own earlier statement?",
+      "prompt": "你怎么能和自己先前的说法相矛盾呢？以 c 开头，共 10 个字母。",
+      "cue": "earlier statement",
+      "hint": "这里用动词。想想表示“说”的词根。",
+      "reason": "现在的说法和之前说过的话无法同时成立。"
+    },
+    {
+      "word": "dictation",
+      "ref": "root-dict-dictation",
+      "sentence": "During dictation we wrote down every word the teacher read aloud.",
+      "prompt": "听写时，我们写下了老师念的每个词。以 d 开头，共 9 个字母。",
+      "cue": "wrote down every word",
+      "hint": "这里用名词。想想表示“说”的词根。",
+      "reason": "听到朗读后逐词写下，正是听写练习。"
+    },
+    {
+      "word": "graphic",
+      "ref": "root-graph-graphic",
+      "sentence": "The map gives a graphic representation of traffic flow.",
+      "prompt": "地图用图示的方式呈现交通流量。以 g 开头，共 7 个字母。",
+      "cue": "traffic flow",
+      "hint": "这里用形容词。想想表示“画或写”的词根。",
+      "reason": "用图形展示数据，形容词说明呈现方式。"
+    },
+    {
+      "word": "phonics",
+      "ref": "root-phon-phonics",
+      "sentence": "Our phonics lesson matched letters to sounds.",
+      "prompt": "自然拼读课上，我们把字母和读音配对。以 p 开头，共 7 个字母。",
+      "cue": "letters to sounds",
+      "hint": "这里用名词。想想表示“声音”的词根。",
+      "reason": "这种教学法帮助学习者建立字母和语音的联系。"
+    },
+    {
+      "word": "phonograph",
+      "ref": "root-phon-phonograph",
+      "sentence": "The old phonograph played music through a large horn.",
+      "prompt": "旧留声机通过一个大喇叭播放音乐。以 p 开头，共 10 个字母。",
+      "cue": "a large horn",
+      "hint": "这里用名词。想想表示“声音”的词根。",
+      "reason": "带扩音喇叭、能重放录音的老式设备是留声机。"
+    },
+    {
+      "word": "telework",
+      "ref": "root-tele-telework",
+      "sentence": "Staff can telework when snow closes the office.",
+      "prompt": "大雪导致办公室关闭时，员工可以远程办公。连写成一个词。以 t 开头，共 8 个字母。",
+      "cue": "when snow closes the office",
+      "hint": "这里用动词。想想表示“远距离”的词根。",
+      "reason": "无法到办公室，工作仍可以在别处完成。"
+    },
+    {
+      "word": "biosphere",
+      "ref": "root-sphere-biosphere",
+      "sentence": "All living things on Earth are part of the biosphere.",
+      "prompt": "地球上所有生物都是生物圈的一部分。以 b 开头，共 9 个字母。",
+      "cue": "living things",
+      "hint": "这里用名词。想想表示“生命或生物”的词根。",
+      "reason": "有生命活动的区域合起来称为生物圈。"
+    },
+    {
+      "word": "biodiversity",
+      "ref": "root-bio-biodiversity",
+      "sentence": "A survey of many different species revealed the biodiversity of the reef.",
+      "prompt": "对众多不同物种的调查显示了这片礁区的生物多样性。以 b 开头，共 12 个字母。",
+      "cue": "many different species",
+      "hint": "这里用名词。想想表示“生命或生物”的词根。",
+      "reason": "物种的丰富程度是生物多样性的一方面。"
+    },
+    {
+      "word": "bicycle",
+      "ref": "root-cycle-bicycle",
+      "sentence": "I pumped up both tyres on my two-wheeled bicycle.",
+      "prompt": "我给双轮自行车的两个轮胎都打了气。以 b 开头，共 7 个字母。",
+      "cue": "two-wheeled",
+      "hint": "这里用名词。想想表示“车轮”的词根。",
+      "reason": "车轮数量是二，词头也表示二。"
+    },
+    {
+      "word": "tricycle",
+      "ref": "root-cycle-tricycle",
+      "sentence": "The toddler pedals a tricycle with three wheels.",
+      "prompt": "幼儿蹬着一辆有三个轮子的三轮车。以 t 开头，共 8 个字母。",
+      "cue": "three wheels",
+      "hint": "这里用名词。想想表示“车轮”的词根。",
+      "reason": "三个轮子点明了车的类型。"
+    },
+    {
+      "word": "motorcycle",
+      "ref": "root-cycle-motorcycle",
+      "sentence": "The rider started the engine of his two-wheeled motorcycle.",
+      "prompt": "骑手启动了双轮摩托车的发动机。以 m 开头，共 10 个字母。",
+      "cue": "two-wheeled",
+      "hint": "这里用名词。想想表示“有轮的车”的词根。",
+      "reason": "车有两个轮子，还由发动机驱动。"
+    },
+    {
+      "word": "acting",
+      "ref": "root-act-acting",
+      "sentence": "Her acting made the fictional character feel real.",
+      "prompt": "她的演技让虚构的人物显得很真实。以 a 开头，共 6 个字母。",
+      "cue": "fictional character",
+      "hint": "这里用名词。想想表示“表演”的词根。",
+      "reason": "把角色演得栩栩如生靠的是表演技巧。"
+    },
+    {
+      "word": "formation",
+      "ref": "root-form-formation",
+      "sentence": "The jets flew in a tight formation above the stadium.",
+      "prompt": "喷气式飞机在体育场上空排成紧密的队形飞过。以 f 开头，共 9 个字母。",
+      "cue": "above the stadium",
+      "hint": "这里用名词。想想表示“形成”的词根。",
+      "reason": "多架飞机按一定位置排列，取队形的意思。"
+    },
+    {
+      "word": "reform",
+      "ref": "root-form-reform",
+      "sentence": "The council plans to reform the outdated voting system.",
+      "prompt": "议会计划改革过时的投票制度。以 r 开头，共 6 个字母。",
+      "cue": "outdated voting system",
+      "hint": "这里用动词。想想表示“组织或形成”的词根。",
+      "reason": "制度已经过时，要通过改变来改进它。"
+    },
+    {
+      "word": "deform",
+      "ref": "root-form-deform",
+      "sentence": "A heavy load can deform the soft tyres on the cart.",
+      "prompt": "过重的货物会使手推车的软轮胎变形。以 d 开头，共 6 个字母。",
+      "cue": "soft tyres",
+      "hint": "这里用动词。想想表示“形状”的词根。",
+      "reason": "轮胎在重压下可能失去原来的形状。"
+    },
+    {
+      "word": "audiobook",
+      "ref": "root-aud-audiobook",
+      "sentence": "The actor spent three days recording an audiobook.",
+      "prompt": "演员花了三天录制一本有声书。以 a 开头，共 9 个字母。",
+      "cue": "recording",
+      "hint": "这里用名词。想想表示“声音”的词根。",
+      "reason": "把书中的内容朗读并录下来，读者就能听书。"
+    },
+    {
+      "word": "audition",
+      "ref": "root-aud-audition",
+      "sentence": "She sang two songs at her audition for the school musical.",
+      "prompt": "她在校音乐剧试演时唱了两首歌。以 a 开头，共 8 个字母。",
+      "cue": "for the school musical",
+      "hint": "这里用名词。想想表示“听”的词根。",
+      "reason": "为了得到角色而展示才艺，叫作试演。"
+    },
+    {
+      "word": "audible",
+      "ref": "root-aud-audible",
+      "sentence": "His whisper was barely audible above the traffic noise.",
+      "prompt": "车流声中，他的耳语几乎听不见。以 a 开头，共 7 个字母。",
+      "cue": "above the traffic noise",
+      "hint": "这里用形容词。想想表示“听”的词根。",
+      "reason": "背景噪声很大，barely 表示只能勉强听到。"
+    },
+    {
+      "word": "vision",
+      "ref": "root-vis-vision",
+      "sentence": "Owls rely on excellent night vision to hunt.",
+      "prompt": "猫头鹰靠出色的夜间视力捕猎。以 v 开头，共 6 个字母。",
+      "cue": "night",
+      "hint": "这里用名词。想想表示“看”的词根。",
+      "reason": "在光线很暗的时候仍能看清猎物，靠的是视觉。"
+    },
+    {
+      "word": "visual",
+      "ref": "root-vis-visual",
+      "sentence": "We used maps and diagrams as visual aids.",
+      "prompt": "我们用地图和图表作视觉辅助材料。以 v 开头，共 6 个字母。",
+      "cue": "maps and diagrams",
+      "hint": "这里用形容词。想想表示“看”的词根。",
+      "reason": "地图和图表通过眼睛传递信息。"
+    },
+    {
+      "word": "describe",
+      "ref": "root-scrib-describe",
+      "sentence": "Please describe the taste of the fruit in your own words.",
+      "prompt": "请用自己的话描述这种水果的味道。以 d 开头，共 8 个字母。",
+      "cue": "in your own words",
+      "hint": "这里用动词。想想表示“写”的词根。",
+      "reason": "要用语言把味觉感受说出来。"
+    },
+    {
+      "word": "subscribe",
+      "ref": "root-scrib-subscribe",
+      "sentence": "I subscribe to a magazine that arrives every month.",
+      "prompt": "我订阅了一本每月寄来的杂志。以 s 开头，共 9 个字母。",
+      "cue": "arrives every month",
+      "hint": "这里用动词。想想表示“写”的词根。",
+      "reason": "定期收到刊物，动词后用 to 引出刊物名。"
+    },
+    {
+      "word": "transcript",
+      "ref": "root-scrib-transcript",
+      "sentence": "The court provided a written transcript of the hearing.",
+      "prompt": "法庭提供了听证会的文字记录。以 t 开头，共 10 个字母。",
+      "cue": "the hearing",
+      "hint": "这里用名词。想想表示“写”的词根。",
+      "reason": "把发言内容逐字写下来就成了文字记录。"
+    },
+    {
+      "word": "distract",
+      "ref": "root-tract-distract",
+      "sentence": "Bright flashes can distract drivers from the road.",
+      "prompt": "强烈的闪光可能让驾驶员分心，没法专注路面。以 d 开头，共 8 个字母。",
+      "cue": "from the road",
+      "hint": "这里用动词。想想表示“拉”的词根。",
+      "reason": "注意力被闪光从路面引开了。"
+    },
+    {
+      "word": "extract",
+      "ref": "root-tract-extract",
+      "sentence": "We press the seeds to extract oil.",
+      "prompt": "我们压榨种子来提取油。以 e 开头，共 7 个字母。",
+      "cue": "oil",
+      "hint": "这里用动词。想想表示“拉”的词根。",
+      "reason": "油原本在种子里，压榨是为了把它取出来。"
+    },
+    {
+      "word": "endoscope",
+      "ref": "root-scope-endoscope",
+      "sentence": "The doctor used an endoscope to look inside the stomach.",
+      "prompt": "医生用内窥镜查看胃内部。以 e 开头，共 9 个字母。",
+      "cue": "inside the stomach",
+      "hint": "这里用名词。想想表示“内部”的词根。",
+      "reason": "查看体内的器官，要用能伸入内部观察的仪器。"
+    },
+    {
+      "word": "stethoscope",
+      "ref": "root-scope-stethoscope",
+      "sentence": "The doctor placed a stethoscope on my back and listened to my breathing.",
+      "prompt": "医生把听诊器放在我背上，听我的呼吸声。以 s 开头，共 11 个字母。",
+      "cue": "listened to my breathing",
+      "hint": "这里用名词。想想表示“胸部”的词根。",
+      "reason": "听身体内部的声音需要能传导声音的器具。"
+    },
+    {
+      "word": "photography",
+      "ref": "root-photo-photography",
+      "sentence": "I joined a photography club to learn camera techniques.",
+      "prompt": "我加入摄影俱乐部学习相机拍摄技巧。以 p 开头，共 11 个字母。",
+      "cue": "camera techniques",
+      "hint": "这里用名词。想想表示“光”的词根。",
+      "reason": "学习如何用相机拍出照片，指向摄影这门技艺。"
+    },
+    {
+      "word": "photosynthesis",
+      "ref": "root-photo-photosynthesis",
+      "sentence": "The leaves need sunlight for photosynthesis.",
+      "prompt": "叶片需要阳光来进行光合作用。以 p 开头，共 14 个字母。",
+      "cue": "sunlight",
+      "hint": "这里用名词。想想表示“光”的词根。",
+      "reason": "绿色植物通过这个过程利用光能制造养分。"
+    },
+    {
+      "word": "thermal",
+      "ref": "root-therm-thermal",
+      "sentence": "I packed thermal socks to keep my feet warm.",
+      "prompt": "我带了保暖袜来给双脚保温。以 t 开头，共 7 个字母。",
+      "cue": "keep my feet warm",
+      "hint": "这里用形容词。想想表示“热”的词根。",
+      "reason": "这里说的是袜子保留热量的功能。"
+    },
+    {
+      "word": "thermostat",
+      "ref": "root-therm-thermostat",
+      "sentence": "The thermostat turns the heating off at the set temperature.",
+      "prompt": "达到设定温度后，温控器会关闭供暖。以 t 开头，共 10 个字母。",
+      "cue": "the set temperature",
+      "hint": "这里用名词。想想表示“温度”的词根。",
+      "reason": "能根据设定温度自动控制供暖的是温控器。"
+    },
+    {
+      "word": "thermosphere",
+      "ref": "root-therm-thermosphere",
+      "sentence": "The thermosphere lies above the mesosphere.",
+      "prompt": "热层在中间层上方。以 t 开头，共 12 个字母。",
+      "cue": "above the mesosphere",
+      "hint": "这里用名词。想想表示“热或温度”的词根。",
+      "reason": "根据大气分层，中间层往上是热层。"
+    },
+    {
+      "word": "geology",
+      "ref": "root-geo-geology",
+      "sentence": "We studied rocks and fault lines in our geology class.",
+      "prompt": "我们在地质学课上研究岩石和断层线。以 g 开头，共 7 个字母。",
+      "cue": "rocks and fault lines",
+      "hint": "这里用名词。想想表示“地球”的词根。",
+      "reason": "岩石与断层都是研究地球构造的线索。"
+    },
+    {
+      "word": "geopark",
+      "ref": "root-geo-geopark",
+      "sentence": "The geopark protects some unusual rock formations.",
+      "prompt": "这座地质公园保护着一些奇特的岩层。以 g 开头，共 7 个字母。",
+      "cue": "unusual rock formations",
+      "hint": "这里用名词。想想表示“地质”的词根。",
+      "reason": "以保护和展示地质遗迹为特色的公园叫地质公园。"
+    },
+    {
+      "word": "hydroelectric",
+      "ref": "root-hydro-hydroelectric",
+      "sentence": "The dam supplies flowing water to a hydroelectric plant.",
+      "prompt": "大坝为水力发电厂提供水流。以 h 开头，共 13 个字母。",
+      "cue": "flowing water",
+      "hint": "这里用形容词。想想表示“水”的词根。",
+      "reason": "这里用水流驱动机组发电，形容词说明发电方式。"
+    },
+    {
+      "word": "hydrology",
+      "ref": "root-hydro-hydrology",
+      "sentence": "She studies hydrology to understand how water moves through soil.",
+      "prompt": "她研究水文学，想了解水在土壤中如何流动。以 h 开头，共 9 个字母。",
+      "cue": "how water moves through soil",
+      "hint": "这里用名词。想想表示“水”的词根。",
+      "reason": "研究水的运动与分布是水文学的内容。"
+    },
+    {
+      "word": "hydrofoil",
+      "ref": "root-hydro-hydrofoil",
+      "sentence": "We crossed the bay on a hydrofoil that rose above the waves.",
+      "prompt": "我们乘着船身升出水面的水翼船渡过海湾。以 h 开头，共 9 个字母。",
+      "cue": "rose above the waves",
+      "hint": "这里用名词。想想表示“水”的词根。",
+      "reason": "船在航行中靠水下的翼产生升力，船体能升离水面。"
+    },
+    {
+      "word": "atmosphere",
+      "ref": "root-sphere-atmosphere",
+      "sentence": "A thick atmosphere surrounds Venus.",
+      "prompt": "金星周围包裹着厚厚的大气层。以 a 开头，共 10 个字母。",
+      "cue": "surrounds Venus",
+      "hint": "这里用名词。想想表示“气体或蒸气”的词根。",
+      "reason": "围绕行星的气体层称为大气层。"
+    },
+    {
+      "word": "stratosphere",
+      "ref": "root-sphere-stratosphere",
+      "sentence": "Most atmospheric ozone is in the stratosphere above the troposphere.",
+      "prompt": "大气中的大部分臭氧位于对流层上方的平流层。以 s 开头，共 12 个字母。",
+      "cue": "above the troposphere",
+      "hint": "这里用名词。想想表示“层”的词根。",
+      "reason": "对流层的上面就是平流层。"
+    },
+    {
+      "word": "astronomer",
+      "ref": "root-astro-astronomer",
+      "sentence": "The astronomer tracked a comet with a telescope.",
+      "prompt": "天文学家用望远镜追踪一颗彗星。以 a 开头，共 10 个字母。",
+      "cue": "a telescope",
+      "hint": "这里用名词。想想表示“星或天体”的词根。",
+      "reason": "借助望远镜研究天体的人是天文学家。"
+    },
+    {
+      "word": "astrophysics",
+      "ref": "root-astro-astrophysics",
+      "sentence": "Her research in astrophysics focuses on the gravity of black holes.",
+      "prompt": "她的天体物理学研究聚焦黑洞的引力。以 a 开头，共 12 个字母。",
+      "cue": "the gravity of black holes",
+      "hint": "这里用名词。想想表示“天体”的词根。",
+      "reason": "用物理规律研究黑洞这类天体，属于天体物理学。"
+    },
+    {
+      "word": "asteroid",
+      "ref": "root-astro-asteroid",
+      "sentence": "A small asteroid passed between Earth and the Moon.",
+      "prompt": "一颗小行星从地球与月球之间飞过。以 a 开头，共 8 个字母。",
+      "cue": "between Earth and the Moon",
+      "hint": "这里用名词。想想表示“星”的词根。",
+      "reason": "这里指在太空中经过地球附近的一类小天体。"
+    },
+    {
+      "word": "cardiac",
+      "ref": "root-cardi-cardiac",
+      "sentence": "The monitor records cardiac activity with each heartbeat.",
+      "prompt": "监测仪记录每次心跳时的心脏活动。以 c 开头，共 7 个字母。",
+      "cue": "with each heartbeat",
+      "hint": "这里用形容词。想想表示“心脏”的词根。",
+      "reason": "每一次心跳都与心脏有关，形容词修饰活动。"
+    },
+    {
+      "word": "cardiology",
+      "ref": "root-cardi-cardiology",
+      "sentence": "The hospital opened a cardiology unit for children with heart conditions.",
+      "prompt": "医院为患心脏疾病的儿童开设了心脏科病区。以 c 开头，共 10 个字母。",
+      "cue": "children with heart conditions",
+      "hint": "这里用名词。想想表示“心脏”的词根。",
+      "reason": "心脏是这个科室研究和诊治的器官。"
+    },
+    {
+      "word": "cardiovascular",
+      "ref": "root-cardi-cardiovascular",
+      "sentence": "The cardiovascular system includes the heart and blood vessels.",
+      "prompt": "心血管系统包括心脏和血管。以 c 开头，共 14 个字母。",
+      "cue": "the heart and blood vessels",
+      "hint": "这里用形容词。想想表示“心脏”的词根。",
+      "reason": "修饰这个系统的词要同时涵盖心脏与血管。"
+    },
+    {
+      "word": "dermal",
+      "ref": "root-derm-dermal",
+      "sentence": "The diagram shows dermal tissue beneath the epidermis.",
+      "prompt": "图中画出了表皮下的真皮组织。以 d 开头，共 6 个字母。",
+      "cue": "beneath the epidermis",
+      "hint": "这里用形容词。想想表示“皮肤”的词根。",
+      "reason": "表皮下面是真皮，形容词标明组织所在的层次。"
+    },
+    {
+      "word": "dermatology",
+      "ref": "root-derm-dermatology",
+      "sentence": "The dermatology clinic specialises in skin conditions.",
+      "prompt": "皮肤科门诊专门诊治皮肤疾病。以 d 开头，共 11 个字母。",
+      "cue": "skin conditions",
+      "hint": "这里用名词。想想表示“皮肤”的词根。",
+      "reason": "由诊治的部位可以判断门诊所属科室。"
+    },
+    {
+      "word": "dermatitis",
+      "ref": "root-derm-dermatitis",
+      "sentence": "The leaflet describes dermatitis as inflammation of the skin.",
+      "prompt": "传单上说皮炎就是皮肤的炎症。以 d 开头，共 10 个字母。",
+      "cue": "inflammation of the skin",
+      "hint": "这里用名词。想想表示“皮肤”的词根。",
+      "reason": "这个名词由表示皮肤的成分和表示炎症的后缀构成。"
+    },
+    {
+      "word": "chronology",
+      "ref": "root-chron-chronology",
+      "sentence": "We made a chronology of events from earliest to latest.",
+      "prompt": "我们把事件按从早到晚的顺序编成年表。以 c 开头，共 10 个字母。",
+      "cue": "from earliest to latest",
+      "hint": "这里用名词。想想表示“时间”的词根。",
+      "reason": "年表的关键是按照时间先后排列。"
+    },
+    {
+      "word": "chronicle",
+      "ref": "root-chron-chronicle",
+      "sentence": "The monk wrote a chronicle of village life year by year.",
+      "prompt": "修士逐年记录，写成一部村庄生活编年史。以 c 开头，共 9 个字母。",
+      "cue": "year by year",
+      "hint": "这里用名词。想想表示“时间”的词根。",
+      "reason": "按照年份记述发生的事情，就写成了编年史。"
+    },
+    {
+      "word": "synchronise",
+      "ref": "root-chron-synchronise",
+      "sentence": "The musicians must synchronise their playing with the video.",
+      "prompt": "乐手们必须让演奏与视频同步。采用原课中用 s 的英式拼法。以 s 开头，共 11 个字母。",
+      "cue": "with the video",
+      "hint": "这里用动词。想想表示“时间”的词根。",
+      "reason": "声音和画面要在时间上配合一致。"
+    },
+    {
+      "word": "biannual",
+      "ref": "root-ann-biannual",
+      "sentence": "The biannual review takes place twice a year.",
+      "prompt": "这项评审每年举行两次。以 b 开头，共 8 个字母。",
+      "cue": "twice a year",
+      "hint": "这里用形容词。想想表示“年”的词根。",
+      "reason": "一年内有两次，注意与每隔两年一次的拼法区分。"
+    },
+    {
+      "word": "biennial",
+      "ref": "root-ann-biennial",
+      "sentence": "The school publishes a biennial report every other year.",
+      "prompt": "学校每两年发布一份报告。以 b 开头，共 8 个字母。",
+      "cue": "every other year",
+      "hint": "这里用形容词。想想表示“年”的词根。",
+      "reason": "隔一年才发布下一份，两份报告之间相隔两年。"
+    },
+    {
+      "word": "illumination",
+      "ref": "root-lumin-illumination",
+      "sentence": "The path needs better illumination after sunset.",
+      "prompt": "日落后这条小路需要更好的照明。以 i 开头，共 12 个字母。",
+      "cue": "after sunset",
+      "hint": "这里用名词。想想表示“光”的词根。",
+      "reason": "天黑之后要增加光照，才能看清道路。"
+    },
+    {
+      "word": "luminescence",
+      "ref": "root-lumin-luminescence",
+      "sentence": "The mineral showed a green luminescence under ultraviolet light.",
+      "prompt": "矿物在紫外线照射下发出绿色冷光。以 l 开头，共 12 个字母。",
+      "cue": "under ultraviolet light",
+      "hint": "这里用名词。想想表示“光”的词根。",
+      "reason": "矿物受到激发后发出可见光，这里称为冷发光。"
+    },
+    {
+      "word": "bioluminescence",
+      "ref": "root-lumin-bioluminescence",
+      "sentence": "The blue glow of living plankton is an example of bioluminescence.",
+      "prompt": "活的浮游生物发出的蓝光是生物发光的例子。以 b 开头，共 15 个字母。",
+      "cue": "living plankton",
+      "hint": "这里用名词。想想表示“生物”的词根。",
+      "reason": "发光的是生物，词首成分点明了光的来源。"
+    },
+    {
+      "word": "electrical",
+      "ref": "root-electr-electrical",
+      "sentence": "The electrician checked the wiring for electrical faults.",
+      "prompt": "电工检查线路是否有电气故障。以 e 开头，共 10 个字母。",
+      "cue": "wiring",
+      "hint": "这里用形容词。想想表示“电”的词根。",
+      "reason": "线路是电路的一部分，形容词说明故障的类别。"
+    },
+    {
+      "word": "electromagnet",
+      "ref": "root-electr-electromagnet",
+      "sentence": "The electromagnet dropped the nails when the current stopped.",
+      "prompt": "电流中断时，电磁铁吸住的钉子掉了下来。以 e 开头，共 13 个字母。",
+      "cue": "the current stopped",
+      "hint": "这里用名词。想想表示“电”的词根。",
+      "reason": "磁性随电流的中断而减弱，说明靠电流产生磁场。"
+    },
+    {
+      "word": "sonic",
+      "ref": "root-son-sonic",
+      "sentence": "We heard a sonic boom as the plane broke the sound barrier.",
+      "prompt": "飞机突破音障时，我们听到了音爆。以 s 开头，共 5 个字母。",
+      "cue": "broke the sound barrier",
+      "hint": "这里用形容词。想想表示“声音”的词根。",
+      "reason": "突破音障会产生巨大的声响，空格处的词和声音有关。"
+    },
+    {
+      "word": "ultrasonic",
+      "ref": "root-son-ultrasonic",
+      "sentence": "The sensor uses ultrasonic waves above human hearing.",
+      "prompt": "传感器使用超出人耳听觉范围的超声波。以 u 开头，共 10 个字母。",
+      "cue": "above human hearing",
+      "hint": "这里用形容词。想想表示“声音”的词根。",
+      "reason": "声波频率高于人耳能听到的上限。"
+    },
+    {
+      "word": "resonance",
+      "ref": "root-son-resonance",
+      "sentence": "The second tuning fork began to vibrate through resonance at the same frequency.",
+      "prompt": "第二支音叉在相同频率下因共振而振动。以 r 开头，共 9 个字母。",
+      "cue": "the same frequency",
+      "hint": "这里用名词。想想表示“发声”的词根。",
+      "reason": "频率匹配时，一支音叉能引起另一支明显振动。"
+    },
+    {
+      "word": "decagon",
+      "ref": "root-gon-decagon",
+      "sentence": "Draw a decagon with ten equal sides.",
+      "prompt": "画一个有十条等长边的十边形。以 d 开头，共 7 个字母。",
+      "cue": "ten equal sides",
+      "hint": "这里用名词。想想表示“十”的词根。",
+      "reason": "按边数命名多边形，表示十的词根是关键。"
+    },
+    {
+      "word": "equality",
+      "ref": "root-equ-equality",
+      "sentence": "The campaign calls for equality of opportunity for everyone.",
+      "prompt": "这项活动呼吁人人机会平等。以 e 开头，共 8 个字母。",
+      "cue": "opportunity for everyone",
+      "hint": "这里用名词。想想表示“相等”的词根。",
+      "reason": "每个人都应享有同等机会，这里填抽象名词。"
+    },
+    {
+      "word": "equinox",
+      "ref": "root-equ-equinox",
+      "sentence": "Day and night are nearly equal in length around the March equinox.",
+      "prompt": "三月的春分前后，昼夜时长大致相等。以 e 开头，共 7 个字母。",
+      "cue": "around the March",
+      "hint": "这里用名词。想想表示“相等”的词根。",
+      "reason": "昼夜近乎等长，三月在北半球对应春分。"
+    },
+    {
+      "word": "numerical",
+      "ref": "root-numer-numerical",
+      "sentence": "Put the cards in numerical order, from one to ten.",
+      "prompt": "请把卡片按数字顺序从一排到十。以 n 开头，共 9 个字母。",
+      "cue": "from one to ten",
+      "hint": "这里用形容词。想想表示“数”的词根。",
+      "reason": "这里排序依据的是数值大小。"
+    },
+    {
+      "word": "numerous",
+      "ref": "root-numer-numerous",
+      "sentence": "The island has numerous caves, too many to count.",
+      "prompt": "岛上有众多洞穴，多得数不清。以 n 开头，共 8 个字母。",
+      "cue": "too many to count",
+      "hint": "这里用形容词。想想表示“数”的词根。",
+      "reason": "数不清说明数量很大，空格处修饰复数名词。"
+    },
+    {
+      "word": "enumerate",
+      "ref": "root-numer-enumerate",
+      "sentence": "Please enumerate the reasons one by one.",
+      "prompt": "请逐一列举理由。以 e 开头，共 9 个字母。",
+      "cue": "one by one",
+      "hint": "这里用动词。想想表示“计数”的词根。",
+      "reason": "一次说一条，强调按顺序逐项列出。"
+    },
+    {
+      "word": "mariner",
+      "ref": "root-mar-mariner",
+      "sentence": "The experienced mariner guided the ship through the storm.",
+      "prompt": "经验丰富的海员引着船穿过风暴。以 m 开头，共 7 个字母。",
+      "cue": "the ship",
+      "hint": "这里用名词。想想表示“海”的词根。",
+      "reason": "在海上驾驶船只的人是海员。"
+    },
+    {
+      "word": "marina",
+      "ref": "root-mar-marina",
+      "sentence": "We tied our yacht to a dock in the sheltered marina.",
+      "prompt": "我们把游艇系在避风的游艇码头里。以 m 开头，共 6 个字母。",
+      "cue": "sheltered",
+      "hint": "这里用名词。想想表示“海”的词根。",
+      "reason": "给游艇提供停泊处的港湾有专门的名称。"
+    },
+    {
+      "word": "aquamarine",
+      "ref": "root-mar-aquamarine",
+      "sentence": "The jeweller set a pale blue aquamarine in a silver ring.",
+      "prompt": "珠宝匠把一颗浅蓝色的海蓝宝石镶在银戒指上。以 a 开头，共 10 个字母。",
+      "cue": "a silver ring",
+      "hint": "这里用名词。想想表示“水”的词根。",
+      "reason": "镶在戒指上的是宝石，颜色像浅蓝的海水。"
+    },
+    {
+      "word": "herbal",
+      "ref": "root-herb-herbal",
+      "sentence": "The cafe serves a herbal drink made from dried flowers.",
+      "prompt": "咖啡馆供应一种用干花制成的草本饮料。以 h 开头，共 6 个字母。",
+      "cue": "dried flowers",
+      "hint": "这里用形容词。想想表示“草本植物”的词根。",
+      "reason": "花是植物的一部分，形容词说明这种饮料由草本植物制成。"
+    },
+    {
+      "word": "herbalist",
+      "ref": "root-herb-herbalist",
+      "sentence": "The herbalist showed us medicinal plants in the garden.",
+      "prompt": "草药师给我们看了园里的药用植物。以 h 开头，共 9 个字母。",
+      "cue": "medicinal plants",
+      "hint": "这里用名词。想想表示“草本植物”的词根。",
+      "reason": "这里指熟悉药用植物的人。"
+    },
+    {
+      "word": "herbarium",
+      "ref": "root-herb-herbarium",
+      "sentence": "The herbarium stores thousands of pressed plant specimens.",
+      "prompt": "植物标本馆收藏了数千份压制的植物标本。以 h 开头，共 9 个字母。",
+      "cue": "pressed plant specimens",
+      "hint": "这里用名词。想想表示“植物”的词根。",
+      "reason": "用来集中收藏植物标本的地方是标本馆。"
+    },
+    {
+      "word": "zoological",
+      "ref": "root-zoo-zoological",
+      "sentence": "The museum expanded its zoological collection of animal skeletons.",
+      "prompt": "博物馆扩充了动物骨骼等动物学藏品。以 z 开头，共 10 个字母。",
+      "cue": "animal skeletons",
+      "hint": "这里用形容词。想想表示“动物”的词根。",
+      "reason": "藏品是动物骨骼，形容词说明所属学科。"
+    },
+    {
+      "word": "zooplankton",
+      "ref": "root-zoo-zooplankton",
+      "sentence": "Tiny drifting animals such as copepods are part of the zooplankton.",
+      "prompt": "桡足类等随水漂流的微小动物属于浮游动物。以 z 开头，共 11 个字母。",
+      "cue": "drifting animals",
+      "hint": "这里用名词。想想表示“动物”的词根。",
+      "reason": "这群生物既是动物，又随水流漂移。"
+    },
+    {
+      "word": "zoogeography",
+      "ref": "root-zoo-zoogeography",
+      "sentence": "We studied zoogeography to explain where different animals live.",
+      "prompt": "我们学习动物地理学，探究不同动物分布在哪里。以 z 开头，共 12 个字母。",
+      "cue": "where different animals live",
+      "hint": "这里用名词。想想表示“动物”的词根。",
+      "reason": "研究的是动物在各地的分布。"
+    },
+    {
+      "word": "manual",
+      "ref": "root-man-manual",
+      "sentence": "We switched the camera from automatic to manual mode.",
+      "prompt": "我们把相机从自动模式切换到手动模式。以 m 开头，共 6 个字母。",
+      "cue": "automatic",
+      "hint": "这里用形容词。想想表示“手”的词根。",
+      "reason": "与自动相对，改由人亲手调整设置。"
+    },
+    {
+      "word": "manufacture",
+      "ref": "root-man-manufacture",
+      "sentence": "These factories manufacture glass bottles for local farms.",
+      "prompt": "这些工厂为本地农场生产玻璃瓶。以 m 开头，共 11 个字母。",
+      "cue": "glass bottles",
+      "hint": "这里用动词。想想表示“手”的词根。",
+      "reason": "工厂把原料制成一批批瓶子，动词表示制造产品。"
+    },
+    {
+      "word": "manufacturer",
+      "ref": "root-man-manufacturer",
+      "sentence": "The toy manufacturer built a new factory last year.",
+      "prompt": "这家玩具制造商去年新建了一座工厂。以 m 开头，共 12 个字母。",
+      "cue": "built a new factory",
+      "hint": "这里用名词。想想表示“手”的词根。",
+      "reason": "建厂的是制造玩具的企业，填表示生产者的名词。"
+    },
+    {
+      "word": "pedal",
+      "ref": "root-ped-pedal",
+      "sentence": "I rested my foot on the left pedal of my bike.",
+      "prompt": "我把脚放在自行车的左脚蹬上。以 p 开头，共 5 个字母。",
+      "cue": "my bike",
+      "hint": "这里用名词。想想表示“脚”的词根。",
+      "reason": "骑车时用脚踩下去的部件就是脚蹬。"
+    },
+    {
+      "word": "pedestrian",
+      "ref": "root-ped-pedestrian",
+      "sentence": "The driver stopped for a pedestrian crossing the street.",
+      "prompt": "司机停下来让一名正在过街的行人先走。以 p 开头，共 10 个字母。",
+      "cue": "crossing the street",
+      "hint": "这里用名词。想想表示“脚”的词根。",
+      "reason": "过街的是步行的人，和开车的人区分开来。"
+    },
+    {
+      "word": "dentistry",
+      "ref": "root-dent-dentistry",
+      "sentence": "She studied dentistry to learn how to care for teeth.",
+      "prompt": "她学习牙科学，了解如何护理牙齿。以 d 开头，共 9 个字母。",
+      "cue": "care for teeth",
+      "hint": "这里用名词。想想表示“牙齿”的词根。",
+      "reason": "研究牙齿及其诊疗的专业叫牙科学。"
+    },
+    {
+      "word": "dentition",
+      "ref": "root-dent-dentition",
+      "sentence": "The fossil jaw reveals the animal's dentition, including two rows of sharp teeth.",
+      "prompt": "这块颌骨化石展示了这种动物的牙列，其中有两排尖牙。以 d 开头，共 9 个字母。",
+      "cue": "two rows of sharp teeth",
+      "hint": "这里用名词。想想表示“牙齿”的词根。",
+      "reason": "牙齿的数目、种类和排列合起来描述牙列。"
+    },
+    {
+      "word": "denture",
+      "ref": "root-dent-denture",
+      "sentence": "The dentist fitted a partial denture to replace missing teeth.",
+      "prompt": "牙医为他装上了局部义齿来替代缺失的牙齿。以 d 开头，共 7 个字母。",
+      "cue": "replace missing teeth",
+      "hint": "这里用名词。想想表示“牙齿”的词根。",
+      "reason": "替代缺牙的是人工制作的假牙。"
+    },
+    {
+      "word": "memorise",
+      "ref": "root-memor-memorise",
+      "sentence": "I drew a map to memorise the route to school.",
+      "prompt": "我画了一张地图来记住上学的路线。采用原课中用 s 的英式拼法。以 m 开头，共 8 个字母。",
+      "cue": "the route to school",
+      "hint": "这里用动词。想想表示“记忆”的词根。",
+      "reason": "画地图是为了把整条路线记在脑子里。"
+    },
+    {
+      "word": "memorial",
+      "ref": "root-memor-memorial",
+      "sentence": "They built a stone memorial in memory of the sailors.",
+      "prompt": "他们建了一座石碑纪念那些海员。以 m 开头，共 8 个字母。",
+      "cue": "in memory of the sailors",
+      "hint": "这里用名词。想想表示“记得”的词根。",
+      "reason": "石头建成的是供人纪念逝者的实物。"
+    },
+    {
+      "word": "commemorate",
+      "ref": "root-memor-commemorate",
+      "sentence": "The stamps commemorate the first flight across the ocean.",
+      "prompt": "这套邮票纪念首次飞越大洋的壮举。以 c 开头，共 11 个字母。",
+      "cue": "first flight across the ocean",
+      "hint": "这里用动词。想想表示“记得”的词根。",
+      "reason": "发行邮票是为了让人们记住一次重要的飞行。"
+    },
+    {
+      "word": "linguistic",
+      "ref": "root-lingu-linguistic",
+      "sentence": "The island has great linguistic diversity, with many languages spoken there.",
+      "prompt": "岛上居民使用多种语言，体现了当地的语言多样性。以 l 开头，共 10 个字母。",
+      "cue": "many languages",
+      "hint": "这里用形容词。想想表示“语言”的词根。",
+      "reason": "多样性体现在语言方面，前面用形容词限定。"
+    },
+    {
+      "word": "vocal",
+      "ref": "root-voc-vocal",
+      "sentence": "The singer showed her wide vocal range from low notes to high ones.",
+      "prompt": "这位歌手从低音唱到高音，展示了宽广的音域。以 v 开头，共 5 个字母。",
+      "cue": "from low notes to high ones",
+      "hint": "这里用形容词。想想表示“声音”的词根。",
+      "reason": "低音到高音的跨度体现了嗓音能达到的范围。"
+    },
+    {
+      "word": "vocation",
+      "ref": "root-voc-vocation",
+      "sentence": "She sees teaching as a calling and has found her vocation.",
+      "prompt": "她把教学看作使命，找到了自己的志业。以 v 开头，共 8 个字母。",
+      "cue": "a calling",
+      "hint": "这里用名词。想想表示“召唤”的词根。",
+      "reason": "这里的职业体现了内心的使命感。"
+    },
+    {
+      "word": "advocate",
+      "ref": "root-voc-advocate",
+      "sentence": "Our librarian is an advocate for free access to books.",
+      "prompt": "我们的图书管理员提倡让大家免费读书。以 a 开头，共 8 个字母。",
+      "cue": "free access to books",
+      "hint": "这里用名词。想想表示“呼唤”的词根。",
+      "reason": "这里需要一个名词，指为免费阅读发声的人。"
+    },
+    {
+      "word": "signal",
+      "ref": "root-sign-signal",
+      "sentence": "Three short whistles gave us the signal to leave the field.",
+      "prompt": "三声短哨向我们发出了离场信号。以 s 开头，共 6 个字母。",
+      "cue": "to leave the field",
+      "hint": "这里用名词。想想表示“标记”的词根。",
+      "reason": "约定好的哨声能传递行动指令。"
+    },
+    {
+      "word": "signature",
+      "ref": "root-sign-signature",
+      "sentence": "I recognised my grandmother's signature on the old letter.",
+      "prompt": "我认出了旧信上祖母的签名。以 s 开头，共 9 个字母。",
+      "cue": "on the old letter",
+      "hint": "这里用名词。想想表示“签署”的词根。",
+      "reason": "在信的末尾能认出写信人亲笔签写的姓名。"
+    },
+    {
+      "word": "assignment",
+      "ref": "root-sign-assignment",
+      "sentence": "Our history assignment is due on Friday.",
+      "prompt": "我们的历史作业周五到期。以 a 开头，共 10 个字母。",
+      "cue": "due on Friday",
+      "hint": "这里用名词。想想表示“标记”的词根。",
+      "reason": "有提交期限的是老师布置的任务。"
+    },
+    {
+      "word": "locally",
+      "ref": "root-loc-locally",
+      "sentence": "All the vegetables are grown locally on nearby farms.",
+      "prompt": "所有蔬菜都由附近农场在本地种植。以 l 开头，共 7 个字母。",
+      "cue": "on nearby farms",
+      "hint": "这里用副词。想想表示“地方”的词根。",
+      "reason": "附近的农场表明种植地点就在当地。"
+    },
+    {
+      "word": "locate",
+      "ref": "root-loc-locate",
+      "sentence": "Rescuers used a drone to locate the missing boat.",
+      "prompt": "救援人员用无人机找到了失踪船只的位置。以 l 开头，共 6 个字母。",
+      "cue": "the missing boat",
+      "hint": "这里用动词。想想表示“地方”的词根。",
+      "reason": "无人机帮助确定船只在哪里。"
+    },
+    {
+      "word": "relocate",
+      "ref": "root-loc-relocate",
+      "sentence": "Our chess club will relocate from the hall to the library.",
+      "prompt": "我们的国际象棋社将从礼堂搬到图书馆。以 r 开头，共 8 个字母。",
+      "cue": "from the hall to the library",
+      "hint": "这里用动词。想想表示“地方”的词根。",
+      "reason": "从现在的地点移到新址，前缀表示重新选址。"
+    },
+    {
+      "word": "selection",
+      "ref": "root-lect-selection",
+      "sentence": "The cafe offers a selection of fresh pastries.",
+      "prompt": "咖啡馆供应多款精选的新鲜糕点。以 s 开头，共 9 个字母。",
+      "cue": "fresh pastries",
+      "hint": "这里用名词。想想表示“挑选”的词根。",
+      "reason": "这里指挑选出来供人选择的一组糕点。"
+    },
+    {
+      "word": "elect",
+      "ref": "root-lect-elect",
+      "sentence": "Students will elect a captain by secret ballot.",
+      "prompt": "学生们将以无记名投票方式选出队长。以 e 开头，共 5 个字母。",
+      "cue": "by secret ballot",
+      "hint": "这里用动词。想想表示“挑选”的词根。",
+      "reason": "用选票推举人选，will 后面用动词原形。"
+    },
+    {
+      "word": "election",
+      "ref": "root-lect-election",
+      "sentence": "The result of the election was clear after the votes were counted.",
+      "prompt": "选票清点后，选举结果就明确了。以 e 开头，共 8 个字母。",
+      "cue": "after the votes were counted",
+      "hint": "这里用名词。想想表示“挑选”的词根。",
+      "reason": "清点选票是选举过程的一部分，这里填名词。"
+    },
+    {
+      "word": "motor",
+      "ref": "root-mot-motor",
+      "sentence": "A small electric motor turns the fan blades.",
+      "prompt": "一台小电动机带动扇叶旋转。以 m 开头，共 5 个字母。",
+      "cue": "turns the fan blades",
+      "hint": "这里用名词。想想表示“推动”的词根。",
+      "reason": "把电能转为转动的装置是电动机。"
+    },
+    {
+      "word": "motorist",
+      "ref": "root-mot-motorist",
+      "sentence": "A passing motorist stopped her car to help.",
+      "prompt": "一位路过的汽车驾驶人停车帮忙。以 m 开头，共 8 个字母。",
+      "cue": "stopped her car",
+      "hint": "这里用名词。想想表示“移动”的词根。",
+      "reason": "停下自己的汽车，说明她是开车的人。"
+    },
+    {
+      "word": "motivate",
+      "ref": "root-mot-motivate",
+      "sentence": "A shared goal can motivate a whole team to work together.",
+      "prompt": "共同的目标可以激励整支队伍齐心协力。以 m 开头，共 8 个字母。",
+      "cue": "a whole team",
+      "hint": "这里用动词。想想表示“推动”的词根。",
+      "reason": "目标为队员们提供了一起行动的动力。"
+    },
+    {
+      "word": "compress",
+      "ref": "root-press-compress",
+      "sentence": "We compress large files to save storage space.",
+      "prompt": "我们压缩大文件来节省存储空间。以 c 开头，共 8 个字母。",
+      "cue": "save storage space",
+      "hint": "这里用动词。想想表示“压”的词根。",
+      "reason": "要少占空间，就要让文件变小。"
+    },
+    {
+      "word": "impress",
+      "ref": "root-press-impress",
+      "sentence": "She hoped to impress the judges with a daring jump.",
+      "prompt": "她希望用一次大胆的跳跃给评委留下深刻印象。以 i 开头，共 7 个字母。",
+      "cue": "with a daring jump",
+      "hint": "这里用动词。想想表示“压”的词根。",
+      "reason": "精彩的动作是为了让评委对她印象深刻。"
+    },
+    {
+      "word": "expression",
+      "ref": "root-press-expression",
+      "sentence": "A puzzled expression appeared on his face.",
+      "prompt": "他脸上露出困惑的表情。以 e 开头，共 10 个字母。",
+      "cue": "on his face",
+      "hint": "这里用名词。想想表示“挤出”的词根。",
+      "reason": "困惑显现在脸上，指的是面部神情。"
+    },
+    {
+      "word": "eject",
+      "ref": "root-ject-eject",
+      "sentence": "Some plants eject their seeds when the pods burst.",
+      "prompt": "有些植物会在果荚裂开时把种子弹出去。以 e 开头，共 5 个字母。",
+      "cue": "when the pods burst",
+      "hint": "这里用动词。想想表示“投出”的词根。",
+      "reason": "果荚突然裂开，种子被向外抛出。"
+    },
+    {
+      "word": "inject",
+      "ref": "root-ject-inject",
+      "sentence": "The coach tried to inject new energy into the team.",
+      "prompt": "教练试图给队伍注入新的活力。以 i 开头，共 6 个字母。",
+      "cue": "into the team",
+      "hint": "这里用动词。想想表示“送入”的词根。",
+      "reason": "把活力带进团队，是注入的比喻用法。"
+    },
+    {
+      "word": "interrupt",
+      "ref": "root-rupt-interrupt",
+      "sentence": "Please do not interrupt me while I am speaking.",
+      "prompt": "我讲话时请别打断我。以 i 开头，共 9 个字母。",
+      "cue": "while I am speaking",
+      "hint": "这里用动词。想想表示“打断”的词根。",
+      "reason": "对方还在说话，中途插话就会打断他。"
+    },
+    {
+      "word": "disrupt",
+      "ref": "root-rupt-disrupt",
+      "sentence": "Loud repairs upstairs may disrupt our meeting.",
+      "prompt": "楼上吵闹的维修声可能会干扰我们的会议。以 d 开头，共 7 个字母。",
+      "cue": "our meeting",
+      "hint": "这里用动词。想想表示“打破”的词根。",
+      "reason": "噪声会扰乱会议的正常进程。"
+    },
+    {
+      "word": "rupture",
+      "ref": "root-rupt-rupture",
+      "sentence": "A sudden rupture in the balloon let all the air escape.",
+      "prompt": "气球突然破了个口子，里面的气全跑了。以 r 开头，共 7 个字母。",
+      "cue": "all the air escape",
+      "hint": "这里用名词。想想表示“破裂”的词根。",
+      "reason": "空气从破开的地方跑掉，这里用名词指裂口。"
     }
   ]
 }

@@ -918,6 +918,1761 @@
       "cue": "grant me",
       "hint": "我只能说一件最希望成真的事。结尾两个字母合起来发音。",
       "reason": "grant me 表示答应满足我的请求。grant me a wish 就是帮我实现一个愿望。"
+    },
+    {
+      "word": "back",
+      "ref": "spelling-ack",
+      "sentence": "A butterfly landed on the turtle's hard back.",
+      "prompt": "蝴蝶落在乌龟硬硬的背上。填四个字母的身体部位。",
+      "cue": "hard",
+      "hint": "想想龟壳盖住了身体的哪一面。",
+      "reason": "hard 描写龟背坚硬。on the turtle's back 表示落在乌龟背上。"
+    },
+    {
+      "word": "beach",
+      "ref": "spelling-each",
+      "sentence": "We picked up litter on the beach after the tide went out.",
+      "prompt": "退潮后，我们去海滩捡垃圾。填 b 开头的地点名词。",
+      "cue": "after the tide went out",
+      "hint": "海水退去，露出一大片沙地。",
+      "reason": "after the tide went out 指退潮后。说在海滩上活动，常用 on the beach。"
+    },
+    {
+      "word": "beat",
+      "ref": "spelling-eat",
+      "sentence": "Can you beat the drum in time with the music?",
+      "prompt": "你能跟着音乐的节奏敲鼓吗？填 b 开头的动词。",
+      "cue": "in time with the music",
+      "hint": "跟着拍子一下一下敲，情态动词后用原形。",
+      "reason": "in time with the music 提示要合拍。beat the drum 表示敲鼓。"
+    },
+    {
+      "word": "big",
+      "ref": "spelling-ig",
+      "sentence": "My boots are too big for me, so my feet slide around inside.",
+      "prompt": "我的靴子太大了，脚在里面滑来滑去。填三个字母的形容词。",
+      "cue": "too",
+      "hint": "脚和鞋之间还空出不少地方。",
+      "reason": "too 放在形容词前表示超过合适的程度。too big for me 就是对我来说太大了。"
+    },
+    {
+      "word": "bin",
+      "ref": "spelling-in",
+      "sentence": "Put the empty cans in the recycling bin.",
+      "prompt": "把空罐放进回收垃圾桶。用英式英语，填三个字母。",
+      "cue": "recycling",
+      "hint": "找一个以 b 开头、用来收集废物的容器名。",
+      "reason": "recycling 说明桶的用途。recycling bin 是专门收可回收物的桶。"
+    },
+    {
+      "word": "bite",
+      "ref": "spelling-ite",
+      "sentence": "Please don't bite the pencil with your teeth.",
+      "prompt": "请别用牙齿咬铅笔。填 b 开头的动词。",
+      "cue": "with your teeth",
+      "hint": "表示禁止时，空格里用动词原形。",
+      "reason": "with your teeth 指出用的是牙齿。don't 后接原形 bite。"
+    },
+    {
+      "word": "blend",
+      "ref": "spelling-end",
+      "sentence": "Use a spoon to blend the yoghurt and honey until smooth.",
+      "prompt": "用勺子把酸奶和蜂蜜混合到顺滑。填 b 开头的五字母动词。",
+      "cue": "until smooth",
+      "hint": "两样东西要搅到均匀，空格在表示目的的词后。",
+      "reason": "until smooth 说明要混合到质地均匀。use a spoon to blend 表示用勺子混合。"
+    },
+    {
+      "word": "block",
+      "ref": "spelling-ock",
+      "sentence": "The toddler put one wooden block on top of another.",
+      "prompt": "小宝宝把一块木积木叠到另一块上。填 b 开头的名词。",
+      "cue": "wooden",
+      "hint": "前面只说一块，写单数形式。",
+      "reason": "wooden 说明材料是木头。one block on top of another 描写一块积木叠在另一块上。"
+    },
+    {
+      "word": "boy",
+      "ref": "spelling-oy",
+      "sentence": "The little boy in the red cap is my brother.",
+      "prompt": "戴红帽子的小男孩是我弟弟。补一个三字母名词。",
+      "cue": "little",
+      "hint": "结尾和表示“玩具”的英语单词押韵。",
+      "reason": "little 说明年纪小，my brother 提示性别。little boy 指小男孩。"
+    },
+    {
+      "word": "bug",
+      "ref": "spelling-ug",
+      "sentence": "A tiny green bug crawled across my notebook.",
+      "prompt": "一只绿色小虫爬过我的笔记本。用 b 开头的三字母口语词。",
+      "cue": "crawled",
+      "hint": "它是会爬的小动物，前面有表示一个的冠词。",
+      "reason": "crawled 描写爬行。a tiny green bug 指一只绿色的小虫。"
+    },
+    {
+      "word": "car",
+      "ref": "spelling-ar",
+      "sentence": "We left the car near the bridge and walked to the lake.",
+      "prompt": "我们把汽车停在桥边，步行去湖边。填三个字母的交通工具名。",
+      "cue": "near the bridge",
+      "hint": "想想家人把哪种车停好后一起下了车。",
+      "reason": "near the bridge 指出停车地点。the car 指一家人乘坐的那辆汽车。"
+    },
+    {
+      "word": "cash",
+      "ref": "spelling-ash",
+      "sentence": "The ticket machine only takes cash, so I need some coins.",
+      "prompt": "售票机只收现金，所以我需要一些硬币。填 c 开头的名词。",
+      "cue": "coins",
+      "hint": "纸币和硬币都算，这个词在这里不可数。",
+      "reason": "coins 是现金的一种。takes cash 在这里表示接受现金付款。"
+    },
+    {
+      "word": "coat",
+      "ref": "spelling-oat",
+      "sentence": "I hung my wet coat by the door to dry.",
+      "prompt": "我把淋湿的外套挂在门边晾干。填 c 开头的四字母名词。",
+      "cue": "by the door",
+      "hint": "进屋时常脱下它挂起来，下面还穿着别的衣服。",
+      "reason": "by the door 说的是挂衣服的位置。my wet coat 是淋湿的那件外套。"
+    },
+    {
+      "word": "cool",
+      "ref": "spelling-ool",
+      "sentence": "The stone floor feels cool under my feet on hot days.",
+      "prompt": "大热天，双脚踩在石板上，感觉凉凉的。填四个字母的形容词。",
+      "cue": "on hot days",
+      "hint": "感官动词后说的是脚底感到的温度。",
+      "reason": "on hot days 说的是天气，feels cool 说的是脚底接触石板时的感觉。"
+    },
+    {
+      "word": "cream",
+      "ref": "spelling-eam",
+      "sentence": "Would you like some whipped cream on your hot chocolate?",
+      "prompt": "你的热巧克力上要加些打发的奶油吗？填 c 开头的名词。",
+      "cue": "whipped",
+      "hint": "这种乳制品打发后蓬松轻盈，常放在饮料上面。",
+      "reason": "whipped 表示已经打发。搭配 whipped cream 指打发的奶油。"
+    },
+    {
+      "word": "date",
+      "ref": "spelling-ate",
+      "sentence": "Please write today's date at the top of the page.",
+      "prompt": "请在页首写上今天的日期。填 d 开头的名词。",
+      "cue": "today's",
+      "hint": "看一眼日历，想想作业本上方通常要写什么。",
+      "reason": "today's 限定了是哪一天。today's date 指今天的日期。"
+    },
+    {
+      "word": "down",
+      "ref": "spelling-own",
+      "sentence": "The lift went down from the roof to the lobby.",
+      "prompt": "电梯从屋顶向下驶到大堂。填四个字母的方向词。",
+      "cue": "from the roof",
+      "hint": "从高处到低处，想想和“向上”相反的方向。",
+      "reason": "from the roof 说明起点在高处。went down 表示向下移动。"
+    },
+    {
+      "word": "dress",
+      "ref": "spelling-ess",
+      "sentence": "Mia wore a blue dress to the school dance.",
+      "prompt": "米娅穿了一条蓝色连衣裙去参加学校舞会。填 d 开头的名词。",
+      "cue": "blue",
+      "hint": "上衣和裙摆连在一起，前面的冠词提示只写一件。",
+      "reason": "blue 说明衣服的颜色。a blue dress 指一条蓝色连衣裙。"
+    },
+    {
+      "word": "drink",
+      "ref": "spelling-ink",
+      "sentence": "The birds come to drink water from a shallow bowl.",
+      "prompt": "鸟儿来浅碗边喝水。填 d 开头的动词原形。",
+      "cue": "water",
+      "hint": "后面是水，想想口渴时会做什么。",
+      "reason": "water 是喝的东西。come to drink water 表示为了喝水而来。"
+    },
+    {
+      "word": "fair",
+      "ref": "spelling-air",
+      "sentence": "We sold jam at the school fair to raise money for new books.",
+      "prompt": "我们在学校集市上卖果酱，为买新书筹款。填 f 开头的四字母名词。",
+      "cue": "to raise money",
+      "hint": "空格前是学校，这是一场可以摆摊义卖的活动。",
+      "reason": "to raise money 说明卖果酱是为了筹款。school fair 是学校举办的集市。"
+    },
+    {
+      "word": "far",
+      "ref": "spelling-ar",
+      "sentence": "My grandparents live far away, so we take a plane to see them.",
+      "prompt": "爷爷奶奶住得远，我们要坐飞机去看他们。补一个三字母的词。",
+      "cue": "away",
+      "hint": "表示相隔很远，常和空格后面的词连用。",
+      "reason": "away 说明相隔一段距离，坐飞机提示路途很长。far away 表示在远处。"
+    },
+    {
+      "word": "fig",
+      "ref": "spelling-ig",
+      "sentence": "I sliced a ripe fig in half and scooped out the pink flesh.",
+      "prompt": "我把一颗熟透的无花果切成两半，挖出粉红色的果肉。填 f 开头的三字母水果名。",
+      "cue": "in half",
+      "hint": "前面的冠词表示只有一颗。",
+      "reason": "in half 表示分成两半。a ripe fig 指一颗熟透的无花果。"
+    },
+    {
+      "word": "float",
+      "ref": "spelling-oat",
+      "sentence": "These corks float on water even when I turn them over.",
+      "prompt": "这些软木塞即使翻过来，也会浮在水上。填 f 开头的动词。",
+      "cue": "on water",
+      "hint": "主语是好几个软木塞，描述它们平时的状态。",
+      "reason": "on water 指出软木塞停在水面。主语是复数，直接用 float。"
+    },
+    {
+      "word": "fog",
+      "ref": "spelling-og",
+      "sentence": "We could hardly see the path through the thick fog.",
+      "prompt": "浓雾中，我们几乎看不清小路。填三个字母的天气名词。",
+      "cue": "thick",
+      "hint": "空中悬着许多小水滴，挡住了视线。",
+      "reason": "thick 说明雾很浓。through the thick fog 表示透过浓雾。"
+    },
+    {
+      "word": "free",
+      "ref": "spelling-ee",
+      "sentence": "After the show, we were free to explore the museum on our own.",
+      "prompt": "演出结束后，我们可以自由地参观博物馆。填 f 开头的形容词。",
+      "cue": "to explore",
+      "hint": "这里说的是可以自行决定要做什么。",
+      "reason": "to explore 说明可以做的事。be free to do something 表示可自由做某事。"
+    },
+    {
+      "word": "gate",
+      "ref": "spelling-ate",
+      "sentence": "Please close the gate so the sheep stay in the field.",
+      "prompt": "请把栅栏门关上，让羊留在田里。填 g 开头的名词。",
+      "cue": "stay in the field",
+      "hint": "想想围栏上哪一部分能打开让羊进出。",
+      "reason": "stay in the field 表示留在田里。close the gate 就是关上栅栏门。"
+    },
+    {
+      "word": "glad",
+      "ref": "spelling-ad",
+      "sentence": "I am glad to hear that your arm is better.",
+      "prompt": "听说你的胳膊好些了，我很高兴。填 g 开头的四字母形容词。",
+      "cue": "to hear",
+      "hint": "这是听到好消息后的心情。",
+      "reason": "to hear 引出高兴的原因。I am glad to hear that 是听到好消息时常用的说法。"
+    },
+    {
+      "word": "hay",
+      "ref": "spelling-ay",
+      "sentence": "The pony pulled some hay from the feeding rack.",
+      "prompt": "小马从饲料架上扯下一些干草。填 h 开头的三字母名词。",
+      "cue": "feeding rack",
+      "hint": "把割下的草晒干后喂马，通常按一把或一捆来量。",
+      "reason": "feeding rack 是饲料架。hay 在这里是不可数名词，some hay 表示一些干草。"
+    },
+    {
+      "word": "hook",
+      "ref": "spelling-ook",
+      "sentence": "Hang your towel on the hook beside the shower.",
+      "prompt": "把毛巾挂在淋浴间旁的钩子上。填 h 开头的名词。",
+      "cue": "on the",
+      "hint": "它从墙上凸出来，末端向上弯。",
+      "reason": "on the 后面是挂毛巾的地方。hang a towel on a hook 表示把毛巾挂在钩子上。"
+    },
+    {
+      "word": "land",
+      "ref": "spelling-and",
+      "sentence": "Sea turtles come ashore to lay their eggs on land.",
+      "prompt": "海龟爬上岸，在陆地上产卵。填 l 开头的四字母词。",
+      "cue": "ashore",
+      "hint": "想想离开海水后到了哪里。",
+      "reason": "ashore 意为上岸。on land 表示在陆地上。"
+    },
+    {
+      "word": "late",
+      "ref": "spelling-ate",
+      "sentence": "We missed the bus and were late for school.",
+      "prompt": "我们错过了公交车，上学迟到了。填四个字母的形容词。",
+      "cue": "for school",
+      "hint": "赶不上车可能会错过上课时间。",
+      "reason": "for school 说明耽误了什么。be late for school 表示上学迟到。"
+    },
+    {
+      "word": "line",
+      "ref": "spelling-ine",
+      "sentence": "Draw a straight line between the two stars.",
+      "prompt": "在两颗星之间画一条直线。填 l 开头的名词。",
+      "cue": "straight",
+      "hint": "用直尺把两个点连起来。",
+      "reason": "straight 描写线的形状。a straight line 是一条直线。"
+    },
+    {
+      "word": "lip",
+      "ref": "spelling-ip",
+      "sentence": "A drop of soup landed on my lower lip.",
+      "prompt": "一滴汤落在了我的下嘴唇上。填三个字母的单数名词。",
+      "cue": "lower",
+      "hint": "吃东西时，它和上面那一片一起开合。",
+      "reason": "lower 表示位置在下方。lower lip 专指下嘴唇，用单数。"
+    },
+    {
+      "word": "long",
+      "ref": "spelling-ong",
+      "sentence": "We need a rope two metres long.",
+      "prompt": "我们需要一根两米长的绳子。填 l 开头的形容词。",
+      "cue": "two metres",
+      "hint": "空格前是长度，想想这里量的是绳子的哪个尺寸。",
+      "reason": "two metres 给出长度。把 long 放在长度后面，two metres long 就是两米长。"
+    },
+    {
+      "word": "may",
+      "ref": "spelling-ay",
+      "sentence": "You may borrow my ruler if you bring it back tomorrow.",
+      "prompt": "只要你明天归还，就可以借我的尺子。填 m 开头的情态动词。",
+      "cue": "borrow",
+      "hint": "说话人正在准许对方做一件事。",
+      "reason": "borrow 是动词原形。You may borrow 表示我允许你借用。"
+    },
+    {
+      "word": "nail",
+      "ref": "spelling-ail",
+      "sentence": "I broke a nail on my thumb while opening the tin.",
+      "prompt": "开罐头时，我把拇指上的一片指甲弄断了。填 n 开头的四字母词。",
+      "cue": "thumb",
+      "hint": "拇指尖上有一片会慢慢长长的硬片。",
+      "reason": "thumb 指拇指，所以这里的 nail 指指甲。a nail 表示一片。"
+    },
+    {
+      "word": "noon",
+      "ref": "spelling-oon",
+      "sentence": "The morning market closes at twelve noon.",
+      "prompt": "早市在中午十二点关门。填四个字母，说明是白天的十二点。",
+      "cue": "twelve",
+      "hint": "想想一天里上午和下午的分界时刻。",
+      "reason": "twelve 可以是白天或夜里的十二点。twelve noon 明确指正午十二点。"
+    },
+    {
+      "word": "past",
+      "ref": "spelling-ast",
+      "sentence": "Old letters tell us about life in the past.",
+      "prompt": "旧信件让我们了解过去的生活。填 p 开头的时间名词。",
+      "cue": "in the",
+      "hint": "这些信里记下的是以前发生的事。",
+      "reason": "旧信让人了解以前的生活。in the past 表示在过去。"
+    },
+    {
+      "word": "pill",
+      "ref": "spelling-ill",
+      "sentence": "The cartoon doctor drew a round pill on the box.",
+      "prompt": "漫画里的医生在盒子上画了一片圆形药片。填 p 开头的四字母名词。",
+      "cue": "round",
+      "hint": "看形状和数量，画的是一片固体药。",
+      "reason": "round 说明形状，a 说明数量。a round pill 就是一片圆形药片。"
+    },
+    {
+      "word": "race",
+      "ref": "spelling-ace",
+      "sentence": "My sister won the hundred-metre race by a second.",
+      "prompt": "姐姐以一秒的优势赢了百米赛跑。填 r 开头的四字母名词。",
+      "cue": "hundred-metre",
+      "hint": "前面说明了比赛的距离，想想运动会上比速度的项目。",
+      "reason": "hundred-metre 修饰比赛项目。the hundred-metre race 指百米赛跑。"
+    },
+    {
+      "word": "rag",
+      "ref": "spelling-ag",
+      "sentence": "He wiped the paint off his hands with an old rag.",
+      "prompt": "他用一块旧抹布擦掉手上的油漆。填 r 开头的三字母名词。",
+      "cue": "old",
+      "hint": "想想用来擦污渍的一小块旧布。",
+      "reason": "old 修饰后面的名词。with an old rag 说明他用一块旧抹布来擦。"
+    },
+    {
+      "word": "rake",
+      "ref": "spelling-ake",
+      "sentence": "Dad used a rake to gather the fallen leaves.",
+      "prompt": "爸爸用耙子把落叶拢起来。填 r 开头的工具名。",
+      "cue": "to gather",
+      "hint": "它有许多并排的长齿，可以把叶子拉向自己。",
+      "reason": "to gather 表示为了收拢。a rake 在这里指一把园艺用的耙子。"
+    },
+    {
+      "word": "rat",
+      "ref": "spelling-at",
+      "sentence": "A large rat slipped under the shed with a crust of bread.",
+      "prompt": "一只大老鼠叼着面包皮钻到了棚屋底下。填 r 开头的三字母动物名。",
+      "cue": "under the shed",
+      "hint": "它是有长尾巴、会啃东西的啮齿动物。",
+      "reason": "under the shed 指棚屋下面。a large rat 是一只个头很大的老鼠。"
+    },
+    {
+      "word": "reach",
+      "ref": "spelling-each",
+      "sentence": "Even on tiptoe, I cannot reach the top shelf.",
+      "prompt": "即使踮起脚，我也够不到最上面的架子。填 r 开头的动词。",
+      "cue": "the top shelf",
+      "hint": "空格后直接接想要碰到的东西。",
+      "reason": "the top shelf 是手想够到的位置。cannot 后接原形 reach，表示够不到。"
+    },
+    {
+      "word": "ring",
+      "ref": "spelling-ing",
+      "sentence": "Did you hear the phone ring at dinner?",
+      "prompt": "晚饭时你听到电话响了吗？填 r 开头的动词原形。",
+      "cue": "at dinner",
+      "hint": "想想来电话时，手机会发出什么声音。",
+      "reason": "at dinner 交代时间。hear the phone ring 表示听见电话响，ring 在这里是动词。"
+    },
+    {
+      "word": "rug",
+      "ref": "spelling-ug",
+      "sentence": "A striped rug lies under the coffee table.",
+      "prompt": "茶几下铺着一块条纹小地毯。填三个字母的名词。",
+      "cue": "under the coffee table",
+      "hint": "它比整间屋子的地面小，可以随时挪动。",
+      "reason": "under the coffee table 说明铺在哪里。a striped rug 指一块条纹小地毯。"
+    },
+    {
+      "word": "sail",
+      "ref": "spelling-ail",
+      "sentence": "The crew raised the sail to catch the wind.",
+      "prompt": "船员们升起船帆来兜住风。填 s 开头的四字母名词。",
+      "cue": "to catch the wind",
+      "hint": "想想桅杆上哪样东西能升起、降下。",
+      "reason": "to catch the wind 说明升起来是为了借风。raise the sail 就是升帆。"
+    },
+    {
+      "word": "same",
+      "ref": "spelling-ame",
+      "sentence": "Both keys open the same door.",
+      "prompt": "两把钥匙都能打开同一扇门。填 s 开头的四字母词。",
+      "cue": "Both keys",
+      "hint": "两把钥匙对应的门只有一扇。",
+      "reason": "Both keys 说的是两把钥匙，door 却是单数。the same door 表示同一扇门。"
+    },
+    {
+      "word": "screen",
+      "ref": "spelling-een",
+      "sentence": "A red dot moved across the computer screen.",
+      "prompt": "一个红点从电脑屏幕上划过。填 s 开头的六字母名词。",
+      "cue": "the computer",
+      "hint": "想想眼睛看着电脑的哪个部分。",
+      "reason": "the computer 说明是哪种设备。computer screen 是显示画面的电脑屏幕。"
+    },
+    {
+      "word": "sick",
+      "ref": "spelling-ick",
+      "sentence": "Our goalkeeper was sick, so she missed the match.",
+      "prompt": "我们的守门员生病了，所以错过了比赛。填 s 开头的四字母形容词。",
+      "cue": "missed the match",
+      "hint": "这里用一个词说明她当时的身体状况。",
+      "reason": "missed the match 是结果，was sick 说明缺席的原因是生病。"
+    },
+    {
+      "word": "side",
+      "ref": "spelling-ide",
+      "sentence": "There is a bakery on the other side of the street.",
+      "prompt": "街道的另一侧有一家面包店。填四个字母的名词。",
+      "cue": "other",
+      "hint": "站在街道这一边，过了马路就到了哪一边？",
+      "reason": "other 表示另一边。on the other side of the street 指在街道对面。"
+    },
+    {
+      "word": "sink",
+      "ref": "spelling-ink",
+      "sentence": "Please rinse your paintbrush in the classroom sink.",
+      "prompt": "请在教室的洗手池里冲洗画笔。填 s 开头的四字母名词。",
+      "cue": "classroom",
+      "hint": "找找教室里装了水龙头和排水口的地方。",
+      "reason": "classroom 说明这个池子在教室里。in the sink 指在水池里。"
+    },
+    {
+      "word": "small",
+      "ref": "spelling-all",
+      "sentence": "The hole is too small for the rabbit to squeeze through.",
+      "prompt": "洞口太小了，兔子挤不过去。填 s 开头的五字母形容词。",
+      "cue": "too",
+      "hint": "兔子的身体比洞口大。",
+      "reason": "too 表示程度超过限度。too small to squeeze through 说明小到钻不过去。"
+    },
+    {
+      "word": "soon",
+      "ref": "spelling-oon",
+      "sentence": "The train will arrive soon, so get ready to board.",
+      "prompt": "火车很快就到，请准备上车。填 s 开头的四字母副词。",
+      "cue": "get ready",
+      "hint": "空格说的是还要等多久。",
+      "reason": "get ready 提醒大家做好准备。will arrive soon 表示很快就会到。"
+    },
+    {
+      "word": "spare",
+      "ref": "spelling-are",
+      "sentence": "I keep a spare key in case I lose mine.",
+      "prompt": "我留了一把备用钥匙，以防自己的那把丢了。填 s 开头的五字母形容词。",
+      "cue": "in case",
+      "hint": "这里形容钥匙是额外准备、留待需要时用的。",
+      "reason": "in case 表示以防。a spare key 就是平时留着备用的钥匙。"
+    },
+    {
+      "word": "spend",
+      "ref": "spelling-end",
+      "sentence": "How much time do you spend on homework each evening?",
+      "prompt": "你每天晚上花多少时间做作业？填 s 开头的动词。",
+      "cue": "on homework",
+      "hint": "这里花的是时间，疑问句里已有助动词。",
+      "reason": "on homework 说明时间用在哪里。spend time on something 表示花时间做某事。"
+    },
+    {
+      "word": "stick",
+      "ref": "spelling-ick",
+      "sentence": "We drew a map in the sand with a stick.",
+      "prompt": "我们用一根木棍在沙地上画地图。填 s 开头的五字母名词。",
+      "cue": "in the sand",
+      "hint": "沙地很软，拿一根从树上掉下来的细棍就能画。",
+      "reason": "in the sand 是画图的地方，with a stick 说明用的是一根木棍。"
+    },
+    {
+      "word": "stool",
+      "ref": "spelling-ool",
+      "sentence": "The little cook stood on a stool to reach the worktop.",
+      "prompt": "小厨师站在一张凳子上，好够到操作台。填 s 开头的五字母名词。",
+      "cue": "to reach the worktop",
+      "hint": "这是一件没有靠背、也能供人坐的小家具。",
+      "reason": "to reach the worktop 说明需要垫高。stood on a stool 表示站在凳子上。"
+    },
+    {
+      "word": "straw",
+      "ref": "spelling-aw",
+      "sentence": "I sipped my milkshake through a paper straw.",
+      "prompt": "我用纸吸管小口喝奶昔。填 s 开头的五字母名词。",
+      "cue": "through",
+      "hint": "纸做的细管一头在杯里，一头在嘴边。",
+      "reason": "through 表示穿过，奶昔从管子中间流过。a paper straw 就是一根纸吸管。"
+    },
+    {
+      "word": "sweep",
+      "ref": "spelling-eep",
+      "sentence": "Could you sweep the floor before we roll out the mat?",
+      "prompt": "铺垫子前，你能扫一下地吗？填 s 开头的动词。",
+      "cue": "the floor",
+      "hint": "想想拿扫帚清理地板要做什么。",
+      "reason": "the floor 是清扫的对象。Could you 后接动词原形，sweep the floor 表示扫地。"
+    },
+    {
+      "word": "swing",
+      "ref": "spelling-ing",
+      "sentence": "Dad gave me a gentle push on the swing.",
+      "prompt": "我坐在秋千上，爸爸轻轻推了我一下。填 s 开头的五字母名词。",
+      "cue": "a gentle push",
+      "hint": "想一想公园里哪种座椅会来回摆动。",
+      "reason": "a gentle push 是轻轻一推，正好让秋千荡起来。on the swing 表示在秋千上。"
+    },
+    {
+      "word": "tag",
+      "ref": "spelling-ag",
+      "sentence": "Check the price tag before you buy the scarf.",
+      "prompt": "买围巾前，先看看价签。填 t 开头的三字母名词。",
+      "cue": "price",
+      "hint": "价格通常印在挂在商品上的小牌子上。",
+      "reason": "price 表示价格，price tag 合起来就是标价的标签。"
+    },
+    {
+      "word": "tame",
+      "ref": "spelling-ame",
+      "sentence": "In the story, a girl tries to tame a wild horse.",
+      "prompt": "故事里，一个女孩试着驯服一匹野马。填 t 开头的动词。",
+      "cue": "a wild horse",
+      "hint": "想想怎样用一个动作表示让野马变得温顺。",
+      "reason": "a wild horse 是一匹野马。tries to 后接动词原形，tame 表示驯服。"
+    },
+    {
+      "word": "tap",
+      "ref": "spelling-ap",
+      "sentence": "Please tap the picture once to hear its name.",
+      "prompt": "请轻点一下图片，听听它的名字。填三个字母的动词。",
+      "cue": "once",
+      "hint": "用指尖在屏幕上短暂地碰一下。",
+      "reason": "once 说明只点一下。tap the picture 指用手指轻点图片。"
+    },
+    {
+      "word": "ten",
+      "ref": "spelling-en",
+      "sentence": "There are ten players in two teams of five.",
+      "prompt": "两队各五人，一共有多少名队员？用英语单词写出总数。",
+      "cue": "two teams of five",
+      "hint": "把每队的人数相加，填一个基数词。",
+      "reason": "two teams of five 表示两队各五人。五加五得十，填 ten。"
+    },
+    {
+      "word": "test",
+      "ref": "spelling-est",
+      "sentence": "We have a spelling test every Friday.",
+      "prompt": "我们每周五有一次拼写测验。填 t 开头的四字母名词。",
+      "cue": "every Friday",
+      "hint": "冠词表示一次，这里问的是一种课堂活动。",
+      "reason": "every Friday 表明每周都举行。a spelling test 指一次拼写测验，test 在这里是名词。"
+    },
+    {
+      "word": "three",
+      "ref": "spelling-ee",
+      "sentence": "A triangle has three sides.",
+      "prompt": "三角形有几条边？用英语单词写出数量。",
+      "cue": "sides",
+      "hint": "数一数，从一个角出发沿边走一圈，要走几段？",
+      "reason": "sides 表示边。三角形有三条边，所以填基数词 three。"
+    },
+    {
+      "word": "throat",
+      "ref": "spelling-oat",
+      "sentence": "After cheering all afternoon, I had a sore throat.",
+      "prompt": "喊了一下午加油后，我的喉咙疼了。填 th 开头的身体部位。",
+      "cue": "sore",
+      "hint": "长时间大声说话后，吞咽时可能会觉得这里不舒服。",
+      "reason": "sore 表示疼痛的。a sore throat 是喉咙痛的常用说法。"
+    },
+    {
+      "word": "top",
+      "ref": "spelling-op",
+      "sentence": "A tiny flag flew at the top of the tower.",
+      "prompt": "一面小旗在塔顶飘扬。填 t 开头的三字母名词。",
+      "cue": "of the tower",
+      "hint": "想想旗子通常挂在塔的最高处还是最下面。",
+      "reason": "of the tower 说明是塔的哪个部分。at the top of the tower 表示在塔顶。"
+    },
+    {
+      "word": "twice",
+      "ref": "spelling-ice",
+      "sentence": "I brush my teeth twice a day, once in the morning and once at night.",
+      "prompt": "我早晚各刷一次牙，一天共刷两次。用一个副词填空。",
+      "cue": "once in the morning",
+      "hint": "把两次动作合起来说，填 t 开头的五字母单词。",
+      "reason": "once in the morning 是早晨一次，加上晚上一次，合起来是 twice a day。"
+    },
+    {
+      "word": "van",
+      "ref": "spelling-an",
+      "sentence": "We loaded the boxes into a delivery van.",
+      "prompt": "我们把箱子装进一辆送货的厢式货车。填 v 开头的三字母名词。",
+      "cue": "delivery",
+      "hint": "它的车厢有顶有门，常在城里送包裹。",
+      "reason": "delivery 说明车的用途。a delivery van 指一辆送货的厢式货车。"
+    },
+    {
+      "word": "wag",
+      "ref": "spelling-ag",
+      "sentence": "The puppies wag their tails when they see us.",
+      "prompt": "小狗们看见我们就摇尾巴。填 w 开头的三字母动词。",
+      "cue": "their tails",
+      "hint": "主语是多只小狗，后面是它们的尾巴。",
+      "reason": "their tails 指小狗们的尾巴。主语是复数，直接用 wag 表示来回摇。"
+    },
+    {
+      "word": "wall",
+      "ref": "spelling-all",
+      "sentence": "A climbing rose grew up the wall of our house.",
+      "prompt": "一株蔷薇顺着我们家的外墙向上生长。填 w 开头的名词。",
+      "cue": "up the",
+      "hint": "它从房子下方一直延伸到屋顶，能让植物攀附。",
+      "reason": "up the 表示沿着某物往上。up the wall 指顺着墙向上。"
+    },
+    {
+      "word": "west",
+      "ref": "spelling-est",
+      "sentence": "On our map, north is up and west is to the left.",
+      "prompt": "我们的地图上方是北，左边是西。填 w 开头的方向词。",
+      "cue": "north is up",
+      "hint": "把地图转到上北下南，看看东方的对面。",
+      "reason": "north is up 说明这幅地图的方向。上北下南时，左边是西方 west。"
+    },
+    {
+      "word": "wide",
+      "ref": "spelling-ide",
+      "sentence": "Is the doorway wide enough for the piano?",
+      "prompt": "门口够宽，能让钢琴通过吗？填 w 开头的形容词。",
+      "cue": "enough for",
+      "hint": "要比较钢琴和门框左右两边之间的距离。",
+      "reason": "enough for 放在形容词后。wide enough for the piano 表示宽到足以让钢琴通过。"
+    },
+    {
+      "word": "wrong",
+      "ref": "spelling-ong",
+      "sentence": "We got on the wrong bus and ended up at the zoo.",
+      "prompt": "我们上错了公交车，结果到了动物园。填 w 开头的形容词。",
+      "cue": "ended up",
+      "hint": "车开到了意料之外的地方，想想我们选的车出了什么问题。",
+      "reason": "ended up 表示最后到了某处。the wrong bus 指与原本要搭的车不符的那辆车。"
+    },
+    {
+      "word": "zip",
+      "ref": "spelling-ip",
+      "sentence": "The zip on my suitcase got stuck halfway.",
+      "prompt": "行李箱上的拉链拉到一半卡住了。用英式英语，填三个字母。",
+      "cue": "got stuck",
+      "hint": "想想箱子上用来把两排小齿合在一起的装置。",
+      "reason": "got stuck 表示卡住了。英式英语常用 zip 表示拉链。"
+    },
+    {
+      "word": "bang",
+      "ref": "spelling-ang",
+      "sentence": "The door slammed shut with a loud bang.",
+      "prompt": "门砰的一声重重关上了。用 b 开头的四字母名词写出声音。",
+      "cue": "with a loud",
+      "hint": "门撞上门框时会突然发出一声巨响。",
+      "reason": "with a loud 后面要接表示声音的名词。with a loud bang 就是伴随着砰的一声巨响。"
+    },
+    {
+      "word": "beep",
+      "ref": "spelling-eep",
+      "sentence": "The timer will beep when the eggs are ready.",
+      "prompt": "鸡蛋煮好时，计时器会嘟嘟响。填 b 开头的四字母动词。",
+      "cue": "when the eggs are ready",
+      "hint": "用一个动词表示机器发出短促的提示音。",
+      "reason": "when the eggs are ready 说明了响铃的时机。will 后接原形 beep。"
+    },
+    {
+      "word": "blow",
+      "ref": "spelling-ow",
+      "sentence": "Can you blow bubbles with this little wand?",
+      "prompt": "你能用这根小棒吹泡泡吗？填 b 开头的四字母动词。",
+      "cue": "bubbles",
+      "hint": "用嘴朝蘸了肥皂水的圆环送气。",
+      "reason": "bubbles 是泡泡。can 后接动词原形，blow bubbles 是吹泡泡。"
+    },
+    {
+      "word": "fall",
+      "ref": "spelling-all",
+      "sentence": "Ripe apples sometimes fall from the tree on windy days.",
+      "prompt": "刮风时，熟苹果有时会从树上掉下来。填 f 开头的动词。",
+      "cue": "from the tree",
+      "hint": "主语是多个苹果，写出它们从高处往下运动的动作。",
+      "reason": "from the tree 表示从树上。主语 apples 是复数，描述经常发生的事用 fall。"
+    },
+    {
+      "word": "hit",
+      "ref": "spelling-it",
+      "sentence": "Use the bat to hit the ball over the fence.",
+      "prompt": "用球棒把球击过围栏。填 h 开头的三字母动词。",
+      "cue": "over the fence",
+      "hint": "球棒要先碰到球，才能让它飞出去。",
+      "reason": "over the fence 说明球要越过围栏。hit the ball 表示击球。"
+    },
+    {
+      "word": "keep",
+      "ref": "spelling-eep",
+      "sentence": "Please keep the lid closed until the light turns green.",
+      "prompt": "绿灯亮起前，请一直盖好盖子。填 k 开头的四字母动词。",
+      "cue": "closed",
+      "hint": "盖子已经关好，要让它继续处于这个状态。",
+      "reason": "closed 表示盖子所处的状态。keep the lid closed 就是让盖子一直关着。"
+    },
+    {
+      "word": "pick",
+      "ref": "spelling-ick",
+      "sentence": "We went to the orchard to pick pears for a pie.",
+      "prompt": "我们去果园摘梨，准备用来做馅饼。填 p 开头的四字母动词。",
+      "cue": "pears",
+      "hint": "梨还长在树上，要亲手把它们取下来。",
+      "reason": "pears 指梨。to pick pears 说明去果园的目的，就是摘梨。"
+    },
+    {
+      "word": "place",
+      "ref": "spelling-ace",
+      "sentence": "This bench is a quiet place to read.",
+      "prompt": "这张长椅是个安静的读书地方。填 p 开头的五字母名词。",
+      "cue": "quiet",
+      "hint": "空格后面的动作说明可以在这里做什么。",
+      "reason": "quiet 描写地点的特点。a quiet place to read 指可以安静读书的地方。"
+    },
+    {
+      "word": "quite",
+      "ref": "spelling-ite",
+      "sentence": "The hill looks low, but the climb is quite steep.",
+      "prompt": "小山看着不高，爬起来却相当陡。填 q 开头的副词。",
+      "cue": "but",
+      "hint": "空格后是形容词，需要一个表示程度的词。",
+      "reason": "but 提醒我们留意前后感受的差别。quite 修饰 steep，表示相当陡。"
+    },
+    {
+      "word": "those",
+      "ref": "spelling-ose",
+      "sentence": "Can you see those boats over there?",
+      "prompt": "你能看见远处的那些船吗？填 th 开头的指示词。",
+      "cue": "boats",
+      "hint": "看看名词是不是复数，再看船离说话人远不远。",
+      "reason": "boats 是复数，over there 表示在远处。用 those 指远处的那些船。"
+    },
+    {
+      "word": "way",
+      "ref": "spelling-ay",
+      "sentence": "Could you show me the way to the station?",
+      "prompt": "你能给我指一下去车站的路吗？填 w 开头的三字母名词。",
+      "cue": "to the station",
+      "hint": "空格后跟着要去的目的地。",
+      "reason": "to the station 指出去哪里。the way to the station 是去车站的路。"
+    },
+    {
+      "word": "will",
+      "ref": "spelling-ill",
+      "sentence": "Our class will visit the science museum next Tuesday.",
+      "prompt": "我们班下周二将参观科学博物馆。填 w 开头的助动词。",
+      "cue": "next Tuesday",
+      "hint": "时间还没到，空格后面是动词原形。",
+      "reason": "next Tuesday 指将来的时间。will visit 表示将要参观。"
+    },
+    {
+      "word": "year",
+      "ref": "spelling-ear",
+      "sentence": "There are twelve months in a year.",
+      "prompt": "一年有十二个月。填 y 开头的时间单位。",
+      "cue": "twelve months",
+      "hint": "把春夏秋冬都经历一遍，大约经过多久？",
+      "reason": "twelve months 就是十二个月。a year 表示一年。"
+    },
+    {
+      "word": "can",
+      "ref": "spelling-an",
+      "sentence": "I rinsed the empty can of beans.",
+      "prompt": "我把装过豆子的空罐头盒冲洗干净。以 c 开头，共 3 个字母。",
+      "cue": "beans",
+      "hint": "留意“罐头盒”这个意思。读一读 fan，要找的词也以 /æn/ 收尾。",
+      "reason": "豆子吃完还可以冲洗的是容器，这里的词是名词。"
+    },
+    {
+      "word": "man",
+      "ref": "spelling-an",
+      "sentence": "The man with the grey beard is my uncle.",
+      "prompt": "留着灰胡子的那个男人是我叔叔。以 m 开头，共 3 个字母。",
+      "cue": "grey beard",
+      "hint": "留意“男人”这个意思。读一读 can，要找的词也以 /æn/ 收尾。",
+      "reason": "胡子描述的是一位成年男性，后面的动词也是单数。"
+    },
+    {
+      "word": "lap",
+      "ref": "spelling-ap",
+      "sentence": "The kitten curled up on my lap as I sat down.",
+      "prompt": "我一坐下，小猫就蜷在我腿上。以 l 开头，共 3 个字母。",
+      "cue": "sat down",
+      "hint": "留意“坐下时的大腿面”这个意思。读一读 cap，要找的词也以 /æp/ 收尾。",
+      "reason": "坐下后两条大腿上面形成的平面正好能让小猫躺下。"
+    },
+    {
+      "word": "sack",
+      "ref": "spelling-ack",
+      "sentence": "We filled a sack with potatoes.",
+      "prompt": "我们用土豆装满了一只大袋子。以 s 开头，共 4 个字母。",
+      "cue": "potatoes",
+      "hint": "留意“大袋子”这个意思。读一读 back，要找的词也以 /æk/ 收尾。",
+      "reason": "装得下这么多土豆，得用结实的大口袋。"
+    },
+    {
+      "word": "rack",
+      "ref": "spelling-ack",
+      "sentence": "Put the wet plates on the rack to dry.",
+      "prompt": "把湿盘子放在架子上晾干。以 r 开头，共 4 个字母。",
+      "cue": "wet plates",
+      "hint": "留意“架子”这个意思。读一读 back，要找的词也以 /æk/ 收尾。",
+      "reason": "盘子要立起来沥水，得用能把它们支起来的架子。"
+    },
+    {
+      "word": "mad",
+      "ref": "spelling-ad",
+      "sentence": "Dad was mad because I broke my promise.",
+      "prompt": "我没守约，爸爸生气了。以 m 开头，共 3 个字母。",
+      "cue": "broke my promise",
+      "hint": "留意“生气的”这个意思。读一读 dad，要找的词也以 /æd/ 收尾。",
+      "reason": "没遵守约定让爸爸动了气，这里写描述情绪的形容词。"
+    },
+    {
+      "word": "ham",
+      "ref": "spelling-am",
+      "sentence": "I put a slice of ham in my sandwich.",
+      "prompt": "我往三明治里夹了一片火腿。以 h 开头，共 3 个字母。",
+      "cue": "sandwich",
+      "hint": "留意“火腿”这个意思。读一读 jam，要找的词也以 /æm/ 收尾。",
+      "reason": "夹在面包中间的是切成薄片的熟肉。"
+    },
+    {
+      "word": "ram",
+      "ref": "spelling-am",
+      "sentence": "The ram stood between two ewes.",
+      "prompt": "那只公羊站在两只母羊中间。以 r 开头，共 3 个字母。",
+      "cue": "ewes",
+      "hint": "留意“公羊”这个意思。读一读 jam，要找的词也以 /æm/ 收尾。",
+      "reason": "同属羊群，句中另外两只是雌性，空格处填雄性的名称。"
+    },
+    {
+      "word": "slam",
+      "ref": "spelling-am",
+      "sentence": "Please do not slam the door when the baby is asleep.",
+      "prompt": "宝宝睡着了，关门时请别弄出砰的一声。以 s 开头，共 4 个字母。",
+      "cue": "door",
+      "hint": "留意“砰地关上”这个意思。读一读 jam，要找的词也以 /æm/ 收尾。",
+      "reason": "这里强调猛地把门关上会发出响声。"
+    },
+    {
+      "word": "dash",
+      "ref": "spelling-ash",
+      "sentence": "We had to dash to catch the last bus.",
+      "prompt": "为了赶上末班车，我们得猛冲过去。以 d 开头，共 4 个字母。",
+      "cue": "catch the last bus",
+      "hint": "留意“猛冲”这个意思。读一读 cash，要找的词也以 /æʃ/ 收尾。",
+      "reason": "眼看末班车就要开了，得突然加速跑过去。"
+    },
+    {
+      "word": "crash",
+      "ref": "spelling-ash",
+      "sentence": "Did the cart crash into the wall?",
+      "prompt": "手推车撞上墙了吗？以 c 开头，共 5 个字母。",
+      "cue": "the wall",
+      "hint": "留意“撞击”这个意思。读一读 cash，要找的词也以 /æʃ/ 收尾。",
+      "reason": "墙挡住了车，动词后接 into 表示撞上什么。"
+    },
+    {
+      "word": "tank",
+      "ref": "spelling-ank",
+      "sentence": "The rainwater flows into a tank behind the house.",
+      "prompt": "雨水流进了屋后的水箱。以 t 开头，共 4 个字母。",
+      "cue": "rainwater",
+      "hint": "留意“水箱”这个意思。读一读 bank，要找的词也以 /æŋk/ 收尾。",
+      "reason": "顺着管子流来的雨水需要一个储水容器。"
+    },
+    {
+      "word": "sank",
+      "ref": "spelling-ank",
+      "sentence": "My key sank to the bottom of the pond.",
+      "prompt": "我的钥匙沉到了池底。以 s 开头，共 4 个字母。",
+      "cue": "bottom of the pond",
+      "hint": "留意“沉了下去”这个意思。读一读 bank，要找的词也以 /æŋk/ 收尾。",
+      "reason": "钥匙已经到了水底，动词要用过去式。"
+    },
+    {
+      "word": "blank",
+      "ref": "spelling-ank",
+      "sentence": "Please leave the last page blank for notes.",
+      "prompt": "请把最后一页留白，用来记笔记。以 b 开头，共 5 个字母。",
+      "cue": "page",
+      "hint": "留意“空白的”这个意思。读一读 bank，要找的词也以 /æŋk/ 收尾。",
+      "reason": "要留着以后写笔记，现在这一页就得空着。"
+    },
+    {
+      "word": "hang",
+      "ref": "spelling-ang",
+      "sentence": "We can hang the lantern from a branch.",
+      "prompt": "我们可以把灯笼挂在树枝上。以 h 开头，共 4 个字母。",
+      "cue": "branch",
+      "hint": "留意“悬挂”这个意思。读一读 bang，要找的词也以 /æŋ/ 收尾。",
+      "reason": "树枝在上，灯笼从下面垂下来，用表示悬挂的动词。"
+    },
+    {
+      "word": "gang",
+      "ref": "spelling-ang",
+      "sentence": "A gang of thieves stole the paintings.",
+      "prompt": "一伙小偷盗走了那些画。以 g 开头，共 4 个字母。",
+      "cue": "thieves",
+      "hint": "留意“一伙人”这个意思。读一读 bang，要找的词也以 /æŋ/ 收尾。",
+      "reason": "几个小偷结伙行动，空格处是指这一伙人的集合名词。"
+    },
+    {
+      "word": "cast",
+      "ref": "spelling-ast",
+      "sentence": "Can you cast your fishing line across the stream?",
+      "prompt": "你能把钓线抛到小溪对岸吗？以 c 开头，共 4 个字母。",
+      "cue": "fishing line",
+      "hint": "留意“投掷”这个意思。读一读 fast，要找的词也以 /ɑːst/ 收尾。",
+      "reason": "钓鱼时要把带钩的线向远处抛出去。"
+    },
+    {
+      "word": "blast",
+      "ref": "spelling-ast",
+      "sentence": "A blast of icy wind blew my hat off.",
+      "prompt": "一阵刺骨的强风吹掉了我的帽子。以 b 开头，共 5 个字母。",
+      "cue": "icy wind",
+      "hint": "留意“一阵强风”这个意思。读一读 fast，要找的词也以 /ɑːst/ 收尾。",
+      "reason": "风来得又急又猛，足以吹掉帽子，填表示一阵强风的名词。"
+    },
+    {
+      "word": "den",
+      "ref": "spelling-en",
+      "sentence": "The fox carried a rabbit back to its underground den.",
+      "prompt": "狐狸把一只兔子带回了地下的窝。以 d 开头，共 3 个字母。",
+      "cue": "underground",
+      "hint": "留意“兽窝”这个意思。读一读 pen，要找的词也以 /en/ 收尾。",
+      "reason": "狐狸在地下栖身的地方叫兽窝。"
+    },
+    {
+      "word": "men",
+      "ref": "spelling-en",
+      "sentence": "Two men were shaving at the sinks.",
+      "prompt": "两个男人正在洗手池边刮胡子。以 m 开头，共 3 个字母。",
+      "cue": "shaving",
+      "hint": "留意“男人们”这个意思。读一读 pen，要找的词也以 /en/ 收尾。",
+      "reason": "有两位成年男性，名词要用不规则复数。"
+    },
+    {
+      "word": "get",
+      "ref": "spelling-et",
+      "sentence": "Will each runner get a medal?",
+      "prompt": "每个跑步选手都会得到一枚奖牌吗？以 g 开头，共 3 个字母。",
+      "cue": "medal",
+      "hint": "留意“得到”这个意思。读一读 pet，要找的词也以 /et/ 收尾。",
+      "reason": "奖牌是选手能领到的东西，情态动词后写动词原形。"
+    },
+    {
+      "word": "jet",
+      "ref": "spelling-et",
+      "sentence": "A passenger jet took off from the runway.",
+      "prompt": "一架喷气式客机从跑道上起飞了。以 j 开头，共 3 个字母。",
+      "cue": "took off",
+      "hint": "留意“喷气式飞机”这个意思。读一读 pet，要找的词也以 /et/ 收尾。",
+      "reason": "跑道和起飞指向飞机，这里特指用喷气发动机的那种。"
+    },
+    {
+      "word": "well",
+      "ref": "spelling-ell",
+      "sentence": "She lowered a bucket into the well for water.",
+      "prompt": "她把水桶放进井里打水。以 w 开头，共 4 个字母。",
+      "cue": "bucket",
+      "hint": "留意“水井”这个意思。读一读 bell，要找的词也以 /el/ 收尾。",
+      "reason": "要把桶往下放才能打到水，空格里填取地下水的设施。"
+    },
+    {
+      "word": "tell",
+      "ref": "spelling-ell",
+      "sentence": "Please tell me what happened at lunch.",
+      "prompt": "请告诉我午饭时发生了什么。以 t 开头，共 4 个字母。",
+      "cue": "what happened",
+      "hint": "留意“告诉”这个意思。读一读 bell，要找的词也以 /el/ 收尾。",
+      "reason": "后面先说听的人，再说要告知的事情。"
+    },
+    {
+      "word": "smell",
+      "ref": "spelling-ell",
+      "sentence": "I can smell fresh bread from across the street.",
+      "prompt": "隔着街我就能闻到新鲜面包的香味。以 s 开头，共 5 个字母。",
+      "cue": "fresh bread",
+      "hint": "留意“闻到”这个意思。读一读 bell，要找的词也以 /el/ 收尾。",
+      "reason": "面包还在街对面，先传来的是香气。"
+    },
+    {
+      "word": "best",
+      "ref": "spelling-est",
+      "sentence": "This is the best of all the pies we tasted.",
+      "prompt": "这是我们尝过的所有馅饼中最好的。以 b 开头，共 4 个字母。",
+      "cue": "of all",
+      "hint": "留意“最好的”这个意思。读一读 nest，要找的词也以 /est/ 收尾。",
+      "reason": "在全部馅饼里排名第一，要用最高级。"
+    },
+    {
+      "word": "fed",
+      "ref": "spelling-ed",
+      "sentence": "We fed the ducks yesterday before lunch.",
+      "prompt": "昨天午饭前我们喂了鸭子。以 f 开头，共 3 个字母。",
+      "cue": "yesterday",
+      "hint": "留意“喂了”这个意思。读一读 bed，要找的词也以 /ed/ 收尾。",
+      "reason": "昨天已经把食物给了鸭子，动词要用过去式。"
+    },
+    {
+      "word": "shed",
+      "ref": "spelling-ed",
+      "sentence": "Grandpa keeps his garden tools in a wooden shed.",
+      "prompt": "爷爷把园艺工具放在一间木头棚屋里。以 s 开头，共 4 个字母。",
+      "cue": "garden tools",
+      "hint": "留意“小棚屋”这个意思。读一读 bed，要找的词也以 /ed/ 收尾。",
+      "reason": "花园里存放锄头等工具的小屋常是简易棚屋。"
+    },
+    {
+      "word": "bend",
+      "ref": "spelling-end",
+      "sentence": "Can you bend this wire into a circle?",
+      "prompt": "你能把这根金属丝弯成圆圈吗？以 b 开头，共 4 个字母。",
+      "cue": "circle",
+      "hint": "留意“弯曲”这个意思。读一读 lend，要找的词也以 /end/ 收尾。",
+      "reason": "直的金属丝要变成圆圈，先得把它弄弯。"
+    },
+    {
+      "word": "went",
+      "ref": "spelling-ent",
+      "sentence": "We went to the aquarium last Friday.",
+      "prompt": "上周五我们去了水族馆。以 w 开头，共 4 个字母。",
+      "cue": "last Friday",
+      "hint": "留意“去了”这个意思。读一读 tent，要找的词也以 /ent/ 收尾。",
+      "reason": "上周五是过去的时间，表示去某处的动词要变成过去式。"
+    },
+    {
+      "word": "bent",
+      "ref": "spelling-ent",
+      "sentence": "The wheel has a bent spoke.",
+      "prompt": "这个车轮有一根弯曲的辐条。以 b 开头，共 4 个字母。",
+      "cue": "wheel",
+      "hint": "留意“弯曲的”这个意思。读一读 tent，要找的词也以 /ent/ 收尾。",
+      "reason": "这里描述车轮上一根辐条已经变弯的状态。"
+    },
+    {
+      "word": "rent",
+      "ref": "spelling-ent",
+      "sentence": "Does the monthly rent include water bills?",
+      "prompt": "每月的房租包括水费吗？以 r 开头，共 4 个字母。",
+      "cue": "include water bills",
+      "hint": "留意“租金”这个意思。读一读 tent，要找的词也以 /ent/ 收尾。",
+      "reason": "水费可能包含在每月付给房东的费用里。"
+    },
+    {
+      "word": "press",
+      "ref": "spelling-ess",
+      "sentence": "Please press the green button to start.",
+      "prompt": "请按绿色按钮启动。以 p 开头，共 5 个字母。",
+      "cue": "button",
+      "hint": "留意“按压”这个意思。读一读 dress，要找的词也以 /es/ 收尾。",
+      "reason": "按钮是手指向下按的对象，这里用动词原形。"
+    },
+    {
+      "word": "mess",
+      "ref": "spelling-ess",
+      "sentence": "The puppies made a mess of the tidy kitchen.",
+      "prompt": "小狗们把整洁的厨房弄得一团糟。以 m 开头，共 4 个字母。",
+      "cue": "tidy kitchen",
+      "hint": "留意“一团糟”这个意思。读一读 dress，要找的词也以 /es/ 收尾。",
+      "reason": "原本整洁的厨房被弄乱了，和 made a 连用表示弄得乱七八糟。"
+    },
+    {
+      "word": "wig",
+      "ref": "spelling-ig",
+      "sentence": "The actor took off his curly wig after the play.",
+      "prompt": "演出结束后，演员摘下了卷发假发。以 w 开头，共 3 个字母。",
+      "cue": "after the play",
+      "hint": "留意“假发”这个意思。读一读 pig，要找的词也以 /ɪɡ/ 收尾。",
+      "reason": "演完能整顶摘掉的卷发是表演道具。"
+    },
+    {
+      "word": "tin",
+      "ref": "spelling-in",
+      "sentence": "We keep biscuits in a square tin.",
+      "prompt": "我们用方形金属罐装饼干。以 t 开头，共 3 个字母。",
+      "cue": "biscuits",
+      "hint": "留意“金属罐”这个意思。读一读 pin，要找的词也以 /ɪn/ 收尾。",
+      "reason": "装饼干用的是带盖的金属容器，这里用可数名词。"
+    },
+    {
+      "word": "bit",
+      "ref": "spelling-it",
+      "sentence": "A tiny bit of glass was still on the floor.",
+      "prompt": "地板上还有一小块玻璃。以 b 开头，共 3 个字母。",
+      "cue": "glass",
+      "hint": "留意“一小块”这个意思。读一读 sit，要找的词也以 /ɪt/ 收尾。",
+      "reason": "玻璃在这里指材料，前面用表示一小块的词来计量。"
+    },
+    {
+      "word": "link",
+      "ref": "spelling-ink",
+      "sentence": "A new bridge will link the two islands.",
+      "prompt": "一座新桥将把两座岛连接起来。以 l 开头，共 4 个字母。",
+      "cue": "two islands",
+      "hint": "留意“连接”这个意思。读一读 pink，要找的词也以 /ɪŋk/ 收尾。",
+      "reason": "桥把原本分开的两地连通，空格处用动词原形。"
+    },
+    {
+      "word": "king",
+      "ref": "spelling-ing",
+      "sentence": "The prince became king when his father gave up the throne.",
+      "prompt": "父亲退位后，王子当上了国王。以 k 开头，共 4 个字母。",
+      "cue": "gave up the throne",
+      "hint": "留意“国王”这个意思。读一读 ring，要找的词也以 /ɪŋ/ 收尾。",
+      "reason": "王子继承王位，空格里写他成为君主后的称号。"
+    },
+    {
+      "word": "squish",
+      "ref": "spelling-ish",
+      "sentence": "Do not squish the grapes under the books.",
+      "prompt": "别把书底下的葡萄压扁了。以 s 开头，共 6 个字母。",
+      "cue": "grapes",
+      "hint": "留意“挤扁”这个意思。读一读 fish，要找的词也以 /ɪʃ/ 收尾。",
+      "reason": "柔软的葡萄被重物一挤就会变扁。"
+    },
+    {
+      "word": "kid",
+      "ref": "spelling-id",
+      "sentence": "A kid in my class can juggle six balls.",
+      "prompt": "我班上有个小孩能同时抛接六个球。以 k 开头，共 3 个字母。",
+      "cue": "class",
+      "hint": "留意“小孩”这个意思。读一读 lid，要找的词也以 /ɪd/ 收尾。",
+      "reason": "这里说的是同班的孩子，用口语里的单数名词。"
+    },
+    {
+      "word": "did",
+      "ref": "spelling-id",
+      "sentence": "I did my homework before dinner yesterday.",
+      "prompt": "昨天晚饭前我做了作业。以 d 开头，共 3 个字母。",
+      "cue": "homework",
+      "hint": "留意“做了”这个意思。读一读 kid，要找的词也以 /ɪd/ 收尾。",
+      "reason": "做作业的动作发生在昨天，要用过去式。"
+    },
+    {
+      "word": "slid",
+      "ref": "spelling-id",
+      "sentence": "The penguin slid down the icy slope on its belly.",
+      "prompt": "企鹅肚皮贴着冰坡滑了下去。以 s 开头，共 4 个字母。",
+      "cue": "icy slope",
+      "hint": "留意“滑动了”这个意思。读一读 kid，要找的词也以 /ɪd/ 收尾。",
+      "reason": "冰面很滑，这里叙述企鹅已经完成的动作。"
+    },
+    {
+      "word": "log",
+      "ref": "spelling-og",
+      "sentence": "We sat on a log beside the campfire.",
+      "prompt": "我们坐在篝火旁的一段圆木上。以 l 开头，共 3 个字母。",
+      "cue": "campfire",
+      "hint": "留意“圆木”这个意思。读一读 dog，要找的词也以 /ɒɡ/ 收尾。",
+      "reason": "野外能当长凳的，是锯下来的一段树干。"
+    },
+    {
+      "word": "jog",
+      "ref": "spelling-og",
+      "sentence": "We jog at a slow pace before practice.",
+      "prompt": "训练前我们慢跑热身。以 j 开头，共 3 个字母。",
+      "cue": "slow pace",
+      "hint": "留意“慢跑”这个意思。读一读 dog，要找的词也以 /ɒɡ/ 收尾。",
+      "reason": "这是速度放缓的跑步动作，主语是我们。"
+    },
+    {
+      "word": "pop",
+      "ref": "spelling-op",
+      "sentence": "The balloon burst with a loud pop.",
+      "prompt": "气球啪的一声爆了。以 p 开头，共 3 个字母。",
+      "cue": "loud",
+      "hint": "留意“啪的一声”这个意思。读一读 top，要找的词也以 /ɒp/ 收尾。",
+      "reason": "气球突然破裂，发出短促响亮的爆裂声。"
+    },
+    {
+      "word": "lot",
+      "ref": "spelling-ot",
+      "sentence": "The first lot of tickets sold out in minutes.",
+      "prompt": "第一批票几分钟就卖完了。以 l 开头，共 3 个字母。",
+      "cue": "tickets",
+      "hint": "留意“一批”这个意思。读一读 hot，要找的词也以 /ɒt/ 收尾。",
+      "reason": "票分批出售，序数词后面指其中的一批。"
+    },
+    {
+      "word": "spot",
+      "ref": "spelling-ot",
+      "sentence": "The white rabbit has a black spot on its nose.",
+      "prompt": "白兔的鼻子上有一个黑斑点。以 s 开头，共 4 个字母。",
+      "cue": "black",
+      "hint": "留意“斑点”这个意思。读一读 hot，要找的词也以 /ɒt/ 收尾。",
+      "reason": "颜色词后面要填白兔身上那一小块斑纹。"
+    },
+    {
+      "word": "gong",
+      "ref": "spelling-ong",
+      "sentence": "She struck the gong with a padded mallet.",
+      "prompt": "她用包着软垫的槌子敲锣。以 g 开头，共 4 个字母。",
+      "cue": "padded mallet",
+      "hint": "留意“锣”这个意思。读一读 song，要找的词也以 /ɒŋ/ 收尾。",
+      "reason": "用槌子敲响的这件乐器是一面金属圆盘。"
+    },
+    {
+      "word": "loss",
+      "ref": "spelling-oss",
+      "sentence": "The flood caused a huge loss to local farmers.",
+      "prompt": "洪水给当地农民造成了巨大损失。以 l 开头，共 4 个字母。",
+      "cue": "local farmers",
+      "hint": "留意“损失”这个意思。读一读 boss，要找的词也以 /ɒs/ 收尾。",
+      "reason": "庄稼受灾，农民因此蒙受经济损失。"
+    },
+    {
+      "word": "boss",
+      "ref": "spelling-oss",
+      "sentence": "My boss owns the bakery where I work.",
+      "prompt": "我的老板就是我上班的那家面包店的店主。以 b 开头，共 4 个字母。",
+      "cue": "bakery",
+      "hint": "留意“老板”这个意思。读一读 loss，要找的词也以 /ɒs/ 收尾。",
+      "reason": "拥有这家店又雇用我的人就是老板。"
+    },
+    {
+      "word": "floss",
+      "ref": "spelling-oss",
+      "sentence": "I use dental floss to clean between my teeth.",
+      "prompt": "我用牙线清洁牙缝。以 f 开头，共 5 个字母。",
+      "cue": "between my teeth",
+      "hint": "留意“牙线”这个意思。读一读 boss，要找的词也以 /ɒs/ 收尾。",
+      "reason": "清洁牙齿之间的细缝，用的是能穿过去的细线。"
+    },
+    {
+      "word": "plug",
+      "ref": "spelling-ug",
+      "sentence": "Pull the plug out of the socket.",
+      "prompt": "把插头从插座里拔出来。以 p 开头，共 4 个字母。",
+      "cue": "socket",
+      "hint": "留意“插头”这个意思。读一读 bug，要找的词也以 /ʌɡ/ 收尾。",
+      "reason": "与插座配合的是电线末端可以插拔的部分。"
+    },
+    {
+      "word": "fun",
+      "ref": "spelling-un",
+      "sentence": "We had so much fun building sandcastles.",
+      "prompt": "我们堆沙堡时收获了许多乐趣。以 f 开头，共 3 个字母。",
+      "cue": "building sandcastles",
+      "hint": "留意“乐趣”这个意思。读一读 sun，要找的词也以 /ʌn/ 收尾。",
+      "reason": "堆沙堡带来快乐，much 后接不可数名词。"
+    },
+    {
+      "word": "spun",
+      "ref": "spelling-un",
+      "sentence": "The top spun on the table until it fell over.",
+      "prompt": "陀螺在桌上转了起来，最后倒下了。以 s 开头，共 4 个字母。",
+      "cue": "until it fell over",
+      "hint": "留意“转了起来”这个意思。读一读 sun，要找的词也以 /ʌn/ 收尾。",
+      "reason": "倒下前陀螺一直在旋转，前后动作都发生在过去。"
+    },
+    {
+      "word": "luck",
+      "ref": "spelling-uck",
+      "sentence": "By pure luck I found my lost ring in the grass.",
+      "prompt": "我纯靠运气在草丛里找到了丢失的戒指。以 l 开头，共 4 个字母。",
+      "cue": "found",
+      "hint": "留意“运气”这个意思。读一读 duck，要找的词也以 /ʌk/ 收尾。",
+      "reason": "能偶然找回小小的戒指靠的是好运。"
+    },
+    {
+      "word": "tuck",
+      "ref": "spelling-uck",
+      "sentence": "Please tuck the blanket under my feet.",
+      "prompt": "请把毯子的边塞到我的脚底下。以 t 开头，共 4 个字母。",
+      "cue": "blanket",
+      "hint": "留意“塞好”这个意思。读一读 duck，要找的词也以 /ʌk/ 收尾。",
+      "reason": "要让毯子贴紧脚，就得把边缘塞进去。"
+    },
+    {
+      "word": "stuck",
+      "ref": "spelling-uck",
+      "sentence": "The zipper is stuck and will not move.",
+      "prompt": "拉链卡住了，怎么也拉不动。以 s 开头，共 5 个字母。",
+      "cue": "will not move",
+      "hint": "留意“卡住的”这个意思。读一读 duck，要找的词也以 /ʌk/ 收尾。",
+      "reason": "拉不动说明拉链处于被卡住的状态。"
+    },
+    {
+      "word": "bump",
+      "ref": "spelling-ump",
+      "sentence": "Watch your head or you might bump it on the low beam.",
+      "prompt": "当心头，可能会撞到那根低矮的横梁。以 b 开头，共 4 个字母。",
+      "cue": "low beam",
+      "hint": "留意“撞上”这个意思。读一读 jump，要找的词也以 /ʌmp/ 收尾。",
+      "reason": "横梁太低，头可能会碰到它。"
+    },
+    {
+      "word": "lump",
+      "ref": "spelling-ump",
+      "sentence": "He dropped a lump of sugar into his tea.",
+      "prompt": "他往茶里放了一块糖。以 l 开头，共 4 个字母。",
+      "cue": "sugar",
+      "hint": "留意“一小块”这个意思。读一读 jump，要找的词也以 /ʌmp/ 收尾。",
+      "reason": "这里的糖结成一小块，能整块丢进茶里。"
+    },
+    {
+      "word": "dump",
+      "ref": "spelling-ump",
+      "sentence": "Please dump the sand out of your shoes.",
+      "prompt": "请把鞋里的沙子倒出来。以 d 开头，共 4 个字母。",
+      "cue": "sand",
+      "hint": "留意“倾倒”这个意思。读一读 jump，要找的词也以 /ʌmp/ 收尾。",
+      "reason": "把鞋子翻过来，就可以一下子倒出里面的沙子。"
+    },
+    {
+      "word": "but",
+      "ref": "spelling-ut",
+      "sentence": "The bag looks heavy but feels light.",
+      "prompt": "这个包看起来很重，但是拿起来很轻。以 b 开头，共 3 个字母。",
+      "cue": "feels light",
+      "hint": "留意“但是”这个意思。读一读 cut，要找的词也以 /ʌt/ 收尾。",
+      "reason": "外观和实际重量相反，中间要用表示转折的连词。"
+    },
+    {
+      "word": "crush",
+      "ref": "spelling-ush",
+      "sentence": "Use a rolling pin to crush the biscuits into crumbs.",
+      "prompt": "用擀面杖把饼干压碎成屑。以 c 开头，共 5 个字母。",
+      "cue": "biscuits",
+      "hint": "留意“压碎”这个意思。读一读 brush，要找的词也以 /ʌʃ/ 收尾。",
+      "reason": "饼干要变成碎屑，得用力向下压。"
+    },
+    {
+      "word": "blush",
+      "ref": "spelling-ush",
+      "sentence": "I blush when people praise me in public.",
+      "prompt": "别人当众夸我时，我会脸红。以 b 开头，共 5 个字母。",
+      "cue": "praise me",
+      "hint": "留意“脸红”这个意思。读一读 rush，要找的词也以 /ʌʃ/ 收尾。",
+      "reason": "受到表扬时害羞，脸颊会变红。"
+    },
+    {
+      "word": "hush",
+      "ref": "spelling-ush",
+      "sentence": "The children began to hush as the storyteller raised a hand.",
+      "prompt": "讲故事的人一举手，孩子们就开始安静下来。以 h 开头，共 4 个字母。",
+      "cue": "storyteller",
+      "hint": "留意“安静下来”这个意思。读一读 rush，要找的词也以 /ʌʃ/ 收尾。",
+      "reason": "讲故事的人用手势示意，孩子们渐渐不出声了。"
+    },
+    {
+      "word": "must",
+      "ref": "spelling-ust",
+      "sentence": "All riders must wear helmets by law.",
+      "prompt": "法律规定所有骑行者必须戴头盔。以 m 开头，共 4 个字母。",
+      "cue": "by law",
+      "hint": "留意“必须”这个意思。读一读 dust，要找的词也以 /ʌst/ 收尾。",
+      "reason": "既然法律有规定，就要用表示必须的情态动词。"
+    },
+    {
+      "word": "crust",
+      "ref": "spelling-ust",
+      "sentence": "I like the crunchy crust of fresh bread.",
+      "prompt": "我喜欢新鲜面包上香脆的外皮。以 c 开头，共 5 个字母。",
+      "cue": "fresh bread",
+      "hint": "留意“面包皮”这个意思。读一读 dust，要找的词也以 /ʌst/ 收尾。",
+      "reason": "烤面包时最外层先变硬，咬下去脆脆的。"
+    },
+    {
+      "word": "rust",
+      "ref": "spelling-ust",
+      "sentence": "There is rust on the old iron gate.",
+      "prompt": "旧铁门上有铁锈。以 r 开头，共 4 个字母。",
+      "cue": "iron gate",
+      "hint": "留意“铁锈”这个意思。读一读 dust，要找的词也以 /ʌst/ 收尾。",
+      "reason": "铁长期受潮，表面会出现红褐色的锈。"
+    },
+    {
+      "word": "flame",
+      "ref": "spelling-ame",
+      "sentence": "The candle flame flickered in the breeze.",
+      "prompt": "烛火在微风中摇曳。以 f 开头，共 5 个字母。",
+      "cue": "flickered",
+      "hint": "留意“火焰”这个意思。读一读 name，要找的词也以 /eɪm/ 收尾。",
+      "reason": "风一吹，蜡烛顶部发光的火苗就会摇动。"
+    },
+    {
+      "word": "main",
+      "ref": "spelling-ain",
+      "sentence": "Use the main entrance at the front of the school.",
+      "prompt": "请走学校正面的主入口。以 m 开头，共 4 个字母。",
+      "cue": "entrance",
+      "hint": "留意“主要的”这个意思。读一读 rain，要找的词也以 /eɪn/ 收尾。",
+      "reason": "学校有多个入口，这里指定最主要的那一个。"
+    },
+    {
+      "word": "plain",
+      "ref": "spelling-ain",
+      "sentence": "Horses ran across the wide grassy plain.",
+      "prompt": "马群跑过长满青草的辽阔平原。以 p 开头，共 5 个字母。",
+      "cue": "grassy",
+      "hint": "留意“平原”这个意思。读一读 rain，要找的词也以 /eɪn/ 收尾。",
+      "reason": "马群能一路奔跑的广阔平地是一种地形。"
+    },
+    {
+      "word": "mail",
+      "ref": "spelling-ail",
+      "sentence": "Has the postman brought our mail yet?",
+      "prompt": "邮递员把我们的邮件送来了吗？以 m 开头，共 4 个字母。",
+      "cue": "postman",
+      "hint": "留意“邮件”这个意思。读一读 tail，要找的词也以 /eɪl/ 收尾。",
+      "reason": "邮递员送来的信件等可以用一个集合名词统称。"
+    },
+    {
+      "word": "lace",
+      "ref": "spelling-ace",
+      "sentence": "The lace on my left shoe came undone.",
+      "prompt": "我左脚鞋子的鞋带松开了。以 l 开头，共 4 个字母。",
+      "cue": "shoe",
+      "hint": "留意“鞋带”这个意思。读一读 face，要找的词也以 /eɪs/ 收尾。",
+      "reason": "鞋上会松开的那根系绳就是鞋带。"
+    },
+    {
+      "word": "bleach",
+      "ref": "spelling-each",
+      "sentence": "Strong sunlight can bleach the colour out of fabric.",
+      "prompt": "强烈的阳光能把布料的颜色晒白。以 b 开头，共 6 个字母。",
+      "cue": "fabric",
+      "hint": "留意“漂白”这个意思。读一读 beach，要找的词也以 /iːtʃ/ 收尾。",
+      "reason": "布料受强光照射而褪色，空格处写表示使颜色变浅的动词。"
+    },
+    {
+      "word": "seen",
+      "ref": "spelling-een",
+      "sentence": "Have you ever seen a shooting star?",
+      "prompt": "你看见过流星吗？以 s 开头，共 4 个字母。",
+      "cue": "shooting star",
+      "hint": "留意“看见过”这个意思。读一读 green，要找的词也以 /iːn/ 收尾。",
+      "reason": "问有没有亲眼见过流星，前面有 have，要用过去分词。"
+    },
+    {
+      "word": "teen",
+      "ref": "spelling-een",
+      "sentence": "Each teen at the camp brings a school ID.",
+      "prompt": "营地里的每个青少年都带着学生证。以 t 开头，共 4 个字母。",
+      "cue": "school ID",
+      "hint": "留意“青少年”这个意思。读一读 green，要找的词也以 /iːn/ 收尾。",
+      "reason": "学生证说明这里说的是人，用指十三至十九岁青少年的单数名词。"
+    },
+    {
+      "word": "sheet",
+      "ref": "spelling-eet",
+      "sentence": "I spread a clean sheet over the mattress.",
+      "prompt": "我把一条干净的床单铺在床垫上。以 s 开头，共 5 个字母。",
+      "cue": "mattress",
+      "hint": "留意“床单”这个意思。读一读 feet，要找的词也以 /iːt/ 收尾。",
+      "reason": "紧贴床垫铺开的这层布是床单。"
+    },
+    {
+      "word": "look",
+      "ref": "spelling-ook",
+      "sentence": "Please look at the map before we leave.",
+      "prompt": "出发前请看一下地图。以 l 开头，共 4 个字母。",
+      "cue": "map",
+      "hint": "留意“看”这个意思。读一读 book，要找的词也以 /ʊk/ 收尾。",
+      "reason": "要把目光投向地图，动词后接 at。"
+    },
+    {
+      "word": "took",
+      "ref": "spelling-ook",
+      "sentence": "Sam took the last cookie from the jar yesterday.",
+      "prompt": "昨天萨姆拿走了罐里最后一块饼干。以 t 开头，共 4 个字母。",
+      "cue": "last cookie",
+      "hint": "留意“拿了”这个意思。读一读 book，要找的词也以 /ʊk/ 收尾。",
+      "reason": "拿走饼干发生在昨天，要写不规则过去式。"
+    },
+    {
+      "word": "saw",
+      "ref": "spelling-aw",
+      "sentence": "He cut the plank in half with a saw.",
+      "prompt": "他用锯子把木板锯成了两半。以 s 开头，共 3 个字母。",
+      "cue": "plank",
+      "hint": "留意“锯子”这个意思。读一读 paw，要找的词也以 /ɔː/ 收尾。",
+      "reason": "木板要锯开，介词后面填工具的名称。"
+    },
+    {
+      "word": "claw",
+      "ref": "spelling-aw",
+      "sentence": "The cat caught a thread with one claw.",
+      "prompt": "猫用一只尖爪钩住了线。以 c 开头，共 4 个字母。",
+      "cue": "thread",
+      "hint": "留意“尖爪”这个意思。读一读 paw，要找的词也以 /ɔː/ 收尾。",
+      "reason": "能钩住细线的是猫趾尖弯曲的硬爪。"
+    },
+    {
+      "word": "bar",
+      "ref": "spelling-ar",
+      "sentence": "We shared a bar of chocolate.",
+      "prompt": "我们分吃了一条巧克力。以 b 开头，共 3 个字母。",
+      "cue": "chocolate",
+      "hint": "留意“长条”这个意思。读一读 car，要找的词也以 /ɑː/ 收尾。",
+      "reason": "巧克力制成长条出售，空格处写表示这种形状的量词。"
+    },
+    {
+      "word": "stair",
+      "ref": "spelling-air",
+      "sentence": "The third stair from the bottom creaked under my foot.",
+      "prompt": "从下往上数第三级台阶在我脚下嘎吱作响。以 s 开头，共 5 个字母。",
+      "cue": "third",
+      "hint": "留意“一级台阶”这个意思。读一读 hair，要找的词也以 /eə/ 收尾。",
+      "reason": "序数词点明了楼梯中的某一级。"
+    },
+    {
+      "word": "dare",
+      "ref": "spelling-are",
+      "sentence": "Would you dare to cross that rope bridge?",
+      "prompt": "你敢走过那座绳桥吗？以 d 开头，共 4 个字母。",
+      "cue": "cross that rope bridge",
+      "hint": "留意“敢于”这个意思。读一读 care，要找的词也以 /eə/ 收尾。",
+      "reason": "过绳桥需要勇气，这里问对方有没有胆量去做。"
+    },
+    {
+      "word": "stare",
+      "ref": "spelling-are",
+      "sentence": "It is rude to stare at strangers.",
+      "prompt": "一直盯着陌生人看很不礼貌。以 s 开头，共 5 个字母。",
+      "cue": "strangers",
+      "hint": "留意“盯着看”这个意思。读一读 care，要找的词也以 /eə/ 收尾。",
+      "reason": "这里说的是长时间不移开目光的动作。"
+    },
+    {
+      "word": "dear",
+      "ref": "spelling-ear",
+      "sentence": "I miss my dear grandmother every day.",
+      "prompt": "我每天都想念亲爱的奶奶。以 d 开头，共 4 个字母。",
+      "cue": "grandmother",
+      "hint": "留意“亲爱的”这个意思。读一读 hear，要找的词也以 /ɪə/ 收尾。",
+      "reason": "称呼家人时用这个形容词表达亲近和爱。"
+    },
+    {
+      "word": "show",
+      "ref": "spelling-ow",
+      "sentence": "Please show us the photos from your trip.",
+      "prompt": "请给我们展示你的旅行照片。以 s 开头，共 4 个字母。",
+      "cue": "photos",
+      "hint": "留意“展示”这个意思。读一读 snow，要找的词也以 /əʊ/ 收尾。",
+      "reason": "先写给谁看，再写展示的东西。"
+    },
+    {
+      "word": "hold",
+      "ref": "spelling-old",
+      "sentence": "Can you hold my hand while we cross the road?",
+      "prompt": "过马路时你能握住我的手吗？以 h 开头，共 4 个字母。",
+      "cue": "hand",
+      "hint": "留意“握住”这个意思。读一读 cold，要找的词也以 /əʊld/ 收尾。",
+      "reason": "为了不走散，两个人的手要握在一起。"
+    },
+    {
+      "word": "gold",
+      "ref": "spelling-old",
+      "sentence": "This ring is made of pure gold.",
+      "prompt": "这枚戒指是纯金做的。以 g 开头，共 4 个字母。",
+      "cue": "pure",
+      "hint": "留意“黄金”这个意思。读一读 cold，要找的词也以 /əʊld/ 收尾。",
+      "reason": "这里要填制作戒指的贵金属材料。"
+    },
+    {
+      "word": "sold",
+      "ref": "spelling-old",
+      "sentence": "We sold every ticket last night.",
+      "prompt": "昨晚我们卖出了所有的票。以 s 开头，共 4 个字母。",
+      "cue": "ticket",
+      "hint": "留意“卖出了”这个意思。读一读 cold，要找的词也以 /əʊld/ 收尾。",
+      "reason": "昨晚票已全部售出，要写卖这个动作的过去式。"
+    },
+    {
+      "word": "hose",
+      "ref": "spelling-ose",
+      "sentence": "I connected the garden hose to the tap.",
+      "prompt": "我把花园浇水用的软管接到水龙头上。以 h 开头，共 4 个字母。",
+      "cue": "tap",
+      "hint": "留意“软管”这个意思。读一读 nose，要找的词也以 /əʊz/ 收尾。",
+      "reason": "要把水引到花园里，可以接一根能弯曲的管子。"
+    },
+    {
+      "word": "chose",
+      "ref": "spelling-ose",
+      "sentence": "Of the three designs, she chose the simplest one yesterday.",
+      "prompt": "昨天她从三种设计中选了最简单的一种。以 c 开头，共 5 个字母。",
+      "cue": "simplest",
+      "hint": "留意“选择了”这个意思。读一读 nose，要找的词也以 /əʊz/ 收尾。",
+      "reason": "从多个方案里选出一个，时间在过去。"
+    },
+    {
+      "word": "pound",
+      "ref": "spelling-ound",
+      "sentence": "The postcard cost one pound in London.",
+      "prompt": "这张明信片在伦敦卖一英镑。以 p 开头，共 5 个字母。",
+      "cue": "London",
+      "hint": "留意“英镑”这个意思。读一读 round，要找的词也以 /aʊnd/ 收尾。",
+      "reason": "伦敦的商品用英国货币标价，数字一后用单数。"
+    },
+    {
+      "word": "ground",
+      "ref": "spelling-ound",
+      "sentence": "The apple fell from the tree onto the soft ground.",
+      "prompt": "苹果从树上掉到了松软的地面上。以 g 开头，共 6 个字母。",
+      "cue": "soft",
+      "hint": "留意“地面”这个意思。读一读 sound，要找的词也以 /aʊnd/ 收尾。",
+      "reason": "从树上掉下来的苹果落在脚下的地面。"
+    },
+    {
+      "word": "scout",
+      "ref": "spelling-out",
+      "sentence": "Each scout earned a badge for tying knots.",
+      "prompt": "每位童子军都因学会打结获得了一枚徽章。以 s 开头，共 5 个字母。",
+      "cue": "badge",
+      "hint": "留意“童子军”这个意思。读一读 shout，要找的词也以 /aʊt/ 收尾。",
+      "reason": "学习打结、获得技能章是童子军活动。"
+    },
+    {
+      "word": "trout",
+      "ref": "spelling-out",
+      "sentence": "A trout leapt out of the clear stream.",
+      "prompt": "一条鳟鱼跃出了清澈的小溪。以 t 开头，共 5 个字母。",
+      "cue": "clear stream",
+      "hint": "留意“鳟鱼”这个意思。读一读 shout，要找的词也以 /aʊt/ 收尾。",
+      "reason": "溪流是这种鱼的栖息地，空格处填鱼名。"
+    },
+    {
+      "word": "snout",
+      "ref": "spelling-out",
+      "sentence": "The pig pushed its snout into the mud.",
+      "prompt": "猪把口鼻部伸进了泥里。以 s 开头，共 5 个字母。",
+      "cue": "mud",
+      "hint": "留意“动物的口鼻部”这个意思。读一读 shout，要找的词也以 /aʊt/ 收尾。",
+      "reason": "猪用来拱泥的是头部向前突出的口鼻。"
+    },
+    {
+      "word": "annoy",
+      "ref": "spelling-oy",
+      "sentence": "Does the constant tapping annoy you?",
+      "prompt": "不停的敲击声会让你烦恼吗？以 a 开头，共 5 个字母。",
+      "cue": "constant tapping",
+      "hint": "留意“使烦恼”这个意思。读一读 toy，要找的词也以 /ɔɪ/ 收尾。",
+      "reason": "重复的声音让人心烦，这里填引起这种感受的动词。"
+    },
+    {
+      "word": "nice",
+      "ref": "spelling-ice",
+      "sentence": "The new neighbours were nice to us and offered to help.",
+      "prompt": "新邻居对我们很友好，还主动提出帮忙。以 n 开头，共 4 个字母。",
+      "cue": "offered to help",
+      "hint": "留意“友好的”这个意思。读一读 rice，要找的词也以 /aɪs/ 收尾。",
+      "reason": "主动帮忙体现了待人友善，后接 to 表示对谁友好。"
+    },
+    {
+      "word": "hide",
+      "ref": "spelling-ide",
+      "sentence": "We can hide behind the curtain until Mum arrives.",
+      "prompt": "我们可以躲在窗帘后面等妈妈来。以 h 开头，共 4 个字母。",
+      "cue": "behind the curtain",
+      "hint": "留意“躲藏”这个意思。读一读 ride，要找的词也以 /aɪd/ 收尾。",
+      "reason": "窗帘能挡住视线，让别人看不见我们。"
+    },
+    {
+      "word": "fine",
+      "ref": "spelling-ine",
+      "sentence": "I feel fine now that my cold is gone.",
+      "prompt": "感冒好了，我现在感觉身体很好。以 f 开头，共 4 个字母。",
+      "cue": "cold is gone",
+      "hint": "留意“身体好的”这个意思。读一读 nine，要找的词也以 /aɪn/ 收尾。",
+      "reason": "感冒痊愈后，空格处填描述身体状况的形容词。"
+    },
+    {
+      "word": "mine",
+      "ref": "spelling-ine",
+      "sentence": "Your coat is blue and mine is grey.",
+      "prompt": "你的外套是蓝色的，我的是灰色的。以 m 开头，共 4 个字母。",
+      "cue": "grey",
+      "hint": "留意“我的（东西）”这个意思。读一读 nine，要找的词也以 /aɪn/ 收尾。",
+      "reason": "灰色的是我的外套，一个代词就能代替物品和它的归属。"
+    },
+    {
+      "word": "mind",
+      "ref": "spelling-ind",
+      "sentence": "A new idea came to my mind on the train.",
+      "prompt": "在火车上，我的脑海里冒出了一个新点子。以 m 开头，共 4 个字母。",
+      "cue": "idea",
+      "hint": "留意“头脑”这个意思。读一读 find，要找的词也以 /aɪnd/ 收尾。",
+      "reason": "想法出现在脑海里，这里指思考的地方。"
+    },
+    {
+      "word": "blind",
+      "ref": "spelling-ind",
+      "sentence": "The blind musician reads Braille with her fingers.",
+      "prompt": "这位失明的音乐家用手指读盲文。以 b 开头，共 5 个字母。",
+      "cue": "Braille",
+      "hint": "留意“失明的”这个意思。读一读 mind，要找的词也以 /aɪnd/ 收尾。",
+      "reason": "通过触摸盲文阅读，形容的是这位音乐家的视力状况。"
+    },
+    {
+      "word": "grind",
+      "ref": "spelling-ind",
+      "sentence": "We grind coffee beans into a fine powder.",
+      "prompt": "我们把咖啡豆磨成细粉。以 g 开头，共 5 个字母。",
+      "cue": "fine powder",
+      "hint": "留意“磨碎”这个意思。读一读 mind，要找的词也以 /aɪnd/ 收尾。",
+      "reason": "颗粒变成粉末，靠的是反复研磨。"
     }
   ]
 }
