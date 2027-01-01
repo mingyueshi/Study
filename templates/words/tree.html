@@ -1,8 +1,8 @@
 {% extends 'base.html' %}{% load static %}{% block title %}词以类聚 · 乐学堂{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'study_topics/reading.css' %}?v=37b1aaceb767">
-<link rel="stylesheet" href="{% static 'words/tree.css' %}?v=de0e37add601">
-<script src="{% static 'speech.js' %}" defer></script><script src="{% static 'tts.js' %}" defer></script>
+<link rel="stylesheet" href="{% static 'words/tree.css' %}?v=ca86d70e4d2f">
+<script src="{% static 'speech.js' %}?v=632039bf6609" defer></script><script src="{% static 'tts.js' %}?v=d431ea8d222f" defer></script>
 {% if is_compound %}
 <link rel="stylesheet" href="{% static 'words/tree_compound.css' %}?v=5e087d9094e0">
 <script src="{% static 'words/tree_compound.js' %}?v=6e0c0f64cd77" defer></script>
@@ -19,8 +19,8 @@
 <link rel="stylesheet" href="{% static 'words/tree_lessons.css' %}?v=ac99f4db2951">
 <script src="{% static 'words/tree_lessons.js' %}?v=443f05a3bf79" defer></script>
 {% elif not is_explore %}<script src="{% static 'words/tree.js' %}?v=fa7f96b7c16e" defer></script>{% endif %}
-<div class="tree-page">
-  <header class="study-reading-hero">
+<div class="tree-page" data-speech-lang="en-GB">
+  <header class="study-reading-hero{% if is_practice %} tree-hero-compact{% endif %}">
     <h1>词以类聚</h1>
     {% if selected_root.key == 'family' %}<p>从一个词出发，顺着连线看它怎样长出新词。点一个词听读音，再看它在句子里怎么用。</p>
     {% elif selected_root.key == 'contrast' %}<p>先听两个词，再看标出的字母。试试能不能只靠声音分清它们，什么时候要听完整句话？</p>

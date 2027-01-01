@@ -96,10 +96,16 @@
     {% endif %}
   </details>
   {% endif %}
+  <details class="study-reading-group" data-tts-settings hidden>
+    <summary>朗读</summary>
+    <label class="tree-voice" for="tts-voice">英语发音人<span>课程音标是英式，建议选英国（en-GB）发音人。</span></label>
+    <select id="tts-voice"><option value="">正在加载发音人……</option></select>
+  </details>
   <details class="study-reading-group">
     <summary>相关专题</summary>
     <nav class="study-reading-links" aria-label="专题导航">
       <a href="{% url 'scenario-words' %}">场景单词 <span aria-hidden="true">↗</span></a>
+      <a href="{% url 'word-mind-maps' %}">英语单词思维导图 <span aria-hidden="true">↗</span></a>
       <a href="{% url 'phonetics' %}">英语音标 <span aria-hidden="true">↗</span></a>
       <a href="{% url 'dictionary' %}">查字查词 <span aria-hidden="true">↗</span></a>
     </nav>

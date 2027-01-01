@@ -9,6 +9,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
 
 from .compounds import compound_context
+from .crosslinks import course_word, outside_links
 from .families import ROOT_KEY as SPELLING_ROOT_KEY, load_spelling_root
 from .morphology import ROOT_KEY as MORPHOLOGY_ROOT_KEY, load_data as load_morphology_data, load_morphology_root
 from .tree_bank import practice_bank, practice_passages
@@ -170,9 +171,12 @@ def tree_page(request):
     if request.GET.get('scope') == 'all':
         return redirect(tree_url('explore', 'tree-results', q=query))
     if root_key == 'explore':
+        # 查询正好是收录的词头时，另列场景单词、教材词卡和查词典；这些词表不并入课程索引。
+        head = course_word(query)
         return render(request, 'words/tree.html', {
             'selected_root': {'key': root_key, 'zh': '一词多学'}, 'is_explore': True,
             **explore_context(query, request.GET.get('page')),
+            'outside': outside_links(head) if head else [],
         })
     if root_key == 'compound':
         context = compound_context(request)

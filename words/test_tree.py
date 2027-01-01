@@ -211,3 +211,22 @@ class TreeEntryTests(TestCase):
         self.assertContains(page, '专项练习')
         self.assertContains(page, '复合词工坊')
         self.assertNotContains(page, 'WordNet 词义树')
+
+    def test_topic_pages_read_aloud_in_british_english(self):
+        for root in ('spelling', 'morphology', 'family', 'contrast', 'lab', 'compound', 'practice', 'explore'):
+            with self.subTest(root=root):
+                page = self.client.get('/words/tree/', {'root': root})
+                # 课程音标是英式，页面声明口音后朗读优先英式发音人。
+                self.assertContains(page, 'data-speech-lang="en-GB"', count=1)
+                # 设置组默认隐藏，脚本可用后才显示，禁用脚本时不留失效控件。
+                self.assertContains(page, 'data-tts-settings hidden')
+                self.assertContains(page, 'id="tts-voice"', count=1)
+                self.assertContains(page, 'href="/words/maps/"')
+
+    def test_only_the_practice_page_compacts_the_title_card(self):
+        # 练习页把标题卡压成一行，让第一道题的选项进入首屏；其他模式沿用专题页的标题卡。
+        self.assertContains(self.client.get('/words/tree/?root=practice'),
+                            'study-reading-hero tree-hero-compact', count=1)
+        for root in ('spelling', 'morphology', 'family', 'contrast', 'lab', 'compound', 'explore'):
+            with self.subTest(root=root):
+                self.assertNotContains(self.client.get('/words/tree/', {'root': root}), 'tree-hero-compact')

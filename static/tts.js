@@ -303,9 +303,12 @@
   });
   window.addEventListener('pagehide', () => stopSequence());
 
-  /* 发音人偏好（profile、教材与场景页） */
+  /* 发音人偏好（profile、教材、场景、思维导图与词树页） */
   const select = document.getElementById('tts-voice');
   if (select) {
+    /* 默认收起的设置组在脚本可用时才显示，禁用脚本时不留无法使用的控件。 */
+    const settings = select.closest?.('[data-tts-settings]');
+    if (settings) settings.hidden = false;
     const populate = () => {
       const voices = kit.englishVoiceList();
       select.innerHTML = '';

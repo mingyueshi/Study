@@ -6,6 +6,13 @@ body:has(.tree-page) { --page-width: 100%; }
 }
 .tree-page .study-reading-hero h1 { margin: 0; }
 .tree-page .study-reading-hero p { margin-bottom: 0; }
+/* 专项练习页把标题卡压成一行，让第一道题的选项进入首屏。其他模式沿用专题页的标题卡。 */
+.tree-page .study-reading-hero.tree-hero-compact {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px;
+  margin-bottom: 12px; padding: 14px 22px;
+}
+.tree-hero-compact h1 { font-size: clamp(22px, 2vw, 28px); }
+.tree-hero-compact p { max-width: none; margin-top: 0; }
 .tree-main { min-width: 0; container: tree-main / inline-size; overflow-wrap: anywhere; }
 .tree-search { display: grid; gap: 6px; padding: 2px 6px 6px; }
 .tree-search label { font-size: calc(15px * var(--reading-scale, 1)); }
@@ -13,6 +20,13 @@ body:has(.tree-page) { --page-width: 100%; }
 .tree-search .tree-search-scope[hidden] { display: none; }
 .tree-search-scope input[type="checkbox"] {
   flex: 0 0 18px; width: 18px; height: 18px; min-height: 0; margin: 0; padding: 0;
+}
+.tree-voice { display: grid; gap: 2px; padding: 2px 6px 4px; font-size: calc(15px * var(--reading-scale, 1)); font-weight: 700; }
+.tree-voice span { color: var(--muted); font-size: calc(13px * var(--reading-scale, 1)); font-weight: 400; }
+.tree-voice select {
+  width: 100%; min-height: 44px; margin-top: 4px; padding: 7px 9px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--card); color: var(--ink); accent-color: var(--green);
+  font-size: calc(15px * var(--reading-scale, 1)); text-overflow: ellipsis;
 }
 .tree-sidebar .study-reading-links small { flex: 0 1 auto; color: var(--muted); text-align: end; }
 .tree-side-families { padding-inline-start: 4px; }
@@ -288,4 +302,5 @@ html[data-study-motion="gentle"] .family-memory-face, html[data-study-motion="of
 .tree-explore h3 span { margin-inline-end: 8px; }
 .tree-explore small { font-weight: 500; color: var(--muted); }
 .tree-explore article { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 16px; }
+.tree-explore .tree-outside { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
 .tree-explore article + nav { margin-top: 24px; }

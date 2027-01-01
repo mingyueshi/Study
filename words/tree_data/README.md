@@ -24,6 +24,13 @@ Django 直接读取并校验二十六份课程文件，课程数据无需生成�
 例如拼写课的 train 是火车，家谱中的 train 是训练。工坊组成词标记为 `part`，如 earring 里的 ring 指环，与拼写课的响铃分开。
 多家族构词例词保留各自的 `entry`。工坊按词头、实验室按前后缀和词基、练习按题型和题号定位。
 
+## 朗读与发音人
+
+点读、听辨和听写使用浏览器自带的英语语音。课程音标为英式，页面容器用 `data-speech-lang="en-GB"` 声明口音，
+[朗读脚本](../../static/speech.js)在没有另选发音人时优先英国发音人，设备上没有时退回其他英语发音人。
+学习者明确选过的发音人仍然优先，可在侧栏「朗读」里更换，选择保存在当前浏览器，与教材、场景单词和其他专题共用。
+调用方传入带地区的 `lang`（如 `en-US`）时以传入为准。禁用脚本时不显示「朗读」设置，朗读失败时各练习照常显示文字提示。
+
 ## 拼写家族
 
 词族维护在[`content_sources/word-families.json`](../../content_sources/word-families.json)，
@@ -228,6 +235,7 @@ Django 直接读取并校验二十六份课程文件，课程数据无需生成�
 更新课程文件后重启本地服务以刷新缓存，核对默认入口、家族、例词深链接和范围搜索。
 家谱和辨析共用 `words/tree_lessons.py`、`tree_lessons.js` 和 `tree_lessons.css`。
 使用装有 Playwright 的 Node 环境执行以下命令，再将引擎换成 `webkit`。脚本模拟朗读回调，验证两种桌面布局和无脚本阅读。
+调整朗读脚本或发音人选择后另运行 `node --test scripts/test_speech_voice.cjs`（已含在 `make test-frontend`），并在页面试听英式发音人。
 
 ```sh
 node --test scripts/test_word_tree_review.cjs

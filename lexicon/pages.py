@@ -56,6 +56,15 @@ def teaching_items(text, *, language="", limit=8):
     return [resolver.project(item) for item in items]
 
 
+def word_tree_link(text, language=""):
+    """查询正好是词以类聚收录的英文词头时给出一词多学的入口；汉语查询和词组不给。"""
+    if language == "zh":
+        return None
+    from words.crosslinks import tree_link
+
+    return tree_link(text)
+
+
 @never_cache
 @require_GET
 def lookup(request):
@@ -108,6 +117,7 @@ def lookup(request):
             "teaching": (
                 teaching_items(text, language=language) if valid and text else []
             ),
+            "tree_link": word_tree_link(text, language) if valid and text else None,
             "refs": refs,
             "reference_sources": ready.values(),
             "browse": browse,
@@ -158,6 +168,7 @@ def detail(request, pk):
                 else None
             ),
             "teaching": teaching_items(entry.headword, language=entry.language),
+            "tree_link": word_tree_link(entry.headword, entry.language),
             "refs": reference_results(
                 entry.headword,
                 (

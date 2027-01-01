@@ -1,7 +1,7 @@
 from collections import defaultdict
 from urllib.parse import parse_qsl, urlsplit
 
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase
 
 from . import compounds, tree_lab
 from .tree import iter_paths, load_morphology_root, load_spelling_root, lesson_root, select_word
@@ -80,20 +80,6 @@ class TreeConnectionTests(SimpleTestCase):
         self.assertEqual(len(course_index()['ring']), 2)
         self.assertNotIn('compound', {link['mode'] for link in related_links('ring', 'spelling')})
 
-    def test_scope_uses_canonical_link_without_changing_local_search(self):
-        params = {'root': 'spelling', 'branch': 'spelling-at', 'within': 'spelling-at', 'q': '  WRITE '}
-        local = self.client.get('/words/tree/', params)
-        self.assertEqual(local.context['match_count'], 0)
-        result = self.client.get('/words/tree/', {**params, 'scope': 'all'})
-        self.assertRedirects(result, '/words/tree/?root=explore&q=WRITE#tree-results', fetch_redirect_response=False)
-        page = self.client.get(result.url)
-        self.assertEqual(page.context['matches'][0]['en'], 'write')
-        for text in ('拼写家族 · -ite', 'right / write', 'write / wrist', 'write → rewrite',
-                     'question=homophone-write', 'question=spell-write'):
-            self.assertContains(page, text)
-        self.assertNotContains(page, 'data-bank-url')
-        self.assertEqual(self.client.post('/words/tree/?root=explore').status_code, 405)
-
     def test_chinese_search_multiple_entries_pagination_and_missing_terms(self):
         self.assertEqual(explore_context('向日葵', 1)['matches'][0]['en'], 'sunflower')
         first = explore_context('prediction', None)['matches'][0]
@@ -117,3 +103,21 @@ class TreeConnectionTests(SimpleTestCase):
                 self.assertContains(page, link['title'])
         self.assertContains(self.client.get('/words/tree/?root=compound&word=sunflower'), '学一学 sun')
         self.assertContains(self.client.get('/words/tree/?root=lab&base=write&prefix=re'), 'question=apply-rewrite')
+
+
+class TreeExplorePageTests(TestCase):
+    """一词多学页命中单个词头时会查场景单词和教材词卡，需要测试库。"""
+
+    def test_scope_uses_canonical_link_without_changing_local_search(self):
+        params = {'root': 'spelling', 'branch': 'spelling-at', 'within': 'spelling-at', 'q': '  WRITE '}
+        local = self.client.get('/words/tree/', params)
+        self.assertEqual(local.context['match_count'], 0)
+        result = self.client.get('/words/tree/', {**params, 'scope': 'all'})
+        self.assertRedirects(result, '/words/tree/?root=explore&q=WRITE#tree-results', fetch_redirect_response=False)
+        page = self.client.get(result.url)
+        self.assertEqual(page.context['matches'][0]['en'], 'write')
+        for text in ('拼写家族 · -ite', 'right / write', 'write / wrist', 'write → rewrite',
+                     'question=homophone-write', 'question=spell-write'):
+            self.assertContains(page, text)
+        self.assertNotContains(page, 'data-bank-url')
+        self.assertEqual(self.client.post('/words/tree/?root=explore').status_code, 405)

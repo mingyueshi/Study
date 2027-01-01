@@ -5,6 +5,8 @@ from catalog.english_word_links import english_word_expressions
 from catalog.models import published_items
 from lexicon.chinese import LessonResolver
 
+from .crosslinks import tree_link
+
 
 SCENE_TOPICS = {
     '校园学习': ('classroom', 'schoolbag', 'school', 'subjects'),
@@ -40,6 +42,10 @@ def add_topic_links(state):
         target = TOPIC_LINKS.get(word['en'].lower())
         if target:
             word['topic'] = {'url': urls[target], 'label': 'go 出门指南'}
+    # 词头在词以类聚里有讲解时再给一个入口，已有的专题链接优先。拓展词没有掌握目标，同样按词头匹配。
+    for word in [*state['words'], *state.get('extensions', ())]:
+        if 'topic' not in word and (link := tree_link(word['en'])):
+            word['topic'] = link
     url = reverse('english-prepositions') + '#time'
     for topic in state.get('blocks', []):
         for block in topic['blocks']:

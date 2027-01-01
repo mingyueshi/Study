@@ -146,6 +146,9 @@ def item_detail(request, pk):
     if item.kind == 'word':
         if item.module.code == 'english':
             context['word_expressions'] = english_word_expressions(item)
+            # 词头在词以类聚里有讲解时给一个入口，与「查字查词」并列。
+            from words.crosslinks import tree_link
+            context['tree_link'] = tree_link(lookup_term)
         card = word_card_context(item, resolver)
         if card.get('word_lexicon'):
             # 固定关联失效时仍走受保护词卡；不能降级到旧中文副本。

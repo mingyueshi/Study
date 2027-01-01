@@ -10,6 +10,7 @@ from lexicon.importing import stage_manifest
 from lexicon.services import activate_release
 from lexicon.tests.helpers import row
 
+from .crosslinks import course_word
 from .directory import add_topic_links, scene_directory
 from .models import LearningTarget, Scenario, ScenarioWord, WordProgress
 
@@ -41,7 +42,7 @@ class SceneDirectoryTests(SimpleTestCase):
 
 class TopicLinkTests(SimpleTestCase):
     def test_only_go_phrases_link_to_the_topic_route_that_explains_them(self):
-        state = {'words': [{'en': 'go to school'}, {'en': 'Go to bed'}, {'en': 'dance'}]}
+        state = {'words': [{'en': 'go to school'}, {'en': 'Go to bed'}, {'en': 'skip'}]}
         add_topic_links(state)
         self.assertEqual([word.get('topic') for word in state['words']], [
             {'url': '/english-go/?route=purpose', 'label': 'go 出门指南'},
@@ -325,8 +326,12 @@ class ScenarioPlayTests(TestCase):
                           'waddle', 'hobble', 'twirl', 'flick', 'squat', 'wring',
                           'pirouette', 'shudder', 'trudge', 'saunter', 'lurch', 'slither'])
         self.assertTrue(all('learned' not in card and 'target_id' not in card for card in extensions))
-        # 测试库的词卡没有 go 的说法，不挂专题讲解链接。
-        self.assertTrue(all('topic' not in card for card in page.context['state']['words']))
+        # 测试库的词卡没有 go 的说法；dance、sing 在词以类聚里有讲解，各挂一个一词多学的入口。
+        linked = {card['en']: card['topic'] for card in page.context['state']['words'] if 'topic' in card}
+        self.assertEqual(sorted(linked), ['dance', 'sing'])
+        self.assertEqual({link['label'] for link in linked.values()}, {'词以类聚'})
+        # 拓展词同样只按词头匹配。
+        self.assertTrue(all(('topic' in card) == bool(course_word(card['en'])) for card in extensions))
         # 四个时间分块都挂到 in、on、at 专题的时间一节，时分秒分块不挂。
         blocks = [block for topic in page.context['state']['blocks'] for block in topic['blocks']]
         self.assertEqual(sorted(block['id'] for block in blocks if 'topic_link' in block),

@@ -687,12 +687,20 @@ async function fallback(browser) {
       bank.questions[0] = null;
       await route.fulfill({json: bank});
     }],
-    ...['writing', 'review', 'review_plan'].map(name => ['**/tree_' + name + '.js*', route => route.abort()]),
+    ...['writing', 'review', 'review_plan'].map(name => ['**/tree_' + name + '.js*']),
   ]) {
     const retry = await browser.newPage({baseURL});
     const errors = [];
     retry.on('pageerror', e => errors.push(e.message));
-    await retry.route(pattern, fail, {times: 1});
+    // 题库只在首次加载时失效，依赖脚本在点「重试」前一直缺失。
+    // WebKit 会为同一个脚本先后发出预读和正式两次请求，只拦第一次会让脚本照常加载。
+    let broken = true;
+    await retry.route(pattern, route => {
+      if (!broken) return route.continue();
+      if (!fail) return route.abort();
+      broken = false;
+      return fail(route);
+    });
     await retry.goto(compound);
     await retry.locator('[data-bank-error]').waitFor();
     const question = retry.locator('[data-practice-static]');
@@ -702,6 +710,7 @@ async function fallback(browser) {
     assert.doesNotMatch(await question.innerText(), /toothbrush/i);
     await question.getByText('看答案和解析').click();
     assert.match(await question.innerText(), /toothbrush/);
+    broken = false;
     await retry.locator('[data-bank-retry]').click();
     await retry.locator('[data-practice-live]').waitFor();
     assert.equal(await retry.locator('[data-exercise]').getAttribute('data-question'), 'usage-compound-toothbrush');

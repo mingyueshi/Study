@@ -7,6 +7,12 @@
     <a href="?root=explore&amp;q=sun#tree-results" lang="en">sun</a>
     <a href="?root=explore&amp;q=阳光#tree-results">阳光</a>
   </nav>
+  {% if outside %}
+  <nav aria-label="这个词在其他页面的入口" class="tree-examples tree-outside">
+    其他入口
+    {% for link in outside %}<a href="{{ link.url }}">{{ link.label }} <span aria-hidden="true">↗</span></a>{% endfor %}
+  </nav>
+  {% endif %}
   {% for item in matches %}
     <article data-explore-word="{{ item.en }}">
       <h3><span lang="en">{{ item.en }}</span> <small>{{ item.zh }}</small></h3>

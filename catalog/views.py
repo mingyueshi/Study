@@ -276,6 +276,8 @@ def english_link_pronunciations(placements):
 
 def attach_english_link_chips(placements):
     """给教材词卡附上关联词读音和所在单元的搭配、对话。"""
+    from words.crosslinks import tree_link
+
     pronunciations = english_link_pronunciations(placements)
     expression_units = {}
     for placement in placements:
@@ -291,6 +293,9 @@ def attach_english_link_chips(placements):
             })
         placement.link_chips = chips
         placement.expressions = english_word_expressions(placement.item, expression_units)
+        # 词头在词以类聚里有讲解时给一个入口；只按整词匹配，不改动词卡内容。
+        payload = placement.item.source_payload if isinstance(placement.item.source_payload, dict) else {}
+        placement.tree_link = tree_link(payload.get('en') or placement.item.title)
     return placements
 
 
