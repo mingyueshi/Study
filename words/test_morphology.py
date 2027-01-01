@@ -1,7 +1,7 @@
 from copy import deepcopy
 
 from django.core.exceptions import ImproperlyConfigured
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase
 
 from .morphology import load_data, load_morphology_root, validate
 from .tree import iter_words
@@ -79,10 +79,10 @@ class MorphologyDataTests(SimpleTestCase):
             self.assertEqual(splits.setdefault(word["en"], parts), parts, word["morph_id"])
 
 
-class MorphologyPageTests(SimpleTestCase):
-    """构词数据独立于数据库，访客 GET 不需要场景词导入或创建会话。"""
+class MorphologyPageTests(TestCase):
+    """构词数据独立于数据库，访客 GET 不需要场景词导入，也不创建会话；学段标识只读已发布的教材编排。"""
 
-    def test_index_is_available_without_database_queries(self):
+    def test_index_creates_no_session_for_guests(self):
         response = self.client.get("/words/tree/?root=morphology")
         self.assertContains(response, "105 个家族 · 525 条例词")
         self.assertContains(response, 'id="word-morphology-data"', count=1)

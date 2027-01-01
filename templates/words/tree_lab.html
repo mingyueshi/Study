@@ -1,4 +1,4 @@
-<section class="tree-lab" id="tree-workspace" aria-labelledby="lab-title">
+{% load tree_stages %}<section class="tree-lab" id="tree-workspace" aria-labelledby="lab-title">
   <header class="lab-bar">
     <h2 id="lab-title">构词实验室</h2>
     <div class="lab-controls">
@@ -47,7 +47,7 @@
             <button class="tree-tool" type="button" data-lab-say="{{ node.speech|default:node.en }}" aria-label="朗读 {{ node.en }}" hidden>听单词</button>
           </p>
           <p class="lab-ipa" lang="en-GB">{{ node.ipa }}</p>
-          <p class="lab-meaning">{{ node.pos }} · {{ node.zh }}</p>
+          <p class="lab-meaning">{{ node.pos }} · {{ node.zh }} {% tree_stage stages node.en %}</p>
         </div>
         <p class="lab-note">{{ node.note }}</p>
       </li>

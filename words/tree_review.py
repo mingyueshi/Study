@@ -19,6 +19,8 @@ from .models import TreeReviewAttempt
 from .tree_practice import answer_mode, get_questions
 
 INTERVALS = (1, 3, 7, 14, 30)
+ATTEMPT_FIELDS = {'owner', 'event_id', 'question_id', 'answer', 'hinted', 'daily_size'}
+HINT_SOURCES = ('', 'click', 'speech')
 
 
 @lru_cache(maxsize=1)
@@ -71,9 +73,8 @@ def mark_answer(question, answer):
 
 
 def parse_attempt(data):
-    if not isinstance(data, dict) or set(data) != {
-        'owner', 'event_id', 'question_id', 'answer', 'hinted', 'daily_size',
-    }:
+    # hint_source 可省略：旧页面只报是否看过提示。
+    if not isinstance(data, dict) or not ATTEMPT_FIELDS <= set(data) <= ATTEMPT_FIELDS | {'hint_source'}:
         raise ValueError
     if not isinstance(data['event_id'], str):
         raise ValueError
@@ -83,12 +84,17 @@ def parse_attempt(data):
         raise ValueError
     if type(size) is not int or size not in (0, 5, 6, 7, 8, 9, 10) or type(data['hinted']) is not bool:
         raise ValueError
+    source = data.get('hint_source', '')
+    if source not in HINT_SOURCES or bool(source) > data['hinted']:
+        raise ValueError
     answer, correct = mark_answer(by_id()[question_id], data['answer'])
     outcome = 'miss' if not correct else 'help' if data['hinted'] else 'solo'
     # 同一事件 ID 重试可以安全确认。不同答案即使同为错误也应报告冲突。
     content = json.dumps([question_id, answer, data['hinted'], size])
     signature = salted_hmac('words.review.' + str(event_id), content, algorithm='sha256').hexdigest()
     return event_id, {'question_id': question_id, 'outcome': outcome, 'fingerprint': signature,
+                      # 看过提示却没有来源的，按学习者点开提示记录。
+                      'hint_source': source or 'click' if data['hinted'] else '',
                       'daily_size': size, 'day': timezone.localdate()}
 
 

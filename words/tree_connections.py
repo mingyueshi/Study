@@ -1,4 +1,5 @@
 """按英文词头和课内义项串起词卡、演示与练习。只存回到原课所需的线索。"""
+from collections import Counter
 from functools import lru_cache
 from urllib.parse import parse_qs, urlsplit
 
@@ -111,14 +112,29 @@ def compound_links(word):
     return links
 
 
-def explore_context(query, page):
+def explore_context(query, page, stage='', stages=None):
+    """一词多学的结果，每行带学段标识。只按单个英文词头取标识，不改动缓存的课程索引。"""
+    from .stages import CODES, ORDER, TEXTBOOK, Stages
+
+    stage = stage if stage in ORDER else ''
+    stages = stages or Stages()
+    rows = [{'stage': stages.of(en) or {'stage': 'other', 'textbook': False}, **row}
+            for en, senses in course_index().items() for row in senses.values()]
     needle = query.casefold()
-    matches = []
+    scope = [row for row in rows if not needle or needle in row['en'] or needle in row['zh']]
+    counts = Counter(row['stage']['stage'] for row in scope)
+    # 教材和分级可以同时成立，单独计数。
+    counts[TEXTBOOK] = sum(row['stage']['textbook'] for row in scope)
+    matches = [row for row in scope if not stage or (row['stage']['textbook'] if stage == TEXTBOOK
+                                                     else row['stage']['stage'] == stage)]
     if needle:
-        for en, senses in course_index().items():
-            for row in senses.values():
-                if needle in en or needle in row['zh']:
-                    matches.append(row)
         matches.sort(key=lambda row: (needle != row['en'] and needle not in row['glosses'],
                                       not row['en'].startswith(needle), row['en']))
-    return {'global_query': query, 'matches': Paginator(matches, 12).get_page(page)}
+    else:
+        # 没有关键词时按学段逐个列出，先按学段由低到高。
+        matches = [row for row in matches if stage]
+        matches.sort(key=lambda row: (ORDER.index(row['stage']['stage']), row['en']))
+    filters = [{'code': code, 'label': CODES.get(code, '全部'), 'count': len(scope) if not code else counts[code]}
+               for code in ('', *ORDER)]
+    return {'global_query': query, 'matches': Paginator(matches, 12).get_page(page),
+            'stage': stage, 'stage_filters': filters}

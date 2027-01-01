@@ -200,10 +200,13 @@ class TargetChineseAdoption(models.Model):
 class TreeReviewAttempt(models.Model):
     """词以类聚的账号复习记录。每次提交追加一行，不保留输入的答案原文。"""
 
+    HINT_SOURCES = [('', '未用提示'), ('click', '点开提示'), ('speech', '朗读失败')]
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='tree_attempts')
     event_id = models.UUIDField()
     question_id = models.CharField(max_length=100)
     outcome = models.CharField(max_length=8, choices=[('solo', '独立答对'), ('help', '提示答对'), ('miss', '答错')])
+    # 朗读失败时自动显示的提示与学习者主动点开的提示分开记，只供成长报告说明原因。
+    hint_source = models.CharField('提示来源', max_length=6, choices=HINT_SOURCES, blank=True, default='')
     day = models.DateField()
     step = models.PositiveSmallIntegerField()
     due = models.DateField()

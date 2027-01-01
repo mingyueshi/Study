@@ -76,7 +76,8 @@ class CrossPageLinkTests(TestCase):
         self.assertContains(page, 'aria-label="这个词在其他页面的入口"')
         self.assertContains(page, 'href="/words/?word=dance"')
         self.assertContains(page, 'href="/dictionary/?q=dance&amp;scope=english"')
-        self.assertNotContains(page, '教材词卡')
+        # 学段说明里会出现「教材词卡」四个字，这里只排除链接。
+        self.assertNotContains(page, '教材词卡 · ')
         page = self.client.get('/words/tree/?root=explore&q=right')
         self.assertContains(page, f'href="/items/{self.right.pk}/"')
 

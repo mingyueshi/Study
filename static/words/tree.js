@@ -20,6 +20,7 @@
   const searchScope = sidebar.querySelector('[name="within"]');
   const clearSearch = document.querySelector('[data-tree-clear-search]');
   const linkMap = JSON.parse(document.getElementById('tree-links-data')?.textContent || '{}');
+  const stageMap = JSON.parse(document.getElementById('tree-stages-data')?.textContent || '{}');
   const morphPayload = document.getElementById('word-morphology-data');
   const morphology = morphPayload ? JSON.parse(morphPayload.textContent) : {entries: [], families: []};
   const morphEntries = new Map(morphology.entries.map(word => [word.morph_id, word]));
@@ -315,6 +316,14 @@
     card.append(headline);
     if (data.ipa) card.append(ipaText('p', 'tree-word-ipa', data.ipa));
     if (data.zh) card.append(el('p', 'tree-word-zh', data.zh));
+    // 学段标识与服务端渲染的词卡一致，备注放在 title 里。
+    const stage = stageMap[data.en];
+    if (stage) {
+      const badge = el('span', 'tree-stage', stage.label);
+      badge.dataset.stage = stage.code;
+      if (stage.note) badge.title = stage.note;
+      card.append(badge);
+    }
     const morphWord = morphEntries.get(data.morphId);
     if (morphWord) card.append(renderMorphology(morphWord));
     const actions = el('div', 'tree-word-actions');
@@ -374,6 +383,8 @@
 
   /* —— 展开全部 / 全部收起 —— */
   document.querySelectorAll('[data-tree-expand], [data-tree-collapse]').forEach((button) => {
+    // 模板里先隐藏，脚本接上后再显示，禁用脚本时不会留下点了没反应的按钮。
+    button.hidden = false;
     button.addEventListener('click', () => {
       const open = button.hasAttribute('data-tree-expand');
       document.querySelectorAll('.tree-branch details').forEach((details) => {

@@ -73,6 +73,8 @@ def attempt_totals(user, today, links):
     for period, dates in [('now', Q(day__gte=current)), ('before', Q(day__gte=previous, day__lt=current))]:
         for key in OUTCOMES:
             fields[f'{period}_{key}'] = Count('pk', filter=dates & Q(outcome=key))
+        # 朗读失败后自动显示提示的作答单列说明原因，仍按原结果计入。
+        fields[f'{period}_aided'] = Count('pk', filter=dates & Q(hint_source='speech'))
     rows = history.filter(question_id__in=links).values('question_id').annotate(
         first=Min('pk'), first_solo_id=Min('pk', filter=Q(outcome='solo')),
         last=Max('pk'), last_day=Max('day'), day_first=Subquery(day_first),
@@ -112,8 +114,9 @@ def first_usage_stats(rows, links, attempts):
 
 
 def week(start, values):
-    total = sum(values.values())
+    total = sum(values[key] for key in OUTCOMES)
     return {'start': start, 'end': start + timedelta(days=6), 'total': total, 'solo': values['solo'],
+            'aided': values['aided'],
             'rate': round(values['solo'] * 100 / total, 1) if total else None}
 
 
@@ -133,6 +136,8 @@ def progress_overview(rows, today, links):
             now[key] += row['now_' + key]
             before[key] += row['before_' + key]
             counts[key] = row['now_' + key] + row['before_' + key]
+        now['aided'] += row['now_aided']
+        before['aided'] += row['before_aided']
         if not counts.total():
             continue
         key = link['skill']
@@ -236,7 +241,8 @@ def calendar_context(day, today, attempts, visits, links):
                      'active': d.month == day.month, 'future': d > today})
     details = []
     for row in attempts.filter(day=day).values('question_id').annotate(
-        last=Max('pk'), **{key: Count('pk', filter=Q(outcome=key)) for key in OUTCOMES}
+        last=Max('pk'), aided=Count('pk', filter=Q(hint_source='speech')),
+        **{key: Count('pk', filter=Q(outcome=key)) for key in OUTCOMES}
     ).order_by('-last'):
         details.append({**links[row['question_id']], **row})
     return {
@@ -245,6 +251,7 @@ def calendar_context(day, today, attempts, visits, links):
         'next_month': following if following <= today else None,
         'exercises': details, 'lessons': lessons, 'day_count': counts.get(day, 0),
         'day_solo': sum(item['solo'] for item in details),
+        'day_aided': sum(item['aided'] for item in details),
     }
 
 

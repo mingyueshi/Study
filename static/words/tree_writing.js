@@ -1,6 +1,51 @@
 /* 独立填空、纠错和短文共用输入框。原文按本轮实际答过的题逐空还原。 */
 'use strict';
 
+/* 学习者的输入只在页面里和正确答案逐字母对照，不随提交发送。按最长公共子序列对齐，
+   把相邻的增删合成一处替换，交给纠错题用的两行对照显示。 */
+function spellingChanges(typed, answer) {
+  const n = typed.length, m = answer.length;
+  const table = Array.from({length: n + 1}, () => new Uint8Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) {
+    for (let j = m - 1; j >= 0; j--) {
+      table[i][j] = typed[i] === answer[j] ? table[i + 1][j + 1] + 1 : Math.max(table[i + 1][j], table[i][j + 1]);
+    }
+  }
+  const parts = [];
+  let same = '', removed = '', added = '';
+  const swap = () => {
+    if (removed || added) parts.push([removed, added]);
+    removed = added = '';
+  };
+  for (let i = 0, j = 0; i < n || j < m;) {
+    if (i < n && j < m && typed[i] === answer[j]) {
+      swap();
+      same += typed[i++];
+      j++;
+    } else {
+      if (same) { parts.push(same); same = ''; }
+      if (j < m && (i === n || table[i][j + 1] >= table[i + 1][j])) added += answer[j++];
+      else removed += typed[i++];
+    }
+  }
+  swap();
+  if (same) parts.push(same);
+  return parts;
+}
+
+function spellingChangesNote(parts) {
+  let kept = 0, removed = 0, added = 0;
+  for (const part of parts) {
+    if (typeof part === 'string') kept += part.length;
+    else { removed += part[0].length; added += part[1].length; }
+  }
+  if (!kept) return '这个写法和正确答案不同，对照一下正确的拼法。';
+  if (!removed) return '少写了 ' + added + ' 个字母，对照绿色部分补上。';
+  if (!added) return '多写了 ' + removed + ' 个字母，对照红色部分删掉。';
+  if (removed === added) return '有 ' + removed + ' 个字母写得不一样，对照红色的部分改一改。';
+  return '有几处字母不一样，对照红色和绿色的部分改一改。';
+}
+
 function createTreeWriting({get, byId, stories, button, shuffle, setAnswer, stopAudio, choose}) {
   const input = get('spell');
   const picker = get('reading-choice');
@@ -211,12 +256,13 @@ function createTreeWriting({get, byId, stories, button, shuffle, setAnswer, stop
   });
   get('replay-fix').onclick = animateChanges;
 
-  function showChanges(parts) {
+  function showChanges(parts, labels) {
     const before = document.createElement('div');
     const after = document.createElement('div');
     before.lang = after.lang = 'en';
-    before.setAttribute('aria-label', '改前');
-    after.setAttribute('aria-label', '改后');
+    before.setAttribute('aria-label', labels?.[0] || '改前');
+    after.setAttribute('aria-label', labels?.[1] || '改后');
+    if (labels) { before.dataset.label = labels[0]; after.dataset.label = labels[1]; }
     for (const part of parts) {
       const same = typeof part === 'string';
       const [old, fixed] = same ? [part, part] : part;
@@ -261,6 +307,8 @@ function createTreeWriting({get, byId, stories, button, shuffle, setAnswer, stop
 
   function feedback(q, answer, done, wholeStory) {
     const report = get('writing-feedback');
+    // 自己敲出整个词的题才做字母对照；选择题、拼块题和纠错题各有反馈。
+    const typed = q.kind !== 'correct' && typeof answer === 'string' && !input.hidden;
     report.textContent = '';
     if (q.kind === 'correct') {
       const found = q.marks.includes(answer.mark);
@@ -287,9 +335,17 @@ function createTreeWriting({get, byId, stories, button, shuffle, setAnswer, stop
         get('open-passage').hidden = wholeStory;
         get('open-passage').href = '?root=practice&kind=reading&passage=' + q.passage + '#tree-workspace';
       }
+    } else if (typed && answer !== q.answer) report.textContent = spellingChangesNote(spellingChanges(answer, q.answer));
+    if (typed && answer !== q.answer) {
+      // 答错后把刚输入的词和正确答案逐字母对照；答对时不回显输入。
+      comparison.hidden = false;
+      get('replay-fix').hidden = window.StudyEffects?.motion !== 'full';
+      showChanges(spellingChanges(answer, q.answer), ['你写的', '正确的']);
     }
     report.hidden = !report.textContent;
   }
 
   return {select, readingRound, show, feedback, stopReading, nextStory};
 }
+
+if (typeof module !== 'undefined') module.exports = {spellingChanges, spellingChangesNote};

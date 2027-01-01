@@ -8,7 +8,7 @@ from config.test_helpers import home_pages
 from .families import SOURCE, load_spelling_root, validate as validate_families
 
 
-class SpellingFamiliesTests(SimpleTestCase):
+class SpellingFamiliesTests(TestCase):
     def test_families_data_and_totals(self):
         root = load_spelling_root()
         families = {child["zh"]: child for child in root["children"]}
@@ -77,7 +77,7 @@ class SpellingFamiliesTests(SimpleTestCase):
         self.assertEqual([row['en'] for row in scoped.context['search_results']], ['sleep'])
 
 
-class TreePageTests(SimpleTestCase):
+class TreePageTests(TestCase):
     """两种词族不需要访问场景词库，旧词义链接仍有去处。"""
 
     def test_default_page_starts_with_spelling_without_a_session(self):

@@ -4,7 +4,7 @@ from xml.etree import ElementTree
 
 from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
-from django.test import RequestFactory, SimpleTestCase
+from django.test import RequestFactory, SimpleTestCase, TestCase
 
 from .compounds import SOURCE, compound_context, compound_url, get_compounds, validate
 
@@ -66,7 +66,7 @@ class CompoundDataTests(SimpleTestCase):
                 validate(data)
 
 
-class CompoundPageTests(SimpleTestCase):
+class CompoundPageTests(TestCase):
     def test_default_and_word_links(self):
         page = self.client.get('/words/tree/?root=compound')
         self.assertNotIn('sessionid', page.cookies)

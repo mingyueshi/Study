@@ -1,7 +1,7 @@
-{% extends 'base.html' %}{% load static %}{% block title %}词以类聚 · 乐学堂{% endblock %}
+{% extends 'base.html' %}{% load static tree_stages %}{% block title %}词以类聚 · 乐学堂{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'study_topics/reading.css' %}?v=37b1aaceb767">
-<link rel="stylesheet" href="{% static 'words/tree.css' %}?v=ca86d70e4d2f">
+<link rel="stylesheet" href="{% static 'words/tree.css' %}?v=c3260937fa2a">
 <script src="{% static 'speech.js' %}?v=632039bf6609" defer></script><script src="{% static 'tts.js' %}?v=d431ea8d222f" defer></script>
 {% if is_compound %}
 <link rel="stylesheet" href="{% static 'words/tree_compound.css' %}?v=5e087d9094e0">
@@ -10,15 +10,15 @@
 <link rel="stylesheet" href="{% static 'words/tree_lab.css' %}?v=7e21464bbe8f">
 <script src="{% static 'words/tree_lab.js' %}?v=bb57122a2658" defer></script>
 {% elif is_practice %}
-<link rel="stylesheet" href="{% static 'words/tree_practice.css' %}?v=d33e763d4d61">
+<link rel="stylesheet" href="{% static 'words/tree_practice.css' %}?v=033d7b28b77d">
 <script src="{% static 'words/tree_review_plan.js' %}?v=518150ccbdd3" defer></script>
-<script src="{% static 'words/tree_review.js' %}?v=9d13566a4765" defer></script>
-<script src="{% static 'words/tree_writing.js' %}?v=4c84e59b6854" defer></script>
-<script src="{% static 'words/tree_practice.js' %}?v=f61b87eec5e5" defer></script>
+<script src="{% static 'words/tree_review.js' %}?v=927b76b03ee0" defer></script>
+<script src="{% static 'words/tree_writing.js' %}?v=24b72643ecde" defer></script>
+<script src="{% static 'words/tree_practice.js' %}?v=16725df88de1" defer></script>
 {% elif lesson %}
 <link rel="stylesheet" href="{% static 'words/tree_lessons.css' %}?v=ac99f4db2951">
 <script src="{% static 'words/tree_lessons.js' %}?v=443f05a3bf79" defer></script>
-{% elif not is_explore %}<script src="{% static 'words/tree.js' %}?v=fa7f96b7c16e" defer></script>{% endif %}
+{% elif not is_explore %}<script src="{% static 'words/tree.js' %}?v=f7ac9aa92d9a" defer></script>{% endif %}
 <div class="tree-page" data-speech-lang="en-GB">
   <header class="study-reading-hero{% if is_practice %} tree-hero-compact{% endif %}">
     <h1>词以类聚</h1>
@@ -31,6 +31,7 @@
     {% else %}<p>读一读 cat 和 hat，听听共同的词尾。再拆开 unhappy，看看 un- 怎样改变词义。</p>{% endif %}
   </header>
   {% if link_map %}{{ link_map|json_script:"tree-links-data" }}{% endif %}
+  {% if stage_map %}{{ stage_map|json_script:"tree-stages-data" }}{% endif %}
   {% if is_morphology %}{{ morphology_payload|json_script:'word-morphology-data' }}{% endif %}
   <div class="study-reading-layout tree-layout" data-sidebar-layout=".tree-sidebar" data-sidebar-width="280px" data-sidebar-label="词树侧栏" data-sidebar-collapse-key="primary_sidebar_collapsed_v1:.tree-word-panel">
     {% include 'words/tree_sidebar.html' %}
@@ -43,7 +44,7 @@
         </header>
         {% if search_results %}
         <ul>{% for result in search_results %}
-          <li><a href="{{ result.url }}"><b lang="en">{{ result.en }}</b>{% if result.zh %} {{ result.zh }}{% endif %}<small>{{ result.path }}</small></a></li>
+          <li><a href="{{ result.url }}"><b lang="en">{{ result.en }}</b>{% if result.zh %} {{ result.zh }}{% endif %}{% tree_stage stages result.en %}<small>{{ result.path }}</small></a></li>
         {% endfor %}</ul>
         {% if match_count > search_results|length %}<p>已显示前 {{ search_results|length }} 项，输入更完整的词可以缩小结果。</p>{% endif %}
         {% else %}<p>没有找到「{{ query }}」。可以换一个关键词或调整搜索范围。</p>{% endif %}
@@ -67,7 +68,7 @@
         <section class="tree-board">
           <div class="tree-board-head">
             <h2 class="tree-title">{{ selected_root.emoji }} {{ selected_root.zh }} <span class="muted">{% if is_spelling %}{{ selected_root.children|length }} 组 · {% endif %}{% if is_morphology %}{{ selected_root.family_count }} 个家族 · {% endif %}{{ selected_root.total }} {% if is_morphology %}条例词{% else %}词{% endif %}</span></h2>
-            <div class="tree-tools" data-tree-outline-tools><button type="button" class="tree-tool" data-tree-expand>展开全部</button><button type="button" class="tree-tool" data-tree-collapse>全部收起</button><a class="tree-tool" href="#tree-panel">看词墙／词卡 ↓</a></div>
+            <div class="tree-tools" data-tree-outline-tools><button type="button" class="tree-tool" data-tree-expand hidden>展开全部</button><button type="button" class="tree-tool" data-tree-collapse hidden>全部收起</button><a class="tree-tool" href="#tree-panel">看词墙／词卡 ↓</a></div>
           </div>
           {% if is_spelling %}
           <div class="tree-family-views" data-family-views hidden aria-label="拼写家族学习方式">
@@ -107,13 +108,13 @@
         <section class="tree-word-panel" id="tree-panel" tabindex="-1" aria-label="单词详情与词墙">{% if selected_word %}
           <article class="tree-word-card" id="tree-word-card">
             <p class="tree-word-emoji">{{ selected_word.emoji|default:"🔤" }}</p>
-            <p class="tree-word-headline"><b lang="en">{% include 'words/tree_spelling.html' with word=selected_word %}</b> <button class="say-chip" type="button" data-say="{{ selected_word.en }}" aria-label="朗读 {{ selected_word.en }}">🔊</button></p>
+            <p class="tree-word-headline"><b lang="en">{% include 'words/tree_spelling.html' with word=selected_word %}</b> <button class="say-chip" type="button" data-say="{{ selected_word.en }}" aria-label="朗读 {{ selected_word.en }}" hidden>🔊</button></p>
             {% if selected_word.ipa %}<p lang="en-GB" class="tree-word-ipa">{{ selected_word.ipa }}</p>{% endif %}
             {% if selected_word.zh %}<p class="tree-word-zh">{{ selected_word.zh }}</p>{% endif %}
+            {% tree_stage stages selected_word.en %}
             {% if is_morphology %}{% include 'words/morphology_detail.html' with word=selected_word %}{% endif %}
             <div class="tree-word-actions">
               <a class="button small ghost" href="{% url 'dictionary' %}?q={{ selected_word.en|urlencode }}">查词典 →</a>
-              <button class="button small ghost tree-back" type="button" hidden>← 返回词墙</button>
             </div>
             {% include 'words/tree_related.html' with related=selected_related %}
           </article>

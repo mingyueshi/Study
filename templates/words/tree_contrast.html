@@ -1,8 +1,8 @@
-<div class="contrast-pair" id="tree-panel">
+{% load tree_stages %}<div class="contrast-pair" id="tree-panel">
   {% for node in nodes %}
   <article class="contrast-word" data-contrast-word="{{ node.en }}"{% if node.en == word_query %} aria-current="true"{% endif %}>
     <h3 lang="en">{% include 'words/tree_segments.html' %}</h3>
-    <p class="contrast-ipa"><span lang="en">{{ node.ipa }}</span> · {{ node.zh }}</p>
+    <p class="contrast-ipa"><span lang="en">{{ node.ipa }}</span> · {{ node.zh }} {% tree_stage stages node.en %}</p>
     <p class="contrast-sound">
       <b lang="en">{{ node.focus }}</b>
       {% if node.sound %}读 <b lang="en">/{{ node.sound }}/</b>{% else %}不单独发音{% endif %}

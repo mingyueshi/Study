@@ -1,7 +1,7 @@
 from copy import deepcopy
 
 from django.core.exceptions import ImproperlyConfigured
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase
 
 from . import contrasts
 from .tree_lessons import lesson_root, word_segments
@@ -43,7 +43,7 @@ class ContrastDataTests(SimpleTestCase):
                     contrasts.validate(data)
 
 
-class TreeLessonTests(SimpleTestCase):
+class TreeLessonTests(TestCase):
     def test_care_tree_and_word_links_work_without_script(self):
         page = self.client.get('/words/tree/?root=family')
         self.assertEqual(page.context['active_branch'], 'family-care')

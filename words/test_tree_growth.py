@@ -27,11 +27,11 @@ class TreeGrowthTests(TestCase):
         localdate.start()
         self.addCleanup(localdate.stop)
 
-    def attempt(self, qid, outcome, days=0, user=None):
+    def attempt(self, qid, outcome, days=0, user=None, hint_source=''):
         day = self.today - timedelta(days=days)
         return TreeReviewAttempt.objects.create(user=user or self.child, event_id=uuid4(), question_id=qid,
-                                                outcome=outcome, day=day, step=0, due=day + timedelta(days=1),
-                                                fingerprint='private-test-marker')
+                                                outcome=outcome, hint_source=hint_source, day=day, step=0,
+                                                due=day + timedelta(days=1), fingerprint='private-test-marker')
 
     def visit(self, root, reference, days=0, user=None):
         TreeStudyVisit.objects.create(user=user or self.child, root=root, reference=reference,
@@ -56,6 +56,27 @@ class TreeGrowthTests(TestCase):
         self.assertEqual(redirect.status_code, 302)
         self.assertIn('next=' + self.url, redirect.url)
         self.assertFalse(TreeReviewAttempt.objects.exists() or TreeStudyVisit.objects.exists())
+
+    def test_device_shown_hints_are_counted_apart_without_changing_rates(self):
+        self.attempt('spell-train', 'help', hint_source='speech')
+        self.attempt('spell-cat', 'solo')
+        self.attempt('spell-write', 'help', days=10, hint_source='speech')
+        self.attempt('spell-sun', 'help', days=10, hint_source='click')
+        with self.assertNumQueries(7):
+            page = self.client.get(self.url)
+        self.assertEqual((page.context['current']['aided'], page.context['previous']['aided']), (1, 1))
+        self.assertEqual((page.context['current']['rate'], page.context['previous']['rate']), (50, 0))
+        self.assertEqual(page.context['day_aided'], 1)
+        self.assertContains(page, '最近 7 天有 1 次作答是在设备无法朗读')
+        self.assertContains(page, '因无法朗读看提示 1 次')
+        earlier = self.client.get(self.url, {'day': (self.today - timedelta(days=10)).isoformat()})
+        # 日历只切换当天明细，近期对比和它的说明仍以今天为终点。
+        self.assertEqual(earlier.context['day_aided'], 1)
+        self.assertContains(earlier, '最近 7 天有 1 次作答是在设备无法朗读')
+        self.client.force_login(self.other)
+        page = self.client.get(self.url)
+        self.assertEqual(page.context['current']['aided'], 0)
+        self.assertNotContains(page, '无法朗读')
 
     def test_calendar_history_privacy_and_unknown_content(self):
         self.visit('lab', 'know', days=3)

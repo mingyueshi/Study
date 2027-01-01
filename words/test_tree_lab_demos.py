@@ -4,12 +4,12 @@ from copy import deepcopy
 from urllib.parse import parse_qs, urlsplit
 
 from django.core.exceptions import ImproperlyConfigured
-from django.test import SimpleTestCase
+from django.test import TestCase
 
 from . import tree_lab, tree_lab_demos as demos
 
 
-class LetterDemoTests(SimpleTestCase):
+class LetterDemoTests(TestCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()

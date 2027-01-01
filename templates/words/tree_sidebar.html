@@ -18,6 +18,10 @@
       <input type="hidden" name="root" value="explore">
       <label for="tree-query">搜英文或中文释义</label>
       <input id="tree-query" type="search" name="q" value="{{ global_query }}" maxlength="60" required>
+      <label for="tree-stage">学段</label>
+      <select id="tree-stage" name="stage">
+        {% for item in stage_filters %}<option value="{{ item.code }}"{% if item.code == stage %} selected{% endif %}>{{ item.label }}</option>{% endfor %}
+      </select>
       <button type="submit">搜全部</button>
     </form>
   </details>

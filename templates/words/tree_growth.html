@@ -42,6 +42,7 @@
         {% include "words/tree_growth_week.html" with period=current label="最近 7 天" %}
         {% include "words/tree_growth_week.html" with period=previous label="此前 7 天" %}
         <p class="growth-note">独立答对次数 ÷ 全部作答次数。看提示后答对单独记录。</p>
+        {% if current.aided %}<p class="growth-note">最近 7 天有 {{ current.aided }} 次作答是在设备无法朗读、自动显示提示后完成的，已计入提示后作答。</p>{% endif %}
       </section>
 
       <section class="growth-panel" id="suggestions" aria-labelledby="suggestion-title">
@@ -93,7 +94,7 @@
       <div class="growth-day-info">
         <h3>{{ day|date:"n 月 j 日" }}{% if day == today %} · 今天{% endif %}</h3>
         {% if exercises or lessons %}
-        <p>浏览 {{ lessons|length }} 项 · 作答 {{ day_count }} 次 · 独立答对 {{ day_solo }} 次</p>
+        <p>浏览 {{ lessons|length }} 项 · 作答 {{ day_count }} 次 · 独立答对 {{ day_solo }} 次{% if day_aided %} · 因无法朗读看提示 {{ day_aided }} 次{% endif %}</p>
         {% if exercises %}
         <details {% if not mastery.retest and exercises|length <= 4 %}open{% endif %}><summary>练过的题 · {{ exercises|length }} 道</summary>
           <ul class="growth-day-list">

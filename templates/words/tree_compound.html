@@ -1,4 +1,4 @@
-{% load static %}
+{% load static tree_stages %}
 <section class="tree-compound" id="tree-workspace" data-root-key="compound" aria-labelledby="compound-title">
   <header class="compound-head">
     <h2 id="compound-title">复合词工坊</h2>
@@ -73,7 +73,7 @@
       </div>
       <p class="compound-parts"><b class="compound-left" lang="en">{{ compound.left }}</b> <span class="compound-ipa" lang="en-GB">{{ compound.left_ipa }}</span>（{{ compound.left_zh }}）＋
         <b class="compound-right" lang="en">{{ compound.right }}</b> <span class="compound-ipa" lang="en-GB">{{ compound.right_ipa }}</span>（{{ compound.right_zh }}）</p>
-      <p class="compound-sense"><strong>{{ compound.zh }}</strong> <span>{{ compound.kind_name }}</span></p>
+      <p class="compound-sense"><strong>{{ compound.zh }}</strong> <span>{{ compound.kind_name }}</span>{% tree_stage stages compound.en %}</p>
       <p>{{ compound.note }}</p>
       <div class="compound-example">
         <p lang="en">{{ compound.example.en }}</p>

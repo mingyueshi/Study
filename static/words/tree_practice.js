@@ -6,7 +6,6 @@
   if (!root) return;
   const get = key => root.querySelector('[data-' + key + ']');
   get('bank-loading').hidden = false;
-  get('practice-static').hidden = true;
   let timer;
   try {
     const controller = new AbortController();
@@ -18,11 +17,12 @@
         || bank.questions.some(q => !q?.id || !q.kind || !q.word || !q.ipa)
         || !bank.clues || !bank.usagePairs || !bank.passages) throw new Error('题库不完整');
     startTreePractice(root, get, bank);
+    // 题库就绪前保留静态题供阅读，慢网或加载失败时页面不会只剩一行提示。
+    get('practice-static').hidden = true;
     get('practice-live').hidden = false;
   } catch {
     get('bank-error').hidden = false;
     get('bank-retry').onclick = () => location.reload();
-    get('practice-static').hidden = false;
   } finally {
     clearTimeout(timer);
     get('bank-loading').hidden = true;
@@ -52,7 +52,7 @@ function startTreePractice(root, get, {questions, clues, usagePairs, passages}) 
   const options = get('options');
   let kind = root.dataset.kind;
   let size = root.dataset.size;
-  let round, breaks, review, index, missed, deferred, assisted, question, answer, checked, hinted;
+  let round, breaks, review, index, missed, deferred, assisted, question, answer, checked, hinted, hintSource;
   let playId = 0;
   let canSave = true;
   let mistakes = new Set();
@@ -102,7 +102,7 @@ function startTreePractice(root, get, {questions, clues, usagePairs, passages}) 
       catch { storageUnavailable(); }
     }
     updateReview();
-    tracker.record(question, answer, correct, hinted, dailySize);
+    tracker.record(question, answer, correct, hinted, dailySize, hintSource);
   }
 
   window.addEventListener('storage', event => {
@@ -150,6 +150,8 @@ function startTreePractice(root, get, {questions, clues, usagePairs, passages}) 
   }
 
   function revealHint(failed = false) {
+    // 记下第一次看到提示的原因：朗读失败时自动显示，还是自己点开。
+    if (!hinted) hintSource = failed ? 'speech' : 'click';
     hinted = true;
     get('hint-text').hidden = false;
     if (question.hint2) {
@@ -270,7 +272,10 @@ function startTreePractice(root, get, {questions, clues, usagePairs, passages}) 
         piece.disabled = placed.includes(parts[i]);
         piece.draggable = !piece.disabled;
       });
-      get('assembled').textContent = placed.some(Boolean) ? '拼出的词 · ' + placed.map(p => p || '…').join('') : '';
+      const assembled = get('assembled');
+      assembled.replaceChildren();
+      if (placed.some(Boolean)) assembled.append('拼出的词 · ',
+        Object.assign(document.createElement('b'), {lang: 'en', textContent: placed.map(p => p || '…').join('')}));
       get('clear').disabled = !placed.some(Boolean);
       setAnswer(placed.every(Boolean) ? placed.join('') : '');
     }
@@ -320,6 +325,7 @@ function startTreePractice(root, get, {questions, clues, usagePairs, passages}) 
   function showQuestion(focus) {
     stopAudio();
     checked = hinted = false;
+    hintSource = '';
     question = round[index];
     const q = question;
     setAnswer('');
@@ -513,7 +519,10 @@ function startTreePractice(root, get, {questions, clues, usagePairs, passages}) 
     get('hint-text').hidden = true;
     get('result').hidden = false;
     get('result').classList.toggle('is-wrong', !correct);
-    get('verdict').textContent = (correct ? (hinted ? '看提示后答对了！' : '答对了！') : '再想一想，正确答案是 ') + question.answer;
+    // 答案放进带 lang 的节点，读屏按英语读出而不是按拼音。
+    get('verdict').replaceChildren(
+      correct ? hinted ? '看提示后答对了！' : '答对了！' : '再想一想，正确答案是 ',
+      Object.assign(document.createElement('b'), {lang: 'en', textContent: question.answer}));
     if (!correct && question.kind === 'correct' && answer.word === question.answer) {
       get('verdict').textContent = '单词已经改对了，再核对位置和原因。';
     }

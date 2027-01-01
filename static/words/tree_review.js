@@ -14,8 +14,9 @@ function createTreeReview(root, questions, byId, mistakes, start) {
   const rule = get('rule');
   const daily = get('daily');
   const status = get('save-state');
+  const savingNote = get('saving');
   let history = JSON.parse(document.getElementById('tree-history-data').textContent);
-  let groups, progress, today, inDaily = false, available = true;
+  let groups, progress, today, inDaily = false, available = true, blocked = false;
   const pending = [];
   let saving = false;
 
@@ -181,22 +182,35 @@ function createTreeReview(root, questions, byId, mistakes, start) {
   }
 
   // 串行发送，重试时沿用事件 ID。不能确认保存时保留本页队列供手动重试。
+  const post = body => fetch(root.dataset.saveUrl, {
+    method: 'POST', credentials: 'same-origin', keepalive: true,
+    headers: {'Content-Type': 'application/json', 'X-CSRFToken': root.querySelector('[name=csrfmiddlewaretoken]').value},
+    body: JSON.stringify(body),
+  });
+  const errorText = response => response.json().then(
+    data => typeof data.error === 'string' ? data.error : '', () => '');
   async function send() {
-    if (saving || !pending.length) return;
+    if (saving || blocked || !pending.length) return;
     saving = true;
     get('retry-save').hidden = true;
-    status.textContent = '正在保存到账号…';
+    savingNote.hidden = false;
+    let notice = '';
     try {
       while (pending.length) {
         const {body, item} = pending[0];
-        const response = await fetch(root.dataset.saveUrl, {
-          method: 'POST', credentials: 'same-origin', keepalive: true,
-          headers: {'Content-Type': 'application/json', 'X-CSRFToken': root.querySelector('[name=csrfmiddlewaretoken]').value},
-          body: JSON.stringify(body),
-        });
+        const response = await post(body);
         if ([401, 403, 409].includes(response.status)) {
-          status.textContent = '登录或提交状态已改变，未保存本页后续进度。请核对账号并刷新页面。';
+          // 账号、登录或页面状态已变，余下的作答同样不会被接受，本页不再发送。
+          blocked = true;
+          pending.length = 0;
+          status.textContent = await errorText(response) || '登录或提交状态已改变，未保存本页后续进度。请核对账号并刷新页面。';
           return;
+        }
+        if ([400, 404, 413].includes(response.status)) {
+          // 这一条不会被接受，例如题号已下线。说明后丢弃，其余作答继续保存。
+          pending.shift();
+          notice = await errorText(response) || '有一道题的记录未能保存，其余作答照常保存。';
+          continue;
         }
         if (!response.ok) throw Error();
         const saved = await response.json();
@@ -204,17 +218,29 @@ function createTreeReview(root, questions, byId, mistakes, start) {
         Object.assign(item, saved);
         pending.shift();
       }
-      status.textContent = '';
+      status.textContent = notice;
       refresh();
     } catch {
       status.textContent = '有 ' + pending.length + ' 次作答还没保存到账号，请在离开本页前重试。';
       get('retry-save').hidden = false;
     } finally {
       saving = false;
+      savingNote.hidden = true;
     }
   }
 
-  function record(q, answer, correct, hinted, dailySize) {
+  // 离开或切到后台时把在途作答并行发出。事件标识不变，页面若还在，之后的顺序发送只是重复确认。
+  let flushedAt = 0;
+  function flush() {
+    const now = Date.now();
+    // 导航离开时 pagehide 和 visibilitychange 会接连触发，一秒内只发一次。
+    if (blocked || !pending.length || now - flushedAt < 1000) return;
+    flushedAt = now;
+    for (const {body} of pending) post(body).catch(() => {});
+  }
+  window.addEventListener('pagehide', flush);
+
+  function record(q, answer, correct, hinted, dailySize, hintSource) {
     readLocal();
     const item = {question_id: q.id, day: plan.today(), daily_size: dailySize,
       outcome: correct ? hinted ? 'help' : 'solo' : 'miss'};
@@ -229,7 +255,8 @@ function createTreeReview(root, questions, byId, mistakes, start) {
       if (!available) status.textContent = '浏览器无法保存复习记录，当前页面仍可练习。';
     } else {
       const event = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
-      pending.push({body: {owner, event_id: event, question_id: q.id, answer, hinted, daily_size: dailySize}, item});
+      pending.push({body: {owner, event_id: event, question_id: q.id, answer, hinted,
+        hint_source: hinted ? hintSource : '', daily_size: dailySize}, item});
       send();
     }
     const [name, clue] = skills[q.skill];
@@ -241,8 +268,8 @@ function createTreeReview(root, questions, byId, mistakes, start) {
     refresh();
   }
 
-  get('retry-save').onclick = send;
-  window.addEventListener('online', send);
+  get('retry-save').onclick = () => send();
+  window.addEventListener('online', () => send());
   analysis.ontoggle = () => { if (analysis.open) renderGroups(); };
   transferLog.ontoggle = () => { if (transferLog.open) renderTransfers(); };
   get('start-rule').onclick = () => {
@@ -256,7 +283,8 @@ function createTreeReview(root, questions, byId, mistakes, start) {
     start(today.list, {title: '今日复习', target: today.target});
   };
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) refresh();
+    if (document.hidden) flush();
+    else refresh();
   });
   readLocal();
   history = plan.recent(history, byId, plan.today());

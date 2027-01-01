@@ -1,7 +1,7 @@
 from collections import defaultdict
 from urllib.parse import parse_qsl, urlsplit
 
-from django.test import SimpleTestCase, TestCase
+from django.test import TestCase
 
 from . import compounds, tree_lab
 from .tree import iter_paths, load_morphology_root, load_spelling_root, lesson_root, select_word
@@ -9,7 +9,9 @@ from .tree_connections import course_index, explore_context, related_links
 from .tree_practice import get_questions
 
 
-class TreeConnectionTests(SimpleTestCase):
+class TreeConnectionTests(TestCase):
+    """词卡和一词多学页会读已发布的教材编排来标学段，需要测试库。"""
+
     def test_every_link_reopens_the_correct_lesson_example_or_exercise(self):
         roots = [load_spelling_root(), load_morphology_root(), lesson_root('contrast'), lesson_root('family')]
         paths = {r['key']: {p[-1]['id']: p for p in iter_paths([r])} for r in roots}

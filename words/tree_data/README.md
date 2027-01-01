@@ -30,6 +30,7 @@ Django 直接读取并校验二十六份课程文件，课程数据无需生成�
 [朗读脚本](../../static/speech.js)在没有另选发音人时优先英国发音人，设备上没有时退回其他英语发音人。
 学习者明确选过的发音人仍然优先，可在侧栏「朗读」里更换，选择保存在当前浏览器，与教材、场景单词和其他专题共用。
 调用方传入带地区的 `lang`（如 `en-US`）时以传入为准。禁用脚本时不显示「朗读」设置，朗读失败时各练习照常显示文字提示。
+听音题因朗读失败而自动显示提示的，作答记录另存来源 `speech`，与自己点开提示的 `click` 分开；成长页把这类次数单列说明，判分和复习间隔不变。
 
 ## 拼写家族
 
@@ -181,7 +182,7 @@ Django 直接读取并校验二十六份课程文件，课程数据无需生成�
 - [家谱填词](../../content_sources/word-recall-family.json)用 `family`，覆盖 90 棵家谱。沿用[独立填空的校验](../tree_fill.py)和三级提示。同一词基有多个合理答案时，在题干注明字母数、首字母或词形。[家谱写词](../tree_recall_family.py)可在同一棵树中选多个不同词，原有 `fill` 仍为每棵一题。
 - [补充写词](../../content_sources/word-recall-extra.json)给原来只有拼块或纠错的 79 个义项各补一题。[出题校验](../tree_recall_extra.py)复用上述三种形式。`image` 30 题和 `definition` 39 题有两级提示，第二级只给构词或拼写线索。`family` 10 题沿用三级提示。答前不显示原词块或错拼。
 
-[判分](../tree_review.py)和[成长报告](../tree_growth.py)共用[作答方式](../tree_practice.py)。四种方式独立答对都记“会拼写”，其中家谱填词再记“会运用”。听写可听到目标词，即使播的是完整句子也只计拼写。提示后答对单列，朗读失败后自动显示的提示同样计入。无脚本时可按当前方式逐题阅读、查看提示和展开解析。
+[判分](../tree_review.py)和[成长报告](../tree_growth.py)共用[作答方式](../tree_practice.py)。四种方式独立答对都记“会拼写”，其中家谱填词再记“会运用”。听写可听到目标词，即使播的是完整句子也只计拼写。提示后答对单列，朗读失败后自动显示的提示同样计入。自己敲出整个词的题答错后，页面把刚输入的词和正确答案逐字母对照，并说明少了、多了或写错了几个字母；对照只在本页显示，不随提交发送。无脚本时可按当前方式逐题阅读、查看提示和展开解析。
 
 ### 语境写词
 
@@ -202,7 +203,7 @@ Django 直接读取并校验二十六份课程文件，课程数据无需生成�
 - 展开「举一反三」可自选 60 组规律，或从 258 道已关联原题的纠错记录继续练习。从答后反馈点「重练原题」或「换词再试」会单独计分，可以返回原来的轮次。额外加练不占今日复习题数。
 - [换词进度](../../static/words/tree_review_plan.js)根据每题最近 10 次记录和当天复习记录的先后关系判断。以最近一次答错为起点，首次改对原题后，分别看两个新词最近一次的作答结果。提示答对单列，重复独立答对同一题只计一次。原题再错则重新开始。若多道原题关联同一组，分别从各自改对的时间计算。原错误超出记录范围时不推算成绩。
 - [复习重点](../tree_skills.py)依照题目考查的拼写、语音、词义或语法给出一项练习建议。每组用最近 10 次作答统计独立答对、提示答对和答错。可从待加强的组回看具体词卡或点「练这一组」。归类只反映题目涉及的知识点。
-- 账号提交到 `POST /words/tree/api/attempt/`。请求携带 CSRF、当前页面的 `owner`、唯一 `event_id`、`question_id`、`answer`、`hinted` 与 `daily_size`（非今日复习为 0）。[服务端](../tree_review.py)依据当前登录账号、题库和日期判分并追加记录。独立填空、短文与语境写词的 `answer` 同拼写题，忽略首尾空格及大小写。纠错的 `answer` 为对象，`mark` 是从零起的字母位置，`word` 是改后单词，`reason` 是原始理由序号，从零起。三项全部正确才算答对。`TreeReviewAttempt` 不存输入原文。重试沿用原事件，内容不同或账号改变时返回冲突。网络中断时可在离开当前页面前重试。
+- 账号提交到 `POST /words/tree/api/attempt/`。请求携带 CSRF、当前页面的 `owner`、唯一 `event_id`、`question_id`、`answer`、`hinted`、`hint_source`（点开提示为 `click`，朗读失败自动显示为 `speech`，未用提示为空；旧页面可省略）与 `daily_size`（非今日复习为 0）。[服务端](../tree_review.py)依据当前登录账号、题库和日期判分并追加记录，来源与 `hinted` 矛盾时返回 400。独立填空、短文与语境写词的 `answer` 同拼写题，忽略首尾空格及大小写。纠错的 `answer` 为对象，`mark` 是从零起的字母位置，`word` 是改后单词，`reason` 是原始理由序号，从零起。三项全部正确才算答对。`TreeReviewAttempt` 不存输入原文。重试沿用原事件，内容不同或账号改变时返回冲突。网络中断时可在离开当前页面前重试；页面隐藏或离开时会把在途作答一并发出的请求，之后仍按原事件确认。服务端拒绝的单条（400、404、413）会丢弃并显示说明，其余继续保存；登录或账号状态改变（401、403、409）后本页不再发送。
 - 游客答题记录使用本机 `words_tree_review_v1:guest`，不上传或转入账号。原 `words_tree_mistakes_v1:guest` 和 `words_tree_mistakes_v1:user-账号编号` 继续保留。只有旧错题 ID 时可重练，不推算历史成绩。该题有账号记录后优先采用账号最近一次结果。禁止存储时游客仍能在本页重练。
 
 ## 我的词汇成长
@@ -231,7 +232,7 @@ Django 直接读取并校验二十六份课程文件，课程数据无需生成�
 ## 修改后检查
 
 运行 `.venv/bin/python manage.py test words.test_morphology words.test_tree words.test_pedigrees words.test_tree_lessons words.test_tree_lab words.test_tree_lab_demos words.test_tree_growth words.test_tree_mastery words.test_tree_visits words.test_tree_practice words.test_tree_compound_practice words.test_tree_transfer words.test_tree_transfer_extra words.test_tree_fill words.test_tree_correct words.test_tree_reading words.test_tree_recall words.test_tree_recall_clues words.test_tree_recall_family words.test_tree_recall_extra words.test_tree_usage words.test_tree_connections words.test_compounds words.test_tree_review`。
-账号复习需要 `words.0007_tree_review_attempt`，浏览与成长报告另需 `words.0008_tree_study_visit`。在隔离环境按[本地开发说明](../../docs/local-development.md)应用迁移。
+账号复习需要 `words.0007_tree_review_attempt`，浏览与成长报告另需 `words.0008_tree_study_visit`，提示来源另需 `words.0009_tree_review_attempt_hint_source`。在隔离环境按[本地开发说明](../../docs/local-development.md)应用迁移。
 更新课程文件后重启本地服务以刷新缓存，核对默认入口、家族、例词深链接和范围搜索。
 家谱和辨析共用 `words/tree_lessons.py`、`tree_lessons.js` 和 `tree_lessons.css`。
 使用装有 Playwright 的 Node 环境执行以下命令，再将引擎换成 `webkit`。脚本模拟朗读回调，验证两种桌面布局和无脚本阅读。

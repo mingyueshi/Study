@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import LearningTarget, Scenario, ScenarioWord, WordProgress
+from .models import LearningTarget, Scenario, ScenarioWord, TreeReviewAttempt, TreeStudyVisit, WordProgress
 
 
 @admin.register(Scenario)
@@ -83,3 +83,47 @@ class TargetChineseAdoptionAdmin(admin.ModelAdmin):
     def has_add_permission(self, request): return False
     def has_change_permission(self, request, obj=None): return False
     def has_delete_permission(self, request, obj=None): return False
+
+
+@admin.register(TreeReviewAttempt)
+class TreeReviewAttemptAdmin(admin.ModelAdmin):
+    """词以类聚的账号作答只供核对，记录只追加、不在后台修改。"""
+    list_display = ('owner_display', 'question_id', 'outcome', 'hint_source', 'day', 'step', 'due', 'daily_size')
+    list_filter = ('outcome', 'hint_source', 'day')
+    search_fields = ('user__username', 'question_id')
+    list_select_related = ('user',)
+    date_hierarchy = 'day'
+
+    @admin.display(description='学习者', ordering='user__username')
+    def owner_display(self, obj):
+        return obj.user
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(TreeStudyVisit)
+class TreeStudyVisitAdmin(admin.ModelAdmin):
+    list_display = ('owner_display', 'day', 'root', 'reference')
+    list_filter = ('root', 'day')
+    search_fields = ('user__username', 'reference')
+    list_select_related = ('user',)
+
+    @admin.display(description='学习者', ordering='user__username')
+    def owner_display(self, obj):
+        return obj.user
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False

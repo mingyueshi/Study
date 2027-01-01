@@ -34,6 +34,17 @@ class ReviewSkillsTests(SimpleTestCase):
                 self.assertNotRegex(SKILLS[q['skill']][1], rf"(?i)(?<![a-z]){q['word']}(?![a-z])")
 
 
+class ReviewAdminTests(SimpleTestCase):
+    def test_records_can_be_inspected_but_not_edited_in_admin(self):
+        from django.contrib import admin
+        from .models import TreeStudyVisit
+        for model in (TreeReviewAttempt, TreeStudyVisit):
+            model_admin = admin.site._registry[model]
+            self.assertIn('owner_display', model_admin.list_display)
+            for action in ('has_add_permission', 'has_change_permission', 'has_delete_permission'):
+                self.assertFalse(getattr(model_admin, action)(None), (model, action))
+
+
 class ReviewAccountTests(TestCase):
     page = '/words/tree/?root=practice'
 
@@ -80,6 +91,27 @@ class ReviewAccountTests(TestCase):
         self.assertEqual(report.context['day_count'], 12)
         self.assertEqual(report.context['families']['practised'], 3)
         self.assertNotContains(report, 'runing')
+
+    def test_hint_source_is_saved_and_shown_apart_from_chosen_hints(self):
+        # 朗读失败自动显示的提示与点开的提示分开保存，判分和复习间隔不变。
+        spoken = self.send(self.attempt(hinted=True, hint_source='speech')).json()
+        self.assertEqual((spoken['outcome'], spoken['step']), ('help', 0))
+        self.assertEqual(TreeReviewAttempt.objects.get().hint_source, 'speech')
+        self.assertEqual(self.send(self.attempt(hinted=True)).json()['outcome'], 'help')
+        self.send(self.attempt(hint_source=''))
+        self.assertEqual(list(TreeReviewAttempt.objects.order_by('pk').values_list('hint_source', flat=True)),
+                         ['speech', 'click', ''])
+        for source in ('click', 'speech', 'video', None, 1):
+            self.assertEqual(self.send(self.attempt(hinted=False, hint_source=source)).status_code, 400)
+        self.assertEqual(self.send(self.attempt(hinted=True, hint_source='video')).status_code, 400)
+        # 同一事件的重试沿用首次的来源，不算冲突。
+        data = self.attempt(hinted=True, hint_source='speech')
+        first = self.send(data).json()
+        self.assertEqual(self.send({**data, 'hint_source': 'click'}).json(), first)
+        report = self.client.get(reverse('words-tree-growth'))
+        self.assertEqual((report.context['current']['aided'], report.context['day_aided']), (2, 2))
+        self.assertContains(report, '最近 7 天有 2 次作答是在设备无法朗读')
+        self.assertContains(report, '因无法朗读看提示 2 次')
 
     def test_personal_review_data_is_protected_from_baseline_replacement(self):
         from config import base_data

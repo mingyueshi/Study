@@ -3,7 +3,7 @@ from collections import Counter
 from copy import deepcopy
 
 from django.core.exceptions import ImproperlyConfigured
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase
 
 from . import pedigrees
 from .tree_lab import SOURCE, lab_url, load_data, validate
@@ -82,7 +82,7 @@ class WordLabDataTests(SimpleTestCase):
                 validate(data)
 
 
-class WordLabPageTests(SimpleTestCase):
+class WordLabPageTests(TestCase):
     def test_default_lesson_and_step_marking(self):
         page = self.client.get('/words/tree/?root=lab')
         self.assertNotIn('sessionid', page.cookies)

@@ -74,10 +74,12 @@ def get_recall_questions(previous):
     from .tree_recall_clues import get_clue_questions
     from .tree_recall_extra import get_extra_recall_questions
     from .tree_recall_family import get_family_questions
+    from .tree_recall_gaps import get_gap_questions
 
     sentences = {q['speech'].casefold() for q in previous if '___' in q['target']}
     questions = [*get_audio_questions(), *get_clue_questions(), *get_family_questions()]
     questions.extend(get_extra_recall_questions())
+    questions.extend(get_gap_questions())
     for q in questions:
         require(q['recall_mode'] in RECALL_MODES and not q['choices'] and q['answer'] == q['word'],
                 f"独立写词作答方式：{q['id']}")

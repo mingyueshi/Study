@@ -9,7 +9,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
 
 from .compounds import compound_context
-from .crosslinks import course_word, outside_links
+from .crosslinks import course_word, nearby_links, outside_links, outside_word
 from .families import ROOT_KEY as SPELLING_ROOT_KEY, load_spelling_root
 from .morphology import ROOT_KEY as MORPHOLOGY_ROOT_KEY, load_data as load_morphology_data, load_morphology_root
 from .tree_bank import practice_bank, practice_passages
@@ -23,6 +23,7 @@ from .tree_recall import RECALL_MODES
 from .tree_review import INTERVALS, review_history
 from .tree_skills import SKILLS
 from .tree_usage import USAGE_MODES
+from .stages import Stages, textbook_index
 
 
 def practice_context(request, personal=None):
@@ -171,18 +172,24 @@ def tree_page(request):
     if request.GET.get('scope') == 'all':
         return redirect(tree_url('explore', 'tree-results', q=query))
     if root_key == 'explore':
-        # 查询正好是收录的词头时，另列场景单词、教材词卡和查词典；这些词表不并入课程索引。
-        head = course_word(query)
+        # 查询正好是收录的词头时，另列场景单词、教材词卡、思维导图和查词典；这些词表不并入课程索引。
+        # 查询是还没收录的课内词时，同样给出入口，并列出课程里拼写相近的词。
+        stages = Stages(textbook_index())
+        indexed = course_word(query)
+        head = indexed or outside_word(query)
         return render(request, 'words/tree.html', {
-            'selected_root': {'key': root_key, 'zh': '一词多学'}, 'is_explore': True,
-            **explore_context(query, request.GET.get('page')),
+            'selected_root': {'key': root_key, 'zh': '一词多学'}, 'is_explore': True, 'stages': stages,
+            **explore_context(query, request.GET.get('page'), request.GET.get('stage', ''), stages),
             'outside': outside_links(head) if head else [],
+            'nearby': [{**link, 'stage': stages.of(link['en'])} for link in nearby_links(query)]
+            if head and not indexed else [],
         })
     if root_key == 'compound':
         context = compound_context(request)
         word_card = context['compound']
         return render(request, 'words/tree.html', {
             'selected_root': {'key': root_key, 'zh': '复合词工坊'}, 'is_compound': True,
+            'stages': Stages(textbook_index()),
             'compound_related': compound_links(word_card) if word_card else [], **context,
         })
     if root_key == 'lab':
@@ -193,6 +200,7 @@ def tree_page(request):
         source = 'morphology' if result and result.get('entry') else 'family'
         return render(request, 'words/tree.html', {
             'selected_root': {'key': root_key, 'zh': '构词实验室'}, 'is_lab': True,
+            'stages': Stages(textbook_index()),
             'lab_related': related_links(result['en'], root_key, exclude=source) if result else [], **context,
         })
     if root_key == 'practice':
@@ -262,8 +270,13 @@ def tree_page(request):
             en = item['en']
             if links := related_links(en, root['key']):
                 link_map[en] = links
+    # 学段标识按页面上的词下发一份，脚本换卡和词墙共用；课内讲解页直接在模板里取。
+    stages = Stages(textbook_index())
+    shown = [] if lesson else [item['en'] for item in iter_words([root])]
+    stage_map = {en: badge for en in shown if (badge := stages.of(en))}
     return render(request, 'words/tree.html', {
         **lesson,
+        'stages': stages, 'stage_map': stage_map,
         'selected_root': root, 'path_ids': path_ids, 'active_branch': active_branch,
         'word_query': word.lower(), 'query': query, 'within': within, 'search_results': results, 'match_count': match_count,
         'clear_search_url': reverse('words-tree', query=clear_params, fragment='tree-panel' if selected_word else 'tree-workspace'),

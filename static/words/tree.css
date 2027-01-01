@@ -187,7 +187,8 @@ body:has(.tree-page) { --page-width: 100%; }
 .tree-family-views .tree-tool { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; font-size: 17px; font-weight: 750; }
 .tree-family-views [aria-pressed="true"] { border-color: #6952b2; background: #eee6ff; color: #51368e; }
 .tree-shell.is-spelling { grid-template-columns: minmax(0, 1fr); }
-.tree-shell-spelling [hidden], .tree-search-results[hidden] { display: none; }
+/* 两棵树里带 hidden 的控件（含脚本就绪前隐藏的按钮）都要真正隐藏；词卡朗读按钮自带 display，需同级特指度压过。 */
+.tree-main .say-chip[hidden], .tree-shell [hidden], .tree-search-results[hidden] { display: none; }
 .family-spell { display: grid; justify-items: center; gap: 18px; padding: clamp(14px, 3vw, 40px) 10px;
   background: var(--soft); border-radius: 20px; text-align: center; }
 .family-spell p { margin: 0; font-size: calc(18px * var(--reading-scale, 1)); }
@@ -304,3 +305,24 @@ html[data-study-motion="gentle"] .family-memory-face, html[data-study-motion="of
 .tree-explore article { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 16px; }
 .tree-explore .tree-outside { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
 .tree-explore article + nav { margin-top: 24px; }
+/* 学段标识：课内词按分级或教材标注，拓展词用虚线弱化。 */
+.tree-stage {
+  display: inline-block; margin-inline-start: 6px; padding: 1px 9px; border: 1px solid var(--line);
+  border-radius: 999px; background: var(--white); color: var(--muted); vertical-align: middle; white-space: nowrap;
+  font-size: calc(12.5px * var(--reading-scale, 1)); font-weight: 600; line-height: 1.6;
+}
+.tree-stage:is([data-stage="primary"], [data-stage="junior"]) { border-color: #cfe3d3; background: #eff8ef; color: var(--green-dark); }
+.tree-stage[data-stage="textbook"] { border-color: #e2cfa5; background: #fff7e6; color: #7a5a12; }
+.tree-stage[data-stage="other"] { border-style: dashed; background: transparent; }
+.tree-explore .tree-stage-filter { margin-top: 14px; }
+.tree-explore .tree-stage-filter a[aria-current="true"] { background: var(--soft); border-color: currentColor; font-weight: 700; }
+.tree-stage-key, .tree-nearby p {
+  margin: 8px 0 0; color: var(--muted); font-size: calc(14px * var(--reading-scale, 1)); line-height: 1.7;
+}
+.tree-nearby { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.tree-nearby .tree-routes { margin-top: 8px; }
+.tree-search select {
+  width: 100%; min-height: 44px; padding: 7px 9px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--card); color: var(--ink);
+  font-size: calc(15px * var(--reading-scale, 1));
+}

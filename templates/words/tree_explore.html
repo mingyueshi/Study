@@ -1,5 +1,6 @@
+{% load tree_stages %}
 <section id="tree-results" class="tree-explore" tabindex="-1" aria-labelledby="tree-results-title">
-  <h2 id="tree-results-title">一词多学{% if global_query %} · {{ global_query }} <small>{{ matches.paginator.count }} 项</small>{% endif %}</h2>
+  <h2 id="tree-results-title">一词多学{% if global_query %} · {{ global_query }}{% elif stage %}{% for item in stage_filters %}{% if item.code == stage %} · {{ item.label }}{% endif %}{% endfor %}{% endif %}{% if global_query or stage %} <small>{{ matches.paginator.count }} 项</small>{% endif %}</h2>
   <nav aria-label="试试这些词" class="tree-examples">
     试试
     <a href="?root=explore&amp;q=write#tree-results" lang="en">write</a>
@@ -7,26 +8,39 @@
     <a href="?root=explore&amp;q=sun#tree-results" lang="en">sun</a>
     <a href="?root=explore&amp;q=阳光#tree-results">阳光</a>
   </nav>
+  <nav aria-label="按学段筛选" class="tree-examples tree-stage-filter">
+    {% for item in stage_filters %}
+    <a href="?root=explore{% if global_query %}&amp;q={{ global_query|urlencode }}{% endif %}{% if item.code %}&amp;stage={{ item.code }}{% endif %}#tree-results"{% if item.code == stage %} aria-current="true"{% endif %}>{{ item.label }} <small>{{ item.count }}</small></a>
+    {% endfor %}
+  </nav>
+  <p class="tree-stage-key">学段取自场景单词的分级词表和已发布的教材词卡，两边都有时取较低的一个；「教材」单独一类，可以和分级同时成立。</p>
   {% if outside %}
   <nav aria-label="这个词在其他页面的入口" class="tree-examples tree-outside">
     其他入口
     {% for link in outside %}<a href="{{ link.url }}">{{ link.label }} <span aria-hidden="true">↗</span></a>{% endfor %}
   </nav>
   {% endif %}
+  {% if nearby %}
+  <div class="tree-nearby">
+    <p>课程里还没有「{{ global_query }}」，可以先从上面的其他入口学它，也可以看看拼写相近的词：</p>
+    <div class="tree-routes">{% for item in nearby %}<a href="{{ item.url }}"><span lang="en">{{ item.en }}</span> {{ item.zh }} {% row_stage item.stage %}</a>{% endfor %}</div>
+  </div>
+  {% endif %}
   {% for item in matches %}
     <article data-explore-word="{{ item.en }}">
-      <h3><span lang="en">{{ item.en }}</span> <small>{{ item.zh }}</small></h3>
+      <h3><span lang="en">{{ item.en }}</span> <small>{{ item.zh }}</small> {% row_stage item.stage %}</h3>
       <div class="tree-routes">{% for link in item.links %}<a href="{{ link.url }}">{{ link.title }}</a>{% endfor %}</div>
     </article>
   {% empty %}
-    {% if global_query %}<p>还没找到「{{ global_query }}」。可以试试较短的英文或中文关键词。</p>
+    {% if nearby %}{% elif global_query %}{% if stage %}<p>「{{ global_query }}」的相关词里没有这个学段的词，可以换一个学段，或看「全部」。</p>{% else %}<p>还没找到「{{ global_query }}」。可以试试较短的英文或中文关键词。</p>{% endif %}
+    {% elif stage %}<p>这个学段还没有收录的词。</p>
     {% else %}<p>在侧栏输入英文或中文释义，也可以从上面的词开始。</p>{% endif %}
   {% endfor %}
   {% if matches.has_other_pages %}
   <nav class="tree-examples" aria-label="翻页">
-    {% if matches.has_previous %}<a href="?root=explore&amp;q={{ global_query|urlencode }}&amp;page={{ matches.previous_page_number }}#tree-results">← 上一页</a>{% endif %}
+    {% if matches.has_previous %}<a href="?root=explore{% if global_query %}&amp;q={{ global_query|urlencode }}{% endif %}{% if stage %}&amp;stage={{ stage }}{% endif %}&amp;page={{ matches.previous_page_number }}#tree-results">← 上一页</a>{% endif %}
     第 {{ matches.number }} / {{ matches.paginator.num_pages }} 页
-    {% if matches.has_next %}<a href="?root=explore&amp;q={{ global_query|urlencode }}&amp;page={{ matches.next_page_number }}#tree-results">下一页 →</a>{% endif %}
+    {% if matches.has_next %}<a href="?root=explore{% if global_query %}&amp;q={{ global_query|urlencode }}{% endif %}{% if stage %}&amp;stage={{ stage }}{% endif %}&amp;page={{ matches.next_page_number }}#tree-results">下一页 →</a>{% endif %}
   </nav>
   {% endif %}
 </section>

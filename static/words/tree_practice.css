@@ -173,6 +173,11 @@
 .tree-practice [data-comparison] :is(ins, del, span) { display: inline-block; border-radius: 6px; padding: 0 .05em; }
 .tree-practice [data-comparison] del { background: #ffddd7; color: #7a3323; }
 .tree-practice [data-comparison] ins { background: #c2ebd1; color: #155839; text-underline-offset: .14em; }
+/* 打字题答错时标明哪一行是自己写的；纠错题的对照沿用无可见标签的两行。 */
+.tree-practice [data-comparison] > div[data-label]::before {
+  content: attr(data-label) "：";
+  font: 600 .62em/1.4 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 0; color: var(--muted);
+}
 
 /* 每篇三处空格，译文和点读跟随原句。 */
 .reading-picker { margin-top: 16px; }
