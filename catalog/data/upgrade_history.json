@@ -2,6 +2,11 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "a2834c296d702a2b2c655b768c1b5b93abc1e497",
+      "date": "2027-01-01",
+      "title": "同步数据库基础包与词以类聚 words.0009 迁移"
+    },
+    {
       "revision": "c752e0984e9c212a61f7007de3224c14fab12886",
       "date": "2027-01-01",
       "title": "补齐词以类聚全学段练习题并修复相关入口"
