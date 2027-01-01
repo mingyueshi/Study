@@ -2,6 +2,16 @@
   "schema_version": 1,
   "records": [
     {
+      "revision": "f09e0f669b84ffcfc7bf77cad1fe1698f3e87c73",
+      "date": "2027-01-01",
+      "title": "重新导出基础包，补登记词以类聚的两个迁移，修复本机全新初始化失败"
+    },
+    {
+      "revision": "58b0acf487969d8895dcf3c21903f34975cfa5f2",
+      "date": "2027-01-01",
+      "title": "词以内聚专题升级优化"
+    },
+    {
       "revision": "c863de16e0ed74ba3b586a69b219ce8fdaea7892",
       "date": "2027-01-01",
       "title": "场景单词补常见词到 2,644 个并去掉每场景 18 词上限"
